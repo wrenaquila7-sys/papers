@@ -1,0 +1,904 @@
+
+\makeatletter
+\@ifundefined{thmAfull}{\theoremstyle{plain}\newtheorem*{thmAfull}{Theorem A}}{}
+\@ifundefined{corAfull}{\theoremstyle{plain}\newtheorem*{corAfull}{Corollary A.1}}{}
+\makeatother
+\providecommand{\QRH}{\mathrm{QRH}}
+\providecommand{\one}{\mathbf 1}
+\providecommand{\QsA}{\mathcal Q^{\mathrm{sgn}}_Y}
+\providecommand{\QmA}{\mathcal Q^{\mathrm{maj}}_Y}
+\providecommand{\Mpad}{M_{\mathrm{pad}}}
+\providecommand{\Haux}{H_{\mathrm{aux}}}
+\providecommand{\SLtwo}{\mathrm{SL}_2}
+
+\section{The reflected higher-order Titchmarsh divisor problem}\label{sec:thmA}
+
+Throughout this section $k\ge3$ is a fixed integer and $N$ is a large integer, even or odd; $L:=\log N$ and
+$S_k(N):=\sum_{1\le t<N}\Lambda(t)\tau_k(N-t)$, where $\tau_k(n)$ is the number of ordered $k$-tuples of positive integers with
+product $n$. Implied constants and thresholds may depend on $k$ and on the fixed auxiliary parameters introduced below, but never on
+the factorisation of $N$; this is what ``uniformly in $N$'' means here. We write $e(t)=e^{2\pi it}$, put $P^-(1)=\infty$, extend
+Dirichlet characters by zero on non-units, and write $\widehat f(s)=\int_0^\infty f(t)t^{s-1}\,dt$. Numbered statements of \cite{PD},
+\cite{WDG}, \cite{Walsh} and \cite{HLWW} carry their authors' numbering (\S\ref{ssec:preprints}; Appendix~\ref{app:contracts}); for
+\cite{Walsh} this is the numbering of version~1, which version~2 (12 November 2026) keeps, and \cite{HLWW} is cited in its arXiv
+version~1.
+
+\subsection{Statement}\label{ssec:A-statement}
+For an integer $N\ge2$ put
+\begin{equation}\label{eq:A-C}
+C_k(N):=\frac1{(k-1)!}\prod_{p\mid N}\Bigl(1-\frac1p\Bigr)^{k-1}\prod_{p\nmid N}\frac{1-p^{-1}(1-p^{-1})^{k-1}}{1-p^{-1}}.
+\end{equation}
+
+\begin{thmAfull}
+Assume $\QRH(7/8)$ \textup{(}Definition~\ref{def:qrh}\textup{)}, the statements of \cite{PD}, \cite{WDG}, \cite{Walsh} and
+\cite{HLWW} listed in \S\ref{ssec:preprints}, and the classical inputs of \S\ref{ssec:classical}. Fix an integer $k\ge3$. Then
+\begin{equation}\label{eq:A-T}
+\sum_{1\le t<N}\Lambda(t)\tau_k(N-t)=C_k(N)\,N(\log N)^{k-1}\bigl(1+o_k(1)\bigr)
+\end{equation}
+\textup{(a)} as $N\to\infty$ through the even integers, and \textup{(b)} as $N\to\infty$ through the odd integers. In each case the
+$o_k(1)$ is uniform in $N$: for each $\varepsilon>0$ there is $N_0(k,\varepsilon)$, independent of the factorisation of $N$, such
+that the $o_k(1)$ has modulus at most $\varepsilon$ for every $N\ge N_0(k,\varepsilon)$ in that class. Combining \textup{(a)} and
+\textup{(b)},
+\[
+\lim_{X\to\infty}\ \sup_{N\ge X}\ \biggl|\frac{S_k(N)}{C_k(N)N(\log N)^{k-1}}-1\biggr|=0.
+\]
+\end{thmAfull}
+
+\begin{corAfull}
+Under the assumptions of Theorem~A, for each fixed integer $k\ge3$,
+\[
+\sum_{p<N}\tau_k(N-p)=C_k(N)\,N(\log N)^{k-2}\bigl(1+o_k(1)\bigr)
+\]
+as $N\to\infty$ through the even integers and through the odd integers, uniformly in $N$ in the same sense.
+\end{corAfull}
+
+\begin{remark}\label{rem:A-scope}
+No rate is asserted for the $o_k(1)$: the auxiliary estimates save arbitrary powers of $L$, but the last steps take limits in fixed
+parameters (\S\ref{ssec:A-assembly}). The integer $k$ may not grow with $N$, and we give no effective $N_0(k,\varepsilon)$.
+Corollary~A.1 is proved directly (\S\ref{ssec:A-odd}): partial summation in $N$ is not legitimate, since both the argument of $\tau_k$
+and $C_k(N)$ move with $N$. By Lemma~\ref{lem:A-local}, $C_k(N)\asymp_k(\varphi(N)/N)^{k-1}\gg_k(\log\log3N)^{-(k-1)}$, so a saving of
+a fixed power of $L$ absorbs $1/C_k(N)$, whereas an error $o(NL^{k-1})$ without the factor $C_k(N)$ would not.
+\end{remark}
+
+\begin{remark}[Fixed shifts, $k=2$, and the order of magnitude]\label{rem:A-lit}
+Theorem~1.1 of the preprint \cite{HLWW} asserts, for fixed integers $k\ge2$ and $h\ne0$, that
+$\sum_{x<n\le2x}\Lambda(n)\tau_k(n+h)=C_{k,h}x(\log x)^{k-1}+o_{k,h}(x(\log x)^{k-1})$, with $C_{k,h}$ given by \eqref{eq:A-C} with $h$ in
+place of $N$. That statement is for a fixed shift and does not apply with $h=-N$; the proof below transfers its method to the
+reflection, with uniformity in $N$.
+For $k=2$ the reflected problem is classical: Assing, Blomer and Li \cite[Theorem~1.1]{ABL}, with $\sigma=-1$, $f=N$, $Y=0$, $X=N-1$,
+give unconditionally an asymptotic for $S_2(N)$ with leading term $C_2(N)N\log N$ (the constant $c_0(f)$ of \cite[(1.6)]{ABL} at
+$f=N$ is $C_2(N)$), an explicit secondary term and error $O_A(NL^{-A})$. We claim nothing for $k=2$. For every fixed $k\ge2$ the order of
+magnitude $S_k(N)\asymp_kC_k(N)NL^{k-1}$ follows from classical inputs: the upper bound is the $\tau_k$ part of
+Lemma~\ref{lem:A-env} (Henriot's theorem, with the check at $p=2$ of \S\ref{ssec:A-odd}), and the lower bound follows from
+$S_k(N)\ge\frac N4\sum_{d\le N^{1/4},\,(d,N)=1}\tau_{k-1}(d)/\varphi(d)-O_A(NL^{-A})$, by Lemma~\ref{lem:BV} as in
+Lemma~\ref{lem:A-model}. So the content of Theorem~A is the ratio~$1$.
+\end{remark}
+
+\begin{remark}[Elliott--Halberstam]\label{rem:A-EH}
+If $\Lambda$ has a fixed level of distribution $\theta_1>1-1/k$, with maxima over reduced residues and over endpoints, then
+\eqref{eq:A-T} follows by the classical argument: the generalised hyperbola method singles out a largest factor of an ordered
+$k$-factorisation of $N-t$, and the prime then lies in an interval in the class $N$ modulo the remaining product $d\le N^{1-1/k}$. For
+fixed shifts, Matom\"aki, Radziwi{\l}{\l} and Tao note that sieve methods give the asymptotic under a level of distribution
+of $\Lambda$ greater than $1-1/k$ \cite[\S1.1]{MRT}; see also \cite[\S1]{HLWW}. We do not use this hypothesis.
+\end{remark}
+
+\begin{remark}[Where $\QRH(7/8)$ enters, and what is transferred]\label{rem:A-where}
+$\QRH(7/8)$ is used only through Lemma~\ref{lem:A-short}, in the reflected major arcs (Propositions~\ref{prop:A-maj}
+and~\ref{prop:A-char}). It is asserted in \cite{QRH}, and the result announced in \cite{Alpoge} (\S\ref{ssec:qrh}) would also give it.
+Without it the proof below still reduces Theorem~A to the bounds \eqref{eq:A-G19} and \eqref{eq:A-G211}, and these we do not prove without it: at conductor $q\asymp N$ and for primes
+of size $P=e^{L^a}$, $a<1$, a zero-free region of width $\asymp1/\log q$ saves only $\exp(-O(\log P/\log q))=1-o(1)$. The proof follows
+\cite{HLWW}, with their fixed-shift estimates \cite[Lemma~4.1 and Proposition~4.2]{HLWW} replaced by Propositions~\ref{prop:A-G1}
+and~\ref{prop:A-G2} at the shift $-N$. Written out in full are the root count (Lemma~\ref{lem:A-root}) and its transport to index-$N$ class
+lattices (Proposition~\ref{prop:A-det}), the character estimates at polynomial conductor, the displacement-$N$ pairing
+(Proposition~\ref{prop:A-disp}), the exact principal centring, and the local and endpoint bookkeeping uniform in $N$; the density
+model, marks, graph architecture and Boolean assembly are those of \cite{PD}, \cite{WDG}, \cite{Walsh} and \cite{HLWW}.
+\end{remark}
+
+\subsection{Notation, the local factor and the density model}\label{ssec:A-model}
+
+Put $y=e^{L^{2/5}}$, $S=\{p\le y\}$, $E=e^{\sqrt L}$, $Z=e^{L^{0.24}}$, $V(w)=\prod_{p\le w}(1-1/p)$ and $V_y=V(y)$. For a set
+$\mathcal U$ of primes, $n_{\mathcal U}=\prod_{p\in\mathcal U}p^{v_p(n)}$ and $\mathcal U'$ is the complement. Let
+$\widetilde M_k(v)=\operatorname{Res}_{s=1}(\zeta(s)^k\prod_{p\in S}(1-p^{-s})^kv^{s-1})$, fix a smooth
+$\varsigma\colon[0,\infty)\to[0,1]$ equal to $0$ on $[0,1/2]$ and to $1$ on $[1,\infty)$, and let $M_k(v)=\varsigma(v/N^{1/2})
+\widetilde M_k(v)$ for $v>N^{1/2}/2$ and $M_k(v)=0$ otherwise. Put
+\[
+D_k(u)=\tau_k(u_S)M_k(u_{S'})/V_y,\qquad\xi_k=\tau_k-D_k,\qquad\Xi_k=\tau_k+D_k.
+\]
+For large $N$, $M_k\ge0$: the leading term of the residue is $V_y^k(\log v)^{k-1}/(k-1)!$, the lower coefficients have relative size
+$O_k(\log y/\log v)$ by \cite[(2.4)--(2.6)]{Walsh}, and $\log v\ge L/2-O(1)$. So $M_k$ is a smooth nonnegative model, equal to the residue
+for $v\ge N^{1/2}$, with $M_k(v)\ll_kV_y^kL^{k-1}$ for $v\le N^2$, as in \cite[\S2.2]{Walsh}; on scales $u=N^{1+o(1)}$, $u_S\le E$ implies
+$N^{1/2}<u_{S'}<N^2$. A function $F$ is \emph{invariant} under a set of primes if $F(pu)=F(u)$ for each of its primes and every $u$.
+
+\emph{Marks.} Fix $K$ and exponents $1/10<a_1<\dots<a_K<1/5$, and put
+\begin{equation}\label{eq:A-banks}
+\mathfrak B_i:=\{p:\ e^{L^{a_i}}<p\le e^{2L^{a_i}},\ p\nmid N\},\qquad V_i:=\sum_{p\in\mathfrak B_i}\frac1p,\qquad
+\omega_i(u):=\#\{p\in\mathfrak B_i:\ p\mid u\},
+\end{equation}
+$\omega=\sum_i\omega_i$ and, for $0<\varpi<1$, $W_\varpi(u):=\prod_{i=1}^K\varpi^{\omega_i(u)-1}\omega_i(u)/V_i$. These are the bands of
+\cite[(3.2)]{PD} based at $L=\log N$ with the primes dividing $N$ deleted, and $W_\varpi$ is the marked weight of \cite[(3.4)]{PD} with
+its $q$ written $\varpi$. Bank primes are odd and lie in $(e^{L^{1/10}},Z)\cap S$, and $V_i=\log2+o(1)$ uniformly in $N$ by Mertens'
+theorem and \eqref{eq:A-D23}.
+
+\begin{lemma}[The local factor]\label{lem:A-local}
+Let $J_{k,p}(N)=\int_{\mathbb Z_p}\tau_k(p^{v_p(u)})\one_{p\nmid N-u}\,du$ (Haar measure). Then $J_{k,p}(N)=(1-1/p)^{1-k}-1/p$ if
+$p\nmid N$ and $J_{k,p}(N)=1-1/p$ if $p\mid N$, and $C_k(N)=\frac1{(k-1)!}\prod_p(1-1/p)^{k-2}J_{k,p}(N)$. With
+$g_k(p):=(1-(1-1/p)^{k-1}/p)/(1-1/p)=1+O_k(p^{-2})>0$ and $G_k:=\prod_pg_k(p)$,
+\[
+C_k(N)=\frac{G_k}{(k-1)!}\Bigl(\frac{\varphi(N)}N\Bigr)^{k-1}\prod_{p\mid N}g_k(p)^{-1}\asymp_k\Bigl(\frac{\varphi(N)}N\Bigr)^{k-1}
+\gg_k(\log\log3N)^{-(k-1)}.
+\]
+\end{lemma}
+
+\begin{proof}
+$\int_{\mathbb Z_p}\tau_k(p^{v_p(u)})\,du=(1-1/p)\sum_{a\ge0}\binom{k+a-1}ap^{-a}=(1-1/p)^{1-k}$. If $p\nmid N$ the excluded class
+$u\equiv N\pmod p$ has valuation zero and measure $1/p$; if $p\mid N$, $p\nmid N-u$ forces $u$ to be a unit. The rest is arithmetic.
+\end{proof}
+
+So \eqref{eq:A-C} is the local-density prediction, and Lemma~\ref{lem:A-model} shows that it is the constant of the density
+model; $J_{k,p}(N)$ is the factor $J_p$ of \cite[(2.6)]{HLWW} with $N$ in place of $h$.
+
+\begin{lemma}[Moments and deletions]\label{lem:A-moments}
+\textup{(i)} For fixed $a,r$ and $0<\delta\le C$, uniformly for $N^\delta\le T\le N^C$, $\sum_{u\asymp T}\tau_a(u)^r\ll TL^{C_{a,r}}$ and
+$\sum_{u\asymp T}\tau_a(u)^r\one_{u_S>E}\ll TL^{C_{a,r}}e^{-c_{a,r}L^{1/10}}$; for $T\asymp N$ the same holds with $N-u$ in place of $u$;
+and, by H\"older, both hold for any fixed product of the divisor weights used below.
+\textup{(ii)} $D_k(u)\ll L^{k-1}\tau_k(u_S)$, and on a fixed interior support $u\asymp N$ with $u_S\le E$,
+\begin{equation}\label{eq:A-D22}
+D_k(u)=B_k\tau_k(u_S)\bigl(1+O(L^{-1/2})\bigr),\qquad B_k=V_y^{k-1}L^{k-1}/(k-1)!.
+\end{equation}
+\textup{(iii)} For every set $\mathfrak B$ of primes,
+\begin{equation}\label{eq:A-D23}
+\sum_{p\in\mathfrak B,\ p\mid N}1/p\le\omega(N)/\min\mathfrak B\ll L/\min\mathfrak B.
+\end{equation}
+\textup{(iv)} For $M\ge N^\delta$ and an interval of length $\asymp M$,
+\begin{equation}\label{eq:A-D24}
+\#\{m\asymp M:\ P^-(m)>Z,\ (m,N)>1\}\ll ML/Z+L.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+(i) is \cite[Lemma~2.2]{Walsh}, whose tilted moment bound contains the ordinary one, at every scale $N^\delta\le T\le N^C$ (see
+also \cite[Lemma~2.2]{HLWW}); (ii) is \cite[Lemma~2.1]{Walsh} and \cite[Lemmas~2.1--2.2]{HLWW},
+whose hypotheses concern the size of $u$, not a shift. In (iv) a prime factor of $N$ dividing $m$ exceeds $Z$, so the count is at most
+$\sum_{p\mid N,\,p>Z}(M/p+1)$; the term $L$ must be kept, since $M/p$ need not exceed $1$.
+\end{proof}
+
+H\"older's inequality and (i)--(ii) turn \eqref{eq:A-D23}--\eqref{eq:A-D24} into errors $\ll NL^{-A}$ for every fixed $A$; the same argument
+with threshold $y$ removes integers divisible by a prime $p\mid N$, $p>y$, in the progression reductions.
+
+\begin{lemma}[The density model]\label{lem:A-model}
+For each fixed $\Phi\in C_c^\infty((0,1))$ and $A>0$, uniformly in $N$,
+\begin{equation}\label{eq:A-D31}
+\sum_{t<N}\Lambda(t)\Phi\Bigl(\frac{N-t}N\Bigr)D_k(N-t)=C_k(N)NL^{k-1}\int_0^1\Phi+O_{k,\Phi}\bigl(C_k(N)NL^{k-3/2}\bigr)+O_{A,k,\Phi}
+\bigl(NL^{-A}\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:A-D22} it suffices to evaluate $B_k\sum_t\Lambda(t)\Phi((N-t)/N)\tau_k((N-t)_S)$ (with $|\Phi|$ for the relative error), and
+$\tau_k(u_S)=\sum_{d\mid u,\ d\ S\text{-smooth}}\tau_{k-1}(d)$. By Lemma~\ref{lem:A-moments}(i), even with $\Lambda(t)\le L$, the terms with
+$(N-t)_S>E$ contribute $NL^{O_k(1)}e^{-cL^{1/10}}$, so $d\le E$. If $(d,N)>1$, $t\equiv N\pmod d$ and $\Lambda(t)\ne0$ force $t$ to be a
+power of a prime dividing $N$: $O(L^2)$ terms. For $(d,N)=1$ let $\mathcal E_d$ be the difference between
+$\sum_{t<N,\,t\equiv N\,(d)}\Lambda(t)\Phi((N-t)/N)$ and $\frac N{\varphi(d)}\int\Phi$. Partial summation in $t$, the passage from $\pi$
+to $\psi$ (a factor $L$, and $O(N^{1/2}L)$ for prime powers) and Lemma~\ref{lem:BV} at $x=N$ (its maximum over $y\le x$ covers every height in the partial summation) give $\sum_{d\le E}|\mathcal E_d|\ll_{A'}
+NL^{-A'}$ for every $A'$, as $E\le N^{1/2}L^{-B}$. The divisor weight is not bounded by a power of $L$; since $d|\mathcal E_d|\ll NL$,
+\[
+\sum_{d\le E}\tau_{k-1}(d)|\mathcal E_d|\le\Bigl(\sum_{d\le E}\frac{\tau_{k-1}(d)^2}d\Bigr)^{1/2}\Bigl(\sum_{d\le E}d|\mathcal E_d|^2\Bigr)^{1/2}
+\ll L^{O_k(1)}\Bigl(NL\sum_{d\le E}|\mathcal E_d|\Bigr)^{1/2},
+\]
+which is $\ll NL^{-A}$ after multiplication by $B_k$. Extending $\sum_{d\ S\text{-smooth},\,(d,N)=1}\tau_{k-1}(d)/\varphi(d)$ beyond $E$ costs
+$NL^{O_k(1)}e^{-cL^{1/10}}$ (Rankin). Its Euler factor at $p\le y$, $p\nmid N$, times $(1-1/p)^{k-1}$, is $g_k(p)$; at $p\mid N$ the factor
+$(1-1/p)^{k-1}$ remains; the tail $p>y$ costs $1+O_k(1/y)$, and the primes $p\mid N$, $p>y$, a factor $1+O_k(L/y)$. With
+$B_k=V_y^{k-1}L^{k-1}/(k-1)!$ the main coefficient is $C_k(N)L^{k-1}(1+O_k(L/y))$.
+\end{proof}
+
+\subsection{Positive envelopes and small moduli}\label{ssec:A-envelopes}
+
+The upper-bound input is the corrected theorem \cite[New Theorem~5, p.~377]{Henriot} (Appendix~\ref{app:contracts}), whose constant
+does not depend on the discriminant or the coefficients once its parameters are fixed, and which allows absolute values, hence
+negative slopes. Below it is applied to products of two primitive linear forms of height $N^{O(1)}$ on dyadic intervals of length
+$\ge N^{\delta_1}$, with its height exponent small, its interval exponent $1/2$, and then its growth parameter small. For a finite set $\mathcal U$ of primes not dividing $N$,
+$\mu^*_{N,k}$ is the product law normalising $\tau_k(p^{v_p(u)})\one_{p\nmid N-u}\,du$ at each $p\in\mathcal U$ (normaliser
+$J_{k,p}(N)$), and $\mu_{k,j}$ is the product law on pairs of valuations with unnormalised masses $1-2/p$ at $(0,0)$,
+$(1-1/p)\tau_k(p^a)p^{-a}$ at $(a,0)$ and $(1-1/p)\tau_j(p^b)p^{-b}$ at $(0,b)$, $a,b\ge1$ (normaliser $(1-1/p)^{1-k}+(1-1/p)^{1-j}-1$).
+
+\begin{lemma}[Positive envelopes]\label{lem:A-env}
+Fix $\Phi\in C_c^\infty((0,1))$, $\Phi\ge0$. Uniformly in $N$, with constants depending only on fixed orders, $\Phi$ and fixed
+exponents:
+\begin{enumerate}
+\item[\textup{(i)}] if $\mathcal U\subset\{e^{L^{1/10}}<p\le y:\ p\nmid N\}$ and $0\le F\le L^C$ is a function of $u_{\mathcal U}$, then
+$\sum_{p<N}\Phi(\frac{N-p}N)\Xi_k(N-p)F((N-p)_{\mathcal U})\ll C_k(N)NL^{k-2}\,\mathbb E_{\mu^*_{N,k}}F+NL^{C'}e^{-cL^{1/10}}$, the first
+constant being independent of $F$ and $\mathcal U$;
+\item[\textup{(ii)}] if $\mathcal U\subset\{Z<p\le y:\ p\nmid N\}$ and $0\le F\le L^C$ is a function of $(u_{\mathcal U},(N-u)_{\mathcal U})$,
+then
+\[
+\sum_u\Phi\Bigl(\frac uN\Bigr)\Xi_k(u)\tau_j(N-u)\one_{P^-(N-u)>Z}F\ll C_k(N)NL^{k+j-2}V(Z)^j\,\mathbb E_{\mu_{k,j}}F+NL^{C'}e^{-cL^{1/10}};
+\]
+\item[\textup{(iii)}] for fixed $\gamma>0$ and $j\ge1$, if $b_1,\dots,b_j$ are supported on $Z$-rough $m_i\asymp H_i$ with
+$H_i\ge N^\gamma/2$, $\prod_iH_i\asymp N$ and $|b_i|\le(\gamma LV(Z))^{-1}$, then on a fixed interior product support
+$\sum\Xi_k(N-m_1\cdots m_j)\prod_i|b_i(m_i)|\ll C_k(N)NL^{k-j-1}$;
+\item[\textup{(iv)}] for fixed $0<\eta_1<1/4$ and $\epsilon>0$, $\sum_{t<N,\ \min(t,N-t)\le\eta_1N}\Lambda(t)\tau_k(N-t)\ll_kC_k(N)\eta_1
+NL^{k-1}+N^{1/2+\epsilon}$, with a constant independent of $\eta_1$ (the threshold for $N$ may depend on $\eta_1$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The argument is that of \cite[Lemmas~5.1--5.3]{HLWW}, with the shift replaced by the reflection and the local factors of
+Lemma~\ref{lem:A-local}. Discard oversized smooth records by Lemma~\ref{lem:A-moments}(i) and rough non-units of $N$ by
+\eqref{eq:A-D24}. In (ii) fix the records
+$r_1=u_{\mathcal U}$ and $r_2=(N-u)_{\mathcal U}$, both $\le E$; they are coprime (a common prime would divide $N$), and $u$ lies in one
+class modulo $r_1r_2$. The residual linear forms, one of negative slope, have resultant $\pm N$ and height $N^{1+o(1)}$, and are primitive
+because $(r_1r_2,N)=1$. In Henriot's corrected exact-valuation density \cite[(0$\cdot$1)--(0$\cdot$2)]{Henriot} the local factor is
+$I_p+\rho(p)/p$, with $I_p$ the exact local integral and $\rho(p)$ the number of roots modulo $p$; since $I_p\ge1-\rho(p)/p$,
+$(1-\rho(p)/p)(I_p+\rho(p)/p)\le I_p$ for $p>2$, and $p=2$ costs at most a factor $3$. At $p\in\mathcal U$ this gives the masses of
+$\mu_{k,j}$; other $p\nmid N$ give $L^{k+j-2}V(Z)^j$ up to constants; at $p\mid N$, $p\le Z$, roughness forces $u$ to be a unit, a
+factor $(1-1/p)^{k-1}(1+O(p^{-2}))$ relative to the generic one; primes dividing $N$ above $Z$ have reciprocal mass $O(L/Z)$. This
+extracts $C_k(N)$, with no factor involving $\tau(N)$. For
+$D_k$ use \eqref{eq:A-D22} and the same positive calculation (the density-model part of \cite[Lemma~5.3]{HLWW}). The argument sums
+positively against any $F\ge0$. For (i) dominate the prime condition by an upper-bound sieve to a fixed power of the scale: the local
+density is $J_{k,p}(N)$ and the sieve gives $L^{-1}$. For (iii) fix $m_2,\dots,m_j$, put $a=\prod_{i\ge2}m_i$ and apply the theorem to
+$m$ and $N-am$: the inner sum is $\ll C_k(N)H_1V(Z)L^{k-1}$, and each other variable supplies $H_iV(Z)$. For (iv) bound the variable
+below $N^{1/2}$ pointwise, and on dyadic $[R',2R']$, $R'\ge N^{1/2}$, the two-form bound gives $\ll C_k(N)R'L^{k-1}$.
+\end{proof}
+
+\begin{lemma}[Small moduli and the sifted model]\label{lem:A-small}
+Let $c_0=1/(2(k+2))$.
+\textup{(i)} For every function $\mathfrak h$ of $u_S$ with $|\mathfrak h|\le L^C$ and every $A$,
+\begin{equation}\label{eq:A-D51}
+\sum_{r\le N^{c_0}}\Bigl|\sum_{u:\ r\mid N-u}\Phi\Bigl(\frac uN\Bigr)\mathfrak h(u_S)\xi_k(u)\Bigr|\ll_{A,k,C,\Phi}NL^{-A}.
+\end{equation}
+\textup{(ii)} Let $s$ be a large even integer, $\gamma=c_0/(8s+8)$ and $z=N^\gamma$; fix a mark system \eqref{eq:A-banks} and
+$\varpi$, and let $m_W=\mathbb E_{\mu^*_{N,k}}W_\varpi$, which lies between positive constants depending only on $K$, $k$ and $\varpi$,
+uniformly in $N$. For every real $\Phi\in C_c^\infty((0,1))$,
+\begin{equation}\label{eq:A-D52}
+\limsup_{N\to\infty,\ 2\mid N}\frac{|\sum_u\Phi(u/N)\xi_k(u)W_\varpi(u)\one_{P^-(N-u)>z}|}{C_k(N)NL^{k-2}m_W}\ll_{k,\Phi}\frac{e^{-s}}\gamma,
+\end{equation}
+with an implied constant depending only on $k$ and $\Phi$: not on $s$, $\gamma$, $K$, the mark system or its exponents, or $N$.
+\end{lemma}
+
+\begin{proof}
+(i) is the reflected form of \cite[Lemma~3.1]{HLWW}, from the divisor-progression estimate \cite[(3.2)]{HLWW}. Restrict to $a=u_S\le E$,
+put $g=(a,r)$, which must divide $N$, and $q=r/g$; the rough part of $u=av$ lies in the class $v\equiv(N/g)(a/g)^{-1}\pmod q$. A class
+not reduced at some $p\le y$ contains no rough $v$; one not reduced at some $p>y$ forces $p\mid N$ and $p\mid u$, and is deleted with
+Lemma~\ref{lem:A-moments}, multiplicity $\tau(N-u)$ included. In reduced classes the two principal terms agree up to the large-prime
+Euler factors of \cite[(3.3)--(3.4)]{HLWW}: for $G_{j,q}(s)=\prod_{p\mid q,\,p>y}(1-p^{-s})^j$ the needed derivatives of $G_{k,q}-1$ at
+$1$ and $G_{1,q}(1)-1$ are $O_k(e^{-L^{2/5}}L^{C_k})$ for $q\le N^{c_0}$, and $\sum_{q\le N^{c_0}}1/\varphi(q)\ll L$. The contour errors
+$O(Y_0^{1/2}q^{k/2})$ of \cite[(3.2)]{HLWW}, at summation length $Y_0\le N$, sum to $N^{1/2+(k/2+1)c_0+o(1)}=N^{3/4+o(1)}$, and the multiplicity of $g$, at most $\tau(a)$, costs $L^{O_k(1)}$;
+this replaces every bound depending on the divisors of $h$ in \cite{HLWW}.
+
+(ii) For the additional sieve insertion of \cite[Lemma~3.2]{HLWW} use
+$\sum_{a\ S\text{-smooth}}\tau_k(a)(a,d)/a\le V_y^{-k}(k+1)^{\omega(d)}$ for squarefree $d$ supported on $S$; the positive Bonferroni
+remainder at degree $\lceil C_A\log L\rceil$ saves any power of $L$, with no condition on $(d,N)$; restrict the rough-supported
+coefficients to $r\le N^{c_0/2}$; as a Bonferroni divisor satisfies $d\le y^{\lceil C_A\log L\rceil+1}=N^{o(1)}$, $rd<N^{c_0}$ and
+\eqref{eq:A-D51} applies; the block sieve uses only $r\le z^{4s+2}$, and
+$(4s+2)\gamma<c_0/2$. The CRT calculation of \cite[Lemma~3.3]{HLWW} now has the factors $J_{k,p}(N)$ and a main term with $C_k(N)$. Then
+\cite[Lemma~2.6]{PD} (that is, \cite[Lemma~2.9]{WDG}) gives \eqref{eq:A-D52} for $\Phi\ge0$, the reflected form of
+\cite[Proposition~3.4]{HLWW}. The term $e^{-s}/\gamma$ arises only from $\sum_r(\lambda^+_r-\lambda^-_r)/r\ll e^{-s}V(z)/V_y$, with an
+absolute constant (\cite[Lemma~2.6]{PD} with $g(p)=1/p$ on $y<p\le z$, $p\nmid N$), from $V(z)\asymp1/(\gamma L)$, and from the main term
+$(N/r)\int\Phi\cdot B_km_W\prod_{p\le y}J_{k,p}(N)=(N/r)\int\Phi\cdot C_k(N)(1+O_k(L/y))L^{k-1}V_ym_W$, in which $C_k(N)$ and $m_W$
+cancel against the normalisation. All other terms are $o(C_k(N)NL^{k-2}m_W)$ as $N\to\infty$ with $s$, $K$ and the marks fixed, since
+$m_W\ge c_{K,k}>0$ and $C_k(N)\gg(\log\log N)^{-(k-1)}$; \cite{HLWW} state the same independence for \cite[(3.10)]{HLWW}. A real $\Phi$
+is $(\Phi+\|\Phi\|_\infty\Phi_0)-\|\Phi\|_\infty\Phi_0$ with $\Phi_0\ge0$ smooth in $(0,1)$ and $\ge1$ on $\operatorname{supp}\Phi$.
+\end{proof}
+
+\subsection{Arithmetic tools under the zero-free half-plane}\label{ssec:A-arith}
+
+This subsection is the only place where $\QRH(7/8)$ is used. We also use the local formulas
+\cite[Proposition~19, Exercise~45(ii), (46)]{TaoNotes} (Appendix~\ref{app:contracts}): for fixed $C,\epsilon>0$, uniformly in $q$, in
+non-principal $\chi\bmod q$ and in $\epsilon\le\sigma\le C$, $-L'/L(s,\chi)=-\sum_{|s-\rho|\le\epsilon/2}(s-\rho)^{-1}+O(\log(q(2+|t|)))$;
+the same for $\zeta$ with the extra term $1/(s-1)$; and $L(s,\chi)=\zeta(s)\prod_{p\mid q}(1-p^{-s})$ for principal $\chi$.
+
+\begin{lemma}[Bank primes at polynomial conductor]\label{lem:A-short}
+Assume $\QRH(7/8)$ and fix $a,B,D>0$. Uniformly for $e^{L^a}\le P\le N^B$, characters $\chi$ modulo $q\le N^B$, $|t|\le N^D$ and smooth
+$w$ supported in $[1/2,3]$ with logarithmic derivatives bounded by fixed powers of $L$,
+\begin{equation}\label{eq:A-A1}
+\frac1P\sum_p\chi(p)w\Bigl(\frac pP\Bigr)p^{it}=\one_{\chi\text{ principal}}P^{it}\int_0^\infty\frac{w(u)u^{it}}{\log(Pu)}\,du+O\bigl(P^{-1/16}
+L^{C_w}\bigr).
+\end{equation}
+For non-principal characters the harmonic prime sums over a bank $\{e^{L^a}<p\le e^{2L^a}:\ p\nmid N\}$ at polylogarithmic heights are
+smaller than every power of $L$.
+\end{lemma}
+
+\begin{proof}
+This is the contour proof of \cite[Lemma~5.1]{Walsh} with its conductor range enlarged. Under $\QRH(7/8)$ no zero lies within $1/32$ of
+a point with $\sigma\ge15/16$, so the local formulas with $\epsilon=1/16$, $C=2$ have empty zero sums, and principal Euler factors add
+$O(\log q)$:
+\begin{equation}\label{eq:A-A2}
+-\frac{L'}L(\sigma+iv,\chi)-\frac{\one_{\chi\text{ principal}}}{\sigma+iv-1}\ll\log\bigl(q(|v|+3)\bigr),\qquad\frac{15}{16}\le\sigma\le2.
+\end{equation}
+With $f_P(u)=w(u)/\log(Pu)$,
+\[
+\frac1P\sum_n\Lambda(n)\chi(n)n^{it}f_P\Bigl(\frac nP\Bigr)=\frac1{2\pi i}\int_{(2)}-\frac{L'}L(s,\chi)P^{s-1+it}\widehat{f_P}(s+it)\,ds.
+\]
+Shift to $\Re s=15/16$; the only residue is the main term. With $z=\Im s+t$ the new integral is
+$\ll P^{-1/16}L^C\int_{\mathbb R}(1+\log(q(|z-t|+3)))(1+|z|)^{-2}\,dz\ll P^{-1/16}L^{C'}$, as $\log q+\log(|t|+3)=O(L)$. Prime powers cost
+$O(P^{-1/2}L^{C'})$, and imprimitive moduli $O(L^C\log q/P)$. For sharp bank endpoints smooth in strips of relative width $L^{-B_1}$, of
+total normalised mass $O(L^{a-B_1}+L^a/P_{\min})$ (counting integers), insert $1/p$ by partial summation and choose $B_1$ after the
+saving; deleting the primes dividing $N$ costs $O(L/P_{\min})$. Below, these strip estimates are applied after the character mean
+squares, without a factor for the number of characters.
+\end{proof}
+
+\begin{lemma}[Character normalisation]\label{lem:A-norm}
+Let $q=q_0q_1$, every prime factor of $q_0$ dividing $N$ and $(q_1,N)=1$, and $Q=Nq_0$.
+\textup{(i)} For units $X_1,X_2$ modulo $N$ and every integer $a_0$, with $b_\chi(z)=\sum_{j\bmod q_0}\overline{\chi(1+Nj)}\,e(a_0jz/q_0)$,
+\begin{equation}\label{eq:A-coset}
+\one_{N\mid X_1-X_2}\,e\Bigl(\frac{a_0(X_1-X_2)}Q\Bigr)=\frac1{\varphi(Q)}\sum_{\chi\bmod Q}\chi(X_1)\overline{\chi(X_2)}\,b_\chi(X_2);
+\end{equation}
+$b_\chi$ has a character expansion modulo $q_0$ with at most $\varphi(q_0)$ coefficients, each at most $q_0$.
+\textup{(ii)} For $(c_n)$ supported on an interval of length $O(T)$ and every real $t$,
+\begin{equation}\label{eq:A-ortho}
+\sum_{\chi\bmod Q}\Bigl|\sum_nc_n\chi(n)n^{it}\Bigr|^2\ll\bigl(\varphi(Q)+T\bigr)\sum_n|c_n|^2.
+\end{equation}
+\textup{(iii)} Hence, if $\sum_{n\asymp T}|c_n|^2\le TL^C$, then
+\begin{equation}\label{eq:A-energy}
+\sum_{\chi\bmod Q}\Bigl|\frac1T\sum_{n\asymp T}c_n\chi(n)n^{it}\Bigr|^2\ll L^C\Bigl(1+\frac{\varphi(Q)}T\Bigr),
+\end{equation}
+and if moreover $T=X\asymp N$ and $q_0\le L^B$,
+\begin{equation}\label{eq:A-energyN}
+\frac X{\varphi(Q)}\sum_{\chi\bmod Q}\Bigl|\frac1X\sum_{n\asymp X}c_n\chi(n)n^{it}\Bigr|^2\ll L^C\Bigl(1+\frac X{\varphi(Q)}\Bigr)\ll L^{C+1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+(i) $X_1/X_2$ lies in the kernel of reduction from units modulo $Q$ to units modulo $N$ exactly when it is $1+Nj$ for a unique
+$j\bmod q_0$, and then $X_1-X_2\equiv NjX_2\pmod Q$; apply orthogonality. (ii) The left side is $\varphi(Q)$ times the sum over reduced
+classes of the squared class sums, each class has $O(1+T/Q)$ elements, and $\varphi(Q)\le Q$; this holds at each height separately.
+(iii) uses $\varphi(Nq_0)=q_0\varphi(N)$ and $N/\varphi(N)\ll\log\log3N$.
+\end{proof}
+
+\begin{lemma}[Primes minus the rough model]\label{lem:A-pmr}
+Assume $\QRH(7/8)$. Let $N^\delta\le M\le N^{1-\delta}$, $I\subset[M,2M]$ an interval, $|u|\le L^B$ and $\psi$ a character modulo
+$q\le L^B$. Then, also with $\one_{(m,N)=1}$ inserted,
+\begin{equation}\label{eq:A-A7}
+\sum_{m\in I}\psi(m)m^{iu}\Bigl(\one_{m\text{ prime}}-\frac{\one_{P^-(m)>Z}}{V(Z)\log m}\Bigr)\ll_{A,B,\delta}ML^{-A}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the primes use Lemma~\ref{lem:A-short} after smoothing the endpoints in strips of relative width $L^{-B_1}$: the main term is
+$\one_{\psi\text{ principal}}\int_It^{iu}/\log t\,dt$. For the rough part use Bonferroni truncations to products of at most $r$ primes
+$\le Z$, $r$ a large fixed multiple of $\log L$: in a reduced class modulo $q$ the count for $d$ coprime to $q$ is $|I|/(qd)+O(1)$, the
+main term is $|I|V(Z)/\varphi(q)$, and the omitted degree has mass $\le M(\sum_{p\le Z}1/p)^{r+1}/(r+1)!+Z^{r+1}q\ll ML^{-D}$. Summing over
+classes gives $0$ for non-principal $\psi$ and $V(Z)|I|$ otherwise; partial summation costs $L^{O(B)}$, and the principal terms cancel.
+The unit restriction removes $O(ML/Z+L)$ rough integers and $O(L)$ primes.
+\end{proof}
+
+\subsection{The reflected prime-versus-rough estimate}\label{ssec:A-G1}
+
+\begin{proposition}\label{prop:A-G1}
+Assume $\QRH(7/8)$ and the inputs from \cite{PD}. Let $N$ be even. Fix $\delta,C,A>0$ and $0<\varpi<1$. Let $M,R\ge N^\delta$ with
+$X=MR\asymp N$, take the banks \eqref{eq:A-banks}, let $|F|\le1$ be invariant under all bank primes, let $\beta_n$ be supported on
+$Z$-rough $n\in[R,2R]$ with $|\beta_n|\le L^C$, and let $\alpha_m=\one_I(m)m^{it}(\one_{m\text{ prime}}-\one_{P^-(m)>Z}/(V(Z)\log m))$
+with $I\subset[M,2M]$ an interval and $|t|\le L^C$. If $K$ is large enough in terms of $\delta,C,A,\varpi$, independently of the
+exponents $a_i$ and of $N$, then
+\begin{equation}\label{eq:A-G1}
+\sum_{m,n}\alpha_m\beta_nF(N-mn)W_\varpi(N-mn)\ll_{A,C,\delta,\varpi}XL^{-A},
+\end{equation}
+where $F(N-mn)W_\varpi(N-mn)$ is $0$ when $mn\ge N$; the threshold may depend on the $a_i$. The same holds after inserting a fixed
+smooth product cutoff supported on an interior subset of $\{0<mn<N\}$.
+\end{proposition}
+
+This is the reflected form of \cite[Theorem~3.1]{PD}, whose argument is $mn-1$, and not a consequence of it. Odd $N$ is treated in
+\S\ref{ssec:A-odd}.
+
+\emph{The bands.} By \eqref{eq:A-D24}, rough non-units of $N$ may be deleted first, so all coefficient variables are units modulo $N$.
+Deleting the primes dividing $N$ from the bands of \cite[(3.2)]{PD} changes nothing in \cite[\S\S3--4]{PD}: every use of the bands there
+is of one of four kinds, all inherited by subsets. They are disjointness; the window $\mathfrak B_i\subset[e^{L^{a_i}},e^{2L^{a_i}}]$,
+which gives $|\mathfrak B_i|\le e^{2L^{a_i}}$, atoms $\ll e^{-L^{0.1}}$, $\sum_pp^{-2}\ll e^{-L^{0.1}}$ and $p_{\min}\ge e^{L^{0.1}}$, and
+makes every bank prime odd and below $Z$; two-sided bounds on the $V_i$; and normalisation identities exact for any finite sets of
+primes, namely \cite[(3.14), (3.15), (4.3)--(4.4), (4.56), (4.58)]{PD} and the list sum proving \cite[(3.18)]{PD}. The one use of interval
+structure in \S\S3--4, $V_i=\log2+o(1)$ by partial summation, is replaced by \eqref{eq:A-D23}; afterwards \S\S3--4 use only that the $V_i$
+are bounded above and below, and interval structure next enters \cite[\S5]{PD}, which Proposition~\ref{prop:A-maj} replaces. The deletion
+is needed, not just tolerated, in three places handled below: the first row of $\widetilde g$ is non-zero modulo each mark prime, the
+map $g\mapsto\widetilde g$ is bijective modulo $S_0$, and $(\ell,N)=1$ in the pad stripping.
+
+\emph{Marks and the signed square.} Expand $W_\varpi$ by selecting one prime from each bank; let $a$ be their product and $N-mn=ah$.
+Then $F(N-mn)=F(h)$, and replacing $\varpi^{\omega(N-mn)-K}$ by $\varpi^{\omega(h)}$ is exact unless the square of a selected prime
+divides $N-mn$, as in \cite[(3.6)]{PD}. For fixed $m$ and a bank prime $p$, $p\nmid m$ ($m$ is prime or $Z$-rough and $p<Z$), so
+$mn\equiv N\pmod{p^2}$ fixes one class of $n$, with $O(R/p^2)$ solutions; as $\sum_i\sum_{p\in\mathfrak B_i}p^{-2}\ll_Ke^{-L^{0.1}}$
+these terms cost $O_A(XL^{-A})$, whatever the factorisation of $N$. Keep the full box of $(m,n)$ and extend $h\mapsto F(h)\varpi^{\omega(h)}$
+by zero to $h\le0$. With a fixed bump $\eta$ on $[1,4]$ as in \cite[(3.8)]{PD}, Cauchy's inequality over $h$ bounds the square of each
+dyadic marked sum by $O(X/Y)$ times
+\[
+\QsA:=\Bigl(\prod_iV_i\Bigr)^{-2}\sum_{h\in\mathbb Z\smallsetminus\{0\}}\Bigl|\sum_a\eta\Bigl(\frac aY\Bigr)\sum_{mn=N-ah}\alpha_m\beta_n\Bigr|^2,
+\]
+$a$ running over products of one prime from each $\mathfrak B_i$. This square's expansion over all $h\ne0$ is an identity; the support
+condition $mn<N$ is dropped only through the Cauchy inequality.
+
+\begin{lemma}[Root count]\label{lem:A-root}
+Let $N$ be even, $U_1,U_2\ge N^\delta$, and $U_1U_2/N=N^{o(1)}$, bounded below by a fixed positive constant. Let $S_0$ be odd and
+squarefree, $(S_0,N)=1$, $\log S_0\le CL^{0.98}$. For coprime odd $(u,v)\in[U_1,16U_1]\times[U_2,2U_2]$ write uniquely
+\[
+g=\begin{pmatrix}u&c\\ v&d\end{pmatrix},\quad ud-vc=1,\quad0\le c<u,\qquad\mathfrak f=\lfloor-Nc/u\rfloor,\quad\vartheta=\{-Nc/u\}.
+\]
+Uniformly in intervals $I_1\subset[1,16]$, $I_2\subset[1,2]$, $I_3\subset[0,1]$, in $g_0\in\SLtwo(\mathbb Z/2S_0\mathbb Z)$ with odd
+first column modulo $2$, and in $\mathfrak f_*\bmod S_0$, the number of these $(u,v)$ with $g\equiv g_0\pmod{2S_0}$,
+$\mathfrak f\equiv\mathfrak f_*\pmod{S_0}$ and $(u/U_1,v/U_2,\vartheta)\in I_1\times I_2\times I_3$ is
+\begin{equation}\label{eq:A-root}
+\frac{U_1U_2|I_1||I_2||I_3|}{\zeta(2)\,|\SLtwo(\mathbb Z/2S_0\mathbb Z)|\,S_0}+O\bigl(U_1U_2N^{-c_\delta}\bigr)
+\end{equation}
+for some $c_\delta>0$; $C$ affects only the threshold. The two completions modulo $2$ give total density $1/(3\zeta(2))$. The error is
+additive, not relative for small boxes.
+\end{lemma}
+
+\begin{proof}
+\emph{Case $U_1\le U_2$.} Put $q=2S_0$. For fixed $u\equiv u_*\pmod q$, the pairs $(c,v)$ modulo $uq$ with $c\equiv c_*$, $v\equiv v_*
+\pmod q$ and $cv\equiv ud_*-1\pmod{uq}$ number $u\prod_{p\mid u,\,p\nmid q}(1-1/p)$, as in \cite[(3.25)--(3.28)]{PD}. Use the torus
+coordinates $x_1=c/(uq)$, $x_2=v/(uq)$ and $x_3=-2Nc/(uq)=(-Nc/u)/S_0$: the conditions are $x_1\in[0,1/q)$ and
+$x_3\in(\mathfrak f_*+I_3)/S_0\pmod1$, and $x_3$ is a function of $x_1$. Split the range of $v$ into periods of length $uq$, smooth the
+indicators at width $U_1^{-1/1000}$, and cut frequencies at $F_0=U_1^{1/100}$; the tail is $O(U_1^{-1/10})$, and a retained triple
+$(h,b,h')$ has frequency $a=h-2Nh'$ on $c$. If $b\ne0$, \cite[(3.24)]{PD} bounds the complete sums of \cite[(3.28)]{PD} by
+$q^{O(1)}u^{3/4+o(1)}F_0^{1/4}$, since $(a,b,u)\le|b|$, whatever the size of $a$; the total is $O(U_1U_2q^{O(1)}U_1^{-1/5+o(1)})$. If $b=0$
+and $(h,h')\ne(0,0)$, then $a\ne0$ as $N>F_0$; the sums are Ramanujan sums, $\ll q^{O(1)}(a,u)u^{o(1)}$, and summing over $u$ first,
+\begin{equation}\label{eq:A-G12a}
+\sum_{u\asymp U_1}(a,u)=\sum_{d\mid a}\varphi(d)\#\{u\asymp U_1:\ d\mid u\}\ll U_1\tau(|a|)=U_1N^{o(1)},
+\end{equation}
+which gives $O(U_1U_2q^{O(1)}U_1^{-1}F_0^2N^{o(1)})$. This step admits large $(u,N)$ and every fixed $\delta$: no root is discarded. The
+zero mode and the strips give the volume with error $O(U_1U_2q^{O(1)}U_1^{-1/1000+o(1)})$; averaging $\prod_{p\mid u,\,p\nmid q}(1-1/p)$
+over $u\equiv u_*\pmod q$, as at the end of the proof of \cite[Lemma~3.3]{PD}, gives density $\zeta(2)^{-1}\prod_{p\mid q}(1-p^{-2})^{-1}$,
+and $|\SLtwo(\mathbb Z/q\mathbb Z)|=q^3\prod_{p\mid q}(1-p^{-2})$. All powers of $q$ are $N^{o(1)}$, so $c_\delta=\delta/1000-o(1)$ works.
+
+\emph{Case $U_2<U_1$.} Interchange the coordinates, with the determinant sign reversed, as in \cite[Lemma~3.3]{PD}, using
+$-Nc/u=-Nd/v+N/(uv)$. Track the full circle coordinate $(-Nc/u)/S_0\bmod1$, whose interval $(\mathfrak f_*+I_3)/S_0$ encodes both
+$\mathfrak f\bmod S_0$ and $\vartheta$; the translation $N/(uvS_0)$ and its normalised derivatives are bounded as $N/(U_1U_2)=O(1)$. Freeze
+it on rectangles of side $\min(U_1,U_2)^{-\varepsilon_1}$, $\varepsilon_1$ small after $c_\delta$, and enlarge or shrink the torus intervals
+by $O(\min(U_1,U_2)^{-\varepsilon_1})$: a power saving remains.
+\end{proof}
+
+\emph{Line distribution.} Put $\widetilde g=g\operatorname{diag}(1,N)\bigl(\begin{smallmatrix}1&\mathfrak f\\0&1\end{smallmatrix}\bigr)
+=\bigl(\begin{smallmatrix}u&-u\vartheta\\ v&w\end{smallmatrix}\bigr)$, of determinant $N$. For fixed $\mathfrak f\bmod S_0$ this right
+multiplication is a bijection from $\SLtwo(\mathbb Z/S_0\mathbb Z)$ onto the matrices of determinant $N$ modulo $S_0$, as $(N,S_0)=1$; at
+$p\mid S_0$ the first row maps $(u,c)\mapsto(u,u\mathfrak f+Nc)$, a bijection of non-zero rows. So the kernels of the first row at the
+primes of $S_0$ are uniform on $\mathbb P^1(\mathbb F_p)$, independent over these primes and, by Lemma~\ref{lem:A-root}, of the real root
+data, in its additive sense; summing residue conditions costs $S_0^{O(1)}=N^{o(1)}$.
+
+\emph{Class lattices.} Let $\mathbb P^1(\mathbb Z/N\mathbb Z)$ be the orbits of unimodular pairs modulo $N$ under units, and for
+$C=[(a',b')]$ put $\Lambda_C=\{(x,y)\in\mathbb Z^2:\ a'y-b'x\equiv0\pmod N\}$, of index $N$ since $(a',b',N)=1$. A primitive
+$P\in\mathbb Z^2$ lies in exactly one $\Lambda_{[P]}$ (a unimodular vector on its line is a unit multiple) and is primitive there. The
+columns of $\widetilde g$ lie in $\Lambda_{[P]}$ for the root $P=(u,v)$, the second being $\mathfrak fP$ plus $N$ times an integral
+vector; equal indices give $\widetilde g\mathbb Z^2=\Lambda_{[P]}$. These facts do not use the parity of $N$.
+For the classes $C=[(1,\varrho)]$ with $\varrho$ a unit modulo $N$, the lattices $\Lambda_C$, and coordinates relative to a basis
+$g\operatorname{diag}(1,N)U$ of determinant $N$ with $U$ unimodular, also appear in Guo's proof of his reflected theorem
+\cite[\S3]{Guo}.
+
+\emph{The squares.} With $\QsA$ as above define, as in Definition~\ref{def:squares} with $L$ in place of $L_x$ and the marks of this
+subsection,
+\[
+\QmA:=\Bigl(\prod_iV_i\Bigr)^{-2}\sum_{a,b}\eta\Bigl(\frac aY\Bigr)\eta\Bigl(\frac bY\Bigr)\sum_{m,n,r,s}\alpha_m\overline{\alpha_r}
+\beta_n\overline{\beta_s}\,H_N(bmn-ars;a,b),
+\]
+where $H_N(T;a,b)=\one_{N\mid T}\psi_1(T/(NY))\int_{\mathfrak M_1}e(\phi(T/N-b+a))\,d\phi$ (Lemma~\ref{lem:kernel}(i)), $\psi_1=1$ on
+$[-4,4]$ and $\mathfrak M_1=\bigcup_{q\le L^{A_0}}\bigcup_{(a_0,q)=1}\{\phi:\|\phi-a_0/q\|\le2L^{A_0}/Y\}$. Both squares include pairs
+$(a,b)$ sharing a prime; for coprime $a,b$ the equations $mn=N-ah$, $rs=N-bh$ amount to $T:=bmn-ars=N(b-a)$
+(Lemma~\ref{lem:kernel}(ii)).
+
+\begin{proposition}[Reflected determinant comparison]\label{prop:A-det}
+Assume the inputs from \cite{PD}. Let $N$ be even, fix $\delta,C,\varpi$, let $M,R\ge N^\delta$ with $X=MR\asymp N$, and let $\alpha$,
+$\beta$ be supported on $Z$-rough units modulo $N$ in $[M,2M]$ and $[R,2R]$ with $|\alpha_m|,|\beta_n|\le L^C$. For every $A$, if $A_0$
+and then $K$ are large in terms of $A,\delta,C,\varpi$, independently of the $a_i$ and of $N$, then for every $Y\in2^{\mathbb Z}$
+\begin{equation}\label{eq:A-G15}
+\bigl|\QsA-\QmA\bigr|\ll_AXYL^{-A}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We follow \cite[Proposition~4.1]{PD} and record the changes. Its pads are $J=\lfloor L^{0.01}\rfloor$, $\Mpad=J+1$,
+$R_0=\lceil L^{1/2}/2\rceil$, a pad product $D\asymp d_0$ and $H=d_0Y$ \cite[(3.13)]{PD}; put $U_1=HM$, $U_2=R$, with physical endpoints
+$P_0=(Dbm,s)$, $Q_0=(Dar,n)$. As $U_1U_2=HX\asymp HN$ and $H=N^{o(1)}$, Lemma~\ref{lem:A-root} applies.
+
+\emph{State space and dictionary.} For each class $C$ reducing to odd--odd modulo $2$ take the lattice-primitive positions of
+$\Lambda_C\cap([U_1,16U_1]\times[U_2,2U_2])$, with the lists and measure $\prod_iV_i^{-\Mpad}$ of \cite[(3.14)]{PD}, and form the disjoint
+union over $C$; a non-primitive ambient vector may give several states, no parity or odd-prime mask is placed on intermediate positions,
+and only the original ambient-primitive odd roots are averaged at the end. For a root $P_0=(u,v)$, integral $z,z'$ and
+$\tau(z):=z_1-\vartheta z_2$,
+\[
+\det(P_0,\widetilde gz)=Nz_2,\quad\det(\widetilde gz,\widetilde gz')=N\det(z,z'),\quad(\widetilde gz)_1=u\tau(z),\quad(\widetilde gz)_2
+=v\tau(z)+Nz_2/u,
+\]
+so the box becomes the tilted region
+\begin{equation}\label{eq:A-G16}
+s_1\tau(z)\in[1,16],\qquad t_1\tau(z)+\frac N{s_1U_1U_2}z_2\in[1,2],\qquad s_1=\frac u{U_1},\ t_1=\frac v{U_2};
+\end{equation}
+thus $\tau(z)\asymp1$ and $|z_1|+|z_2|=O(H)$. A mark prime $p$ divides the first physical coordinate exactly when $[z]_p$ is the kernel
+line of the first row $(u,-u\vartheta)$, which is non-zero modulo $p$ since $p\nmid N=\det\widetilde g$. Use the row operation of
+\cite[(3.15)]{PD}, the list symmetrisations, the damping and the good-state projection with $\det(P,Q)/N$ in place of the determinant;
+the target is again $\det(z,z')/D=b-a$. The two good tests of \cite[\S3.2]{PD} are applied to the \emph{tested ratio}
+\[
+r(z):=\frac{\tau(w_z)}{\tau(z)}=\frac{(\widetilde gw_z)_1}{(\widetilde gz)_1}\pmod1,\qquad w_z\in\mathbb Z^2,\ \det(z,w_z)=1,
+\]
+well defined because $w_z\mapsto w_z+jz$ adds $j$. At the root $r(e_1)=-\vartheta$, uniform by Lemma~\ref{lem:A-root}; this is what the
+measure bound \cite[Lemma~3.2]{PD} is integrated against. (The ratio of \cite{PD} needs a determinant-one completion, which does not
+exist at an ambient non-primitive lattice position.) Each part of the moment proof then uses pointwise estimates of \cite{PD} after the
+dictionary, not the fixed-shift proposition at a moving shift:
+\begin{itemize}
+\item \cite[Lemma~3.4]{PD} and \cite[(3.30)--(3.34)]{PD}: Lemma~\ref{lem:A-root} replaces \cite[Lemma~3.3]{PD}. Paths and labels have
+complexity $e^{O_K(L^{0.73})}$, the Bonferroni degree is $L^{0.76}$, $\log S_0=O_K(L^{0.96})$, and there are $(2S_0)^3S_0=e^{o(L)}$ residue
+matrices. The faces of \eqref{eq:A-G16} have transverse derivatives $\asymp1$ ($\tau\asymp1$, $N/(U_1U_2)=O(1/H)$) and other derivatives
+$N^{o(1)}$; the good tests are monotone in $\vartheta$, with derivatives of modulus $1/\tau(z)^2\asymp1$. A grid of side $N^{-c_\delta/8}$
+has $O(N^{3c_\delta/8})$ cubes, so discrepancy and boundary errors save a fixed power $N^{-c}$; and a fixed power $N^{-c}$ is below
+$L^{-AR_0}$ for every fixed $A$, since $R_0\asymp L^{1/2}$.
+\item \cite[\S\S4.1--4.3]{PD}: the equalities use the integral $\det(z,z')=\det(P,Q)/N$, primitive $z$ and independent projective lines
+(``$p\mid D$ implies $\det(z,z')\equiv0\pmod p$, and primitivity implies $[z]_p=[z']_p$''), all unchanged; the tilted indicator is an
+endpoint multiplier at every position; initial and final positions are $e_1$.
+\item \cite[(4.20)--(4.25)]{PD}: a target is $z'=jw_z+lz$ with $|l+j\tau(w_z)/\tau(z)|=O(1)$, and $\tau(z')/\tau(z)\in[1/16,16]$ by the first face; so
+there are $O(1)$ targets at a fixed determinant, $O(Y)$ comparison determinants and comparison multiplier $O(L^{3A_0}/Y)$, and no physical
+displacement or ambient index occurs.
+\item \cite[\S4.5]{PD}: partition by $z_2/\tau(z)$, with the cell identity $z_2'\tau(z)-z_2\tau(z')=\det(z,z')$. The shared-label lattice
+has covolume $D$ and region $|l|\ll Y$, $|h'+l\alpha'|\ll1$, $\alpha'=D\tau(w_z)/\tau(z)$; the first good test gives a box $A'B'\ll Y$ with
+$Y^{0.1}\le A',B'\le Y^{0.9}$; unimodular changes preserve $\det/D$, and \cite[(4.32)]{PD} gives \cite[(4.33)]{PD}. Tilted cutoffs are
+endpoint diagonal multipliers, which \cite{PD} allows after its (4.29).
+\item \cite[\S\S4.6--4.7]{PD}: only the ban, $p_*\nmid D$ and $p_*\ge e^{L^{a_{i_*}}}$ are used; the shared-label lattice is invertible
+modulo $p_*$, a prescribed line has $O(A'B'/p_*+\max(A',B'))$ points, and $N$ does not appear after the dictionary.
+\item \cite[\S4.8]{PD}: the fresh atom bound is $e^{-L^{0.1}}$ up to fixed factors; low-rank terms keep signed contractions and
+high-rank terms one atom saving per independent equality.
+\item \cite[\S4.9]{PD}: \cite[Lemma~3.2]{PD} is integrated over $\vartheta$ at the root, where $r(e_1)=-\vartheta$.
+\end{itemize}
+Consequently
+\begin{equation}\label{eq:A-G17}
+\sum_{P\text{ original roots}}\bigl\langle u_P,(\mathcal A\mathcal A^*)^{R_0}u_P\bigr\rangle\ll U_1U_2L^{-2R_0E_0},
+\end{equation}
+with no factor for the number of classes. To pass to the endpoints use a partial positive trace: in each $\Lambda_C$ partition by
+$P_2/(NP_1)$ into intervals of length $H/U_1^2$. An edge has $|\det(z,z')|\ll H$, so it meets $O(1)$ blocks, and a block holds $O(H)$
+lattice-primitive positions ($\det(P,Q)/N$ takes $O(H)$ values against a lattice-primitive pivot, solutions with one value differ by
+multiples of the pivot, and $O(1)$ fit the box). The matrix of $(\mathcal A\mathcal A^*)^{R_0}$ on the root vectors of a block is positive
+semidefinite, so its norm is at most its trace; spectral H\"older, then H\"older over all pairs (class, block) with exponents $2$,
+$2R_0/(R_0-1)$, $2R_0$, give the analogue of \cite[(3.20)]{PD}, with \cite[(3.18)]{PD} on the union (endpoint vectors live on
+ambient-primitive positions, each in one class) and block cost bounded as $\log H=O_K(L^{0.21})=o(R_0)$. No moments of a compressed
+operator are compared.
+
+The original endpoints on a disjoint-label edge are ambient-primitive: a common prime of $Dbm$ and $s$ exceeds $Z$, divides $T$, is
+coprime to $N$, hence divides the non-zero integer $T/N$ of size $O(Y)<Z$, which is impossible; and $T\ne0$ because $b$ has a prime
+dividing none of $a,r,s$. So the endpoint vectors lie in unique classes and the pairing counts exactly the signed difference. For the
+goodness deletion, pad stripping and collision restoration of \cite[\S4.9]{PD}: uniformly for a bank product $\ell\asymp Y$ with
+$(\ell,N)=1$, $\sum_{h:\,|N-\ell h|\asymp N}\tau(|N-\ell h|)^2\ll(N/Y)L^3$, since $\tau^2\le\tau_4$, deleting a largest factor leaves
+$d\ll N^{3/4}$ of weight $\le4\tau_3(d)$, $(d,\ell)=1$ puts $h$ in one class modulo $d$, and $N^{3/4}L^2$ is absorbed as $Y=N^{o(1)}$. For
+the comparison, $N\mid bk-a\ell'$ with $a,b$ units forces $O(1)$ values of $\ell'$ in its interval of length $O(N)$ per $k$, and
+conversely, and $\sum_{k\asymp N}\tau(k)^2\ll NL^3$. Mark collisions have harmonic mass $e^{-L^{0.1}+O(\log L)}$, and \cite[(4.58)]{PD} is
+unchanged. Sum over the $O_K(L)$ pad dyads and choose $E_0$, then $A_0$, then $K$, as in \cite[Proposition~4.1]{PD}.
+\end{proof}
+
+\begin{proposition}[The reflected major term]\label{prop:A-maj}
+Assume $\QRH(7/8)$. For $\alpha$ as in Proposition~\ref{prop:A-G1}, $\beta$ as in Proposition~\ref{prop:A-det} and every $A$,
+$|\QmA|\ll_AXYL^{-A}$.
+\end{proposition}
+
+\begin{proof}
+Write $\phi=a_0/q+\lambda/Y$ with $q\le L^{A_0}$ and $|\lambda|\le2L^{A_0}$; the arcs are disjoint for large $N$, as reduced fractions with
+denominators $\le L^{A_0}$ are $\ge L^{-2A_0}$ apart while $Y\ge e^{cL^{0.1}}$. Apply \eqref{eq:A-coset} to $X_1=bmn$, $X_2=ars$; on the
+$q_1$-part split the additive phase between $X_1$ and $X_2$ with the inverse of $N$ modulo $q_1$ and expand on unit classes, and expand
+$e(a_0(a-b)/q)$ on the bank variables (all variables are units modulo $Nq$, by roughness and bank deletion). This gives the exact factor
+$1/\varphi(Nq_0)$ and at most $q^{12}$ fixed tuples of small characters, with coefficients bounded by $q_0$ before Cauchy's inequality is
+used. The remaining kernel is smooth in $b/Y,m/M,n/R,a/Y,r/M,s/R$ with log-power derivatives, because $T/(NY)$ has scale $X/N\asymp1$; so
+its Mellin separation has $L^1$ mass $L^C$, tails $L^{-A}$ beyond a polylogarithmic height (bounded with \eqref{eq:A-energyN}), and no
+height comparable to $N$. After Cauchy's inequality it suffices to bound, uniformly at polylogarithmic heights and for fixed small
+twists,
+\begin{equation}\label{eq:A-G19}
+\mathcal E:=\frac X{\varphi(Q)}\sum_{\chi\bmod Q}\bigl|\mathcal B_\chi(t)\mathcal M_\chi(t)\mathcal N_\chi(t)\bigr|^2,\qquad Q=Nq_0,
+\end{equation}
+the factors normalised by $1/Y$, $1/M$, $1/R$, the bank factor including $\prod_iV_i^{-1}$. Without $\mathcal B_\chi$, the product
+$\mathcal M_\chi\mathcal N_\chi$ is $X^{-1}\sum_nc_n\chi(n)n^{it}$ with $|c_n|\le L^C\tau(n)$, $\sum|c_n|^2\ll XL^{C'}$ and $c_n$
+independent of $\chi$, so \eqref{eq:A-energyN} bounds its energy by $L^{C'}$. Mellin-expanding $(b/Y)\eta(b/Y)e(\pm\lambda b/Y)$, one bank
+supplies $V_i^{-1}\sum_{p\in\mathfrak B_i}(\chi\psi_b)(p)p^{iv}/p$ and the others have modulus $\le1$; by Lemma~\ref{lem:A-short},
+$\mathcal B_\chi$ is smaller than every power of $L$ unless $\chi\psi_b$ is principal modulo $Qq_1$. For a fixed twist at most one $\chi$ is
+exceptional; it is induced from a character of conductor dividing $q_0$, so its twist on $m$ has conductor dividing $q\le L^{A_0}$, and
+Lemma~\ref{lem:A-pmr} (with $\one_{(m,N)=1}$, and $\delta/2$, as $M\le X/R\le N^{1-\delta/2}$) gives $\mathcal M_\chi\ll L^{-A'}$; bound
+$\mathcal N_\chi$, $\mathcal B_\chi$ trivially and use $X/\varphi(Q)\ll\log\log N$. Choose $A'$ after the logarithmic costs. The strips of the
+bank sums are treated inside the energy bound, before summing characters, with normalised mass $O(L^{-B_1})$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:A-G1}]
+The square of each dyadic marked sum is $O(X/Y)\QsA$, which is $\ll X^2L^{-A'}$ by Propositions~\ref{prop:A-det} and~\ref{prop:A-maj}.
+Choose $A'$ before $K$ and sum over the polynomially many dyads and Mellin integrals.
+\end{proof}
+
+\emph{The invariant test.} Let $\mathfrak B=\bigcup_i\mathfrak B_i\subset S$ and $A_{\mathfrak B}(u)=\tau_k(u_{\mathfrak B'})
+-\tau_k(u_{S\setminus\mathfrak B})M_k(u_{S'})/V_y$, which is invariant under the bank primes. Off integers divisible by the square of a
+bank prime, $\tau_k(u)=k^{\omega(u)}\tau_k(u_{\mathfrak B'})$ and $\tau_k(u_S)=k^{\omega(u)}\tau_k(u_{S\setminus\mathfrak B})$, so
+\begin{equation}\label{eq:A-invtest}
+\xi_k(u)W_{1/(2k)}(u)=k^KA_{\mathfrak B}(u)W_{1/2}(u).
+\end{equation}
+Truncate to $L^{-B_0}A_{\mathfrak B}\one_{|A_{\mathfrak B}|\le L^{B_0}}$, removing the tail by Lemma~\ref{lem:A-moments}(i); the exponents are
+chosen before $K$, and $k^K$ affects only the threshold. So Proposition~\ref{prop:A-G1} applies with this $F$ and $\varpi=1/2$.
+
+\subsection{The reflected centred invariant correlation}\label{ssec:A-G2}
+
+Take the bank families of \cite[(4.6)]{HLWW}: disjoint small banks in $[e^{L^{0.245}},e^{L^{0.249}}]$ and big banks in
+$[e^{L^{0.34}},e^{L^{0.39}}]$, each of reciprocal mass bounded above and below, $O(\log L)$ in each family. Select at least $c\log L$
+banks from each family ($c>0$ fixed), delete the primes dividing $N$, and write $\mathcal P_g$ for the resulting sets,
+$V_g=\sum_{p\in\mathcal P_g}1/p$, $\omega_g(u)=\#\{p\in\mathcal P_g:p\mid u\}$, and $\mathcal P$ for their union; these primes exceed $Z$. Put
+$A_{\mathcal P}(u)=\tau_k(u_{\mathcal P'})-\tau_k(u_{S\setminus\mathcal P})M_k(u_{S'})/V_y$ and
+$\Omega_{\mathcal P}(u)=\prod_gV_g^{-1}\one_{\omega_g(u)=1}$.
+
+\begin{proposition}\label{prop:A-G2}
+Assume $\QRH(7/8)$ and the inputs from \cite{WDG}, \cite{Walsh} and \cite{HLWW}. Let $\mathfrak h(u)=\mathfrak h(u_{S\setminus\mathcal P})$ with
+$|\mathfrak h|\le L^C$, and let $\mathfrak t(pv)=\mathfrak t(v)$ for $p\in\mathcal P$, $|\mathfrak t(v)|\le L^C\tau_j(v_{\mathcal P'})$, and
+$\mathfrak t(v)=0$ unless $P^-(v)>Z$. For fixed $k,j,c,C,A$ and $\Phi\in C_c^\infty((0,1))$,
+\begin{equation}\label{eq:A-G2}
+\sum_{0<u<N}\Phi(u/N)\,\mathfrak h(u)A_{\mathcal P}(u)\,\mathfrak t(N-u)\,\Omega_{\mathcal P}(u)\Omega_{\mathcal P}(N-u)\ll NL^{-A},
+\end{equation}
+uniformly in $N\ge3$, in the selected subfamilies and in every permitted $\mathfrak h,\mathfrak t$.
+\end{proposition}
+
+The proof works for every $N\ge3$. First impose $(u,N)=(N-u,N)=1$: otherwise a prime $p\mid N$, $p>Z$, divides both endpoints (if
+$p\le Z$ divided $N-u$, then $\mathfrak t(N-u)=0$), and Lemma~\ref{lem:A-moments}, H\"older and translated moments make these terms
+$\ll NL^{-A}$, also with the complete-list weights below, which are pointwise $L^{O(1)}$. Put $\mathfrak a(u)=\mathfrak h(u)A_{\mathcal P}(u)
+\one_{(u,N)=1}$ and $\mathfrak t_0(v)=\mathfrak t(v)\one_{(v,N)=1}$, both invariant under $\mathcal P$. The large-prime part of the unit masks
+is kept through the graph argument and removed only at the principal character in Proposition~\ref{prop:A-char}.
+
+\begin{lemma}[Complete lists on deleted banks]\label{lem:A-lists}
+For each fixed $r$ the complete-list moment bound of \cite[Lemma~2.3]{Walsh}, as used in \cite[(4.9)]{HLWW}, holds on the banks
+$\mathcal P_g$ for the endpoint functions $\mathfrak a$, $\mathfrak t_0$, with a logarithmic exponent independent of the padded list
+length $\Mpad$ (the threshold may depend on $\Mpad$).
+\end{lemma}
+
+\begin{proof}
+Walsh's proof uses, besides \cite[Lemma~2.2]{Walsh} at scale $N/P_0$, only three facts: every list product $P_0$ consists of
+$O_{\Mpad}(\log L)$ primes $\le y$, so $P_0=N^{o(1)}$; for $P_0\mid n$ composed of active primes, $|A_{\mathcal P}(n)|\ll L^{k-1}
+\tau_k(n/P_0)$ and $|\mathfrak t(n)|\le L^C\tau_j(n/P_0)$, for every $\mathcal P\subset S$; and $\sum_{\text{lists}}P_0^{-1}\prod_g
+V_g^{-\Mpad}\le\prod_g(\sum_{p\in\mathcal P_g}1/(V_gp))^{\Mpad}=1$ for any finite non-empty $\mathcal P_g$. The interval shape and the
+bounds $1/2\le V_g\le2$ of \cite[(2.1)]{Walsh} are not used; $\mathfrak h$ and the unit masks cost a fixed power of $L$.
+\end{proof}
+
+\begin{lemma}[Ideal comparisons after deletion]\label{lem:A-ideal}
+The ideal comparison family of \cite[Theorem~4.1]{WDG} exists on the deleted banks, with its coefficient exponents and probe count
+chosen before $\Mpad$; its coefficients keep the separated form of \cite[Lemma~7.1]{Walsh} and use only big-bank labels.
+\end{lemma}
+
+\begin{proof}
+Apply \cite[Theorem~4.1]{WDG} with two extra powers of ideal accuracy to the original selected banks (interval banks, with the fixed
+bounds $1/8,1/4,1/3,2/5$). Let $\mu_g$ be their harmonic law, $\varepsilon_g\ll Le^{-L^{0.245}}$ its mass on primes dividing $N$, and
+$\mu_g'$ its normalised restriction to the other primes. Compress the ideal Hilbert space to tuples of good primes; the identification
+is multiplication by $(\prod_g(1-\varepsilon_g)^{-\Mpad})^{1/2}$, which commutes with permutation averaging. Conditioned on either
+endpoint, one of the $O_m(\log L)$ free auxiliary labels is bad with probability $O_m(\log L\max_g\varepsilon_g)$, and the absolute row
+and column bounds are $L^{C_1}$; by Schur's test, deleting these draws and changing the remaining laws to $\mu_g'$ perturb the norm by
+$O_{\Mpad,m}(L^{C'}e^{-L^{0.245}})$. The raw coefficient is still $1$, the kernels are those built on the original banks, and the expansion of
+\cite[Lemma~7.1]{Walsh} survives restriction, with count and supremum mass $L^{C_1}$, $C_1$ independent of $\Mpad$.
+\end{proof}
+
+\begin{proposition}[Large displacement]\label{prop:A-disp}
+In \cite[Definition~3.3]{WDG} replace the multiplier $k$ by a non-zero integer $h$ coprime to every bank prime, keeping the other
+definitions and the full integer position space. Under the ideal-norm hypothesis of \cite[Theorem~3.5]{WDG}, uniformly in $h$,
+\begin{equation}\label{eq:A-G21}
+\sum_{n\in I}\bigl\langle u_n,(\mathcal A\mathcal A^*)^{R_D}u_n\bigr\rangle\ll|I|L^{-2R_DE},\qquad R_D=\lceil L^{0.52}\rceil,\ I=[X,2X),\
+N^{\gamma_1}\le X\le N^{1/\gamma_1}.
+\end{equation}
+If the maximal displacement is $|h|D_{\max}$ with $\log D_{\max}=o(R_D)$, then for mark-independent $f$ on $[X,2X)$ and $g$ with
+$\|f\|_2,\|g\|_2\le X^{1/2}L^{C_3}$ and $\|f\|_r^r\ll XL^{C_r}$ for a fixed $r>2$, uniformly in $h$,
+\begin{equation}\label{eq:A-G22}
+|\langle f,\mathcal Ag\rangle|\ll XL^{-E+2C_3}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\cite[Theorem~3.5]{WDG} is printed for polylogarithmic displacement; every use of the displacement in its proof survives. (1)
+\cite[Lemma~3.4]{WDG}: the absolute bounds use no property of positions beyond divisibility and translation. (2) \cite[Lemma~3.6]{WDG}: a
+path fixes offsets with $h_{i+1}-h_i=\pm hD_i$, whose sizes never enter; active congruences are incompatible or fix a class modulo
+$Q_{\mathrm{act}}$ with $\log Q_{\mathrm{act}}=O_{\Mpad}(R_DL^{d}\log L)=o(L)$, $d<0.47$; each CRT counting error is $O(1)$ for any
+residue, and the relative error $e^{-\gamma_1L+o(L)}$ is absorbed by the path mass $L^{O(R_D)}$; the return condition is the exact Fourier
+identity for $\sum\pm hD_i=0$. (3) \cite[\S3.3, (3.12)--(3.14)]{WDG}: identities for residues; ``every group prime exceeds $|k|$'' serves
+only to infer $p\mid D$ from $p\mid hD$, which $p\nmid h$ supplies, keeping the entry/exit exclusion and the factor $V_g^{-r}/(pb_p)$. (4)
+\cite[\S\S3.4--3.5]{WDG}: residues translate by $\pm hD$, a permutation of the residue spaces; nothing else changes. (5)
+\cite[Lemma~3.9]{WDG}: a promotion requires $r'\pm hD_BD_S\equiv0\pmod p$ with $p\nmid D$, and $h$, $D_B$ and the small-label product are
+units modulo $p$, so each pending particle permits at most one omitted product, as in its (3.31). (6) \cite[Lemma~3.10]{WDG}: Fourier
+transformation turns translation by $\pm hD$ into $e(\pm\Theta D_B)$, and the ideal hypothesis is a supremum over all real $\Theta$. (7)
+\cite[\S3.8]{WDG}: (3.40)--(3.43) involve prime labels, not $h$, and the choices of its (3.37) give \eqref{eq:A-G21}.
+
+For the pairing, \cite[Corollary~3.11]{WDG} uses blocks of size $\max|kD|$; instead, in each residue class modulo $|h|$, partition the
+source positions into blocks of at most $\lceil D_{\max}\rceil$ consecutive positions of the progression. Each block meets $O(1)$
+neighbouring blocks of its class, with bounded overlap over all classes together. For mark-independent $f$ with $\sup|f_n|\le e^{O(\sqrt L)}$,
+spectral H\"older and positivity give for a block $J$
+\[
+|\langle f_J,\mathcal Ag_J\rangle|\le\|g_J\|\,\|f_J\|^{1-1/R_D}\Bigl(\sum_{n\in J}|f_n|^2\sum_{n\in J}\bigl\langle u_n,(\mathcal A
+\mathcal A^*)^{R_D}u_n\bigr\rangle\Bigr)^{1/(2R_D)},
+\]
+where $(\sum_J|f_n|^2)^{1/(2R_D)}\le(D_{\max}e^{O(\sqrt L)})^{1/(2R_D)}=O(1)$; H\"older over blocks with exponents $2$, $2R_D/(R_D-1)$,
+$2R_D$ and \eqref{eq:A-G21} give \eqref{eq:A-G22}, with no factor $|h|$. For unbounded $f$ clip at $e^{\sqrt L}$ as in the proof of
+\cite[Theorem~7.2]{Walsh}, using $\|f_{\mathrm{tail}}\|_2^2\le e^{-(r-2)\sqrt L}\|f\|_r^r$ and the absolute Schur bound, and work with the
+represented, uncompressed operator, extending exact-count endpoint vectors by zero (this keeps norms and mark independence); then
+$\langle f,P_M\mathcal AP_Mg\rangle=\langle f,\mathcal Ag\rangle$, as in \cite[(7.14)]{Walsh}. No higher moments of $P_M\mathcal AP_M$ and
+$\mathcal A$ are compared. At $h=-N$, $\log D_{\max}=O_{\Mpad}(L^{0.39}\log L)=o(R_D)$.
+\end{proof}
+
+\begin{lemma}[Exact comparisons]\label{lem:A-comp}
+For lists of length $t_g$, distinct within each bank, put $W^b_{\boldsymbol t}(u)=\prod_g(V_g^{-t_g}\one_{\omega_g(u)=t_g})
+\sum_{\boldsymbol p\mid u}b(\boldsymbol p)$, and $\Psi(t)=t\Phi(t)$. There are a fixed integer $m$ and finitely many comparison terms with
+\begin{equation}\label{eq:A-G23}
+\Sigma_0+\sum_\nu c_\nu\Sigma_\nu=O(L^{-A}),\qquad\#\{\nu\}+\sum_\nu|c_\nu|\le L^{C_1},
+\end{equation}
+where $\Sigma_0=\sum_u\frac{\Psi(u/N)}u\mathfrak a(u)\mathfrak t_0(N-u)\Omega_{\mathcal P}(u)\Omega_{\mathcal P}(N-u)$ and
+\begin{equation}\label{eq:A-G24}
+\Sigma_\nu=\mathbb E_{\boldsymbol d_1,\boldsymbol d_2}a_\nu(\boldsymbol d_1)b_\nu(\boldsymbol d_2)\sum_w\frac{\Psi(w/(ND_1D_2))}w\,
+\mathfrak a(w)\mathfrak t_0(ND_1D_2-w)W^{u_\nu}_{\boldsymbol t}(w)W^{v_\nu}_{\boldsymbol t}(ND_1D_2-w).
+\end{equation}
+Auxiliary draws use $\mu_g(p)=1/(V_gp)$; each big-bank block has a non-empty auxiliary product $D_i$ with at most $m$ draws per bank, and
+small banks have none; $t_g=1+r_g$, $0\le r_g\le m$, $r_g=0$ on small banks; the coefficients have modulus $\le1$ and $u_\nu,v_\nu$ depend
+only on big-bank lists. All exponents are independent of $\Mpad$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:A-ideal} and Proposition~\ref{prop:A-disp} with $h=-N$ and endpoint weights $\mathfrak a(n)$ and $\mathfrak t_0(-n')$ on
+negative target positions; the $r=2,4$ moments of the pairing are Lemma~\ref{lem:A-lists}, over the positive integers $-n'$ of the size of
+the source dyad, and all positions have size $N^{1+o(1)}$. At $h=-N$ there is a localisation issue absent for fixed $h$: on
+$\Psi(n/(ND))$, $-n'=ND-n$ is positive and comparable to $n$. For each source dyad insert a target cutoff equal to $1$ there, and keep it
+through the Mellin separation of $\Psi(n/(ND))$ (the $D$-phase is the operator's $\zeta$, the $n$-phase is mark-independent); its norm is
+covered by Lemma~\ref{lem:A-lists}. Fix $|\zeta|\le L$ before choosing the ideal family, and bound the omitted tails, by integration by
+parts, against the absolute Schur bound. With $D_R$ the product of the shared labels, the endpoints are $n=D_Rw$ and $n'=D_R(w-ND_1D_2)$;
+invariance removes $D_R$ from both endpoint functions, the harmonic factor gives $1/D_R$, and the normalisation in bank $g$ is exactly
+$V_g^{-\Mpad-t_g}/(D_R)_g=V_g^{-2t_g}\prod_{p\text{ shared in }g}(V_gp)^{-1}$, so the shared draws become independent harmonic laws, and
+\cite[Lemma~7.1]{Walsh} gives the separated coefficients. The exclusions of \cite[(4.10)--(4.11)]{HLWW} remain negligible: $w$ and
+$v=ND_1D_2-w$ are $N^{1+o(1)}$; bad shared choices have mass $L^{O_{\Mpad}(1)}e^{-L^{0.245}}$; for an auxiliary $p\mid D_1D_2$, $p\mid w$ is
+equivalent to $p\mid v$, and H\"older with fourth moments bounds these terms by $L^{C'}p^{-1/2}$; and a retained prime dividing $w$ and $v$
+divides $ND_1D_2$ but not $N$, hence divides $D_1D_2$. This replaces the use of $p>|h|$ in \cite{HLWW}. The list factors cost $\prod_g(t_g!)V_g^{-t_g}=L^{O_m(1)}$.
+\end{proof}
+
+\emph{Fourier reduction.} Restrict $D_i$ to dyads $[H_i,2H_i)$, and put $\Haux=H_1H_2$ and $Y_*=N\Haux$; then $H_i\ge e^{L^{0.34}-O(1)}$
+and $\log\Haux=O_m(L^{0.39}\log L)$. Mellin separation of $w/(ND_1D_2)$ reduces $\Sigma_\nu$ to integrals, of polylogarithmic $L^1$ mass,
+of $Y_*^{-1}\mathbb Ea(D_1)b(D_2)\sum_uf_1(u)f_2(ND_1D_2-u)$, with
+\begin{equation}\label{eq:A-G26}
+f_1(u)=\Upsilon_1(u/Y_*)u^{i\sigma}\mathfrak a(u)W^{b_1}_{\boldsymbol t}(u),\qquad f_2(v)=\Upsilon_2(v/Y_*)\mathfrak t_0(v)W^{b_2}_{\boldsymbol t}(v),
+\end{equation}
+supported on integers $\asymp Y_*$, $\|f_i\|_2^2\ll Y_*L^C$, $\Upsilon_1,\Upsilon_2$ smooth cutoffs, $b_1,b_2$ tuple tests on big-bank lists, and $|\sigma|\le L^D$. With
+$\widehat f(\kappa)=\sum_uf(u)e(\kappa u)$ and $m(\phi)=\mathbb Ea(D_1)b(D_2)e(-\phi D_1D_2)$ the sum is
+$Y_*^{-1}\int\widehat{f_1}\widehat{f_2}(\kappa)m(N\kappa)\,d\kappa$. \cite[Lemma~6.2]{Walsh} applies to the deleted banks (it allows any
+disjoint sets of primes with $V_g\asymp1$, at most $m$ draws per bank, and tuple tests after conditioning): with Dirichlet approximation
+at denominator $\Haux/L^{B_0-1}$ it gives $m(\phi)\ll L^{-A'}$ off $\phi=a/q+\lambda/\Haux$, $q,|\lambda|\le L^{B_0}$, and Parseval bounds
+that part. On these arcs, using all $N$ inverse branches, $N^{-1}\sum_{r\bmod N}\widehat{f_1}\widehat{f_2}((r+\phi)/N)=\sum_{N\mid u+v}
+f_1(u)f_2(v)e(\phi(u+v)/N)$, with prefactor $1/(Y_*\Haux)=N/Y_*^2$. So it suffices to prove, for every $A$,
+\begin{equation}\label{eq:A-G29}
+\sum_{N\mid u+v}f_1(u)f_2(v)\,e\Bigl(\frac{a(u+v)}{Nq}\Bigr)e\Bigl(\frac{\lambda(u+v)}{Y_*}\Bigr)\ll\frac{Y_*^2}NL^{-A};
+\end{equation}
+a bound with $Y_*^2$ in place of $Y_*^2/N$ would not close the argument.
+
+\begin{proposition}[Large-character comparison]\label{prop:A-char}
+Assume $\QRH(7/8)$. Then \eqref{eq:A-G29} holds, uniformly in all the data above.
+\end{proposition}
+
+\begin{proof}
+Absorb $e(\lambda u/Y_*)$, $e(\lambda v/Y_*)$ into the cutoffs, split $q=q_0q_1$ and apply \eqref{eq:A-coset} with $Q=Nq_0$, $X_1=u$,
+$X_2=-v$. Keep $b_\chi(-v)$ on the target side, expanded in small characters modulo $q_0$ with $\chi$-dependent coefficients bounded by
+$q_0$. On the $q_1$-part the phase splits into bounded periodic functions of $u$ and of $v$; the target one is left unexpanded. The
+source need not be a unit modulo $q_1$: with $d=(u,q_1)$, write $u=dz$ and expand on the units modulo $q_1/d$, so the source twist is
+$\chi(u)\psi(u/d)$ with $d\le L^{B_0}$ and $(d,N)=1$. For each of the polylogarithmically many terms put
+$\mathcal F_\chi=Y_*^{-1}\sum_uf_{1,d}(u)\chi(u)\psi(u/d)$ and $\mathcal G_\chi=Y_*^{-1}\sum_vf_{2,*}(v)\overline{\chi(-v)}$, with
+coefficients independent of $\chi$; it is enough to prove
+\begin{equation}\label{eq:A-G211}
+\sum_{\chi\bmod Q}|\mathcal F_\chi\mathcal G_\chi|\ll_AL^{-A},
+\end{equation}
+since \eqref{eq:A-coset} then gives $Y_*^2L^{-A}/\varphi(Q)$ and $N/\varphi(Q)\ll\log\log N$.
+
+Choose one selected small bank $\mathcal P_g$; since $t_g=1$ there and $b_1$ uses only big lists, each $u$ counted in $\mathcal F$ has a
+unique prime divisor $p\in\mathcal P_g$. The $u\asymp Y_*$ with $p^2\mid u$ number $\le Y_*e^{-cL^{0.245}}$ and have $\sum|f_1|^2\ll
+Y_*L^Ce^{-cL^{0.245}}$; this error is handled after the character expansion, by \eqref{eq:A-ortho} with $Q\ll Y_*$ and Cauchy's inequality
+against $\mathcal G$ (not by a bound per character summed over $Q$ characters). Now $u=dpm$, with $m$ free of primes of $\mathcal P_g$; the
+other conditions do not depend on $p$, since $\mathfrak h$ and $A_{\mathcal P}$ are invariant, the other lists are from disjoint banks
+and $p>q_1$, and the unit mask becomes $(m,N)=1$. For $p$ in a dyad $[P,2P]$, $e^{L^{0.245}}/2\le P\le e^{L^{0.249}}$, the scale
+$T=Y_*/(dP)$ has $T/Q=\Haux/(dPq_0)$ larger than every power of $L$, and Mellin separation writes $\mathcal F_\chi$ through integrals of
+logarithmic $L^1$ mass of
+\[
+\frac{\chi(d)}{dV_g}\Bigl(\frac1P\sum_{p\in\mathcal P_g\cap[P,2P]}(\chi\psi)(p)p^{it}w\Bigl(\frac pP\Bigr)\Bigr)\Bigl(\frac1T\sum_{m\asymp T}
+c_m(\chi\psi)(m)m^{is}\Bigr),\qquad\sum|c_m|^2\ll TL^C,
+\]
+with exponents depending on $m,k,j,C$ but not on $\Mpad$. By \eqref{eq:A-energy} the second factor and $\mathcal G_\chi$ have character
+mean squares $\ll L^C$ (as $T,Y_*\gg Q$), so Cauchy's inequality lets the supremum of the prime factor be taken outside, and by
+Lemma~\ref{lem:A-short} it is $\ll L^{-A'}$ whenever $\chi\psi$ is non-principal modulo $Q(q_1/d)$. Strips and Mellin tails are bounded at
+each height by \eqref{eq:A-energy}, with normalised mass $O(L^{-B_1}+1/P)$, before the sum over $\chi$.
+
+Since $(Q,q_1/d)=1$, $\chi\psi$ is principal only if $\chi$ and $\psi$ both are: one exception per stratum, treated by exact centring.
+Remove the part of the unit mask from primes $p\mid N$, $p>y$, at cost $\ll L^Ce^{-cL^{0.4}}$ (H\"older, fourth moments,
+$\sum_{p\mid N,\,p>y}1/p\ll L/y$). What remains depends on $u$ only through the $S$-record $A=u_S$, and for $u=Av$, $(v,S)=1$,
+$A_{\mathcal P}(Av)=\tau_k(A_{S\setminus\mathcal P})\{\tau_k(v)-M_k(v)/V_y\}$, with record coefficient $\ll L^C\tau_k(A)$.
+\cite[Lemma~5.2]{Walsh} with $R=Y_*=N^{1+o(1)}$, $q=1$, $j=K=k$, $b_A=1$ (absolute values in its (5.4); fixed compact interior support,
+log-power derivatives, heights $\le L^D$) gives $|\mathcal F_\chi|\ll L^{C'}e^{-cL^{1/10}}$, and the target is $O(L^C)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:A-G2}]
+By Proposition~\ref{prop:A-char} every comparison in \eqref{eq:A-G24} is smaller than every power of $L$; with accuracy above $C_1$ in
+\eqref{eq:A-G23}, $\Sigma_0\ll L^{-A}$, which is \eqref{eq:A-G2} as $\Psi(u/N)/u=\Phi(u/N)/N$. The parameters are chosen in this order: the
+target graph accuracy from the exponents of Lemma~\ref{lem:A-lists}; the ideal accuracy; the probes $m$ and coefficient exponents; then
+$\Mpad$, large for the rare transfers. The accuracy in Proposition~\ref{prop:A-char} comes after the coefficient exponent. No estimate
+whose exponent grows with $\Mpad$ feeds back into its choice; exponentially small errors may have constants depending on $\Mpad$.
+\end{proof}
+
+\subsection{Proof of Theorem~A for even \texorpdfstring{$N$}{N}}\label{ssec:A-assembly}
+
+We use the finite-convolution and Boolean identities of \cite[\S\S3, 5--6]{HLWW} with Lemma~\ref{lem:A-env}; no other shifted-convolution
+estimate enters. Let $N$ be even, fix $\Phi\ge0$ in $C_c^\infty((0,1))$ and one mark system, and write $W=W_{1/(2k)}$.
+
+\emph{Steps 1--2: sieve, and primes to the rough model.} Fix a large even $s$ and $\gamma=c_0/(8s+8)$. Lemma~\ref{lem:A-small}(ii) controls
+the centred sum over $N^\gamma$-rough integers at the prime scale; the complement is a finite convolution expansion with between $2$
+and $1/\gamma$ prime factors $>N^\gamma$, repeated factors contributing $N^{1-\gamma+o(1)}$. With $a(m)=\one_{P^-(m)>Z}/(V(Z)\log m)$,
+$m>N^\gamma$, telescope one prime coefficient at a time on each dyadic box: each difference is a sum \eqref{eq:A-G1}, with the other
+variables as $\beta$ (truncated to $|\beta|\le L^C$ by Lemma~\ref{lem:A-moments}(i) and H\"older) and the test of \eqref{eq:A-invtest}; apply Proposition~\ref{prop:A-G1} at the box's
+$\delta$ and sum over the polynomially many boxes.
+
+\emph{Step 3: invariance.} With $\mathcal C$ the union of the bank families of \S\ref{ssec:A-G2}, replace $a$ by
+$\widetilde a(m)=\one_{P^-(m)>Z}\one_{m_{\mathcal C'}>N^\gamma}/(V(Z)\log m_{\mathcal C'})$, invariant under $\mathcal C$. Removing
+$m_{\mathcal C}$ changes the logarithm by $O(\sqrt L)$ outside small-record tails, a relative change $O(L^{-1/2})$, controlled by
+Lemma~\ref{lem:A-env}(iii) over $O(L^{j-1})$ product boxes; for $j\ge2$ the threshold crossing confines one logarithmic coordinate to width
+$O(\sqrt L)$, so $O(L^{j-3/2})$ boxes give $O(C_k(N)NL^{k-5/2})$. This is the reflected form of \cite[\S5.2]{HLWW}.
+
+\emph{Step 4: the marked centred estimate.} By Lemma~\ref{lem:A-env}(ii) restrict to pairs in which enough banks contain exactly one prime
+at both endpoints: at $p\nmid N$ the pair law is $\mu_{k,j}$, each bank succeeds with probability bounded below, independently, and
+Chernoff bounds give $O(C_k(N)NL^{k-2-\eta'})$, $\eta'>0$ fixed. Expand by the Boolean identity \cite[(5.18)]{HLWW}, of mass
+$3^{O(\log L)}=L^{O(1)}$. After removing selected squares, with $r$ selected banks and $\mathfrak t(v)=\widetilde a^{*j}(v_{\mathcal P'})$
+(invariant, zero unless $P^-(v)>Z$, $|\mathfrak t(v)|\le(\gamma LV(Z))^{-j}\tau_j(v_{\mathcal P'})$), \cite[(5.19)]{HLWW} gives on the selected
+single-prime records
+\[
+\widetilde a^{*j}(v)=j^r\mathfrak t(v),\qquad\xi_k(u)=k^rA_{\mathcal P}(u),\qquad\prod_gI_g=\Bigl(\prod_gV_g^2\Bigr)\Omega_{\mathcal P}(u)
+\Omega_{\mathcal P}(v);
+\]
+each selected prime may go to any of the $j$ ordered factors, all $j^r$ assignments having the same weight by invariance (a stripped
+convolution, not a claim that the original one is invariant). The scalar $(kj)^r\prod_gV_g^2$ is $L^{O(1)}$; absorb small-record factors
+into $\mathfrak h$ and choose the accuracy of Proposition~\ref{prop:A-G2} after this exponent and the Boolean mass. Restoring the square terms
+by Lemma~\ref{lem:A-moments}(i), H\"older and $\sum_{p\in\mathcal P}p^{-2}\ll e^{-L^{0.245}}$, we get
+\begin{equation}\label{eq:A-F1}
+\limsup_{N\to\infty,\ 2\mid N}\frac{|\sum_{p<N}\Phi((N-p)/N)\xi_k(N-p)W(N-p)|}{C_k(N)NL^{k-2}m_W}\ll_{k,\Phi}\frac{e^{-s}}\gamma
+\end{equation}
+with the constant of \eqref{eq:A-D52}: apart from \eqref{eq:A-D52} the four steps contribute $o(C_k(N)NL^{k-2})$ as $N\to\infty$ with $s$,
+$K$, marks fixed. So the constant does not depend on $s$, $K$ (chosen after $s$), the number of mark systems or the mark exponents.
+
+\emph{Step 5: removing the damping.} Average $W/m_W$ over $b'$ disjoint fixed mark systems. Under the law of Lemma~\ref{lem:A-env}(i) the
+average has mean $1$ and variance $O_{K,k}(1/b')$, uniformly in $N$ and the bank exponents, by the constants of \cite[(2.7)]{HLWW} (bank
+primes do not divide $N$, and at such primes $\mu^*_{N,k}$ coincides with the local law of \cite{HLWW}; deleted primes have negligible mass). Lemma~\ref{lem:A-env}(i)
+with $|\xi_k|\le\Xi_k$ then bounds the difference between the unweighted centred sum and the averaged weighted sums by
+$O_{K,k}(C_k(N)NL^{k-2}b'^{-1/2})+O_A(NL^{-A})$. Let $N\to\infty$ with $s,K,b'$ fixed, then $b'\to\infty$, then $s\to\infty$; as
+$e^{-s}/\gamma\to0$,
+\begin{equation}\label{eq:A-F2}
+\sum_{p<N}\Phi\Bigl(\frac{N-p}N\Bigr)\xi_k(N-p)=o\bigl(C_k(N)NL^{k-2}\bigr)
+\end{equation}
+uniformly over even $N$, for $\Phi\ge0$ and then, by linearity, for every real $\Phi\in C_c^\infty((0,1))$. The choices before the limit in
+$N$ follow \cite[Remark~6.3]{HLWW}: truncation and error exponents precede the number of marks, and the band exponents come last.
+
+\emph{Step 6: $\Lambda$ and the model.} On the interior support $\log p=L+\log(1-v)$, $v=(N-p)/N$; apply \eqref{eq:A-F2} to $\Phi$ and to
+$-\Phi(v)\log(1-v)\ge0$. Prime powers contribute $N^{1/2+\epsilon}L^{O(1)}$. So $\sum_{t<N}\Lambda(t)\Phi((N-t)/N)\xi_k(N-t)=
+o(C_k(N)NL^{k-1})$, and Lemma~\ref{lem:A-model} gives the smoothed form of \eqref{eq:A-T}. Finally take $\Phi\ge0$ equal to $1$ on
+$[2\eta_1,1-2\eta_1]$ and supported in $[\eta_1,1-\eta_1]$, so that $\int_0^1\Phi=1+O(\eta_1)$; by nonnegativity and Lemma~\ref{lem:A-env}(iv), $S_k(N)$ differs from the
+smoothed sum by $O_k(\eta_1C_k(N)NL^{k-1})+N^{1/2+\epsilon}$. Let $N\to\infty$, then $\eta_1\to0$; Lemma~\ref{lem:A-local} absorbs
+$N^{1/2+\epsilon}$. This proves Theorem~A(a).
+
+\subsection{Odd \texorpdfstring{$N$}{N}, and the prime-only form}\label{ssec:A-odd}
+
+\emph{Class lattices and root count.} For odd $N$ take \emph{every} class $C\in\mathbb P^1(\mathbb Z/N\mathbb Z)$ in the state space: a
+class modulo odd $N$ has no reduction modulo $2$, so ``reducing to odd--odd modulo $2$'' is not used. Keep all lattice-primitive
+intermediate positions with the lists and measure of Proposition~\ref{prop:A-det}; only the original roots in the final trace must be
+ambient-primitive and odd--odd, which the rough coefficients and marks ensure; copies of a non-primitive ambient vector in different
+classes are separate states. Lemma~\ref{lem:A-root} holds for odd $N$ with the same main term and error: $q=2S_0$ forces odd--odd roots
+whatever the parity of $N$; the congruences and their number depend on $u$ and $q$ only; the third coordinate is $(-Nc/u)/S_0$ with
+frequency $a=h-2Nh'$; for $b\ne0$, $(a,b,u)\le|b|\le F_0$, and for $b=0$, $(h,h')\ne(0,0)$ we have $a\ne0$ and \eqref{eq:A-G12a}, roots with
+$(u,N)>1$ included; for $U_2<U_1$ the relation $(-Nc/u)/S_0=(-Nd/v)/S_0+N/(uvS_0)\pmod1$ keeps $\mathfrak f\bmod S_0$ and $\vartheta$; the
+two completions modulo $2$ give density $1/(3\zeta(2))$; at $p\mid S_0$, $N$ is a unit, so the line distribution holds; no projective line
+at $2$ is used; and $c_\delta$, decreased if needed, does not depend on the parity of $N$.
+
+\emph{Determinant comparison and major arcs.} Every item in the proof of Proposition~\ref{prop:A-det} applies with its bounds: the path
+modulus has only odd mark primes, $\det/N$ becomes $\det(z,z')$, the endpoint restrictions are the same tilted diagonals, and the
+parity coordinate is a root restriction, not a memory label. So \eqref{eq:A-G17} holds over the odd--odd roots in all classes. A lattice-primitive pivot completes to a lattice basis, so blocks
+have $O(H)$ positions in every class, and endpoint supports lie in unique classes: no class-count factor. The endpoints are ambient-primitive as before; for odd $N$, $\det/N$ is
+even at these odd endpoints and so is the raw target $D(b-a)$, which restricts nothing. Lemma~\ref{lem:kernel}(ii) holds for odd $N$ with the same proof, except that the two quotients are non-zero
+because $m,r>1$ are units modulo $N$, so that $mn\ne N$ and $rs\ne N$. The kernels, the
+signed-square identity and the pad-stripping bound (which needs only $(\ell,N)=1$) are unchanged, so \eqref{eq:A-G15} holds. In
+Proposition~\ref{prop:A-maj}, \eqref{eq:A-coset} and $\varphi(Nq_0)=q_0\varphi(N)$ hold for every $N$; if $q$ is even and $N$ odd, the
+$2$-part of $q$ belongs to $q_1$; all of $m,n,r,s,a,b$ are odd, so the $q_1$ expansion is on units; small characters modulo powers of $2$
+are allowed in Lemmas~\ref{lem:A-short} and~\ref{lem:A-pmr}. So Proposition~\ref{prop:A-G1} holds for odd $N$, with the same dependence
+of $K$, and \eqref{eq:A-invtest} is unchanged. Proposition~\ref{prop:A-G2} was proved for every $N\ge3$.
+
+\emph{Local factors and assembly.} Lemmas~\ref{lem:A-local}, \ref{lem:A-model} and~\ref{lem:A-small} hold for either parity (their
+residue is $N\bmod d$, their unit condition $p\mid N$, their multiplicities bounded in the smooth record), and \eqref{eq:A-D52} holds with
+$\limsup$ over odd $N$. In Lemma~\ref{lem:A-env} check $p=2$: for odd $N$ a rough or odd-prime target $N-u$ forces $u$ even, and
+\[
+\int_{\mathbb Z_2}\tau_k(2^{v_2(u)})\one_{2\nmid N-u}\,du=\frac12\sum_{a\ge1}\binom{k+a-1}a2^{-a}=2^{k-1}-\frac12,
+\]
+which times $2^{2-k}$ is $g_k(2)=2-2^{1-k}$, the generic factor of \eqref{eq:A-C}; for even $N$ the integral is $1/2$ and the factor
+$2^{1-k}$. In a rough pair the second endpoint is odd, so $\tau_j$ contributes $1$ there, and the record banks omit $2$. Henriot's sieve
+product runs over $p>\deg=2$ (\cite[p.~377]{Henriot}: $\prod_{g<p\le x}(1-\rho(p)/p)$, $g$ the degree), so no factor $1-2/2$ arises, and
+the $2$-adic valuation contribution is bounded by the series displayed. So Lemma~\ref{lem:A-env} keeps $C_k(N)$ for odd $N$, with no loss
+depending on $N$. In \S\ref{ssec:A-assembly}, all convolution factors are rough, hence odd, so $N$ minus their product is even, which the
+centred divisor test allows; primes and prime powers based at $2$ contribute $N^{o(1)}L^{O(1)}$; the Boolean probabilities involve only
+odd primes; and Lemma~\ref{lem:A-model} supplies the factor at $2$. The limits are taken in the same order. This proves Theorem~A(b).
+
+\begin{proof}[Proof of Corollary~A.1]
+For either parity remove the prime powers from the smoothed form of \eqref{eq:A-T} (Step~6 of \S\ref{ssec:A-assembly}) and use
+$\log p=L+O_{\eta_1}(1)$ on the interior support; positivity and Lemma~\ref{lem:A-env}(i) bound the conversion error by
+$O_{\eta_1}(C_k(N)NL^{k-3})$. (Equivalently, combine \eqref{eq:A-F2} with the same conversion applied to \eqref{eq:A-D31}.) At the endpoints, $p\le\sqrt N$ costs $N^{1/2+\epsilon}$,
+and for $p>\sqrt N$, $1\le2\log p/L$ and Lemma~\ref{lem:A-env}(iv) give $O_k(\eta_1C_k(N)NL^{k-2})+N^{1/2+\epsilon}$. Let $N\to\infty$,
+then $\eta_1\to0$.
+\end{proof}
+
+

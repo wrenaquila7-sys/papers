@@ -1,0 +1,1371 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Every even integer greater than 2 is a prime plus a product of at most 18 primes}, pdfauthor={Wren Aquila}}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\li}{li}
+
+\title{Every even integer greater than 2 is a prime plus a product of at most 18 primes}
+\author{Wren Aquila}
+\email{wren.aquila7@gmail.com}
+\date{Version 2, 5 December 2026 (version 1: 10 November 2026)}
+
+\begin{document}
+
+\begin{abstract}
+We prove that every even integer $N \ge 4$ can be written as $N = p + \eta$ with $p$ prime and $\eta \ge 2$ a product of at most $18$ primes,
+counted with multiplicity. The best previously stated values we have located are $395$ unconditionally, due to Johnston and Starichkova (revising the $369$ of
+the first two arXiv versions of their paper), and $16$ under the generalised Riemann hypothesis, due to Johnston.
+Assuming that no Dirichlet $L$-function vanishes in the half-plane $\operatorname{Re} s > 7/8$, the same holds with at most $14$ primes, and
+under the generalised Riemann hypothesis for Dirichlet $L$-functions with at most $9$.
+L.~Alp\"oge has announced a proof of the generalised Riemann hypothesis for Dirichlet $L$-functions, formalised in Lean; if it stands,
+the bound $9$ holds unconditionally. After the first version of this paper, a public repository stated the bound $4$ \cite{Visio}, and public
+preprints stated the bound $2$ \cite{LiShen,Yu,Liu}, all with proofs that use the generalised Riemann hypothesis for Dirichlet $L$-functions.
+Our improvement comes from counting rather than bounding: an explicit lower bound
+for the number of primes $p$ with $N - p$ free of small primes is played against explicit Hardy--Ramanujan-type upper bounds for the
+integers with many prime factors, both in the range below the sieve threshold and inside the sieved sets. These upper bounds weight by
+Chebyshev's identity $\log n = \sum_{d \mid n} \Lambda(d)$, use the exact power-series coefficients of a majorant of a finite Euler product and the Mertens
+density of rough primes, and pre-sieve modulo $1155$, so that the integers to be excluded inherit the residue classes of the primes that
+produce them. All numerical steps are certified in interval or ball arithmetic, except some discrete convolutions with nonnegative
+terms, which are evaluated in binary64 under an explicit rounding-error bound and were also recomputed independently in ball arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+In 1948 R\'enyi \cite{Renyi} proved that there is a constant $K$ such that every even integer $N \ge 4$ is the sum of a prime and a number
+with at most $K$ prime factors. For large $N$ Chen \cite{Chen} showed that one may take $K = 2$, but Chen's and R\'enyi's arguments are
+ineffective. An explicit version of Chen's theorem, for $N > \exp(\exp(32.7))$, was obtained by Bordignon, Johnston and Starichkova
+\cite{BJS} (R.~Chen \cite{RQChen} has revised its final numerical argument), and Johnston and Starichkova \cite[Theorem~1.3]{JS} then stated that every even $N \ge 4$ is $p + \eta$ with
+$\Omega(\eta) \le 395$, where $\Omega$ counts prime factors with multiplicity; arXiv versions v1 and v2 of \cite{JS} had stated $369$,
+the value quoted in \cite{HJ}. Under the generalised Riemann hypothesis they obtained $31$, and Johnston's thesis
+\cite{Johnston} improved this to $16$. After version~1 of this paper, a public repository \cite{Visio}, posted on 25--26 November 2026
+and unrefereed, stated that under the generalised Riemann hypothesis for Dirichlet $L$-functions every even $N \ge 4$ is $p + \eta$
+with $p$ prime, $\eta \ge 1$ and $\Omega(\eta) \le 4$. A preprint by Li and Shen \cite{LiShen}, posted on 27 November 2026 and also
+unrefereed, stated that every even $N \ge 4$ is $p + \eta$ with $p$ prime and $\eta$ either a prime or a product of two distinct primes;
+its proof uses the generalised Riemann hypothesis for Dirichlet $L$-functions, which it takes from \cite{Alpoge}. A later preprint
+by the same authors \cite{LiShenB} treats the range $42.83 \le \log N \le 4600$ of that proof with a single choice of sieve weights
+and states the same conclusion, again taking the generalised Riemann hypothesis from \cite{Alpoge}. A preprint by Yu
+\cite{Yu}, posted on 29 November 2026, stated the same, and its proof also takes that hypothesis from \cite{Alpoge}. A preprint by Luo
+and Song \cite{LuoSong}, posted on 30 November 2026, stated under that hypothesis that every even $N \ge 4 \cdot 10^{18}$ is $p + \eta$
+with $p$ prime, $\eta \ge 1$ and $\Omega(\eta) \le 2$. With the verification \cite{OSHP} as a further hypothesis, it stated the same for
+every even $N \ge 4$. A preprint by Liu \cite{Liu}, posted on 1 December 2026, stated under the generalised Riemann hypothesis for Dirichlet $L$-functions that every even $N \ge 4$
+is $p + \eta$ with $p$ prime, $\eta \ge 2$ and $\Omega(\eta) \le 2$. Building on \cite{LiShen}, a preprint by Guo, Li, Luo, Shen and Yan
+\cite{GLLSY}, posted on 2 December 2026, stated that every even $N \ge 4$ is $p + \eta$ with $p$ prime and $\eta$ either a prime or a
+product $rq$ of primes with $r \le q^{2499/2500}$, and its proof also uses that hypothesis.
+
+\begin{theorem}\label{thm:A}
+Every even integer $N \ge 4$ can be written as $N = p + \eta$, where $p$ is prime and $\eta \ge 2$ satisfies $\Omega(\eta) \le 18$.
+\end{theorem}
+
+\begin{theorem}\label{thm:B}
+Assume that no Dirichlet $L$-function has a zero in $\operatorname{Re} s > 7/8$. Then every even integer $N \ge 4$ can be written as
+$N = p + \eta$ with $p$ prime, $\eta \ge 2$ and $\Omega(\eta) \le 14$.
+\end{theorem}
+
+\begin{theorem}\label{cor:GRH}
+Assume the generalised Riemann hypothesis for Dirichlet $L$-functions: every nontrivial zero of every Dirichlet $L$-function,
+$\zeta(s)$ included, has real part $1/2$. Then every even $N \ge 4$ is $p + \eta$ with $p$ prime, $\eta \ge 2$ and $\Omega(\eta) \le 9$.
+\end{theorem}
+
+\subsection*{Where the old bound came from}
+In arXiv v3 of \cite{JS}, the proof of Theorem 1.3 combines a large-range sieve producing at most $39$ prime factors with the
+small-range result of Hathi and Johnston \cite{HJ} ($N = p + \eta$ with $\eta$ squarefree and coprime to $2 \cdot 3 \cdots 13$). At its
+stated threshold $X_2 = \exp(e^{7.9})$, the latter argument gives $395$ by counting consecutive primes starting at $17$. Here we apply
+\cite[Theorem 4.2]{JS} only for $N \ge X_2' = \exp(2736.86)$, where Appendix~\ref{app:js} verifies all its hypotheses. Our counting
+bounds improve both ranges.
+
+\subsection*{The method}
+For $N$ below the sieve threshold we count primes $p \le N - 2$ with $N - p$ coprime to $1155$, using a single modulus of the explicit prime
+number theorem for progressions of Bennett, Martin, O'Bryant and Rechnitzer \cite{BMOR18}. Against this we bound the number of integers
+$n \le N$ coprime to $2310$ with $\Omega(n) > K$, by a Hardy--Ramanujan-type count \cite{HR}: Chebyshev's identity
+$\log n = \sum_{d \mid n} \Lambda(d) = \sum_{p^a \parallel n} a \log p$, combined with a bound for $\theta$ as in Hardy and Wright
+\cite[\S22.18]{HW}, followed by the exact coefficients of $\exp(zS'(X) + C_{11}(z))$, which majorises the finite Euler product
+$\prod_{13 \le p \le N} (1 - z/p)^{-1}$ coefficientwise for $N \le X$, in place of Rankin's trick \cite{Rankin} (Lemmas~\ref{lem:Rstar}
+and~\ref{lem:C3}). For $N \ge e^{1800}$ we apply the weighting to the squarefree part of $n$ only. An integer $n = N - P$ that is to be
+excluded inherits the residue class of $P$ modulo $1155$, so in $n = p n'$ the prime $p$ lies in as many reduced classes as the primes we
+count, and the class factor cancels (Lemma~\ref{lem:C4}).
+
+Above the threshold we count inside the set sifted by Johnston and Starichkova: their lower bound for the number of $p$ with $N - p$ free of
+primes below $N^{1/40}$, with the coefficient re-evaluated in Appendix~\ref{app:js}, is compared with the number of $N^{1/40}$-rough
+integers with many prime factors. The same weighting reduces this to reciprocal sums over rough cofactors. In logarithmic units these are
+bounded by products of the measure $\eps\,\delta_1 + \mathbf 1_{[1,\infty)}(u)\,du/u$, which keeps the Mertens density of the rough primes
+(Lemmas~\ref{lem:Fp} and~\ref{lem:R3}), and the pre-sieve modulo $1155$ lowers the count again (Lemma~\ref{lem:P}).
+Theorem~\ref{thm:B} replaces the sieve above the threshold by the explicit linear sieve of Bordignon, Johnston and Starichkova \cite[Theorem~6]{BJS}, in the form of
+\cite[Theorem~2.1]{Johnston} (proved here for a single density in Appendix~\ref{app:sieve}), with the remainder controlled
+by an explicit form of the prime number theorem for characters under the $7/8$ hypothesis, and uses the same counting inside the sieved set.
+Theorem~\ref{cor:GRH} pre-sieves to larger moduli below $e^{73}$, using a prime number theorem for progressions under GRH
+\cite{BSGRH}, counts inside Johnston's GRH sieve \cite[Proposition~4.18]{Johnston} up to $\exp(7.7 \cdot 10^6)$, and uses the same
+sieve with $N^{1/10}$ in place of $N^{1/11}$ beyond (\S\ref{sec:grhinputs}).
+
+\subsection*{Credits and prior art}
+None of the counting devices is new. Appendix~\ref{app:sieve} uses the Rosser--Iwaniec weights \cite[Theorem~9.3]{Nathanson} with
+random labels in place of the logarithms of the primes, and averages over the labels so that the product hypothesis is needed at $z$
+only. A preprint of Li and Shen \cite[\S3.1]{LiShen} averages Rosser weights over independent random labels of the same form, as do their later preprint \cite[\S2.1]{LiShenB}, the preprint by Liu \cite[\S4.1]{Liu} and the preprint by Guo, Li, Luo, Shen and Yan \cite[proof of Lemma~3.5]{GLLSY}.
+Johnston's thesis \cite[\S6.2, after Question 6.2]{Johnston} already suggests that, for $N \le \exp(73)$ under
+GRH, the few $\eta = N - p$ with exactly $16$ prime factors could be ``carefully excluded'' from the representation function to reach $15$;
+we implement this idea systematically and unconditionally.
+
+The good-count template, a log-weighted representation function fed by \cite{BMOR18}, is that of Hathi and Johnston \cite{HJ}; its
+restriction $(N - p, 1155) = 1$ is their coprimality condition $(n - p, k) = 1$ with $k = 1155$, a pre-sieve. Recent explicit work on sums of
+two almost primes pre-sieves by $3$ (an arXiv preprint \cite{Campbell}) and by $3$ and $5$ (a deposit, not peer reviewed
+\cite{deMorais}); Fan's explicit estimates for rough numbers pre-sieve by $2$, $3$ and $5$ \cite[\S2]{FanRough}. Lemmas~\ref{lem:C4}
+and~\ref{lem:P} pre-sieve the count of the integers to be excluded as well; the analogy is with Chen's switching, but the step here is
+elementary.
+
+The weighting $\log n = \sum_{d \mid n} \Lambda(d)$ is Chebyshev's identity. Landau's count of integers by their number of prime factors
+\cite[vol.~I, \S56]{Landau} brings in $\theta$ through a lemma on sums $\sum_{p \le x} F(p, x)$ and weights each product by its number of
+prime factors: it counts the solutions of $pQ \le x$, with $Q$ squarefree with a fixed number of prime factors, in two ways
+\cite[vol.~I, p.~208]{Landau}. The logarithmic weight, with $\theta$ as the first case of an induction on the number of prime factors, is
+the device of the proof of Landau's theorem in Hardy and Wright \cite[\S22.18]{HW}, which their notes attribute to Wright (1954); the
+lemmas of Hardy and Ramanujan \cite{HR} do not use it: they count each integer with $k \ge 2$ distinct prime factors $k - 1$ times, once
+for each prime factor other than the largest \cite[(2.23), (3.14)]{HR}, and similarly with multiplicity \cite[(4.23)]{HR}. Pollack \cite[eq.~(3)]{Pollack} states a Hardy--Ramanujan inequality for integers composed entirely of primes from a given
+set, rough integers included; it counts $\omega$, and its constants are absolute but not numerical. The power-series identity behind
+Lemma~\ref{lem:Rstar}, its recurrence, and the coefficientwise bound for the exponential of a nonnegative series are in Mathar
+\cite{Mathar} and Lichtman \cite[Proposition~3.1, (3.3) and Lemma~5.4]{Lichtman}; the closest explicit use in sieve work is Fan's
+evaluation of elementary symmetric sums by Newton's identities \cite[\S2]{FanRough}.
+The one-dimensional step of Lemma~\ref{lem:Fp} is the explicit partial-summation lemma quoted from Greaves \cite{Greaves} in
+\cite[Lemma~20]{BJS} and used in \cite[Lemma~52]{BJS}; the split at $N^{1-\delta}$ is the usual Chebyshev split.
+Splitting off the largest prime factor and counting rough cofactors with explicit integrals
+appears in the explicit Chen theorem of \cite[Lemma~52]{BJS} (after Nathanson \cite{Nathanson}); explicit Hardy--Ramanujan inequalities that
+split off the largest prime are in Bayless, Kinlaw and Klyve \cite{BKK}; Ford \cite{FordHR} combines the largest-prime split with Rankin's
+trick for sifted sets; explicit counts of rough products with a fixed number of prime factors are in Loebenberger and N\"usken \cite{LN}.
+Fan \cite[Theorem~1.1]{Fan} gives a weighted Hardy--Ramanujan inequality for sifted sets, including factor counts with multiplicity; its
+constants are not supplied numerically. The idea of counting the distribution of $\omega$ over shifted primes goes back to Erd\H{o}s
+\cite{Erdos35}. What is new here is the specialised explicit form of these bounds and the numerical results. Platt and Trudgian
+\cite[\S5]{PT} note that their results on zeros of quadratic Dirichlet $L$-functions would improve explicit results of this type, including
+those of \cite{JS}.
+
+\subsection*{Related large-range results}
+Recent public drafts give Chen-type results for very large $N$: under the hypothesis of Theorem~\ref{thm:B}, every even
+$N \ge \exp(51046)$ is $p + P_2$, and under GRH every even $N \ge \exp(24274)$ \cite{c249}; under GRH and published inputs of Bordignon and
+Starichkova \cite{BSGRH}, every even $N \ge \exp(\exp(13.375))$ \cite{Hubbard}. They do not bridge to the range of numerical verification, and our
+proofs do not use them. Separately, a recent manuscript \cite{QRH} claims that no Dirichlet $L$-function vanishes in
+$\operatorname{Re} s > 7/8$, and on 20 November 2026 Alp\"oge announced a proof, formalised in Lean, of the generalised Riemann
+hypothesis for Dirichlet $L$-functions \cite{Alpoge}, which implies it. We do not use either claim: Theorems~\ref{thm:B}
+and~\ref{cor:GRH} are stated under their hypotheses. If the second claim holds, the conclusions of both theorems hold unconditionally;
+if only the first holds, that of Theorem~\ref{thm:B} does.
+
+\subsection*{Certification}
+Every inequality whose truth depends on a numerical evaluation was checked in interval or ball arithmetic. The certificates of record
+make one exception: the discrete convolutions that bound the integrals $J_m$ of Lemma~\ref{lem:Fp}, whose terms are nonnegative, are
+evaluated in binary64 under an explicit bound on the rounding error; an independent audit recomputed them in ball arithmetic.
+\S\ref{sec:numerics} says which implementation certifies which step. The scripts, their parameter files and outputs form the supplement.
+
+\subsection*{Changes in version 2}
+Version~1 used the linear sieve \cite[Theorem~6]{BJS}, also in the form of \cite[Theorem~2.1]{Johnston}, with constants from
+\cite[Table~1]{BJS}: in the proof of Theorem~\ref{thm:B}, in (I4$'$) through \cite[proof of Theorem~1.3]{JS}, in (I7) through
+\cite[Proposition~4.18]{Johnston}, and, with an earlier version of the table, in (I8) through \cite[Corollary~1]{BSGRH}.
+R.~Chen \cite{RQChen} found that the recurrence in the proof of \cite[Theorem~6]{BJS} gives constants about $25\%$ larger than that table,
+and revised the final numerical argument for \cite[Theorem~3]{BJS}, from which \cite[Corollary~4]{BJS}, our (I5), follows. The induction in the proof of \cite[Lemma~11]{BJS} also uses
+the product hypothesis at upper endpoints below $z$, which the theorem does not assume (Appendix~\ref{app:sieve}). Version~2 proves the
+sieve bound it needs for a single density, with $27$ in place of both constants (Lemmas~\ref{lem:fixedsieve} and~\ref{lem:shift}). The proof
+of Theorem~\ref{thm:B} and the certificates of (I4$'$) (Appendix~\ref{app:js}, with the constant $114$) keep every parameter and numerical
+allowance of version~1, and (I7) keeps the parameters of \cite[Proposition~4.18]{Johnston} (\S\ref{sec:grhinputs}); (I8) is proved
+directly (\S\ref{sec:grhinputs}); (I5) is taken from \cite[Proposition~2]{RQChen}, for
+$N>\exp(\exp(32.72))$, and the certificates for Theorems~\ref{thm:A} and~\ref{thm:B} are extended to $\log N=e^{32.72}$ to meet it.
+Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{cor:GRH} are unchanged. Version~2 also adds the corollary after the proof of
+Theorem~\ref{cor:GRH}, cites a public repository \cite{Visio} for its bound under GRH and for its independent remark on
+\cite[Lemma~11]{BJS}, cites a later preprint \cite{LiShen} for a stronger statement whose proof uses the same hypothesis and for its
+averaging over random labels, and cites further preprints \cite{LiShenB,Yu,LuoSong,Liu,GLLSY} with related statements.
+The new computations are in \texttt{anc/erratum/}, \texttt{anc/sieve/}
+and \texttt{anc/v2/}.
+\section{Notation and inputs}\label{sec:inputs}
+
+We use $p$ for primes and $q$ for a modulus, except where $q$ is explicitly a prime divisor. All unqualified logarithms are natural,
+and $\log_2 x = (\log x)/(\log 2)$. Further, $\Omega(n)$ and $\omega(n)$ denote the number of prime factors of $n$ with and without multiplicity, $P^+(n)$
+and $P^-(n)$ the largest and smallest prime factor of $n > 1$, $\Lambda$ is von Mangoldt's function, and $L = \log N$. We write
+$\theta(x) = \sum_{p \le x} \log p$, $\theta(x; q, a)$ for the same sum restricted to $p \equiv a \pmod q$,
+$\pi(x; q, a)$ for the number of primes $p \le x$ with $p \equiv a \pmod q$, $\li(x) = \int_0^x dt/\log t$
+(principal value), $B = 0.2614972128\ldots$ for Mertens' constant and $c_\theta := 1 + 1/36260$. For even $N$ let
+\begin{gather*}
+ \cA = \{ N - p : p \le N,\ p \nmid N \},\\
+ U_N = 2 e^{-\gamma} \prod_{p > 2} \Bigl(1 - \frac{1}{(p-1)^2}\Bigr) \prod_{\substack{p > 2\\ p \mid N}} \frac{p - 1}{p - 2}
+ \ \ge\ U_{\rm low} := 2 e^{-\gamma} \cdot 0.6601618158 .
+\end{gather*}
+For $z > 1$ let $S(\cA, z)$ be the number of elements of $\cA$ with no prime factor below $z$. A prime dividing $N$ cannot divide $N - p$ when
+$p \nmid N$, so these elements are $z$-rough. We use the following inputs and derived bounds.
+
+\begin{itemize}
+\item[(I1)] \emph{Goldbach's conjecture holds for all even $4 \le N \le 4 \cdot 10^{18}$} \cite{OSHP}.
+\item[(I2)] \cite[Theorem 1.2 with (1.10)--(1.11)]{BMOR18}: for $3 \le q \le 10^4$, $(a, q) = 1$ and $x \ge 8 \cdot 10^9$,
+ $\bigl| \theta(x; q, a) - x/\varphi(q) \bigr| < x / (840 \log x)$.
+\item[(I3)] Explicit Mertens and Chebyshev bounds of Dusart \cite[Theorem 6.10 and Proposition 5.1]{Dusart}.
+ With the function $d(x) := 1/(10 \log^2 x) + 4/(15 \log^3 x)$ one has
+ \[
+ -d(x) \le \sum_{p \le x} \frac{1}{p} - \log\log x - B \quad (x > 1), \qquad
+ \sum_{p \le x} \frac{1}{p} - \log\log x - B \le d(x) \quad (x \ge 10372),
+ \]
+ and $\theta(x) < c_\theta x$ for $x > 0$.
+ We write $D(\ell) := 1/(10\ell^2) + 4/(15\ell^3)$, so that $d(x) = D(\log x)$.
+\item[(I4)] We use the parameters of \cite[\S4, proof of Theorem~1.3]{JS},
+ $Y_0 = 7.9$, $\alpha_1 = 7$, $\alpha_2 = 2$, $C = 3.98$, $u_0 = 400$, $\delta = 1.3$, $\alpha = 1/4$ and $M = 40$.
+ That proof states $S(\cA, N^{1/40}) > 5\, U_N N/\log^2 N$. Theorem~4.2 there assumes $\log\log x_1(X_2) \ge Y_0$ with
+ $x_1(N) = N/\log^5 N$. Applied with $X_2 = N$, this holds exactly when $\log N - 5\log\log N \ge e^{7.9}$, that is from
+ $\log N = 2736.8551\ldots$ on; the threshold stated with these parameters in the proof of \cite[Theorem 1.3]{JS} (arXiv version v3, 11 April 2025) is
+ $X_2 = \exp(e^{7.9})$, which is smaller; we have not consulted the journal version, which may differ at this point. We apply \cite[Theorem 4.2]{JS} only for $N \ge X_2' := \exp(2736.86)$, where all its
+ hypotheses hold (Appendix~\ref{app:js}), and only through (I4$'$); the coefficient $5$ above is not used. Commented-out lines of the
+ arXiv v3 source record a different admissible tuple, $(Y_0, \alpha_1, \alpha_2, C) = (7.8, 7, 2, 431.57)$, whose sieve output is not
+ evaluated here; no error in \cite[Theorem 1.3]{JS} is asserted.
+\item[(I4$'$)] For every even $N \ge X_2' = \exp(2736.86)$, $S(\cA, N^{1/40}) > c(L)\, U_N N/\log^2 N$, where $c(L) = 9.8036$ for
+ $2736.86 \le L \le 3000$ and $c(L) = 26.218$ for $L \ge 3000$. This is a derived consequence of Johnston--Starichkova,
+ \cite[Theorem 4.2]{JS}, applied separately with $X_2 = N$, using the parameters of (I4) and the corrected definition of $a(X_2)$ with
+ denominator $\log^\delta N$. This definition is the one supported by the proof of \cite{BJS} imported in case (b); the exponent
+ $1 + \delta$ printed in \cite{JS} (arXiv v3), \S2.1, is a misprint. Appendix~\ref{app:js} proves the two coefficients, using interval
+ arithmetic on $2736.86 \le \log N \le 3000$ and decreasing majorants for $\log N \ge 3000$, with the sieve bound of
+ Appendix~\ref{app:sieve}.
+\item[(I5)] Every even $N > \exp(\exp(32.72))$ is the sum of a prime and a squarefree number $\eta > 1$ with at most two prime factors,
+ by \cite[Proposition~2]{RQChen} and the deletion of the unit and prime squares in \cite[proof of Corollary~4]{BJS}.
+ That proposition corrects the bound for $U_N^{-1}$ in the bilinear remainder of \cite[Theorem~51]{BJS} and the argument at which $\eps_2$
+ is evaluated there, replaces $C_1(\eps)$ and $C_2(\eps)$ by $132.6$ and $136.1$ at $\eps = 1.452 \cdot 10^{-7}$, and uses the other lemmas
+ of \cite{BJS} as printed. The sieve inequalities with these constants follow from Lemmas~\ref{lem:fixedsieve} and~\ref{lem:shift},
+ since $27 < 132.6$: each application of \cite[Theorem~6]{BJS} there has $g_n(p) = 1/(p-1)$ for all $n$, with every sifting prime below
+ $10^9$ in $\mathcal Q$, and \cite[Lemma~18]{BJS} gives the product hypothesis. For even $N>X_2=\exp(\exp(32.72))$ we take $X_3=X_2^{1/8}$ and $\delta=1.4767$.
+ We charge the remainder bound \cite[(169)]{BJS} for the sets $A_q$ in full and allow for the last partial interval in \cite[(180)]{BJS}.
+ The monotone majorants in \texttt{REPRODUCTION\_v2.md}, evaluated at $X_2$ by \texttt{erratum/src/corollary4.py},
+ give coefficients of $U_N N/\log^2 N$ exceeding $0.124$ in case (a) and $3.1\cdot10^{-4}$ in case (b).
+\end{itemize}
+
+For Theorem~\ref{thm:B} we use in addition the linear sieve bound of Lemma~\ref{lem:fixedsieve} (Appendix~\ref{app:sieve}),
+the lemmas of \cite[Chapter 4 and Appendix A]{Johnston}, and an
+explicit bound for $\psi(t, \chi)$ under the $7/8$ hypothesis (\S\ref{sec:qrh}). For Theorem~\ref{cor:GRH} we use, under GRH:
+\begin{itemize}
+\item[(I6)] \cite[Lemma~3]{BSGRH}, from \cite[Theorem 1]{EHP}: if $3 \le d \le \sqrt{X_2}$ and $X_2 \ge 4 \cdot 10^{18}$, then
+ for all real $x \ge X_2$ and all integers $a$ with $(a, d) = 1$, $\bigl| \pi(x; d, a) - \li(x)/\varphi(d) \bigr| \le 0.640 \sqrt x \log x$.
+\item[(I7)] \cite[Proposition 4.18]{Johnston}: for even $N \ge e^{73}$ and $z = N^{1/11}$, the set of elements of $\cA$ free of primes below $z$
+ has more than $0.146\, U_N N/\log^2 N$ elements. Its proof applies \cite[Theorem~2.1]{Johnston} through (4.37) there;
+ \S\ref{sec:grhinputs} derives this bound from (4.37) with Lemma~\ref{lem:fixedsieve} in place of that theorem.
+\item[(I8)] Every even $N \ge e^{200}$ is a prime plus an integer $\eta \ge 2$ with $\Omega(\eta) \le 9$, by \S\ref{sec:grhinputs}.
+\end{itemize}
+\section{The range below the sieve threshold}\label{sec:middle}
+
+Let $\sigma_{11} = \frac12 + \frac13 + \frac15 + \frac17 + \frac1{11}$, and for $X \ge 10372$ put
+\[
+ S'(X) := \log\log X + B + d(X) - \sigma_{11}, \qquad P_{13}(k) := \sum_{p \ge 13} p^{-k}, \qquad
+ C_{11}(z) := \sum_{k \ge 2} \frac{P_{13}(k)}{k} z^k ,
+\]
+\begin{gather*}
+ G_0 := 135 \Bigl( \frac{1}{480} - \frac{1}{840 \log(4 \cdot 10^{18} - 2)} \Bigr) = 0.27749787\ldots, \qquad
+ A_a := \sum_{p \ge 13} \frac{a \log p}{p^a} \quad (a \ge 2),\\
+ L_{\rm low} := \log(4 \cdot 10^{18}), \qquad R^*_j := [z^j] \exp\bigl( z S'(X) + C_{11}(z) \bigr) \quad (j \ge 0).
+\end{gather*}
+Here $[z^j]$ denotes the coefficient of $z^j$ in a power series.
+
+\begin{lemma}[Exact coefficients]\label{lem:Rstar}
+For $X \ge 10372$, $N \le X$ and $j \ge 0$, $\displaystyle \sum_{\substack{m \le N,\ (m, 2310) = 1\\ \Omega(m) = j}} \frac{1}{m} \le R^*_j$.
+\end{lemma}
+\begin{proof}
+The $m$ in the sum are products of primes in $[13, N]$, so the sum is at most $[z^j] \prod_{13 \le p \le N} (1 - z/p)^{-1}$, the coefficient of
+a power series with nonnegative coefficients. Its logarithm is $\sum_{k \ge 1} b_k z^k$ with $b_k = k^{-1}\sum_{13 \le p \le N} p^{-k} \ge 0$.
+Here $b_1 \le \sum_{p \le X} 1/p - \sigma_{11} \le S'(X)$ by (I3), since the prime sum increases with $N$ and $X \ge 10372$; and
+$b_k \le P_{13}(k)/k$ for $k \ge 2$. The coefficients of $\exp(\sum b_k z^k)$ are polynomials with nonnegative coefficients in the $b_k$, so
+they do not decrease when each $b_k$ is replaced by an upper bound.
+\end{proof}
+
+\begin{remark}
+For any $0 < \tau < 13$ the coefficient $R^*_j$ is at most $\tau^{-j}\exp(\tau S'(X) + C_{11}(\tau))$, a single term of a nonnegative series.
+This is Rankin's bound \cite{Rankin}. Keeping the coefficient can give a sharper estimate; no quantitative estimate for the ratio of
+these two bounds is used below. The coefficients are
+computed exactly from the recurrence $n R^*_n = S'(X) R^*_{n-1} + \sum_{k=2}^{n} P_{13}(k) R^*_{n-k}$, $R^*_0 = 1$, whose terms are
+nonnegative.
+\end{remark}
+
+\begin{lemma}\label{lem:C3}
+Let $X \ge 4 \cdot 10^{18}$, $L_X = \log X$, $k_{\max} = \lfloor L_X / \log 13 \rfloor$, let $0 < \delta < 1$ with $\delta L_{\rm low} \ge 1$,
+and let $K \ge 1$ be an integer with
+\begin{equation}\label{eq:C3}
+ L_{\rm low}\, e^{-\delta L_{\rm low}} + \frac{1}{1 - \delta} \sum_{k = K+1}^{k_{\max}} \Bigl( c_\theta R^*_{k-1} + \sum_{a=2}^{k} A_a R^*_{k-a} \Bigr)
+ \ <\ G_0 (1 - 10^{-18}) - 10^{-18}.
+\end{equation}
+Then every even $N$ with $4 \cdot 10^{18} \le N \le X$ can be written as $N = p + \eta$ with $p$ an odd prime, $\eta \ge 3$ odd, $(\eta, 1155) = 1$ and
+$\Omega(\eta) \le K$.
+\end{lemma}
+
+\begin{proof}
+Fix $N$, put $y = N - 2$ and $L = \log N$.
+
+\emph{Good primes.} Let $\cR$ be the set of residues $b \bmod 1155$ with $(b, 1155) = 1$ and $(N - b, 1155) = 1$. For each prime $q \mid 1155$
+the condition allows $q - 1$ residues modulo $q$ if $q \mid N$ and $q - 2$ otherwise, so $|\cR| \ge 1 \cdot 3 \cdot 5 \cdot 9 = 135$.
+By (I2) with $q = 1155$ and $x = y \ge 8 \cdot 10^9$, $\theta(y; 1155, b) > y/480 - y/(840 \log y)$ for each $b \in \cR$. Summing and discarding the prime $2$,
+\[
+ \mathcal G := \sum_{\substack{p \le y,\ p \text{ odd}\\ p \bmod 1155 \in \cR}} \log p\ >\ G_0\, y - \log 2 .
+\]
+Every such $p$ has $(N - p, 1155) = 1$ and $N - p$ odd.
+
+\emph{Bad primes.} If $p$ is counted in $\mathcal G$ and $\Omega(N - p) > K$, then $n = N - p$ lies in
+$E := \{ n \le N : (n, 2310) = 1,\ \Omega(n) > K \}$, and distinct $p$ give distinct $n$. Hence the bad part of $\mathcal G$ is at most $L \cdot |E|$.
+At most $N^{1-\delta}$ elements of $E$ are at most $N^{1-\delta}$; they contribute at most $L N^{1-\delta} = N L e^{-\delta L} \le N L_{\rm low} e^{-\delta L_{\rm low}}$,
+since $t \mapsto t e^{-\delta t}$ decreases for $t \ge 1/\delta$ and $L \ge L_{\rm low} \ge 1/\delta$. An element $n > N^{1-\delta}$ has
+$\log n > (1 - \delta) L$; so with $S_k := \sum \log n$ over $n \le N$, $(n, 2310) = 1$, $\Omega(n) = k$, the remaining contribution is at most
+$(1 - \delta)^{-1} \sum_{k > K} S_k$, where $k \le k_{\max}$ since $13^{\Omega(n)} \le n$. By Chebyshev's identity
+$\log n = \sum_{p^a \parallel n} a \log p$,
+\[
+ S_k \le \sum_{a \ge 1} \sum_{p \ge 13} a \log p \cdot \#\bigl\{ n' \le N/p^a : (n', 2310) = 1,\ \Omega(n') = k - a \bigr\}.
+\]
+For $a = 1$, exchanging the sums gives $\sum_{n'} \theta(N/n') \le c_\theta N \sum_{n'} 1/n'$ over $n' \le N$ coprime to $2310$ with
+$\Omega(n') = k - 1$, by (I3); this is at most $c_\theta N R^*_{k-1}$ by Lemma~\ref{lem:Rstar}. For $a \ge 2$, the number of admissible $n'$ is at
+most $(N/p^a) \sum 1/n'$ over the same kind of $n'$ with $\Omega(n') = k - a$, so the contribution is at most $N A_a R^*_{k-a}$.
+
+\emph{Conclusion.} The bad part is at most $N$ times the left side of \eqref{eq:C3}, hence less than
+$N\bigl(G_0 (1 - 10^{-18}) - 10^{-18}\bigr) \le G_0 y - \log 2$, since $y \ge N(1 - 5 \cdot 10^{-19})$ and $\log 2 < 10^{-18} N$ for
+$N \ge 4 \cdot 10^{18}$. So some odd $p \le N - 2$ counted in $\mathcal G$ has $\Omega(N - p) \le K$.
+\end{proof}
+
+\begin{lemma}\label{lem:C3num}
+With $\delta = 1/5$, condition \eqref{eq:C3} holds for $(X, K) = (e^{1800}, 18)$, $(e^{350}, 14)$ and $(e^{62}, 9)$: the left side is
+$< 0.209801$, $< 0.149761$ and $< 0.241386$ respectively, against $G_0(1 - 10^{-18}) - 10^{-18} > 0.2774978$. For $(X, K) = (e^{1800}, 17)$
+the left side exceeds $0.5646$.
+\end{lemma}
+\begin{proof}
+Interval computation, \S\ref{sec:numerics}. The last statement is a lower bound for the left side at $\delta = 1/5$; it says nothing about
+other values of $\delta$.
+\end{proof}
+
+\subsection{Pre-sieving the integers to be excluded}
+
+Put $Y := 8 \cdot 10^9$ and $\eps_Y := 480/(840 \log Y)$.
+
+\begin{lemma}\label{lem:C4}
+Let $4 \cdot 10^{18} \le Y_i \le X$ with $L_i := \log Y_i > \log Y$, let $\delta, \delta_2 > 0$ with $\delta + \delta_2 < 1$, $\delta L_i \ge 1$ and
+$\delta_2 L_i \ge 2$, let $K \ge 1$ be an integer and $k_{\max} := \lfloor \log X/\log 13 \rfloor$, and put
+\[
+ W_k := \frac{c_\theta (1 + \log Y) R^*_{k-2} + \sum_{a=2}^{k-1} A_a R^*_{k-1-a}}{L_i - \log Y} .
+\]
+If
+\begin{multline}\label{eq:C4}
+ \frac{480}{135}\Bigl[ L_i e^{-\delta L_i} + 2\zeta(3/2) L_i e^{-\delta_2 L_i/2} + \frac{c_\theta}{1 - \delta - \delta_2} \sum_{k=K+1}^{k_{\max}} W_k \Bigr]
+ + \frac{1 + \eps_Y}{1 - \delta - \delta_2} \sum_{k=K+1}^{k_{\max}} R^*_{k-1}\\
+ <\ \Bigl(1 - \frac{480}{840 \log(4 \cdot 10^{18} - 2)}\Bigr)(1 - 10^{-18}) - \frac{480}{135} \cdot 10^{-18},
+\end{multline}
+then every even $N$ with $Y_i \le N \le X$ can be written as $N = p + \eta$ with $p$ an odd prime, $\eta \ge 3$ odd, $(\eta, 1155) = 1$ and
+$\Omega(\eta) \le K$.
+\end{lemma}
+
+\begin{proof}
+Fix $N$, $L := \log N \ge L_i$ and $y := N - 2$, and let $\cR$ be as in the proof of Lemma~\ref{lem:C3}. The good primes are the odd primes $P \le y$
+with $P \bmod 1155 \in \cR$, and $\mathcal G := \sum_{\rm good} \log P > |\cR| (y/480 - y/(840 \log y)) - \log 2$ by (I2), the term $\log 2$ allowing us to
+exclude $P = 2$. Every good complement $N - P$ is odd, at least $3$ and coprime to $1155$. The bad ones have $n := N - P$ with $\Omega(n) \ge K + 1$;
+these $n$ are distinct, and the bad part of $\mathcal G$ is at most $L \cdot \# E'$, where $E' := \{ n = N - P : P \text{ good},\ \Omega(n) \ge K + 1 \}$.
+We split $E'$ into three parts.
+
+(i) $n \le N^{1-\delta}$: at most $N^{1-\delta}$ elements.
+
+(ii) $n > N^{1-\delta}$ whose squarefull part $s(n)$ exceeds $N^{\delta_2}$: at most $N \sum_{s \text{ squarefull},\, s > N^{\delta_2}} 1/s \le 2\zeta(3/2) N^{1 - \delta_2/2}$
+elements. Indeed every squarefull $s$ is $u^2 v^3$ with $v$ squarefree, and $\sum_{u > A} u^{-2} \le 2/A$ for every $A > 0$ (for $A < 1$ use
+$\zeta(2) < 2 < 2/A$); hence $\sum_{s > T} 1/s \le \sum_v v^{-3} \cdot 2 \sqrt{v^3/T} \le 2\zeta(3/2) T^{-1/2}$.
+
+(iii) $n > N^{1-\delta}$ with $s(n) \le N^{\delta_2}$. Write $n = s r$ with $r$ squarefree and coprime to $s$; then $\log r > (1 - \delta - \delta_2) L$.
+So the number of such $n$ with $\Omega(n) = k$ is at most $\sum \log r/((1 - \delta - \delta_2) L)$, and $\sum \log r$ counts each prime $p$ of $r$
+once: $\sum \log r = \sum_{(p, n')} \log p$ over the factorisations $n = p n'$ with $p \parallel n$ and $p \mid r$. For fixed $n'$, which has
+$\Omega(n') = k - 1$, is coprime to $2310$ and determines the decomposition, the prime $p$ satisfies $p n' = n \equiv N - b \pmod{1155}$ for some
+$b \in \cR$, so $p$ lies in the $|\cR|$ reduced classes $(N - b)\bar{n}' \bmod 1155$. If $N/n' \ge Y$, (I2) gives
+\[
+ \sum_{\substack{p \le N/n'\\ p \text{ in those classes}}} \log p \ \le\ |\cR| \frac{N/n'}{480} \Bigl( 1 + \frac{480}{840 \log(N/n')} \Bigr)
+ \ \le\ \frac{|\cR|}{480} (1 + \eps_Y) \frac{N}{n'} .
+\]
+If $n' > N/Y$, the sum is at most $\theta(N/n') \le c_\theta N/n'$ by (I3). Hence the part (iii) with $\Omega(n) = k$ contributes at most
+$N \bigl[ (|\cR|/480)(1 + \eps_Y) R^*_{k-1} + c_\theta \mathcal W_k \bigr]/((1 - \delta - \delta_2)L)$ elements, where
+$\mathcal W_k := \sum 1/n'$ over $N/Y < n' \le N$ with $\Omega(n') = k - 1$ and $(n', 2310) = 1$.
+
+\emph{The window.} For $n' > N/Y$ we have $\log n' > L - \log Y \ge L_i - \log Y$, so $\mathcal W_k \le (L_i - \log Y)^{-1} \sum \log n'/n'$ over the
+same $n'$. By Chebyshev's identity again, writing $n' = p^a m$ with $p^a \parallel n'$: for $a = 1$ the prime $p$ runs over
+$(N/(Ym), N/m]$, and partial summation with $\theta(t) \le c_\theta t$ gives
+$\sum_{A < p \le B} \log p/p \le \theta(B)/B + \int_A^B \theta(t) t^{-2}\, dt \le c_\theta(1 + \log(B/A))$, so this part is at most
+$c_\theta (1 + \log Y) R^*_{k-2}$; the terms with $a \ge 2$ contribute at most $\sum_{a \ge 2} A_a R^*_{k-1-a}$. So $\mathcal W_k \le W_k$.
+
+\emph{Assembly.} The bad part of $\mathcal G$ is at most
+\[
+ L N^{1-\delta} + 2\zeta(3/2) L N^{1 - \delta_2/2} + \frac{N}{1 - \delta - \delta_2} \sum_{k=K+1}^{k_{\max}} \Bigl[ \frac{|\cR|}{480}(1 + \eps_Y) R^*_{k-1} + c_\theta W_k \Bigr],
+\]
+and $L e^{-\delta L} \le L_i e^{-\delta L_i}$, $L e^{-\delta_2 L/2} \le L_i e^{-\delta_2 L_i/2}$, since these decrease for $L \ge 1/\delta$ and
+$L \ge 2/\delta_2$. Divide the upper bound for the bad part and the lower bound for $\mathcal G$ by $N\kappa$, where $\kappa := |\cR|/480 \ge 135/480$. The
+terms that do not carry $|\cR|$ acquire a factor $1/\kappa \le 480/135$, and the factor $|\cR|/480$ of the main term cancels. The good side becomes
+$(1 - 480/(840 \log y))(y/N) - (\log 2)/(N\kappa)$, which is at least the right side of \eqref{eq:C4} since $y/N \ge 1 - 5 \cdot 10^{-19}$ and
+$\log 2 < 10^{-18} N$. So \eqref{eq:C4} implies that some good $P$ has $\Omega(N - P) \le K$.
+\end{proof}
+
+\begin{remark}
+The gain over Lemma~\ref{lem:C3} is the factor $480/|\cR| \le 480/135$ in the main term: the integers to be excluded are confined to the
+residue classes of the primes that produce them.
+\end{remark}
+
+\begin{lemma}\label{lem:C4num}
+With $Y_i = e^{1800}$, $X = X_2' = \exp(2736.86)$, $\delta = \delta_2 = 0.02$ and $K = 18$, the left side of \eqref{eq:C4} is $< 0.406804$, against a
+right side $> 0.986659$.
+\end{lemma}
+\begin{proof}
+Interval computation, \S\ref{sec:numerics}.
+\end{proof}
+\section{Rough numbers with many prime factors}\label{sec:rough}
+
+\begin{lemma}[The Mertens measure]\label{lem:Fp}
+Let $z \ge 2$, $\ell = \log z$, $S(z) := \sup_{x \ge z} \max\bigl(0,\ \sum_{p \le x} 1/p - \log\log x - B\bigr)$ and
+$\eps \ge S(z) + D(\ell) + 1/z$; for $z \ge 10372$, (I3) gives $S(z) \le D(\ell)$, and we take $\eps = 2D(\ell) + 1/z$. Let $\nu$ be the measure
+$\eps\,\delta_1 + \mathbf 1_{[1,\infty)}(u)\,du/u$ on $[1, \infty)$, where $\delta_1$ is the unit mass at $1$. For integers $j \ge 1$ and real $v$ let
+\[
+ F_j(v) := \sum_{\substack{p_1, \dots, p_j \ge z\\ p_1 \cdots p_j \le z^v}} \frac{1}{p_1 \cdots p_j} \quad (\text{ordered tuples of primes}),
+ \qquad J_m(w) := \int_{\substack{u_1, \dots, u_m \ge 1\\ u_1 + \dots + u_m \le w}} \frac{du_1 \cdots du_m}{u_1 \cdots u_m},
+\]
+with $J_0(w) = 1$ for $w \ge 0$, $J_0(w) = 0$ for $w < 0$, and $J_m(w) = 0$ for $w < m$. Then
+\[
+ F_j(v) \le N_j(v) := \nu^{\otimes j}\bigl\{ u \in [1, \infty)^j : u_1 + \dots + u_j \le v \bigr\} = \sum_{i=0}^{j} \binom{j}{i} \eps^i J_{j-i}(v - i).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\phi(u) := \sum_{z \le p \le z^u} 1/p$ for $u \ge 1$. By the definition of $S(z)$ at $z^u$, the lower bound of (I3) at $z$, and the
+possible term $p = z$, $\phi(u) \le \log u + S(z) + D(\ell) + 1/z \le \log u + \eps = \nu([1, u])$. For $j = 1$, $F_1(v) = \phi(v) \le N_1(v)$.
+For $j \ge 2$, with $u_p := \log p/\ell$,
+\[
+ F_j(v) = \sum_{p \ge z} \frac{1}{p} F_{j-1}(v - u_p) \le \int_{[1,\infty)} g\, d\phi, \qquad g(u) := N_{j-1}(v - u),
+\]
+by induction, where $d\phi$ is the measure with mass $1/p$ at each $u_p$. The function $g$ is nonnegative and nonincreasing, and it vanishes
+for $u > v - j + 1$. By the layer-cake formula, $\int g\, d\phi = \int_0^\infty \phi(\{g > t\})\, dt$, and each set $\{g > t\}$ is an initial
+segment $[1, u_t)$ or $[1, u_t]$ of $[1, \infty)$. The $d\phi$-measure of an initial segment is at most its $\nu$-measure: for closed segments
+this is the bound on $\phi$, and for half-open ones it follows by a limit, since $\nu$ has no atom beyond $1$. Hence
+$\int g\, d\phi \le \int g\, d\nu = N_j(v)$. The closed form follows by choosing which $i$ coordinates lie on the atom at $1$.
+\end{proof}
+
+\begin{lemma}[A Chebyshev-weighted count of rough integers]\label{lem:R3}
+Let $M \ge 2$ be an integer, $N = z^M$ with $z \ge 2$, $\eps$ as in Lemma~\ref{lem:Fp}, $0 < \delta < 1$ and $1 \le k \le M - 1$. Put
+$A_a(z) := \sum_{p \ge z} a \log p/p^a$ for $a \ge 2$, $\mu_0 := 1$, $\mu_1 := N_1(M - 1)$, and for $j \ge 2$
+\[
+ \mu_j := \frac{N_j(M - 1)}{j!} + \frac{\mu_{j-2}}{z - 1} \qquad \text{or, if } \frac{1}{z - 1} \le \eps, \qquad
+ \mu_j := \frac{N_j(M - 1)}{j!} + \frac{(M - 1) e^{2\eps}}{z - 1} .
+\]
+Then
+\[
+ \#\bigl\{ n \in (N^{1-\delta}, N) : P^-(n) \ge z,\ \Omega(n) = k \bigr\}
+ \le \frac{N}{(1 - \delta)\log N} \Bigl[ c_\theta \mu_{k-1} + \sum_{a=2}^{k} A_a(z)\, \mu_{k-a} \Bigr].
+\]
+\end{lemma}
+
+\begin{proof}
+Each counted $n$ has $\log n > (1 - \delta)\log N$, so the count is at most $\sum_n \log n/((1 - \delta)\log N)$, and by Chebyshev's identity
+$\sum_n \log n = \sum_n \sum_{p^a \parallel n} a \log p$. For $a = 1$ write $n = p n'$ with $p \nmid n'$; then $n'$ is $z$-rough with
+$\Omega(n') = k - 1$ and $n' \le N/z = z^{M-1}$, and $p \le N/n'$, so these terms contribute at most
+$\sum_{n'} \theta(N/n') \le c_\theta N \sum_{n'} 1/n'$ by (I3). The terms with $a \ge 2$ contribute at most
+$N \sum_{p \ge z} a \log p\, p^{-a} \sum_{n''} 1/n''$ over $z$-rough $n'' \le z^{M-1}$ with $\Omega(n'') = k - a$.
+
+It remains to show that $\sum 1/m$ over $z$-rough $m \le z^{M-1}$ with $\Omega(m) = j$ is at most $\mu_j$. The squarefree $m$ contribute at most
+$F_j(M - 1)/j! \le N_j(M - 1)/j!$ by Lemma~\ref{lem:Fp}. A non-squarefree $m$ is $q^2 m''$ for some prime $q \ge z$ and some $z$-rough
+$m'' \le z^{M-1}$ with $\Omega(m'') = j - 2$; so these $m$ contribute at most $\sum_{q \ge z} q^{-2}\, \mu_{j-2} \le \mu_{j-2}/(z-1)$, by induction on
+$j$. Alternatively, their contribution is at most $\sum_{q \ge z} q^{-2}$ times $\prod_{z \le p \le z^{M-1}} (1 - 1/p)^{-1} \le \exp(\log(M-1) + \eps + 1/(z - 1))$,
+by (I3) as in Lemma~\ref{lem:Fp}, and this is at most $(M - 1)e^{2\eps}$ when $1/(z-1) \le \eps$.
+\end{proof}
+
+The tails satisfy $A_a(z) \le a\bigl[ \log z/z^a + \log z/((a-1)z^{a-1}) + 1/((a-1)^2 z^{a-1}) \bigr]$, by comparison with the integral over
+all integers $n \ge z$.
+
+\begin{lemma}[Pre-sieving modulo $1155$]\label{lem:P}
+In the setting of Lemma~\ref{lem:R3}, let $N$ be even and $z \ge 8 \cdot 10^9$, and let $\mathcal B_k$ be the set of the counted $n$ for which
+$N - n$ is a prime other than $3$, $5$, $7$ and $11$. Then
+\[
+ \#\mathcal B_k \le \frac{N}{(1 - \delta)\log N} \Bigl[ \Pi(N)\, G_P \Bigl(1 + \frac{480}{840 \log z}\Bigr) \mu_{k-1} + \sum_{a=2}^{k} A_a(z)\, \mu_{k-a} \Bigr],
+\]
+where $G_P := 9/32$ and $\Pi(N) := \prod_{q \mid (N, 1155)} (q - 1)/(q - 2)$.
+\end{lemma}
+
+\begin{proof}
+Let $n \in \mathcal B_k$ and let $q \in \{3, 5, 7, 11\}$. Then $q \nmid n$, since $n$ is $z$-rough, and $q \nmid N - n$, since $N - n$ is a prime
+other than $q$. So $n$ avoids the class $0$ and the class of $N$ modulo $q$: two classes if $q \nmid N$, one if $q \mid N$. In the terms
+$a = 1$ of the proof of Lemma~\ref{lem:R3}, $n = p n'$ with $n'$ coprime to $1155$, so $p$ lies in one of
+$A(N) := \prod_{q \nmid N} (q - 2) \prod_{q \mid N} (q - 1)$ reduced classes modulo $1155$. By (I2) with $q = 1155$ and $x = N/n' \ge z \ge 8 \cdot 10^9$,
+the sum of $\theta(x; 1155, b)$ over these classes $b$ is at most $(A(N)/480)\, x\, (1 + 480/(840 \log z))$, and $A(N)/480 = G_P\,\Pi(N)$.
+The terms $a \ge 2$ are bounded as before.
+\end{proof}
+
+\begin{remark}\label{rem:P}
+Lemma~\ref{lem:P} is used inside a comparison between a good count and a bad count. Every good count below has the form
+$\ge U_N N m - N r$ with $m > 0$ and $r \ge 0$ ($r = 0$ in Lemma~\ref{lem:S4}; $m = \mathrm{main}/U_{\rm low}$ and $r = \mathrm{rem}$ in
+Lemma~\ref{lem:T}), and $U_N \ge U_{\rm low}\, \Pi(N)$. Since $\Pi(N) \ge 1$, every term of the bad count without the factor $\Pi(N)$, and
+$N r$, may be multiplied by it; so if the bad count is at most $\Pi(N) N (\Sigma_1 + \Sigma_2)$, where $\Sigma_1$ is the presieved $a = 1$
+expression and $\Sigma_2$ collects the other terms, including the at most four excluded $n = N - q$ with $q \in \{3, 5, 7, 11\}$ and the
+possible element $1$, then $U_{\rm low} m - r - \Sigma_1 - \Sigma_2 > 0$ implies that the good count exceeds the bad count, whatever
+$\Pi(N)$ is. This is a statement about the combined comparison, not a bound for all rough integers.
+\end{remark}
+\section{The range of the Johnston--Starichkova sieve, and the proof of Theorem~\ref{thm:A}}\label{sec:js}
+
+Put $X_3 := \exp(\exp(32.7))$, $L_0 := 2736.86$, $L_3 := e^{32.7}$ and $z_0 := e^{L_0/40}$.
+
+\begin{lemma}\label{lem:S4}
+Let $K \ge 1$ be an integer, and let $\eps$, $\mu_j$ (in either form of Lemma~\ref{lem:R3}) and $A_a$ be evaluated at $z = z_0$, $M = 40$. Put
+\[
+ \Phi_P := \sum_{k = K+1}^{39} \Bigl[ G_P\Bigl(1 + \frac{480}{840 \log z_0}\Bigr) \mu_{k-1} + \sum_{a=2}^{k} A_a(z_0)\, \mu_{k-a} \Bigr], \qquad G_P = \frac{9}{32}.
+\]
+For each piece $(L_a, L_b, c) \in \{ (L_0, 3000, 9.8036),\ (3000, L_3, 26.218) \}$ choose $0 < \delta < 1$ with $\delta L_a \ge 2$, and suppose
+\begin{equation}\label{eq:S4}
+ \frac{L_b\, \Phi_P}{(1 - \delta)\, c\, U_{\rm low}} + \frac{L_a^2 e^{-\delta L_a} + 5 L_b^2 e^{-L_a}}{c\, U_{\rm low}} < 1 .
+\end{equation}
+Then every even $N$ with $X_2' \le N \le X_3$ is $p + \eta$, where $p$ is prime, $\eta \ge 2$ has no prime factor below $N^{1/40}$, and
+$\Omega(\eta) \le K$.
+\end{lemma}
+
+\begin{proof}
+Fix $N$ in a piece, $L := \log N \in [L_a, L_b]$ and $z := N^{1/40} \ge z_0 > 8 \cdot 10^9$. By (I4$'$), more than $c\, U_N N/L^2$ primes
+$p \le N$ with $p \nmid N$ have $N - p$ $z$-rough; the elements $N - p$ are distinct, and at most one of them equals $1$. A $z$-rough $n < z^{40}$
+has $\Omega(n) \le 39$. The bad elements, those with $\Omega(N - p) \ge K + 1$, are: at most $N^{1-\delta}$ elements $n \le N^{1-\delta}$; at most
+four elements $N - q$ with $q \in \{3, 5, 7, 11\}$; and the elements of the sets $\mathcal B_k$ of Lemma~\ref{lem:P}, $K < k \le 39$. Since
+$\eps$, $\mu_j$, $A_a(z)$ and $1/\log z$ decrease as $z$ grows, Lemma~\ref{lem:P} at $z$ is bounded by its value at $z_0$, so
+$\sum_k \#\mathcal B_k \le \Pi(N)\, N\Phi_P/((1 - \delta)L)$, after multiplying the terms $a \ge 2$ by $\Pi(N) \ge 1$. As
+$U_N \ge U_{\rm low}\Pi(N)$ (Remark~\ref{rem:P}), the number of bad elements plus one is less than the number of good ones as soon as
+\[
+ \frac{L\, \Phi_P}{(1 - \delta)\, c\, U_{\rm low}} + \frac{L^2 N^{-\delta} + 5 L^2/N}{c\, U_{\rm low}} < 1 .
+\]
+Here $L\Phi_P \le L_b \Phi_P$; $L^2 e^{-\delta L} \le L_a^2 e^{-\delta L_a}$, since $t^2 e^{-\delta t}$ decreases for $t \ge 2/\delta$; and
+$L^2/N \le L_b^2 e^{-L_a}$. So \eqref{eq:S4} gives a good element $\eta = N - p \ne 1$ with $\Omega(\eta) \le K$, and $\eta \ge z \ge 2$.
+\end{proof}
+
+\begin{lemma}\label{lem:S4num}
+With $K = 18$ and $\delta = 0.01$, the left side of \eqref{eq:S4} is $< 1.34 \cdot 10^{-6}$ on the first piece and $< 0.4481$ on the second.
+\end{lemma}
+\begin{proof}
+Interval computation, \S\ref{sec:numerics}, using the crude form of $\mu_j$ ($1/(z_0 - 1) \le \eps$ holds at $z_0 = e^{68.4\ldots}$) and the conservative replacements described there.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+For $4 \le N \le 4 \cdot 10^{18}$ use (I1). For $4 \cdot 10^{18} \le N \le e^{1800}$ use Lemma~\ref{lem:C3} with $\delta = 1/5$ and $K = 18$
+(Lemma~\ref{lem:C3num}). For $e^{1800} \le N \le X_2'$ use Lemma~\ref{lem:C4} with Lemma~\ref{lem:C4num} ($K = 18$). For $X_2' \le N \le X_3$ use
+Lemma~\ref{lem:S4} with Lemma~\ref{lem:S4num} ($K = 18$); the two pieces meet at $\log N = 3000$. Lemma~\ref{lem:S4} and its proof
+hold verbatim for the piece $(L_a, L_b, c) = (3000, e^{32.72}, 26.218)$, with $X_3$ replaced by $\exp(\exp(32.72))$; for this piece, with
+$K = 18$ and $\delta = 0.01$, the left side of \eqref{eq:S4} is below $0.457102$ (logarithmic cells, \S\ref{sec:numerics}). This covers
+$X_3 \le N \le \exp(\exp(32.72))$. For larger $N$ use (I5). \qedhere
+\end{proof}
+
+\begin{remark}
+The stated parameters do not give $K = 17$: at $e^{1800}$, the left side of \eqref{eq:C3} with $\delta = 1/5$ exceeds $0.5646$
+(Lemma~\ref{lem:C3num}); at $K = 17$ the computed upper bound in Lemma~\ref{lem:C4} is about $1.07$, and on the second piece of
+Lemma~\ref{lem:S4} about $14.3$, so neither is established. These calculations do not prove that every choice of parameters fails, and no
+global optimisation is claimed. Lemma~\ref{lem:C3} alone cannot give $K = 18$ up to $X = X_2'$ for any $\delta$: there the sum over $k$ in
+\eqref{eq:C3}, before the factor $(1 - \delta)^{-1}$, already exceeds $0.4961 > G_0$ (from the enclosure of the left side at $\delta = 1/5$,
+which is $> 0.628287$); this is why Lemma~\ref{lem:C4} is needed.
+\end{remark}
+\section{The $7/8$ hypothesis: proof of Theorem~\ref{thm:B}}\label{sec:qrh}
+
+Throughout this section assume that no Dirichlet $L$-function has a zero with real part $> 7/8$. By the functional equation, every nontrivial
+zero $\rho = \beta + i\gamma$ of a primitive $L(s, \chi)$ then satisfies $1/8 \le \beta \le 7/8$. The hypothesis is used only for
+$L(s, \chi)$ with $\chi$ primitive modulo $q > 1$; no zero-free half-plane for $\zeta$ is needed.
+
+\subsection{An explicit prime number theorem for characters}
+
+\begin{proposition}\label{prop:psi}
+Let $\chi$ be a primitive character modulo $q > 1$, $t \ge 16$ and $3 \le h \le t$, and put $T' = (t + h)/h$. Then
+\begin{multline*}
+ |\psi(t, \chi)| \le E(t, h, q) := \frac{2h \log(t+h)}{\log h} + \log(t+h)\Bigl(\frac{0.65 h}{\sqrt t} + \log\log_2(t+h) + 1\Bigr)
+ + \frac{h}{2} + \frac32\\ + (t+h)^{7/8} Z_1(q, T') + 4.67\, Z_2(q) + \log(t+h) + 3.1,
+\end{multline*}
+where, with $a = 0.298$, $b = 4.358$, $c_0 = \log(2\pi e)$ and $N^+(1) = (\log q - c_0)/\pi + a \log q + b$,
+\[
+\begin{aligned}
+ Z_1(q, T') &\le 7 N^+(1) + \tfrac{1}{\pi}\bigl[(\log q - c_0)\log T' + \tfrac12 \log^2 T'\bigr] + (a \log q + b)(1 - 1/T')\\ &\quad + a\bigl(1 - (\log T' + 1)/T'\bigr) + \tfrac{4}{\pi}\bigl(\log(q T') - c_0 + 1\bigr) + 2\bigl(a \log(q T') + a/2 + b\bigr)/T',\\
+ Z_2(q) &\le 6.12\, N^+(1) + \tfrac{2}{\pi}(\log q - c_0 + 1) + a \log q + a/2 + b .
+\end{aligned}
+\]
+\end{proposition}
+
+\begin{proof}[Outline]
+Smooth $\psi(t, \chi)$ by the ramp weight equal to $1$ on $[2, t]$ and linear on $[t, t+h]$; the difference is bounded by the
+Brun--Titchmarsh inequality and the prime powers (the first terms). The explicit formula for the ramp sum runs over all zeros; the trivial zeros
+give the last terms; for the nontrivial zeros the transform $W_t$ of the upper ramp satisfies
+$|W_t(\rho)| \le (t+h)^{\beta}\min(1/|\rho|, 2T'/(|\rho||\rho+1|))$ with $\beta \le 7/8$ and $|\rho| \ge 1/8$, the fixed lower ramp
+contributes at most $4.67/(|\rho||\rho+1|)$ per zero, hence $4.67\,Z_2(q)$ in all, and the zero counts of Bennett, Martin, O'Bryant and
+Rechnitzer \cite{BMOR21} bound the resulting sums by $Z_1$ and $Z_2$.
+The complete proof is in Appendix~\ref{app:psi}.
+\end{proof}
+
+\subsection{Distribution in progressions}
+
+\begin{lemma}\label{lem:Q}
+Let $N = e^L$ with $L \ge 300$, $\lambda > 0$, $H := \lambda N^{1/8}/L^3 < N$, and let $3 \le d \le H$ be odd squarefree with $(d, N) = 1$. Then
+\[
+ \Bigl| \pi(N; d, N) - \frac{\pi(N)}{\varphi(d)} \Bigr| \le \frac{c_E}{L}\Bigl(1 + \frac{32}{7L}\Bigr) N^{7/8} + 3\sqrt N + \frac{2\log H}{\log 3},
+\]
+where $c_E$ is any upper bound for $E(t, t^{7/8}, q)/t^{7/8}$ over $e^{L/2} \le t \le e^L$ and $1 < q \le H$.
+\end{lemma}
+
+\begin{proof}
+By orthogonality, $\pi(N; d, N) - \pi(N)/\varphi(d) = -\omega(d)/\varphi(d) + \varphi(d)^{-1} \sum_{\chi \ne \chi_0} \bar\chi(N)\pi(N, \chi)$ with
+$\pi(N, \chi) = \sum_{p \le N} \chi(p)$, and $|\pi(N, \chi) - \pi(N, \chi^*)| \le \omega(d)$ for the primitive $\chi^*$ inducing $\chi$;
+here $\omega(d) \le \log H/\log 3$. By partial summation, $\pi(N, \chi^*) = \theta(N, \chi^*)/L + \int_2^N \theta(t, \chi^*)\,dt/(t\log^2 t)$
+and $|\theta(t, \chi^*)| \le |\psi(t, \chi^*)| + \psi(t) - \theta(t)$. For $t \le \sqrt N$ use $|\theta(t, \chi^*)| \le \theta(t) < t\log 4$ (by (I3)),
+contributing less than $(2/\log 2)\sqrt N < 2.885391\sqrt N$. For $t \ge \sqrt N$, Proposition~\ref{prop:psi} with $h = t^{7/8}$ gives
+$|\psi(t, \chi^*)| \le c_E t^{7/8}$, and $\int_{\sqrt N}^N t^{-1/8}\,dt/\log^2 t \le (32/(7L^2)) N^{7/8}$. The prime powers contribute at most
+$[\log 4\,(1/L + 8/L^2) + (2 + 12/L)e^{-L/6}]\sqrt N < 0.004745\sqrt N$ for $L \ge 300$, using $\psi(t) - \theta(t) = \sum_{k \ge 2}\theta(t^{1/k}) \le \log 4\,(\sqrt t + t^{1/3}\log_2 t)$,
+again by (I3).
+\end{proof}
+
+\subsection{The sieve}
+We use the linear sieve bound of Lemma~\ref{lem:fixedsieve} (Appendix~\ref{app:sieve}) in the setting of Johnston's Chapter 4
+\cite{Johnston}: $\cA$ as above, $\cP$ the primes not dividing $N$, $g(d) = 1/\varphi(d)$, $V(z) = \prod_{p < z,\, p \in \cP}(1 - g(p))$, and
+$\mathcal Q = \{3, 5, 7, 11\} \cap \cP$, so that $Q \mid 1155$. By \cite[Proposition A.5]{Johnston} the hypothesis of
+Lemma~\ref{lem:fixedsieve} holds with $\eps_J = 4.77 \cdot 10^{-3}$ for every $z \ge 694$ (omitting the primes dividing $N$ only decreases the
+product, and for $1 < u < 13$ the relevant product equals its value at $u = 13$). By Lemma~\ref{lem:shift} the factor $f(s/(1 + \eps_J))$
+in its lower bound is at least $f(s) - 27\eps_J e^2 h(s) = f(s) - 0.12879\, e^2 h(s)$; we use the larger allowance $\Delta := 0.73458$, so
+that the computations of \S\ref{sec:numerics} are unchanged. Here $h(s) = e^{-s}$ on $[2, 3]$ and
+$h(s) = 3s^{-1}e^{-s}$ for $s \ge 3$ \cite[(2.4)]{Johnston}, so $h(s) \le e^{-s}$ on $[2, 4]$. Thus, as $0.12879 < \Delta$, for $D_s \ge z^2$ and
+$s = \log D_s/\log z \in (2, 4]$,
+\[
+ S(\cA, z) > |\cA|\, V(z)\, \bigl(f(s) - \Delta\, e^{2-s}\bigr) - \sum_{\substack{d \mid P(z)\\ d < 1155 D_s}} |r(d)|,
+ \qquad f(s) = \frac{2e^\gamma \log(s - 1)}{s},
+\]
+with $r(d) = |\cA_d| - |\cA|/\varphi(d)$. We also use $|\cA| > N/\log N$, $V(z) > \frac{U_N}{\log z}\bigl(1 - \frac{1.002 M}{z - 1}\bigr)
+\bigl(1 - \frac{1}{2\log^2 z}\bigr)$ for $z = N^{1/M} \ge 285$, $\omega(N) \le 1.3841 \log N/\log\log N$, $\#\{d \le x \text{ odd squarefree}\}
+\le 0.45 x$ ($x \ge 25$), and $|r(d)| \le |\pi(N; d, N) - \pi(N)/\varphi(d)| + \omega(N)$ \cite[Lemmas 4.1--4.4 and the proof of Lemma 4.16]{Johnston}.
+
+\begin{lemma}\label{lem:T}
+Let $N$ be even with $L = \log N \in [L_1, L_2]$, $L_1 \ge 300$, and fix integers $M \ge 2$ and $K \ge 1$, $0 < \lambda \le 100$ and $0 < \delta < 1$. Put
+$z = N^{1/M}$, $H = \lambda N^{1/8}/L^3$, $D_s = H/1155$, $s = \log D_s/\log z$, and let $z_1, s_1$ be the values at $L_1$ and $s_2$ the value at
+$L_2$. Suppose $H(L_1) \ge 25$ (then $H < N$, as $\lambda \le 100$ and $L \ge 300$), $z_1 \ge 10372$, $2 < s_1 \le s_2 \le 4$, $F(s_1) := f(s_1) - \Delta\, e^{2 - s_1} > 0$,
+$1 - 1.002M/(z_1 - 1) > 0$, and
+\[
+ \mathrm{main} - \mathrm{rem} - e^{-L_1} - \mathrm{bad} > 0,
+\]
+where $\mathrm{main} = \frac{U_{\rm low} M}{L_2^2}\bigl(1 - \frac{1.002M}{z_1 - 1}\bigr)\bigl(1 - \frac{M^2}{2L_1^2}\bigr) F(s_1)$,
+$\mathrm{rem} = \frac{0.45\lambda}{L_1^3}\bigl[\frac{c_E}{L_1}(1 + \frac{32}{7L_1}) + 3e^{-3L_1/8} + (\frac{2\log H(L_2)}{\log 3}
++ \frac{1.3841 L_2}{\log L_2}) e^{-7L_1/8}\bigr]$ with $c_E$ valid on the whole interval, and
+\[
+ \mathrm{bad} = e^{-\delta L_1} + \frac{1}{(1 - \delta) L_1} \sum_{k = K+1}^{M-1} \Bigl[ c_\theta \mu_{k-1} + \sum_{a=2}^{k} A_a(z_1)\, \mu_{k-a} \Bigr],
+\]
+with $\eps$ and the recursive $\mu_j$ of Lemma~\ref{lem:R3} taken at $z = z_1$. Then $N = p + \eta$ with $\eta \ge 2$, $P^-(\eta) \ge z$
+and $\Omega(\eta) \le K$. If moreover $z_1 \ge 8 \cdot 10^9$, the same holds with $\mathrm{bad}$ replaced by
+\[
+ \mathrm{bad}_P = e^{-\delta L_1} + 4 e^{-L_1} + \frac{1}{(1 - \delta) L_1} \sum_{k = K+1}^{M-1} \Bigl[ G_P\Bigl(1 + \frac{480}{840 \log z_1}\Bigr) \mu_{k-1} + \sum_{a=2}^{k} A_a(z_1)\, \mu_{k-a} \Bigr],
+ \qquad G_P = \frac{9}{32}.
+\]
+\end{lemma}
+
+\begin{proof}
+The sieve inequality, the lower bounds for $|\cA|$ and $V(z)$, and $h(s) \le e^{-s}$ on $[2, 4]$ give at least $(U_N/U_{\rm low})\,\mathrm{main}\cdot N$
+for the main term; Lemma~\ref{lem:Q} and the counting bounds give at most $\mathrm{rem}\cdot N$ for the remainder, since $1155D_s \le H$ and the $d$
+are odd squarefree. One sifted element may be $1$, and $1 \le e^{-L_1} N$. A $z$-rough $n < z^M$ has $\Omega(n) \le M - 1$. Those with
+$\Omega(n) > K$ number at most $N^{1-\delta}$ with $n \le N^{1-\delta}$, plus, by Lemma~\ref{lem:R3}, at most $N \cdot (\mathrm{bad} - e^{-\delta L_1})$ others,
+since every term of the bound decreases as $L$ grows: $1/L \le 1/L_1$, and $\eps$, $\mu_j$ and $A_a(z)$ decrease as $z$ grows. Every factor of
+$\mathrm{main}$ and $\mathrm{rem}$ has the stated monotonicity on $[L_1, L_2]$: $s$ increases with $L$ for $\lambda \le 100$, $F$ increases on
+$(2, 4]$ and $z$ increases. As $U_N \ge U_{\rm low}$, the first statement follows. For the second, Lemma~\ref{lem:P} bounds the elements with
+$\Omega(n) > K$, apart from the at most four $n = N - q$, $q \in \{3, 5, 7, 11\}$, by $\Pi(N)$ times the corresponding expression; with
+$U_N \ge U_{\rm low}\Pi(N)$ and $\Pi(N) \ge 1$, the good count exceeds the bad count plus one when $\mathrm{main} - \mathrm{rem} - e^{-L_1} - \mathrm{bad}_P > 0$
+(Remark~\ref{rem:P}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+For $N \le 4 \cdot 10^{18}$ use (I1); for $4 \cdot 10^{18} \le N \le e^{350}$ use Lemma~\ref{lem:C3} with $\delta = 1/5$ and $K = 14$
+(Lemma~\ref{lem:C3num}). For $350 \le \log N \le 51046$ use Lemma~\ref{lem:T} with $K = 14$, $\delta = 0.05$ and $\mathrm{bad}$, on the $501$
+intervals of \S\ref{sec:numerics}. For $51046 \le \log N \le 159011874857757$ use Lemma~\ref{lem:T} with
+$K = 14$, $\delta = 0.05$ and $\mathrm{bad}_P$, on the $449$ intervals of \S\ref{sec:numerics}, and for
+$159011874857757 \le \log N \le 162224127810051$ (the right end exceeds $e^{32.72}$) on one further interval, with $M = 20$ and
+$\lambda = 1/10$; there $z_1 \ge e^{51046/32} > 8 \cdot 10^9$. For $N > \exp(\exp(32.72))$ use (I5).
+\end{proof}
+
+\begin{remark}
+At the allowance $\Delta$ and without Lemma~\ref{lem:P} the top range gives $15$, but $14$ is not established for
+$\log N \ge 7.6 \cdot 10^{13}$; with Lemma~\ref{lem:P}, $13$ is not established on $103$ of the $449$ top intervals. Since the parameters are chosen by a search, these statements do not prove that $13$ or
+$14$ fails.
+\end{remark}
+\section{The generalised Riemann hypothesis: proof of Theorem~\ref{cor:GRH}}\label{sec:grh}
+
+Throughout this section assume the generalised Riemann hypothesis (GRH) for Dirichlet $L$-functions: every nontrivial zero of every
+Dirichlet $L$-function, $\zeta(s)$ included, has real part $1/2$.
+
+\subsection{Pre-sieving to larger moduli}
+For a prime $w \ge 3$ let $q_w := \prod_{3 \le p \le w} p$, $g_w := \prod_{3 \le p \le w} (p - 2)/(p - 1)$, $\sigma_w := \sum_{p \le w} 1/p$, and let
+$w^+$ be the least prime above $w$. For $X \ge 10372$ put $S'_w(X) := \log\log X + B + d(X) - \sigma_w$,
+\begin{gather*}
+ P_w(k) := \sum_{p > w} p^{-k}, \qquad C_w(z) := \sum_{k \ge 2} \frac{P_w(k)}{k} z^k,\\
+ R^{(w)}_j := [z^j] \exp\bigl( z S'_w(X) + C_w(z) \bigr), \qquad A^{(w)}_a := \sum_{p > w} \frac{a \log p}{p^a} .
+\end{gather*}
+For $w = 11$ these are $S'(X)$, $C_{11}$, $R^*_j$ and $A_a$ of \S\ref{sec:middle}.
+For $X \ge \max(10372,w)$, Lemma~\ref{lem:Rstar} holds, with the same proof, for
+$m$ coprime to $2q_w$, with $\sigma_w$, $P_w(k)$ and $R^{(w)}_j$ in place of $\sigma_{11}$, $P_{13}(k)$ and $R^*_j$.
+
+\begin{lemma}\label{lem:C3GRH}
+Assume GRH. Let $w \ge 3$ be prime, $4 \cdot 10^{18} \le Y_{\rm low} \le X$ with $q_w^2 \le Y_{\rm low} - 2$, $L_Y := \log Y_{\rm low}$,
+$L_X := \log X$, $k_{\max} := \lfloor L_X/\log w^+ \rfloor$, let $0 < \delta < 1$ with $\delta L_Y \ge 1$, and let $K \ge 1$ be an integer
+with
+\begin{multline}\label{eq:C3GRH}
+ L_Y\, e^{-\delta L_Y} + \frac{1}{1 - \delta} \sum_{k = K+1}^{k_{\max}} \Bigl( c_\theta R^{(w)}_{k-1} + \sum_{a=2}^{k} A^{(w)}_a R^{(w)}_{k-a} \Bigr)\\
+ <\ g_w \bigl(1 - 4e^{-L_Y}\bigr) - 1.01 \cdot 0.64\, \varphi(q_w)\, L_Y^2 e^{-L_Y/2} - L_Y e^{-L_Y} - 10^{-12}.
+\end{multline}
+Then every even $N$ with $Y_{\rm low} \le N \le X$ and $N > 4 \cdot 10^{18}$ is $p + \eta$ with $p$ an odd prime, $\eta \ge 3$, $(\eta, 2q_w) = 1$ and
+$\Omega(\eta) \le K$.
+\end{lemma}
+
+\begin{proof}
+Fix $N$, $L := \log N$ and $y := N - 2$, and put $X_2 := \max(4 \cdot 10^{18}, Y_{\rm low} - 2)$. Then $y \ge X_2$, and $q_w^2 \le Y_{\rm low} - 2$ gives
+$3 \le q_w \le \sqrt{X_2}$, so (I6) applies with $d = q_w$ and $x = y$. The classes $a \bmod q_w$ with $(a, q_w) = 1 = (N - a, q_w)$ number at least
+$\prod_{3 \le p \le w} (p - 2) = g_w \varphi(q_w)$ and at most $\varphi(q_w)$. Summing (I6) over them, the number of odd primes $p \le y$ in these
+classes is at least $g_w \li(y) - 0.64\, \varphi(q_w) \sqrt y \log y - 1$. Each gives $\eta = N - p \ge 3$, odd, with $(\eta, q_w) = 1$.
+
+The bad ones have $n = N - p$ in $E := \{ n \le N : (n, 2q_w) = 1,\ \Omega(n) \ge K + 1 \}$. As in the proof of Lemma~\ref{lem:C3}, with the
+primes up to $w$ removed (every such $n$ has $P^-(n) \ge w^+$, so $\Omega(n) \le k_{\max}$), and with this form of Lemma~\ref{lem:Rstar},
+\[
+ \#E \le N^{1-\delta} + \frac{N}{(1 - \delta) L} \sum_{k = K+1}^{k_{\max}} \Bigl( c_\theta R^{(w)}_{k-1} + \sum_{a=2}^{k} A^{(w)}_a R^{(w)}_{k-a} \Bigr).
+\]
+Multiply both counts by $L/N$. Since $\li(y) \ge (y - 2)/\log y$ and $\log y \le L$, $L \li(y)/N \ge 1 - 4/N \ge 1 - 4e^{-L_Y}$. The error term
+is at most $0.64\, \varphi(q_w) L^2 e^{-L/2}$, which decreases in $L$, and $L/N \le L_Y e^{-L_Y}$; also
+$L e^{-\delta L} \le L_Y e^{-\delta L_Y}$. So \eqref{eq:C3GRH} implies that the good primes outnumber the bad ones.
+\end{proof}
+
+\begin{lemma}\label{lem:C3GRHnum}
+Condition \eqref{eq:C3GRH} holds with $K = 9$ and $\delta = 0.15$ for $(w, Y_{\rm low}, X) = (19, e^{62}, e^{70})$, the left side being
+$< 0.147535$ against a right side $> 0.2281295$, and for $(w, Y_{\rm low}, X) = (23, e^{65}, e^{73})$, with $< 0.139061$ against $> 0.2171299$.
+\end{lemma}
+\begin{proof}
+Interval computation, \S\ref{sec:numerics}; here $q_{19}^2 = 4849845^2 < e^{62} - 2$ and $q_{23}^2 = 111546435^2 < e^{65} - 2$.
+\end{proof}
+
+\subsection{The sieve range}\label{sec:grhinputs}
+
+We verify (I7) and (I8) using the proof of \cite[Proposition~4.17, (4.37)]{Johnston}, with Lemma~\ref{lem:fixedsieve} in place of
+\cite[Theorem~2.1]{Johnston}. Let $u_0=13$, $z=e^{L/M}$, $D_\alpha=N^{1/2-\alpha}$, $H=\sqrt N/L^{b+1}$ and $s=M(1/2-\alpha)$, where $b$
+is the exponent written $B$ in \cite[Proposition~4.17]{Johnston}. For each row of the table below, $z\ge694$, $H\ge25$, $1155D_\alpha\le H$
+and $2<s\le3$: for the level condition, $\alpha L-(b+1)\log L-\log1155$ already exceeds $0.0744$ and $17.05$, respectively, at the two
+left endpoints and increases. Proposition~A.5 of \cite{Johnston} gives the product hypothesis of Lemma~\ref{lem:fixedsieve} with
+$\eps=0.00477$ and $\mathcal Q=\{3,5,7,11\}\cap\cP$ ($\cP$ and $g$ as in \S\ref{sec:qrh}), and by Lemma~\ref{lem:shift} the lower
+bound in (4.37) holds with $27\eps$ in place of $\eps C_2(\eps)$. With $V(z)\ge U_N M V_*/L$, $|\cA|>N/L$ and $c_{4,G}\le0.081$ from
+\cite[Lemmas~4.3, 4.2 and~4.16]{Johnston} respectively, and $e^2h(s)=e^{2-s}$ for $2\le s\le3$, the coefficient of $U_NN/L^2$ in (4.37)
+is bounded below by
+\[
+ M V_*\bigl(f(s)-27\eps e^{2-s}\bigr)-\frac{0.081}{U_{\rm low}L^{b-2}}.
+\]
+Use $V_*=1-142/L^2$ in the first row and $V_*=(1-1.002M/(z-1))(1-M^2/(2L^2))$ in the second. Both braces are positive, $V_*$ increases
+and the subtracted term is nonincreasing, so the following lower bounds hold throughout the indicated half-lines
+(\texttt{sieve/code/applications.py} and \texttt{v2/check\_v2\_numbers.py}).
+\[
+\begin{array}{c|cccc|c}
+L\ge & M & \alpha & b & s & \text{coefficient exceeds}\\ \hline
+73 & 11 & 0.274 & 2.001 & 2.486 & 5.119\\
+200 & 10 & 0.2 & 2 & 3 & 7.637
+\end{array}
+\]
+The first row has the parameters of the proof of \cite[Proposition~4.18]{Johnston} and proves (I7), since $5.119>0.146$. In the second
+row $7.637\,U_{\rm low}N/L^2>1$, so $S(\cA,z)\ge2$ and some sifted element $\eta=N-p\ne1$ remains. Every prime factor of $\eta$ is at
+least $z$ and $\eta<N=z^{10}$, so $\Omega(\eta)\le9$. This proves (I8).
+
+\begin{lemma}\label{lem:GRHsieve}
+Assume GRH. Let $K \ge 1$ be an integer, $73 \le L_1 < L_2$, $0 < \delta < 1$ with $\delta L_1 \ge 2$, $z_1 := e^{L_1/11}$, and let $\eps$ and the
+recursive $\mu_j$ of Lemma~\ref{lem:R3} be taken at $z = z_1$ and $M = 11$, with $\eps = S(z_1) + D(\log z_1) + 1/z_1$. Put
+$\Phi := \sum_{k=K+1}^{10} [c_\theta \mu_{k-1} + \sum_{a=2}^{k} A_a(z_1) \mu_{k-a}]$. If
+\[
+ \frac{L_2\, \Phi}{(1 - \delta) \cdot 0.146\, U_{\rm low}} + \frac{L_1^2 e^{-\delta L_1} + 5 L_2^2 e^{-L_1}}{0.146\, U_{\rm low}} < 1,
+\]
+then every even $N$ with $L_1 \le \log N \le L_2$ is $p + \eta$ with $\eta \ge 2$, $P^-(\eta) \ge N^{1/11}$ and $\Omega(\eta) \le K$.
+\end{lemma}
+
+\begin{proof}
+The proof of Lemma~\ref{lem:S4} applies without Lemma~\ref{lem:P}, with (I7) in place of (I4$'$) and $M = 11$: $z = N^{1/11} \ge z_1$, a
+$z$-rough $n < z^{11}$ has $\Omega(n) \le 10$, the bad elements number at most $N^{1-\delta}$ plus the count of Lemma~\ref{lem:R3}, which is
+bounded by its value at $z_1$ because $S(z)$, $D(\log z)$, $1/z$, $1/(z - 1)$ and $A_a(z)$ decrease in $z$, and one sifted element may be $1$.
+The term $5 L_2^2 e^{-L_1}$ is more than this needs.
+\end{proof}
+
+\begin{lemma}\label{lem:GRHsievenum}
+With $K = 9$, the condition of Lemma~\ref{lem:GRHsieve} holds on each of the $238$ intervals of \S\ref{sec:numerics}, which cover
+$73 \le \log N \le 7.7 \cdot 10^6$; the largest left side is $< 0.000265$.
+\end{lemma}
+\begin{proof}
+Interval computation, \S\ref{sec:numerics}. Here $z_1 \ge e^{73/11} > 761$, and $S(z_1)$ is bounded by enclosed prime sums below $10372$ and
+by $D(\log x)$ above, using that $\sum_{p \le x} 1/p - \log\log x - B$ decreases between consecutive primes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cor:GRH}]
+For $N \le 4 \cdot 10^{18}$ use (I1). For $4 \cdot 10^{18} \le N \le e^{62}$ use Lemma~\ref{lem:C3} with $\delta = 1/5$ and $K = 9$
+(Lemma~\ref{lem:C3num}); this step is unconditional. For $e^{62} \le N \le e^{73}$ use Lemma~\ref{lem:C3GRH} with Lemma~\ref{lem:C3GRHnum}: the
+pieces $[e^{62}, e^{70}]$ and $[e^{65}, e^{73}]$ overlap. For $73 \le \log N \le 7.7 \cdot 10^6$ use Lemma~\ref{lem:GRHsieve} with
+Lemma~\ref{lem:GRHsievenum}. For $\log N > 7.7 \cdot 10^6$ use (I8), which holds from $\log N = 200$.
+In every range $\eta \ge 2$ and $\Omega(\eta) \le 9$.
+\end{proof}
+
+\begin{corollary*}
+If the proof of the generalised Riemann hypothesis for Dirichlet $L$-functions announced by L.~Alp\"oge and formalised in Lean
+\cite{Alpoge} stands, then, without the standing assumption of this section, the bound $9$ of Theorem~\ref{cor:GRH} holds: every even $N \ge 4$ is $p + \eta$ with
+$p$ prime, $\eta \ge 2$ and $\Omega(\eta) \le 9$.
+\end{corollary*}
+
+\begin{remark}
+The value $8$ is not established by these steps. With $K = 8$, $w = 29$, $Y_{\rm low} = e^{65}$, $X = e^{73}$ and $\delta = 0.15$, the left side of
+\eqref{eq:C3GRH} is $> 0.363$ and the right side is $< 0.189$, and the left side of \eqref{eq:C3} at $X = e^{73}$, $K = 8$ and
+$\delta = 1/5$ is about $1.004$. These are failures of sufficient conditions at these parameters, not proofs that $8$ cannot be reached. The sieve range alone passes $K = 8$ when Lemma~\ref{lem:P} is added
+for $z_1 \ge 8 \cdot 10^9$. Larger $w$ lowers the bad count but costs $\varphi(q_w)$ in the error term, which is why the middle range is cut into
+pieces with growing $w$.
+\end{remark}
+\section{Computations}\label{sec:numerics}
+{\sloppy
+
+Apart from the discrete convolutions bounding the integrals $J_m$, described below, every numerical step was carried out in outward-rounded
+interval arithmetic (mpmath \texttt{iv}) or ball arithmetic (Arb, via python-flint), with decimal inputs treated as exact rationals and
+Euler's constant and Mertens' constant enclosed. The independent audit (separately written Arb scripts in the supplement's \texttt{audit/}
+directory) and the other independent checks for the version~1 certificates are identified below.
+The supplement is the \texttt{anc/} directory of the paper's record, and each script below is named by its path in it.
+For the version~1 certificates, \texttt{run\_all.sh.txt} runs the programs, \texttt{compare.py} compares the outputs with the stored records,
+and \texttt{SHA256SUMS.txt} and \texttt{REPRODUCTION.md} record the hashes and the run.
+
+Version~2 adds three directories to the supplement, and \texttt{REPRODUCTION\_v2.md} lists their files and how to rerun them.
+\texttt{erratum/} computes the piece of Lemma~\ref{lem:S4} up to $\log N = e^{32.72}$, the added interval of Theorem~\ref{thm:B}
+and, in \texttt{erratum/src/corollary4.py}, the final inequality behind (I5);
+its \texttt{replay.sh.txt} regenerates the revised certificates from copies of the files above. \texttt{sieve/code/applications.py} and
+\texttt{v2/check\_v2\_numbers.py} are separately written Arb computations of the constants in Lemma~\ref{lem:shift} and of the table in
+\S\ref{sec:grhinputs}; the second also checks the numbers in Remark~\ref{rem:inner} and, on every interval of Theorem~\ref{thm:B},
+that $f(s_1/(1 + \eps_J)) > f(s_1) - \Delta e^{2 - s_1}$. Of the computations added in version~2, those for
+Lemma~\ref{lem:S4} and Theorem~\ref{thm:B} also have two separately written implementations; the evaluation behind (I5) has one.
+The certificates of (I4$'$) in Appendix~\ref{app:js} are those of version~1, unchanged.
+
+\subsection*{The middle range}
+For Lemmas~\ref{lem:C3num}, \ref{lem:C4num} and~\ref{lem:C3GRHnum}, the coefficients $R^*_j$ and $R^{(w)}_j$ are computed from the recurrence
+in the remark after Lemma~\ref{lem:Rstar}, all of whose terms are nonnegative. The prime sums $P_{13}(k)$, $P_w(k)$, $A_a$ and $A^{(w)}_a$
+are summed exactly over the primes up to $10^5$ (or $1000$--$2000$ for large $k$), and every truncation is carried as an enclosure: the tails
+$\sum_{n > P} n^{-k} \le P^{1-k}/(k-1)$, the integral tails of $A_a$ for $a \le 80$, a geometric bound for $a > 80$, and an enclosure of
+Mertens' constant. So for \texttt{author/cert\_C3s.py} and \texttt{third/t2\_check/c3\_grh.py} the computed interval encloses the left side
+itself; its upper end proves a condition and its lower end disproves it at the stated parameters. \texttt{second/cert\_C3.py} and
+\texttt{second/cert\_C4.py} compute upper bounds.
+\begin{itemize}
+\item Lemma~\ref{lem:C3num}: at $(e^{1800}, 18)$, the enclosure is $[0.209698, 0.209801]$ in mpmath \texttt{iv} (\texttt{author/cert\_C3s.py})
+ and the Arb upper bound is $0.2098006747\ldots$ (\texttt{second/cert\_C3.py}); the independent audit's bound (\texttt{audit/t2v6/audit\_c4.py}) is
+ $< 0.2097564$. At $(e^{1800}, 17)$ the enclosure is $[0.564615, 0.564888]$. At $(e^{350}, 14)$ the Arb upper bound is
+ $0.1497600658\ldots$, and \texttt{author/cert\_C3s\_v7.py}, which evaluates \texttt{author/cert\_C3s.py}, gives the enclosure
+ $[0.149686, 0.149761]$. At $(e^{62}, 9)$ the mpmath enclosure is $[0.241321, 0.241386]$ (the case $w = 11$ of
+ \texttt{third/t2\_check/c3\_grh.py}, which is Lemma~\ref{lem:C3}), and the independent audit's Arb bound
+ (\texttt{audit/t2v6/audit\_grh9.py}) is $< 0.2413750$.
+\item Lemma~\ref{lem:C4num}: the Arb upper bound is $0.4068036291\ldots$ (\texttt{second/cert\_C4.py}), of which the term with $(1 + \eps_Y)$
+ contributes at most $0.360897\ldots$ and the rest at most $0.045906\ldots$; the independent audit's bound
+ (\texttt{audit/t2v6/audit\_c4.py}) is $< 0.4067970$. The right side is enclosed as $0.98665909713\ldots$.
+\item Lemma~\ref{lem:C3GRHnum}: \texttt{third/t2\_check/c3\_grh.py} (mpmath \texttt{iv}) gives $< 0.147535$ and $< 0.139061$ against right
+ sides enclosed above $0.2281295$ and $0.2171299$; the independent audit's Arb bounds (\texttt{audit/t2v6/audit\_grh9.py}) are
+ $< 0.1475264$ and $< 0.1390529$.
+\end{itemize}
+
+\subsection*{The integrals $J_m$}
+For Lemmas~\ref{lem:S4num}, \ref{lem:GRHsievenum} and the grids of Theorem~\ref{thm:B}, $J_m(w)$ is bounded above by cell sums: the region
+$\{u_i \ge 1, \sum u_i \le w\}$ is covered by the cubes $\prod [1 + n_i/H_c, 1 + (n_i+1)/H_c)$ whose lower corners lie in the region, and
+each cube carries the weight $\prod 1/(H_c + n_i)$ or $\prod \log(1 + 1/(H_c + n_i))$, which bounds $\int du/u$ over the cell. So
+$J_m(w) \le \sum_{n \le (w - m)H_c} D_m(n)$, where $D_m$ is the $m$-fold discrete convolution of the cell weights. The convolutions are
+direct (not by FFT), in binary64 with all terms nonnegative; every weight is multiplied by $1 + 10^{-15}$ (the logarithmic weights by
+$1 + 10^{-14}$) and every convolution and extracted sum by $1 + 10^{-10}$, which exceeds the accumulated rounding error
+($< 3.38 \cdot 10^{-12}$ relative for the lengths used). The assembly of Lemma~\ref{lem:R3} and of the conditions is in interval or ball
+arithmetic. In every application of Lemma~\ref{lem:Fp} the certificates bound $N_j(w)$ by $\sum_{i=0}^{j}\binom{j}{i}\eps^i J_{j-i}(w)$, with
+$\eps$ exactly as stated there. This is at least the closed form of Lemma~\ref{lem:Fp}, because $J_{j-i}(w-i) \le J_{j-i}(w)$, and the same
+holds for the cell sums. So the values quoted below are upper bounds for the left sides as printed. The independent audit checked the cell bounds,
+every inflated weight and every extracted sum used against Arb enclosures (\texttt{audit/t2v6/check\_float\_cells.py}), and recomputed the
+convolutions wholly in 256-bit Arb for Lemma~\ref{lem:S4num} (both cell choices), Lemma~\ref{lem:GRHsievenum} and the $950$ version~1 intervals of
+Theorem~\ref{thm:B}; every condition holds there as well.
+
+\subsection*{The Johnston--Starichkova range}
+Lemma~\ref{lem:S4num}: at $H_c = 400$ and $\delta = 0.01$, the certificates also use the common remainder
+$(L_0^2 e^{-\delta L_0} + 5 L_3^2 e^{-L_0})/(c\,U_{\rm low})$ on both pieces. It dominates the remainder in \eqref{eq:S4}, since
+$t^2 e^{-\delta t}$ decreases for $t \ge 2/\delta$. In addition, \texttt{third/t2\_check/cert\_S3P\_K18.py} replaces $0.6601618158$ in
+$U_{\rm low}$ by the smaller certified lower bound $0.66016175369\ldots$ of the twin-prime constant
+(\texttt{third/js\_cert/tp\_bound.py}). Each of these changes can only increase the left side. With them,
+\texttt{third/t2\_check/cert\_S3P\_K18.py} (logarithmic cells; the certificate of record) gives $1.339973\ldots \cdot 10^{-6}$ and
+$0.448050660\ldots$ on the two pieces, and \texttt{second/cert\_S4.py} (rational cells, $U_{\rm low}$ as defined) gives
+$1.339973\ldots \cdot 10^{-6}$ and $0.4540790\ldots$. The independent audit's bounds (\texttt{audit/t2v6/audit\_s4.py}), made in the same
+way with the twin-prime bound $0.6601617536$, are $< 0.448050660231$ and $< 0.454079084257$. The coefficients $9.8036$ and $26.218$ are read
+from the certificate of (I4$'$), Appendix~\ref{app:js}, which has two interval implementations: one in mpmath \texttt{iv}
+(\texttt{third/js\_cert/js\_cert.py}, with its twin-prime constant \texttt{third/js\_cert/tp\_bound.py}) and one in
+256-bit Arb (\texttt{audit/audit\_js.py}). For the piece
+$(3000, e^{32.72}, 26.218)$ in the proof of Theorem~\ref{thm:A}, copies of the three certificates of Lemma~\ref{lem:S4num} above with
+$32.7$ replaced by $32.72$ (made by \texttt{erratum/src/prepare\_a.py}) give $0.4571018746\ldots$ with logarithmic cells (the certificate of record) and $0.4632520373\ldots$ with rational
+cells, and the independent audit gives $< 0.4571018739$ and $< 0.4632520802$ (\texttt{erratum/expected/A\_S4\_*.txt}).
+
+\subsection*{The interval grids for Theorem~\ref{thm:B}}
+The range $350 \le \log N \le 51046$ is covered by $501$ intervals and $51046 \le \log N \le 159011874857757$ by $449$ intervals, generated
+with successive endpoint ratios $1.01$ and $1.05$, the last interval of each grid shortened to reach its endpoint. On each interval the
+parameters $(M, \lambda)$ are chosen by a floating-point search, and then every hypothesis of Lemma~\ref{lem:T} (integrality, $L_1 \ge 300$,
+$\lambda \le 100$, $H \ge 25$, $z_1 \ge 10372$ as an interval comparison, $s_1 > 2$ and $s_1, s_2 \le 4$ ($s_1 \le s_2$ because $s$
+increases with $L$), positivity of $F(s_1)$ and of the $V$ factors, and $z_1 \ge 8 \cdot 10^9$ on the second grid) and the final inequality
+are checked in interval or ball arithmetic, with $\delta = 0.05$ and rational cells with $H_c = 200$; the selected $(M, \lambda)$ of every
+interval are in the supplement's parameter files. The certificates are \texttt{second/cert\_qrhB3.py} and \texttt{second/cert\_qrhB3p.py}.
+Both call the author's \texttt{margin\_iv} from \texttt{author/cert\_qrh\_range.py} with its own $K$ set to $M - 1$, so that it returns
+$\mathrm{main} - \mathrm{rem} - e^{-L_1}$; \texttt{margin\_iv} applies the gates on $M$, $L_1$, $\lambda$, $H$, $s_1$, $s_2$, $F(s_1)$ and
+the $V$ factors, but of the gates on $z_1$ it checks only $z_1 \ge 694$ and $z_1^{M-1} \ge 10372$. The gate $z_1 \ge 10372$ is applied by
+the two scripts themselves, which search only over $\log z_1 \ge \log 10372 + 0.01$ and assert $z_1 > 10372$ in ball arithmetic on every
+interval, and the gate $z_1 \ge 8 \cdot 10^9$ by \texttt{second/cert\_qrhB3p.py}, also in ball arithmetic. Over the two grids, $z_1 > 10493$
+(with $M \le 48$) and $\log z_1 \ge 1595.1875$ (with $M \le 32$). No interval fails; the least relative margins
+$(\mathrm{main} - \mathrm{rem} - e^{-L_1} - \mathrm{bad})/\mathrm{main}$ (with $\mathrm{bad}_P$ on the second grid) are $0.9030\ldots$ and
+$0.4237\ldots$, and the independent audit's Arb calculation of the second (\texttt{audit/t2v6/audit\_v6.py}, all 950 intervals) is
+$> 0.42371750647$. The constant $c_E$ (\texttt{cE\_i} in \texttt{author/cert\_qrh\_range.py}) is the term-by-term majorant of
+Proposition~\ref{prop:psi} on the rectangle $t \in [e^{L_1/2}, e^{L_2}]$, $q \le H(L_2)$: the terms decreasing in $L$ are evaluated at $L_1$
+and the increasing ones (the $Z_1$ term, with $T' \le 1 + e^{L_2/8}$ and $q = H(L_2)$) at $L_2$.
+The added interval $[159011874857757, 162224127810051]$ in the proof of Theorem~\ref{thm:B} was certified in the same way, with
+$\Delta = 0.73458$, by a copy of \texttt{second/cert\_qrhB3p.py}, which selected $(M, \lambda) = (20, 1/10)$, and by a copy of
+\texttt{audit/t2v6/audit\_v6.py}, which encloses both $\lambda = 1/10$ and its binary64 value (both copies are made by
+\texttt{erratum/src/prepare\_b.py}); the relative margin exceeds $0.42791084$ in both, and the parameters are recorded in
+\texttt{erratum/expected/B\_budget/cert\_qrhB3p\_K14\_159011874857757\_162224127810051.json}.
+
+\subsection*{The sieve range under GRH}
+Lemma~\ref{lem:GRHsievenum}: \texttt{third/t2\_check/cert\_grh\_sieve.py} covers $[73, 7.7 \cdot 10^6]$ by $238$ intervals with endpoint ratio
+$1.05$, takes $H_c = 400$, chooses $\delta$ among $0.30$, $0.25$, $0.20$, $0.15$, $0.10$, $0.05$ and $0.01$ with $\delta L_1 \ge 2$ on each interval, and
+bounds $S(z_1)$ for $z_1 < 10372$ by the values at primes of $\sum_{p \le x} 1/p - \log\log x - B$, which decreases between consecutive
+primes, together with $D(\log x)$ above $10372$. The largest left side is $0.0002645896\ldots$, on the last interval. The independent
+audit's Arb grid (\texttt{audit/t2v6/audit\_grh9.py}; exact rational endpoints, $H_c = 400$) gives every row below $0.000265$.
+
+\subsection*{What limits the method}
+For Theorem~\ref{thm:A} the binding steps at $K = 17$ are Lemma~\ref{lem:C3} at $e^{1800}$, Lemma~\ref{lem:C4} (upper bound about $1.07$)
+and the second piece of Lemma~\ref{lem:S4} (about $14.3$). For Theorem~\ref{thm:B}, $K = 13$ would need the sieve range to start lower than
+$e^{350}$, which needs Lemma~\ref{lem:T} with $z_1 < 10372$ (possible through the general form of Lemma~\ref{lem:Fp}, with
+$\eps = S(z_1) + D(\log z_1) + 1/z_1$) and Lemma~\ref{lem:Q} below $L = 300$, and the top range, where $13$ is not established on $103$ of
+$449$ intervals at the parameters found by the search. Under GRH the binding step for $K = 8$ is the middle range at $e^{73}$.\par}
+\appendix
+\section{Proof of Proposition~\ref{prop:psi}}\label{app:psi}
+
+Throughout, $\chi$ is primitive modulo $q > 1$, $t \ge 16$ and $3 \le h \le t$.
+We use the Brun--Titchmarsh inequality of Yamada \cite[Theorem 2]{Yamada}, which sharpens Montgomery--Vaughan \cite{MV}: for $x > 0$
+and $y > 1$, $\pi(x + y) - \pi(x) < 2y/(\log y + 0.8601)$. We apply it only with the integer length $H = \lceil h \rceil$:
+$\pi(t + h) - \pi(t) \le \pi(t + H) - \pi(t) < 2H/(\log H + 0.8601) \le 2(h + 1)/(\log h + 0.8601) \le 2h/\log h$, the last step
+because $\log h \le 0.8601 h$. We also use the zero count of \cite[Corollary 1.2]{BMOR21}: for $\chi$ of conductor $q > 1$ and $T \ge 5/7$,
+the number $N(T, \chi)$ of zeros $\rho = \beta + i\gamma$ with $0 < \beta < 1$ and $|\gamma| \le T$ satisfies
+$|N(T, \chi) - \frac{T}{\pi}\log\frac{qT}{2\pi e}| \le 0.298 \log(qT) + 4.358$. Put $a = 0.298$, $b = 4.358$,
+$N^+(u) := \frac{u}{\pi}\log\frac{qu}{2\pi e} + a\log(qu) + b$.
+
+\emph{The weight.} Let $r_t(u) = 1$ on $[0, t]$, $(t + h - u)/h$ on $[t, t + h]$, $0$ for $u \ge t + h$, let $r_1$ be the same with
+$(t, h) = (1, 1)$, and $w = r_t - r_1$. Then $w$ is continuous, supported on $[1, t + h]$, and since $\Lambda(1) = 0$ and $r_1(n) = 0$ for
+$n \ge 2$, $\psi_w := \sum_n \Lambda(n)\chi(n) w(n) = \sum_n \Lambda(n)\chi(n) r_t(n)$. Hence $|\psi(t, \chi) - \psi_w| \le \sum_{t < n < t+h}
+\Lambda(n)$. By Brun--Titchmarsh the primes contribute at most $\log(t + h) \cdot 2h/\log h$; for $k \ge 2$ there are at most
+$(t + h)^{1/k} - t^{1/k} + 1 \le h/(k\sqrt t) + 1$ prime powers $p^k$ in $(t, t + h]$, each weighted $\log p \le \log(t + h)/k$, so they
+contribute at most $\log(t + h)(0.65 h/\sqrt t + \log\log_2(t + h) + 1)$.
+
+\emph{The transform.} $W(s) := \int_0^\infty w(u) u^{s-1}\,du = W_t(s) - W_1(s)$ with
+$W_t(s) = \frac{(t+h)^{s+1} - t^{s+1}}{h s (s+1)} = \frac{1}{hs}\int_t^{t+h} u^s\,du$ and $W_1(s) = \frac{2^{s+1} - 1}{s(s+1)}$. Both have a
+simple pole at $s = 0$ with residue $1$, so $W$ is entire, $W(s) = O(|s|^{-2})$ in vertical strips, and $|W(s)| \le 2/|s|^2$ on
+$\operatorname{Re} s = -U$ for every half-odd $U \ge 7/2$.
+
+\emph{The explicit formula.} By Mellin inversion (absolutely convergent on $\operatorname{Re} s = 2$),
+\[
+ \psi_w = \frac{1}{2\pi i}\int_{(2)} \Bigl(-\frac{L'}{L}(s, \chi)\Bigr) W(s)\,ds .
+\]
+Shift the contour to $\operatorname{Re} s = -U$ along
+horizontal segments at heights $\pm T_k \to \infty$ chosen with $\bigl||\gamma| - T_k\bigr| \gg 1/\log(qT_k)$ for all zeros; there
+$|L'/L(s, \chi)| \ll \log^2(qT_k)$ for $-1 \le \sigma \le 2$ and $\ll \log(q|s|)$ for $\sigma \le -1$, while on $\operatorname{Re} s = -U$,
+$|L'/L| \ll \log(q(U + |\tau|))$ \cite[Chapters 17 and 19]{Davenport}. Only the existence of such heights and these growth rates are used, so
+no constant is lost. As $\chi$ is nonprincipal there is no pole at $s = 1$, and $\psi_w = -\sum_\rho W(\rho)$ over all zeros of $L(s, \chi)$,
+trivial and nontrivial, with multiplicity, the sum converging absolutely.
+
+\emph{Nontrivial zeros.} By the hypothesis and the functional equation, $1/8 \le \beta \le 7/8$, so $|\rho| \ge 1/8$ and $|\rho + 1| \ge |\rho|$.
+From the two forms of $W_t$, $|W_t(\rho)| \le (t+h)^{\beta}\min\bigl(1/|\rho|,\ 2T'/(|\rho||\rho+1|)\bigr)$, so
+$\sum_\rho |W_t(\rho)| \le (t + h)^{7/8} Z_1(q, T')$ with $Z_1(q, T') := \sum_\rho \min(1/|\rho|, 2T'/(|\rho||\rho+1|))$. Also
+$|W_1(\rho)| \le (2^{\beta+1} + 1)/(|\rho||\rho+1|) \le 4.67/(|\rho||\rho+1|)$, and we put $Z_2(q) := \sum_\rho 1/(|\rho||\rho+1|)$.
+Split the zeros with $|\gamma| \le T'$ into $|\gamma| \le 1$ (each term $\le 8$, at most $N(1) \le N^+(1)$ of them) and $1 < |\gamma| \le T'$
+(each term $\le 1/|\gamma|$); for $|\gamma| > T'$ use $2T'/\gamma^2$. Stieltjes integration by parts against $N(u) \le N^+(u)$ ($u \ge 5/7$),
+dropping a nonpositive boundary term, gives
+\[
+ Z_1(q, T') \le 7N^+(1) + \int_1^{T'} \frac{N^+(u)}{u^2}\,du + 4T'\int_{T'}^\infty \frac{N^+(u)}{u^3}\,du,
+\]
+and evaluating the integrals gives the bound for $Z_1$ in Proposition~\ref{prop:psi}. Similarly
+$Z_2(q) \le \frac{64}{9}N(1) + \sum_{|\gamma| > 1}\gamma^{-2} \le (\frac{64}{9} - 1)N^+(1) + 2\int_1^\infty N^+(u)u^{-3}\,du$, which gives the
+bound for $Z_2$ (as $55/9 < 6.12$).
+
+\emph{Trivial zeros.} They are at $0, -2, -4, \dots$ for even $\chi$ and at $-1, -3, \dots$ for odd $\chi$. One has
+$|W(0)| \le \log(t + h) + 1$, $|W(-1)| \le 1/t + \log 2 \le 1$, and $|W(-k)| \le t^{-k}/k + 1/(k(k-1))$ for $k \ge 2$, summing to at most
+$1.01$; in all, at most $\log(t + h) + 3.1$.
+
+Collecting the terms gives $|\psi(t, \chi)| \le E(t, h, q)$; the term $h/2 + 3/2$ in $E$ (which comes from the principal character in the
+general statement) is not needed here and is kept only as a harmless upper bound. \qed
+\section{The coefficient in (I4$'$)}\label{app:js}
+
+We use the parameters of (I4): $(Y_0,\alpha_1,\alpha_2,C)=(7.9,7,2,3.98)$,
+$u_0=400$, $\delta=1.3$, $\alpha=1/4$, and $M=40$.
+We use $\eps=0.0005543$ and $\xi\le801$ from \cite[proof of Theorem~1.3]{JS}.
+For each even $N\ge X_2'$, apply \cite[Theorem 4.2]{JS} separately with $X_2=N$, with Lemma~\ref{lem:fixedsieve} in place of
+\cite[Theorem~6]{BJS}. Each sequence sifted in that proof has a single density on the primes not removed, and the above $\eps$ gives the
+product hypothesis. Since $27\eps<113\eps$, Lemma~\ref{lem:shift} gives the inequalities of \cite[Theorem~6]{BJS} with the values
+$C_1(\eps)=113$ and $C_2(\eps)=114$ used in \cite[proof of Theorem~1.3]{JS}, and with $C_1(\eps)=C_2(\eps)=114$; these constants are
+thus justified by Appendix~\ref{app:sieve} rather than by \cite[Table~1]{BJS}.
+Write
+\begin{gather*}
+ L=\log N\ge L_0:=2736.86,\quad w=L-5\log L,\\
+ j(w)=\frac{1.3841\cdot7\log w}{\log(7\log w)},\quad
+ s_J(L)=40\left(\frac14-\frac{14\log L}{L}\right).
+\end{gather*}
+For the $\ell+1$ remainder sums indexed by $0\le j\le\ell$ in \cite[(146)]{BJS}, imported in \cite[Theorem 4.2(b)]{JS},
+we use $\ell+1\le \kappa(t):=1.3841t/\log t$ whenever $k_1\le e^t$ is odd and squarefree,
+$\ell=\omega(k_1)$ and $t\ge55$. Indeed, let $t_m$ be the logarithm of the product
+of the first $m$ odd primes and let $p_m$ be the last of these primes.
+We have $t_{18}=\log(3\cdot5\cdots67)>56.63$, $\kappa(55)>18$ and $\kappa(t_{18})>19$.
+Below $t_{18}$ there are at most $17$ prime factors. Beyond it, $\kappa'$ decreases and
+$t_m< c_\theta p_m$ by (I3), so
+\[
+ \kappa(t_m)-\kappa(t_{m-1})\ge \kappa'(t_m)\log p_m
+ \ge 1.3841(1-1/\log t_m)(1-\log c_\theta/\log t_m)>1
+ \qquad(m\ge19).
+\]
+Induction and monotonicity of $\kappa$ give the claim. Here $t=7\log w>55$ and $\kappa(t)=j(w)$.
+Set $\mathfrak S_2=\prod_{p>2}(1-(p-1)^{-2})$ and $T=2e^{-\gamma}\mathfrak S_2$.
+
+\emph{Correction to the definition of $a$.}
+In \cite[\S2.1, p.~5]{JS} (arXiv v3), the denominator $\log^{1+\delta}n$
+in $a(X_2)$ should read $\log^\delta n$, as in the definition (138) of \cite{BJS}. We use
+\[
+ a(X_2)=a_1(X_2)\max_{n\ge X_2}\left[
+ \frac{\log\log\log n}{\log^\delta n}\mathfrak S_2^{-1}
+ \left(e^\gamma\log\log(\log^{\alpha_1}x_1(n))
+ +\frac{2.5}{\log\log(\log^{\alpha_1}x_1(n))}\right)\right].
+\]
+This is supported by the proof of \cite[Theorem 44(b)]{BJS} imported in
+\cite[Theorem 4.2(b)]{JS}: the error bound
+$a_1NV^{(\ell)}\log\log\log N/\log^{1+\delta}N$ becomes
+$a_1|A|V^{(\ell)}\log\log\log N/\log^\delta N$ using $|A|>N/\log N$.
+The theorem expresses the error relative to $|A|V(z)$.
+Neither $a_1$ nor the outside factor changes. The authors' Mathematica notebook for the unconditional case
+(\url{https://github.com/DJmath1729/prime_and_almost_prime}, commit \texttt{b2330c99d8}, definition of $a$) also uses $\delta$.
+
+\emph{Hypotheses.}
+The condition $\log\log x_1(X_2)\ge7.9$ reads $w\ge e^{7.9}$.
+At $L=L_0$, $w-e^{7.9}>0.00483894$, and the other conditions have margins
+\begin{gather*}
+ \frac w2-7\log w-7\log L>1237.94,\quad
+ 7\log L-\log10^9>34.67,\quad 1-801/L^2>0.999893,\\
+ \frac1{74}-\eps>0.012959,\quad
+ \frac L4-7\log w-2.5\log L-400(1+9\cdot10^{-7}/\log400)>209.12,\\
+ 0.2L-14\log L>436.56,\qquad w^{1.3}>28853.95>3022.
+\end{gather*}
+These margins persist: $w$ increases, $\log L/L$ decreases, and the support
+and level expressions have positive derivatives.
+Also $N\ge4\cdot10^{18}$, $z_0=N^{1/40}>10^{12}$, and $w^{1.3}>15015$,
+so $\eps_1(N,\delta)\le1/11$. Finally $s_J(L)\ge8.3805685>7$, giving
+$f(s_J(L)),f(10)\ge1-\rho$ and $\overline m\le\rho$, where $\rho=0.000105$.
+Here $f$ increases and $F$ decreases to $1$ (see \cite[\S2]{JS}), so these follow from $1-f(6)\le1.05\cdot10^{-4}$ and
+$F(7)-1\le5\cdot10^{-6}$; ball arithmetic on the closed forms quoted there gives $1-f(6)=1.0493998\ldots\cdot10^{-4}$ and
+$F(7)-1=4.9945225\ldots\cdot10^{-6}$ (\texttt{author/fF\_enclose.py}).
+We use $h(s_J(L))<0.000082075421$; the bound $h\le10^{-5}$ printed in
+the proof of \cite[Theorem 1.3]{JS} is too small
+($h(s_J(L))>8.4\cdot10^{-5}$ at their $X_2$).
+
+\emph{Suprema and decreasing majorants.}
+In the supremum defining $p_2$, $Q(x_1(N))$ and $\nu(x_1(N))$ are fixed
+while $t=\log y\ge w$ varies. The $C$ contribution is constant, and
+$t^2e^{-\nu t}$ decreases since $\nu w>11.92>2$.
+The remaining terms decrease, so the supremum is attained at $y=x_1(N)$.
+The arXiv v3 definition of $p_2$ in \cite[\S2.1]{JS} contains a stray line
+``$+18.78(\log y)^{2.515}\exp(-0.8274\sqrt{\log y})+c_1p_3(y)$'' with $p_3$ undefined.
+It is not in the authors' notebook, and we omit it; its first term is below $2\cdot10^{-9}$ here.
+For $c_1$, the exponent $E_P(t)=t/(2\cdot2.0452\cdot7\log t)$ satisfies
+$dE_P/d\log t>10.41497>2$; its denominator improves and its other terms decrease.
+
+Put $r(L)=\log\log L$ and $q(L)=\log(7\log w)$, and define
+\begin{align*}
+ M_3(L)&=\left(\frac{1.5}{L}+\frac{L+7\log L}{L-7\log L}\right)
+ \left(\frac Lw\right)^{1.3}
+ \left[e^\gamma\left(1+\frac{\log1.3}{r(L)}\right)
+ +\frac{2.5}{\log(1.3\log w)r(L)}\right]
+ +\frac{1.3841L^{3.3}e^{-L}}{\log L\,r(L)},\\
+ \Gamma(L)&=\frac{1.3841\cdot7\log L}{L^{0.7}r(L)q(L)},\\
+ A_*(L)&=\frac{r(L)}{\mathfrak S_2L^{1.3}}
+ \left[e^\gamma(\log7+r(L))+\frac{2.5}{q(L)}\right].
+\end{align*}
+Then $c_3(N)\le M_3(L)$, $a_1(N)\le c_2(N)\Gamma(L)+M_3(L)$, and
+$a(N)\le[c_2(N)\Gamma(L)+M_3(L)]A_*(L)$.
+All three majorants decrease for $L\ge L_0$.
+For $M_3$, use the decrease of $\log L/L$ and the displayed positive factors.
+For $\Gamma$, use the decrease of $\log L/L^{0.7}$ and the increasing denominators.
+For the first term of $A_*$, the numerator's logarithmic derivative is
+\[
+ \frac1{\log L}\left(\frac1{r(L)}+\frac1{\log7+r(L)}\right)<1.3;
+\]
+for its second term, $r(L)/L^{1.3}$ decreases and $q(L)$ increases.
+The terms of $c_2$ decrease as well. In particular $a(N)<0.00379644$ for $L\ge L_0$.
+
+\emph{Finite interval computation.}
+Let $E_i(L)=\eps C_i(\eps)e^2h(s_J(L))$ and set
+\[
+ \mathfrak B(L)=1-\rho-\rho/11-(1+1/11)E_2(L)
+ -(3/11+a(N))(\rho+E_1(L))-a(N)-1602/L^2.
+\]
+The factor $40(1+\xi/L^2)$ in case (b) cancels its reciprocal in the final
+remainder term. Once $\mathfrak B(L)>0$, dropping the excess positive factor gives
+\[
+ C_b(L)=40\mathfrak B(L)-\frac{c_4^*(N)j(w)}{LT}.
+\]
+We enclose this expression on $[L_0,3000]$, retaining the denominator $L$.
+For each interval, evaluate $M_3,\Gamma,A_*$ at its left endpoint and enclose
+$c_2(N)$ on the whole interval.
+
+The certificate \texttt{audit/audit\_js.py}, with output \texttt{expected/audit/audit\_js.json}, uses
+256-bit Arb arithmetic and exact rational endpoints. It verifies a cover by
+twelve adjacent intervals with no gaps. With $C_1=C_2=114$ and the certified
+bound $\mathfrak S_2>0.6601617536$, the minimum lower enclosures are
+$>38.41700825$ in case (a) and $>9.80367826$ in case (b).
+The brace is positive on every interval. The output retains every interval
+and its bounds; the first is
+$[136843/50,280267621/102400]=[2736.86,2736.988486328125]$.
+The certificate also checks $C_1=113$, as given in \cite{JS}.
+An mpmath interval implementation, \texttt{third/js\_cert/js\_cert.py}, confirms
+the conservative conclusions $C_a>38.417$ and $C_b>9.8036$.
+
+\emph{Infinite tail.}
+For $L\ge3000$, replace $w/L$ by 1 in the positive remainder terms and freeze
+$1/\beta$ at its upper bound at $L=3000$.
+Including $j$, the delicate exponential terms have adverse logarithmic
+derivatives at most $1+2/\log w_0<1.254$.
+The exponent derivatives satisfy
+\[
+ \frac{dE_P}{d\log w}>10.41497,\qquad
+ \frac{dE_S}{d\log w}>1.45786,\qquad
+ E_S(w)=\frac{100w^{0.35}}{1.3^2\log^2w},
+\]
+and both increase. Thus these terms decrease. The $C$ term and remaining
+power and exponential terms decrease even after multiplication by $j$.
+The partial-summation multiplier decreases. For the deletion term times $j/L$,
+an upper logarithmic derivative is $-1/2+0.5/L+1/(w\log w)<0$.
+Also $M_3,\Gamma,A_*$ decrease, while $s_J(L)$ increases and $h(s_J(L))$ decreases.
+Evaluation at 3000 gives coefficients $>39.28$ in case (a) and $>26.218$ in case (b): both implementations give more than
+$26.2182$ in case (b), and \texttt{audit/audit\_js.py}, with $C_1=C_2=114$, encloses it above $26.21829064$.
+
+The coefficients therefore exceed $38.417$ and $9.8036$ on $[L_0,3000]$, and $39.28$ and $26.218$ for $L\ge3000$.
+Their positivity and $|A|>N/L$ give
+$S(\cA,N^{1/40})>9.8036\,U_NN/L^2$ for every even $N$ with $L_0\le\log N\le3000$, and
+$S(\cA,N^{1/40})>26.218\,U_NN/L^2$ for every even $N$ with $\log N\ge3000$, proving (I4$'$).
+\section{A linear sieve bound with the product hypothesis at \texorpdfstring{$z$}{z} only}\label{app:sieve}
+
+The proof of \cite[Lemma~11]{BJS}, and of \cite[Proposition~2.6]{Johnston}, applies the induction hypothesis to $(D/p,p)$ for primes
+$p<z$, and in the case $n$ odd, $1\le s<3$, it also uses the endpoint $D^{1/3}$. It therefore uses
+$\prod_{u\le q<v}(1-g(q))^{-1}\le K\log v/\log u$ for upper endpoints $v<z$. The hypothesis of \cite[Theorem~6]{BJS} and
+\cite[Theorem~2.1]{Johnston} states this bound for $v=z$ only, and in our applications it can fail for smaller $v$
+(Remark~\ref{rem:inner}). A public repository \cite{Visio} states independently that the induction in \cite{BJS} uses the product
+hypothesis at upper endpoints below~$z$. We use instead the following bound, whose proof needs the product hypothesis only at $z$. It assumes a single
+density $g$, as in each of our applications.
+
+\begin{lemma}\label{lem:fixedsieve}
+Let $\cA=(a(n))_{n\ge1}$ with $a(n)\ge0$ and $|\cA|=\sum_na(n)<\infty$. Let $\cP$ be a set of primes, $\mathcal Q\subseteq\cP$ a finite
+set, $Q$ the product of the elements of $\mathcal Q$, $P(z)=\prod_{p\in\cP,\,p<z}p$ and $S(\cA,z)=\sum_{(n,P(z))=1}a(n)$. Let $g$ be multiplicative
+with $0\le g(p)<1$ for $p\in\cP$, define $r(d)$ by $\sum_{d\mid n}a(n)=g(d)|\cA|+r(d)$, and put $V(z)=\prod_{p\in\cP,\,p<z}(1-g(p))$.
+Fix $z>1$. Suppose that, for some $0<\eps\le1/74$,
+\[
+ \prod_{\substack{p\in\cP\setminus\mathcal Q\\ u\le p<z}}(1-g(p))^{-1}\le(1+\eps)\frac{\log z}{\log u}\qquad(1<u<z).
+\]
+Let $D\ge z$, $s=\log D/\log z$, $t=s/(1+\eps)$ and $R=\sum_{d\mid P(z),\,d<QD}|r(d)|$. Then
+\[
+ S(\cA,z)\le|\cA|V(z)F(t)+R,\qquad\text{and, if }D\ge z^2,\qquad S(\cA,z)\ge|\cA|V(z)f(t)-R,
+\]
+where $F(t)=2e^\gamma/t$ for $0<t\le3$, $f(t)=0$ for $0<t\le2$, and $F$ and $f$ are otherwise as in \cite[(8)]{BJS}.
+\end{lemma}
+
+\begin{lemma}\label{lem:shift}
+Let $h$ be as in \cite[(7)]{BJS} and $1<K\le75/74$. Then $0\le F(s/K)-F(s)\le27(K-1)e^2h(s)$ for $s\ge1$, and
+$0\le f(s)-f(s/K)\le27(K-1)e^2h(s)$ for $s\ge2$.
+\end{lemma}
+
+With $K=1+\eps$, Lemmas~\ref{lem:fixedsieve} and~\ref{lem:shift} give the two inequalities of \cite[Theorem~6]{BJS} for a single
+density, with $27$ in place of $C_1(\eps)$ and $C_2(\eps)$ and with $\le$ and $\ge$ in place of $<$ and $>$. When $|\cA|V(z)>0$ they
+hold strictly with any larger constants.
+
+\begin{remark}\label{rem:inner}
+Let $N=2^{642}$. The interval of \S\ref{sec:numerics} containing $\log N$ applies Lemma~\ref{lem:T} with $M=48$ and $\lambda=1/10$,
+so that $z=N^{1/48}>10372$ and $s=3.0176\ldots$. The primes $239>103>29>23>19>17$ give a nonzero term of $T_6(D_s,z)$, in the notation before \cite[Lemma~11]{BJS}.
+Along this term the induction reaches $T_1(Y,19)$ with $Y=D_s/(239\cdot103\cdot29\cdot23\cdot19)$, and uses the product bound on
+$[u,19)$ with $u=Y^{1/3}=16.543\ldots$. That product is $16/15$, while $(75/74)\log19/\log u<1.0636$
+(\texttt{v2/check\_v2\_numbers.py}).
+\end{remark}
+
+\begin{proof}[Proof of Lemma~\ref{lem:fixedsieve}]
+Put $K=1+\eps$. Let $p_1<\dots<p_k$ be the primes of $\cP\setminus\mathcal Q$ below $z$, $g_i=g(p_i)$,
+$\rho(u)=\prod_{p\in\cP\setminus\mathcal Q,\,u\le p<z}(1-g(p))^{-1}$, $a_i=1/\rho(p_i)$ and $a_{k+1}=1$. Then $a_i=(1-g_i)a_{i+1}$, and
+the hypothesis at $u=p_i$ gives $\log p_i\le Ka_i\log z$.
+
+\emph{Weights.} Let $x_1,\dots,x_k$ be independent random variables, $x_i$ taking values in $[a_i,a_{i+1}]$ with density
+$a_i/(g_ix^2)$ if $g_i>0$ (its integral is $1$), and $x_i=a_i$ if $g_i=0$. Put $\ell_i=Kx_i\log z$, so that $\ell_i\ge\log p_i$ and
+$\ell_i$ is nondecreasing in $i$. For $d=p_{i_1}\cdots p_{i_m}$ with $i_1>\dots>i_m$, let $\lambda^+(d)=\mu(d)$ if
+$\ell_{i_1}+\dots+\ell_{i_{j-1}}+3\ell_{i_j}<\log D$ for every odd $j\le m$, and $\lambda^+(d)=0$ otherwise. Define $\lambda^-$ in the
+same way with even $j$, and put $\lambda^\pm(1)=1$. These are the weights of \cite[Theorem~9.3]{Nathanson} with $\ell_i$ in place of
+$\log p_i$. If $\lambda^\pm(d)\ne0$ then $d<D$: if position $m$ is tested, because $\log d\le\sum_j\ell_{i_j}$; if position $m-1$ is
+tested, because also $\ell_{i_m}\le\ell_{i_{m-1}}$; otherwise $d$ is a prime below $z\le D$.
+
+\emph{Pointwise bounds.} For $v_1,\dots,v_k\in[0,1]$, expanding $\prod_i(1-v_i)$ and grouping the omitted divisors by their first
+failed test gives
+\[
+ \sum_d\lambda^\pm(d)\prod_{p_i\mid d}v_i-\prod_{i\le k}(1-v_i)=\pm\sum v_{i_1}\cdots v_{i_m}\prod_{i<i_m}(1-v_i)=:\pm\Sigma^\pm(v),
+\]
+the sum running over the $i_1>\dots>i_m$ that pass every earlier test of the relevant parity and fail the test at position $m$. Let
+$Q'$ be the product of the elements of $\mathcal Q$ below $z$. Taking $v_i=\mathbf 1_{p_i\mid n}$, multiplying by
+$\mathbf 1_{(n,Q')=1}=\sum_{e\mid(n,Q')}\mu(e)$ and summing against $a(n)$ gives
+\[
+ S(\cA,z)\le|\cA|V(z)\Bigl(1+\frac{\Sigma^+(g)}{V_0}\Bigr)+R,\qquad S(\cA,z)\ge|\cA|V(z)\Bigl(1-\frac{\Sigma^-(g)}{V_0}\Bigr)-R,
+\]
+where $V_0=\prod_{i\le k}(1-g_i)$ and $\Sigma^\pm(g)$ has $v_i=g_i$. Indeed the products $ed$ are distinct divisors of $P(z)$ below
+$QD$, with coefficients of modulus at most $1$. This holds for every value of the $x_i$, hence also with $\Sigma^\pm(g)$ replaced by its
+expectation.
+
+\emph{Expectation.} A term of $\Sigma^\pm(g)/V_0$ equals $g_{i_1}\cdots g_{i_m}\rho(p_{i_m})$ when the labels pass its tests. Since
+$g_i\cdot a_i\,dx/(g_ix^2)=a_i\,dx/x^2\le dx/x$ for $x\ge a_i$, and $\rho(p_i)g_i\cdot a_i\,dx/(g_ix^2)=dx/x^2$, the expectation of
+the term is at most the integral of $\prod_{j<m}dx_j/x_j\cdot dx_m/x_m^2$ over the box $\prod_j[a_{i_j},a_{i_j+1}]$, intersected with
+the region where its tests hold with $x_j$ in place of $\ell_{i_j}$ and $t$ in place of $\log D$. Terms with some $g_{i_j}=0$ vanish. The
+boxes of different terms are disjoint up to boundaries and lie in $1\ge x_1\ge\dots\ge x_m>0$. Hence the expected depth-$m$ part of
+$\Sigma^\pm(g)/V_0$ is at most
+\[
+ I_m(t)=\int\prod_{j<m}\frac{dx_j}{x_j}\cdot\frac{dx_m}{x_m^2},
+\]
+taken over $1\ge x_1\ge\dots\ge x_m>0$ with $x_1+\dots+x_{j-1}+3x_j<t$ at the positions $j<m$ of the parity of $m$, and
+$x_1+\dots+x_{m-1}+3x_m\ge t$.
+
+\emph{The integrals.} First, $I_1(t)=\int_{(0,1]\cap[t/3,\infty)}dx/x^2=(3/t-1)_+$. For $m\ge2$, put $x_j=x_1y_{j-1}$ for $j\ge2$. The conditions on
+the $y$ are those of depth $m-1$ with $t/x_1-1$ in place of $t$, and the last factor gives an extra $1/x_1$. Hence
+\[
+ I_m(t)=\int_0^cI_{m-1}\Bigl(\frac t{x}-1\Bigr)\frac{dx}{x^2}=\frac1t\int_{t/c}^\infty I_{m-1}(v-1)\,dv,
+\]
+with $c=\min(1,t/3)$ for odd $m$ and $c=1$ for even $m$. These are the recursions \cite[(15)--(17)]{BJS}, so $I_m=f_m$ for odd $m$ and
+$t\ge1$, and for even $m$ and $t\ge2$. By \cite[Theorem~9.4]{Nathanson}, $1+\sum_{m\text{ odd}}f_m=F$ on $[1,\infty)$ and
+$1-\sum_{m\ge2\text{ even}}f_m=f$ on $[2,\infty)$. This proves the upper bound for $t\ge1$ and the lower bound for $t\ge2$. For $0<t<1$,
+$1+I_1(t)=3/t$ and $I_m(t)=(3/t)f_m(3)$ for odd $m\ge3$, so $1+\sum_{m\text{ odd}}I_m(t)=(3/t)F(3)=F(t)$. For $t<2$ the lower bound is
+$S(\cA,z)\ge0\ge-R$, since $f(t)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:shift}]
+Put $c_0=2e^\gamma$ and let $\rho_D$ be Dickman's function. Both sides of $u(F(u)-f(u))=c_0\rho_D(u-1)$ equal $c_0$ on $[1,2]$, and for
+$u\ge2$ their derivatives are $-(F-f)(u-1)$ and $-c_0\rho_D(u-2)/(u-1)$, so the identity holds for $u\ge1$. Each $f_m$ is nonincreasing
+by \cite[(15)--(17)]{BJS}, so $F$ decreases and $f$ increases. For $u\ge2$, $uF'(u)=f(u-1)-F(u)$ and $uf'(u)=F(u-1)-f(u)$, so
+$|uF'(u)|$ and $|uf'(u)|$ are at most $(F-f)(u-1)=c_0\rho_D(u-2)/(u-1)$. For $u<2$, $|uF'(u)|=c_0/u$ and $f'(u)=0$. Also
+$\rho_D(v)\le1/\lfloor v\rfloor!$, since $v\rho_D(v)=\int_{v-1}^v\rho_D\le\rho_D(v-1)$ for $v\ge1$.
+
+Each difference in the lemma is at most $\log K\le K-1$ times the supremum of $|u\phi'(u)|$ over $s/K\le u\le s$, with $\phi=F$ or $f$.
+If $s\le3$, this supremum is at most $c_0K$, while $e^2h(s)\ge e^{-1}$ and $c_0Ke<10$. If $s\ge3$, then $u>2$. With $j=\lfloor u-2\rfloor$,
+$s/(u-1)\le2K$ and $s<K(j+3)$, the ratio of $|u\phi'(u)|$ to $e^2h(s)=3e^{2-s}/s$ is at most
+\[
+ \frac{2Kc_0}{3}e^{3K-2}\frac{e^{Kj}}{j!}\le\frac{Kc_0}{3}e^{5K-2}<27,
+\]
+because $e^{Kj}/j!$ is largest at $j=2$ when $2<e^K<3$.
+\end{proof}
+\begin{thebibliography}{99}
+
+\bibitem{Alpoge} L. Alp\"oge, note announcing a proof of the Riemann hypothesis and of the generalised Riemann hypothesis for
+ Dirichlet $L$-functions, 20 November 2026, \url{https://alpo.ge/remark.pdf}.
+
+\bibitem{BKK} J. Bayless, P. Kinlaw and D. Klyve, \emph{Sums over primitive sets with a fixed number of prime factors}, Math. Comp. \textbf{88}
+ (2019), 3063--3077.
+
+\bibitem{BMOR18} M. A. Bennett, G. Martin, K. O'Bryant and A. Rechnitzer, \emph{Explicit bounds for primes in arithmetic progressions},
+ Illinois J. Math. \textbf{62} (2018), 427--532; arXiv:1802.00085.
+
+\bibitem{BMOR21} M. A. Bennett, G. Martin, K. O'Bryant and A. Rechnitzer, \emph{Counting zeros of Dirichlet $L$-functions}, Math. Comp.
+ \textbf{90} (2021), 1455--1482.
+
+\bibitem{BJS} M. Bordignon, D. R. Johnston and V. Starichkova, \emph{An explicit version of Chen's theorem and the linear sieve}, Int. J. Number
+ Theory \textbf{21} (2025), no.~10, 2497--2572; arXiv:2207.09452. Theorem, lemma, corollary, table and equation numbers here are those of
+ arXiv v6.
+
+\bibitem{BSGRH} M. Bordignon and V. Starichkova, \emph{An explicit version of Chen's theorem assuming the Generalized Riemann Hypothesis},
+ Ramanujan J. \textbf{64} (2024), no.~4, 1213--1242; arXiv:2211.08844v1 (2022). Lemma and corollary numbers here are those of
+ arXiv v1; we use Lemma~3.
+
+\bibitem{Campbell} P. J. Campbell, \emph{A sharper explicit result for the sum of two almost primes}, arXiv:2608.09488v1 (2026).
+
+\bibitem{Chen} J.-R. Chen, \emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes},
+ Sci. Sinica \textbf{16} (1973), 157--176.
+
+\bibitem{RQChen} R. Chen, \emph{A note on an explicit version of Chen's theorem}, Zenodo, 17 November 2026,
+ \url{https://doi.org/10.5281/zenodo.24323781}.
+
+\bibitem{Davenport} H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Springer, 2000.
+
+\bibitem{deMorais} G. de Morais, \emph{Goldbach-type sums $a + b = N$ with $\Omega(ab) \le 32$}, Zenodo deposit, doi:10.5281/zenodo.23456153 (2026); submitted, not peer reviewed.
+
+\bibitem{Dusart} P. Dusart, \emph{Estimates of some functions over primes without R.H.}, arXiv:1002.0442 (2010); published as \emph{Explicit
+ estimates of some functions over primes}, Ramanujan J. \textbf{45} (2018), 227--251. We cite the numbering of the arXiv version.
+
+\bibitem{Erdos35} P. Erd\H{o}s, \emph{On the normal number of prime factors of $p - 1$ and some related problems concerning Euler's
+ $\varphi$-function}, Quart. J. Math. \textbf{6} (1935), 205--213.
+
+\bibitem{EHP} A.-M. Ernvall-Hyt\"onen and N. Paloj\"arvi, \emph{Explicit bound for the number of primes in arithmetic progressions assuming the
+ generalized Riemann hypothesis}, Math. Comp. \textbf{91} (2022), no.~335, 1317--1365.
+
+\bibitem{Fan} K. (S.) Fan, \emph{The Hardy--Ramanujan inequality for sifted sets and its applications}, arXiv:2508.06005v3 (2025).
+
+\bibitem{FanRough} K. (S.) Fan, \emph{Numerically explicit estimates for the distribution of rough numbers}, J. Number Theory \textbf{260}
+ (2024), 120--150.
+
+\bibitem{FordHR} K. Ford, \emph{A Hardy--Ramanujan type inequality for shifted primes and sifted sets}, Lithuanian
+ Math. J. \textbf{61} (2021), no.~3, 323--329; arXiv:2101.03440.
+
+\bibitem{Greaves} G. Greaves, \emph{Sieves in Number Theory}, Springer-Verlag, Berlin, 2001.
+
+\bibitem{GLLSY} Z. Guo, N. Z. Li, Z. Luo, Z. Shen and Z. Yan, \emph{An explicit threshold for $1+1.70$ in Goldbach's problem and a bound
+ for all even integers}, preprint, Zenodo, 2 December 2026, \url{https://doi.org/10.5281/zenodo.24739367}.
+
+\bibitem{HR} G. H. Hardy and S. Ramanujan, \emph{The normal number of prime factors of a number $n$}, Quart. J. Math. \textbf{48} (1917),
+ 76--92.
+
+\bibitem{HW} G. H. Hardy and E. M. Wright, \emph{An Introduction to the Theory of Numbers}, 4th ed., Clarendon Press, Oxford, 1960.
+
+\bibitem{HJ} S. Hathi and D. R. Johnston, \emph{On the sum of a prime and a square-free number with divisibility conditions}, J. Number Theory
+ \textbf{256} (2024), 354--372.
+
+\bibitem{c249} C. Huang (maintainer), \emph{Explicit Chen bounds: current research drafts} (GPT-generated drafts), GitHub repository
+ \texttt{woznickiainslie141-dot/explicit-chen-c249}, commit 15368990 (7 October 2026), files \texttt{qrh/qrh\_chen\_51046.tex} and
+ \texttt{grh/conditional\_chen\_grh\_bridge.tex}; \url{https://github.com/woznickiainslie141-dot/explicit-chen-c249/tree/15368990}.
+
+\bibitem{Hubbard} S. Hubbard, \emph{A lower explicit threshold for Chen's theorem under GRH}, Hexagon preprint hexagon:2610.00560v4
+ (2026); \url{https://hexagonmath.org/2610.00560v4}.
+
+\bibitem{Johnston} D. R. Johnston, \emph{New explicit and asymptotic results in sieve theory}, PhD thesis, UNSW Canberra (UNSW Sydney),
+ November 2025, doi:10.26190/unsworks/31766; abstract in Bull. Aust. Math. Soc. \textbf{113} (2026), no.~2, 372--374.
+
+\bibitem{JS} D. R. Johnston and V. V. Starichkova, \emph{Some explicit results on the sum of a prime and an almost prime}, Acta Math. Hungar.
+ \textbf{177} (2025), no.~1, 163--192; arXiv:2208.01229v3. Theorem, lemma, equation and page references here use arXiv v3.
+
+\bibitem{Landau} E. Landau, \emph{Handbuch der Lehre von der Verteilung der Primzahlen}, 2 vols., Teubner, Leipzig, 1909.
+
+\bibitem{LiShen} N. Z. Li and Z. Shen (Our Proof Project), \emph{The global $1+2$ Goldbach conjecture}, preprint, Zenodo, 27 November 2026,
+ \url{https://doi.org/10.5281/zenodo.24603388}; repository \texttt{Our-Proof/The-global-1-plus-2-Goldbach-conjecture}, commit 15f148ac
+ (28 November 2026), accessed 28 November 2026.
+
+\bibitem{LiShenB} N. Z. Li and Z. Shen, \emph{Improved sieve for the finite range of the $1+2$ Goldbach problem}, arXiv:2612.02559v1
+ (2026).
+
+\bibitem{Lichtman} J. D. Lichtman, \emph{Almost primes and the Banks--Martin conjecture}, J. Number Theory \textbf{211} (2020), 513--529;
+ arXiv:1909.00804 (numbering of arXiv v2).
+
+\bibitem{Liu} Y. Liu, \emph{Chen's theorem for every even integer under GRH}, Hexagon preprint hexagon:2612.00047v1, 1 December 2026,
+ \url{https://hexagonmath.org/2612.00047v1}.
+
+\bibitem{LN} D. Loebenberger and M. N\"usken, \emph{Coarse-grained integers -- smooth? rough? both!}, arXiv:1003.2165
+ (2010, revised 2012).
+
+\bibitem{LuoSong} Z. Luo, X. Song and Contributors from Million Youth's Goldbach Organization, \emph{A Lean 4 Formalization of the
+ $1+2$ Problem under Dirichlet GRH for $N \ge 4 \times 10^{18}$}, preprint, Zenodo, 30 November 2026,
+ \url{https://doi.org/10.5281/zenodo.24667774}.
+
+\bibitem{Mathar} R. J. Mathar, \emph{Series of reciprocal powers of $k$-almost primes}, arXiv:0803.0900 (2008).
+
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, \emph{The large sieve}, Mathematika \textbf{20} (1973), 119--134.
+
+\bibitem{Nathanson} M. B. Nathanson, \emph{Additive Number Theory: The Classical Bases}, Springer, 1996.
+
+\bibitem{OSHP} T. Oliveira e Silva, S. Herzog and S. Pardi, \emph{Empirical verification of the even Goldbach conjecture and computation of
+ prime gaps up to $4 \cdot 10^{18}$}, Math. Comp. \textbf{83} (2014), 2033--2060.
+
+\bibitem{QRH} OpenAI, \emph{The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane $\operatorname{Re} s > 7/8$}, preprint (30 September 2026; fixed revision adc7f124 of the repository
+ \texttt{openai/math} on GitHub).
+
+\bibitem{PT} D. Platt and T. Trudgian, \emph{Zeros of quadratic Dirichlet $L$-functions}, arXiv:2610.29018 (2026).
+
+\bibitem{Pollack} P. Pollack, \emph{A generalization of the Hardy--Ramanujan inequality and applications}, J. Number Theory \textbf{210}
+ (2020), 171--182.
+
+\bibitem{Rankin} R. A. Rankin, \emph{The difference between consecutive prime numbers}, J. London Math. Soc. \textbf{13} (1938), 242--247.
+
+\bibitem{Renyi} A. R\'enyi, \emph{On the representation of an even number as the sum of a single prime and single almost-prime number},
+ Izv. Akad. Nauk SSSR Ser. Mat. \textbf{12} (1948), no.~1, 57--78 (in Russian).
+
+\bibitem{Visio} Visio-Vanitas (GitHub account), \emph{buchstab-switching}, GitHub repository
+ \texttt{Visio-Vanitas/buchstab-switching}, commit 5c5630d5 (26 November 2026), files \texttt{README.md} and
+ \texttt{notes/proof-map.md}; \url{https://github.com/Visio-Vanitas/buchstab-switching/tree/5c5630d5}, accessed 27 November 2026.
+
+\bibitem{Yamada} T. Yamada, \emph{Explicit improvements of the Brun--Titchmarsh theorem for arbitrary intervals}, arXiv:2312.16090 (2023).
+
+\bibitem{Yu} Y. Yu, \emph{Chen's theorem for every even $N \ge 4$ via a deterministic recursion on integer moduli}, preprint, Zenodo,
+ version~1.2, 29 November 2026, \url{https://doi.org/10.5281/zenodo.24658308}.
+
+\end{thebibliography}
+
+\end{document}

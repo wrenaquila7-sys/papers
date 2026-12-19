@@ -1,0 +1,92 @@
+// Exact integer linear convolution by NTT over four primes + Garner CRT (independent implementation).
+// conv_div(a, b, n, D, mode, out): for k = 0..n-1, s_k = sum_{i+j=k} a_i b_j (a_i, b_j >= 0, exact),
+// out[k] = floor(s_k / D) (mode 0) or ceil(s_k / D) (mode 1). Returns nonzero on failure.
+// Caller guarantees max(a)*max(b)*n < 2^114 (checked in Python) so s_k < P = p0 p1 p2 p3 ~ 2^115.4.
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef unsigned __int128 u128;
+static const uint64_t P[4] = {998244353ULL, 167772161ULL, 469762049ULL, 754974721ULL};
+static const uint64_t G[4] = {3ULL, 3ULL, 3ULL, 11ULL};
+
+static uint64_t pw(uint64_t b, uint64_t e, uint64_t m) {
+    uint64_t r = 1 % m; b %= m;
+    while (e) { if (e & 1) r = (r * b) % m; b = (b * b) % m; e >>= 1; }
+    return r;
+}
+
+static void ntt(uint64_t *a, int L, int inv, uint64_t p, uint64_t g) {
+    for (int i = 1, j = 0; i < L; i++) {
+        int bit = L >> 1;
+        for (; j & bit; bit >>= 1) j ^= bit;
+        j ^= bit;
+        if (i < j) { uint64_t t = a[i]; a[i] = a[j]; a[j] = t; }
+    }
+    for (int len = 2; len <= L; len <<= 1) {
+        uint64_t w = pw(g, (p - 1) / len, p);
+        if (inv) w = pw(w, p - 2, p);
+        int h = len >> 1;
+        // precompute powers for this stage
+        uint64_t *ws = (uint64_t *)malloc(sizeof(uint64_t) * h);
+        ws[0] = 1; for (int k = 1; k < h; k++) ws[k] = ws[k - 1] * w % p;
+        for (int i = 0; i < L; i += len) {
+            for (int k = 0; k < h; k++) {
+                uint64_t u = a[i + k], v = a[i + k + h] * ws[k] % p;
+                a[i + k] = (u + v) % p;
+                a[i + k + h] = (u + p - v) % p;
+            }
+        }
+        free(ws);
+    }
+    if (inv) {
+        uint64_t il = pw((uint64_t)L, p - 2, p);
+        for (int i = 0; i < L; i++) a[i] = a[i] * il % p;
+    }
+}
+
+int conv_div(const int64_t *a, const int64_t *b, int n, int64_t D, int mode, int64_t *out) {
+    if (D <= 0) return 1;
+    for (int i = 0; i < n; i++) if (a[i] < 0 || b[i] < 0) return 2;
+    int L = 1; while (L < 2 * n) L <<= 1;
+    if (L > (1 << 23)) return 3;
+    uint64_t *r[4];
+    uint64_t *x = (uint64_t *)malloc(sizeof(uint64_t) * L);
+    uint64_t *y = (uint64_t *)malloc(sizeof(uint64_t) * L);
+    if (!x || !y) return 4;
+    for (int q = 0; q < 4; q++) {
+        uint64_t p = P[q];
+        memset(x, 0, sizeof(uint64_t) * L); memset(y, 0, sizeof(uint64_t) * L);
+        for (int i = 0; i < n; i++) { x[i] = (uint64_t)a[i] % p; y[i] = (uint64_t)b[i] % p; }
+        ntt(x, L, 0, p, G[q]); ntt(y, L, 0, p, G[q]);
+        for (int i = 0; i < L; i++) x[i] = x[i] * y[i] % p;
+        ntt(x, L, 1, p, G[q]);
+        r[q] = (uint64_t *)malloc(sizeof(uint64_t) * n);
+        if (!r[q]) return 4;
+        memcpy(r[q], x, sizeof(uint64_t) * n);
+    }
+    free(x); free(y);
+    // Garner: s = r0 + p0*(t1 + p1*(t2 + p2*t3))
+    uint64_t p0 = P[0], p1 = P[1], p2 = P[2], p3 = P[3];
+    uint64_t inv01 = pw(p0 % p1, p1 - 2, p1);
+    uint64_t inv012 = pw((p0 % p2) * (p1 % p2) % p2, p2 - 2, p2);
+    uint64_t inv0123 = pw((p0 % p3) * (p1 % p3) % p3 * (p2 % p3) % p3, p3 - 2, p3);
+    int rc = 0;
+    for (int k = 0; k < n; k++) {
+        uint64_t a0 = r[0][k];
+        uint64_t t1 = ((r[1][k] + p1 - a0 % p1) % p1) * inv01 % p1;
+        // x01 = a0 + p0*t1  (< p0 p1 < 2^58)
+        uint64_t x01 = a0 + p0 * t1;
+        uint64_t t2 = ((r[2][k] + p2 - x01 % p2) % p2) * inv012 % p2;
+        u128 x012 = (u128)x01 + (u128)p0 * p1 * t2;  // < 2^87
+        uint64_t x012m = (uint64_t)(x012 % p3);
+        uint64_t t3 = ((r[3][k] + p3 - x012m) % p3) * inv0123 % p3;
+        u128 s = x012 + (u128)p0 * p1 * p2 * t3;  // < P < 2^116
+        u128 qd = s / (u128)D, rem = s % (u128)D;
+        if (mode == 1 && rem) qd += 1;
+        if (qd > (u128)INT64_MAX) { rc = 5; break; }
+        out[k] = (int64_t)qd;
+    }
+    for (int q = 0; q < 4; q++) free(r[q]);
+    return rc;
+}

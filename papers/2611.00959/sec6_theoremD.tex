@@ -1,0 +1,711 @@
+
+\makeatletter
+\@ifundefined{theoremD}{\theoremstyle{plain}\newtheorem*{theoremD}{Theorem D}}{}
+\@ifundefined{corollaryD}{\theoremstyle{plain}\newtheorem*{corollaryD}{Corollary D.1}}{}
+\makeatother
+\providecommand{\QRH}{\mathrm{QRH}}
+\providecommand{\RE}{\mathrm{RE}}
+\providecommand{\Bwide}{\mathfrak B_{\mathrm{wide}}}
+\providecommand{\Qsgn}{Q^{\mathrm{sgn}}_Y}
+\providecommand{\fN}{\mathfrak N}
+\providecommand{\one}{\mathbf 1}
+\providecommand{\Lfl}{\Lambda^{\flat}}
+\providecommand{\Lsh}{\Lambda^{\sharp}}
+\providecommand{\Eprime}{\mathcal E'_N}
+
+\section{A conditional reduction}\label{sec:thmD}
+
+This section proves a conditional reduction of the binary Goldbach asymptotic. It is not a route to Goldbach's conjecture. Theorem~D
+splits the Goldbach sum at a smooth cut. One part is evaluated up to the discrepancy of the primes in the progressions $n\equiv N\pmod
+d$ with $d<Ne^{-(\log N)^a/2}$; the other is weighted by the short-divisor part $\Lfl$ of $\Lambda$, and it is $o(N)$ under $\QRH(\theta)$ and
+Hypothesis $\RE(\Bwide,\theta)$. Corollary~D.1 deduces $G(N)\sim\mathfrak S(N)N$ from a hypothesis $(I'_a)$ on that discrepancy. Hypothesis
+$(I'_a)$ concerns moduli up to a level that eventually exceeds $N^\nu$ for every fixed $\nu<1$; it is beyond known techniques and is not proved here, and Hypothesis RE is not
+proved either (Remark~\ref{rem:RE-use}(v)). Section~\ref{ssec:D-hyp} describes what $(I'_a)$ asks for.
+
+In the proof, Hypothesis RE is used once, in \S\ref{ssec:D-typeII}, and $\QRH(\theta)$ enters only through (RE2) there. Everything
+else is proved in \S\S\ref{ssec:D-model}--\ref{ssec:D-proof} from Proposition~\ref{prop:vaughan} and the classical inputs of
+\S\ref{ssec:classical}.
+
+\subsection{Statement}\label{ssec:D-statement}
+
+Throughout this section $N$ is an even integer, $N\to\infty$, and $L=\log N$. Put
+\begin{equation}\label{eq:D-GN}
+G(N)=\sum_{1\le n<N}\Lambda(n)\Lambda(N-n),\qquad
+\mathfrak S(N)=2\prod_{p>2}\Bigl(1-\frac1{(p-1)^2}\Bigr)\prod_{\substack{p\mid N\\ p>2}}\frac{p-1}{p-2}.
+\end{equation}
+Here $\Lambda(1)=0$ and $\mu(1)=1$, and no arithmetic function is evaluated at a nonpositive integer. For integers $d\ge1$ and real
+$y\ge0$ put
+\begin{equation}\label{eq:D-model}
+\begin{gathered}
+\Psi(y;d,N)=\sum_{\substack{1\le n\le\min(y,N-1)\\ n\equiv N\ (\mathrm{mod}\ d)}}\Lambda(n),\\
+M_N(y;d)=\frac d{\varphi(d)}\,\frac N{\varphi(N)}\,\#\{k\ge1:\ 1\le N-kd\le y,\ (k,N)=1\},
+\end{gathered}
+\end{equation}
+\begin{equation}\label{eq:D-Eprime}
+\Eprime(Q)=\sum_{\substack{1\le d<Q\\ (d,N)=1}}\ \max_{0\le y\le N}\bigl|\Psi(y;d,N)-M_N(y;d)\bigr|.
+\end{equation}
+Both $\Psi$ and $M_N$ count integers $N-kd$ with $k\ge1$. The maximum is over real $y$; it exists because both functions are step
+functions of $y$ with finitely many jumps. $\Eprime(Q)$ is nondecreasing in $Q$.
+
+\emph{Parameters.} Fix $\theta<1$, and choose the following in this order.
+\begin{itemize}
+\item[(D1)] Real numbers $D_*>18$ and $E_0>D_*+6$; put $G=E_0+5$ and $A_0=\lceil G+4\rceil$; choose an integer $K>200(G+3)$.
+\item[(D2)] A real $g'$ with $0<g'\le1/(40K)$, and exponents with $1/10<a_1$, $a_{i+1}-a_i\ge2g'$ $(1\le i<K)$ and $a_K+g'<1/5$.
+\item[(D3)] A real $a$ with $0<a<a_1$, and a real function $\psi\in C^{1,1}[0,\infty)$, nonincreasing, with $0\le\psi\le1$, $\psi=1$
+  on $[0,1/2]$ and $\psi=0$ on $[1,\infty)$.
+\item[(D4)] The remaining precisions of the proof (Type~I, Bonferroni, Bombieri--Vinogradov and smoothing,
+  \S\S\ref{ssec:D-typeI}--\ref{ssec:D-typeII}), sufficiently large in terms of the choices above; they do not change $K$. Finally
+  $N$ is taken sufficiently large.
+\end{itemize}
+Here $C^{1,1}$ means continuously differentiable with Lipschitz derivative, and norms of $\psi''$ are essential suprema. By (D1),
+$(E_0,K)$ is admissible for $(D_*,1)$ in the sense of Definition~\ref{def:chain}, and with (D2) it is a datum for $\Bwide$ at
+$(D_*,1)$ (Definition~\ref{def:bands}). An admissible example is $D_*=19$, $E_0=26$, $G=31$, $A_0=35$, $K=6801$, $g'=1/272040$ and
+$a_i=1/10+(2i-1)g'$, for which $a_K+g'=3/20$. Put
+\begin{equation}\label{eq:D-cut}
+S=\exp(L^a),\quad \ell=\log S=L^a,\quad Q_a=NS^{-1/2}=Ne^{-L^a/2},\quad w^\flat(b)=\log b\;\psi\Bigl(\frac{\log b}{\ell}\Bigr)\ (b\ge1),
+\end{equation}
+and $\Lfl=\mu\ast w^\flat$, $\Lsh=\Lambda-\Lfl$. Since $w^\flat(b)=0$ for $b\ge S$, $\Lfl(m)=\sum_{b\mid m,\,b<S}\mu(m/b)w^\flat(b)$.
+
+\begin{theoremD}
+Assume $\QRH(\theta)$ for a fixed $\theta<1$ and Hypothesis $\RE(\Bwide,\theta)$ of \S\ref{ssec:RE}; Proposition~\ref{prop:vaughan}
+and the classical inputs of \S\ref{ssec:classical} are also used. Fix the parameters as in \textup{(D1)--(D4)}.
+\begin{itemize}
+\item[\textup{(i)}] Then
+\begin{equation}\label{eq:Dflat}
+\Bigl|\sum_{p<N}\log p\;\Lfl(N-p)\Bigr|\ll KNL^{-g'}(\log L)^2=o(N),
+\end{equation}
+\begin{equation}\label{eq:Dmain}
+G(N)=\mathfrak S(N)N+O\bigl(L\,\Eprime(Ne^{-L^a/2})\bigr)+o(N).
+\end{equation}
+Both bounds are uniform over even $N$, including integers with many small prime factors. The constants and the function implicit in
+$o(N)$ may depend on $\theta$, $D_*$, $E_0$, $K$, $g'$, $(a_i)$, $a$, $\psi$, the precisions of \textup{(D4)} and the constants of
+Hypothesis~RE. Thresholds are ineffective. No uniformity is claimed as $a\downarrow0$, as $a\uparrow a_1$, or as the bands or the cut
+vary with $N$.
+\item[\textup{(ii)}] The same holds for every fixed $0<a<1/5$ if the bands are chosen after $a$: keep \textup{(D1)}, choose
+$a_1\in(\max(a,1/10),1/5)$, then $0<g'\le1/(40K)$ with $(2K-1)g'<1/5-a_1$, and put $a_i=a_1+2(i-1)g'$. These exponents satisfy
+\textup{(D2)}, so $K$ does not depend on $a$, while $g'$, the bands and the threshold may. There is no assertion at $a=1/5$.
+\end{itemize}
+\end{theoremD}
+
+\begin{corollaryD}
+Under the hypotheses of Theorem~D, if, for a fixed $a$ as in Theorem~D, there exist fixed $\varepsilon>0$, $C_H<\infty$ and $N_H$
+such that for every even $N\ge N_H$
+\begin{equation}\label{eq:IIa}
+(I'_a)\qquad \Eprime\bigl(Ne^{-L^a/2}\bigr)\le C_H\,N\,L^{-1-\varepsilon},
+\end{equation}
+then $G(N)=\mathfrak S(N)N+o(N)$, hence $G(N)\sim\mathfrak S(N)N$.
+\end{corollaryD}
+
+Indeed \eqref{eq:Dmain} and \eqref{eq:IIa} give an error $O(C_HNL^{-\varepsilon})$, and
+$\mathfrak S(N)\ge2\prod_{p>2}(1-(p-1)^{-2})>0$. The terms of $G(N)$ in which $n$ or $N-n$ is a proper prime power contribute
+$O(N^{1/2}L^3)=o(N)$, so under the hypotheses of Corollary~D.1 also $\sum_{p+p'=N}\log p\log p'\sim\mathfrak S(N)N$, and every
+sufficiently large even $N$ is a sum of two primes. This is a conditional implication. Hypothesis $(I'_a)$ is beyond known techniques
+and is not proved here, and Hypothesis RE is not proved either. Corollary~D.1 is not a present route to Goldbach's conjecture.
+
+\begin{remark}\label{rem:D-level}
+(i) The level $Q_a=Ne^{-L^a/2}$ exceeds $N^\nu$ for every fixed $\nu<1$, so $(I'_a)$ lies outside the range of the Elliott--Halberstam
+conjecture as formulated at fixed levels $N^\nu$, $\nu<1$. It asks for one saving $L^{-1-\varepsilon}$, for the single residue class
+$N$, against the exact local model $M_N$.
+
+(ii) If for some fixed $C>0$ and $\varepsilon>0$ one has $\Eprime(NL^{-C})\ll NL^{-1-\varepsilon}$ uniformly over even $N$, then
+$(I'_a)$ holds with the same $\varepsilon$, since $\Eprime(Q)$ is nondecreasing in $Q$ and $e^{L^a/2}>L^C$ for large $N$.
+\end{remark}
+
+\subsection{The exact-coprimality model}\label{ssec:D-model}
+
+Throughout the proof $P$ denotes an arbitrary fixed positive number, a power of $\log$ to be saved, and implied constants may depend
+on it. Put
+\[
+r_N=\frac N{\varphi(N)},\qquad f_N(d)=\mu(d)\,\frac d{\varphi(d)}\,\one_{(d,N)=1},\qquad F_N(y)=\sum_{1\le d<y}f_N(d).
+\]
+
+\begin{lemma}\label{lem:D-partial}
+Uniformly in even $N$:
+\begin{itemize}
+\item[\textup{(i)}] for fixed $0<\eta_1<1$, $F_N(y)\ll yL^{-P}$ for $N^{1-\eta_1}\le y\le N$;
+\item[\textup{(ii)}] for fixed $0<\epsilon_0<1$ and $\log D\ge L^{\epsilon_0}$,
+\[
+\sum_{d<D}\frac{f_N(d)}d\ll L^{-P},\qquad \sum_{d<D}\frac{f_N(d)\log d}d=-\mathfrak S(N)+O(L^{-P}),\qquad F_N(D)\ll DL^{-P}.
+\]
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Write $f_N=\mu\ast\vartheta_N$. Comparing local factors gives, for $j\ge1$, $\vartheta_N(p^j)=1$ if $p\mid N$ and
+$\vartheta_N(p^j)=-1/(p-1)$ if $p\nmid N$. Let $\sigma=1/\log(3L)$, so that $0<\sigma\le1/4$. Then
+\[
+\mathcal H_N:=\sum_{e\ge1}\frac{|\vartheta_N(e)|}{e^{1-\sigma}}=\prod_{p\mid N}\bigl(1-p^{\sigma-1}\bigr)^{-1}\prod_{p\nmid N}\Bigl(1+\frac1{(p-1)(p^{1-\sigma}-1)}\Bigr)
+\ll(\log 3L)^{B_0}
+\]
+with an absolute $B_0$. The second product converges uniformly. In the first, the primes $p\le L^2$ have $p^\sigma\le e^2$, so their
+factors have logarithm $O(1+\sum_{p\le L^2}1/p)$; and there are at most $L/(2\log L)$ prime divisors of $N$ above $L^2$, each
+contributing $O(L^{-2+2\sigma})$. This holds for every even $N$, primorial-type $N$ included.
+
+In $F_N(y)=\sum_{e<y}\vartheta_N(e)\sum_{m<y/e}\mu(m)$, split at $e=\sqrt y$. The prime number theorem for $\mu$ on $e\le\sqrt y$, and
+$\sum_{e>\sqrt y}|\vartheta_N(e)|/e\le y^{-\sigma/2}\mathcal H_N$ on the rest, give for $y\ge4$ and every fixed $b$
+\begin{equation}\label{eq:D-FN}
+|F_N(y)|\ll_b y\mathcal H_N\bigl((\log y)^{-b}+y^{-\sigma/2}\bigr).
+\end{equation}
+For $N^{1-\eta_1}\le y\le N$ we have $y^{-\sigma/2}\le\exp(-(1-\eta_1)L/(2\log 3L))$, and (i) follows. For (ii), partial summation
+from \eqref{eq:D-FN} bounds the tails beyond $D$ of $\sum_df_N(d)/d$ and $\sum_df_N(d)(\log d)/d$ by
+$\mathcal H_N\{(\log D)^{2-b}+D^{-\sigma/2}((1+\log D)/\sigma+\sigma^{-2})\}$, which is $O(L^{-P})$ when $\log D\ge L^{\epsilon_0}$ and $b$ is
+large; the same holds with $d^{-1-s}$ for $0\le s\le1$, so both series converge uniformly there. For $s>0$,
+\[
+\mathcal D_N(s):=\sum_{d\ge1}\frac{f_N(d)}{d^{1+s}}=\prod_{p\nmid N}\Bigl(1-\frac{p^{-s}}{p-1}\Bigr)
+=\zeta(1+s)^{-1}\prod_{p\mid N}\bigl(1-p^{-1-s}\bigr)^{-1}\prod_{p\nmid N}\frac{1-p^{-s}/(p-1)}{1-p^{-1-s}},
+\]
+and the last product converges uniformly near $s=0$, because $2\mid N$. By the uniform convergence, $\mathcal D_N(0)=0$ and
+$-\sum_df_N(d)(\log d)/d=\mathcal D_N'(0)=r_N\prod_{p\nmid N}(1-(p-1)^{-2})=\mathfrak S(N)$. With the tail bounds this gives the first
+two estimates of (ii); the third is \eqref{eq:D-FN} at $y=D$.
+\end{proof}
+
+\begin{lemma}\label{lem:D-interchange}
+Let $\Delta_N(k)=r_N\one_{(k,N)=1}-1$. Let $1\le k_1\le N$, $D_1=N/k_1$, and let $w$ be nondecreasing on $[1,\infty)$ with
+$0\le w(k)\le\log k$ and $w(k)=0$ for $k<k_1$. Then, uniformly in even $N$, $k_1$ and $w$,
+\[
+\sum_{d<D_1}f_N(d)\sum_{k<N/d}w(k)\Delta_N(k)=o(N).
+\]
+\end{lemma}
+
+\begin{proof}
+Inclusion--exclusion over $e\mid N$ gives $\sum_{k\le t}\Delta_N(k)=-(r_N-1)\{t\}-r_N\sum_{e\mid N,\,e>1}\mu(e)\{t/e\}$, so
+\begin{equation}\label{eq:D-Delta}
+\sup_{t\ge0}\Bigl|\sum_{1\le k\le t}\Delta_N(k)\Bigr|\le r_N2^{\omega(N)}.
+\end{equation}
+Put $c_w(X)=\sum_{k<X}w(k)\Delta_N(k)$. By partial summation and \eqref{eq:D-Delta}, $|c_w(X)|\le2r_N2^{\omega(N)}\log X$, since
+$w\le\log X$ on $[1,X)$ and its variation there is at most $\log X$. Fix $0<\eta_1<1$ and put $Y_1=N^{1-\eta_1}$. As
+$\sum_{d<Y}|f_N(d)|\ll Y$, $r_N\ll\log\log N$ and $2^{\omega(N)}=N^{o(1)}$, the terms with $d<\min(Y_1,D_1)$ contribute
+$N^{1-\eta_1+o(1)}$. If $D_1>Y_1$, interchanging the two finite sums gives exactly
+\[
+\sum_{Y_1\le d<D_1}f_N(d)\,c_w(N/d)=\sum_{k_1\le k<N/Y_1}w(k)\Delta_N(k)\bigl[F_N(N/k)-F_N(Y_1)\bigr],
+\]
+since $w(k)\ne0$ forces $k\ge k_1$ and hence $N/k\le D_1$; for each $k$ the $d$-range is $[Y_1,N/k)$, and both endpoint conventions are
+those of $F_N$. Both arguments of $F_N$ lie in $[Y_1,N]$, so Lemma~\ref{lem:D-partial}(i) and $|\Delta_N(k)|\le r_N$ bound this by
+$\ll Nr_NL^{-P}\sum_{k<N^{\eta_1}}(\log k)/k\ll Nr_NL^{2-P}$. No short-interval estimate for $\mu$ is used.
+\end{proof}
+
+\subsection{The smooth split and its Type~I half}\label{ssec:D-split}
+
+Put $w(k)=\log k\,[1-\psi(\log k/\ell)]$ for $k\ge1$, and $w(t)=0$ for $t<1$. By (D3), $w$ is nonnegative and nondecreasing on
+$[1,\infty)$, $w(k)\le\log k$, $w(k)=0$ for $k\le S^{1/2}$, and $w(k)=\log k$ for $k\ge S$. Since $\Lambda=\mu\ast\log$ and
+$\log=w+w^\flat$, we have $\Lsh=\mu\ast w$, and
+\begin{equation}\label{eq:D-split}
+\begin{gathered}
+G(N)=T^\sharp+T^\flat,\qquad T^\flat=\sum_{n<N}\Lambda(n)\Lfl(N-n),\\
+T^\sharp=\sum_{n<N}\Lambda(n)\Lsh(N-n)=\sum_{d<Q_a}\mu(d)\sum_{k<N/d}w(k)\Lambda(N-dk),
+\end{gathered}
+\end{equation}
+exactly, all sums over $n$ starting at $1$: writing $N-n=dk$, $w(k)\ne0$ forces $k>S^{1/2}$, hence $d<N/S^{1/2}=Q_a$.
+
+\begin{proposition}\label{prop:D-typeIhalf}
+Uniformly in even $N$, $T^\sharp=\mathfrak S(N)N+O(L\,\Eprime(Q_a))+o(N)$. The proof uses only the monotonicity and the support of $\psi$.
+\end{proposition}
+
+\begin{proof}
+If $(d,N)>1$, a nonzero $\Lambda(N-dk)$ requires $N-dk$ to be a power of a prime dividing $N$; there are $O(\omega(N)L)$ such $k$ for
+each $d$, of weight at most $L^2$, so these $d$ contribute $O(Q_a\omega(N)L^3)=o(N)$.
+
+For $(d,N)=1$, $\sum_{k<N/d}w(k)\Lambda(N-dk)=\int_{[0,N]}w((N-y)/d)\,d\Psi(y;d,N)$, and the corresponding model sum
+$\frac d{\varphi(d)}r_N\sum_{k<N/d,\,(k,N)=1}w(k)$ is the same integral against $M_N(y;d)$. The integrand is nonincreasing in $y$,
+bounded by $L$ and zero at $y=N$, and $\Psi-M_N$ vanishes at $y=0$; integrating by parts, the two differ by at most
+$L\max_{y\le N}|\Psi(y;d,N)-M_N(y;d)|$. Hence
+\[
+T^\sharp=\sum_{d<Q_a}f_N(d)\,r_N\sum_{\substack{k<N/d\\ (k,N)=1}}w(k)+O\bigl(L\,\Eprime(Q_a)\bigr)+o(N).
+\]
+By Lemma~\ref{lem:D-interchange} with $k_1=S^{1/2}$ and $D_1=Q_a$, replacing $r_N\one_{(k,N)=1}$ by $1$ costs $o(N)$. Since $w$ is
+monotone and at most $L$, $\sum_{k<X}w(k)=\int_1^Xw(u)\,du+O(L)$, at a total cost $O(Q_aL\log\log N)=o(N)$. With $\psi(t)=1$ for $t<0$
+and
+\[
+c_S(X)=\int_0^{\min(X,S)}\psi\Bigl(\frac{\log u}\ell\Bigr)\log u\,du,\qquad \int_1^Xw(u)\,du=X(\log X-1)-c_S(X)\quad(X\ge1),
+\]
+using $\int_0^1\log u\,du=-1$. Therefore
+\[
+T^\sharp=N\Bigl[(L-1)\sum_{d<Q_a}\frac{f_N(d)}d-\sum_{d<Q_a}\frac{f_N(d)\log d}d\Bigr]-\sum_{d<Q_a}f_N(d)\,c_S(N/d)+O\bigl(L\,\Eprime(Q_a)\bigr)+o(N).
+\]
+Since $\log Q_a\sim L$, Lemma~\ref{lem:D-partial}(ii) makes the first term $\mathfrak S(N)N+O(NL^{1-P})$. In the second, for
+$d\le N/S$ we have $c_S(N/d)=c_S(S)=O(S\ell)$ and Lemma~\ref{lem:D-partial}(i) gives $O(N\ell L^{-P})$. For $N/S<d<Q_a$, the function
+$h(t)=c_S(N/t)$ satisfies $|h(t)|\le(N/t)\ell+1$ and $|h'(t)|\le N\ell/t^2$, and partial summation against $F_N(t)\ll tL^{-P}$ gives
+$O(N\ell L^{-P}(1+\int_{N/S}^{Q_a}dt/t))=O(N\ell^2L^{-P})$.
+\end{proof}
+
+\begin{remark}[A sharp cut]\label{rem:D-sharp}
+The same argument with $w(k)=\log k\,\one_{k\ge k_0}$ proves: for fixed $0<\epsilon_0<1$, uniformly for
+$L^4\le k_0\le Ne^{-L^{\epsilon_0}}$ and with $D_0=N/k_0$ and $F(k)=\sum_{d<N/k}\mu(d)\Lambda(N-dk)$,
+\[
+G(N)=\mathfrak S(N)N+O\bigl(L\,\Eprime(D_0)\bigr)+O\Bigl(\sum_{2\le k<k_0}\log k\,|F(k)|\Bigr)+o(N).
+\]
+Here $G(N)=\sum_{k\ge k_0}\log k\,F(k)+\sum_{2\le k<k_0}\log k\,F(k)$; the $d<D_0$ not coprime to $N$ cost $O(D_0\omega(N)L^3)=o(N)$,
+because $k_0\ge L^4$ and $\omega(N)\ll L/\log L$; the variation of $w$, including its jump at $k_0$, is $O(L)$; and the main term is
+$N[(L-1)\sum_{d<D_0}f_N(d)/d-\sum_{d<D_0}f_N(d)(\log d)/d]-k_0(\log k_0-1)F_N(D_0)+o(N)=\mathfrak S(N)N+o(N)$ by
+Lemma~\ref{lem:D-partial}(ii). This sharp form is not used below.
+\end{remark}
+
+\subsection{The flat weight and a uniform fibre sieve}\label{ssec:D-sieve}
+
+Write $m=m_sm_r$, where $m_s$ is the product of the full powers of the primes below $S$ that divide $m$, and $m_r$ has no prime factor
+below $S$. A divisor $b<S$ of $m$ divides $m_s$, and $m/b=m_r\cdot(m_s/b)$ with coprime factors, so
+\begin{equation}\label{eq:D-kappa}
+\Lfl(m)=\mu(m_r)\,\kappa(m_s),\qquad \kappa(s)=\sum_{b\mid s}\mu(s/b)\log b\;\psi\Bigl(\frac{\log b}\ell\Bigr),
+\end{equation}
+with no squarefreeness assumption. Thus $\kappa(1)=0$, and $\kappa(s)=\Lambda(s)$ for $s\le S^{1/2}$. Put $W_S(m)=|\kappa(m_s)|$ and
+$\tau_S(m)=\#\{b<S:\ b\mid m\}$. Then
+\begin{equation}\label{eq:D-envelope}
+|\Lfl(m)|\le W_S(m)\le\ell\,\tau_S(m)\le\ell\,\tau(m).
+\end{equation}
+The first inequality can be strict when $m_r$ is not squarefree; for this reason the bounds below are proved for $W_S$.
+
+\begin{lemma}\label{lem:D-L1}
+$\displaystyle\sum_{s\ S\text{-smooth}}\frac{|\kappa(s)|}{\varphi(s)}\ll_\psi\ell\log(2+\ell)$, the sum running over all $S$-smooth
+$s\ge1$, prime powers included.
+\end{lemma}
+
+\begin{proof}
+Let $\varrho(t)=t\psi(t/\ell)$ for $t\ge0$. Then $\|\varrho'\|_\infty\le1+\|\psi'\|_\infty=:\Gamma_1$ and
+$\|\varrho''\|_\infty\le(2\|\psi'\|_\infty+\|\psi''\|_\infty)/\ell=:\Gamma_2$, the latter almost everywhere. If $s$ has distinct
+prime factors $p_1<\dots<p_j$, then with $t=\log s$ and $h_i=\log p_i$,
+\[
+\kappa(s)=\sum_{I\subseteq\{1,\dots,j\}}(-1)^{|I|}\varrho\Bigl(t-\sum_{i\in I}h_i\Bigr).
+\]
+For $j=1$ this is a first difference, and $|\kappa(p^e)|\le\Gamma_1\log p$. For $j\ge2$, group the terms by $I\cap\{3,\dots,j\}$; each
+group is a second difference in the first two coordinates at nonnegative arguments, which for $\varrho\in C^{1,1}$ is a double integral
+of $\varrho''$, so $|\kappa(s)|\le2^{j-2}\Gamma_2\log p_1\log p_2$. Sum over the exponents with $\sum_{e\ge1}1/\varphi(p^e)=p/(p-1)^2$,
+over the primes above $p_2$ with the factor $\prod_{p_2<p<S}(1+2p/(p-1)^2)\ll(\ell/\log p_2)^2$, and over $p_1<p_2$ with
+$\sum_{p<y}(\log p)p/(p-1)^2\ll\log y$. The part with $j\ge2$ is then $\ll\Gamma_2\ell^2\sum_{p<S}p/(p-1)^2\ll_\psi\ell\log(2+\ell)$,
+and the part with $j=1$ is $\ll\Gamma_1\sum_{p<S}(\log p)/p\ll_\psi\ell$.
+\end{proof}
+
+\begin{lemma}[Selberg's sieve with a uniform constant]\label{lem:D-selberg}
+Let $J$ be an interval of real length $|J|$ and $z\ge2$. For each prime $\varpi<z$ let $\nu(\varpi)$ residue classes modulo $\varpi$
+be forbidden, where $0\le\nu(\varpi)\le2$ and $\nu(\varpi)<\varpi$. Then the number of integers in $J$ that lie in no forbidden class is
+\[
+\ll|J|\prod_{\varpi<z}\Bigl(1-\frac{\nu(\varpi)}\varpi\Bigr)+z^2(\log2z)^{10},
+\]
+with an absolute implied constant, independent of the classes and of the position of $J$.
+\end{lemma}
+
+\begin{proof}
+Selberg's upper-bound sieve \cite[(21.2), Theorem~21.1 and (21.8)]{Ko} at level $z$, for the density $\nu(d)/d$ on
+squarefree $d$ composed of primes $\varpi<z$ with
+$\nu(\varpi)\ge1$, bounds the count by $|J|/\mathcal J(z)$ plus $\sum_{d,e<z}|\rho_d\rho_e|\,|r_{[d,e]}|$, where
+$\mathcal J(z)=\sum_{d<z}\mu^2(d)\prod_{\varpi\mid d}\nu(\varpi)/(\varpi-\nu(\varpi))$ over such $d$, the weights satisfy
+$|\rho_d|\le1$, and $|r_d|\le\nu(d)\le2^{\omega(d)}$ because each of the $\nu(d)$ classes modulo $d$ meets $J$ in $|J|/d+O(1)$ integers.
+The remainder is at most $(\sum_{d<z}2^{\omega(d)})^2\ll z^2(\log2z)^2$. For the denominator, fix $\xi=1/8$ and consider the
+probability measure on squarefree $d$ composed of primes $\varpi<z^\xi$ that selects each $\varpi$ independently with probability
+$\nu(\varpi)/\varpi$. Its total mass before normalisation is $\prod_{\varpi<z^\xi}(1-\nu(\varpi)/\varpi)^{-1}$, and
+$\mathbb E(\log d)=\sum_{\varpi<z^\xi}\nu(\varpi)(\log\varpi)/\varpi\le2\xi\log z+O(1)$. By Markov's inequality the event $d<z$ has
+probability at least $1/2$ for large $z$, and all these $d$ occur in $\mathcal J(z)$. By Mertens' theorem and $\nu\le2$,
+$\prod_{z^\xi\le\varpi<z}(1-\nu(\varpi)/\varpi)^{-1}$ is bounded by a constant depending only on $\xi$. Hence
+$\mathcal J(z)\gg\prod_{\varpi<z}(1-\nu(\varpi)/\varpi)^{-1}$ with an absolute constant.
+\end{proof}
+
+Let $T_0=N^{1/4}$, $z=N^{1/8}$ and $\mathfrak S^\circ(N)=\prod_{p\mid N,\,2<p<S}(p-1)/(p-2)$. For a prime $p\nmid N$ write
+$N-p=sm$ with $s=(N-p)_s$. Then $(s,N)=1$ (a common prime would divide $p$), $s$ is odd, and $m$ has no prime factor below $S$.
+
+\begin{lemma}[Fibre sieve]\label{lem:D-fibre}
+Let $J\subset(0,N)$ be an interval and $\mathcal Q$ a set of primes in $[S,z)$ not dividing $N$. Then, uniformly in $N$, $J$ and
+$\mathcal Q$,
+\[
+\sum_{\substack{p\in J,\ p\nmid N,\ (N-p)_s\le T_0\\ \varpi\nmid N-p\ (\varpi\in\mathcal Q)}}\log p\;W_S(N-p)
+\ll_\psi|J|\,\mathfrak S^\circ(N)\log(2+\ell)\prod_{\varpi\in\mathcal Q}\Bigl(1-\frac1{\varpi-1}\Bigr)+N^{1/2+o(1)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $s\le T_0$, $S$-smooth and coprime to $N$; then $W_S(N-p)=|\kappa(s)|$ on the fibre. The primes $p=N-sm\in J$ with $p\ge z$
+correspond to integers $m$ in an interval of length $|J|/s$ that avoid the following classes modulo the primes $\varpi<z$:
+for $\varpi<S$ with $\varpi\nmid sN$, the two distinct classes $0$ and $Ns^{-1}$; for $\varpi<S$ with $\varpi\mid s$, the class $0$
+(the prime condition then holds automatically); for $\varpi<S$ with $\varpi\mid N$, the class $0$ (the two conditions coincide; this
+includes $\varpi=2$); for $S\le\varpi<z$, the class $Ns^{-1}$ (which is $0$ if $\varpi\mid N$); and for $\varpi\in\mathcal Q$ also the
+class $0$, distinct from $Ns^{-1}$ because $\varpi\nmid N$. So $\nu(\varpi)\le2$ throughout, and
+\[
+\prod_{\varpi<z}\Bigl(1-\frac{\nu(\varpi)}\varpi\Bigr)\ll\frac{\mathfrak S^\circ(N)}{\ell\log z}\prod_{\varpi\mid s}\frac{\varpi-1}{\varpi-2}
+\prod_{\varpi\in\mathcal Q}\Bigl(1-\frac1{\varpi-1}\Bigr),\qquad
+\frac1s\prod_{\varpi\mid s}\frac{\varpi-1}{\varpi-2}\le\frac{C_\circ}{\varphi(s)},
+\]
+with $C_\circ=\prod_{\varpi\ge3}(1+1/(\varpi(\varpi-2)))$; the first by Mertens' theorem, since a factor $1-2/\varpi$ is
+$(1-1/\varpi)(1-1/(\varpi-1))$. Apply Lemma~\ref{lem:D-selberg}, multiply by $\log p\le L$ (note $L/\log z=8$), and add at most $zL$
+for the primes $p<z$. Summing over $s\le T_0$ with weight $|\kappa(s)|\le\ell\tau(s)$, the sieve remainders and the primes below $z$
+cost $N^{1/2+o(1)}$, and the main terms give $|J|\mathfrak S^\circ(N)\ell^{-1}\prod_{\mathcal Q}(\cdots)\sum_s|\kappa(s)|/\varphi(s)$,
+which Lemma~\ref{lem:D-L1} bounds. No asymptotic for primes in progressions is used.
+\end{proof}
+
+\begin{lemma}[The tail]\label{lem:D-tail}
+$\displaystyle\sum_{\substack{p<N\\ (N-p)_s>T_0}}\log p\;W_S(N-p)\ll N\ell^4e^{-L^{1-a}/8}+N^{o(1)}\ll NL^{-P}$.
+\end{lemma}
+
+\begin{proof}
+The primes $p\mid N$ contribute $N^{o(1)}$ by \eqref{eq:D-envelope}. For $p\nmid N$ with $(N-p)_s>T_0$, multiply the prime factors of
+$(N-p)_s$, counted with multiplicity, one at a time; each is below $S$, so the first partial product exceeding $T_0$ is an $S$-smooth
+divisor $d\in(T_0,T_0S]$ of $N-p$, coprime to $N$. Since $T_0S\le N^{1/3}$, the Brun--Titchmarsh inequality
+\cite[Theorem~20.1]{Ko} in the reduced class
+$p\equiv N\pmod d$ and Rankin's bound at exponent $1/\ell$ give
+\[
+\sum_{\substack{p<N,\ p\nmid N\\ (N-p)_s>T_0}}\log p\ll N\sum_{\substack{d>T_0\\ d\ S\text{-smooth}}}\frac1{\varphi(d)}
+\le NT_0^{-1/\ell}\prod_{q<S}\Bigl(1+\sum_{j\ge1}\frac{q^{j/\ell}}{\varphi(q^j)}\Bigr)\ll N\ell^{2.72}e^{-L^{1-a}/4},
+\]
+because $q^{1/\ell}\le e$ for $q<S$, so the logarithm of the product is at most $e\sum_{q<S}1/q+O(1)$. By \eqref{eq:D-envelope} and
+Brun--Titchmarsh at the moduli $[b_1,b_2]<S^2=N^{o(1)}$, which are coprime to $N$ whenever the class contains a prime $p\nmid N$,
+\[
+\sum_{p<N,\ p\nmid N}\log p\;W_S(N-p)^2\ll N\ell^2\sum_{b_1,b_2<S}\frac1{\varphi([b_1,b_2])}\ll N\ell^5;
+\]
+for the last step write $b_1=du$, $b_2=dv$ with $(u,v)=1$ and use $\varphi(duv)\ge\varphi(d)\varphi(u)\varphi(v)$ and
+$\sum_{n\le t}1/\varphi(n)\ll\log2t$. Cauchy--Schwarz with the measure $\log p$ proves the lemma, since $a<1$.
+\end{proof}
+
+Lemmas~\ref{lem:D-fibre} (with $\mathcal Q=\emptyset$) and~\ref{lem:D-tail} give, for every interval $J\subset(0,N)$,
+\begin{equation}\label{eq:D-interval}
+\sum_{p\in J}\log p\;W_S(N-p)\ll_\psi|J|\,\mathfrak S^\circ(N)\log(2+\ell)+O(NL^{-P}),\qquad
+\mathfrak S^\circ(N)\ll\frac N{\varphi(N)}\ll\log\log3N.
+\end{equation}
+In particular the left side is $O_\psi(N(\log L)^2)$ for $J=(0,N)$. We do not claim that the factor $\mathfrak S^\circ(N)$ is attained.
+
+\subsection{Blocks, marks and exceptional sets}\label{ssec:D-blocks}
+
+Put $\delta=L^{-g'}$. By \eqref{eq:D-interval}, the primes $p<\delta N$ and $p>(1-\delta)N$ contribute
+\begin{equation}\label{eq:D-ends}
+\ll_\psi\delta N\,\mathfrak S^\circ(N)\log(2+\ell)+O(NL^{-P})\ll NL^{-g'}(\log L)^2
+\end{equation}
+to the sum in \eqref{eq:Dflat}. The rest is covered by the blocks $I=(x,2x]\cap[\delta N,(1-\delta)N]$ with $x=2^{-j}N$, $j\ge1$
+an integer; there are $O(1+\log L)$ of them, $\sum_Ix\le N$, and $N/x\le2L^{g'}$. On each block put $L_x=\log x$, so that
+$L_x=L+O(\log L)$, and use the bands of $\Bwide$ at $L_x$ punctured at $N$ (Definition~\ref{def:bands}):
+$\mathcal P_i^N=\{p\nmid N:\ e^{L_x^{a_i}}<p\le e^{L_x^{a_i+g'}}\}$, with masses $V_i^N$ and marks $\mathcal A^N$. By
+Remark~\ref{rem:bands}(ii), $V_i^N=g'\log L_x+O(L_x^{-a_i})+O(\omega(N)e^{-L_x^{a_i}})$, so $\prod_iV_i^N=L_x^{o(1)}$. The bands stay
+fixed as an endpoint of the block varies. Since $a<a_1$ and $a_K+g'<1/5$, for large $N$
+\begin{equation}\label{eq:D-scales}
+S<e^{L_x^{a_1}}\le\min\bigcup_i\mathcal P_i^N,\qquad \max\bigcup_i\mathcal P_i^N<e^{L_x^{1/5}}<Z=e^{L_x^{0.24}}.
+\end{equation}
+So band primes are coprime to $N$, odd, above $S$ and below $Z$.
+
+Let $\omega_i(m)$ be the number of distinct prime factors of $m$ in $\mathcal P_i^N$, let $H$ be the property that $\omega_i(m)\ge1$ for
+every $i$, put $\varsigma(h)=\prod_{i=1}^K(\omega_i(h)+1)^{-1}$, and let $\mathcal B_{\mathrm{sq}}$ be the set of $m$ divisible by
+$p^2$ for some $p\in\bigcup_i\mathcal P_i^N$.
+
+\begin{lemma}[Mark identity]\label{lem:D-marks}
+For $m\notin\mathcal B_{\mathrm{sq}}$,
+\[
+\Lfl(m)\one_H(m)=\sum_{\substack{A\mid m\\ A\in\mathcal A^N}}\mu(A)\,v_S(m/A),\qquad v_S(h):=\mu(h_r)\,\kappa(h_s)\,\varsigma(h).
+\]
+For $m\in\mathcal B_{\mathrm{sq}}$ the two sides differ by at most $2\ell\tau(m)$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:D-scales} a mark divides $m_r$. If $m\notin\mathcal B_{\mathrm{sq}}$ and $A\mid m$, $A\in\mathcal A^N$, then $(A,m/A)=1$,
+$(m/A)_s=m_s$ and $\mu(m_r)=\mu(A)\mu((m/A)_r)$, so each term equals $\Lfl(m)\varsigma(m/A)$. If $t_i=\omega_i(m)\ge1$ for all $i$, there
+are $\prod_it_i$ marks $A\mid m$, each with $\varsigma(m/A)=\prod_it_i^{-1}$; if some $t_i=0$, both sides vanish. On
+$\mathcal B_{\mathrm{sq}}$, if $v_i$ of the $t_i$ band primes of band $i$ divide $m$ to a power at least $2$, the cofactor weights of
+band $i$ add up to $(t_i-v_i)/t_i+v_i/(t_i+1)\le1$, so the right side is at most $\ell\tau(m)$ in absolute value, as is the left side
+by \eqref{eq:D-envelope}.
+\end{proof}
+
+\begin{lemma}[Exceptional sets]\label{lem:D-except}
+For every set $\mathcal B\subseteq\{1,\dots,N-1\}$,
+$\displaystyle\sum_{k\in\mathcal B}\tau(k)\tau(N-k)\ll(|\mathcal B|N)^{1/2}L^{15/2}$.
+\end{lemma}
+
+\begin{proof}
+Cauchy's inequality twice, and $\sum_{n\le N}\tau(n)^4\ll NL^{15}$ (\S\ref{ssec:classical}).
+\end{proof}
+
+With \eqref{eq:D-envelope}, Lemma~\ref{lem:D-except} replaces every bound for the size of the target $\Lfl(N-\cdot)$ that the proof
+needs before Cauchy's inequality; $\max_{m\le N}\tau(m)=N^{o(1)}$ is used only against power savings. The cases are these.
+\emph{Prime powers} on the prime side: there are $O(N^{1/2})$ of them below $N$, so they cost $N^{1/2+o(1)}$. \emph{The remainder}
+$O(\|F\|_\infty Z)$ in Proposition~\ref{prop:vaughan}: it is $ZN^{o(1)}=N^{o(1)}$. \emph{Variables sharing a prime with $N$}: in the
+Type~I and Type~II sums the variables are $Z$-rough, so such a prime $P$ exceeds $Z$; the products $n\le2x$ divisible by such a $P$
+form a set of size $O(x\omega(N)/Z)$, each $n$ carries Vaughan coefficients of total size at most $L\tau(n)$, and
+Lemma~\ref{lem:D-except} gives $xL^{O(1)}Z^{-1/2}$, using $N/x\ll L^{g'}$. \emph{Band squares}: the set
+$\{k<N:\ N-k\in\mathcal B_{\mathrm{sq}}\}$ has size $O(N\sum_{p}p^{-2})=O(Ne^{-L_x^{1/10}})$, the sum over band primes, so the error
+$2\ell\tau(N-k)$ of Lemma~\ref{lem:D-marks} costs $O(Ne^{-L_x^{1/10}/3})$. \emph{Endpoint layers and the Mellin truncation} in
+\S\ref{ssec:D-typeII}: see there. \emph{The escape from $H$ and the end intervals}: Lemmas~\ref{lem:D-fibre} and~\ref{lem:D-tail}, which
+are proved for $W_S$.
+
+\subsection{Type~I}\label{ssec:D-typeI}
+
+Fix a block $I$ and put $F_0(n)=\Lfl(N-n)\one_H(N-n)\one_I(n)$; it is a bounded function on $(x,2x]$, and we apply
+Proposition~\ref{prop:vaughan} to it with $U=V=x^{1/5}$ and $Z=e^{L_x^{0.24}}$. By Remark~\ref{rem:typeI-forms}, both Type~I sums are
+bounded, up to a factor $O(L_x)$, by sums of the form treated in the next proposition, uniformly in their upper endpoint; the
+condition $n\in I$ only moves the endpoints.
+
+\begin{proposition}\label{prop:D-typeI}
+For every fixed $P$, uniformly in even $N$, the blocks, $x\le x'\le y'\le2x$ and coefficients $|\gamma'_q|\le L_x$,
+\[
+\sum_{\substack{q\le x^{2/5},\ q\text{ odd}\\ R_Z(q)=1}}\gamma'_q\sum_{x'<qk\le y'}R_Z(k)\,\Lfl(N-qk)\,\one_H(N-qk)\ll xL_x^{-P}.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Reductions.} The terms with $(q,N)>1$ cost $xL^{O(1)}Z^{-1/2}$ (\S\ref{ssec:D-blocks}). For odd $k$, the Bonferroni
+inequalities give $R_Z(k)=\sum\mu(r)+O(\sum1)$, the first sum over squarefree $r\mid k$ composed of primes in $(2,Z]$ with
+$\omega(r)\le R_I$, the second over those with $\omega(r)=R_I+1$, where $R_I=\lceil C_I\log L_x\rceil$; so $r\le Z^{R_I+1}=x^{o(1)}$.
+Write $k=rj$ with $j$ odd. Expand the whole indicator $\one_H(N-qk)=\prod_i(1-\one_{\omega_i(N-qk)=0})$: each factor is a signed sum over
+squarefree divisors $D_i\ne1$ of $N-qk$ composed of primes of $\mathcal P_i^N$; truncate each at $\omega(D_i)\le R_B=\lceil
+C_B\log L_x\rceil$ and telescope the product. This gives $\one_H(n)=\sum_{D\mid n}c_D+O(\sum_{D\mid n}c^{\mathrm{err}}_D)$, with $c^{\mathrm{err}}_D\ge0$, both supported
+on squarefree products $D$ of band primes, $D\le x^{o(1)}$, total masses $x^{o(1)}$, and, by $\sum_{\omega(D_i)=t}1/D_i\le(V_i^N)^t/t!$,
+\begin{equation}\label{eq:D-bands}
+\sum_D\frac{|c_D|}D\le L_x^{Kg'+o(1)},\qquad \sum_D\frac{c^{\mathrm{err}}_D}D\le L_x^{Kg'-C_B\log(C_B/(eg'))+o(1)}.
+\end{equation}
+A compatible term has $(D,2qrN)=1$: band primes are odd, prime to $N$ and below $Z$ (so prime to $q$), and a prime of $D$ and $r$ would
+divide both $qk$ and $N-qk$, hence $N$.
+
+\emph{The common-factor calculation.} In the main terms insert
+\[
+\Lfl(N-qrj)=\sum_{b<S,\ b\mid N-qrj}w^\flat(b)\,\mu\bigl((N-qrj)/b\bigr).
+\]
+Here $b$ is odd and $(b,qD)=1$ by \eqref{eq:D-scales}, so $bD\mid N-qrj$; but $b$ may share primes with $r$ and with $N$. Put $c=(b,r)$ and
+$r=cr_1$. The congruence is empty unless $c\mid N$. Then, $r$ being squarefree, $(b/c,2qr_1)=1$, and
+$t:=(N-qrj)/(bD)$ satisfies $(b/c)Dt=N/c-qr_1j$; as $j$ runs over odd integers, $t$ runs over one class $t_0$ modulo $2qr_1$, and
+\begin{equation}\label{eq:D-g}
+g:=(N/c-qr_1,\,2qr_1)=(N,r_1),\qquad (g,2qr_1/g)=1,
+\end{equation}
+because $N/c$ is even, $q$ and $r_1$ are odd, $(q,N)=1$ and $(c,r_1)=1$. Write $t=gv$; then $Dg$ is squarefree, since $(D,N)=1$ and
+$g\mid N$. For squarefree $v_0$ and $u\ge1$, $\mu(v_0u)=\mu(v_0)\sum_{e\mid u,\ e\mid v_0^\infty}\mu(u/e)$ (prime by prime, the sum is
+$\mu(u)\one_{(u,v_0)=1}$). With $v_0=Dg$,
+\[
+\mu\bigl((N-qrj)/b\bigr)=\mu(Dg)\sum_{\substack{e\mid v\\ e\mid(Dg)^\infty}}\mu(v/e).
+\]
+Factor $e=e_De_g$ by its prime supports in $D$ and in $g$. For fixed $e$ the Möbius variable $u=v/e$ runs over a \emph{reduced} class
+modulo
+\begin{equation}\label{eq:D-modulus}
+q'=\frac{2qr}{cg},\qquad\text{in an interval inside }[0,Y'),\qquad Y'=\frac{N-x}{bDge}:
+\end{equation}
+indeed $eu\equiv t_0/g\pmod{q'}$, $(t_0/g,q')=1$ by \eqref{eq:D-g}, and $e$ is a unit modulo $q'$. No coprimality of $b$ with $N$,
+with $r$ or with $u$ has been imposed. The height $Y'$ is a common upper bound for the initial segments that express the reflected
+interval, not the length of that interval.
+
+\emph{Main terms.} Retain $De_D\le x^{1/20}$ and $ge_g\le x^{1/40}$. Since $N-x\ge x$ and $b<S=x^{o(1)}$,
+\begin{equation}\label{eq:D-heights}
+Y'\ge x^{37/40-o(1)},\qquad q'\le2qr\le x^{2/5+o(1)}<Y'^{1/2}(\log Y')^{-B}
+\end{equation}
+for every fixed $B$, eventually; the exponent margin is $37/80-2/5=1/16$. For fixed $(b,c,D,g,e)$, the modulus $q'=2q\cdot(r_1/g)$
+determines $q$ (its $Z$-rough part) and $r_1/g$ (its $Z$-smooth part), hence $r=cg(r_1/g)$; so distinct pairs $(q,r)$ give distinct
+moduli, with coefficients of size at most $L_x\ell|c_D|$. Each inner sum is at most $2E(Y';q')$, where
+$E(Y';q')=\max_{(u_0,q')=1}\max_{z_0\le Y'}|\sum_{n\le z_0,\,n\equiv u_0\,(q')}\mu(n)|$, and Lemma~\ref{lem:BVmu-weighted} (with
+$j=0$) gives $\sum_{q'}E(Y';q')\ll Y'(\log Y')^{-P'}$ for every $P'$. Now sum over $(b,c,D,g,e)$ with the weight $Y'\le N/(bDge)$.
+For each $b$ there are at most $\tau(b)$ choices of $c$; the $g$ and $e_g$ sums give
+\begin{equation}\label{eq:D-gsum}
+\sum_{g\mid\mathrm{rad}N}\frac1g\prod_{p\mid g}\Bigl(1-\frac1p\Bigr)^{-1}=\prod_{p\mid N}\Bigl(1+\frac1{p-1}\Bigr)=r_N\ll\log\log N,
+\end{equation}
+without counting the divisors of $N$; the $D$ and $e_D$ sums give $L_x^{Kg'+o(1)}$ by \eqref{eq:D-bands}; and
+$\sum_{b<S}\tau(b)/b\ll\ell^2$. With $N\le2xL^{g'}$ and $\log Y'\asymp L_x$, the main terms are
+$\ll xL_x^{C_{\mathrm{loss}}+Kg'+g'+3a-P'}$ for a fixed $C_{\mathrm{loss}}$, which is $\ll xL_x^{-P}$ once $P'$ is chosen.
+
+\emph{Tails.} If $ge_g>x^{1/40}$ then $e_g>x^{1/40-o(1)}$, as $g\le r=x^{o(1)}$; Lemma~\ref{lem:rankin} with $\sigma=1/2$ bounds the
+reciprocal tail by $x^{-1/80+o(1)}\prod_{p\mid g}(1-p^{-1/2})^{-1}=x^{-1/80+o(1)}$, since $\omega(g)\le R_I+1$. The tail
+$De_D>x^{1/20}$ is $x^{-1/40+o(1)}$ in the same way. Here bound each progression by its number of terms. The $u$-interval has length at
+most $x/(bDge)$ and the modulus is $q'=2qr/(cg)$, so a progression has at most $xc/(2qrbDe)+1$ terms: $g$ cancels, and $c$ appears in
+the numerator. Writing $r=cr_1$, $\sum_{r:\,c\mid r}c/r=\sum_{r_1}1/r_1\ll\log Z$, and $\sum_{q\le x^{2/5}}|\gamma'_q|/q\ll L_x^2$; for
+each $r$ the $e$-tail is at most $x^{-1/80+o(1)}$, uniformly in $g=(N,r_1)$. With at most $\tau(b)$ choices of $c$, $\sum_{b<S}\ell\tau(b)/b\ll
+\ell^3$ and \eqref{eq:D-bands}, the length terms of the tails total $x^{1-1/80+o(1)}$. For the terms $+1$, Lemma~\ref{lem:rankin} with
+$\sigma=1/20$ gives $\#\{e\le3N:\ e\mid(Dg)^\infty\}\le(3N)^{1/20}\prod_{p\mid Dg}(1-p^{-1/20})^{-1}=x^{1/20+o(1)}$, and there are at
+most $x^{2/5+o(1)}$ choices of $(q,r,b,c,D)$, so these terms total $x^{9/20+o(1)}$.
+
+\emph{Truncation errors.} Use $|\Lfl(m)|\le\ell\sum_{b<S,\,b\mid m}1$. For the remainder of $R_Z$, the number of odd $k$ with
+$x'<qk\le y'$, $r\mid k$ and $b\mid N-qk$ is at most $xc/(2qrb)+1$ with $c=(b,r)\mid N$, and zero otherwise. For a fixed $t>1$, Rankin's
+device in $\omega(r)$ gives
+\[
+\sum_{\substack{\omega(r)=R_I+1\\ (b,r)\mid N}}\frac{(b,r)}r\le t^{-R_I-1}(1+t)^{\omega(b)}\exp\Bigl(t\sum_{p\le Z}\frac1p\Bigr)
+\le t^{-R_I}\tau(b)^jL_x^{0.24t+o(1)}
+\]
+with a fixed $j$ such that $2^j\ge1+t$; and $\sum_{b<S}\ell\tau(b)^j/b\ll_j\ell^{2^j+1}$, by $\tau^j\le\tau_{2^j}$. As $t^{-R_I}\le
+L_x^{-C_I\log t}$, these errors are $\ll xL_x^{-P}$ once $t$ is fixed and $C_I$ is chosen large; the terms $+1$ total $x^{2/5+o(1)}$.
+For the remainder of $\one_H$, over the retained $r$ with $\omega(r)\le R_I$ we have $\sum_r(b,r)/r\le2^{\omega(b)}\prod_{2<p\le
+Z}(1+1/p)$, against the mass $L_x^{Kg'-C_B\log(C_B/(eg'))+o(1)}$ of \eqref{eq:D-bands}; choosing $C_B$ large makes these errors
+$\ll xL_x^{-P}$ too. Every $o(1)$ above is a function of $x$ alone, and $N$ enters only through $(q,N)$, the puncturing, $c\mid N$,
+$g=(N,r_1)$ with \eqref{eq:D-gsum}, the class $u_0$ (covered by the maximum over reduced classes) and the height, with $N/x\le2L^{g'}$;
+so the bound is uniform in even $N$. No smoothness of $\psi$ is used here.
+\end{proof}
+
+\subsection{Type~II}\label{ssec:D-typeII}
+
+\begin{proposition}\label{prop:D-typeII}
+Assume $\QRH(\theta)$ and Hypothesis $\RE(\Bwide,\theta)$. Uniformly in even $N$ and the blocks, the Type~II sum of
+Proposition~\ref{prop:vaughan} satisfies $T_3(F_0)\ll xL_x^{-4}$.
+\end{proposition}
+
+\begin{proof}
+Write $T_3(F_0)=\sum_{m>U,\,n>V}\mu(m)R_Z(m)\,c_V(n)R_Z(n)\,F_0(mn)$. Delete the terms with $(mn,N)>1$, at cost $xL^{O(1)}Z^{-1/2}$
+(\S\ref{ssec:D-blocks}); then $m$ and $n$ are units modulo $N$.
+
+\emph{Separation of variables.} Let $\phi_I$ be smooth with $0\le\phi_I\le1$, equal to $\one_{I/x}$ outside the
+$L_x^{-B}$-neighbourhoods of the two endpoints of $I/x$, with $\phi_I^{(i)}\ll_iL_x^{iB}$. Replacing $\one_I(mn)$ by $\phi_I(mn/x)$
+changes $T_3$ only on integers $mn$ in two intervals of length $O(xL_x^{-B})$, where the coefficients have total size at most
+$L_x\tau(mn)$ and the target at most $\ell\tau(N-mn)$; by Lemma~\ref{lem:D-except} this costs $xL_x^{O(1)-B/2}$. On the support of
+$\phi_I(mn/x)$, $mn\le(1-\delta)N+2xL_x^{-B}<N$. With $\Phi(v)=\int_{\mathbb R}\phi_I(e^u)e^{-ivu}\,du$, integration by parts once and
+twice gives $|\Phi(v)|\ll\min(1,|v|^{-1},L_x^B|v|^{-2})$, so for $1/8\le t\le16$
+\[
+\phi_I(t)=\frac1{2\pi}\int_{|v|\le L_x^{2B}}\Phi(v)t^{iv}\,dv+O(L_x^{-B}),\qquad \int_{|v|\le L_x^{2B}}|\Phi(v)|\,dv\ll_B\log L_x.
+\]
+The truncation costs $L_x^{-B}$ times the full sum $\sum_{k<N}L_x\tau(k)\,\ell\tau(N-k)\ll NL^{O(1)}$ (Lemma~\ref{lem:D-except} with
+$\mathcal B=\{1,\dots,N-1\}$). Split $m$ and $n$ into ranges $(M,2M]$ and $(\fN,2\fN]$ with $M,\fN\ge x^{1/5}/2$ and put $X=M\fN$.
+On the $O(L_x)$ boxes that meet the support, $x/5<X<\min(3x,N)$ and $N/X<5N/x\le10L^{g'}\le L_x^{1/40}$ for large $N$, because
+$g'\le1/(40K)<1/40$; so $(x,M,\fN)\in\mathcal R_{\mathrm{wide}}(N)$ (Definition~\ref{def:range}). The reflected target is set to zero
+when $mn\ge N$; this changes nothing before the separation and keeps every argument positive after it. It remains to bound, uniformly
+in $|v|\le L_x^{2B}$ and in the boxes,
+\begin{gather*}
+\mathcal T=\sum_{m,n}\alpha_m\beta_n\,\Lfl(N-mn)\one_H(N-mn)\one_{mn<N},\\
+\alpha_m=\mu(m)R_Z(m)\one_{(m,N)=1}m^{iv},\qquad \beta_n=c_V(n)R_Z(n)\one_{(n,N)=1}n^{iv},
+\end{gather*}
+with $m\in(M,2M]$, $n\in(\fN,2\fN]$ and the conditions $m>U$, $n>V$ (which keep intervals). Then $\alpha\in\mathcal C^\mu_N(M;B)$ and,
+as $0\le c_V(n)\le\log n\le2L_x$, $\beta/2\in\mathcal C_N(\fN)$ with $C=1$ (Definition~\ref{def:coeff}; Remark~\ref{rem:RE-use}(iii)).
+
+\emph{Marks and Cauchy's inequality.} By Lemma~\ref{lem:D-marks}, at a cost $O(Ne^{-L_x^{1/10}/3})$, $\Lfl(N-mn)\one_H(N-mn)$ may be
+replaced by $\sum_{A}\mu(A)v_S((N-mn)/A)$ over $A\in\mathcal A^N$ dividing $N-mn$. The marks are squarefree products of $K$ primes, so
+$\mu(A)=(-1)^K$. With the partition of unity $\sum_{Y\in2^{\mathbb Z}}\eta(A/Y)=1$ of \S\ref{ssec:RE},
+\[
+\mathcal T=(-1)^K\sum_{Y}\sum_{h\ge1}v_S(h)S_Y(h)+O(Ne^{-L_x^{1/10}/3}),\qquad
+S_Y(h)=\sum_{A\in\mathcal A^N}\eta(A/Y)\sum_{N-mn=Ah}\alpha_m\beta_n,
+\]
+which is the quantity $S_Y(h)$ of Definition~\ref{def:squares}. Only $O_K(L_x)$ values of $Y$ occur, and $S_Y(h)=0$ for $h>N/Y$. By
+\eqref{eq:D-envelope}, $\varsigma\le1$ and the divisor moments, $\sum_{h\le N/Y}|v_S(h)|^2\ll(N/Y)\ell^2L^3$, so Cauchy's inequality
+gives
+\[
+\Bigl|\sum_{h\ge1}v_S(h)S_Y(h)\Bigr|^2\ll\frac NY\,\ell^2L^3\sum_{h\ne0}|S_Y(h)|^2=\frac NY\,\ell^2L^3\Bigl(\prod_iV_i^N\Bigr)^2\Qsgn .
+\]
+The range of $h$ is $h\ll N/Y$, not $X/Y$, and the factor $(\prod_iV_i^N)^2$ is needed because $S_Y$ is not normalised.
+
+\emph{Hypothesis RE.} By Remark~\ref{rem:RE-use}(i) and~(iii), Hypothesis $\RE(\Bwide,\theta)$ at $(D_*,1)$ (precision $D_*$, coefficient exponent $C=1$), the datum
+(D1)--(D2) and our $B$, together with $\QRH(\theta)$, gives $\Qsgn\le8C_0\,XY\,L_x^{-D_*}$ for $x\ge x_0$. Hence each $Y$ contributes
+$\ll(NX)^{1/2}\ell L^{3/2}(\prod_iV_i^N)L_x^{-D_*/2}$. Summing over the $O_K(L_x)$ values of $Y$ and the $O(L_x)$ boxes, integrating
+over $v$ with mass $O_B(\log L_x)$, and using $X<3x$, $(N/X)^{1/2}\ll L^{g'/2}$ (charged once) and $\prod_iV_i^N=L_x^{o(1)}$, we get
+\[
+T_3(F_0)\ll xL_x^{2+g'/2+o(1)}\cdot L^{a+3/2}\cdot L_x^{-D_*/2}+xL_x^{O(1)-B/2}\ll xL_x^{-4},
+\]
+since $D_*>18$, $a<1/5$ and $g'<1/40$, and $B$ is chosen large. The flat weight costs exactly the extra factor $\ell L^{3/2}=L^{a+3/2}$.
+\end{proof}
+
+\subsection{Proof of Theorem~D and Corollary~D.1}\label{ssec:D-proof}
+
+\emph{The escape.} On a block, $0\le1-\one_H(m)\le\sum_{i=1}^K\one_{\omega_i(m)=0}$, so
+$\sum_{p\in I}\log p\,|\Lfl(N-p)|(1-\one_H(N-p))\le\sum_i\sum_{p\in I}\log p\,W_S(N-p)\one_{\omega_i(N-p)=0}$. On the fibre $N-p=sm$ a
+missing band means that no prime of $\mathcal P_i^N$ divides $m$. These primes lie in $[S,z)$ by \eqref{eq:D-scales} and do not divide
+$N$, so Lemma~\ref{lem:D-fibre} with $\mathcal Q=\mathcal P_i^N$, Lemma~\ref{lem:D-tail} and
+$\prod_{p\in\mathcal P_i^N}(1-1/(p-1))=\exp(-V_i^N+O(e^{-cL_x^{a_1}}))\asymp L_x^{-g'}$ bound the escape on the block by
+\begin{equation}\label{eq:D-escape}
+\ll_\psi KxL^{-g'}\mathfrak S^\circ(N)\log(2+\ell)+O(NL^{-P})\ll KxL^{-g'}(\log L)^2+O(NL^{-P}).
+\end{equation}
+This is an upper bound with a fixed constant. The puncturing matters here: for a band prime dividing $N$ the two forbidden classes
+would coincide.
+
+\emph{The flat bound.} On a block, the hit part $\sum_{p\in I}\log p\,\Lfl(N-p)\one_H(N-p)$ differs from $\sum_{x<n\le2x}\Lambda(n)F_0(n)$
+by the prime powers, $O(N^{1/2+o(1)})$, and Proposition~\ref{prop:vaughan} writes the latter as $T_1(F_0)-T_2(F_0)+T_3(F_0)+N^{o(1)}$.
+Propositions~\ref{prop:D-typeI} and~\ref{prop:D-typeII} give $O(xL_x^{-4})$. Summing this and \eqref{eq:D-escape} over the blocks with
+$\sum_Ix\le N$, the $O(\log L)$ errors $O(NL^{-P})$ with $P>g'+3$, the end intervals \eqref{eq:D-ends}, the primes $p\mid N$ (cost
+$N^{o(1)}$) and the exceptional sets of \S\ref{ssec:D-blocks}, we obtain
+\[
+\Bigl|\sum_{p<N}\log p\;\Lfl(N-p)\Bigr|\ll_{\theta,K,(a_i),g',a,\psi}KNL^{-g'}(\log L)^2,
+\]
+which is \eqref{eq:Dflat}.
+
+\emph{The reduction.} In \eqref{eq:D-split}, $T^\flat$ has $\Lambda(n)$ on the prime side; the $O(N^{1/2}L)$ proper prime powers $n<N$
+contribute $O(N^{1/2+o(1)})$ by \eqref{eq:D-envelope}, so $T^\flat=\sum_{p<N}\log p\,\Lfl(N-p)+O(N^{1/2+o(1)})=o(N)$ by
+\eqref{eq:Dflat}. With Proposition~\ref{prop:D-typeIhalf} this proves \eqref{eq:Dmain}. Under $(I'_a)$ the error term is
+$L\cdot C_HNL^{-1-\varepsilon}=C_HNL^{-\varepsilon}$, which proves Corollary~D.1. All $o(N)$ terms are uniform over even $N$ with the
+parameters fixed in the stated order. The thresholds are ineffective, if only because the constants of Hypothesis~RE need not be
+effective. For Theorem~D(ii), the exponents chosen after $a$ satisfy (D2) and $a<a_1$, which is all the proof uses. \qed
+
+\subsection{What \texorpdfstring{$(I'_a)$}{(I'\_a)} asks for}\label{ssec:D-hyp}
+
+Hypothesis $(I'_a)$ bounds the counts of the single primes $N-dk$ in progressions, averaged absolutely over $d<Q_a$, against an
+explicit model, with all endpoints. It contains no product of two prime indicators. In Theorem~D the parity-sensitive input is the
+flat bound \eqref{eq:Dflat}, which comes from Hypothesis RE, not from $(I'_a)$. Table~\ref{tab:D-compare} sets this beside three
+classical frames.
+
+\begin{table}[ht]
+\small
+\caption{Distribution level and parity-sensitive input. $R(\nu)$ is the level-of-distribution hypothesis of \cite[p.~1663]{Ford05}
+at level $x^\nu$ with every logarithmic saving.}\label{tab:D-compare}
+\begin{tabular}{@{}p{3.6cm}p{11.0cm}@{}}
+\toprule
+Result & Level, and where parity-sensitive information enters\\
+\midrule
+Bombieri's asymptotic sieve \cite{Bombieri76}, as stated in \cite[p.~1664]{Ford05} & In the dimension-one setting, $R(\nu)$ for all
+  $\nu<1$, together with mild growth conditions on $A$ and regularity conditions on $g$, gives
+  $\sum_{n\le x}a_n\Lambda_k(n)\sim kHA(x)(\log x)^{k-1}$ for $k\ge2$; the functions $\Lambda_k$, $k\ge2$, weight the two parities
+  equally. By Selberg's example (Remark~\ref{rem:D-selberg}) no prime asymptotic follows.\\
+Ford \cite[Theorem~1]{Ford05} & For each fixed $\nu\in(0,1)$ there is a sequence satisfying $R(\nu)$ (with $A(x)=x$, $g(d)=1/d$) for
+  which these asymptotic formulas fail for every $k\ge1$.\\
+Friedlander--Iwaniec \cite[Theorem~1]{FI98} & Type~I information at a level $x^{2/3}<D<x$ and their bilinear condition for the M\"obius
+  function, under density, regularity and squarefree-support hypotheses, give the prime sum with relative error
+  $O(\log\delta/\log\Delta)$; parity enters through the bilinear condition.\\
+Theorem~D & Type~I information at the level $Q_a=Ne^{-L^a/2}=N^{1-o(1)}$ with one saving $L^{-1-\varepsilon}$ against the model
+  \eqref{eq:D-model}, i.e.\ $(I'_a)$; parity enters through \eqref{eq:Dflat}, from Hypothesis RE.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Selberg's example]\label{rem:D-selberg}
+For general sequences, information on progressions alone does not detect primes at this level either. Let $a_n=1+\lambda(n)$,
+with $\lambda$ Liouville's
+function. Then $a_n\ge0$ and $a_p=0$ for every prime $p$. Since $\lambda$ is completely multiplicative,
+$A_d(t):=\sum_{n\le t,\,d\mid n}a_n=\lfloor t/d\rfloor+\lambda(d)\sum_{m\le t/d}\lambda(m)$. From $\lambda(n)=\sum_{u^2v=n}\mu(v)$,
+the bound $\sum_{m\le y}\mu(m)\ll_By(\log y)^{-B}$, and a split at $u=y^{1/4}$, one gets
+$\max_{y\le Y}|\sum_{m\le y}\lambda(m)|\ll_BY^{1/2}+Y(\log Y)^{-B}$. Since $x/d>x/Q$ for $d<Q$, for fixed $a>0$ and
+$Q=xe^{-(\log x)^a/2}$ this gives
+\[
+\sum_{d<Q}\max_{t\le x}\Bigl|A_d(t)-\frac td\Bigr|\ll_Bx\log x\,(\log(x/Q))^{-B}+Q\ll_Px(\log x)^{-P}
+\]
+for every $P$, taking $B\ge(P+1)/a$. This is Selberg's example \cite{Selberg}, \cite[p.~1045]{FI98}, \cite[\S1]{Ford05}, at the level of
+$(I'_a)$; only the level differs from the classical statement. The example has the density $1/d$ rather than the model \eqref{eq:D-model}.
+A presieved form of the example removes this mismatch: for each even $N$, with $W_a=\exp(L^{a/8})$,
+$V_a=\prod_{p\le W_a}(1-1/p)$ and $P^-(1)=\infty$, the row $a^\ast_n=V_a^{-1}\one_{P^-(n)>W_a}(1+\lambda(N-n))$, $1\le n<N$, is
+nonnegative and vanishes whenever $N-n$ is prime, and with $a^\ast_n$ in place of $\Lambda(n)$ in $\Psi(y;d,N)$ it satisfies
+$(I'_a)$ against the model \eqref{eq:D-model}, indeed with the bound $\ll_{a,P}NL^{-P}$ for every fixed $P$, while
+$\sum_{n<N}a^\ast_n\Lambda(N-n)=O(N^{1/2}L^{a/8})$. In outline: for $(d,N)=1$ the $n\le\min(y,N-1)$ with $n\equiv N\pmod d$ are
+the $n=N-kd$ with $k$ in an interval $J_y\subset[1,N/d)$ containing $\min(y,N-1)/d+O(1)$ integers, and
+$\lambda(N-n)=\lambda(d)\lambda(k)$. Modulo each prime $p\le W_a$, the condition $P^-(N-kd)>W_a$ excludes one class of $k$ if
+$p\nmid d$ and none if $p\mid d$. So the fundamental lemma of sieve theory \cite[Theorem~19.1]{Ko}, with weights $\rho^\pm$ for the
+primes $p\le W_a$, $p\nmid d$, of level $e^{L^{a/4}}=W_a^{L^{a/8}}$, gives
+$V_a^{-1}\sum_{k\in J_y}\one_{P^-(N-kd)>W_a}=(1+O(Le^{-L^{a/8}}))\min(y,N-1)/\varphi(d)+O(Le^{L^{a/4}})$, the primes $p\mid d$
+with $p\le W_a$ supplying $d/\varphi(d)$ up to a factor $1+O(L/W_a)$. In the part with $\lambda(k)$, replacing
+$\one_{P^-(N-kd)>W_a}$ by $(1\ast\rho^+)(N-kd)$ costs at most $\sum_{k\in J_y}(1\ast(\rho^+-\rho^-))(N-kd)$, bounded in the same way.
+For a modulus $q$ of $\rho^+$ put $g=(q,N)$: as $q$ is squarefree and coprime to $d$, $q\mid N-kd$ means $k=gk'$ with $k'$ in one
+reduced class modulo $q/g$, and $\lambda(k)=\lambda(g)\lambda(k')$. As above, $\lambda(m)=\sum_{u^2v=m}\mu(v)$,
+Lemma~\ref{lem:BVmu} at the heights $t/u^2$ with $u\le t^{1/10}$, and the trivial bound for larger $u$ give, for every $P'>0$,
+\[
+\sum_{q\le t^{1/10}}\ \max_{(c,q)=1}\ \max_{t'\le t}\ \Bigl|\sum_{\substack{m\le t'\\ m\equiv c\ (\mathrm{mod}\ q)}}\lambda(m)\Bigr|\ll_{P'}t(\log t)^{-P'}.
+\]
+Applied at $t=N/(dg)$ to the moduli $q/g\le e^{L^{a/4}}\le t^{1/10}$, with $\log t\ge L^a/4$ and $\sum_{g\mid N}\mu^2(g)/g\ll\log L$,
+this gives $\ll_{P'}(N/d)L^{1+a/8-aP'}$ for what remains, the factor $V_a^{-1}\ll L^{a/8}$ included. Summing over $d<Q_a$ with $P'$
+large, where $Q_ae^{L^{a/4}}=Ne^{-L^a/2+L^{a/4}}$, and passing from $\min(y,N-1)/\varphi(d)$ to $M_N(y;d)$ as at the end of the
+\emph{Known limitations} below proves the bound, uniformly in $y$; its constants, as proved here, are ineffective (Siegel's theorem,
+through Lemma~\ref{lem:BVmu}).
+In $\sum_{n<N}a^\ast_n\Lambda(N-n)$ only the $N-n=p^{2j}$ remain, since $\lambda(p^j)=(-1)^j$, and
+$a^\ast_n\le2V_a^{-1}$. So $(I'_a)$, read as information about a nonnegative row in place of $\Lambda$, does not imply the
+asymptotic for $G(N)$ read in the same way, and in Theorem~D the parity-sensitive input is \eqref{eq:Dflat}.
+\end{remark}
+
+\emph{Related reductions.} Huang and Li, continuing work of Pan (see \cite{HL}), fix $A>0$ and $0<\theta_{\mathrm{HL}}<1$, and assume the
+Elliott--Halberstam conjecture for the primes at level $N^{\theta_{\mathrm{HL}}}(\log N)^{2A+8}$ together with its variant twisted by the M\"obius
+function, for $\Lambda(n)\mu(N-n)$, at level $N^{1-\theta_{\mathrm{HL}}}$. They obtain
+$G(N)\ge\mathfrak S(N)\bigl(1-\prod_{p\nmid N,\,p>2}(1-\frac1{p(p-1)})\bigr)N+O(N(\log N)^{-A})$ for every even $N$, and they note that
+under these hypotheses $G(N)\sim\mathfrak S(N)N$ is equivalent to $\sum_{n<N}\Lambda(n)\mu(N-n)=o(N)$ \cite[Theorem~1]{HL}; they remark
+that the proof needs their hypotheses only for the residue class $n\equiv N\pmod q$ (the remark after \cite[Corollary~1]{HL}). For a
+fixed nonzero even $h$, Murty and Vatwani prove the analogous lower bound for $\sum_{n\le x}\Lambda(n)\Lambda(n+h)$ under the analogous
+hypotheses for the shift $h$ \cite[Theorem~1.1]{MV}. In Theorem~D the split is \eqref{eq:D-split}. Its Type~I half
+needs the primes in the class $N$ to moduli up to $Q_a=N^{1-o(1)}$, with the single saving $L^{-1-\varepsilon}$, against the exact
+model \eqref{eq:D-model}. Its other half is the smoothed reflected sum \eqref{eq:Dflat}, built from Möbius sums of the quotients
+$(N-p)/b$ with $b<S=e^{L^a}$; Theorem~D derives it from Hypothesis RE instead of assuming it. We found no earlier statement of this
+form.
+
+\emph{Known limitations.} Here $b_0$ and $b_\pm$ denote residues, and for $(q,b_0)=1$ we write, as in \cite[(1.1)]{FGHM},
+\[
+\sum_{\substack{p\le x\\ p\equiv b_0\ (\mathrm{mod}\ q)}}\log p=\frac x{\varphi(q)}\bigl(1+\Delta(x;q,b_0)\bigr).
+\]
+Friedlander and Granville showed that for every fixed $B>0$ there are arbitrarily large $b_0$ and $x$ with
+\[
+\sum_{\substack{q<x(\log x)^{-B}\\ (q,b_0)=1}}\Bigl|\sum_{\substack{n\le x\\ n\equiv b_0\ (\mathrm{mod}\ q)}}\Lambda(n)-\frac x{\varphi(q)}\Bigr|\gg_Bx
+\]
+\cite{FG89}; see also \cite[p.~32]{FGHM}.
+Friedlander, Granville, Hildebrand and Maier showed that for $\varepsilon,A>0$ and $x>x_0(\varepsilon,A)$ there is an integer $b_0$
+such that $\sum_{q<Q,\,(q,b_0)=1}\frac x{\varphi(q)}|\Delta(x;q,b_0)|>x(\log x)^{-A}$ for all
+$Q\ge x\exp(-(1-\varepsilon)A(\log_2x)^2/\log_3x)$ \cite[Corollary~2.2]{FGHM}, where $\log_k$ is the $k$-fold iterated logarithm; the integers produced by their proof grow with $x$
+\cite[p.~32]{FGHM}. Hypothesis $(I'_a)$ is not contradicted by these results, which reach only the levels $x(\log x)^{-B}$ and
+$x\exp(-(1-\varepsilon)A(\log_2x)^2/\log_3x)$, for residues constructed together with $x$. Hypothesis $(I'_a)$ concerns the residue
+class $N$ itself at the lower level $N\exp(-(\log N)^a/2)$, where every progression has more than $\exp((\log N)^a/2)$ terms, against
+the exact local model \eqref{eq:D-model}. The level $Q=x\exp(-(\log x)^a/2)$ lies in the range $x\exp(-c\sqrt{\log x})<Q\le
+x(\log x)^{-1-\varepsilon}$ of \cite[Theorem~A3]{FGHM}; there $\log(x/Q)=(\log x)^a/2$, the exponent $\delta_3(x,x/Q)$ of that theorem
+is $a+o(1)$, and the lower bound it gives for $x\,|\sum_{q\sim Q_\pm,\,(q,b_\pm)=1}\Delta(x;q,b_\pm)/\varphi(q)|$ is
+$x\exp(-(1+\varepsilon)(a/2+o(1))(\log x)^a)/\log_2x$, smaller than $x(\log x)^{-B}$ for every fixed $B$. We know of no result that
+contradicts $(I'_a)$.
+Hypothesis~$(I'_a)$ would follow from the Hypothesis of \cite[p.~33, (2.17)--(2.18)]{FGHM}: for each fixed $\eta>0$, $|\Delta(x;q,b_0)|\ll_\eta(x/q)^{-(1-\eta)\delta}$ with $\delta=\min\bigl(\tfrac12,\log(\log(x/q)/\log\log x)/\log\log x\bigr)$, for all $q\ge q_0(\eta)$, $(b_0,q)=1$ and $x\ge q(\log q)^{1+\eta}$, read with the implied constant depending only on $\eta$. Indeed, for $d<Ne^{-L^a/2}$ and $de^{L^a/4}<y\le N$ one has $\delta\ge a/2$ at $(x,q)=(y,d)$ once $N$ is large, so with $\eta=\tfrac12$ these $y$ contribute $O(NL\exp(-aL^a/16))$ to $\Eprime(Ne^{-L^a/2})$, while the remaining $y$, the prime powers, the finitely many $d<q_0(\tfrac12)$ and the passage from $y/\varphi(d)$ to $M_N(y;d)$ contribute $O_B(NL^{-B})$ for every fixed $B$, the last by $\bigl|\#\{k\le v:(k,N)=1\}-v\varphi(N)/N\bigr|\le2v^{1-\sigma/2}\mathcal H_N+v^{1/2}$ (Rankin's trick, with $\sigma$ and $\mathcal H_N$ as in the proof of Lemma~\ref{lem:D-partial}).
+
+

@@ -1,0 +1,789 @@
+\documentclass[11pt]{article}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.72in,centering]{geometry}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Practical numbers at a fixed shift and in squarefree sums},
+  pdfauthor={Wren Aquila},pdfsubject={Practical numbers and additive number theory}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dt}{\,\mathrm dt}
+\DeclareMathOperator{\li}{li}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\title{Practical numbers at a fixed shift\\and in squarefree sums}
+\author{Wren Aquila}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+For every fixed odd integer \(h\), the number of primes \(p\le x\) for
+which \(p-h\) is practical has order \(x/(\log x)^2\). The same order
+holds for pairs of practical numbers \(n,n+h\) at every fixed nonzero
+even shift. This proves the order of magnitude in Margenstern's
+twin-practical conjecture. In both estimates a divisor near the square
+root has a cofactor free of small primes, which bounds the number of
+times a single integer can be counted. For pairs, an estimate of
+Bettin and Chandee permits the two cofactors to be sifted together.
+We also answer a question of Zhi-Wei Sun. Every integer \(N>1\) is
+a practical number plus a positive squarefree number, with at least
+\(\sqrt N/50\) representations for \(N\ge10^{12}\).
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+A positive integer \(d\) is \emph{practical} if each integer from \(1\)
+to \(d\) is a sum of distinct positive divisors of \(d\). Write \(\B\)
+for the practical numbers, including \(1\). For an integer \(h\) put
+\[
+ S_h(x)=\#\{p\le x:p\text{ prime},\ p-h\in\B\},\qquad
+ T_h(x)=\#\{n\le x:n,n+h\in\B\}.
+\]
+Every practical number greater than \(1\) is even, so the natural shifts
+are odd for \(S_h\) and even for \(T_h\).
+
+\begin{theorem}\label{thm:prime}
+For each fixed odd integer \(h\), as \(x\to\infty\),
+\[
+ S_h(x)-S_h(x/2)\asymp_h S_h(x)\asymp_h \frac{x}{(\log x)^2}.
+\]
+The proof gives a very small lower-bound constant and a
+Siegel-ineffective threshold \(x_0(h)\).
+\end{theorem}
+
+\begin{theorem}\label{thm:pair}
+For each fixed nonzero even integer \(h\), as \(x\to\infty\),
+\[
+ T_h(x)\asymp_h\frac{x}{(\log x)^2}.
+\]
+The lower bound already holds with both members in \((x/3,\,3x/4)\).
+The proof by sifting both cofactors gives a very small lower-bound constant.
+\end{theorem}
+
+Pomerance and Weingartner proposed the order of \(S_h(x)\) and proved
+both upper bounds, with lower exponents \(3.1648\) and \(9.5367\),
+respectively \cite[Corollaries 1 and 3]{PW}. The strongest preceding
+published lower bounds are due to Weingartner
+\cite[Corollaries 4 and 5]{Weingartner},
+\[
+ S_h(x)\gg_h \frac{x}{(\log x)^{3.01712}}
+ \quad(h\ \text{odd}),\qquad
+ T_h(x)\gg_h \frac{x}{(\log x)^{8.32231}}
+ \quad(h\ne0\ \text{even}).
+\]
+Guo and Weingartner predicted an asymptotic \(S_1(x)\sim Cx/(\log x)^2\)
+with \(C>0\) \cite[p.~2]{Guo}. As recorded by Pomerance and Weingartner
+\cite[\S1, before Theorem 3]{PW}, Margenstern's Conjecture~2 predicts
+\(T_2(x)\sim c x/(\log x)^2\) with \(c>0\). Melfi gave an earlier
+quantitative lower bound for \(T_2\) \cite[Theorem 1.1]{Melfi}.
+For the shift \(2\) and assuming the generalized Riemann hypothesis for
+all Dirichlet \(L\)-functions, Cui \cite[Theorem 1.1]{Cui} proved
+\[
+ T_2(x)=\mathfrak S_2\operatorname{Li}_2(x)-2\mathfrak D_2\operatorname{Li}_3(x)
+ +o\bigl(x/(\log x)^3\bigr),\qquad
+ \operatorname{Li}_j(x)=\int_2^x\frac{\mathrm dt}{(\log t)^j},
+\]
+where \(\mathfrak S_2=1.360\ldots\) and \(\mathfrak D_2=1.181\ldots\)
+are given by absolutely convergent series. This is Margenstern's
+asymptotic with \(c=\mathfrak S_2\), together with a second term.
+Unconditionally, the existence of either limiting constant remains open.
+Cui also proved an unconditional second-order formula for the number of
+practical multiples of a fixed integer \cite[Theorem 1.2]{Cui}.
+
+Pomerance and Weingartner counted primes \(p\) by a practical divisor
+of \(p-h\) just below \(\sqrt x\) and used an upper bound for two
+prime linear forms to remove large cofactor primes \cite[\S4]{PW}.
+We first sift the cofactor to a fixed power of \(x\). It then has
+only boundedly many prime factors, and a given \(p\) has boundedly
+many admissible divisors. For practical pairs, Pomerance and
+Weingartner counted solutions attached to two divisors and then
+bounded repetitions \cite[\S7]{PW}. We select divisors \(a,b\) just
+above \(\sqrt{x/|h|}\) such that \(|h|a\) and \(|h|b\) are practical.
+The two divisibilities lead to
+a single residue class for consecutive integers. Averaging its
+nonzero Fourier coefficients over the divisors makes it possible to
+sift both cofactors before counting distinct pairs.
+
+For the additive question, let
+\[
+ R(N)=\#\{d\in\B: d<N,\ N-d\text{ is squarefree}\}.
+\]
+Here \(1\) is squarefree.
+\begin{theorem}\label{thm:sun}
+Every integer \(N>1\) satisfies \(R(N)\ge1\). For every \(N\ge10^{12}\)
+one has \(R(N)\ge\sqrt N/50\). Both assertions are effective.
+\end{theorem}
+
+Sun asked for the first assertion in Question~2 of his 13 May 2020
+MathOverflow post \cite{Sun}. On 28 July 2020 Weingartner answered
+the title question there by citing the theorem that every sufficiently
+large odd integer is a prime plus a practical number
+\cite[Corollary 2]{PW}. Pomerance and Weingartner also verified this
+for odd integers \(1<N\le2^{71}\) \cite[\S5.1]{PW}. In a comment of
+2 April 2025 Melfi claimed Question~2 for the classes \(1,2,3\bmod4\),
+taking the prime-plus-practical assertion for every odd integer as
+his premise \cite{Sun}. His observation is that an odd prime \(p\)
+and a practical \(d\) give the squarefree summand \(2p\) and the
+practical summand \(2d\) upon doubling. For an odd target greater
+than \(3\) the prime in such a representation is odd, since \(1\)
+is the only odd practical number. Thus the cited work covers
+odd integers in its computed and eventual ranges, and their doubles
+through \(2^{72}\) and for all sufficiently large targets in
+\(2\bmod4\). The small cases \(2=1+1\) and \(6=4+2\) are direct.
+The analytic threshold in that work is unspecified.
+Theorem~\ref{thm:sun} covers the intervening range and all multiples
+of four. For every \(N>2\), Sun further conjectured that one can choose
+the practical summand \(d\) so that \(d+2\) is also practical.
+
+All three theorems are unconditional. Throughout, logarithms are
+natural, \(\varphi\) is Euler's totient,
+\(\sigma\) is the sum of the positive divisors and \(\tau\) is their
+number. We use \(P^-(n)\) and \(P^+(n)\) for the least and largest
+prime factors, with \(P^-(1)=\infty\) and \(P^+(1)=1\).
+
+\section{Extending a practical divisor}\label{sec:criterion}
+The Stewart--Sierpiński criterion \cite{Stewart,Sierpinski} says that
+\(d=\prod_{i=1}^k p_i^{a_i}\), with \(p_1<\cdots<p_k\), is practical
+precisely when
+\begin{equation}\label{eq:criterion}
+ p_i\le 1+\sigma\!\left(\prod_{j<i}p_j^{a_j}\right)
+ \qquad (1\le i\le k).
+\end{equation}
+The empty product is \(1\). The condition follows by adjoining one
+prime power at a time. Let \(S\) be the sum of the preceding divisors.
+If they represent every integer in \([0,S]\), after adjoining \(p^a\) one
+can form \(\sum_{j=0}^a p^j b_j\) with each \(0\le b_j\le S\).
+When \(p\le S+1\) the resulting intervals meet and cover
+\([0,S(1+p+\cdots+p^a)]\). If \(p>S+1\), all divisors using this
+or a later prime exceed \(S+1\), so this integer is missed.
+
+\begin{lemma}\label{lem:closure}
+If \(d\) is practical and a prime \(q\) satisfies \(q\le\sigma(d)+1\),
+then \(dq\) is practical. In particular \(dk\) is practical whenever
+\(P^+(k)\le2d\), hence for every integer \(1\le k\le2d\).
+\end{lemma}
+\begin{proof}
+If \(q\mid d\), its test in \eqref{eq:criterion} uses only the
+prime powers preceding \(q\). Raising its exponent increases the
+divisor sums at all later tests. If \(q\nmid d\) and it precedes a larger prime of
+\(d\), then the test for the first such prime implies the test for
+\(q\) with the same prefix. The remaining prefixes acquire a factor
+\(q\). If \(q\) is last, its test is exactly the hypothesis.
+For \(d>1\) the proper divisors represent \(d-1\), so
+\(\sigma(d)-d\ge d-1\). Thus \(\sigma(d)+1\ge2d\), and adjoining
+the factors of \(k\) successively gives the assertion. For \(d=1\)
+we have \(\sigma(1)+1=2\), and \(1,2\) are both practical.
+Repeated doubling also covers every \(k\) with \(P^+(k)\le2\).
+\end{proof}
+
+\section{Practical shifted primes}\label{sec:prime}
+A marked prime is a prime \(p\) together with a divisor \(d\) of
+\(\lvert p-H\rvert\). Keeping the mass of the allowed divisors
+explicit also gives a bound when the shift varies.
+
+\begin{proposition}\label{prop:prime}
+There are absolute \(0<\epsilon<\eta<1/40\) and \(c>0\) with the
+following property. Let \(x\) be sufficiently large, let \(H\) be an
+integer with \(1\le |H|\le2x\), and let \(J\subset[x/4,2x]\) be an
+interval of length at least \(x/5\). Take any set of integers
+\[
+ \D\subset(x^{1/2-2\eta},x^{1/2-\eta}],\qquad
+ (d,H)=1,\quad 2\mid dH\quad(d\in\D).
+\]
+Put \(z=x^\epsilon\), \(F=\sum_{d\in\D}1/\varphi(d)\) and
+\(K_H=|H|/\varphi(|H|)\). For each fixed \(A>0\), the number of
+distinct primes \(p\in J,\ p\nmid H\), for which
+\[
+ |p-H|=dm,\qquad d\in\D,\quad m\ge1,\quad P^-(m)>z,\quad P^+(m)\le d
+\]
+is at least \(c xK_HF/(\log x)^2-O_A(x/(\log x)^A)\). The estimate
+is uniform in \(H,J,\D\) relative to the displayed mass \(F\).
+The error term from Bombieri--Vinogradov is Siegel-ineffective.
+\end{proposition}
+
+\subsection{Sifting a cofactor}
+At fixed \(d\in\D\) start with the primes \(p\in J,\ p\nmid H\)
+for which \(|p-H|=dm\). A prime divisor of \(H\) cannot divide \(m\).
+For squarefree \(e\) composed of primes at most \(z\) coprime to \(H\),
+the condition \(e\mid m\) picks out the one reduced class
+\(p\equiv H\pmod{de}\), for either sign of \(p-H\). Its model count
+is \(X_dg_d(e)\), where
+\[
+ X_d=\frac{1}{\varphi(d)}\int_J\frac{\dt}{\log t},
+ \qquad g_d(e)=\frac{\varphi(d)}{\varphi(de)} .
+\]
+On squarefree arguments \(g_d\) is multiplicative. At a prime \(q\nmid H\)
+it equals \(1/q\) if \(q\mid d\) and \(1/(q-1)\) otherwise. Put
+\(g_d(q)=0\) for \(q\mid H\). If \(2\mid H\), the prime \(2\) is
+omitted. If \(H\) is odd, admissibility gives \(2\mid d\) and
+\(g_d(2)=1/2\).
+
+At odd primes the least possible survival factor is \(1-1/(q-1)\).
+Dividing by \(1-1/q\) gives \(1-1/(q-1)^2\). Omitting an odd
+\(q\mid H\) gains \((q-1)/(q-2)\ge q/(q-1)\) over the baseline. The
+product of \(q/(q-1)\) over \(q\mid H,\ q>z\) is \(1+o(1)\)
+uniformly, since its logarithm is \(O(\log(2x)/(z-1))\).
+The factor at \(2\) costs at most an absolute constant, including
+its contribution to \(K_H\) for even \(H\). Mertens' estimate gives
+\begin{equation}\label{eq:prime-product}
+ V_d(z):=\prod_{q\le z}(1-g_d(q))\gg\frac{K_H}{\log z}.
+\end{equation}
+On every interval \(3/2\le w\le v\le z\) the inverse product for
+\(w<q\le v\) is at most \((1+C/\log w)\log v/\log w\). Indeed
+\(g_d(q)\le1/q+O(q^{-2})\) for odd \(q\), and Mertens' product has
+relative error \(O(1/\log w)\) on these intervals. The small-prime
+survival factors are bounded below uniformly. The constants here
+are independent of \(\eta,\epsilon\).
+
+Choose a fixed absolute \(s\) so that the relative error in the
+fundamental lemma of sieve theory \cite[Theorem 18.11(a)]{Kouk} is at
+most \(1/2\). Take \(\epsilon=\eta/(2s)\). The level \(z^s=x^{\eta/2}\)
+keeps \(de\le Q=x^{1/2-\eta/2}\). Let \(E(k)\) be the maximum of
+\(\lvert\pi(y,k,a)-\li(y)/\varphi(k)\rvert\) over \(2\le y\le2x\)
+and reduced residues \(a\bmod k\), where \(\pi(y,k,a)\) counts primes
+in that class up to \(y\). Removing \(p\mid H\) costs at most
+\(\omega(|H|)\) primes per progression, where \(\omega\) counts
+distinct prime factors. The absolute remainders sum to
+\begin{equation}\label{eq:bv}
+ \ll\sum_{k\le Q}\tau(k)(E(k)+1+\omega(|H|))
+ \ll_{A,\eta}x(\log x)^{-A}.
+\end{equation}
+There are at most \(\tau(k)\) ways to have \(de=k\).
+Bombieri--Vinogradov \cite[Theorem 18.9]{Kouk} gives any fixed
+logarithmic saving for \(\sum_{k\le Q}E(k)\). Also
+\(E(k)\ll x/\varphi(k)\) by counting all integers in one class, so
+\[
+ \sum_{k\le Q}\tau(k)^2 E(k)
+ \ll x\sum_{k\le Q}\frac{\tau(k)^3}{k}\ll x(\log x)^{O(1)} .
+\]
+Here \(k/\varphi(k)\le\tau(k)\), and the last bound follows from
+the Euler product for the divisor moment. Cauchy--Schwarz between
+these two estimates handles \(\tau(k)E(k)\). The remaining terms of
+\eqref{eq:bv} cost \(O(Q\log^2 x)\). The fundamental lemma and
+\eqref{eq:prime-product} now give at least
+\begin{equation}\label{eq:marked-prime}
+ \frac{c_0xK_HF}{\epsilon(\log x)^2}
+           -O_{A,\eta}\bigl(x(\log x)^{-A}\bigr)
+\end{equation}
+marked pairs with \(P^-(m)>z\), for an absolute \(c_0>0\).
+
+\subsection{Discarding large prime factors}
+If \(\ell=P^+(m)>d\), write \(m=t\ell\). Then \(P^-(t)>z\),
+\((dt,H)=1\) and \(t\le4x/d^2\le4x^{4\eta}\). The two primes
+are \(\ell\) and \(H\pm dt\ell\). In every nonempty case
+\(U=4x/(dt)\ge\ell>d>x^u\), with \(u=1/2-2\eta>u_0=9/20\).
+Write \(K_{\rm PW}\) for the constant in the two-prime upper bound
+\cite[Lemma 1 and (13)]{PW}, where (13) uses the reflected form.
+For either sign the count is at most
+\[
+ K_{\rm PW}\frac{dt|H|}{\varphi(dt|H|)}\frac{U}{(\log U)^2}
+ \le \frac{4K_{\rm PW}}{u^2}
+        \frac{xK_H}{\varphi(d)\varphi(t)(\log x)^2}.
+\]
+The coefficient can be replaced by \(4K_{\rm PW}/u_0^2\), independent
+of \(\eta,\epsilon,s\) and \(H\). The same arithmetic factor for either
+slope follows from the local sieve for the two forms. At a prime
+coprime to \(dtH\) they exclude two classes, and at a divisor of \(dtH\)
+they exclude one.
+
+The reciprocal sum over the possible \(t\) satisfies
+\[
+ \sum_{\substack{t\le4x^{4\eta}\\P^-(t)>z}}\frac1{\varphi(t)}
+ \ \le\prod_{z<q\le4x^{4\eta}}\left(1+\frac{q}{(q-1)^2}\right)
+ \ll 1+4\eta/\epsilon
+\]
+by Mertens' product estimate. The term \(t=1\) contributes \(1\).
+After summing over both signs and \(d\), the loss is at most
+\(C_1(\epsilon+4\eta)xK_HF/(\epsilon(\log x)^2)\) for an absolute
+\(C_1\). Since \(s\) is already fixed and \(\epsilon=\eta/(2s)\),
+we can choose an absolute \(\eta>0\) with
+\(C_1(\epsilon+4\eta)<c_0/2\).
+
+For fixed \(p\), every surviving \(m\) divides the part of
+\(|p-H|\le4x\) supported on primes exceeding \(z\). This part
+has at most \(\log(4x)/\log z\le2/\epsilon\) prime factors with
+multiplicity, hence at most \(2^{2/\epsilon}\) divisors. Each \(m\)
+determines \(d\). Dividing the remaining marked count by
+\(2^{2/\epsilon}\) proves Proposition~\ref{prop:prime}.
+
+\subsection{The dependence on the shift}\label{sec:uniform}
+For an odd \(H\) let \(\D\) consist of the practical integers in the
+band coprime to \(H\). They are even once \(x\) is large. Lemma 5 of Pomerance and
+Weingartner \cite{PW}, applied with \(p_0=2\), supplies
+\[
+ \gg \frac{T}{\log T\,\log(2|H|)\,\log_2 |H|}
+\]
+such integers in \((T/2,T]\) when that dyadic interval is in the band
+and \(T\ge C\log^5(2|H|)\). Here \(\log_2 v=1\) for \(1\le v\le e^e\)
+and \(\log_2 v=\log\log v\) thereafter. There are \(\gg\eta\log x\)
+complete disjoint dyadic intervals in the band. Their endpoints meet
+the condition uniformly for \(|H|\le2x\) at large \(x\). Using
+\(1/\varphi(d)\ge1/T\) on each interval gives
+\[
+          F\gg\frac{\eta}{\log(2|H|)\,\log_2 |H|}.
+\]
+Thus uniformity in a moving shift is relative to \(F\). The practical
+divisor supply furnished by this lemma incurs the displayed
+shift-dependent loss.
+
+\begin{proof}[Proof of Theorem~\ref{thm:prime}]
+For fixed odd \(H=h\) we have \(F\gg_h1\). Take \(J=(x/2,x]\)
+and \(A=4\) in Proposition~\ref{prop:prime}. For \(x\) large,
+\(p-h>0\) throughout \(J\). Lemma~\ref{lem:closure} makes each
+\(p-h=dm\) practical, since \(P^+(m)\le d\). Removing the marks
+contributes the factor \(2^{-2/\epsilon}=2^{-4s/\eta}\) to the
+lower-bound constant for distinct primes. The Bombieri--Vinogradov
+estimate in \eqref{eq:bv} makes the threshold \(x_0(h)\) for absorbing
+the error into the main term Siegel-ineffective. The upper bound is
+\cite[Corollary 1]{PW}.
+\end{proof}
+
+\section{Sifting the cofactors of consecutive integers}\label{sec:bilinear}
+Set \(\delta=10^{-5}\), let \(X\) tend to infinity, and write
+\[
+ I=(X^{1/2+\delta},X^{1/2+2\delta}].
+\]
+Fix a smooth \(0\le W\le1\) with compact support in \((1/3,2/3)\)
+and \(\int_{\mathbb R}W>0\). We count factorizations
+\begin{equation}\label{eq:consecutive}
+                 t=am,\qquad t+1=bn,\qquad a,b\in I .
+\end{equation}
+There is at most one class \(t\bmod ab\) for each coprime \(a,b\).
+Its spacing exceeds \(X\), so an estimate for each individual class
+has an error larger than its expected contribution. The next
+proposition estimates their weighted sum.
+
+\begin{proposition}\label{prop:bilinear}
+Suppose \(0\le\alpha_a,\beta_b\le1\) have support in \(I\) and every
+\(a\) in the support of \(\alpha\) is even. There is an absolute fixed
+\(s>1\) such that, with \(z=X^{\delta/s}\), the sum \(\mathcal S\) of
+\(\alpha_a\beta_b W(t/X)\) over \eqref{eq:consecutive} with
+\(P^-(mn)>z\) satisfies
+\[
+ \mathcal S\ \ge\ \frac{X\int W}{2}
+ \sum_{\substack{a,b\in I\\(a,b)=1}}\frac{\alpha_a\beta_b}{ab}V_{ab}(z)
+ -O_W(X^{0.99}).
+\]
+For a coprime pair put \(V_{ab}(z)=\prod_{p\le z}(1-g_{ab}(p))\),
+where \(g_{ab}(p)=1/p\) if \(p\mid ab\), and \(2/p\) otherwise.
+Uniformly on the support \(V_{ab}(z)\gg1/(\log z)^2\).
+\end{proposition}
+
+\begin{proof}
+An integer \(t\) in \eqref{eq:consecutive} forces \((a,b)=1\) and
+\((m,n)=1\). If \(e\) is squarefree and \(e\mid mn\), the unique
+assignment for this occurrence is \(e=ru\) with \(r=(e,m)\) and
+\(u=(e,n)\). For each assignment set \(A=ar,\ B=bu\). We then require
+\[
+                 t\equiv0\pmod A,\qquad t\equiv-1\pmod B.
+\]
+This is soluble precisely when \((A,B)=1\). For fixed \(a,b,e\),
+the permitted assignments give disjoint classes modulo \(abe\), each
+of relative density \(1/e\) in the original class modulo \(ab\).
+At \(p\mid e\) both assignments are possible if \(p\nmid ab\) and
+exactly one is possible if \(p\mid ab\).
+Thus \(g_{ab}(e)=\prod_{p\mid e}g_{ab}(p)\) is the local proportion
+for \(e\mid mn\). On the support \(2\mid a\), so \(g_{ab}(2)=1/2\).
+For odd \(p\), compare \(1-2/p\) with \((1-1/p)^2\), whose ratio
+is \(1-1/(p-1)^2\). Mertens' product estimate gives the asserted lower
+bound for \(V_{ab}\) and, uniformly for \(3/2\le w\le v\le z\),
+\begin{equation}\label{eq:axiom}
+ \prod_{w<p\le v}(1-g_{ab}(p))^{-1}
+ \le (1+C/\log w)(\log v/\log w)^2 .
+\end{equation}
+The factors at the finitely many small primes are bounded away from
+zero, and the relative error in Mertens' product on \((w,v]\) is
+\(O(1/\log w)\).
+
+Use the lower divisor weights \(\lambda_e^-\) of
+\cite[Theorem 19.1]{Kouk} for the primes up to \(z\), at level
+\(D=z^s=X^\delta\). They have absolute value at most one and are
+supported on squarefree \(e\le D\) with \(P^+(e)\le z\). For each
+\(mn\) their divisor sum is at most \(\ind_{P^-(mn)>z}\).
+The same weights work for every pair \(a,b\). By
+\eqref{eq:axiom}, \(s\) can be chosen independently of the supports
+so that
+\begin{equation}\label{eq:common-weights}
+ \sum_{e\le D}\lambda_e^- g_{ab}(e)\ge\tfrac12 V_{ab}(z).
+\end{equation}
+We retain these common weights while summing over the divisors.
+
+Use \(\e_v(y)=\exp(2\pi i y/v)\) and
+\(\widehat W(\xi)=\int_{\mathbb R}W(y)e^{-2\pi i\xi y}\,\mathrm dy\).
+For \((A,B)=1\) the class of \(t\) modulo \(AB\) is
+\(-A\overline A\), where \(\overline A\) denotes the inverse of \(A\bmod B\).
+Poisson summation gives its exact contribution
+\begin{equation}\label{eq:poisson}
+ \frac{X}{AB}\sum_{k\in\Z}
+ \widehat W\!\left(\frac{kX}{AB}\right)\e_B(-k\overline A).
+\end{equation}
+For fixed coprime \(a,b\), the zero frequencies at \(e\) contribute
+\[
+ \frac{X\int W}{abe}\sum_{\substack{ru=e\\(ar,bu)=1}}1
+       =\frac{X\int W}{ab}\,g_{ab}(e).
+\]
+Summing with the weights in \eqref{eq:common-weights} gives the main term.
+
+It remains to bound the sum of the nonzero frequencies after averaging
+over \(a,b\). For \(e\le D\) we have \(X<AB=abe\le X^{1+5\delta}\).
+Write \(k_0=X^{10\delta}\). For \(y=X/(AB)\) and any fixed \(\nu>1\),
+the tail of \eqref{eq:poisson} is
+\(\ll_{\nu,W}(1+k_0y)^{1-\nu}\), by rapid decay. Here \(k_0y\ge X^{5\delta}\).
+There are \(O(X^{1+4\delta})\) pairs before local restrictions and
+\(\sum_{e\le D}\tau(e)\ll D\log(2D)\) assignments. Choosing \(\nu\)
+sufficiently large makes the whole tail \(O_W(X^{-1})\).
+
+Fix \(r,u\) and \(0<|k|\le k_0\). Split \(A,B\) into dyadic intervals
+with upper endpoints \(M_1,M_2\) and set \(P=M_1M_2,\ T=M_1+M_2\).
+The coefficients in the first variable are \(\alpha_{A/r}\) on
+multiples of \(r\), zero elsewhere. In the second variable use
+\(\beta_{B/u}\) in the same way. Thus the local restrictions preserve
+separate coefficients, with product of Euclidean norms \(O(P^{1/2})\).
+The remaining restriction \((A,B)=1\) is the coprimality in the
+Kloosterman fraction. On any subrectangle Bettin and Chandee
+\cite[Theorem 1, (1.2)]{BC}, with the third sequence supported at
+\(1\) and numerator \(-k\ne0\), bound the exponential sum by
+\begin{equation}\label{eq:BC}
+ \ll_\delta P^{1/2}(1+|k|/P)^{1/2}
+ \left(P^{7/20+\delta}T^{1/4}+P^{3/8+\delta}T^{1/8}\right).
+\end{equation}
+The smooth multiplier \(y\widehat W(ky)\) in \eqref{eq:poisson}
+costs \(O_W(1)\) by partial summation in both variables. Indeed
+\(y\ll1\) throughout each contributing rectangle. In logarithmic
+coordinates its first and mixed derivatives are linear combinations
+of \(y(ky)^j\widehat W^{(j)}(ky)\), \(0\le j\le2\). These are
+bounded on rectangles with both logarithmic side lengths at most
+\(\log 2\).
+
+Here \(X\ll P\ll X^{1+6\delta}\), \(T\ll X^{1/2+3\delta}\) and
+\(|k|/P\ll1\). The two exponents of \(X\) in \eqref{eq:BC} are
+bounded by
+\[
+ (17/20+\delta)(1+6\delta)+(1/2+3\delta)/4,\qquad
+ (7/8+\delta)(1+6\delta)+(1/2+3\delta)/8.
+\]
+Both are less than \(0.98\). Summing over \(O(\log^2 X)\) rectangles,
+over the frequencies, and over the \(O(D\log(2D))\) assignments
+costs \(O_W(X^{0.98+11\delta}\log^3 X)=O_W(X^{0.99})\).
+\end{proof}
+
+\section{Practical pairs at an even shift}\label{sec:pairs}
+Let \(g=|h|\) for a fixed nonzero even \(h\). In order to use
+Proposition~\ref{prop:bilinear} we need two sets of divisors in \(I\)
+for which \(ga,gb\) are practical and the coprime pairs have positive
+reciprocal mass.
+
+For \(y\ge2\) write \(\D_y\) for the integers \(w\) such that
+every prime \(p\mid w\) is at most \(y\) times the product of the
+prime powers of \(w\) with prime less than \(p\). In particular
+\(1\in\D_y\). This is the factorization description of the
+\(y\)-dense integers used in \cite[\S3, before Lemma 3]{PW}.
+Let \(H(T,y,L)\) count \(w\le T\) in \(\D_y\) with \(P^-(w)>L\),
+and let \(H_j(T,y,L)\) impose in addition \(j\mid w\).
+Pomerance and Weingartner \cite[Lemmas 3 and 4]{PW} give
+\begin{align}
+ H(T,y,L)&\asymp
+ \frac{T\log(y/L)}{\log(Ty)\log(2L)}
+ &&(T\ge L^4,\ L\ge1,\ y\ge\max(y_0,L+L^{0.535})),\label{eq:dense}\\
+ H_j(T,y,L)&\ll \ind_{j\in\D_y}
+       +\frac{T\log(jy)}{j\log(Ty)\log(2L)}
+ &&(T,L\ge1,\ y\ge2L,\ j\in\N).\label{eq:dense-j}
+\end{align}
+We use the estimates uniformly in \(T,y,L,j\) over their stated
+ranges, with \(y_0\) absolute. The convention in \cite[\S1]{PW}
+allows dependence on the fixed defining function \(\theta\).
+For practical numbers that function is \(\theta(n)=1+\sigma(n)\).
+
+\begin{lemma}\label{lem:marks}
+For fixed positive even \(g\), there are sets \(\mathcal A,\mathcal C
+\subset I\) such that every \(a\in\mathcal A\) is even, every
+\(ga,gb\) with \(a\in\mathcal A,\ b\in\mathcal C\) is practical,
+and, for all sufficiently large \(X\),
+\[
+ \sum_{\substack{a\in\mathcal A,\ b\in\mathcal C\\(a,b)=1}}
+                     \frac{1}{ab}\gg_g 1 .
+\]
+\end{lemma}
+\begin{proof}
+Take an integer \(L\ge\max(5,P^+(g))\), to be chosen sufficiently large.
+Choose fixed \(c_1=2^j,\ c_2=3^k\), with \(j,k\ge1\), so that
+\(R_i=gc_i\ge L^2\) is practical for each \(i\). For \(c_1\) a
+large power of \(2\) gives a prefix whose divisor sum admits every
+remaining prime of \(g\). For \(c_2\), the even integer \(g\) supplies
+a power of \(2\) after which \(3\) is admissible. Increase \(k\) so
+that this extended prefix admits the remaining primes. Condition
+\eqref{eq:criterion} proves practicality in both cases.
+
+Take \(a=c_1w_1,\ b=c_2w_2\) in \(I\) with
+\(P^-(w_i)>L,\ w_i\in\D_{R_i}\). Then \(R_iw_i\) is practical.
+Indeed the next prime of \(w_i\) is at most \(R_i\) times its
+preceding prefix, and all primes of \(R_i\) are at most \(L\).
+Apply Lemma~\ref{lem:closure} successively. Since the fixed \(c_i\)
+are coprime and the \(w_i\) are free of primes up to \(L\), it suffices
+to discard those pairs for which \(w_1,w_2\) have a common prime.
+
+Let \(U_i=X^{1/2+\delta}/c_i,\ V_i=X^{1/2+2\delta}/c_i\). Denote
+the sum of \(1/w_i\) before this discard by \(F_i\), and the same
+sum restricted to \(j\mid w_i\) by \(F_i(j)\). Partial summation
+of \eqref{eq:dense} gives
+\begin{equation}\label{eq:harmonic}
+ F_i\asymp\delta\,\frac{\log(R_i/L)}{\log(2L)} .
+\end{equation}
+In fact \(\int_{U_i}^{V_i}\mathrm dv/(v\log(vR_i))\) tends to
+\(\log((1/2+2\delta)/(1/2+\delta))\asymp\delta\). The two endpoint
+terms are \(O(\log(R_i/L)/(\log(2L)\log X))\). Here \(X\) is taken
+sufficiently large after fixing \(L,c_1,c_2\). From \eqref{eq:dense-j}
+and upper partial summation we similarly have, uniformly in \(j\),
+\begin{equation}\label{eq:harmonic-j}
+ F_i(j)\ll \frac{\ind_{j\in\D_{R_i}}}{U_i}
+       + F_i\,\frac{\log(jR_i)}{j\log(R_i/L)} .
+\end{equation}
+For \(j=p\) prime the indicator occurs only when \(p\le R_i\).
+These finitely many indicator terms contribute \(o(F_1F_2)\) as
+\(X\) grows with the seeds fixed. Since \(R_i\ge L^2\),
+\(\log(R_i/L)\ge\frac12\log R_i\). The relative loss from
+the common primes is therefore
+\[
+ \frac{\sum_{p>L}F_1(p)F_2(p)}{F_1F_2}
+ \ll \sum_{p>L}\frac{(1+\log p/\log L)^2}{p^2}+o(1)
+ \ll L^{-1}+o(1).
+\]
+The last bound follows by summing over all integers greater than \(L\)
+and comparing with an integral. Uniformity in \eqref{eq:dense}
+and \eqref{eq:dense-j} makes the coefficient of \(L^{-1}\) independent
+of the seeds. Choose \(L\) large enough and then \(X\) large enough
+to leave at least half of \(F_1F_2\). Division by \(c_1c_2\) proves
+the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pair}]
+Put \(X=x/g\) and apply Proposition~\ref{prop:bilinear} with the
+indicator functions from Lemma~\ref{lem:marks}. Since
+\(V_{ab}(z)\gg1/(\log z)^2\), we get
+\(\gg_h X/(\log X)^2\) weighted occurrences of \eqref{eq:consecutive}
+with \(P^-(mn)>X^{\delta/s}\). Each weight is at most one. Both \(m<a\)
+and \(n<b\) for large \(X\), because \(a,b>X^{1/2+\delta}\) and
+\(t,t+1\le X\). Lemma~\ref{lem:closure} shows that \(gt=gam\)
+and \(g(t+1)=gbn\) are practical.
+
+For fixed \(t\), its part composed of primes bigger than \(z\) has
+at most \(2s/\delta\) prime factors counted with multiplicity. There
+are at most \(2^{2s/\delta}\) possibilities for \(m\), each determining
+\(a\). The same bound applies to \(n\mid t+1\). Dividing the marked
+count by \(2^{4s/\delta}\) gives \(\gg_h x/(\log x)^2\) distinct pairs.
+The support of \(W\) puts both numbers in \((x/3,3x/4)\) for large
+\(x\). Their order is reversed for \(h<0\). The matching upper bound
+is \cite[Corollary 3]{PW}.
+\end{proof}
+
+\section{A practical number plus a squarefree number}\label{sec:sun}
+Given \(N\), we shall use practical summands \(db\) with a single
+squarefree practical \(d\) near \(\sqrt{N/2}\). The factors \(2\)
+and \(3\) of \(d\) allow the restrictions at the two smallest
+prime squares to be counted exactly.
+
+\subsection{Moduli on every scale}
+Start with \(s_0=6,\ p_0=11\). Define \(s_{j+1}=s_jp_j\), taking
+\(p_j\) for \(j\ge1\) to be the least prime exceeding \(s_j\).
+Form the set \(\mathcal L\) from the blocks
+\begin{equation}\label{eq:ladder}
+ \{s_j\}\ \cup\ \{s_jq:5\le q\le p_j,\ q\text{ prime},\ q\nmid s_j\}
+ \qquad (j\ge0).
+\end{equation}
+
+\begin{lemma}\label{lem:ladder}
+Every \(d\in\mathcal L\) is squarefree, practical and divisible by \(6\).
+Consecutive distinct members have ratio at most \(5\), and
+\[
+ \frac{\varphi(d)}{d}>\frac{23}{100},\qquad
+ 2^{\omega(d)}\le\frac{8\log d}{\log6},
+\]
+where \(\omega(d)\) counts distinct prime factors.
+\end{lemma}
+\begin{proof}
+Bertrand's postulate gives \(s_j<p_j<2s_j\), also true for the
+specified \(p_0\). The first block starts at the squarefree practical
+number \(6\), each block ends at \(s_{j+1}\), and
+Lemma~\ref{lem:closure} proves the assertions about its members.
+
+The first multiplier after \(1\) is \(5\). If \(q<p_j\) is a
+multiplier and \(p_j\le4q\), the final multiplier gives a successor
+at most \(4q\). Otherwise Bertrand's postulate gives two distinct
+primes, one in \((q,2q)\), one in \((2q,4q)\). At most one of them
+divides \(s_j\), since the previously selected primes satisfy
+\(p_{i+1}>s_{i+1}=s_ip_i\ge6p_i\). This proves the gap bound.
+
+We have \(s_1=66\), \(s_{j+1}>s_j^2\), and
+\(\sum_{j\ge1}p_j^{-1}\le\sum_{k\ge1}66^{-k}=1/65\). In addition
+to the factors \(2,3,11\) and some \(p_j\) with \(j\ge1\), a modulus
+can have one extra prime factor \(q\ge5\). Consequently
+\[
+ \frac{\varphi(d)}{d}\ \ge\
+ \frac13\frac45\frac{10}{11}\left(1-\frac1{65}\right)>\frac{23}{100}.
+\]
+In block \(j\) we have \(d\ge6^{2^j}\) and \(\omega(d)\le j+3\),
+which gives the second inequality.
+\end{proof}
+
+\subsection{Counting survivors}
+Fix \(d\in\mathcal L\) and put
+\(B=\min(2d,\lfloor(N-1)/d\rfloor)\). For \(1\le b\le B\),
+Lemma~\ref{lem:closure} gives a practical \(db\), and \(N-db\)
+is positive. If \(q\mid d\) and \(q\nmid N\), then \(q\nmid N-db\).
+If \(q\mid(d,N)\), exactly one class of \(b\bmod q\) yields
+\(q^2\mid N-db\), since \(d/q\) is a unit modulo \(q\).
+Set \(\rho=\prod_{q\mid(d,N)}(1-1/q)\). By inclusion--exclusion the
+number remaining after these tests differs from \(\rho B\) by at most
+\(2^{\omega(d)}\). If \(p\nmid d\), the same count restricted to one
+class modulo \(p^2\) differs from \(\rho B/p^2\) by at most
+\(2^{\omega(d)}\). In each inclusion--exclusion term the Chinese
+remainder theorem gives one class, whose count differs from its
+length divided by its modulus by at most one.
+
+The primes \(2,3\) divide \(d\). For each of \(p=5,7,11,13,17,19\)
+with \(p\nmid d\), apply the progression bound to the one class
+where \(p^2\mid N-db\). The sum of their reciprocal squares is
+less than \(81/1000\). For \(19<p\le Y=\sqrt N,\ p\nmid d\), at most
+\(B/p^2+1\) choices of \(b\) are lost. The sum of the reciprocal
+squares of all odd integers above \(19\) is less than \(1/40\), by
+summing \(1/(2k+1)^2<1/(2k(2k+2))\) for \(k\ge10\).
+Larger primes cannot have their squares dividing \(N-db\).
+Since \(\rho\ge\varphi(d)/d\) and different \(b\)'s give different
+practical summands, the result is
+\begin{equation}\label{eq:survivors}
+ R(N)\ge B\left(\frac{919}{1000}\frac{\varphi(d)}d-\frac1{40}\right)
+                    -7\cdot2^{\omega(d)}-\pi(Y).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sun}]
+Suppose first that \(N\ge10^{12}\). Take consecutive members
+\(d_-,d_+\) of \(\mathcal L\) on either side of \(\sqrt{(N-1)/2}\),
+allowing equality at an endpoint. Choose the member giving the
+larger \(B\). The continuous candidates \(2d_-\) and \((N-1)/d_+\)
+have product at least \(2(N-1)/5\). Flooring can cost at most one, so
+\[
+ B\ge\sqrt{2(N-1)/5}-1>0.63Y,\qquad d\le(N-1)/B<2Y .
+\]
+By Lemma~\ref{lem:ladder} the coefficient of \(B\) in
+\eqref{eq:survivors} exceeds \(0.186\). Rosser and Schoenfeld
+\cite[Corollary 1, (3.6)]{RS} give \(\pi(Y)<1.25506Y/\log Y<0.091Y\)
+for \(Y\ge10^6\). Also \(7\cdot2^{\omega(d)}\le56\log(2Y)/\log6<0.001Y\),
+since \(\log(2Y)/Y\) decreases on this interval. Thus
+\(R(N)>(0.63\cdot0.186-0.091-0.001)Y>Y/50\).
+For \(2\le N<10^{12}\) the two finite certificates in
+Appendix~\ref{sec:finite} give \(R(N)\ge1\).
+\end{proof}
+
+\appendix
+\section{Finite certificates for the squarefree sum}\label{sec:finite}
+The ancillary file \texttt{verify\_squarefree.py} reproduces both
+certificates with the standard library of Python~3.8 or later. From its
+directory run
+\begin{center}
+ \texttt{python3 -I -B verify\_squarefree.py}
+\end{center}
+All sieves, bounds and endpoint tests in the file use integer or
+rational arithmetic.
+
+\paragraph{Targets below \(4096^2\).}
+Let \(M=4096^2-1\). In an array indexed by \(0,\ldots,M\), start
+with the positive indices present and cross out all multiples of
+\(k^2\) for \(2\le k\le\lfloor\sqrt M\rfloor=4095\). The surviving
+indices are precisely the positive squarefree integers up to \(M\).
+Translate their indicator by each of the following practical numbers,
+whose factorizations are tested using \eqref{eq:criterion},
+\[
+ \begin{gathered}
+ 1,\ 2,\ 4,\ 6,\ 8,\ 12,\ 16,\ 18,\ 20,\ 24,\ 28,\\
+ 30,\ 32,\ 36,\ 40,\ 42,\ 48,\ 54,\ 56,\ 60,\ 64,\ 66 .
+ \end{gathered}
+\]
+The union contains all \(16{,}777{,}214\) integers from \(2\) through
+\(16{,}777{,}215\). The script stores one flag in the low bit of each
+byte, so a left shift of \(8d\) bits translates by \(d\) indices.
+
+\paragraph{Targets from \(4096^2\) to \(10^{12}-1\).}
+Split the possible integer roots \(\lfloor\sqrt N\rfloor\) into blocks
+\([l,h]\). Begin at \(l=4096\), take
+\(h=\min(999999,l+\lfloor l/100\rfloor)\), and start the next block
+at \(h+1\). Within a block \(N\ge l^2\) and \(\pi(\sqrt N)\le\pi(h)\),
+also at \(N=(h+1)^2-1\). Generate all members of \(\mathcal L\) up to
+\(2\cdot10^6\) by \eqref{eq:ladder}, and compute \(\pi(h)\) by
+Eratosthenes' sieve. For each \(d\) use the following integer lower
+bound from \eqref{eq:survivors},
+\[
+ \left\lfloor\frac{919\varphi(d)-25d}{1000d}
+       \min\!\left(2d,\left\lfloor\frac{l^2-1}{d}\right\rfloor\right)
+ \right\rfloor-7\cdot2^{\omega(d)}-\pi(h).
+\]
+The coefficient is positive by Lemma~\ref{lem:ladder}. There are
+\(103\) moduli and \(552\) blocks. The maximum over the moduli is
+positive in every block. Its smallest value is \(200\), attained on
+the block \([16168,16329]\) with \(d=4422\). The last block ends at
+\(999999\), immediately below the analytic range.
+
+\begin{thebibliography}{10}
+\bibitem{BC} S. Bettin and V. Chandee,
+\href{https://doi.org/10.1016/j.aim.2018.01.026}{Trilinear forms with
+Kloosterman fractions}, \emph{Adv. Math.} \textbf{328} (2018),
+1234--1262. \href{https://arxiv.org/abs/1502.00769v1}{arXiv:1502.00769v1}.
+
+\bibitem{Cui} Z. Cui,
+\href{https://hexagonmath.org/abs/2612.00526v1}{On the distribution of
+twin practical numbers}, hexagon:2612.00526v1 (2026).
+
+\bibitem{Guo} V. Z. Guo and A. Weingartner,
+\href{https://math.colgate.edu/~integers/s93/s93.pdf}{The practicality of
+shifted primes}, \emph{Integers} \textbf{18} (2018), Paper A93, 7 pp.
+
+\bibitem{Kouk} D. Koukoulopoulos,
+\href{https://doi.org/10.1090/gsm/203}{\emph{The Distribution of Prime Numbers}},
+Graduate Studies in Mathematics \textbf{203}, American Mathematical
+Society, Providence, RI, 2019.
+
+\bibitem{Melfi} G. Melfi,
+\href{https://lematematiche.dmi.unict.it/index.php/lematematiche/article/view/201}{A note on twin practical numbers},
+\emph{Matematiche (Catania)} \textbf{57} (2002), 111--117.
+
+\bibitem{PW} C. Pomerance and A. Weingartner,
+\href{https://doi.org/10.1007/s11139-020-00354-y}{On primes and practical
+numbers}, \emph{Ramanujan J.} \textbf{57} (2022), 981--1000.
+\href{https://arxiv.org/abs/2007.11062v3}{arXiv:2007.11062v3}.
+
+\bibitem{RS} J. B. Rosser and L. Schoenfeld,
+\href{https://doi.org/10.1215/ijm/1255631807}{Approximate formulas for
+some functions of prime numbers}, \emph{Illinois J. Math.} \textbf{6}
+(1962), 64--94.
+
+\bibitem{Sierpinski} W. Sierpiński,
+\href{https://doi.org/10.1007/BF02410762}{Sur une propri\'et\'e des
+nombres naturels}, \emph{Ann. Mat. Pura Appl.} (4) \textbf{39}
+(1955), 69--74.
+
+\bibitem{Stewart} B. M. Stewart,
+\href{https://doi.org/10.2307/2372651}{Sums of distinct divisors},
+\emph{Amer. J. Math.} \textbf{76} (1954), 779--785.
+
+\bibitem{Sun} Z.-W. Sun,
+\href{https://mathoverflow.net/questions/360288/write-2n1-pq-with-p-prime-and-q-practical}
+{Write \(2n+1=p+q\) with \(p\) prime and \(q\) practical},
+MathOverflow, Question 360288, 13 May 2020. Answer by A. Weingartner,
+28 July 2020, and comment by G. Melfi, 2 April 2025.
+
+\bibitem{Weingartner} A. Weingartner,
+\href{https://doi.org/10.1016/j.jnt.2021.11.003}{The number of prime
+factors of integers with dense divisors}, \emph{J. Number Theory}
+\textbf{239} (2022), 57--77.
+\href{https://arxiv.org/abs/2101.11585v2}{arXiv:2101.11585v2}.
+\end{thebibliography}
+\end{document}

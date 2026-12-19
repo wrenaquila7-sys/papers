@@ -1,0 +1,1861 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Sharp entropy bounds for fermionic reduced density matrices},
+  pdfauthor={Wren Aquila}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Alt}{Alt}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Bin}{Bin}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hexagon}[1]{\href{https://hexagonmath.org/#1}{hexagon:#1}}
+\newcommand{\zenodo}[1]{\href{https://zenodo.org/records/#1}{Zenodo~#1}}
+\allowdisplaybreaks[1]
+
+\begin{document}
+
+\title[Entropy of fermionic reduced density matrices]{Sharp entropy bounds for fermionic\\ reduced density matrices}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 81P40, Secondary 81V74, 47B10, 94A17}
+\keywords{Fermionic reduced density matrices, von Neumann entropy, Slater determinants, purity, strong subadditivity}
+
+\begin{abstract}
+Let $\rho_k$ be the trace-one reduction of an $n$-fermion state to $k$
+particle slots. We prove that
+$S(\rho_k)-\log\binom nk\ge (1-n\Tr\rho_1^2)/10240$
+whenever $\min(k,n-k)$ exceeds an absolute constant, uniformly in the
+one-particle space. The proof bounds averages of the purities over nearby
+cuts and uses concavity of the entropy in the number of slots. Near a
+Slater determinant the width of the average depends on the one-body
+density matrix. We also prove $\binom nk\Tr\rho_k^2\le1$ when the smaller
+side $b$ of the cut satisfies $b\le9$ or $n-b\ge4096b^5$. Consequently
+the von Neumann entropy bound in Reuvers' Conjecture 5.10 holds at every
+proper cut for all sufficiently large $n$, with equality precisely for
+Slater determinants. The particle threshold is effective but
+astronomically large.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $H$ be a separable complex Hilbert space, possibly finite-dimensional.
+We normalize the exterior product so a wedge of orthonormal vectors
+has norm one. For $n\ge2$ and a state $\rho$ supported on
+$\bigwedge^n H\subset H^{\otimes n}$ write
+\[
+ \rho_j=\Tr_{j+1,\ldots,n}\rho,\qquad
+ S_j=S(\rho_j)=-\Tr(\rho_j\log\rho_j),\qquad
+ f_j=\binom nj\Tr\rho_j^2 .
+\]
+States are positive operators of trace one. We take $\rho_0=1$, use
+natural logarithms and allow infinite entropy, with $0\log0=0$.
+A proper cut separates $1\le k<n$ particle slots from the rest.
+For a Slater determinant with occupied space $E$, $\rho_j$ is the
+normalized projection onto $\bigwedge^j E$, so $S_j=\log\binom nj$
+and $f_j=1$.
+
+Reuvers \cite[Conjecture 5.10, (5.13)]{Reuvers} conjectured that such a
+determinant minimizes both the von Neumann entropy and the R\'enyi entropy
+of order two at every cut of a pure state. For pure and mixed states alike we
+use the one-body deficit
+\begin{equation}\label{def:Z}
+ \Gamma_j=\binom nj\rho_j,\qquad
+ \Delta=\Tr\bigl(\Gamma_1(I-\Gamma_1)\bigr),\qquad
+ Z=\frac{\Delta}{n}=1-n\Tr\rho_1^2 .
+\end{equation}
+
+\begin{theorem}\label{thm:entropy}
+There is an effective absolute integer $k_0\ge 11$ such that for every
+$n$, every state on $\bigwedge^n H$ and every cut with
+$\min(k,n-k)\ge k_0$,
+\begin{equation}\label{eq:main}
+ S_k-\log\binom nk\ \ge\ \frac{Z}{10240}.
+\end{equation}
+Equality holds precisely for pure Slater determinants.
+\end{theorem}
+
+\begin{corollary}\label{cor:all}
+Put $n_0=(k_0-1)+4096(k_0-1)^5$. For every $n\ge n_0$ and every
+proper cut,
+\[
+ S_k\ge\log\binom nk ,
+\]
+with equality precisely for pure Slater determinants.
+\end{corollary}
+
+Theorem~\ref{thm:entropy} applies in particular to a balanced cut.
+The cutoff furnished by the proof is astronomically large. We explain
+the scale of the losses in Section~\ref{sec:averaging}. The next result
+supplies the small cuts needed for the corollary.
+
+\begin{theorem}\label{thm:purity}
+For every proper cut with $b=\min(k,n-k)$ satisfying
+\[
+ b\le9 \qquad\text{or}\qquad n-b\ge4096 b^5
+\]
+one has
+\begin{equation}\label{eq:purity}
+ f_k\le1,\qquad S_k\ge\log\binom nk .
+\end{equation}
+Equality in either inequality characterizes pure Slater determinants.
+Moreover, for a pure state, if $b\ge2$ and $n\ge2(b+4096b^5)$, then
+\begin{equation}\label{eq:fixedstab}
+ 1-f_k\ \ge\ \frac{Z}{132 b^2}.
+\end{equation}
+\end{theorem}
+
+The proof of \eqref{eq:purity} uses the ancillary files only for
+$4\le b\le9$ with $n-b<4096b^5$. The certificates for these six
+cuts are in \texttt{anc/cut4.json} through \texttt{anc/cut9.json},
+respectively. Section~\ref{sub:cert} prints all the data for $b=2,3$.
+Theorem~\ref{thm:entropy}, Corollary~\ref{cor:all} and the stability
+bound \eqref{eq:fixedstab} require no ancillary files.
+
+\begin{proof}[Proof of Corollary~\ref{cor:all} from the two theorems]
+Put $b=\min(k,n-k)$. For $b=1$ use the one-body bound and
+complementation as in Section~\ref{sec:prelim}. For every
+$2\le b<k_0$ we have $n\ge n_0\ge b+4096b^5$ by monotonicity.
+Thus Section~\ref{sec:interval} gives \eqref{eq:purity} throughout
+this range. For $b\ge k_0$ apply Theorem~\ref{thm:entropy} and the
+characterization of $Z=0$ in Section~\ref{sec:prelim}.
+\end{proof}
+
+\subsection*{Relation to previous work}
+Reuvers \cite[Conjecture 5.10]{Reuvers} credits three antecedents.
+Haque, Zozulya and Schoutens \cite[(2)]{HZS} stated the von Neumann
+entropy bound, and Lemm \cite[Remark 2.8(ii)]{LemmFirst} conjectured
+it for fixed $k>2$ in his first version. Carlen, Lieb and Reuvers
+\cite[Conjectures 2.4 and 2.5]{CLR} posed the two-body problem.
+For purity we follow their formulation as a maximization of the
+Hilbert--Schmidt norm in the text preceding Conjecture 2.5,
+equivalently the direction in \cite[(5.14)]{Reuvers}.
+
+Goel \cite[Section 2.1, Proposition 2.1]{Goel} identifies a gap in
+the passage from (A15) to (A16) in Majtey et al.~\cite[Appendix A]{Majtey}.
+In his example no orbital basis induces an eigenbasis of the
+marginal on the exterior power, as that step would require.
+
+Christiansen \cite[Theorem 1]{Christiansen} proved
+$\norm{\Gamma_2}_{\HS}=O(n)$.
+Visconti \cite[Theorem 1]{Visconti} extended this estimate to
+$\norm{\Gamma_k}_{\HS}\le C_k n^{k/2}$ for fixed $k$.
+
+The sharp two-body bound $f_2\le1$ for $n\ge3$ is due to Fei
+\cite[Theorem 1.1]{Fei} (12 December 2026) and Goel
+\cite[Theorem 1.1]{Goel} (13 December 2026). We give a short proof
+because the second moment in our entropy argument uses this result.
+Goel's first version of 13 December already contains Theorems~1.3--1.5
+and Open Questions~7.1--7.3 \cite{Goel}. Those theorems cover every
+cut for $n\le7$, the three-body case for $n\ge1000$ and each fixed
+cut for sufficiently many particles. The threshold and stability
+constant in his Theorem~1.5 are non-explicit.
+
+Theorem~\ref{thm:purity} covers every cut for $n\le19$. It also gives
+\eqref{eq:purity} at $k=3$ for all $n\ge6$, settling the first part
+of Goel's Question~7.1 on the interval $8\le n\le999$.
+Section~\ref{sec:stability} answers the second part, which asks for
+explicit constants in his Theorem~1.5 for $k\ge4$.
+
+The polynomial condition in Theorem~\ref{thm:purity} allows some growth
+of $b$. The purity half of the conjecture for general growing cuts,
+in particular $b$ proportional to $n$ as in
+\cite[Open Question 7.2]{Goel}, remains open. For the von Neumann
+entropy the range left by our results consists of finitely many pairs
+$(n,b)$ with $10\le b<k_0$ and $n-b<4096b^5$.
+
+\subsection*{Outline}
+A binomial average of the $f_j$ is a convex combination of Legendre
+polynomials. We derive this representation from the two-copy transfer
+of Semenyakin, Cheipesh and Herasymenko \cite{SCH} and the
+$\mathfrak{su}(2)$ transfer moments of Goel \cite[Section 5]{Goel}.
+A binomial average at mean $k\le n/2$ has variance of order $k$.
+At that scale the curvature of $\log\binom nk$ can absorb the entire
+gain from the purity estimate. We raise the degree of the polynomial
+in the Bernstein basis to obtain an average with variance of order
+$k^{2/3}$. Lemm's concavity inequality for pure states
+\cite[Theorem 1.1(ii)]{Lemm} and subadditivity then let us pass to
+a single entropy at a cost tending to zero.
+
+There is a further difficulty when $Z$ tends to zero. We separate off
+the part of the state with many particles outside the first $n$
+natural orbitals. Only the tensor square of this part escapes an
+improved transfer estimate. Its contribution involves the purity of
+one fixed auxiliary state with a coefficient of order $Z^2$. This
+permits a second average of radius proportional to $Z k^{1/3}$.
+
+Sections~\ref{sec:prelim} and \ref{sec:averaging} give the reductions
+and prove the entropy theorem from two estimates.
+Sections~\ref{sec:transfer}--\ref{sec:excitations} prove those estimates.
+The purity argument in Sections~\ref{sec:table}--\ref{sec:stability}
+uses a symmetric array of contractions of three copies. Only its
+two-body calculation enters Theorem~\ref{thm:entropy}, through
+Lemma~\ref{lem:gap}.
+
+\section{Reductions and entropy inequalities}\label{sec:prelim}
+
+For a unit orbital $e$, the sum over the $n$ slots of the projections
+onto $e$ is a projection on $\bigwedge^n H$. Indeed, in a determinant
+basis built from an orbital basis containing $e$, it counts the
+occurrences of $e$.
+Its expectation is $\av{e,\Gamma_1 e}$. Thus $0\le\Gamma_1\le I$,
+$0\le Z\le1$, and $Z=0$ forces $\Gamma_1$ to be a rank $n$ projection.
+In that case the number outside its range has expectation zero and
+the state is supported on the one-dimensional top exterior power of
+the range. This proves the assertion about $Z$ and gives $f_1\le1$.
+Expanding a determinant across a cut gives one Schmidt term for each
+subset of the occupied orbitals of the prescribed size, all with the
+same absolute coefficient. Thus determinants attain all the stated bounds.
+
+For a pure state, which we also denote by its unit vector $\psi$, the
+Schmidt decomposition gives $S_j=S_{n-j}$ and $f_j=f_{n-j}$. Moreover,
+by Jensen's inequality with the eigenvalues of $\rho_j$ as weights,
+\begin{equation}\label{eq:jensen}
+ S_j\ge-\log\Tr\rho_j^2
+ =\log\binom nj-\log f_j\ge\log\binom nj+1-f_j.
+\end{equation}
+This holds also for mixtures and for infinite entropy. We shall use
+$P_j=\Tr\Gamma_j^2=\binom nj f_j$.
+
+\subsection{Entropy on particle slots}
+We recall strong subadditivity in finite dimension
+\cite{LR},
+\begin{equation}\label{eq:ssa}
+ S(AB)+S(BC)\ge S(B)+S(ABC),
+\end{equation}
+where each term is the entropy of the indicated marginal. We include a derivation. For positive definite
+density matrices $R,Q$ on a tensor product, write $R',Q'$ for their
+partial traces over the last factor. On the Hilbert spaces of matrices
+with the Hilbert--Schmidt inner product, put
+\[
+ \mathcal D X=QXR^{-1},\qquad
+ \mathcal D' X=Q'X(R')^{-1},\qquad
+ V X=(X(R')^{-1/2}\otimes I)R^{1/2}.
+\]
+Directly from the partial trace, $V^*V=I$ and
+$V^*\mathcal D V=\mathcal D'$. For $Y>0$ one has
+$(V^*YV)^{-1}\le V^*Y^{-1}V$ by restricting the supremum in
+\[
+ \av{u,Y^{-1}u}=\sup_v(2\operatorname{Re}\av{u,v}-\av{v,Yv})
+\]
+to the range of $V$ for $u$ in that range. Apply this to
+$Y=\mathcal D+sI$ and integrate using
+$-\log x=\int_0^\infty((x+s)^{-1}-(1+s)^{-1})\,ds$.
+Thus $-\log\mathcal D'\le V^*(-\log\mathcal D)V$.
+Taking the quadratic form at $(R')^{1/2}$ gives
+\[
+ \Tr R'(\log R'-\log Q')\le \Tr R(\log R-\log Q),
+\]
+since $V(R')^{1/2}=R^{1/2}$ and left and right multiplication commute.
+Take $R$ on $ABC$, $Q=R_A\otimes R_{BC}$ and trace out $C$.
+Expansion gives \eqref{eq:ssa}, which extends by continuity to singular
+states.
+
+For a permutation-invariant state all sets of $j$ slots have equal
+entropy. Applying \eqref{eq:ssa} to two such sets with $j-1$ common
+slots gives
+\[
+ 2S_j\ge S_{j-1}+S_{j+1}\qquad(1\le j<n).
+\]
+For permutation-invariant pure states and $2\le j<n$ this recovers
+Lemm's concavity inequality \cite[Theorem 1.1(ii)]{Lemm}. The argument here also
+applies to mixtures. At $j=1$ the common system is empty and the
+inequality is ordinary subadditivity, with $S_0=0$. By piecewise
+linear interpolation, $S_k\ge\E S_J$ for any random variable $J$
+on $\{0,\ldots,n\}$ of mean $k$.
+
+\begin{lemma}\label{lem:curvature}
+If $1\le k\le n/2$ and $\E J=k$, then in finite dimension
+\begin{equation}\label{eq:curvature}
+ S_k-\log\binom nk\ge1-\E f_J-8\Var(J)/k .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For integers $m\ge1$ and $h\ge-m$,
+\[
+ \log (m+h)!-\log m!-h\log m\le 4h^2/m .
+\]
+For $h>0$ sum $\log(1+r/m)\le r/m$ from $1$ to $h$.
+For $h<0$ use the upper bound $\int_{m+h}^m\log(m/x)\,dx$.
+If $|h|\le m/2$ the integrand is at most $2(m-x)/m$.
+Otherwise the integral is at most $m\le4h^2/m$.
+Apply the bound to $m=k,n-k$ with shifts $J-k,k-J$ respectively.
+The linear terms vanish in expectation. Now use concavity and
+\eqref{eq:jensen}.
+\end{proof}
+
+\subsection{Mixtures and limits}\label{sub:limits}
+It suffices to prove \eqref{eq:main} for finite-dimensional pure
+states with a coefficient strictly larger than $1/10240$.
+Indeed for a finite ensemble with weights $p_\nu$ write
+$\bar\rho_j=\sum_\nu p_\nu\rho_{j,\nu}$. Apply \eqref{eq:ssa} with
+$A$ a classical register holding $\nu$, $B$ one slot and $C$ the
+other $k-1$ slots. The entropy of a block diagonal state with blocks
+$p_\nu\rho_{j,\nu}$ is the entropy of the weights plus the mean of
+the block entropies $S(\rho_{j,\nu})$. It follows that
+\begin{align}
+ S(\bar\rho_k)-\sum_\nu p_\nu S(\rho_{k,\nu})
+ &\ge S(\bar\rho_1)-\sum_\nu p_\nu S(\rho_{1,\nu})\notag\\
+ &\ge \tfrac12\left(Z(\bar\rho)-\sum_\nu p_\nu Z(\rho_\nu)\right).
+ \label{eq:mix}
+\end{align}
+For the second inequality use concavity of
+$g(x)=-x\log x+nx^2/2$ on $[0,1/n]$. Its trace is concave on
+matrices with spectrum there, by applying scalar Jensen in an
+eigenbasis of the average and then to the spectral measure of each
+summand. The parenthesis in \eqref{eq:mix} is nonnegative by
+convexity of squared norm. Hence any pure coefficient at most $1/2$
+passes to mixtures with their own $Z$.
+
+For the passage to separable $H$, purify the state on
+$\bigwedge^n H\otimes\cR$ by adjoining a separable reference space.
+Project onto increasing finite-dimensional subspaces exhausting $H$
+in every slot, using the same projection in all slots, and similarly
+in $\cR$. Normalize the projected vector and trace out the reference.
+The resulting states converge in trace norm, as do their marginals.
+In particular $Z$ and all purities converge.
+
+At a cut of finite entropy the Schmidt matrix of the unnormalized
+projected purification, with the reference on the far side, is a
+two-sided compression. It converges in Hilbert--Schmidt norm and its
+ordered singular values are bounded termwise by the original ones,
+by the min--max principle. Thus the ordered eigenvalues of the
+normalized marginal converge termwise and are eventually bounded by
+twice the corresponding original eigenvalues $x_l$. For
+$x_l\le1/(2e)$ the entropy terms are then at most $-2x_l\log x_l$.
+Dominated convergence gives convergence of entropies. Infinite
+entropy needs no approximation for a lower bound. This proves the
+reduction for \eqref{eq:main}, including strictness for $Z>0$ if
+there is a fixed margin in the coefficient.
+
+For \eqref{eq:purity} with $b=1$, the one-body bound and
+complementation at the start of Section~\ref{sec:prelim} give the
+pure-state result including equality. For $b\ge2$,
+Section~\ref{sub:criterion} gives a sufficient condition for
+pure-state uniqueness on separable spaces. Sections~\ref{sub:cert}
+and \ref{sec:interval} establish the bound and force this condition
+at equality in their respective ranges. Convexity of squared
+Hilbert--Schmidt norm on a spectral ensemble then gives the purity
+bound for mixtures. Equality forces equality for every component
+of positive weight and identical $k$-body marginals, by the variance
+identity for squared norm. The determinants must have the same
+one-body marginal and hence the same occupied space, so represent
+one ray. By \eqref{eq:jensen} equality in the entropy bound also
+requires purity equality.
+
+\section{From purity averages to entropy}\label{sec:averaging}
+
+Until Section~\ref{sec:table} we work with a finite-dimensional pure
+state. We take $k\le n/2$ by complementation. The notation $\lesssim$
+and $O(\cdot)$ uses effective absolute constants throughout, and
+$\asymp$ denotes bounds in both directions. The following propositions
+separate the two scales of averaging.
+
+\begin{proposition}\label{prop:average}
+There are absolute constants $C_1,C_2\ge1$ with the following properties.
+For each real $a\ge2$ and all $k$ sufficiently large in terms of $a$,
+uniformly for $n\ge2k$, there is a law on $\{0,\ldots,n\}$ depending
+only on $a,n,k$ such that
+\begin{equation}\label{eq:mean}
+ \E J=k,\qquad \Var(J)\le4a k^{2/3},\qquad
+ \E f_J\le 1-Z/1280+C_1 a^{-3/4}.
+\end{equation}
+Also, for every sufficiently large $k$ and every unit vector,
+\begin{equation}\label{eq:window}
+ \sum_{|j-k|\le k^{1/3}} f_j \le C_2 k^{1/3}.
+\end{equation}
+\end{proposition}
+
+\begin{proposition}\label{prop:point}
+Put $c_0=1/2560$. There are an absolute constant $C_4$ and an absolute
+integer $b_*$ such that for each $\psi$ there is a unit vector
+$\chi\in\bigwedge^n H$ for which
+\begin{equation}\label{eq:point}
+ f_j(\psi)\le 1-c_0Z+C_4 Z^2(1+f_j(\chi))
+ \qquad\bigl(\min(j,n-j)\ge b_*\bigr).
+\end{equation}
+In particular the same $\chi$ works throughout any window of cuts.
+\end{proposition}
+
+We prove Proposition~\ref{prop:average} in Section~\ref{sec:hyper}
+and Proposition~\ref{prop:point} in Section~\ref{sec:excitations}.
+When $Z$ is bounded below, a fixed $a$ makes the error in
+\eqref{eq:mean} smaller than $Z/2560$. In \eqref{eq:point} the error can be large at a
+single cut, but \eqref{eq:window} controls its sum.
+
+\begin{proof}[Proof of Theorem~\ref{thm:entropy} given the propositions]
+We may take $C_4\ge10^{16}$, in view of the factor $\eps^{-2}$ in
+Section~\ref{sec:excitations}. Fix
+\[
+ B=\max(1,4C_4 C_2/c_0),\qquad z_0=\min(1/B,c_0/(4C_4)).
+\]
+For $0<Z\le z_0$ take $J$ uniform on the integers from $k-h$ to $k+h$,
+where
+\[
+ h=\lfloor BZ k^{1/3}\rfloor .
+\]
+This includes $h=0$. We have $h\le k^{1/3}$, so all smaller sides
+are at least $k-k^{1/3}$, even when the window crosses the midpoint.
+For sufficiently large $k$, apply \eqref{eq:point} and then
+\eqref{eq:window} to $\chi$. Since $2h+1\ge BZ k^{1/3}$,
+\[
+ \E f_J\le 1-c_0Z+C_4 Z^2+(C_4 C_2/B)Z
+ \le 1-c_0Z/2 .
+\]
+The curvature cost in \eqref{eq:curvature} is at most
+$8B^2 Z^2 k^{-1/3}$. Choose $k$ large enough that
+$8B^2 z_0 k^{-1/3}\le c_0/8$. This leaves a gain of $3c_0Z/8$.
+
+For $Z\ge z_0$ choose $a\ge2$ so that
+$C_1 a^{-3/4}\le z_0/5120$, then take $k$ large enough for
+\eqref{eq:mean} and
+\begin{equation}\label{eq:cutoff}
+ 32a k^{-1/3}\le z_0/5120 .
+\end{equation}
+Equations \eqref{eq:curvature} and \eqref{eq:mean} give a gain of
+at least $Z/2560$. All choices are absolute and independent of the
+orbital dimension. In both ranges the coefficient exceeds $1/10240$.
+Now use Section~\ref{sub:limits} and the characterization of $Z=0$.
+\end{proof}
+
+\subsection*{Size of the cutoff}
+These prescriptions give an effective $k_0$ by taking the maximum of
+the sufficient thresholds. They already require $z_0\le10^{-20}$ and
+$a\ge(5120/z_0)^{4/3}>4\cdot10^{31}$. Thus \eqref{eq:cutoff} alone
+puts the sufficient cutoff chosen this way above $10^{170}$.
+This illustrates the cost of the parameter choices. We have not evaluated an upper bound for $k_0$. The smallest
+cutoff for which \eqref{eq:main} holds could be much smaller.
+
+\section{Two-copy transfer and the purity polynomial}\label{sec:transfer}
+
+We use ordinary tensor products of two fermionic Fock spaces. Within
+one copy let $a_l^\dagger$ act by exterior multiplication by the
+$l$th basis orbital and let $a_l$ be its adjoint. They satisfy
+\[
+ a_l a_m^\dagger+a_m^\dagger a_l=\delta_{lm}I,\qquad
+ a_l a_m+a_m a_l=0 .
+\]
+For an increasing set $I$ use the increasing product $a_I^\dagger$
+and let $a_I$ be its adjoint. In the orthonormal determinant basis
+\begin{equation}\label{eq:entries}
+ (\Gamma_j)_{A,B}=\av{a_B^\dagger a_A}_\psi,\qquad |A|=|B|=j .
+\end{equation}
+Indeed, splitting each determinant after $j$ slots gives coefficient
+$\binom nj^{-1/2}$ times the shuffle sign for each choice of $j$
+orbitals. Multiplying the marginal by $\binom nj$ therefore gives the
+Gram entries $\av{a_B\psi,a_A\psi}$.
+
+Set
+\[
+ T=\sum_l a_l^\dagger\otimes a_l,\qquad
+ K=T^\dagger T,\qquad T^{[r]}=T^r/r!,\qquad \Phi=\psi\otimes\psi .
+\]
+Up to exchange of copies $T$ is the operator in
+\cite[(2)--(3), (8)--(9)]{SCH}. The squared divided-power norms on
+$\Phi$ are the twisted purities of that paper. We use the transfer
+moment calculation of \cite[Section 5, especially (5.1)]{Goel}.
+We include the algebra in a form that will also apply to two
+different groups of orbitals.
+
+\begin{lemma}[Normal ordering]\label{lem:order}
+Let $T_{\mathrm p}=\sum_l p_l^\dagger\otimes p_l$ use one group of fermionic
+modes. On the sector with $v$ particles of this group in the second
+copy,
+\begin{equation}\label{eq:order}
+ (T_{\mathrm p}^{[a]})^\dagger T_{\mathrm p}^{[a]}
+ =\sum_{j=0}^a(-1)^j\binom{v-j}{a-j}
+    \sum_{|A|=|B|=j}p_B^\dagger p_A\otimes p_A^\dagger p_B .
+\end{equation}
+Binomials with infeasible indices are zero, including negative tops.
+Other modes may be present in both copies.
+\end{lemma}
+\begin{proof}
+Distinct transfer summands commute by two anticommutations and
+repeated ones vanish. Thus
+$T_{\mathrm p}^{[a]}=(-1)^{\binom a2}\sum_{|I|=a}p_I^\dagger\otimes p_I$.
+On squaring the norm the common sign disappears and the summands are
+$p_I p_J^\dagger\otimes p_I^\dagger p_J$.
+
+In normal ordering the first word, choose the contracted set
+$U\subset I\cap J$ and write $I=U\sqcup A$, $J=U\sqcup B$, with
+$|A|=|B|=j$. Its contribution is
+\[
+ (-1)^j\sgn(U,A)\sgn(U,B)\,p_B^\dagger p_A ,
+\]
+where the signs sort the concatenations into increasing order.
+Indeed the shuffles give $p_A p_U p_U^\dagger p_B^\dagger$ up to
+the two signs. The full contraction of $p_U p_U^\dagger$ is $1$.
+Moving the $j$ remaining creators past the $j$ annihilators without
+further contractions gives $(-1)^{j^2}=(-1)^j$. Each chosen set
+has a unique matching of letters. The residual sets $A,B$ may intersect.
+The same two shuffles turn the second word into
+$p_U^\dagger p_A^\dagger p_B p_U$, canceling both shuffle signs.
+Moving the $U$ words to the middle now costs $2j|U|$ crossings.
+
+For fixed $A,B$ we can sum over all $U$ of size $a-j$ in
+$p_A^\dagger p_U^\dagger p_U p_B$. Overlap with $A$ or $B$ gives
+zero. The middle sum counts occupied subsets \emph{after} $p_B$
+has acted, so its value is $\binom{v-j}{a-j}$. This proves
+\eqref{eq:order}.
+\end{proof}
+
+\subsection{Spectral weights}
+For a two-copy vector $\Psi$ of particle numbers $(n,n)$ let
+$\Pi_i$ be the spectral projection of $K$ at
+$\lambda_i=i(i+1)$ and set $w_i(\Psi)=\norm{\Pi_i\Psi}^2$.
+Write $w_i=w_i(\Phi)$. The number operators $\cN_1,\cN_2$ satisfy
+\[
+ [T,T^\dagger]=\cN_1-\cN_2,\qquad
+ [\cN_1-\cN_2,T]=2T
+\]
+by the anticommutation relations. Since
+$[K,T]=-(\cN_1-\cN_2)T$, on equal initial numbers we obtain
+\[
+ KT^r=T^r(K-r(r+1)),\qquad
+ (T^\dagger)^r T^r=\prod_{h=0}^{r-1}(K-h(h+1)).
+\]
+The product vanishes at $r=n+1$, so these projections for
+$0\le i\le n$ exhaust the space. For $0\le r\le n$ put
+\begin{equation}\label{eq:U}
+ U_{ir}=\frac{\binom ir\binom{i+r}r}{2^r\binom nr},\qquad
+ W_r(\Psi)=\frac{\norm{T^{[r]}\Psi}^2}{2^r\binom nr}
+          =\sum_{i=0}^n w_i(\Psi) U_{ir}.
+\end{equation}
+The last equality follows by evaluating the product and dividing by
+$(r!)^2$ before normalization. On the product vector use
+\eqref{eq:order} with all modes and \eqref{eq:entries} to obtain
+\[
+ \norm{T^{[r]}\Phi}^2=\sum_{j=0}^r(-1)^j\binom{n-j}{r-j}P_j,\qquad
+ W_r(\Phi)=2^{-r}\sum_{j=0}^r(-1)^j\binom rj f_j .
+\]
+
+Write $L_i$ for the Legendre polynomial normalized at $1$. We use
+\begin{equation}\label{eq:legendre}
+ L_i(1-2t)=\sum_{r=0}^i(-1)^r\binom ir\binom{i+r}r t^r
+ =\sum_{r=0}^i(-1)^r\binom ir^2 t^r(1-t)^{i-r}.
+\end{equation}
+Both formulas follow by differentiating $t^i(1-t)^i$ exactly $i$
+times and dividing by $i!$, using expansion or the product rule.
+Comparing coefficients of $t^r$ by \eqref{eq:U} now gives
+\begin{equation}\label{eq:F}
+ F(t):=\sum_{j=0}^n\binom nj t^j(1-t)^{n-j}f_j
+      =\sum_{i=0}^n w_i L_i(1-2t),\qquad \sum_i w_i=1 .
+\end{equation}
+Indeed the coefficient on either side is
+$(-2)^r\binom nr W_r(\Phi)$.
+
+\begin{lemma}\label{lem:gap}
+On $[0,1]$ we have $0\le F(t)\le1$. For $0<t\le1/2$,
+\begin{equation}\label{eq:gap}
+ D(t):=1-F(t)\ge\frac{t\Delta}{64(1+4nt)}
+ \ge\frac Z{320}\quad\text{if }nt\ge1 ,
+\end{equation}
+where the condition $nt\ge1$ applies only to the last inequality.
+\end{lemma}
+\begin{proof}
+Put $p=L_i$, $\lambda=i(i+1)>0$. The equation
+$((1-x^2)p')'=-\lambda p$, also immediate from
+\eqref{eq:legendre}, gives
+\[
+ \mathcal E=p^2+(1-x^2)(p')^2/\lambda,\qquad
+ \mathcal E'=2x(p')^2/\lambda .
+\]
+Thus $p^2\le \mathcal E\le1$ on $[0,1]$, and parity gives $|p|\le1$ on
+$[-1,1]$. This and the nonnegative Bernstein expansion prove the first
+claim. On $[0,1)$,
+$p'(x)=\lambda\int_x^1p(y)\,dy/(1-x^2)$, so $|p'|\le\lambda$.
+On the last $1/(4\lambda)$ of this interval, $p\ge3/4$,
+$p'\ge3\lambda/8$ and $\mathcal E'\ge\lambda/8$. Hence
+$1-p(x)\ge(1-\mathcal E(x))/2\ge(\lambda/16)\min(1-x,1/(4\lambda))$.
+In particular, including $i=0$,
+\begin{equation}\label{eq:scalar}
+ 1-L_i(1-2t)\ge\frac{t\lambda_i}{64(1+t\lambda_i)}
+ \qquad(0\le t\le1/2).
+\end{equation}
+
+Under the probability weights $w_i$, the first two coefficients in
+\eqref{eq:F} give
+\[
+ \E\lambda_i=\Delta,\qquad
+ \E[\lambda_i(\lambda_i-2)]
+ =4\binom n2(1-2 f_1+f_2)\le4(n-1)\Delta .
+\]
+Here $f_2\le1$ follows from the two-body calculation in
+Section~\ref{sub:cert} for $n\ge4$, from complementation for $n=3$,
+and from $f_n=1$ for $n=2$. Thus $\E\lambda_i^2\le4n\Delta$.
+For $\Delta>0$ Cauchy--Schwarz gives
+\[
+ \E\frac{\lambda_i}{1+t\lambda_i}
+ \ge\frac{(\E\lambda_i)^2}{\E\lambda_i+t\E\lambda_i^2}
+ \ge\frac{\Delta}{1+4nt}.
+\]
+Combine with \eqref{eq:scalar}. The case $\Delta=0$ is immediate.
+\end{proof}
+
+\section{Coefficients and exponential moments}\label{sec:coeff}
+
+For $N\ge n$ and $1\le l\le N/2$, put
+\[
+ t=l/N,\quad \sigma=\sqrt{t(1-t)},\qquad
+ \phi(x)=\tfrac12\big((1+x)\log(1+x)+(1-x)\log(1-x)\big),
+\]
+\[
+ A_i=n\phi(i/n),\qquad B_i=N\phi(i/N)\qquad (0\le i\le n).
+\]
+Integration of the power series for
+$\phi'(x)=\frac12\log((1+x)/(1-x))$ shows that $\phi(x)/x^2$
+increases from $1/2$ to $\log 2$ on $[0,1]$, using endpoint limits.
+Thus
+\begin{equation}\label{eq:phi}
+ i^2/(2n)\le A_i\le i^2/n,\qquad B_i\le(n/N) A_i .
+\end{equation}
+Write $R_i(N,l)$ for the coefficient of $\binom Nl t^l(1-t)^{N-l}$
+in the degree $N$ Bernstein expansion of $L_i(1-2t)$, where $t$
+is the polynomial variable before evaluation. By \eqref{eq:legendre},
+\begin{equation}\label{eq:R}
+ R_i(N,l)=\frac{[z^l](1+z)^{N-i}
+          \sum_{h=0}^i\binom ih^2(-z)^h}{\binom Nl}.
+\end{equation}
+The exponent $B_i$ will measure possible growth of this coefficient,
+while $A_i$ measures decay of the spectral weights.
+
+\begin{lemma}\label{lem:contour}
+Uniformly in the above range,
+\begin{align}
+ |R_i(N,l)|&\lesssim \sqrt l\,e^{B_i},\label{eq:rough}\\
+ |R_i(N,l)|&\lesssim (1+i\sigma)^{-1/2}e^{B_i}
+                \qquad(i/N\le\sigma/2).\label{eq:fine}
+\end{align}
+For all sufficiently large $l$, when $i^2\le N$ we have
+\begin{equation}\label{eq:low}
+ |R_i(N,l)|\lesssim1,\qquad
+ R_i(N,l)\le 1-\tfrac14(1-L_i(1-2t)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\ii=\sqrt{-1}$. On $z=t e^{\ii\theta}/(1-t)$, $-\pi\le\theta\le\pi$,
+Cauchy's formula for \eqref{eq:R} integrates
+\[
+ e^{-\ii l\theta}
+ \left(\frac{1+z}{1+|z|}\right)^N
+ L_i\left(\frac{1-z}{1+z}\right)
+\]
+against $d\theta/(2\pi)$ and divides by
+$\binom Nl t^l(1-t)^{N-l}\gtrsim l^{-1/2}$ by Stirling's formula.
+At $z=-1$ use polynomial continuation. Put
+\[
+ s=2\sigma|\sin(\theta/2)|,\qquad
+ u=\frac{1+\ii\sqrt z}{1-\ii\sqrt z}.
+\]
+Rationalizing gives
+\[
+ \frac{u+u^{-1}}2=\frac{1-z}{1+z},\quad
+ \max(|u|,|u|^{-1})=\sqrt{\frac{1+s}{1-s}},\quad
+ v:=|\sin(\arg u)|=\frac{2\sigma|\cos(\theta/2)|}{\sqrt{1-s^2}}.
+\]
+We may invert $u$ so $|u|\ge1$. Factoring the generating function
+$(1-2xy+y^2)^{-1/2}=\sum_{i\ge0}L_i(x)y^i$ at $x=(u+u^{-1})/2$
+gives
+\[
+ L_i((u+u^{-1})/2)=\sum_{j=0}^i b_j b_{i-j}u^{i-2j},
+ \qquad b_j=4^{-j}\binom{2j}j .
+\]
+The generating function itself follows by expanding at $x=1-2t$
+in powers of $t$ and using \eqref{eq:legendre}.
+
+The weights $b_j b_{i-j}$ sum to one. We claim the bound
+$O(|u|^i(1+iv)^{-1/2})$, where $i$ denotes the polynomial index.
+For $iv\le4$ this is immediate. Otherwise divide by $u^i$ and
+remove $J=\lceil1/v\rceil$ terms at each end. Their combined
+absolute contribution is $O(\sqrt{J/i})$ since
+$b_j\lesssim(j+1)^{-1/2}$. In the middle the weights first decrease
+and then increase, by $b_{j+1}/b_j=(2j+1)/(2j+2)$. Their maximum
+and total variation are $O((Ji)^{-1/2})$, also after multiplication
+by the decreasing factor $|u|^{-2j}\le1$. The phase ratio
+$e^{-2\ii\arg u}$ has distance $2v$ from one, so each geometric
+sum has modulus at most $1/v$. Summation by parts gives a middle
+contribution $O(1/(v\sqrt{Ji}))$, proving the claim.
+
+The modulus of $(1+z)/(1+|z|)$ is $\sqrt{1-s^2}$. Thus the
+remaining exponential factor satisfies
+\begin{equation}\label{eq:gauss}
+ (1-s)^{(N-i)/2}(1+s)^{(N+i)/2}
+ \le\exp\bigl(B_i-N(s-i/N)^2/8\bigr).
+\end{equation}
+Its logarithm is maximal at $s=i/N$ with value $B_i$, and has
+second derivative at most $-N/4$ on $[0,1)$. This also proves the
+bound for the endpoint maximum $i=N$. We obtain \eqref{eq:rough}.
+
+When $i/N\le\sigma/2$, on $|\theta|\le2\pi/3$ we have $v\ge\sigma$
+and $|d\theta/ds|\le2/\sigma$ on either half. The Gaussian integral
+saves a factor $O(1/(\sigma\sqrt N))=O(l^{-1/2})$. Outside this arc
+$s\ge\sqrt3\,\sigma$, so the contribution after removing $e^{B_i}$
+is $O(\sqrt l\exp(-l/16))$ by \eqref{eq:gauss}. Since $i\sigma\le l$
+in this range, \eqref{eq:fine} follows.
+
+For $i^2\le N$ and $l\ge8$, $B_i\le1$ and $i/N\le\sigma/2$.
+This proves the absolute bound in \eqref{eq:low}. Write
+$X=t i(i+1)$. When $X$ exceeds a sufficiently large absolute constant
+$X_0$, \eqref{eq:fine} and $i\sigma\ge\sqrt X/2$ imply
+$|R_i(N,l)|\le1/2$, which suffices. For $X\le X_0$, use the
+Bernstein coefficients of monomials to write
+\[
+ R_i(N,l)=\sum_{r=0}^i(-1)^r\binom ir\binom{i+r}r
+                    \frac{\fall l r}{\fall N r},
+\]
+where $\fall l r=l(l-1)\cdots(l-r+1)$ with empty product one.
+Indeed the coefficient of index $l$ for the monomial $t^r$ is
+$\binom{N-r}{l-r}/\binom Nl$. The quotient of falling factorials
+divided by $t^r$ belongs to $[0,1]$ and differs from one by at most
+$r(r-1)/(2l)$, by bounding the loss in the numerator product alone.
+This remains true for $r>l$. As
+$\binom ir\binom{i+r}r\le[i(i+1)]^r/(r!)^2$,
+\[
+ |R_i(N,l)-L_i(1-2t)|
+ \le\frac1{2l}\sum_{r\ge2}\frac{r(r-1)X^r}{(r!)^2}
+ \le\frac{X^2 e^{X_0}}{2l} .
+\]
+Indeed after factoring out $X^2$ the series is bounded by
+$\sum_{s\ge0}X^s/s!$. For $l\ge(128/3)X_0(1+X_0)e^{X_0}$ the
+error is at most $3X/(256(1+X))$, at most three quarters of the
+gap in \eqref{eq:scalar} even as $X$ tends to zero. This proves
+\eqref{eq:low}.
+\end{proof}
+
+\begin{lemma}\label{lem:moment}
+For the kernel in \eqref{eq:U},
+\begin{equation}\label{eq:double}
+ Q_i:=\sum_{r=0}^i U_{ir}
+ =\frac{(n+i)!!\,(n-i-1)!!}{n!!\,(n-1)!!}\asymp e^{A_i}.
+\end{equation}
+For the weights of any unit product $\Phi=\psi\otimes\psi$ one has
+\begin{align}
+ \sum_{i^2>n}w_i(1+A_i)^{-4} e^{A_i}&\lesssim1,\label{eq:neg}\\
+ \sum_{i^2>n}w_i(1+A_i)^{-1/4} e^{(1-\eta/2)A_i}
+ &\lesssim\eta^{-3/4}\qquad(0<\eta\le1).\label{eq:eta}
+\end{align}
+\end{lemma}
+\begin{proof}
+The beta integral and \eqref{eq:legendre} give
+\[
+ Q_i=(n+1)\int_0^1 x^n L_i(1/x)\,dx .
+\]
+Indeed the $r$th term uses $(1-x)^r/(2x)^r$ and
+$(n+1)\int_0^1 x^{n-r}(1-x)^r\,dx=1/\binom nr$.
+For $i+2\le n$ differentiate
+$x^{n+1}(L_{i+2}(1/x)-L_i(1/x))$. The identities
+\[
+ L'_{i+2}-L'_i=(2i+3)L_{i+1},\qquad
+ (2i+3)y L_{i+1}(y)=(i+2)L_{i+2}(y)+(i+1)L_i(y)
+\]
+follow by differentiation of the generating function.
+Both boundary terms vanish, giving
+$(n-i-1)Q_{i+2}=(n+i+2)Q_i$. The initial values $Q_0=1$,
+$Q_1=(n+1)/n$ give \eqref{eq:double} with $(-1)!!=0!!=1$.
+For the comparison, Stirling's formula yields
+\[
+ h!!\asymp\sqrt{1+h}(h/e)^{h/2},\qquad
+ (h-1)!!\asymp(h/e)^{h/2}\qquad(h\ge0),
+\]
+with $0^0=1$. The remaining factor
+$\sqrt{(1+n+i)/(1+n)}$ is bounded above and below, including at
+$i=n$.
+
+When $i^2>n$, $U_{i1}=\lambda_i/(2n)\ge1/2$, so
+$Q_i-1\ge Q_i/3$. The probability law proportional to $U_{ir}$ on
+$1\le r\le i$ has mean at most $12A_i$. For $i\le n/2$ sum
+\[
+ (r+1)U_{i,r+1}
+ =\frac{(i-r)(i+r+1)}{2(n-r)}U_{ir}
+ \le (2i^2/n)U_{ir}\qquad (0\le r<i)
+\]
+and allow a factor three for deleting zero. For $i>n/2$ use
+$r\le i\le 2i^2/n$. By Markov's inequality,
+\begin{equation}\label{eq:mass}
+ \sum_{1\le r\le24 A_i}U_{ir}\ge Q_i/6\qquad(i^2>n),
+\end{equation}
+with out-of-range entries zero.
+
+We next have $0\le W_r(\Phi)\lesssim1$ for $0\le r\le n$.
+In the alternating expression following \eqref{eq:U}, drop the signs
+and compare $\Bin(r,1/2)$ pointwise with $\Bin(n,r/(2n))$.
+For $0<r<n$ the ratio of the two masses at $j$ is maximal at
+$\lceil r/2\rceil$, since the sign of its successive change is the
+sign of $(n-r)(r-2j)$ for $j<r$. There the numerator is
+$O(r^{-1/2})$ and the denominator is $\gtrsim r^{-1/2}$ by Stirling,
+as the distance from the mean is at most $1/2$ and the variance is
+between $r/4$ and $r/2$. At $r=0,n$ the laws coincide. The comparison
+gives $W_r(\Phi)\lesssim F(r/(2n))\le1$.
+
+Finally weight \eqref{eq:mass} by $(1+r)^{-4}$ inside the sum,
+use \eqref{eq:double} and average over $i$ to obtain
+\eqref{eq:neg} from $\sum_{r\ge1}(1+r)^{-4}W_r(\Phi)\lesssim1$.
+With weights $(1+r)^{-1/4}e^{-\eta r/48}$ the same argument gives
+\eqref{eq:eta}, since on this range the exponential is at least
+$e^{-\eta A_i/2}$ and
+$\sum_{r\ge1}(1+r)^{-1/4}e^{-\eta r/48}\lesssim\eta^{-3/4}$
+by integral comparison.
+\end{proof}
+
+\section{Averages over nearby cuts}\label{sec:hyper}
+
+Take $n<N\le2n$ and $\eta=1-n/N$. Increasing the Bernstein degree
+in \eqref{eq:F} from $n$ to $N$ multiplies the first expansion by
+$(t+(1-t))^{N-n}$. The new coefficient of index $l$ therefore satisfies
+\begin{equation}\label{eq:hyper}
+ \E f_J=\sum_i w_i R_i(N,l),\qquad
+ \Prob(J=j)=\frac{\binom nj\binom{N-n}{l-j}}{\binom Nl}.
+\end{equation}
+This is the number of original positions in a uniform $l$-subset of
+$N$ positions of which $n$ are original. Increasing the degree is
+purely a polynomial operation, with no assumption on $\dim H$.
+
+\begin{lemma}\label{lem:elevated}
+For all sufficiently large $l\le N/2$ with $l\eta^3\ge1$, the law in
+\eqref{eq:hyper} satisfies
+\begin{equation}\label{eq:elevated}
+ \E f_J\le1-D(l/N)/4+O((l\eta^3)^{-1/4}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $i^2>N$ we claim
+\[
+ |R_i(N,l)|\lesssim l^{-1/4}(1+A_i)^{-1/4} e^{(1-\eta/2)A_i}.
+\]
+Indeed $B_i\le(1-\eta)A_i$. If $i/N\le\sigma/2$, then
+$i\sigma\ge\sqrt{l A_i}/2$ by $n/N\ge1/2$ and \eqref{eq:phi}.
+Use \eqref{eq:fine} and $A_i\ge1/2$. Otherwise
+$A_i\ge i^2/(2n)\ge l/16$, so \eqref{eq:rough} suffices because
+\[
+ l^{3/4}(1+A_i)^{1/4}e^{-\eta A_i/2}\lesssim1 .
+\]
+Here $\eta\ge l^{-1/3}\ge(16A_i)^{-1/3}$, so the exponential absorbs
+the powers. By \eqref{eq:eta} the whole contribution from $i^2>N$
+is $O(l^{-1/4}\eta^{-3/4})$ in absolute value. For $i^2\le N$ apply
+\eqref{eq:low} and extend the sum of its majorant to all $i$, since
+$1-(1-L_i(1-2t))/4\ge1/2$. This gives \eqref{eq:elevated}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:average}]
+Take an even integer $s$ nearest to $a n k^{-1/3}$ and put $N=n+s$.
+Choose $l$ by randomizing between the floor and ceiling of $kN/n$
+with mean $kN/n$, taking that value if it is integral. Both choices
+satisfy $l\le N/2$. Indeed if $N$ is even this is immediate, and
+if $N$ is odd then $n$ is odd and $N/2-kN/n\ge N/(2n)>1/2$.
+Conditionally on $l$ take the law \eqref{eq:hyper}. Its conditional
+mean and variance are
+\[
+ l n/N,\qquad l(n/N)(1-n/N)(N-l)/(N-1)
+\]
+by counting single positions and pairs. The means differ by at most
+one. Thus $\E J=k$, and
+$\Var(J)\le k\eta+1\le4a k^{2/3}$ for large $k$.
+
+For fixed $a$, uniformly in $n\ge2k$, we have $N\le2n$ eventually,
+$nl/N=k+O(1)$, and
+\[
+ l\eta^3=(kN/n+O(1))(s/N)^3
+        =(1+o(1))a^3 .
+\]
+In particular $l\eta^3\ge a^3/2$ for sufficiently large $k$ in
+terms of $a$. This follows directly from $|s-a n k^{-1/3}|\le1$.
+Apply \eqref{eq:elevated} and \eqref{eq:gap} for both roundings to get
+\eqref{eq:mean} with an absolute $C_1$.
+
+For \eqref{eq:window} take $a=4$. If $B_{m,t}(j)$ denotes a binomial
+mass, then for $t=l/N$ the conditional mass is
+\[
+ \Prob(J=j\mid l)=
+ \frac{B_{n,t}(j)\,B_{s,t}(l-j)}{B_{N,t}(l)} .
+\]
+When $|j-k|\le k^{1/3}$ both numerator arguments are within
+$k^{1/3}+1$ of their means. The means are of orders $k,k^{2/3}$
+respectively and $t\le1/2$. Thus the two masses are
+$\gtrsim k^{-1/2}$ and $\gtrsim k^{-1/3}$. Indeed for $m$ trials,
+$\mu=mt\to\infty$ and $|j-\mu|\le C\sqrt\mu$, Stirling's formula
+gives a prefactor comparable to $\mu^{-1/2}$ and exponential cost
+\[
+ j\log(j/\mu)+(m-j)\log((m-j)/(m-\mu))=O_C(1).
+\]
+The cost and its first derivative vanish at $\mu$, and its second
+derivative $1/j+1/(m-j)$ is $O(1/\mu)$ on the indicated interval for
+large $\mu$. The denominator mass is $O(k^{-1/2})$. Each such $j$
+therefore has probability $\gtrsim k^{-1/3}$. Now use $f_j\ge0$
+and \eqref{eq:mean}. This also covers windows containing cuts larger
+than $n/2$.
+\end{proof}
+
+\section{Transfer with few excitations}\label{sec:excitations}
+
+For fixed cuts Goel \cite[Section 6.5, Lemma 6.5]{Goel} uses the
+leading natural orbitals, splits the state by excitation count and
+takes the filled determinant as the particle--hole vacuum. We use
+this decomposition to obtain a transfer estimate uniform in the cut.
+
+Let $\mu_1\ge\mu_2\ge\cdots$ be the eigenvalues of $\Gamma_1$,
+extended by zeros. Choose $E$ spanned by the first $n$ eigenvectors,
+and let $J_E$ count the particles outside $E$. Then
+\begin{equation}\label{eq:holes}
+ m(\psi):=\av{J_E}_\psi
+ =\sum_{l>n}\mu_l=\sum_{l\le n}(1-\mu_l),\qquad
+ m(\psi)\le\Delta\le2m(\psi).
+\end{equation}
+Indeed, in $\Delta=\sum_l\mu_l(1-\mu_l)$ use $\mu_l\ge\mu_n$ on
+the first $n$ terms and $1-\mu_l\ge1-\mu_n$ on the rest for the
+lower bound. For the upper bound replace these factors by one.
+
+Fix $\eps=10^{-8}$ and write
+\begin{equation}\label{eq:split}
+ x=\one_{\{J_E\le\eps n\}}\psi,\qquad
+ y=\psi-x,\qquad q=\norm y^2\le Z/\eps .
+\end{equation}
+The last estimate follows by Markov's inequality. Put
+\[
+ \Lambda=x\otimes x+x\otimes y+y\otimes x .
+\]
+We shall improve \eqref{eq:neg} for $\Lambda$ in two ways. There will
+be a positive power of $1+A_i$ on the left and the bound will vanish
+linearly in $Z$.
+
+\begin{lemma}\label{lem:strong}
+The vector $\Lambda$ satisfies
+\begin{equation}\label{eq:strong}
+ \sum_{i^2>n} w_i(\Lambda)(1+A_i)^6 e^{A_i}\lesssim Z .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Change of vacuum.}
+Take the orbital basis adapted to $E$. Use annihilators $p_l=a_l$
+outside $E$ and $h_l=a_l^\dagger$ inside $E$. Together they satisfy
+the canonical anticommutation relations and annihilate the filled
+determinant on $E$. Acting on it by products of the new creators gives
+an orthonormal basis, so these variables again describe a fermionic
+Fock space. A vector with $J_E=u$ and original particle number $n$
+has $u$ outside particles and $u$ inside holes, hence $2u$ fermions
+in the new variables. The transfer is
+\[
+ T=T_{\mathrm p}+T_{\mathrm h},\qquad T_{\mathrm p}=\sum_{l\notin E} p_l^\dagger\otimes p_l,\qquad
+ T_{\mathrm h}=\sum_{l\in E}h_l\otimes h_l^\dagger ,
+\]
+where membership refers to the basis orbitals. The transfer of holes
+has the reverse direction. Each part commutes with the other and
+its adjoint, since interchanging modes gives a minus sign in both
+copies.
+
+\emph{Two fixed excitation counts.}
+Take unit vectors $\xi,\zeta$ of counts $u,v$ respectively.
+Here $P_s(\xi)$ and $P_s(\zeta)$ refer to the new particle numbers
+$2u,2v$. With particles ordered before holes let $G^\xi_{jl}$ be
+the block of the new $\Gamma_{j+l}(\xi)$ on index sets with $j$
+particles and $l$ holes, and similarly for $\zeta$. For $a+b=r$,
+Lemma~\ref{lem:order} gives the identity
+\begin{align}
+ &\norm{T_{\mathrm p}^{[a]}T_{\mathrm h}^{[b]}(\xi\otimes\zeta)}^2\notag\\
+ &\qquad=\sum_{j=0}^a\sum_{l=0}^b(-1)^{j+l}
+  \binom{v-j}{a-j}\binom{u-l}{b-l}
+  \Tr(G^\xi_{jl}G^\zeta_{jl}).\label{eq:block}
+\end{align}
+To see the indices explicitly, multiply \eqref{eq:order} by the
+corresponding formula for holes with the copies exchanged. For
+residual particle sets $A,B$ and hole sets $C,D$ the first factor is
+\[
+ \av{p_B^\dagger p_A h_C^\dagger h_D}_\xi
+ =\av{p_B^\dagger h_C^\dagger h_D p_A}_\xi
+ =(G^\xi_{jl})_{(A,D),(B,C)} .
+\]
+The second factor has the indices reversed. This gives the trace
+with each entry used once. The binomials count occupied subsets in
+the two donor groups after the residual annihilations. The summation
+over contracted sets in Lemma~\ref{lem:order} precedes any absolute
+value estimate.
+
+Cauchy--Schwarz bounds the trace by
+$\sqrt{P_{j+l}(\xi)P_{j+l}(\zeta)}$. For every $M$-particle unit vector,
+\begin{equation}\label{eq:trivial}
+ P_s\lesssim \sqrt{s+1}\binom Ms .
+\end{equation}
+In fact retain just the $s$th summand in $F(s/M)\le1$ and use the
+binomial mass at its mean, which by Stirling is
+$\gtrsim(s+1)^{-1/2}$. Take $P_0=1$ for the vacuum and set
+infeasible terms to zero. Combining \eqref{eq:block} and
+\eqref{eq:trivial} and summing over $a+b=r$ gives
+\begin{align}
+ \sum_{a+b=r}\norm{T_{\mathrm p}^{[a]}T_{\mathrm h}^{[b]}(\xi\otimes\zeta)}^2
+ &\lesssim (r+1)^2\,\mathcal B_r(u,v),\label{eq:convolve}\\
+ \mathcal B_r(u,v)
+ &:=\sum_{s=0}^r\binom{u+v}{r-s}
+           \sqrt{\binom{2u}s\binom{2v}s}.\notag
+\end{align}
+Indeed for $s=j+l$ the sum of the contraction binomials over
+$a-j,b-l$ is $\binom{u+v-s}{r-s}$ when feasible. Increase the top
+to $u+v$ and allow $s+1$ splits of $s$ and a factor $\sqrt{s+1}$.
+
+\emph{Exponential bounds for the convolution.}
+Take $1\le r\le n$. If $u,v\le\eps n$, put $z=u+v$. Apply
+$\binom wh/\binom nh\le(w/n)^h$ for $w\le n$ to the three binomials
+in \eqref{eq:convolve}. Since $2\sqrt{uv}\le z$, Vandermonde's
+identity gives
+\[
+ \mathcal B_r(u,v)\le (z/n)^r\binom{2n}r .
+\]
+For any integer $w\ge n$, the logarithm of
+$\binom wr/\binom nr$ is convex in the integer $r$ from $0$ to $n$,
+since $(w-r)/(n-r)$ increases. The endpoint chord for $w=2n$
+gives $\binom{2n}r/\binom nr\le 4^r$. Therefore
+\begin{equation}\label{eq:both}
+ \frac{\mathcal B_r(u,v)}{2^r\binom nr}
+ \le (2z/n)^r\lesssim (z/n)(3/4)^r .
+\end{equation}
+
+If only $\min(u,v)\le\eps n$, the other count is still at most $n$.
+For $0\le j\le n$ the same chord argument gives
+\[
+ \binom{u+v}j\le B_\eps^j\binom nj,\qquad
+ B_\eps=\left(\frac{e(1+\eps)}{\eps}\right)^\eps .
+\]
+Use $w=n+\lfloor\eps n\rfloor$ and
+$\binom{n+h}h\le(e(n+h)/h)^h$ for $h>0$, since
+$x\log(e(1+x)/x)$ is increasing. At $h=0$ the ratio is one.
+The square root in \eqref{eq:convolve} is at most
+$(2\sqrt\eps\,n)^s/s!$. Put $\tau=\eps^{1/4}$. The $s$th term
+of $\mathcal B_r(u,v)$ divided by $\binom nr$, for $s>0$, is at most
+\begin{align*}
+ B_\eps^r\binom rs\frac{(2\sqrt\eps\,n)^s}{(n-r+1)\cdots(n-r+s)}
+ &\le B_\eps^r\binom rs
+       \left(\frac{2e\sqrt\eps\,n}{n-r+s}\right)^s\\
+ &\le B_\eps^r\binom rs \tau^s e^{2\sqrt\eps\,r/\tau}.
+\end{align*}
+For the first bound on the product use
+$s!\binom{n-r+s}s\ge((n-r+s)/e)^s$. For the second use
+$n/(n-r+s)\le r/s$, equivalent to $(n-r)(r-s)\ge0$, and
+$(e b/s)^s\le e^b$ for $b>0$. The last bound covers $s=0$ too.
+Summing and dividing by $2^r$ gives
+\begin{equation}\label{eq:one}
+ \frac{\mathcal B_r(u,v)}{2^r\binom nr}
+ \le\left(\frac{B_\eps(1+\tau)e^{2\sqrt\eps/\tau}}{2}\right)^r
+ \le (3/4)^r ,
+\end{equation}
+since $\tau=1/100$ and the base is less than $0.52$. This estimate
+includes $r=n$.
+
+\emph{Recombining sectors.}
+Since $T^{[r]}=\sum_{a+b=r}T_{\mathrm p}^{[a]}T_{\mathrm h}^{[b]}$, Cauchy--Schwarz
+costs a factor $r+1$ in the squared norm. For fixed $a,b$ distinct
+input pairs $(u,v)$ remain orthogonal, since their output outside
+counts are $(u+a,v-a)$. Consequently \eqref{eq:convolve} can be
+averaged with weights equal to the squared norms of the sector
+components in the two factors. For $x\otimes x$ the extra factor
+$(u+v)/n$ in \eqref{eq:both} averages to at most
+$2\av{J_E}_\psi/n\le2Z$. For $x\otimes y$ and $y\otimes x$ use
+\eqref{eq:one} and total weight at most $q$ for each. Bounding the
+squared norm of a sum of three vectors by three times the sum of
+their squared norms proves
+\begin{equation}\label{eq:expdecay}
+ W_r(\Lambda)\lesssim Z(r+1)^3(3/4)^r\qquad (1\le r\le n).
+\end{equation}
+
+Finally \eqref{eq:U} gives the recurrence
+\[
+ \lambda_i U_{ir}=r(r+1)U_{ir}+2(r+1)(n-r)U_{i,r+1}
+\]
+with the terminating term zero. Divide by $n$ and iterate six
+times, summing over starting indices. Each step stays with factor
+at most $2r$ or advances with factor at most $2(r+1)$. There are
+at most $2^6$ paths to any final index $r$, each of weight at most
+$(2r)^6$, and none of positive weight ending at zero. Hence
+\[
+ (\lambda_i/n)^6 Q_i\lesssim\sum_{r\ge1}r^6 U_{ir}.
+\]
+For $i^2>n$, $1+A_i\le2\lambda_i/n$ by \eqref{eq:phi}. Now
+\eqref{eq:double} bounds the left side of \eqref{eq:strong} by a
+constant times $\sum_{r\ge1}r^6 W_r(\Lambda)$. Apply
+\eqref{eq:expdecay}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:point}]
+When $q>0$ take $\chi=y/\sqrt q$, otherwise take any unit vector in
+$\bigwedge^n H$. Write $\Xi=\chi\otimes\chi$, so that
+$\Phi=\Lambda+q\Xi$. Use complementation for both pure states and
+put $b=\min(j,n-j)$, $R_i=R_i(n,b)$. For $b$ sufficiently large
+\eqref{eq:low} applies to $i^2\le n$. For $i^2>n$ we have
+\begin{equation}\label{eq:high}
+ |R_i|\lesssim b^{-1/4}(1+A_i)^{3/4}e^{A_i}.
+\end{equation}
+Indeed in \eqref{eq:fine} use $i\sigma\ge\sqrt{b/2}$.
+When $i/n>\sigma/2$, use $A_i\ge b/16$ in \eqref{eq:rough}.
+
+Extend the nonnegative majorant in \eqref{eq:low} to all indices,
+as in Lemma~\ref{lem:elevated}. By \eqref{eq:F},
+\[
+ f_j(\psi)\le 1-D(b/n)/4+\sum_{i^2>n} R_i w_i(\Phi).
+\]
+In the last sum expand
+\[
+ w_i(\Phi)=w_i(\Lambda)
+   +2q\operatorname{Re}\av{\Pi_i\Lambda,\Pi_i\Xi}
+   +q^2 w_i(\Xi).
+\]
+The first term contributes $O(b^{-1/4}Z)$ by
+\eqref{eq:high} and \eqref{eq:strong}. The cross term contributes
+$O(b^{-1/4}q\sqrt Z)$ by weighted Cauchy--Schwarz, using
+\eqref{eq:strong} for $\Lambda$ and \eqref{eq:neg} for $\Xi$.
+Indeed the geometric mean of the two weights is $(1+A_i)e^{A_i}$,
+which dominates the weight in \eqref{eq:high} after removal of
+$b^{-1/4}$.
+
+Keep the sign of $R_i$ for the last term. Exactly,
+\[
+ \sum_{i^2>n}R_i w_i(\Xi)
+ = f_j(\chi)-\sum_{i^2\le n}R_i w_i(\Xi)
+ \le f_j(\chi)+O(1)
+\]
+by the bounded low coefficients. This sum is multiplied by
+$q^2\le Z^2/\eps^2$. Since $q\sqrt Z\le Z/\eps$ and
+$D(b/n)/4\ge Z/1280$, increasing the absolute threshold for $b$
+absorbs the first two contributions at cost at most $Z/2560$.
+This proves \eqref{eq:point}.
+\end{proof}
+
+\section{Three copies and the first nine cuts}\label{sec:table}
+
+By pure-state complementation we may take $2\le k\le n/2$ in the
+purity argument. Thus $k$ now denotes the smaller cut and $b$ will
+serve as a summation index. Set
+\[
+ a=n-k,\qquad C=\binom nk,\qquad P=P_k=C^2\Tr\rho_k^2 .
+\]
+Our aim is $P\le C$. The reduction below gives a symmetric matrix
+whose rows admit positive expansions. Symmetry permits us to compare
+one coefficient of the last row to the sum of the coefficients of
+the first row. We first prove the reduction for arbitrary $k$.
+
+\subsection{The contraction matrix}
+Use the ordered tensor entries of a unit vector $\psi$ in an
+orthonormal orbital basis. Here a word runs over all ordered strings
+of its length, and $\sum_I|\psi_I|^2=1$ for words of length $n$.
+For $0\le c\le k$ set
+\[
+ F_c(I,J,L)=\sum_{A,B}\psi_{A I}\psi_{B J}\overline{\psi_{ABL}},
+ \qquad (|A|,|B|,|I|,|J|,|L|)=(a,c,k,n-c,k-c).
+\]
+The groups $I,J$ are separately antisymmetric. Let $\mathsf S_b$
+exchange $b$ slots of $I$ with $b$ slots of $J$ by disjoint transpositions, leaving $L$ fixed.
+Its expectation is real and independent of the paired positions by
+conjugation with permutations within each group. Put
+\begin{equation}\label{eq:M}
+ N_c=C^2\binom kc\binom nc,\qquad
+ M_{cb}=N_c\binom kb\binom{n-c}b\av{F_c,\mathsf S_b F_c}
+ \qquad(0\le c,b\le k).
+\end{equation}
+
+\begin{lemma}\label{lem:symmetric}
+We have $M=M^{\mathsf T}$ and $M_{00}=P$.
+\end{lemma}
+\begin{proof}
+For $c=0$ the $I,L$ indices give the matrix $\rho_k$ and the $J$
+indices give $\psi$. This proves the formula for $M_{00}$.
+For symmetry put $I=XY$, $J=ZW$ with $|Y|=|Z|=b$. Before scaling,
+the summands are
+\[
+ \psi_{AXY}\psi_{BZW}\overline{\psi_{ABL}}\,
+ \overline{\psi_{A'XZ}}\overline{\psi_{B'YW}}\psi_{A'B'L}.
+\]
+Equivalently concatenate the rows for the three unconjugated factors
+and the columns for the three conjugated factors in the array
+\[
+ \begin{pmatrix}
+ X&Y&A\\ Z&W&B\\ A'&B'&L
+ \end{pmatrix},
+ \qquad (d_{rs})=
+ \begin{pmatrix}
+ k-b&b&a\\ b&n-b-c&c\\ a&c&k-c
+ \end{pmatrix},
+\]
+where $d_{rs}$ are the lengths. Moving $A,B$ to the ends of the
+first two rows and $A',B'$ to the ends of the first two columns
+costs the sign $(-1)^{ak+c(n-c)}$ twice. Reverse the order of rows
+and of columns simultaneously. This interchanges $b,c$ in the length
+array. Within the rows the sign exponent is
+$\sum_r\sum_{s<t}d_{rs}d_{rt}$, and within the columns it is the
+same since $d_{rs}=d_{sr}$. Thus there is no net sign.
+The nine words are independent summation variables and the multiplier
+in \eqref{eq:M} is $(n!)^3/\prod_{r,s} d_{rs}!$. It too is unchanged.
+\end{proof}
+
+\subsection{The subset graph}
+Define
+\begin{equation}\label{eq:V}
+ V_{ci}(b)=[z^b](1+z)^{k-i}
+    \sum_{r=0}^i\binom ir\binom{a-c+i}r(-z)^r
+ \qquad(0\le b,c,i\le k).
+\end{equation}
+In particular $V_{ci}(0)=1$.
+
+\begin{lemma}\label{lem:positive}
+There are real numbers $u_{ci}$ satisfying
+\begin{equation}\label{eq:positive}
+ M_{cb}=\sum_{i=0}^k u_{ci}V_{ci}(b),\qquad
+ u_{ci}\ge0,\qquad u_{kk}\ge P^2/C .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $c$ and put $m=n-c\ge k$. Let $\Omega$ consist of the $k$-subsets
+of the $k+m$ positions in the first two groups. For $D\in\Omega$
+choose a permutation $\pi_D$ carrying the first $k$ positions onto
+$D$. Then
+$v_D=\sgn(\pi_D)\pi_D F_c$ is well defined by the separate
+antisymmetries. The real Gram matrix
+$G_{DE}=N_c\operatorname{Re}\av{v_D,v_E}$ is positive semidefinite.
+A common permutation acts by a common signed isometry, so the entry
+depends only on $b=|D\setminus E|$. Choosing a representative with
+$b$ transpositions gives $N_c(-1)^b\av{F_c,\mathsf S_b F_c}$.
+
+We recall the eigenvalue calculation for the Johnson scheme.
+Let $A_b$ indicate pairs at distance $b$ on $\Omega$.
+For $0\le j\le k$ choose $j$ disjoint pairs $x_l,y_l$ of positions.
+The nonzero function
+\[
+ D\longmapsto\prod_{l=1}^j
+    (\one_{\{x_l\in D\}}-\one_{\{y_l\in D\}})
+\]
+is an eigenvector of every $A_b$ with eigenvalue
+\[
+ E_j(b)=\sum_t(-1)^t\binom jt\binom{k-j}{b-t}\binom{m-j}{b-t}.
+\]
+If a pair is unseparated in $D$, swapping it cancels the neighbor
+sum. Otherwise a contributing neighbor flips $t$ pairs and exchanges
+$b-t$ of the remaining positions with $b-t$ positions outside.
+This gives the formula. In particular $E_j(1)=(k-j)(m-j)-j$ are
+distinct. The permutation-invariant matrices form the span of
+$A_0,\ldots,A_k$ since distance classes are the orbits on ordered
+pairs. The first $k+1$ powers of $A_1$ starting with the identity
+belong to this space and are independent by the distinct eigenvalues.
+Thus they span it, $A_1$ has precisely these $k+1$ eigenvalues, and
+$A_b$ acts by $E_j(b)$ on the whole corresponding eigenspace.
+
+Write $\mathsf{Q}_j$ for the orthogonal projections onto those eigenspaces.
+Each vertex has $\binom kb\binom mb$ neighbors at distance $b$, so
+\[
+ (-1)^b M_{cb}=\frac{\Tr(G A_b)}{|\Omega|}
+   =\sum_{j=0}^k\frac{\Tr(G \mathsf{Q}_j)}{|\Omega|}E_j(b).
+\]
+Put $u_{c,k-j}=\Tr(G\mathsf{Q}_j)/|\Omega|\ge0$. Setting $r=b-t$ in the
+eigenvalue sum gives $(-1)^b E_{k-i}(b)=V_{ci}(b)$, as required.
+
+For $c=k$ there are $n$ positions, $N_k=C^3$, and $\mathsf{Q}_0$ is the
+projection onto constants since the subset graph is connected.
+Averaging the $v_D$ over the subsets gives $\Alt_n F_k$, the
+orthogonal antisymmetrization. Indeed the signed permutation of $F_k$
+is constant on each coset of the subgroup preserving both groups.
+It follows that
+\[
+ u_{kk}=C^3\norm{\Alt_n F_k}^2
+ \ge C^3|\av{\psi,F_k}|^2=P^2/C .
+\]
+Indeed in
+$\sum_{A,B,I,J}\overline{\psi_{IJ}}\psi_{A I}\psi_{B J}
+\overline{\psi_{AB}}$
+moving $A$ to the end in both occurrences costs the same sign twice
+and leaves $\Tr\rho_k^2$.
+\end{proof}
+
+These statements hold in separable dimension. For example the map
+forming $F_c$ contracts the $A,B$ indices of a tensor product against
+the corresponding indices of a third tensor. As a Hilbert--Schmidt
+matrix product its norm is at most the product of the three vector
+norms by Cauchy--Schwarz. Thus finite-orbital truncation gives
+convergence of $F_c$, of the finite Gram matrices and of all $u_{ci}$.
+
+\subsection{The equality criterion}\label{sub:criterion}
+It remains to show $u_{kk}\le P$. Then $P^2/C\le P$, and $P=C$
+forces $u_{kk}=P$. In both constructions below this will imply
+$u_{0i}=0$ for all $i>0$. We verify that this suffices for uniqueness.
+
+As $V_{00}(1)=k$ and $\sum_i u_{0i}=P$, vanishing gives $M_{01}=kP$.
+On the other hand the single swap on $F_0$ gives
+\begin{equation}\label{eq:swap}
+ M_{01}=C^2 k n\Tr(\Theta_1\rho_1),\qquad
+ \Theta_1=\Tr_{2,\ldots,k}(\rho_k^2).
+\end{equation}
+Indeed tracing out $L$ from the vectorized $\rho_k$ leaves
+$\rho_k^2$ on $I$, and the expectation of a swap on two product
+factors is the trace of the product of the two single-slot reductions.
+Hence $\Tr(\Theta_1(I-\Gamma_1))=0$. The positive operator $\Theta_1$ has
+the same support as $\rho_1$. For any unit orbital $e$ put
+$B_e=|e\rangle\langle e|\otimes I$ on the $k$ slots. Then
+$\Tr(B_e\rho_k^2)=0$ if and only if $\Tr(B_e\rho_k)=0$, since
+$\rho_k^2$ and $\rho_k$ have identical kernels. Positivity therefore
+implies that $\Gamma_1$ is the identity on its support, so $Z=0$.
+
+\subsection{Polynomial certificates for two through nine}\label{sub:cert}
+Put $x=n-2k$. A certificate consists of a positive polynomial $d$
+and a skew-symmetric polynomial matrix $L$ indexed by $0,\ldots,k$
+such that for every integer $x\ge0$,
+\begin{equation}\label{eq:cert}
+ R_{ci}=d(\one_{\{c=0\}}-\one_{\{c=i=k\}})
+       +\sum_{b=0}^k L_{cb} V_{ci}(b)\ge0,\qquad
+ R_{0i}>0\quad(i>0).
+\end{equation}
+Indeed Lemmas~\ref{lem:symmetric} and \ref{lem:positive} give
+\[
+ 0\le\sum_{c,i} R_{ci}u_{ci}
+ =d(P-u_{kk})+\sum_{c,b} L_{cb}M_{cb}=d(P-u_{kk}) .
+\]
+Equality forces $u_{0i}=0$ for $i>0$, as required.
+
+For $k=2$, take $d=2x+6$. Direct substitution into
+\eqref{eq:V} and \eqref{eq:cert} gives
+\[
+ L=\begin{pmatrix}0&-x-2&-2\\x+2&0&1\\2&-1&0\end{pmatrix},
+ \quad
+ R=\begin{pmatrix}
+ 0&(x+4)^2&(x+2)(x+5)\\
+ x+3&0&(x+2)(x+5)/2\\
+ 0&x+2&0
+ \end{pmatrix}.
+\]
+This supplies the two-body input to Lemma~\ref{lem:gap}.
+
+The ancillary files for this article are the eight certificates
+\texttt{cut2.json} through \texttt{cut9.json} and the program
+\texttt{verify.py}, all in \texttt{anc/}. Each certificate gives
+$k$, the starting value $\texttt{start}=2k$, and an array
+\texttt{pol} of coefficient lists in ascending powers of $x$.
+The lists give $d$ followed by $L_{cb}$ for
+$1\le c<b\le k$ in lexicographic order. Use skew symmetry, zeros on
+the diagonal, and
+\begin{equation}\label{eq:complete}
+ L_{c0}=d\one_{\{c=k\}}-\sum_{b=1}^k L_{cb}V_{cc}(b),
+ \qquad L_{0c}=-L_{c0}\qquad(1\le c\le k).
+\end{equation}
+For example at $k=3$ the four input rows, padded with zeros, are
+\[
+ \begin{array}{c|rrrr}
+ &1&x&x^2&x^3\\ \hline
+ d&1624391200&1587831600&422558400&33196902\\
+ L_{12}&17209068&25856764&5532817&0\\
+ L_{13}&62059400&37089488&0&0\\
+ L_{23}&-87404440&-22131268&0&0
+ \end{array}
+\]
+
+Here is the finite calculation proving \eqref{eq:cert} from the data.
+Let $D$ be the longest input list length minus one. Each $V_{ci}(b)$
+has degree at most $b$ by \eqref{eq:V}. Equation~\eqref{eq:complete}
+raises the degree bound by at most $k$, and \eqref{eq:cert} by at
+most another $k$. For every $g$ among $d$ and all the $R_{ci}$ form
+its values at $0,\ldots,D+2k$ and repeatedly replace a row of values
+by the differences of consecutive entries, later minus earlier.
+The first entries of all rows are nonnegative, with the initial one
+strictly positive for $d$ and the $R_{0i}$ with $i>0$. The degree
+bounds for the calculation are
+\[
+ \begin{array}{c|rrrrrrrr}
+ k&2&3&4&5&6&7&8&9\\ \hline
+ D+2k&5&9&12&17&19&22&25&29 .
+ \end{array}
+\]
+The command \texttt{python3 anc/verify.py} performs this calculation
+with Python 3.8 or later, using only integer arithmetic and the
+standard library. If $\delta g(x)=g(x+1)-g(x)$,
+the first entries are $\delta^r g(0)$ and the polynomial identity
+\[
+ g(x)=\sum_{r=0}^{D+2k}\delta^r g(0)\binom xr
+\]
+follows from Pascal's rule. Each basis element is nonnegative at
+every nonnegative integer, so the calculation covers all $n\ge2k$.
+
+One can also dispense with differences. For all eight certificates,
+expanding \eqref{eq:V}, \eqref{eq:complete} and \eqref{eq:cert}
+in powers of $x$ gives nonnegative coefficients for $d$ and every
+$R_{ci}$, with positive constant terms for $d$ and for $R_{0i}$
+when $i>0$.
+
+\section{A polynomial threshold for purity}\label{sec:interval}
+
+We now prove $P\le C$ with uniqueness when $a=n-k\ge4096 k^5$ for
+every $k\ge2$. No finite certificate is needed here. The idea is to
+change the basis in which the symmetry of $M$ is expressed, then
+write $u_{kk}-P$ as a weighted sum of differences over intervals
+of indices. The weights will make every off-diagonal coefficient
+negative.
+
+\subsection{Binomial inversion}
+Use indices from $0$ to $k$. Define
+\[
+ v_{ji}=\frac{u_{ji}}{\binom kj},\qquad
+ D_q=\frac{\binom{a+q}q}{\binom kq},\qquad
+ t_{jiq}=\binom iq\frac{\binom{a-j+i+q}q}{\binom{a+q}q},
+ \qquad T_{jq}=\sum_i v_{ji}t_{jiq}.
+\]
+In this section $T$ denotes a scalar matrix. Since
+$t_{jjq}=\binom jq$ and $t_{jiq}=0$ for $i<q$, we have
+$T_{00}=P$ and $T_{kk}=u_{kk}$. We claim
+\begin{equation}\label{eq:bin}
+ \widehat M_{jb}:=\frac{M_{jb}}{\binom kj\binom kb}
+ =\sum_{q=0}^b(-1)^q\binom bq D_q T_{jq}.
+\end{equation}
+In \eqref{eq:V} factor out $(1+z)^k$ and set $y=z/(1+z)$.
+The coefficient of $y^q$ in the remaining polynomial is
+\[
+ (-1)^q\binom iq\sum_{l=0}^q\binom ql\binom{a-j+i}l
+ =(-1)^q\binom iq\binom{a-j+i+q}q .
+\]
+Extracting $z^b$ gives the factor
+$\binom{k-q}{b-q}/\binom kb=\binom bq/\binom kq$ after division
+by $\binom kb$. This proves \eqref{eq:bin}.
+
+The matrix $B$ with entries $B_{rq}=(-1)^q\binom rq$ satisfies
+$B^2=I$ by the binomial theorem. Equation~\eqref{eq:bin} reads
+$\widehat M=T\diag(D)B^{\mathsf T}$. Hence the symmetric matrix
+$Y=B\widehat M B^{\mathsf T}$ satisfies
+\[
+ Y=BT\diag(D),\qquad Y_{rq}=D_q\sum_{j\le r}(-1)^j\binom rj T_{jq}.
+\]
+For $p<r$ invert the first index by writing
+$D_p T_{rp}=\sum_{q\le r}(-1)^q\binom rq Y_{qp}$.
+Replace $Y_{qp}$ by $Y_{pq}$ only for $q>p$. We get
+\begin{align}
+ \frac{T_{rp}}{\binom rp}-T_{pp}
+  ={}&\sum_{j<p}(-1)^{p-j}\binom pj\frac{r-p}{r-j}T_{jp}\notag\\
+   &+\sum_{j\le p}\sum_{q=p+1}^r(-1)^{q+j}
+      \frac{\binom rq\binom pj}{\binom rp}\frac{D_q}{D_p}T_{jq}.
+ \label{eq:invert}
+\end{align}
+For the first sum we used
+\[
+ \sum_{q=j}^p(-1)^{q+j}\binom rq\binom qj
+ =(-1)^{p-j}\binom rj\binom{r-j-1}{p-j}
+ =(-1)^{p-j}\binom rp\binom pj\frac{r-p}{r-j}.
+\]
+The term $j=p$ gives $T_{pp}$.
+
+\subsection{Weights on intervals}
+Write $W_s(t)=(t+1)\cdots(t+s)$ with $W_0(t)=1$.
+For $1\le s$ and $2s\le r\le k$ set
+\begin{equation}\label{eq:b}
+ b_{s,r}=\frac12\left(\frac1{r-1}+\frac{s(2s-1)}{k-r+s}\right),
+ \qquad \frac1{2k}\le b_{s,r}\le k .
+\end{equation}
+For $0\le p<r\le k$ put $d=r-p$, $s=\lfloor d/2\rfloor$.
+Define weights $\omega_{pr}$ by
+\begin{equation}\label{eq:weights}
+ F_{pr}:=\frac{\omega_{pr}}{\binom rp}
+   =\frac{W_s(k-r)}{r a^s}z_{pr},\qquad
+ z_{pr}=
+ \begin{cases}
+  1 & d\ge3\text{ odd},\\
+  b_{s,r}-p & d\text{ even}.
+ \end{cases}
+\end{equation}
+Define the adjacent weights last by
+\[
+ \omega_{p,p+1}=z_{p,p+1}
+  =1-\sum_{\substack{u\le p<v\\v-u\ge2}}\omega_{uv}.
+\]
+The weights may have either sign. Their sum over intervals crossing
+each gap is one. Hence for any sequence $X$,
+\[
+ \sum_{p<r}\omega_{pr}(X_r-X_p)=X_k-X_0 .
+\]
+Take $X_r=T_{rr}$. In each difference insert
+$T_{rp}/\binom rp$ and apply \eqref{eq:invert} to the second part.
+After collecting coefficients we get
+\begin{equation}\label{eq:telescope}
+ u_{kk}-P=T_{kk}-T_{00}=\sum_{j,i} H_{ji}v_{ji},
+\end{equation}
+where
+\begin{align}
+ H_{ji}={}&\sum_{p<j}\omega_{pj}
+              \left(t_{jij}-\frac{t_{jip}}{\binom jp}\right)\notag\\
+ &+\sum_{j<p<r}\omega_{pr}(-1)^{p-j}
+              \binom pj\frac{r-p}{r-j}\,t_{jip}\notag\\
+ &+\sum_{j\le p<q\le r\le k}(-1)^{q+j}\binom rq\binom pj
+               F_{pr}\frac{D_q}{D_p}\,t_{jiq}.
+ \label{eq:H}
+\end{align}
+On the diagonal the first line vanishes by $t_{jjp}=\binom jp$
+and the others by the upper index, so $H_{jj}=0$.
+
+\begin{lemma}\label{lem:negative}
+If $a\ge4096k^5$, then $H_{ji}<0$ for $i\ne j$. In addition
+$-H_{0i}\ge a/(8k)$ for $i>0$.
+\end{lemma}
+\begin{proof}
+Set $\delta=k^3/a\le1/(4096 k^2)\le1/16384$.
+For $d\ge2$ in \eqref{eq:weights},
+$|\omega_{pr}|\le\delta^s$. Indeed
+$\binom rp/r=\binom{r-1}{d-1}/d\le k^{d-1}$,
+$W_s(k-r)\le k^s$, and $|z_{pr}|\le k$ for even $d$ and is one
+for odd $d$. At most $d$ intervals of length $d$ cross a given gap,
+so
+\[
+ |z_{p,p+1}-1|\le\sum_{s\ge1}(4s+1)\delta^s\le6\delta .
+\]
+With the left endpoint fixed, or with the right endpoint fixed, the
+sum of absolute weights is at most
+$1+6\delta+2\delta/(1-\delta)<2$.
+
+Throughout the calculation use
+\begin{align}
+ t_{jiq}&=\binom iq(1+\theta_1),&
+ 1+\theta_1&=\prod_{v=1}^q\left(1+\frac{i-j}{a+v}\right),\notag\\
+ \frac{D_q}{D_p}&=a^{q-p}\frac{(k-q)!}{(k-p)!}(1+\theta_2),&
+ 1+\theta_2&=\prod_{v=p+1}^q(1+v/a)\quad(q>p).
+ \label{eq:theta}
+\end{align}
+Each $|\theta_l|\le e^{k^2/a}-1\le2k^2/a$, and the product of
+the two corrections differs from one by at most
+$e^{2k^2/a}-1\le5k^2/a$. Including a further factor $z_{p,p+1}$
+changes this bound to at most $12\delta$. We always have
+$|z_{pr}|\le k$, and $|z_{pr}|\le2$ for odd gaps.
+
+\smallskip
+\noindent\emph{Below the diagonal, $i<j$.}
+Only $-\sum_{p\le i} F_{pj}t_{jip}$ survives in \eqref{eq:H}.
+Set $d=j-i$, $s=\lfloor d/2\rfloor$, and divide by
+\[
+ L^-=\frac{W_s(k-j)}{j a^s}.
+\]
+For $\alpha=i-p$ write $h=\lfloor(d+\alpha)/2\rfloor-s$.
+The corresponding normalized term is
+\[
+ -a^{-h}\frac{W_{s+h}(k-j)}{W_s(k-j)}
+        z_{pj}\binom i\alpha (1+\theta_1).
+\]
+For $h=0$ omit the corrections in \eqref{eq:theta} and replace any
+adjacent $z$ by one. If $d$ is odd only $\alpha=0$ occurs, giving
+$-1$. For $d=2s$ the terms $\alpha=0,1$ give
+$-(b_{s,j}-i)-i=-b_{s,j}$, the second term being absent and zero
+when $i=0$. The total error on these leading terms is at most
+$24k\delta$.
+
+When $h\ge1$ we have $\alpha\le2h+1$ and
+$W_{s+h}(k-j)/W_s(k-j)\le k^h$. If $\alpha=2h+1$ then $d$ is
+even and the gap $j-p$ is odd, so $|z_{pj}|\le2$. Otherwise
+$\alpha\le2h$ and $|z_{pj}|\le k$. With
+$\binom i\alpha\le k^\alpha$ this bounds each normalized term by
+$4k\delta^h$. There are at most two terms per $h$. The total error
+from the stated leading value is less than
+$34k\delta<1/(4k)$.
+
+\smallskip
+\noindent\emph{Above the diagonal, $j<i$.}
+Set $d=i-j$, $s=\lfloor d/2\rfloor$, $t=k-i$ and $w=d-s$.
+This time divide by
+\begin{equation}\label{eq:scale}
+ L^+=\frac{a^w}{i}\frac{(t+s)!}{(k-j)!}
+     =\frac{a^w}{i W_w(t+s)} .
+\end{equation}
+Before division the first line of \eqref{eq:H} has absolute value
+at most $8\binom ij$. Indeed
+$\binom ip/\binom jp=\binom ij/\binom{i-p}{j-p}\le\binom ij$,
+and we have the bound two for the sum of absolute weights into $j$.
+The second line is bounded by $4\binom ij 2^d$, using the same
+bound out of each $p$, $(r-p)/(r-j)\le1$ and
+$\binom pj\binom ip=\binom ij\binom d{p-j}$ for $p\le i$.
+Together the two lines cost at most $12(2k)^d$. After division
+use $1/L^+\le k(k/a)^w$ and $d\le2w$ to bound this by
+$12k(4\delta)^w\le48k\delta$.
+
+For each nonzero term of the third line put
+\[
+ \alpha=i-q,\quad \beta=p-j,\quad \gamma=r-q,\quad
+ \tau=\alpha+\beta+\gamma,\quad l=\lfloor(r-p)/2\rfloor .
+\]
+All three indices are nonnegative,
+$\alpha+\beta\le d-1$ and $\gamma\le t+\alpha$. Write
+\[
+ h=\alpha+\beta+l-s=\lfloor(d+\tau)/2\rfloor-s .
+\]
+Up to the factors $(1+\theta_1)(1+\theta_2)$ in \eqref{eq:theta},
+the normalized term is
+\begin{align}
+ &(-1)^{q+j}a^{-h} z_{pr}\frac ir
+       \binom i\alpha\binom p\beta\binom r\gamma\, R,\notag\\
+ &\qquad R=\frac{(k-j)!}{(k-p)!}
+   \frac{(t+\alpha)!}{(t+\alpha-\gamma)!}
+   \frac{(t+s+h-\beta-\gamma)!}{(t+s)!}.
+ \label{eq:term}
+\end{align}
+Indeed $r-p=d-\alpha-\beta+\gamma$,
+$q-p-l-w=-h$, $k-r=t+\alpha-\gamma$ and
+$k-r+l=t+s+h-\beta-\gamma$. Substitution in \eqref{eq:weights}
+gives exactly the three factorial ratios.
+
+For $h=0$ and odd $d$, only $\tau=0$ is possible, giving $-1$
+before corrections. For $d=2s$ the four leading terms, with
+adjacent $z$ replaced by one, are
+\[
+ \begin{array}{c|c|c}
+  (\alpha,\beta,\gamma)&(p,q,r)&\text{contribution}\\ \hline
+  (0,0,0)&(j,i,i)& b_{s,i}-j\\
+  (1,0,0)&(j,i-1,i-1)&-i^2/(i-1)\\
+  (0,1,0)&(j+1,i,i)&(j+1)(t+2s)/(t+s)\\
+  (0,0,1)&(j,i,i+1)&it/(t+s)
+ \end{array}
+\]
+The last row is absent when $i=k$ and its displayed value is then
+zero. Since $i-j=2s$ and $i^2/(i-1)=i+1+1/(i-1)$, the sum is
+\[
+ b_{s,i}-\frac1{i-1}-\frac{s(2s-1)}{t+s}=-b_{s,i}.
+\]
+This cancellation explains the choice \eqref{eq:b}. Each contribution
+has magnitude at most $2k$, so the leading error is at most
+$96k\delta$.
+
+For $h\ge1$ we bound the factorials in \eqref{eq:term}. Put
+$A=t+s$ and $m=\beta+\gamma-h$. The first two ratios consist of
+$\beta+\gamma$ falling factors in all, and the last ratio is
+$(A-m)!/A!$. If $m\le0$, the combined product has $h$ factors
+bounded by $k$ since $A-m=k-r+l\le k$. Thus $R\le k^h$, a case
+which includes $A=0$.
+
+If $m>0$, $A\ge m$ and the numerator has $h+m$ factors.
+Each is at most $k$ and also at most $t+d\le2A+1\le3A$, since
+$\alpha\le d-1$. Bound $h$ factors by $k$ and the remaining $m$
+by $3A$. The denominator $m!\binom Am$ is at least $(A/3)^m$ by
+$\binom Am\ge(A/m)^m$ and $m!\ge(m/e)^m$. Hence
+\[
+ R\le9^m k^h\le9^{h+1}k^h ,
+\]
+using $\tau\le2h+1$. When $h=1$ we can take $R\le8k$. Indeed
+$m\le2$, and $m=1$ gives $3k$ by using the exact denominator $A$.
+At $m=2$, $\beta+\gamma=3$ forces $\tau=3$ and $d$ even. Now
+$t+d\le2A$ and $A\ge2$. After one factor is bounded by $k$ the
+other two give a ratio at most $4A^2/(A(A-1))\le8$.
+
+The three binomials in \eqref{eq:term} have product at most
+$k^\tau/(\alpha!\beta!\gamma!)$, and $i/r\le1+\alpha$ since
+$r\ge q\ge1$. When $\tau=2h+1$, $d$ is even and $r-p=d-\tau+2\gamma$
+is odd. Thus in all cases $k^\tau |z_{pr}|\le2k^{2h+1}$.
+For fixed $\tau$,
+\[
+ \sum_{\alpha+\beta+\gamma=\tau}
+ \frac{1+\alpha}{\alpha!\beta!\gamma!}
+ =\left(1+\frac{\tau}{3}\right)\frac{3^\tau}{\tau!}\le9
+\]
+by the multinomial identity and consecutive ratios. There are at
+most two values of $\tau$ per $h$, and the two corrections together
+have modulus at most two. Consequently the total absolute contribution
+for $h=1$ is at most $72\cdot8 k\delta$, and for $h\ge2$ it is at most
+\[
+ 72 k\sum_{h\ge2}9^{h+1}\delta^h
+ =\frac{72\cdot9^3 k\delta^2}{1-9\delta}\le4k\delta .
+\]
+Including all three lines of \eqref{eq:H}, the error from the leading
+value after division by $L^+$ is at most
+\[
+ (48+96+576+4) k\delta\le800 k^4/a<1/(4k).
+\]
+On either side of the diagonal the leading magnitude is at least
+$1/(2k)$, proving strict negativity.
+
+Finally take $j=0$. For $i=1$ the scale $L^+$ is $a/k$ and the
+leading magnitude is one. For $i=2$ the scale is $a/(2k)$ and
+$b_{1,2}\ge1/2$. For $i\ge3$ the scale is at least $(a/k)^2/k$
+and the normalized magnitude is at least $1/(4k)$. These imply
+$-H_{0i}\ge a/(8k)$ throughout.
+\end{proof}
+
+By \eqref{eq:telescope} and $v_{ji}\ge0$, Lemma~\ref{lem:negative}
+proves $u_{kk}\le P$, with equality forcing $u_{0i}=0$ for $i>0$.
+Together with Section~\ref{sub:criterion} this proves the remaining
+purity and uniqueness statements in \eqref{eq:purity} for pure states.
+Section~\ref{sub:limits} gives the mixed-state assertions.
+
+\section{Fixed-cut stability}\label{sec:stability}
+
+\begin{proof}[Proof of the stability assertion of Theorem~\ref{thm:purity}]
+Fix $k\ge2$, write $n_*=k+4096k^5$ and first assume $n\ge n_*$. Put
+\[
+ p=P/C=f_k,\qquad \widetilde\rho_k=\rho_k^2/\Tr\rho_k^2,\qquad
+ e=\Tr(\widetilde\rho_1(I-\Gamma_1)),
+\]
+where $\widetilde\rho_1=\Theta_1/\Tr\rho_k^2$ is the one-slot
+reduction of $\widetilde\rho_k$ by \eqref{eq:swap}.
+Since $V_{0i}(1)=k-i(a+i+1)$ by \eqref{eq:V}, the expansion
+\eqref{eq:positive} gives
+\[
+ kPe=kP-M_{01}=\sum_i i(a+i+1)u_{0i}
+ \le k(n+1)\sum_{i>0}u_{0i}.
+\]
+Since $v_{0i}=u_{0i}$, equations \eqref{eq:positive} and
+\eqref{eq:telescope} and Lemma~\ref{lem:negative} yield
+\[
+ P(1-p)\ge P-u_{kk}\ge\frac{a}{8k}\sum_{i>0}u_{0i},
+ \qquad e\le16k(1-p),
+\]
+where $n+1\le2a$.
+
+Now impose $n\ge2n_*$. For $0<s<1$ let $E_s$ be the span of
+orbitals with occupation $\mu_i>s$. Write $d_s=\dim E_s$ and
+denote the projections onto $E_s$ and $\bigwedge^k E_s$ by
+$\pi_s$ and $\Pi_s$, respectively. We claim that for $d_s\le n$
+one has
+\begin{equation}\label{eq:compress}
+ \norm{\Pi_s\Gamma_k\Pi_s}_{\HS}^2\le\binom{n_s}k,\qquad n_s=\max(d_s,n_*).
+\end{equation}
+
+To prove this, expand the state in sectors of particle number $l$
+inside $E_s$, with the inside orbitals ordered first. Within each
+sector take the normalized state on the inside by tracing out the
+outside. By \eqref{eq:entries} the compression $\Pi_s\Gamma_k\Pi_s$ is the average,
+with the sector probabilities, of the unnormalized inside matrices
+$\binom lk\rho_k^{(l)}$, set to zero for $l<k$. Indeed, products
+with $k$ inside creators and $k$ inside annihilators preserve $l$
+and have precisely these matrix elements in each sector.
+Since $l\le d_s\le n_s$, we can adjoin $n_s-l$ orthogonal occupied
+orbitals outside $E_s$, enlarging the space if necessary. The resulting
+$n_s$-particle state has the same inside entries. As $n_s\ge n_*$,
+apply the mixed-state purity bound from Section~\ref{sec:interval},
+compress to $\bigwedge^k E_s$ and use convexity of squared
+Hilbert--Schmidt norm.
+This proves \eqref{eq:compress} without a stability assumption.
+
+Write $e_s=\Tr(\widetilde\rho_1(I-\pi_s))$. Deleting rows and columns costs
+\[
+ P-\norm{\Pi_s\Gamma_k\Pi_s}_{\HS}^2
+ \le 2\Tr((I-\Pi_s)\Gamma_k^2)\le2kP e_s ,
+\]
+where the last inequality bounds the projection onto at least one
+outside slot by the sum of the individual outside projections.
+For $d_s\le n$ we have $\binom{n_s}k/C\le n_s/n$ and
+$1-n_s/n\ge(1-d_s/n)/2$ since $n_*\le n/2$. Hence
+\[
+ 1-p+2kp e_s\ge\tfrac12(1-d_s/n)_+ .
+\]
+For $d_s>n$ this is automatic. Integrate over $0<s<1$.
+The integral of $\pi_s$ is $\Gamma_1$ and that of $\min(d_s,n)$ is
+$\sum_{i=1}^n\mu_i$. Hence by \eqref{eq:holes}
+\[
+ (1+32k^2)(1-p)\ge 1-p+2kp e
+ \ge \frac{m(\psi)}{2n}\ge\frac{Z}{4}.
+\]
+Since $4+128k^2\le132k^2$, this proves \eqref{eq:fixedstab}.
+The compressions have finite rank for $s>0$. Alternatively one
+may pass to the limit by Section~\ref{sub:limits}. Complementation
+gives the assertion at the other cut.
+\end{proof}
+
+In the notation of Goel \cite[Theorem 1.5]{Goel}, $D_k(\psi)=C-P$
+and $m(\psi)$ is given by \eqref{eq:holes}. For a pure state,
+\eqref{eq:fixedstab}, $\Delta\ge m(\psi)$ and
+$C/n=\binom{n-1}{k-1}/k$ give
+\[
+ D_k(\psi)\ge\frac{1}{132k^3}\binom{n-1}{k-1}m(\psi)
+ \qquad\bigl(n\ge2(k+4096k^5)\bigr).
+\]
+This answers the request for explicit constants in Goel's Question~7.1.
+For every $k\ge2$ one may take, independently of the orbital dimension,
+\[
+ N_0(k)=2(k+4096k^5),\qquad c_k=\frac1{132k^3}.
+\]
+The factor two in $N_0(k)$ enters in the compression argument for
+stability. The sharp bound $f_k\le1$ holds already for $n\ge k+4096k^5$.
+These thresholds are sufficient and have not been optimized.
+
+\section*{The remaining purity problem}
+For large $k\le n/2$, \eqref{eq:window} gives the dimension-independent
+bound $f_k\lesssim k^{1/3}$. One can also use \eqref{eq:point} to
+localize a possible obstruction to $f_k\le1$. Fix $n,k$ in the range
+of both estimates and take the supremum $f_k^*$ of $f_k$ over unit
+vectors in all finite orbital dimensions. Thus $1\le f_k^*<\infty$.
+If $Z\le c_0/(2C_4)$, then
+\[
+ f_k(\psi)-1\le -c_0Z+C_4 Z^2(1+f_k^*)
+              \le C_4 Z^2(f_k^*-1)\le\tfrac12(f_k^*-1).
+\]
+Consequently if $f_k^*>1$, every maximizing sequence eventually has
+$Z>c_0/(2C_4)$. For these states we can fix $a$ so that
+$C_1a^{-3/4}<c_0/(2560 C_4)$. Then, once $k$ is sufficiently
+large in terms of this $a$, \eqref{eq:mean} bounds the average
+purity ratio strictly below one. To conclude the purity conjecture
+by this route one would still need to control $f_k$ itself along
+the maximizing sequence. In the entropy argument it is the concavity
+step in \eqref{eq:curvature} that permits the passage to a single cut.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{CLR}
+E.~A. Carlen, E.~H. Lieb and R. Reuvers,
+\emph{Entropy and entanglement bounds for reduced density matrices
+of fermionic states}, \arxiv{1403.3816v3} (2016).
+
+\bibitem{Christiansen}
+M.~R. Christiansen, \emph{Hilbert--Schmidt estimates for fermionic
+2-body operators}, \href{https://doi.org/10.1007/s00220-023-04914-3}{Commun.
+Math. Phys. \textbf{405} (2024), article 18}, \arxiv{2305.00834v2}.
+
+\bibitem{Fei}
+F.~D. Fei, \emph{A proof of the two-body conjectures of Carlen,
+Lieb and Reuvers}, \zenodo{25128891} (12 December 2026),
+\hexagon{2612.02191v1}.
+
+\bibitem{Goel}
+D. Goel, \emph{The Carlen--Lieb--Reuvers (2016) purity and entropy
+conjectures are true for fermionic reduced density matrices},
+first version 13 December 2026, \zenodo{25159989},
+\hexagon{2612.01753v1}. We use the numbering of the second
+version, \zenodo{25349038} (17 December 2026).
+
+\bibitem{HZS}
+M. Haque, O.~S. Zozulya and K. Schoutens, \emph{Entanglement between
+particle partitions in itinerant many-particle states},
+\arxiv{0905.4024v2} (2010).
+
+\bibitem{LemmFirst}
+M. Lemm, \emph{On the entropy of fermionic reduced density matrices},
+\arxiv{1702.02360v1} (2017).
+
+\bibitem{Lemm}
+M. Lemm, \emph{Entropic relations for indistinguishable quantum
+particles}, \arxiv{1702.02360v2} (2024).
+
+\bibitem{LR}
+E.~H. Lieb and M.~B. Ruskai,
+\emph{Proof of the strong subadditivity of quantum-mechanical entropy},
+J. Math. Phys. \textbf{14} (1973), 1938--1941.
+
+\bibitem{Majtey}
+A.~P. Majtey, P.~A. Bouvrie, A. Vald\'es-Hern\'andez and A.~R. Plastino,
+\emph{Multipartite concurrence for identical-fermion systems},
+\arxiv{1601.05341v2} (2016).
+
+\bibitem{Reuvers}
+R. Reuvers, \emph{An algorithm to explore entanglement in small
+systems}, \arxiv{1711.07943v3} (2018).
+
+\bibitem{SCH}
+M. Semenyakin, Y. Cheipesh and Y. Herasymenko,
+\emph{Classifying fermionic states via many-body correlation measures},
+\arxiv{2309.07956v3} (2025).
+
+\bibitem{Visconti}
+F.~L.~A. Visconti, \emph{Hilbert--Schmidt norm estimates for fermionic
+reduced density matrices}, \arxiv{2504.03488v2} (2025).
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1656 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Small prime summands in binary Goldbach representations},pdfauthor={Wren Aquila}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pe}{\mathbb P_{\rm e}}
+\newcommand{\Ee}{\mathbb E_{\rm e}}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\MP}{\operatorname{MP}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\norm}[1]{\left\|#1\right\|_2}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{Small prime summands in binary Goldbach representations}
+\author{Wren Aquila}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix \(c>0\) and an integer \(r\ge0\). A positive proportion of even
+integers \(N\in(X,2X]\) have exactly \(r\) Goldbach representations using
+a prime at most \(c\log X\log\log X\). In particular, the lower density
+having none is at least \(\tfrac13e^{-3c}+\tfrac23e^{-3c/2}\).
+These assertions are unconditional. We compare the factorial moments
+with those of a mixed Poisson distribution whose intensity is determined
+by ordinary primes in the interval below \(N\). The resulting lower
+bound involving the full Goldbach singular series is attained precisely
+when primes in intervals of this length obey the mean-square prime
+number theorem in each fixed squarefree progression. Above this length
+the same condition characterizes the mean-square asymptotic for the
+number of representations. At every polynomial length \(X^\theta\)
+with \(\theta>1/15\), the lower bound has an exceptional set of size
+\(O_A(X/\log^A X)\) for each \(A>0\). This gives the same exponent
+for Melnyk's least covering vertex. A fixed odd prime, including 3,
+covers a positive proportion via a polylogarithmic Goldbach summand.
+On every sufficiently large even row, a Walsh estimate of Bourgain and
+Chen's theorem give a prime vertex for a prime-plus-almost-prime pair.
+This proves the asymptotic case of Melnyk's Question~6.
+\end{abstract}
+
+\section{The least summand}
+
+Let \(X\) range over positive even integers, let \(N\) be uniform on the
+integers in \((X,2X]\), and write \(L=\log X\). The symbols \(\Ee,\Pe\)
+condition this choice on \(N\) even. Write \(\PP\) for the odd primes.
+For an integer \(H\to\infty\) with \(H\le X^{1-\delta}\), where
+\(\delta>0\) is fixed, put
+\[
+ P=\#\{p\in\PP:p\le H\},\quad \alpha=P/L,\qquad
+ Z(N)=\#\{p\in\PP:p\le H,\ N-p\in\PP\}.
+\]
+Eventually \(H<N/2\), so these are distinct unordered representations.
+The least summand \(g(N)\) is the least prime in a Goldbach
+representation, with value \(+\infty\) if none exists. For even \(N>4\)
+the event \(g(N)>H\) is exactly \(Z(N)=0\).
+The critical range \(\alpha\to c\in(0,\infty)\) includes
+\(H=\lfloor c\log X\log\log X\rfloor\), by the prime number theorem.
+
+For even \(n\), let
+\[
+ \Sg(n)=2C_2\prod_{\substack{p\mid n\\p>2}}\frac{p-1}{p-2},
+ \qquad C_2=\prod_{p>2}\left(1-\frac1{(p-1)^2}\right),
+\]
+and set \(\Sg(n)=0\) for odd \(n\). Let \(U\) be a uniform even
+profinite integer: its residues modulo fixed even integers have the
+consistent uniform laws on even classes. In particular its residues
+at odd primes are independent and uniform. Define \(\Sg(U)\) by the
+same product. Its
+convergence in every fixed moment is proved below. In particular
+\(\E\Sg(U)=2\).
+
+\begin{theorem}\label{counts}
+Suppose \(P/\log X\to c\in(0,\infty)\). Unconditionally, for each
+fixed integer \(r\ge0\),
+\[
+ \liminf_{X\to\infty}\Pe\{Z(N)=r\}>0.
+\]
+For the least summand one has
+\begin{equation}\label{void}
+ \liminf_{X\to\infty}\Pe\{g(N)>H\}
+ \ \ge\ \E e^{-c\Sg(U)}
+ \ \ge\ \tfrac13e^{-3c}+\tfrac23e^{-3c/2}.
+\end{equation}
+The same lower bound holds with \(H<g(N)<\infty\).
+On every fixed even class \(a\bmod V\) with \(V\) even, the positive
+lower proportion for each \(r\) persists, and the full void lower bound
+is \(\E[e^{-c\Sg(U)}\mid U\equiv a\bmod V]\).
+\end{theorem}
+
+The final assertion uses the classical density-one Goldbach theorem
+\cite[Chapter~3]{vaughan}. Thus each fixed multiple of the scale misses
+a positive proportion of even integers which do have Goldbach
+representations.
+
+For fixed squarefree \(m\ge1\) and a reduced class \(b\bmod m\), define
+\[
+ T_{m,b}(N)=\frac{L}{H}
+ \#\{p\in\PP:N-H\le p<N,\ p\equiv b\bmod m\}.
+\]
+Consider the ordinary short-interval prime-counting assertion
+\begin{equation*}\tag{P}\label{pnt}
+ \E\left|T_{m,b}(N)-1/\phi(m)\right|^2\longrightarrow 0
+ \qquad\text{for every fixed squarefree \(m\) and every such \(b\)} .
+\end{equation*}
+The average in \eqref{pnt} runs over all integer endpoints. Each modulus
+is fixed before \(X\) tends to infinity. For \(m=1\) there is one class.
+
+\begin{theorem}\label{equiv}
+Assume \(P/\log X\to c\in(0,\infty)\). The following assertions are
+equivalent.
+\begin{enumerate}
+\item The short-interval prime counts satisfy \eqref{pnt}.
+\item For every integer \(r\ge0\),
+\[
+  \Pe\{Z(N)=r\}\ \longrightarrow\
+  \E\!\left[e^{-c\Sg(U)}\frac{(c\Sg(U))^r}{r!}\right].
+\]
+\item The proportion \(\Pe\{g(N)>H\}\) tends to \(\E e^{-c\Sg(U)}\).
+\end{enumerate}
+If \(P/\log X\to\infty\), then \eqref{pnt} is equivalent to
+\begin{equation}\label{hl}
+             \Ee\left|Z(N)/\alpha-\Sg(N)\right|^2\longrightarrow0 .
+\end{equation}
+These equivalences are unconditional. Assertion \eqref{pnt} at the
+critical length is a hypothesis when used to identify the limiting law.
+\end{theorem}
+
+\begin{corollary}\label{concrete}
+Let \(H\le X^{1-\delta}\) with fixed \(\delta>0\).
+\begin{enumerate}
+\item Unconditionally, for \(H\ge X^{1/15+\eps}\), \(\eps>0\) fixed,
+there is \(c_\eps>0\) such that \(Z(N)\ge c_\eps P/\log X\) for
+almost every even \(N\in(X,2X]\). For \(H\ge X^{1/6+\eps}\) the
+mean-square asymptotic \eqref{hl} holds unconditionally.
+\item Assume GRH for Dirichlet \(L\)-functions. If
+\(H/(\log X)^2\to\infty\), then \eqref{hl} holds. In particular almost
+every even \(N\in(X,2X]\) has \(g(N)\le H\).
+\end{enumerate}
+\end{corollary}
+
+The polynomial ranges follow from Koukoulopoulos's short-interval
+estimates \cite[Theorems~1.1 and 1.3]{short}. The GRH application uses
+Prachar's mean square in the form \cite[(2)]{gmp}. The unconditional
+arguments use Siegel--Walfisz and their thresholds can be ineffective.
+They require no hypothesis on real zeros. The assumption in part 2 is
+the Dirichlet GRH for which L.~Alp\"oge has announced a proof formalised
+in Lean \cite{alp}.
+
+\paragraph{Earlier work.}
+Granville, van de Lune and te Riele \cite{gran} studied minimal Goldbach partitions.
+Oliveira e Silva, Herzog and Pardi computed their frequencies and
+compared predictions from the Hardy--Littlewood tuple conjecture with
+their data \cite[\S\S1--2]{ohp}. Juh\'asz and Bartalos \cite{jb}
+investigated empirical rankings of minimal summands for unequal linear
+coefficients. Prachar \cite{prachar} and Wolke and Zhan \cite{wz} studied a small
+first summand. The latter give the exponent \(1/3+\eps\) for almost
+all totals. Under Dirichlet GRH, Dufner \cite{duf} obtained an
+asymptotic with a power-logarithmic exceptional-set saving at
+\(H=(\log X)^C\), for \(C>44+5A\) and saving \((\log X)^{-A}\).
+Under the same hypothesis, Corollary~\ref{concrete}(2) gives
+mean-square convergence at every \(H/(\log X)^2\to\infty\).
+Independently, Lin \cite[Theorem~1]{lin} proves under Dirichlet GRH the
+Hardy--Littlewood asymptotic for representations with \(p\le M\) on one
+set of almost all even \(N\in[X,2X]\), simultaneously for
+\(M_0\le M\le X\), whenever \(M_0/((\log X)^2(\log\log X)^4)\to\infty\).
+Under the same hypothesis, for fixed \(C>4\) and
+\((\log X)^2(\log\log X)^C\le M\le X\), at most
+\(O_C(X(\log X)(\log 2M)^2M^{-1/2})\) even \(N\in[X,2X]\) lack such a
+representation. Unconditionally Lin obtains the almost-all asymptotic
+for each \(M\) with \(X^{2/15+\eps}\le M\le X\), \(\eps>0\) fixed
+\cite[Theorem~3]{lin}. Dufner and Wolke
+\cite{dw} showed, by a combinatorial argument, the existence of thin
+subsets of primes supplying a summand for almost all even integers. The location of the summand is prescribed
+here. Gallagher's factorial-moment method and his average of singular
+series \cite{gallagher} give a Poisson law for ordinary primes in
+intervals of length \(c\log X\) under a uniform prime-tuples hypothesis.
+Kowalski \cite{kow} developed the corresponding averages for polynomial
+families. We use cancellation among the small summands before estimating
+large-prime tuples. An upper sieve then suffices for all distinct shifts
+at the large scale.
+By a union bound, Shi \cite[Theorem~6.22]{shi} shows that
+\(g(N)>\psi(N)\log N\log\log N\) for almost all even \(N\) whenever
+\(\psi(N)\to0\), and that
+\(\max_{4\le N\le X,\ 2\mid N}g(N)\ge(1/2+o(1))\log X\log\log X\).
+By Theorem~\ref{counts}, for each fixed \(c>0\), a positive lower
+proportion of even \(N\in(X,2X]\) have \(g(N)>c\log X\log\log X\).
+In particular
+\(\max_{4\le N\le X,\ 2\mid N}g(N)/(\log X\log\log X)\to\infty\), so
+the constant \(1/2\) can be replaced by any constant.
+Independently, Shaik \cite{shaik} shows on every block
+\((X,X+X^{3/4}]\) that at \(h=\lfloor c\log X\log\log X\rfloor\) a
+positive lower proportion of the even integers have a representation
+with \(p\le h\) for each fixed \(c>0\), and that a positive lower
+proportion have none when \(0<c<1/(2C_2)\). Shaik also proves the
+Hardy--Littlewood asymptotic for almost all even integers in such blocks
+when \(p\le X^\eta\), \(0.37<\eta<1\) (\(0.37<\eta<3/4\) in his
+version~1.0).
+Under Dirichlet GRH, Shaik obtains the mean-square asymptotic on every
+block \((X,X+Y]\) with \(X^\kappa\le Y\le X\), \(\kappa>0\) fixed, for
+integer cutoffs \(h\) with \(h(\log X)^2=o(Y)\) and
+\(X(\log X)^2/(Yh)\to0\). For \(Y=X\) this includes the range of
+Corollary~\ref{concrete}(2). Unconditionally he obtains the almost-all
+asymptotic for \(h=\lfloor X^\eta\rfloor\), \(2/15<\eta<1\), on every
+block with \(X/\omega_\eta(X)\le Y\le X\), for some function
+\(\omega_\eta(X)\to\infty\).
+Karalis and Cleveland \cite[Propositions~3X and 3Y]{kc} show without
+hypothesis that, for fixed \(c_0>0\), \(D>1\) and \(m\ge1\), there is
+\(c>0\) such that, for all large \(X\), whenever
+\(X^{21/40}\le Y\le X\) and \(c_0\log X\log\log X\le h\le(\log X)^D\),
+at least \(cY\) even integers \(N\in[X,X+Y]\) have at least \(m\)
+representations \(N=p+q\) and at least \(m\) representations
+\(N=q-p\) with primes \(p\le h\). They also show that almost none of
+the even integers of such an interval has a representation of either
+kind with \(p\le h\) when \(h=o(\log X\log\log X)\).
+Under Dirichlet GRH, for \((\log 3X)^2\le h\le\sqrt X\), they bound
+the mean square over even \(N\in(X,2X]\) of the deviation of the
+number of representations \(N=p+q\) with \(p\le h\), weighted by
+\(\log p\log q\), from \(h\Sg(N)\) by \(O(h^2/\log(2+\min\{h/(\log 3X)^2,\log h\}))\), and
+likewise for \(N=q-p\) \cite[Proposition~3U]{kc}.
+
+Melnyk \cite[Propositions~10--11]{mel} obtains \(g(N)\le N^\theta\)
+for every \(\theta>8/33\), with arbitrary logarithmic saving in the
+exceptional set, using the averaged prime-pair theorem of
+Matom\"aki, Radziwi\l{}\l{} and Tao \cite[Theorem~1.3(i)]{mrt}. His covering-prime estimate
+uses every exponent \(>10/33\). Proposition~\ref{quant} below gives the
+same type of saving for \(g(N)\) when \(\theta>1/15\).
+Karalis and Cleveland \cite[Propositions~3T, 3V and 3W]{kc} prove
+without hypothesis that, for \(1/15<\theta<1\), all even
+\(N\in(X,2X]\) outside \(O_\theta(X/\log\log X)\) exceptions have a
+weighted number of representations \(N=p+q\) with \(p\le X^\theta\)
+that is at least a positive constant times its expected value, and
+likewise for \(N=q-p\). For \(1/6<\theta<1\) and \(0<\vartheta\le1\)
+they show that both weighted numbers with \(p\le N^\theta\) lie within
+a factor \(1\pm\vartheta\) of their expected value for all even
+\(N\le X\) outside \(O_\theta(\vartheta^{-3}X/\log\log X)\) exceptions.
+They also show that, when \(H\le X/2\) and
+\(H/(\log X\log\log X)\to\infty\), the Hardy--Littlewood asymptotic for
+the representations with \(p\le H\) holds in mean absolute deviation
+over even \(N\in(X,2X]\) if and only if the primes in intervals of length
+\(H\) obey the prime number theorem in the same sense in each reduced
+class to each fixed squarefree modulus. For the sums \(p+q\),
+Proposition~\ref{quant} has the same exponent \(1/15\), from the same
+work of Koukoulopoulos \cite{short}, with an exceptional set of size
+\(O_{\theta,A}(X(\log X)^{-A})\) for each \(A>0\).
+Corollary~\ref{concrete}(1) gives the mean-square asymptotic
+\eqref{hl} for \(H\ge X^{1/6+\eps}\), with no rate of convergence, and
+Theorem~\ref{equiv} states the corresponding equivalence in mean square.
+Theorem~\ref{cover} answers the sub-\(8/33\) clause of Melnyk's Question 5.
+Under Dirichlet GRH, Theorem~\ref{cover} gives a polylogarithmic
+covering vertex on a density-one set, and Proposition~\ref{quant}
+gives a power saving for the number of exceptions to \(g(N)\le N^\theta\)
+for every fixed \(0<\theta<1\). This latter conclusion holds for
+every \(1/6<\theta<1\), in particular below \(1/2\) as Question~5
+asks, if every nontrivial zero of zeta and of every primitive
+Dirichlet \(L\)-function, real zeros included, has real part at most
+\(7/8\). Lin's GRH bound quoted above \cite[Theorem~1(b)]{lin} gives a
+much larger power saving for these exceptions.
+Theorem~\ref{fixedvertex} treats a fixed covering prime on a
+set of positive lower density. Theorem~\ref{eachrow} proves the
+asymptotic case of Melnyk's Question~6 unconditionally.
+
+\section{A periodic approximation at the small scale}
+
+Write \(\e(t)=e^{2\pi it}\). For \(w\ge2\) let
+\[
+ W=\prod_{\ell\le w}\ell,\quad K_w(s)=\frac{W}{\phi(W)}\ind_{(s,W)=1},
+ \quad S_w(n)=\frac1W\sum_{b\bmod W}K_w(b)K_w(n-b).
+\]
+Products indexed by \(\ell\) are over primes. Thus \(S_w\) is the
+Goldbach product through \(w\). Write \(v(n)=L\ind_{\PP}(n)\),
+\(I=\{1,\ldots,H\}\), \(u(s)=(H/P)\ind_{\PP\cap I}(s)\) and
+\(k_w(s)=K_w(s)\ind_I(s)\). All functions on \(I\) are extended by
+zero. Define the observable local average
+\begin{equation}\label{mw}
+ M_w(N)=\frac1H\sum_s k_w(s)v(N-s)
+       =\frac{W}{\phi(W)}
+          \sum_{\substack{b\bmod W\\(b,W)=(N-b,W)=1}}T_{W,b}(N).
+\end{equation}
+The second equality holds for \(X\) large at fixed \(w\).
+Both \(M_w\) and \(Z\) vanish on odd totals.
+Put \(G=Z/\alpha=H^{-1}\sum_s u(s)v(N-s)\).
+
+For a real finitely supported \(f\), let \(C_f(t)=\sum_s f(s)f(s+t)\).
+The following fourth moment evaluates exactly the arithmetic tail
+needed in all the factorial moments.
+\begin{lemma}\label{fourth}
+For fixed \(w\ge2\),
+\begin{equation}\label{tail}
+ \lim_{H\to\infty} H^{-3}\sum_t C_{u-k_w}(t)^2
+ =\frac23\sum_{q\nmid W}\frac{\mu(q)^2}{\phi(q)^3}.
+\end{equation}
+The right side tends to zero as \(w\to\infty\).
+\end{lemma}
+\begin{proof}
+Use \(\widehat f(\beta)=\sum_s f(s)\e(\beta s)\). Parseval gives the
+integral of \(|\widehat f|^4\). We may first use
+\(\theta(s)=(\log s)\ind_{\PP\cap I}(s)\) in place of \(u\).
+The prime number theorem with its classical error gives
+\(H/P=\log H+O(1)\). Partial summation, or summation over
+\(H2^{-j-1}<s\le H2^{-j}\), gives
+\(\sum|u-\theta|\ll H/\log H\) and
+\(\sum|u-\theta|^2\ll H/\log H\). The integers \(s<\sqrt H\) cost
+\(O(\sqrt H\log^2 H)\) in the latter estimate. Hence
+\(\int|\widehat{u-\theta}|^4\ll H^3/(\log H)^3\). Apply the triangle
+inequality for the fourth norm.
+
+Put \(Q=(\log H)^{24}\) and \(V(\beta)=\sum_{1\le s\le H}\e(s\beta)\).
+Take the disjoint arcs \(|\beta-a/q|\le Q/H\) about reduced fractions
+of denominator \(q\le Q\), on \(\mathbb R/\mathbb Z\).
+On the complement Dirichlet approximation and Vaughan's prime
+exponential-sum estimate \cite[Chapter~3]{vaughan} give
+\[
+ \sup|\widehat\theta|\ll
+ (H/\sqrt Q+H^{4/5})(\log H)^4.
+\]
+Indeed using denominator cutoff \(\lceil H/Q\rceil\), the approximating
+denominator is greater than \(Q\) and at most \(2H/Q\). Thus
+the estimate before substitution is
+\((Hq^{-1/2}+H^{4/5}+(Hq)^{1/2})(\log H)^4\).
+Removing the proper prime powers and 2 costs \(O(\sqrt H\log^2 H)\).
+The finite Fourier expansion of \(K_w\) gives
+\(\sup|\widehat{k_w}|\ll_w H/Q\) on the complement.
+Since \(\int|\widehat{\theta-k_w}|^2\ll_w H\log H\), its contribution
+to the normalized fourth moment tends to zero.
+
+On the arc of \(a/q\), write \(\gamma=\beta-a/q\) and \(b_q=\mu(q)/\phi(q)\).
+By Siegel--Walfisz on the reduced classes and partial summation,
+\(\widehat\theta(\beta)=b_qV(\gamma)+O_A(H/(\log H)^A)\) for each
+fixed \(A\), uniformly on these arcs. In applying the theorem to
+prefixes one may discard \(s\le\sqrt H\). On the rest all moduli are
+at most a fixed power of \(\log s\). The finite Fourier coefficient of
+\(K_w\) at \(a/q\) equals \(b_q\) if \(q\mid W\) and zero otherwise.
+Every other frequency of \(K_w\) is at distance \(\gg1/(Wq)\) from
+\(a/q\), so its contribution is \(O_w(Q)\). The arcs have total length
+\(O(Q^3/H)\), allowing the preceding errors to be discarded in the
+normalized integral. Also
+\[
+ H^{-3}\int_{-Q/H}^{Q/H}|V(\gamma)|^4\,d\gamma\longrightarrow 2/3.
+\]
+Here the full integral is \((2H^3+H)/3\), and the omitted tails are
+\(O(H^3/Q^3)\). There are \(\phi(q)\) reduced fractions of denominator
+\(q\). Finally \(\sum_q\mu(q)^2/\phi(q)^3=\prod_\ell(1+(\ell-1)^{-3})\)
+converges. This proves \eqref{tail}.
+\end{proof}
+
+\section{Distinct shifted primes}
+
+For a tuple \(\mathbf h=(h_1,\ldots,h_j)\) of distinct integers let
+\(\nu_\ell\) be the number of residues it occupies modulo \(\ell\) and put
+\[
+ \Sg_j(\mathbf h)=\prod_\ell
+ (1-\nu_\ell/\ell)(1-1/\ell)^{-j}.
+\]
+Use \(\Sg_{j,y}\) for the product through \(y\). We need uniformity in
+the shifts and control of the dependence on \(j\) for a moment problem.
+
+\begin{lemma}\label{sieve}
+There is an absolute \(C\) with the following property. For each fixed
+\(j\ge1\), on an integer interval of length \(x\) and for distinct shifts
+of diameter at most \(2x\), the number of \(n\) for which all \(n+h_i\)
+are primes \(>x^{1/(32j)}\) is at most
+\[
+ \big((Cj)^j+o_j(1)\big)\Sg_j(\mathbf h)\,x/(\log x)^j
+ \qquad(x\to\infty).
+\]
+The threshold is uniform in the shifts and the position of the interval.
+\end{lemma}
+\begin{proof}
+If the tuple covers all classes at a prime, that prime is at most \(j\),
+and the sifted set is empty. Otherwise apply Selberg's upper sieve
+with \(z=x^{1/(32j)}\) and divisor cutoff \(D=x^{1/8}\).
+For squarefree \(d\) supported on primes through \(z\), the remainder
+from counting the indicated congruence classes is at most
+\(\prod_{\ell\mid d}\nu_\ell\). The Selberg square gives main term
+\(x/G(D)\) and error at most
+\(\sum_{d\le D^2}(3j)^{\omega(d)}\ll_j D^2(\log x)^{O_j(1)}\).
+See \cite[Theorem~21.1]{primes}. Here \(G(D)\) sums the squarefree
+divisor weights \(\prod_{\ell\mid d}\nu_\ell/(\ell-\nu_\ell)\)
+through \(D\). In the full divisor product the probability that
+\(\ell\mid d\) is \(\nu_\ell/\ell\). The mean of \(\log d\) is at most
+\(j\log z+O(j)<\tfrac12\log D\) for large \(x\). Markov's inequality
+therefore retains at least half the full product. We obtain
+\[
+ 1/G(D)\le 2\prod_{\ell\le z}(1-\nu_\ell/\ell).
+\]
+Beyond \(z\), the terms in the logarithm of the normalized product
+are \(O_j(\ell^{-2})\) except at primes dividing the nonzero product
+of differences. The latter primes contribute
+\(O_j(\log(2x)/(z\log z))\), since the product has size
+\(\le(2x)^{\binom j2}\). Mertens' product then bounds the main term
+as asserted, with an absolute \(C\). For each fixed \(j\), the
+admissible \(\Sg_j\) are bounded below by a positive constant depending
+only on \(j\), by the local factors for \(\ell\le 2j\) and the
+convergent generic product at larger primes. This absorbs the sieve
+remainder uniformly.
+\end{proof}
+
+\begin{lemma}\label{euler}
+For fixed \(j,w\), as \(H\to\infty\),
+\begin{equation}\label{gallmean}
+ \frac1{H^j}\sum_{\substack{s_1,\ldots,s_j\in I\\\mathrm{distinct}}}
+     \Sg_j(\mathbf s)\prod_i K_w(s_i)
+ \ \longrightarrow\ \frac1W\sum_{b\bmod W}S_w(b)^j .
+\end{equation}
+For all \(j\ge1\) the \(j\)-th root on the right is
+\(\ll\log(2j)\) with an absolute implied constant, uniformly in \(w\).
+The same bound holds under restriction to even \(b\), with the
+corresponding probability normalization.
+\end{lemma}
+\begin{proof}
+Here are the tail bounds used in \eqref{gallmean} and below. For
+\(d\ne0\) put \(J_B(d)=\prod_{\ell\mid d}(1+B/\ell)\).
+For fixed \(a,B>0\), expansion in divisors gives
+\[
+ T^{-1}\sum_{1\le d\le T}J_B(d)^a
+ \le \prod_\ell\big(1+((1+B/\ell)^a-1)/\ell\big)\ll_{a,B}1 .
+\]
+On distinct tuples \(\Sg_j\) and all of its truncated products are
+bounded by \(O_j(1)\prod_{i<i'}J_{B_j}(s_i-s_{i'})\) for a fixed
+\(B_j\). H\"older's inequality and the last display bound every fixed
+moment over the box. This argument also works with \(s_1=0\) fixed and
+the other coordinates in \([-H,H]\). For \(y>2j\) the log of the
+omitted product has absolute value at most
+\[
+ O_j\left(\sum_{\ell>y}\ell^{-2}
+    +\sum_{i<i'}\sum_{\substack{\ell>y\\\ell\mid s_i-s_{i'}}}
+                         \ell^{-1}\right).
+\]
+The box average of the second sum on distinct tuples is
+\(O_j(\sum_{\ell>y}\ell^{-2})\): a nonzero difference of absolute value
+at most \(2H\) takes any prescribed value in \(O_j(H^{j-1})\)
+tuples, and there are at most \(2\lfloor2H/\ell\rfloor\)
+nonzero multiples of \(\ell\) in that range. Vanishing local factors
+already occur before \(y\) and cause no error. Thus truncation at \(y\)
+changes the mean by \(o_{y\to\infty}(1)\), uniformly in large \(H\),
+by the bounded second moments and convergence in probability.
+The extra factors \(K_w(s_i)\) are bounded at each fixed \(w\).
+
+At fixed \(y\ge w\), put \(D_y=\prod_{\ell\le y}\ell\).
+The truncated product is exactly
+\(D_y^{-1}\sum_{n\bmod D_y}\prod_iK_y(n-s_i)\).
+Averaging the \(s_i\) independently over the finite period, the mean
+of \(K_w(s_i)K_y(n-s_i)\) is \(S_w(n)\) by the Chinese remainder
+theorem. Repeated entries occupy \(O_j(H^{j-1})\) tuples at fixed
+period. This proves \eqref{gallmean}.
+
+For the moment bound, if \(b\) is even the factor at 2 is 2. At odd
+\(\ell\) the local factor equals
+\(\ell/(\ell-1)\) when \(\ell\mid b\), and
+\(1-(\ell-1)^{-2}\) otherwise. The factors through \(2j+2\) have
+pointwise product \(O(\log(2j))\) by Mertens. For \(\ell>2j+2\)
+the mean of the \(j\)-th power of the local factor is
+\(\le 1+O(j/\ell^2)\), since \(\Pr(\ell\mid b)=1/\ell\).
+Independence and multiplication give the asserted bound. The infinite
+product on random even residues converges almost surely since the
+expected sum of the absolute logarithms in its tail tends to zero.
+Bounded higher moments give convergence in every fixed \(L^p\).
+Each odd local factor has mean one, so \(\E\Sg(U)=2\).
+The same truncation proof on integer dyads gives
+\begin{equation}\label{sclose}
+ \lim_{w\to\infty}\limsup_{X\to\infty}\E|\Sg(N)-S_w(N)|^a=0
+ \quad (a\ge1\text{ fixed}).
+\end{equation}
+Indeed the dyad is contained in \([1,2X]\), where the divisor moment
+bound and the bound on the mean tail of the logarithm apply directly.
+\end{proof}
+
+\subsection*{Replacing the small primes in factorial moments}
+
+For \(j\ge1\) and weights \(f_i\) on \(I\), set
+\[
+ B_j(f_1,\ldots,f_j)=\frac1{H^j}\E\!
+ \sum_{\substack{s_1,\ldots,s_j\in I\\\mathrm{distinct}}}
+           \prod_{i=1}^j f_i(s_i)v(N-s_i).
+\]
+All moments here initially use all totals.
+
+\begin{proposition}\label{replace}
+Suppose \(H\to\infty\), \(H\le X^{1-\delta}\) with \(\delta>0\)
+fixed. For each fixed \(j\), replacing any or all slots in
+\(B_j(u,\ldots,u)\) by \(k_w\) costs a quantity whose absolute value has
+limit superior tending to zero as \(w\to\infty\), with \(X\to\infty\)
+first. If also \(L/H\to0\), then, writing
+\((z)_j=z(z-1)\cdots(z-j+1)\),
+\begin{equation}\label{factorial}
+ \lim_{w\to\infty}\limsup_{X\to\infty}
+ \left|\frac{\Ee(Z)_j}{\alpha^j}-\Ee M_w^j\right|=0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+By multilinearity and symmetry it suffices to place \(f=u-k_w\) in the
+first slot. The remaining \(f_i\) are \(u\) or \(k_w\).
+For \(j=1\) the prime number theorem gives the claim, as
+\(H^{-1}\sum f=o_w(1)\) and translating the dyad by at most \(H\)
+costs \(O(HL/X)\). For \(j\ge2\) write \(d_1=0,\ d_i=s_i-s_1\) and
+\[
+ A(\mathbf d)=\sum_s f(s)\prod_{i=2}^j f_i(s+d_i),\qquad
+ B_X(\mathbf d)=\frac1X\sum_{X<n\le2X}\prod_{i=1}^j v(n-d_i).
+\]
+Replacing the translated dyad for \(n=N-s_1\) by the fixed dyad costs
+\(O_w(HL^j/X)=o_w(1)\) after division by \(H^j\), since the
+\(\ell^1\) masses of all the small weights are \(O_w(H)\).
+For distinct \(d_i\), Lemmas~\ref{sieve} and~\ref{euler}'s divisor
+bound give
+\begin{equation}\label{uppersecond}
+ \sum_{\substack{|d_i|\le H,\ i>1\\0,d_2,\ldots,d_j\ {\rm distinct}}}
+                 B_X(\mathbf d)^2\ll_j H^{j-1}.
+\end{equation}
+Indeed the shifted primes all exceed \(X^{1/(32j)}\).
+We may therefore use Cauchy--Schwarz on the distinct differences
+and bound \(A\) in mean square on the whole box.
+
+Expanding the square and summing the independent differences gives the
+exact identity
+\begin{equation}\label{star}
+       \sum_{\mathbf d\in\mathbb Z^{j-1}}A(\mathbf d)^2
+             =\sum_{t\in\mathbb Z} C_f(t)\prod_{i=2}^j C_{f_i}(t).
+\end{equation}
+At \(t=0\) the contribution is \(O_{j,w}((H\log H)^j)\).
+For \(0<|t|<H\) we have
+\[
+  C_u(t)\ll H J_B(t),\qquad
+  C_{k_w}(t)=(H-|t|)S_w(t)+O_w(1)
+             \ll H J_B(t)+O_w(1)
+\]
+with absolute \(B\) and absolute main-term constants. The first
+estimate follows from the two-root upper sieve of Lemma~\ref{sieve}
+on an interval of length \(H\). Pairs with an entry
+\(\le H^{1/64}\) cost \(O(H^{1/64}\log^2 H)\).
+The second follows by periodicity. The coefficient \(S_w(t)\) is the
+same for a difference and a sum since \(K_w\) is even.
+By Cauchy--Schwarz, the divisor moment bound and \eqref{tail},
+\[
+ \limsup_{X\to\infty}H^{-j-1}\sum_{\mathbf d} A(\mathbf d)^2
+ \ll_j \left(\sum_{q\nmid W}\mu(q)^2/\phi(q)^3\right)^{1/2}.
+\]
+The zero-shift contribution tends to zero for every fixed \(j,w\).
+Cauchy--Schwarz with \eqref{uppersecond} proves the replacement claim.
+
+With \(j\) true slots the normalized distinct sum is exactly
+\(\E(Z)_j/\alpha^j\). For \(j\) periodic slots, removing the
+distinctness restriction gives \(\E M_w^j\). If a tuple has \(a<j\)
+distinct entries, the product of its large weights is \(L^{j-a}\)
+times the product at those entries. The small weights are bounded at
+fixed \(w\). By the upper sieve and the bounded mean of \(\Sg_a\),
+the aggregate contribution is
+\(O_{j,w}(\sum_{a<j}(L/H)^{j-a})=o_{j,w}(1)\).
+For large \(X\) all the true and periodic products vanish on odd
+totals, giving \eqref{factorial} after multiplying the averages by two.
+\end{proof}
+
+\begin{lemma}\label{growth}
+Suppose \(L/H\to0\) and the preceding size conditions on \(H\) hold.
+There is an absolute \(C_1\) such that, for all fixed \(j,w\),
+\[
+        \limsup_{X\to\infty}\Ee M_w^j
+                      \le \big(C_1 j\log(2j)\big)^j .
+\]
+For \(P/L\to c\in(0,\infty)\) all fixed moments of \(Z\) are bounded.
+\end{lemma}
+\begin{proof}
+Discard repetitions as above. Apply Lemma~\ref{sieve} on the dyad to
+each distinct tuple, then use \eqref{gallmean}. Conditioning on even
+totals introduces a factor two. Lemma~\ref{euler} proves the first
+claim with an absolute constant. Equation \eqref{factorial}, followed
+by the expansion of powers in falling factorials, proves the second.
+\end{proof}
+
+\section{The count at the critical length}
+
+For a nonnegative random variable \(D\), denote by \(\MP(D)\) the
+distribution with masses \(\E[e^{-D}D^r/r!]\), \(r\ge0\).
+It is obtained by first drawing \(D\) and then a Poisson variable
+of mean \(D\). All laws in this section use even totals. The
+following comparison specifies a mixing variable using only ordinary
+primes and a finite residue calculation. The two limits are ordered.
+
+\begin{theorem}\label{mix}
+Unconditionally, if \(\alpha=P/L\to c\in(0,\infty)\), then
+\begin{equation}\label{tv}
+ \lim_{w\to\infty}\limsup_{X\to\infty}
+ \TV\big(\mathcal L_{\rm e}(Z),\ \MP(\alpha M_w)\big)=0 .
+\end{equation}
+The comparison also holds against the observed local count. For any
+fixed even modulus \(V\), even class \(a\bmod V\), bounded continuous
+\(F:[0,\infty)\to\mathbb R\) and integer \(r\ge0\), put
+\(A=\{N\equiv a\bmod V\}\) and \(\pi_r(x)=e^{-x}x^r/r!\). Then
+\begin{equation}\label{jointtest}
+ \lim_{w\to\infty}\limsup_{X\to\infty}
+ \left|\Ee\!\left[\ind_A F(M_w)
+           \big(\ind_{Z=r}-\pi_r(\alpha M_w)\big)\right]\right|=0 .
+\end{equation}
+Along every sequence of \(X\) one can take a subsequence and
+\(w\to\infty\) sufficiently slowly such that the actual joint law of
+\(Z\), \(M_w\) and the residues of \(N\) converges to that of
+\(Z_*,D,U\). Conditionally on \((D,U)\), \(Z_*\) is Poisson of mean
+\(cD\), where
+\begin{equation}\label{cond}
+           \E[D\mid U]=\Sg(U),\qquad
+           \E D^j\le (C_1j\log(2j))^j\quad (j\ge1).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For an even modulus \(V\), let \(K^{(V)}(s)=
+(V/\phi(V))\ind_{(s,V)=1}\) and let \(S^{(V)}\) be its normalized
+convolution with itself modulo \(V\). It is the Goldbach product at
+the primes dividing \(V\), including 2. If \({\rm rad}(V)\mid W\),
+then for fixed \(w,V\) the prime number theorem in progressions gives
+\begin{equation}\label{proj}
+   \Ee[M_w(N)\mid N\equiv a\bmod V]\longrightarrow S^{(V)}(a).
+\end{equation}
+Indeed the conditional mean of \(v(N-s)\) is
+\(K^{(V)}(a-s)+o_V(1)\), uniformly for \(s\le H\), by moving the
+dyad back at cost \(O_V(HL/X)\). Average \(K_w(s)K^{(V)}(a-s)\)
+over its period \(W\) and use the Chinese remainder theorem.
+In particular \(\Ee M_w\to2\).
+
+For fixed \(j,h\ge0\) the mixed factorial comparison reads
+\begin{equation}\label{mixedfactorial}
+ \lim_{w\to\infty}\limsup_{X\to\infty}
+ \left|\Ee\!\left[\ind_A\left(\alpha^{-j}(Z)_j M_w^h
+                                      -M_w^{j+h}\right)\right]\right|=0 .
+\end{equation}
+In the expansion on the left of the difference the \(j\) true slots
+are already distinct. Each coincidence involving a periodic slot
+costs a factor \(L/H\), times a bounded factor depending on \(w,j,h\).
+To see this, group equal shifts. Each block contains at most one
+true slot, and a product of periodic weights in that block is
+bounded by a constant times a single periodic weight, or by a
+constant in a block with a true slot. The large weight satisfies
+\(v^b=L^{b-1}v\) for every integer \(b\ge1\). The remaining normalized
+distinct sum is bounded by \(\Ee G^j M_w^{b'-j}\) for \(b'\) surviving
+blocks, up to a fixed factor. Its boundedness follows by H\"older
+from Lemma~\ref{growth}. The same reasoning handles repetitions in
+the all-periodic sum.
+
+On distinct slots use the replacement proof of
+Proposition~\ref{replace}, telescoping through the \(j\) true slots.
+To retain \(A\), first split the initial shift \(s\) by \(s\bmod V\).
+Then the sum over \(n=N-s\) has a fixed progression restriction.
+Its large-side second-moment bound \eqref{uppersecond} persists by
+positivity, with a factor depending only on \(V\). The small
+difference weight becomes \(f_b=f\ind_{s\equiv b\bmod V}\).
+Its Fourier transform is an average of \(V\) translates of
+\(\widehat f\) with coefficients of modulus \(1/V\).
+Thus \(\|\widehat f_b\|_4\le\|\widehat f\|_4\), giving the same
+vanishing tail in \eqref{star} for each of the finitely many classes.
+For a single true slot the same conclusion follows directly from the
+prime number theorem for the two fixed progression sums. This proves
+\eqref{mixedfactorial}. The case \(j=0\) is an identity.
+
+For the subsequence assertion choose \(w_i\to\infty\) so that the
+limit superiors in \eqref{mixedfactorial} are less than \(1/i\)
+for the first \(i\) choices of \(j,h,V,a\) in a countable enumeration,
+and \({\rm rad}(V)\mid W_i\) for these moduli. Take \(X_i\) far enough
+along the given sequence also to attain \eqref{proj} to within \(1/i\)
+and the fixed-\(w_i\) moment upper bounds to that accuracy through
+each required finite order. Tightness gives a further common
+subsequence for \(Z,M_{w_i}\) and all the residues of \(N\).
+The latter give the uniform even profinite integer \(U\).
+All fixed mixed moments pass to the limits by the bounds at higher
+orders and H\"older. Thus, writing \(A_U=\{U\equiv a\bmod V\}\),
+\[
+ \E[\ind_{A_U}(Z_*)_jD^h]
+          =c^j\E[\ind_{A_U}D^{j+h}]\qquad(j,h\ge0).
+\]
+For fixed \(j,A_U\) these are two finite measures in the variable
+\(D\) with equal moments in \(h\). Their common \(2n\)-th moment
+to the power \(1/(2n)\) is \(O_{j,c}(n\log(2n))\) by
+Lemma~\ref{growth}, so Carleman's criterion determines the measures
+(the zero measure is immediate). Varying the residue cylinder and
+the Borel set for \(D\) now gives
+\(\E[(Z_*)_j\mid D,U]=(cD)^j\) almost surely for every \(j\).
+These factorial moments determine the Poisson law at every finite
+\(D\), for instance by summing the nonnegative binomial expansion
+of \((1+t)^{Z_*}\) at \(t>0\).
+Finally \eqref{proj} gives \(\E[D\mid U\bmod V]=S^{(V)}(U)\).
+For \(V=i!\) the conditional means tend to \(\E[D\mid U]\), and the
+products tend in \(L^2\) to \(\Sg(U)\) by Lemma~\ref{euler}.
+This proves \eqref{cond}.
+
+If either ordered comparison \eqref{tv} or \eqref{jointtest} failed,
+choose \(w_i\to\infty\) with the corresponding inner limit superior
+bounded away from zero. For each such cutoff there are arbitrarily
+large counterexample \(X_i\), so one may enforce the same moment and
+projection accuracies by passing to successively larger \(w_i,X_i\).
+The joint limit just identified implies \eqref{jointtest} for each
+fixed test, by bounded continuous convergence on each residue class
+and on the discrete count coordinate. Both marginal count distributions
+in \eqref{tv} converge to \(\MP(cD)\), using the functions \(\pi_r\).
+Convergence of all the masses to a probability law on the nonnegative
+integers implies total variation convergence by truncation.
+Both conclusions contradict the choice of counterexamples.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{counts}]
+For any subsequential limit just obtained, the mass at zero equals
+\(\E e^{-cD}\). Conditional Jensen applied to \eqref{cond} proves
+the first bound in \eqref{void}. Conditioning again on \(U\bmod 6\)
+gives the explicit bound since \(S_3(U)\) equals \(3\) with probability
+\(1/3\) and \(3/2\) with probability \(2/3\).
+The notation \(S_3\) here means the two-prime product through the
+cutoff \(w=3\). The density-one Goldbach theorem lets us impose
+\(g(N)<\infty\). For \(r>0\) the limiting mass is
+\(\E[e^{-cD}(cD)^r/r!]\). Every such \(D\) is finite and has mean 2,
+so this mass is positive. If the limit inferior were zero, take a
+sequence on which it tends to zero and apply Theorem~\ref{mix} to
+that sequence. The positive limiting mass gives a contradiction.
+For a fixed even residue class use the joint limit in
+Theorem~\ref{mix}. Its conditional mean of \(D\) is
+\(S^{(V)}(a)>0\), giving the same positivity argument. Conditional
+Jensen inside that class gives its stated void bound.
+\end{proof}
+
+\section{Recovering the distribution of ordinary primes}
+
+The next identity isolates the diagonal contribution from choosing the
+same small prime twice. It also shows which short-interval prime counts
+can be recovered from the Goldbach asymptotic. All norms below use
+all integer endpoints \(N\in(X,2X]\).
+For a reduced frequency \(a/d\) write
+\[
+ H_{a/d}(N)=H^{-1}\sum_{N-H\le n<N}v(n)\e(-an/d),
+ \qquad b_d=\mu(d)/\phi(d).
+\]
+For \(d=1\) use the frequency \(0\) and \(b_1=1\).
+For \(W=\prod_{\ell\le w}\ell\), set
+\[
+ V_w(X)=\sum_{d\mid W}b_d^2
+          \sum_{a\bmod d}^{*}\norm{H_{a/d}-b_d}^2 .
+\]
+Every term is nonnegative and every fixed reduced squarefree frequency
+has a nonzero coefficient in this sum.
+
+\begin{proposition}\label{variance}
+Suppose \(H\to\infty,\ H\le X^{1-\delta}\) for fixed \(\delta>0\)
+and \(\liminf P/L>0\). Unconditionally,
+\begin{equation}\label{varsplit}
+ \lim_{w\to\infty}\limsup_{X\to\infty}
+ \left|\norm{G-\Sg}^2-\alpha^{-1}-V_w(X)\right|=0 .
+\end{equation}
+For each fixed \(w\), \(\norm{M_w-S_w}^2=V_w(X)+o_w(1)\).
+\end{proposition}
+\begin{proof}
+Here \(L/H=O(1/\log H)\to0\). By the prime number theorem on the
+translated dyads, \(\E G=1+o(1)\). The diagonal in \(\E G^2\) is
+exactly \(\E Z/\alpha^2=\alpha^{-1}(1+o(1))\).
+The distinct terms in \(\E G^2\) and \(\E M_w^2\) differ by
+\(o_{w\to\infty}(1)\) in limit superior, by
+Proposition~\ref{replace}. The repeated periodic term is \(o_w(1)\).
+It follows also from Lemma~\ref{growth} that \(\limsup_X\norm G\)
+and \(\sup_w\limsup_X\norm{M_w}\) are finite.
+For every fixed \(w\),
+\begin{equation}\label{perproj}
+ \E[G S_w(N)]\to\frac1W\sum_{a\bmod W}S_w(a)^2,\qquad
+ \E[M_w S_w(N)]\to\frac1W\sum_{a\bmod W}S_w(a)^2 .
+\end{equation}
+For \(G\) this follows as in \eqref{proj}, now using the prime number
+theorem also for the small primes in each class modulo \(W\).
+The finitely many small prime divisors of \(W\) have mass \(O_w(1/P)\).
+The same calculation for \(M_w\) uses only periodicity of the small
+weight. With \eqref{sclose} and Cauchy--Schwarz these facts prove
+\eqref{varsplit} with \(\norm{M_w-S_w}^2\) in place of \(V_w(X)\).
+
+The finite Fourier expansion of \(K_w\) has coefficients \(b_d\) at
+the reduced fractions of denominator \(d\mid W\).
+Its normalized cyclic convolution \(S_w\) has coefficients \(b_d^2\).
+Thus
+\[
+ M_w(N)-S_w(N)=
+  \sum_{d\mid W} b_d\sum_{a\bmod d}^{*}
+       \e(aN/d)\big(H_{a/d}(N)-b_d\big).
+\]
+Average the squared norm also over \(N+t\), \(0\le t<W\). Shifting
+the dyad by \(t\) costs \(O_w(L^2/X)\), since the summands before
+squaring are \(O_w(L)\). In each window replace \(H_{a/d}(N+t)\) by
+\(H_{a/d}(N)\). Their pointwise difference is \(O_w(L/H)=o_w(1)\).
+This replacement is in norm before squaring. The initial squared norm
+is bounded at fixed \(w\), as proved above, so the squared norms differ
+by \(o_w(1)\). The resulting finite sum is diagonal by orthogonality
+in \(t\bmod W\), giving exactly \(V_w(X)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{equiv}]
+For fixed squarefree modulus \(m\), the family of transforms
+\(H_{a/d}\) for \(d\mid m\) is the full discrete Fourier transform of
+the class counts \(T_{m,b}\). For \(X\) large the nonunit classes
+have zero count. The Fourier transform of the vector equal to
+\(1/\phi(m)\) on the units and zero elsewhere has entries \(b_d\) at
+these fractions. Finite Fourier inversion thus identifies \eqref{pnt}
+with \(V_w(X)\to0\) for each fixed \(w\). The \(V_w\) increase with
+\(w\), so \eqref{varsplit} shows that \eqref{pnt} is equivalent to
+\begin{equation}\label{minvar}
+                   \norm{G-\Sg}^2-\alpha^{-1}\longrightarrow0 .
+\end{equation}
+In particular this proves the supercritical equivalence, since \(G\)
+and \(\Sg\) both vanish on odd integers.
+
+At the critical length, if \eqref{pnt} holds, \eqref{mw} gives
+\(M_w(N)-S_w(N)\to0\) in mean square for each fixed \(w\).
+Use \eqref{tv}, then the limiting distribution of the periodic
+\(S_w\) on even residues, and let \(w\to\infty\). This proves
+assertion 2. Taking \(r=0\) gives assertion 3.
+
+Conversely assume assertion 3, and start with any sequence of \(X\).
+On the subsequence in Theorem~\ref{mix}, equality in \eqref{void}
+and strict convexity of \(e^{-cx}\) give \(D=\Sg(U)\) almost surely.
+The bounded higher moments of \(Z\) allow passage of the second
+factorial moment to the limit, so
+\(\Ee(Z)_2/\alpha^2\to\E\Sg(U)^2\) along this subsequence.
+From \eqref{perproj} and \eqref{sclose},
+\(\Ee[G\Sg(N)]\to\E\Sg(U)^2\), and
+\(\Ee\Sg(N)^2\to\E\Sg(U)^2\).
+Since \(\E G\to1\), adding the diagonal in \(\E G^2\) proves
+\eqref{minvar} along the subsequence. Every starting sequence admits
+this extraction, which proves \eqref{minvar} and hence \eqref{pnt}.
+\end{proof}
+
+\section{Consequences for the size of the least prime}
+
+\begin{proof}[Proof of Corollary~\ref{concrete}]
+For the lower bound it is helpful to center the count at its actual
+periodic approximation. The same two-slot replacement gives
+\begin{equation}\label{actual}
+ \lim_{w\to\infty}\limsup_{X\to\infty}
+       \left|\norm{G-M_w}^2-\alpha^{-1}\right|=0
+ \qquad(\liminf P/L>0).
+\end{equation}
+In fact all three distinct-slot terms in the square reduce to
+\(B_2(k_w,k_w)\). The true diagonal is \(\alpha^{-1}(1+o(1))\).
+The mixed and periodic diagonals are \(O_w(L/H)\), since
+\(v^2=Lv\) and \(H^{-1}\sum_su(s)k_w(s)=O_w(1)\).
+
+Suppose \(H\ge X^{1/15+\eps}\). Apply Koukoulopoulos
+\cite[Theorem~1.3]{short} with \(x=2X\), \(h=H\), \(Q=W\) fixed and
+a smaller positive margin in the exponent. The inequality
+\(Q^2\le h/x^{1/15+\eps/2}\) holds for all large \(X\).
+The number of bad pairs of a modulus and an integer start is
+\(O_{A,\eps}(Wx/L^A)\). In particular at modulus \(W\) all reduced
+classes satisfy the lower bound simultaneously for all but \(o_w(X)\)
+starts. Taking start \(N-H-1\) and replacing \(\log p=L+O(1)\)
+by \(L\) gives \(T_{W,b}\ge c'_\eps/\phi(W)\), with a positive constant
+independent of \(w\). By \eqref{mw}, \(M_w\ge c'_\eps S_w(N)\)
+there. On even residues \(S_w(N)\ge2C_2\).
+Now \(\alpha^{-1}\to0\). Chebyshev's inequality in \eqref{actual},
+with \(X\to\infty\) before \(w\to\infty\), proves the lower bound.
+
+For \(H\ge X^{1/6+\eps}\), use \cite[Theorem~1.1 and the paragraph
+following it]{short} with the classical zero-density exponent
+\(12/5+\eps'\), taking \(\eps'\) and the margin in that theorem
+sufficiently small. With \(Q\) fixed it gives, for each fixed reduced
+class, mean absolute error \(O_{A,\eps}(H/L^A)\) for the log-weighted
+count on a dyad of starts. Integer \(H\) makes this count constant
+between successive integer starts. The two dyads based at \(X/2\)
+and \(X\) cover the starts \(N-H-1\). The pointwise log-weighted
+count divided by \(H\) is \(O(L)\). The arbitrary logarithmic saving
+therefore gives mean-square convergence. Replacing the weight by \(L\)
+changes that normalized count by a relative \(O(1/L)\). This proves
+\eqref{pnt}.
+
+Under Dirichlet GRH, the Prachar bound
+\cite[\S2, (2)]{gmp} for the von Mangoldt count in one fixed
+reduced class on \((y,y+H]\) is
+\[
+ \int_x^{2x}\left|\psi(y+H;m,b)-\psi(y;m,b)-H/\phi(m)\right|^2dy
+                  \ll xH\log^2(mx),\qquad 1\le H,m\le x .
+\]
+Use the same dyads. The normalized mean square is \(o(1)\) if
+\(H/L^2\to\infty\). Removing proper prime powers costs \(o(1)\)
+in this norm. There are \(O(\sqrt X\log X)\) such powers in the
+covered range, each of weight \(O(L)\) and present in at most \(H\)
+windows. Their normalized first moment is \(O(X^{-1/2}L^2)\) and
+the normalized count is pointwise \(O(L)\). Replace \(\log p\) by
+\(L\) as above and apply Theorem~\ref{equiv}. Finally
+\(\Sg(N)\ge2C_2\) on even totals, so \eqref{hl} gives the existence
+conclusion.
+\end{proof}
+
+A concrete consequence concerns searching the primes \(3,5,7,\ldots\)
+in order for the first successful summand. On an even total with a
+representation, let \(J(N)\) be the index of the first success in this
+list. Put \(J(N)=g_0(N)=0\) if the total has no representation and
+\(g_0(N)=g(N)\) otherwise. Let
+\(A=\prod_p(1-1/(p(p-1)))\) be Artin's constant.
+
+\begin{corollary}\label{artin}
+Unconditionally,
+\[
+ \liminf_{X\to\infty}\frac{\Ee J(N)}{\log X}\ \ge\ \frac A{C_2},
+ \qquad
+ \liminf_{X\to\infty}\frac{\Ee g_0(N)}{\log X\log\log X}
+                         \ \ge\ \frac A{C_2}.
+\]
+The constant is \(\tfrac12\prod_{p>2}(1+1/(p^2(p-2)))\).
+\end{corollary}
+\begin{proof}
+For fixed \(t>0\), apply Theorem~\ref{counts} first with \(H\) the
+\(\lfloor tL\rfloor\)-th odd prime and then with \(H=\lfloor tL\log L\rfloor\).
+The two probabilities of exceeding \(t\) for the respective normalized
+variables have lower limit at least \(\E e^{-t\Sg(U)}\).
+Fatou's lemma applied to the integrals of their tails gives
+\(\E[1/\Sg(U)]\) as a lower bound in each case. Since \(\Sg(U)\ge2C_2\),
+we can compute this expectation by finite products followed by a limit.
+The reciprocal of the enhancement \((p-1)/(p-2)\) occurs with
+probability \(1/p\). The mean factor is \(1-1/(p(p-1))\).
+The factor at 2 in \(A\) is \(1/2\), giving \(A/C_2\).
+Dividing the two local factors yields the last product.
+\end{proof}
+
+Oliveira e Silva, Herzog and Pardi \cite[Algorithm~1.3 and Table~2]{ohp}
+report an empirical mean final prime index of about \(0.557\log N\)
+in their computation up to \(4\cdot10^{18}\). Their indexing includes
+the prime 2, so their final index for a represented total is \(J(N)+1\).
+In the Table~2 samples near \(1.5\cdot10^{12}\) and \(10^{18}\),
+the mean \(J\) divided by the natural logarithm of the sample's
+representative size is about \(0.520\) and \(0.533\), respectively.
+Both lie below \(A/C_2=0.56646\ldots\). In index units the respective
+deficits are about \(1.30\) and \(1.39\). Corollary~\ref{artin}
+concerns a limit inferior and gives no rate of convergence.
+
+\subsection*{Exceptional sets at polynomial lengths}
+
+For polynomial \(H\), one can retain the exceptional-set saving in the
+short-interval prime input. This also gives a short proof of the
+polynomial lower bound independent of the factorial-moment argument.
+Write \(c_q(n)=\sum_{a\bmod q}^{*}\e(an/q)\) and \(b_q=\mu(q)/\phi(q)\).
+For \(Q\ge1\) put
+\[
+ D_Q(s)=\sum_{q\le Q}b_qc_q(s),\qquad
+ \Sigma_Q(N)=\sum_{q\le Q}b_q^2c_q(N).
+\]
+The cutoff is on the denominator of each frequency.
+
+\begin{proposition}\label{quant}
+Fix \(0<\theta<1\) and \(H=\lfloor X^\theta\rfloor\).
+If \(\theta>1/15\), then unconditionally there is \(c_\theta>0\)
+such that, for each \(A>0\),
+\[
+ \#\{X<N\le2X:2\mid N,\ Z(N)<c_\theta P/L\}
+                      \ll_{\theta,A} X L^{-A}.
+\]
+The constants may be Siegel-ineffective.
+Under Dirichlet GRH, for every \(0<\theta<1\) there are
+\(c_\theta,\delta_\theta>0\) such that the number of even \(N\) in
+the dyad with \(Z(N)<c_\theta P/L\) is \(O_\theta(X^{1-\delta_\theta})\).
+One may take any fixed \(0<c_\theta<2C_2\), allowing the implied
+constant to depend on \(c_\theta\).
+\end{proposition}
+
+\begin{proof}
+Write \(\theta_H(s)=(\log s)\ind_{\PP\cap I}(s)\) and
+\(V(\gamma)=\sum_{s\in I}\e(s\gamma)\).
+For every prescribed \(B>0\), if \(Q=L^{K}\) with
+\(K>4B+20\), then
+\begin{equation}\label{cutoff}
+ \sup_\xi\left|\widehat{\theta_H}(\xi)
+             -\sum_{s\in I}D_Q(s)\e(s\xi)\right|
+                         \ll_{\theta,B,K}H L^{-B}.
+\end{equation}
+To see this, set \(R=Q^4\) and use the disjoint arcs of width \(R/H\)
+about the reduced fractions with denominator \(r\le R\).
+Off the arcs Vaughan's bound in the proof of Lemma~\ref{fourth}
+is \(O((H/\sqrt R+H^{4/5})L^4)\). Each term of the finite
+model is \(O(H/R)\) before multiplication by its coefficient, and
+\(\sum_{q\le Q}\phi(q)|b_q|\le Q\).
+On an arc at \(a/r\), Siegel--Walfisz and partial summation give
+\(b_rV(\xi-a/r)+O_{\theta,B,K}(HL^{-B})\).
+Every other frequency of the model is at distance at least
+\(1/(2RQ)\), and costs \(O(RQ^2)\) in total. For \(r\le Q\)
+the central coefficients agree. For \(Q<r\le R\), use
+\(|b_r|\ll r^{-1/2}\). This proves \eqref{cutoff}.
+
+Two estimates apply to either choice of \(Q\) below. For a sequence
+\(v_0\) supported in \([X,2X]\) with \(|v_0|\ll L\), Parseval on
+\(\mathbb Z\) bounds the normalized mean-square replacement error by
+\begin{equation}\label{shortspectral}
+ \frac1X\sum_N\left|\frac1H\sum_{s\in I}
+            (\theta_H(s)-D_Q(s))v_0(N-s)\right|^2
+ \ll \frac{L^2}{H^2}
+       \sup_\xi|\widehat{\theta_H-D_Q\ind_I}(\xi)|^2.
+\end{equation}
+Also
+\begin{equation}\label{ramsaving}
+                      \E|\Sg(N)-\Sigma_Q(N)|\ll Q^{-1/2}.
+\end{equation}
+Indeed the full absolutely convergent Ramanujan series at each nonzero
+\(N\) has Euler factors \(1+c_p(N)/(p-1)^2\), including the factor
+at 2. Since \(|c_q(N)|\le(q,N)\) for squarefree \(q\), its dyadic
+mean is at most \(2\tau(q)\), by
+\((q,N)=\sum_{d\mid(q,N)}\phi(d)\) and the count of multiples in
+\([1,2X]\). The series
+\(\sum_q q^{1/2}\mu^2(q)\tau(q)/\phi(q)^2\) converges.
+
+For the unconditional assertion use the minorant \(\rho\) in the proof
+of Koukoulopoulos's Theorem~1.3, specifically \cite[\S5, (5.2)]{short}.
+It is bounded, is supported on integers free of prime factors below
+\(x^{1/100}\), and satisfies \(\rho\le\ind_{\mathrm{primes}}\). Take
+\(x=X\), \(h=H\) and \(Q=L^K\), so \(Q^2\le h/x^{1/15+\eps'}\)
+for some fixed \(\eps'>0\). With \(y=N-H-1\), discard \(O(H+1)\)
+endpoints so that \(y\in[X,2X)\) and the full window lies in \([X,2X]\).
+For each fixed \(D>0\), (5.2) and Markov's inequality give, outside
+\(O_{\theta,D}(X/L^D)\) integer endpoints,
+\[
+ \max_{q\le Q}\max_{(r,q)=1}
+ \left|\frac L H\sum_{\substack{N-H\le n<N\\n\equiv r\bmod q}}
+       \rho(n)-\frac{c_1 L}{\phi(q)\log y}\right|\le L^{-D}.
+\]
+Use (5.2) with a sufficiently large exponent depending also on \(K,D\).
+Integer \(H\) makes the sum constant on each unit interval of starts,
+and changing \(\log y\) across it costs \(O(1/X)\) after normalization.
+Here \(c_1=c_1(\theta)>0\). On these windows the nonunit classes carry
+zero weight. Since the sum of \(\e(-an/q)\) over the units is
+\(\mu(q)\) for \((a,q)=1\), it follows that
+\[
+ \frac1H\sum_{s\in I}D_Q(s)L\rho(N-s)
+              =\frac{c_1L}{\log y}\Sigma_Q(N)+O(Q^2L^{-D}).
+\]
+The factor \(Q^2\) bounds the sum of \(\phi(q)|b_q|\) over frequencies
+and residue classes with their multiplicities. Choose \(B,K,D\) in
+that order large enough in terms of \(A\).
+Equations \eqref{cutoff}--\eqref{ramsaving}, Chebyshev and Markov then show
+that the convolution with \(\theta_H\) is at least a fixed positive
+constant outside \(O_{\theta,A}(X/L^A)\) even endpoints, since
+\(\Sg(N)\ge2C_2\) there. The small weight is nonnegative, so replacing
+the signed minorant by the prime indicator only increases the count.
+Dividing by \(L\log H/H\) gives the first assertion by the prime number
+theorem.
+
+For the conditional assertion set
+\(\eta=\min(\theta,1-\theta)/100,\ Q=X^\eta,\ R=Q^4\).
+Under Dirichlet GRH the prime number theorem in a reduced class through
+\(t\le H\) has log-weighted error \(O(\sqrt H\log^2(2HX))\), uniformly
+for \(r\le R\), by the classical explicit formula
+\cite[Chapter~19]{dav}. Summing the classes and using partial summation
+on an arc costs \(O(R^2\sqrt H L^2)\). Primes dividing the modulus
+contribute \(O(\log r)\) before partial summation. The same minor arcs,
+spacing and \(Q<r\le R\) bounds now give a supremum in
+\eqref{shortspectral} of \(O_\theta(H X^{-\eta/3})\).
+Take \(v_0=\Lambda\ind_{[X,2X]}\).
+For each \(q\le Q\) and each reduced class the normalized window count
+of \(\Lambda\) differs from \(1/\phi(q)\) in \(L^2\) norm by
+\(O(L/\sqrt H)\), by \cite[(2)]{gmp} on the starts retained above.
+The nonunit prime powers for any one modulus have total weight
+\(O(L^2)\) throughout \([X,2X]\), since each prime dividing \(q\)
+contributes \(O(L)\).
+Expanding \(D_Q\) as above and applying the triangle inequality in
+\(L^2\) costs \(O(Q^2 L/\sqrt H+Q^2 L^2/H)\).
+The cost in normalized first moment of removing proper prime powers
+from the \emph{actual} large slot is \(O(X^{-1/2}L^2)\),
+by summing over \(s\) first and using \(\sum\theta_H\ll H\).
+Hence \eqref{ramsaving} and the positivity of \(\Sg\) give the result
+with, for instance, \(\delta_\theta=\eta/5\). The discarded boundary
+also satisfies this bound.
+\end{proof}
+
+\paragraph{A weaker zero hypothesis for the power saving.}
+Suppose that \({\rm QRH}(7/8)\) holds: every nontrivial zero of the
+Riemann zeta function and of every primitive Dirichlet \(L\)-function
+has real part at most \(7/8\), including real zeros. Under this
+hypothesis, the power-saving conclusion of Proposition~\ref{quant}
+holds for every fixed \(1/6<\theta<1\). The following details explain
+the role of the zero bound.
+
+Choose \(b>12/5\) so close to \(12/5\) that
+\(u=2-b(1-\theta)>0\). The established hybrid zero-density estimate
+\cite[(1.2) and its following paragraph]{short} counts zeros of
+primitive characters of conductor \(\le Q\) up to height \(T\) by
+\(O_b((Q^2T)^{b(1-\sigma)}\log^{O(1)}(2QT))\) to the right of
+\(\sigma\ge1/2\). Take
+\[
+ \eta=\min(\theta,1-\theta,u)/(10000(1+b)),\qquad
+ Q=X^\eta,\quad R=Q^4,\quad T=X^{1-\theta+12\eta}.
+\]
+At the small scale the explicit formula under the stated hypothesis
+gives prime-counting error \(O(H^{7/8}L^2)\) in each reduced class
+through \(t\le H\), uniformly for moduli at most \(R\).
+For instance truncate at height \(H\) and sum
+\(1/(1+|\Im\rho|)\ll L^2\) per character, using the symmetry of
+the zeros to bound \(|\rho|\) away from zero.
+The arc argument in Proposition~\ref{quant}, with error
+\(O(R^2H^{7/8}L^2)\), gives the same \(HX^{-\eta/3}\) bound.
+
+At the large scale use the truncated explicit formula at the two
+half-integer endpoints \(N-1/2\) and \(N-H-1/2\).
+For a primitive character and its principal term removed, the window
+sum divided by \(H\) differs by \(O(X^{-12\eta}L^2)\) from
+\[
+   -\frac1H\int_{N-H-1/2}^{N-1/2}
+                         \sum_{|\Im\rho|\le T} y^{\rho-1}\,dy .
+\]
+The endpoint remainder \(O((X/T)\log^2(2XQT))\) follows from the
+explicit formula at half integers \cite[Chapter~19]{dav}.
+Changing to an induced character costs \(O(L^2/H)\).
+Cauchy--Schwarz inside each window and its multiplicity at most \(H\)
+on taking the average over integer \(N\) bound the squared norm of
+this integral by
+\[
+ \frac1X\int_{X/2}^{2X}\left|\sum_{|\Im\rho|\le T}y^{\rho-1}\right|^2dy
+ \ll L^2\sum_{|\Im\rho|\le T}X^{-2(1-\Re\rho)} .
+\]
+Indeed each pair of zeros contributes at most
+\(O(X^{\Re\rho+\Re\rho'-2}/(1+|\Im\rho-\Im\rho'|))\).
+The row sums of this last kernel are \(O(L^2)\) by the standard
+unit-interval zero count for one character, and \(2ab\le a^2+b^2\).
+
+For \(\Re\rho<1/2\) the sum on the right is \(O(TL/X)\) per character.
+Partial summation on \(1/2\le\sigma\le7/8\) using the hybrid
+density bound costs at most \(O_b(L^{O(1)} X^{-u/16})\), since
+\(2-b(1-\theta+14\eta)>u/2\) and \(1-\sigma\ge1/8\).
+Consequently the normalized window error in one reduced class is
+\(O_\theta(X^{-5\eta})\) in \(L^2\), by character orthogonality and
+the triangle inequality. The \(O(Q^2)\) cost of the Ramanujan
+expansion still leaves a power saving. Equation~\eqref{ramsaving},
+the proper-power bound and the argument of Proposition~\ref{quant}
+complete the proof. The hypothesis includes the principal primitive
+factor and needs no additional logarithmic gap for real zeros.
+
+\section{A covering prime for a Goldbach pair}
+
+Following Melnyk \cite{mel}, let \(a_*(N)\) be the least odd prime \(a\)
+for which \(N=p+q\) with odd primes \(p,q\), \(a<q\), and
+\(\binom{N-a}{p}\) odd. Give it the value \(+\infty\) if no such
+triple exists. By Lucas's congruence this last condition means that
+adding \(p\) and \(q-a\) in binary involves no carry. Melnyk's
+Theorem A uses the sufficient condition \(q-a\equiv0\bmod M\), where
+\(M>p\) is a power of two. His Question 5 asks in particular for a
+density-one exponent below \(8/33\).
+
+\begin{theorem}\label{cover}
+Unconditionally, for each \(\kappa>1/15\) and every \(A>0\),
+\[
+ \#\{N\le x:2\mid N,\ a_*(N)>N^\kappa\}
+                 \ll_{\kappa,A} x(\log x)^{-A}.
+\]
+The thresholds may be Siegel-ineffective. If \(P/L\to c>0\) is finite,
+then, outside \(o(X)\) even endpoints, \emph{every} representation
+counted by \(Z(N)\) admits a covering prime \(a\le2H\).
+Under Dirichlet GRH, almost every even \(N\) has
+\(a_*(N)\le(\log N)^2\omega(N)\) for every fixed nondecreasing
+function \(\omega(t)\) tending to infinity.
+\end{theorem}
+
+Under Dirichlet GRH, Corollary~\ref{concrete}(2) already combines with
+Melnyk's Corollary~A2 to give \(a_*(N)\le(\log N)^{4+o(1)}\)
+for almost all even \(N\). Indeed one may take
+\(p\le(\log N)^2\log\log N\) and then \(a\le(p\log(2p))^2<q\).
+Theorem~\ref{cover} gives exponent two with the displayed divergent factor.
+
+There is also a shorter proof of the requested strict improvement over
+\(8/33\). By Proposition~\ref{quant} one may take \(p\le N^\theta\)
+for any fixed \(\theta>1/15\), apart from the indicated exceptional
+set. Chang's least-prime theorem \cite[Corollary~11]{chang}, applied
+to the class of \(q\) modulo the least power of two greater than \(p\),
+gives \(a\ll_\epsilon (2p)^{12/5+\epsilon}\). The prime is odd and is
+below \(q\) for suitable \(\theta\) and all large \(N\).
+Melnyk \cite[Remark~6]{mel} already combines his Theorem~A with Chang's
+Corollary~11. Inserting the small summand from Proposition~\ref{quant}
+in his argument gives every exponent \(>4/25\).
+The following argument uses the zero digits of \(p\) as well.
+For earlier uses of Fourier estimates in digit restrictions on primes,
+see Bourgain \cite{bourg} and Maynard \cite{may}. Melnyk
+\cite[\S9(c)]{mel} observes the factorization
+\(\sum_{x\preceq m}\e(x\alpha)=\prod_{j:m_j=1}(1+\e(2^j\alpha))\)
+and suggests the circle method. Here both the binary mask and its
+translate are averaged. The notation \(x\preceq m\) means that each
+one bit of \(x\) is a one bit of \(m\).
+
+\begin{lemma}\label{binary}
+Let \(M=2^k\). Choose odd \(u,r\) independently and uniformly in
+\([0,M)\). With probability \(1-O_A(k^{-A})\), for every fixed \(A>0\),
+there is an odd prime \(a<M\) for which the least nonnegative residue
+of \(r-a\bmod M\) has zeros in all the one positions of \(u\).
+\end{lemma}
+\begin{proof}
+Set \(f(n)=(\log n)\ind_{\PP}(n)\) on \(0\le n<M\), taking it to be
+zero at 0 and 1. Use the normalized cyclic Fourier coefficients
+\(\widehat f(j)=M^{-1}\sum_{n<M} f(n)\e(jn/M)\).
+Average \(f(r-d)\), on the cycle, over the uniform submasks \(d\)
+of the \(k\)-digit complement of \(u\), and call the result \(F_u(r)\).
+All \(d\) are even. The frequencies \(0,M/2\) give exactly
+\(2\widehat f(0)\ind_{2\nmid r}\), with \(\widehat f(0)\to1\).
+Cyclic Parseval and independence of bits \(1,\ldots,k-1\) of \(u\)
+give the squared deviation, averaged over \(u\) odd and all \(r\), as
+\begin{equation}\label{digitenergy}
+ \sum_{j\ne0,M/2}|\widehat f(j)|^2
+  \prod_{h=1}^{k-1}\big(1-\tfrac12\sin^2(\pi 2^h j/M)\big).
+\end{equation}
+Indeed a free bit of \(d\) contributes \((1+\e(2^h j/M))/2\) to its
+transform. Conditioning on \(r\) odd multiplies this deviation by two.
+
+Count transitions between adjacent digits in the full length-\(k\)
+word for \(j\), including leading zeros. Each pair \(01\) or \(10\)
+puts the corresponding fractional part of \(2^hj/M\) in
+\([1/4,3/4]\). At most one such pair is lost by omitting \(h=0\).
+Thus, for words with at least \(B\log k\) transitions the product is
+\(\ll(3/4)^{B\log k}\). Since
+\(\sum_j|\widehat f(j)|^2\ll k\), their contribution is \(O_A(k^{-A})\)
+on choosing \(B=B(A)\) large enough. The other words number at most
+\(2\sum_{l\le B\log k}\binom{k-1}{l}=\exp(O_B((\log k)^2))\).
+
+Put \(D=\exp((\log k)^3)\). Dirichlet approximation gives a reduced
+\(a/b\) within \(2D/(bM)\) of \(j/M\) on the circle with \(b\le M/D\).
+If \(D<b\le M/D\), Vaughan's bound
+\cite[Chapter~3]{vaughan} gives
+\(|\widehat f(j)|\ll k^4(D^{-1/2}+M^{-1/5})\). The usual choice
+of the integer Dirichlet cutoff also gives \(|j/M-a/b|\le b^{-2}\).
+If \(b\le D\) has an odd prime divisor, take
+\(J=\lfloor k-4\log_2 D\rfloor\).
+The fraction is at distance at least \(1/(b2^J)>2D/M\) from any
+boundary of a binary interval of length \(2^{-J}\). Its first \(J\)
+digits therefore agree with those of \(j/M\). Every multiple \(2^ha/b\)
+has distance at least \(1/b\) from an integer, so a run of identical
+digits has length at most \(1+\log_2 b\). There are
+\(\gg k/\log D>B\log k\) transitions for large \(k\), a contradiction.
+
+It remains that \(b\le D\) is a power of two (including 1). The
+classical prime number theorem in progressions with its possible
+exceptional real character \cite[Chapters~19--20]{dav} gives
+\(\sum_{p\le t,\ p\equiv v\bmod b}\log p
+=t/\phi(b)+O(t e^{-c\sqrt{\log t}})\) for every reduced class,
+uniformly for \(\sqrt M\le t\le M\) and \(b\le D\).
+Indeed \(\log D=o(\sqrt{\log M})\), and the only nonprincipal
+primitive real conductors dividing a power of two are \(4\) and \(8\).
+Their fixed real zeros are bounded away from 1. The omitted initial
+segment and the prime 2 cost \(O(\sqrt M\log M)\) per class.
+Partial summation with \(\gamma=j/M-a/b\), summing the classes, yields
+\[
+ \widehat f(j)=\frac{\mu(b)}{\phi(b)M}
+               \sum_{0\le s<M}\e(s\gamma)+O(e^{-c'\sqrt k}).
+\]
+The factors \(b(1+M|\gamma|)\ll D^2\) are absorbed by the error.
+Since \(b\mid M\), the geometric sum vanishes unless \(\gamma=0\)
+on the circle. In that case the coefficient vanishes for \(b\ge4\).
+The two remaining frequencies were already removed. These bounds
+summed over the low-transition words make \eqref{digitenergy}
+\(O_A(k^{-A})\). An empty translate has \(F_u(r)=0\) and hence a
+deviation bounded away from zero on odd \(r\). This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cover}]
+Take the least power of two \(M>H\), so \(H<M\le2H\).
+Let \(Z_{\rm bad}(N)\) count small summands \(p\) for which the pair
+\((u,r)=(p,(N-p)\bmod M)\) is exceptional in Lemma~\ref{binary}.
+For each such pair of residues there are
+\(O_\delta(X/(\phi(M)L))\) possible primes \(q=N-p\) in the dyad
+enlarged by \(H\), by Brun--Titchmarsh since \(M\le2X^{1-\delta}\).
+Even if all exceptional \(u\)'s were prime, the bound
+\(O_B(M^2(\log M)^{-B})\) on the number of pairs gives
+\begin{equation}\label{badprime}
+                  \Ee Z_{\rm bad}\ll_{\delta,A}\alpha(\log H)^{-A}
+                    \qquad(A>0).
+\end{equation}
+For a good pair the odd prime \(a<M\) is smaller than \(q\).
+The low \(k\) bits of \(q-a\) are disjoint from those of \(p\).
+Since \(p<M\), addition is carry-free in every position.
+For polynomial \(H=\lfloor X^\theta\rfloor\) with
+\(1/15<\theta<\min(\kappa,1)\), Proposition~\ref{quant} and
+\eqref{badprime} leave a good pair outside \(O_A(XL^{-A})\) even
+endpoints. Also \(2H\le N^\kappa\) eventually. Summing the dyads above
+\(\sqrt x\) preserves this exceptional bound. Smaller totals cost
+\(O(\sqrt x)\). For bounded \(\alpha\), Markov's inequality in
+\eqref{badprime} excludes even one bad pair outside \(o(X)\)
+endpoints. For the GRH assertion take
+\(H=\lfloor L^2\min(L,\sqrt{\omega(X)})\rfloor\).
+Corollary~\ref{concrete}, \(\Sg(N)\ge2C_2\) on even totals, and
+\eqref{badprime} again leave a good pair almost everywhere.
+\end{proof}
+
+\subsection*{One prescribed vertex}
+
+There is an unconditional positive-density result for the fixed-vertex
+Question 4 of \cite{mel}. The small summand in the following assertion
+can itself be polylogarithmic.
+
+\begin{theorem}\label{fixedvertex}
+Fix an odd prime \(a\) and \(C>24/5\). For some
+\(\gamma_C>0\) a positive lower proportion of even \(N\in(X,2X]\)
+have at least \((\log X)^{\gamma_C}\) distinct Goldbach
+representations \(N=p+q\) with
+\[
+           p\le(\log X)^C,\qquad q>a,\qquad \binom{N-a}{p}
+                     \ \text{odd}.
+\]
+This is unconditional. In particular \(a_*(N)=3\) on a set of positive
+lower density. Question 4 asks whether the density for \(a=3\) is one.
+\end{theorem}
+\begin{proof}
+Choose real \(D>2\), \(K>12/5\) with \(DK<C\).
+Take powers of two \(B=2^l\asymp L^D\) and \(M\asymp B^K\) with
+\(B\mid M\). Use complete blocks \(N=a+Mt+Bv+s\) contained in the
+dyad, with \(0\le v<M/B\) and \(s\) odd, \(0<s<B\).
+The discarded endpoints have total length \(O(M)\).
+Under the uniform choice on these blocks, \(t,v,s\) are independent
+with their uniform interval laws. For a given \(s\), let
+\(\mathcal D_s\) consist of its even binary submasks, and let
+\(J_s=|\mathcal D_s|=2^{\mathrm{popcount}(s)-1}\), where popcount
+counts one digits. For \(d\in\mathcal D_s\) consider
+\begin{equation}\label{twoblocks}
+           p=Bv+s-d,\qquad q=Mt+a+d .
+\end{equation}
+The bits of \(p\) and \(q-a=Mt+d\) are disjoint: the bits of \(d\)
+were removed from \(s\), the middle bits belong only to \(Bv\), and
+the high bits only to \(Mt\). Thus each prime pair is covered by \(a\).
+Different \(d\)'s give different small summands \(p<M\).
+
+Uniformly in \(s,d\), the chance over \(v\) of a prime
+\(Bv+s-d\) is \(\gg_K1/\log M\). Indeed \(s-d\) is an odd
+class modulo \(B\). The asymptotic (8.4)--(8.5) displayed in the
+proof of Chang's Corollary~11 \cite{chang} gives
+\(\psi(M;B,s-d)=(1+o(1))M/\phi(B)\) for \(M\asymp B^K\) and
+\(K>12/5\). The exceptional term there has coefficient zero for
+large powers \(B\) of two. The real nonprincipal primitive conductors
+dividing \(B\) are 4 and 8, and their fixed \(L\)-functions have no
+real zero in the shrinking region of Chang's Theorem~10. The constraint
+\(C>24/5=2(12/5)\) combines this progression exponent with \(D>2\).
+A larger required value of \(K\) raises the resulting threshold for \(C\). The proper powers contribute
+\(O(\sqrt M\log^2 M)=o(M/\phi(B))\).
+Over \(t\) the chance of a prime \(Mt+a+d\) is \(\gg1/L\):
+the modulus \(M\) is a fixed power of \(L\) in size, the class is odd,
+and Siegel--Walfisz on the dyad applies, with the \(O(M)\) boundary
+absorbed. Let \(Y\) count the prime pairs in \eqref{twoblocks}.
+Independence gives
+\(\E[Y\mid s]\gg_K J_s/(L\log M)\).
+
+For distinct \(d,e\in\mathcal D_s\) the two-prime upper sieve in
+each of the independent variables \(v,t\) gives a joint bound
+\[
+ \Pr(\text{both \(d,e\) succeed}\mid s)
+ \ll_K (L\log M)^{-2}
+          \prod_{\substack{\ell\mid d-e\\\ell>2}}(1+C_0/\ell)
+\]
+with absolute \(C_0\).
+In each variable the two forms have no root at 2 and one or two
+roots at odd \(\ell\) according as \(\ell\mid d-e\) or not.
+The proof of Lemma~\ref{sieve} therefore applies on intervals of
+lengths \(M/B\) and \(\asymp X/M\), whose logarithms are
+\(\asymp_K\log M\) and \(\asymp L\), respectively.
+Here \(|d-e|<B<M/B\).
+In the \(v\) variable prime values below \((M/B)^{1/64}\) cost at
+most \(O((M/B)^{1/64}+1)\) starting indices. For the diagonal use
+the one-form sieve in each variable, giving \(O_K(1/(L\log M))\).
+
+It remains to control the local factors after dividing by \(J_s^2\).
+Take random odd \(s<B\) and, conditionally on \(s\), choose \(d,e\)
+independently uniformly from \(\mathcal D_s\).
+For odd \(1<h\le B\), put \(j=\lfloor\log_2 h\rfloor\).
+Condition on \(s,e\) and the bits of \(d\) at positions \(\ge j\).
+The possible lower parts of \(d\) lie in \([0,2^j)\) and are distinct
+modulo \(h\). Thus the conditional probability of \(h\mid d-e\)
+is at most \(2^{-b}\), where \(b\) counts the ones of \(s\) at
+positions \(1,\ldots,j-1\). Averaging gives at most
+\((3/4)^{j-1}\ll h^{-\delta_0}\), with
+\(\delta_0=\log(4/3)/\log 2>0\).
+When \(d\ne e\) all divisors in the product are at most \(B\).
+Divisor expansion and the convergent product
+\(\prod_{\ell>2}(1+C_0/\ell^{1+\delta_0})\) now bound the
+average of that product, with \(d=e\) omitted, by a constant.
+
+Choose \(\xi>0\) so small that \(D(1/2-\xi)>1\).
+For all but \(o(1)\) of the odd \(s\) one has
+\(J_s\ge B^{1/2-\xi}\), by the variance of a sum of independent
+fair bits. By Markov's inequality a fixed positive fraction of
+these \(s\) also have bounded conditional mean of the divisor
+product on distinct \(d,e\).
+For each of them \(\E[Y^2\mid s]\ll_K(J_s/(L\log M))^2\), with
+the diagonal absorbed. Cauchy--Schwarz gives a positive conditional
+probability of \(Y\ge\tfrac12\E[Y\mid s]\).
+Taking any \(0<\gamma_C<D(1/2-\xi)-1\) proves the theorem.
+\end{proof}
+
+\section{A covering prime on each even row}
+
+Write \(p\preceq s\) if every binary one of \(p\) is a one of \(s\).
+Bourgain's low-degree Walsh estimate for primes gives an exceptional
+set of integers \(p\) on each individual row. Here the vertex is
+allowed to range up to the complementary summand.
+
+\begin{theorem}\label{eachrow}
+Fix \(0<\sigma<1/21\). Unconditionally there are constants
+\(c_\sigma,c>0\) such that, on every sufficiently large even row \(N\),
+all but \(O_\sigma(N\exp(-c_\sigma(\log N)^\sigma))\) odd integers
+\(3\le p<N\) admit at least \(\exp(c(\log N)^{(1+\sigma)/2})\) different odd
+primes \(a<N-p\) with \(p\preceq N-a\). Consequently every sufficiently
+large even \(N\) has \(\gg N/(\log N)^2\) covered Chen representations:
+\(N=p+q\), \(q\) an odd prime, \(p\ge3\) an odd integer with at most two
+prime factors counted with multiplicity, and \(\binom{N-a}{p}\) odd
+for some odd prime \(a<q\). The Chen threshold may be Siegel-ineffective.
+\end{theorem}
+This proves the asymptotic case of Melnyk's Question~6.
+Melnyk asks for every even \(N\ge10\). Bourgain states his Walsh
+bound for sufficiently many bits without a numerical cutoff.
+The Walsh threshold is effective in principle. The bad-character
+term in \cite[\S2, (2.10)--(2.13), (2.28)--(2.32)]{monotone}
+includes a possible exceptional real character and is bounded by
+Walsh cancellation and a zero-density estimate.
+Together with the Chen threshold, this leaves a gap between the
+asymptotic theorem and Melnyk's finite verification.
+For his Question~7, on any sequence of rows carrying
+\(\gg N/(\log N)^B\) ordered Goldbach pairs for some fixed \(B\),
+the fraction having a covering prime tends to one, even with the
+stated multiplicity. Any fixed lower cutoff on \(q\) removes at most
+a fixed number of pairs. The classical almost-all Goldbach asymptotic
+\cite[Chapter~3]{vaughan} gives such rows at density one.
+
+\begin{proof}
+Take the least \(M=2^k>N\), so \(N<M\le2N\). Identify residues modulo
+\(M\) with their \(k\) binary digits. Write \(\lambda\) for uniform
+probability on this cube and \(P_{\le d}\) for orthogonal projection
+onto Walsh characters \(\chi_E(x)=\prod_{j\in E}(1-2x_j)\) of degree
+\(|E|\le d\). Define \(h(x)=(\log x)\ind_{\PP}(x)-2\ind_{2\nmid x}\)
+on \([0,M)\), with prime weight zero at 0 and 1.
+For \(d_0<k^{4/7}(\log k)^{-2}\) and \(k\) sufficiently large,
+Bourgain's Proposition~2, (2.4) \cite[p.~3 of the arXiv version]{monotone},
+states
+\[
+ \sum_{\substack{|E|\le d_0\\ E\ne\varnothing,\{0\}}}
+           |\widehat\Lambda(E)|^2 < \exp(-k^{3/7}).
+\]
+It follows that
+\begin{equation}\label{walshinput}
+              \|P_{\le d_0}h\|_{L^2(\lambda)}\ll \exp(-c_0 k^{1/3})
+\end{equation}
+for an absolute \(c_0>0\). Indeed the prime number theorem with its
+classical error treats the constant and parity coefficients of \(h\):
+the log-weighted odd primes have mean \(1+O(\exp(-c\sqrt{k}))\),
+and the parity coefficient is its negative before centering. The \(L^2\) cost of removing proper prime
+powers and 2 is \(O(k^2 M^{-1/4})\).
+
+We first transfer \eqref{walshinput} uniformly to
+\(h_N(s)=h((N-s)\bmod M)\). Put
+\(d=\lceil k^{(1+\sigma)/2}\rceil\) and \(m=\lceil k^\sigma\rceil\).
+The reflection \(T(s)=(N-s)\bmod M\) is the binary addition of the
+fixed number \(N+1\) to the bitwise complement of \(s\), modulo \(M\).
+For each output bit evaluate its incoming carry using only the preceding
+\(m\) bits, starting with carry zero. When fewer bits precede it,
+compute the carry exactly. This map \(T_m\) disagrees with \(T\)
+on a set of measure at most \(k2^{-m}\): a disagreement requires all
+\(m\) pairs of input bits to propagate the incoming carry. For uniform
+input each such string has probability \(2^{-m}\).
+The \(j\)-th output bit of \(T_m\) is the input bit \(s_j\) plus a
+function of lower bits and a constant, modulo 2. Hence \(T_m\) is a
+bijection by successive recovery of the input bits.
+
+For a Walsh polynomial \(g\) of degree \(\le d\) and unit \(L^2\) norm,
+\(g\circ T_m\) has unit norm and degree at most \(d(m+1)\), since one
+output bit depends on at most \(m+1\) input bits. By involutivity of
+\(T\), Cauchy--Schwarz on the disagreement set and the two bijections,
+\[
+ |\langle h_N,g\rangle|
+ \le \|P_{\le d(m+1)}h\|_2+2\|h\|_\infty(k2^{-m})^{1/2}.
+\]
+Since \(1/2+3\sigma/2<4/7\), we have
+\(d(m+1)<k^{4/7}(\log k)^{-2}\) eventually. Taking the supremum
+and using \(\|h\|_\infty\ll k\) gives
+\(\|P_{\le d}h_N\|_2\le\exp(-k^\sigma/5)\) for large \(k\).
+Here \((\log 2)/2>1/5\) in the carry bound and \(\sigma<1/3\)
+in \eqref{walshinput}.
+
+Let \(b=\lceil k^\sigma\rceil\), for \(k\) sufficiently large.
+Call the top \(b\) bits and bit zero inactive, and let \(I\) be the
+set of remaining, active positions. Draw \(S\) uniformly from the whole
+cube. Copy its inactive bits unchanged to \(P\), so they remain independent
+fair bits. At each active position copy a zero, and independently retain
+a one in \(P\) with probability \(1-t\), where
+\(t=\eta k^{-(1-\sigma)/2}\) and \(\eta=1/100\).
+Then \(P\preceq S\). In the law \(\nu\) of \(P\) the active bits
+are independent with one probability \((1-t)/2\). Write
+\(Kf(P)=\E[f(S)\mid P]\). For a single active position the conditional
+mean of its uniform centered sign is its centered, unit-variance
+sign under \(\nu\), multiplied by
+\(\rho=\sqrt{(1-t)/(1+t)}\). This follows either from the two possible
+outputs or from the covariance \((1-t)/4\) of the two bits.
+Independence and orthogonality of products of the centered signs give
+\[
+ \|Kh_N\|_{L^2(\nu)}^2
+   =\sum_E \rho^{2|E\cap I|}\,|\widehat h_N(E)|^2
+   \le\|P_{\le d}h_N\|_2^2+
+           \rho^{2(d-b-1)}\|h_N\|_2^2 .
+\]
+Since \(d-b-1\ge d/2\) eventually and \(\log\rho^2\le-2t\),
+the last term is \(O(k^2\exp(-\eta k^\sigma))\).
+Thus \(\|Kh_N\|_{L^2(\nu)}^2\le\exp(-\eta k^\sigma/2)\)
+for large \(k\). The uniform law on lower words satisfies
+\[
+ \E_\nu[(d\lambda/d\nu)^2]=(1-t^2)^{-|I|}
+                        \le\exp(2\eta^2 k^\sigma).
+\]
+Cauchy--Schwarz consequently bounds the uniform probability of
+\(|Kh_N|\ge1\) by \(\exp(- (\eta/4-\eta^2)k^\sigma)\),
+with positive exponent coefficient.
+
+For all but \(O_\sigma(M\exp(-c_\sigma k^\sigma))\) odd words \(p\), the conditional mean at
+\(P=p\) of the log-prime weight of \((N-S)\bmod M\) exceeds one.
+Indeed parity is fixed, \(N\) is even, and the centered conditional
+mean just estimated is \(Kh_N(p)\). For an absolute \(c_1>0\), apart from \(O(Me^{-c_1 k})\)
+words, at least \(k/4\) active bits of \(p\) are zero, by the binomial
+tail under the uniform law. At each such zero bit the probability
+that \(S\) is also zero is \(1/(1+t)\), independently conditional on
+\(P=p\). The contribution of \(S=p\) to the prime mean is therefore
+\(O(k(1+t)^{-k/4})=o(1)\).
+In fact every conditional atom has probability at most
+\((1+t)^{-k/4}\), since changing a zero has probability \(t/(1+t)\).
+Each strict superword contributes at most \(O(k(1+t)^{-k/4})\) to
+the mean, so at least \(\exp(c k^{(1+\sigma)/2})\) of them have a prime
+\((N-s)\bmod M\), for some absolute \(c>0\).
+The frozen top bits give \(0<s-p<M/2^b\). Discarding the at most
+\(M/2^b+1\) values with \(0<N-p\le M/2^b\) ensures \(s<N\).
+Thus \(a=N-s\) is an actual odd prime strictly below \(N-p\).
+
+Finally Chen's quantitative theorem \cite{chenoriginal}, in the form of
+Halberstam \cite[pp.~281--283, $a=-1$, $h=x=N$]{chenrow},
+gives \(\gg N/(\log N)^2\) distinct \(p=N-q\) with \(q\) prime
+and \(p\) a product of at most two primes counted with multiplicity.
+Exceptional endpoints and parity cost \(O(1)\).
+The stretched exponential saves more than any fixed power of
+\(\log N\). Apply the first assertion and use Lucas' criterion.
+\end{proof}
+
+\paragraph{A vertex bound on a row with many small summands.}
+The cyclic estimate before the last boundary deletion is uniform in
+\emph{every} even shift \(b_0\bmod M\). In particular take \(M\) as
+the least power of two above \(H\), \(b_0=N\bmod M\), and suppose
+\(2H<N-H\). Except for \(O_\sigma(H\exp(-c_\sigma(\log H)^\sigma))\)
+odd \(p\le H\), there are at least \(\exp(c(\log H)^{(1+\sigma)/2})\) distinct
+odd primes \(a<M\) with \(p\preceq s\), where
+\(s=(b_0-a)\bmod M\) denotes the least nonnegative residue.
+Indeed the proof of Theorem~\ref{eachrow} establishes precisely the
+cyclic estimate, with \(b_0\) in place of \(N\), before requiring
+\(s<N\). Now \(q=N-p>a\), and the low bits of \(q-a\) represent
+\(s-p\), disjoint from \(p\). The high bits do not meet \(p<M\).
+Thus on any individual row the same absolute error bounds the number
+of small Goldbach summands lacking that many vertices \(a\le2H\).
+
+At \(H=\lfloor X^\theta\rfloor\), \(0<\theta<1\), this error is
+\(o(P/\log X)\), where \(P=\#\{p\in\PP:p\le H\}\) as in
+Section~1. Proposition~\ref{quant} therefore gives the
+power-saving exceptional bound for \(a_*(N)\le N^\kappa\) under
+Dirichlet GRH for every fixed \(\kappa>0\), and under the stated
+\({\rm QRH}(7/8)\) for every fixed \(\kappa>1/6\). In each case choose
+an admissible \(\theta<\min(\kappa,1)\).
+The unconditional version for \(\kappa>1/15\) recovers the logarithmic
+exceptional bound of Theorem~\ref{cover}. The averaged classical
+argument of Lemma~\ref{binary} also applies at the critical length,
+where the rowwise absolute error alone would be too large.
+
+\begin{thebibliography}{99}\small
+\bibitem{prachar} K. Prachar, \emph{\"Uber Zahlen, die sich als Summe
+einer Primzahl und einer \textquotedblleft kleinen\textquotedblright\
+Potenz darstellen lassen. II}, Monatsh. Math. \textbf{69} (1965), 62--68,
+\href{https://doi.org/10.1007/BF01313444}{doi:10.1007/BF01313444}.
+\bibitem{wz} D. Wolke and T. Zhan, \emph{Some remarks on the binary
+Goldbach problem}, Arch. Math. \textbf{61} (1993), 241--249,
+\href{https://doi.org/10.1007/BF01198720}{doi:10.1007/BF01198720}.
+\bibitem{duf} G. Dufner, \emph{Bin\"ares Goldbachproblem mit
+Einschr\"ankung an die Summanden}, Period. Math. Hungar. \textbf{30}
+(1995), 105--134, \href{https://doi.org/10.1007/BF01876626}{doi:10.1007/BF01876626}.
+\bibitem{dw} G. Dufner and D. Wolke, \emph{Einige Bemerkungen zum
+Goldbach'schen Problem}, Monatsh. Math. \textbf{118} (1994), 75--82,
+\href{https://doi.org/10.1007/BF01305775}{doi:10.1007/BF01305775}.
+\bibitem{gran} A. Granville, J. van de Lune and H. J. J. te Riele,
+\emph{Checking the Goldbach conjecture on a vector computer}, in
+\emph{Number Theory and Applications}, ed. R. A. Mollin, Kluwer, 1989,
+423--433, \href{https://ir.cwi.nl/pub/1570/1570D.pdf}{authors' paper}.
+\bibitem{ohp} T. Oliveira e Silva, S. Herzog and S. Pardi,
+\emph{Empirical verification of the even Goldbach conjecture and
+computation of prime gaps up to \(4\cdot10^{18}\)}, Math. Comp.
+\textbf{83} (2014), 2033--2060,
+\href{https://doi.org/10.1090/S0025-5718-2013-02787-1}{doi:10.1090/S0025-5718-2013-02787-1}.
+\bibitem{gallagher} P. X. Gallagher, \emph{On the distribution
+of primes in short intervals}, Mathematika \textbf{23} (1976), 4--9,
+\href{https://doi.org/10.1112/S0025579300016442}{doi:10.1112/S0025579300016442}.
+Corrigendum, ibid. \textbf{28} (1981), 86.
+\bibitem{kow} E. Kowalski, \emph{Averages of Euler products, distribution
+of singular series and the ubiquity of Poisson distribution}, Acta Arith.
+\textbf{148} (2011), 153--187, \href{https://doi.org/10.4064/aa148-2-4}{doi:10.4064/aa148-2-4}.
+\bibitem{vaughan} R. C. Vaughan, \emph{The Hardy--Littlewood Method},
+2nd ed., Cambridge Tracts in Mathematics 125, Cambridge, 1997,
+\href{https://doi.org/10.1017/CBO9780511470929}{doi:10.1017/CBO9780511470929}.
+\bibitem{primes} D. Koukoulopoulos, \emph{The Distribution of Prime
+Numbers}, Graduate Studies in Mathematics 203, American Mathematical Society,
+2019, \href{https://dms.umontreal.ca/~koukoulo/documents/publications/primes.pdf}{author's edition}.
+\bibitem{short} D. Koukoulopoulos, \emph{Primes in short arithmetic
+progressions}, Int. J. Number Theory \textbf{11} (2015), 1499--1521,
+\href{https://doi.org/10.1142/S1793042115400035}{doi:10.1142/S1793042115400035}.
+\bibitem{gmp} L. Greni\'e, G. Molteni and A. Perelli, \emph{Primes
+and prime ideals in short intervals}, Mathematika \textbf{63} (2017),
+364--371, \href{https://doi.org/10.1112/S0025579316000310}{doi:10.1112/S0025579316000310}.
+\bibitem{jb} Z. Juh\'asz and M. Bartalos, \emph{Predicting the size
+ranking of minimal primes in the generalised Goldbach partitions},
+2025, \href{https://arxiv.org/abs/2510.21870}{arXiv:2510.21870}.
+\bibitem{mrt} K. Matom\"aki, M. Radziwi\l{}\l{} and T. Tao,
+\emph{Correlations of the von Mangoldt and higher divisor functions I.
+Long shift ranges}, Proc. Lond. Math. Soc. (3) \textbf{118} (2019),
+284--350, \href{https://doi.org/10.1112/plms.12181}{doi:10.1112/plms.12181}.
+\bibitem{mel} M. Melnyk, \emph{Goldbach partitions and the Sierpi\'nski
+triangle}, preprint dated 28 November 2026, version 1,
+\href{https://doi.org/10.5281/zenodo.24638381}{doi:10.5281/zenodo.24638381}.
+\bibitem{chang} M.-C. Chang, \emph{Short character sums for composite
+moduli}, J. Anal. Math. \textbf{123} (2014), 1--33,
+\href{https://doi.org/10.1007/s11854-014-0012-y}{doi:10.1007/s11854-014-0012-y}.
+Equation numbering of \href{https://arxiv.org/abs/1201.0299v2}{arXiv:1201.0299v2}.
+\bibitem{bourg} J. Bourgain, \emph{Prescribing the binary digits of primes,
+II}, Israel J. Math. \textbf{206} (2015), 165--182,
+\href{https://doi.org/10.1007/s11856-014-1129-5}{doi:10.1007/s11856-014-1129-5}.
+\bibitem{may} J. Maynard, \emph{Primes with restricted digits},
+Invent. Math. \textbf{217} (2019), 127--218,
+\href{https://doi.org/10.1007/s00222-019-00865-6}{doi:10.1007/s00222-019-00865-6}.
+\bibitem{monotone} J. Bourgain, \emph{Monotone Boolean functions capture
+their primes}, J. Anal. Math. \textbf{124} (2014), 297--307,
+\href{https://doi.org/10.1007/s11854-014-0033-6}{doi:10.1007/s11854-014-0033-6}.
+See also \href{https://arxiv.org/abs/1211.6760v1}{arXiv:1211.6760v1},
+\S2, p.~3, whose equation numbering is used here.
+\bibitem{chenoriginal} J.-R. Chen, \emph{On the representation of a larger
+even integer as the sum of a prime and the product of at most two primes},
+Sci. Sinica \textbf{16} (1973), 157--176.
+\bibitem{chenrow} H. Halberstam, \emph{A proof of Chen's theorem},
+Ast\'erisque \textbf{24--25} (1975), 281--293,
+\href{https://www.numdam.org/item/AST_1975__24-25__281_0/}{Numdam}.
+\bibitem{dav} H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed.,
+revised by H. L. Montgomery, Graduate Texts in Mathematics 74, Springer,
+2000, \href{https://link.springer.com/book/9780387950976}{ISBN 978-0-387-95097-6}.
+\bibitem{alp} L. Alp\"oge, announcement concerning the Riemann hypothesis
+and the generalised Riemann hypothesis, November 2026,
+\href{https://alpo.ge/remark.pdf}{author's note}.
+\bibitem{lin} K. Lin, \emph{Asymmetric binary Goldbach with a
+logarithmically small prime}, preprint, 29 November 2026,
+\href{https://doi.org/10.5281/zenodo.24652278}{doi:10.5281/zenodo.24652278}.
+\bibitem{shi} W. Shi, \emph{A matrix-theoretic exact formula for counting
+primes in intervals between consecutive odd squares},
+\href{https://arxiv.org/abs/2605.21529v6}{arXiv:2605.21529v6}, 2026.
+The title printed on the v6 PDF is \emph{Matrix B: exact prime counting,
+algebraic row correspondences, and semiprime distributions}.
+\bibitem{shaik} I. A. Shaik, \emph{Goldbach representations with a summand
+at most \(X^{0.37+\eps}\) for almost all even integers in
+\((X,X+X^{3/4}]\)}, preprint, version 1.1, 2 December 2026,
+\href{https://doi.org/10.5281/zenodo.24746794}{doi:10.5281/zenodo.24746794}.
+Version 1.0, 30 November 2026,
+\href{https://doi.org/10.5281/zenodo.24682554}{doi:10.5281/zenodo.24682554}.
+\bibitem{kc} C. Karalis and R. Cleveland, \emph{Two-sided deviations in
+Goldbach's formula on arithmetic progressions under GRH}, preprint,
+version 5, 7 December 2026,
+\href{https://doi.org/10.5281/zenodo.24943007}{doi:10.5281/zenodo.24943007}.
+Propositions 3T to 3W were added in version 4, 7 December 2026,
+\href{https://doi.org/10.5281/zenodo.24920917}{doi:10.5281/zenodo.24920917},
+and Propositions 3X and 3Y in version 5.
+\end{thebibliography}
+\end{document}

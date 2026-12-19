@@ -1,0 +1,179 @@
+/* Exact convolution of nonnegative cell bounds at mesh 1/n.
+ * Each prime uses an in-place NTT in Montgomery representation.
+ * The forward and inverse transforms use matching bit-reversed orders.
+ * All plans are private to a single verifier process. */
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+#include <limits.h>
+
+typedef unsigned __int128 uint128;
+typedef struct {
+    uint32_t prime;
+    uint32_t neg_inverse;
+    uint32_t r_squared;
+    int size;
+    uint32_t *forward;
+    uint32_t *inverse;
+} TransformPlan;
+
+static TransformPlan plans[] = {
+    {.prime = 998244353}, {.prime = 1004535809}, {.prime = 469762049}
+};
+
+static uint32_t mod_power(uint32_t x, uint32_t exponent, uint32_t prime) {
+    uint64_t result = 1, base = x;
+    while (exponent) {
+        if (exponent & 1) result = result * base % prime;
+        base = base * base % prime;
+        exponent >>= 1;
+    }
+    return (uint32_t)result;
+}
+
+static inline uint32_t multiply(uint32_t a, uint32_t b, uint32_t p, uint32_t inv) {
+    uint64_t value = (uint64_t)a * b;
+    uint32_t low = (uint32_t)value * inv;
+    uint32_t reduced = (uint32_t)((value + (uint64_t)low*p) >> 32);
+    return reduced >= p ? reduced-p : reduced;
+}
+
+static int prepare(TransformPlan *plan, int size) {
+    if (size <= plan->size) return 1;
+    uint32_t p = plan->prime, inv = 1;
+    for (int i = 0; i < 5; ++i) inv *= 2u - p*inv;
+    inv = 0u-inv;
+    uint32_t r = (uint32_t)((UINT64_C(1)<<32) % p);
+    uint32_t r2 = (uint32_t)((uint64_t)r*r % p);
+    uint32_t *forward = malloc((size_t)size*sizeof(*forward));
+    uint32_t *inverse = malloc((size_t)size*sizeof(*inverse));
+    if (!forward || !inverse) {
+        free(forward);
+        free(inverse);
+        return 0;
+    }
+    for (int half = 1; half < size; half *= 2) {
+        uint32_t g = mod_power(3, (p-1)/(2*(uint32_t)half), p);
+        uint32_t gi = mod_power(g, p-2, p);
+        uint32_t step = multiply(g, r2, p, inv);
+        uint32_t step_inverse = multiply(gi, r2, p, inv);
+        forward[half] = inverse[half] = r;
+        for (int j = 1; j < half; ++j) {
+            forward[half+j] = multiply(forward[half+j-1], step, p, inv);
+            inverse[half+j] = multiply(inverse[half+j-1], step_inverse, p, inv);
+        }
+    }
+    free(plan->forward);
+    free(plan->inverse);
+    plan->forward = forward;
+    plan->inverse = inverse;
+    plan->size = size;
+    plan->neg_inverse = inv;
+    plan->r_squared = r2;
+    return 1;
+}
+
+static void forward(uint32_t *a, int size, const TransformPlan *plan) {
+    uint32_t p = plan->prime, inv = plan->neg_inverse;
+    for (int half = size/2; half; half /= 2) {
+        for (int start = 0; start < size; start += 2*half) {
+            for (int j = 0; j < half; ++j) {
+                uint32_t u = a[start+j], v = a[start+half+j];
+                uint32_t sum = u+v, diff = u+p-v;
+                a[start+j] = sum >= p ? sum-p : sum;
+                a[start+half+j] = multiply(diff >= p ? diff-p : diff,
+                                           plan->forward[half+j], p, inv);
+            }
+        }
+    }
+}
+
+static void inverse(uint32_t *a, int size, const TransformPlan *plan) {
+    uint32_t p = plan->prime, inv = plan->neg_inverse;
+    for (int half = 1; half < size; half *= 2) {
+        for (int start = 0; start < size; start += 2*half) {
+            for (int j = 0; j < half; ++j) {
+                uint32_t u = a[start+j];
+                uint32_t v = multiply(a[start+half+j], plan->inverse[half+j], p, inv);
+                uint32_t sum = u+v, diff = u+p-v;
+                a[start+j] = sum >= p ? sum-p : sum;
+                a[start+half+j] = diff >= p ? diff-p : diff;
+            }
+        }
+    }
+}
+
+int cell_product(const int64_t *a, const int64_t *b, int n, int64_t scale,
+                 int ceiling, int64_t *out) {
+    if (n <= 0 || n > (1<<21) || scale <= 0) return 1;
+    int a0 = 0, b0 = 0, a1 = n, b1 = n;
+    while (a0 < a1 && !a[a0]) ++a0;
+    while (b0 < b1 && !b[b0]) ++b0;
+    while (a1 > a0 && !a[a1-1]) --a1;
+    while (b1 > b0 && !b[b1-1]) --b1;
+    if (a0 == a1 || b0 == b1 || a0+b0 >= n) return 0;
+    if (a1 > n-b0) a1 = n-b0;
+    if (b1 > n-a0) b1 = n-a0;
+    uint64_t max_a = 0, max_b = 0;
+    for (int i = a0; i < a1; ++i) {
+        if (a[i] < 0) return 1;
+        if ((uint64_t)a[i] > max_a) max_a = (uint64_t)a[i];
+    }
+    for (int i = b0; i < b1; ++i) {
+        if (b[i] < 0) return 1;
+        if ((uint64_t)b[i] > max_b) max_b = (uint64_t)b[i];
+    }
+    int sa = a1-a0, sb = b1-b0, len = sa+sb-1;
+    int need = n-a0-b0;
+    if (need > len) need = len;
+    int terms = sa < sb ? sa : sb;
+    uint128 modulus = (uint128)plans[0].prime * plans[1].prime * plans[2].prime;
+    if ((uint128)max_a*max_b >= modulus/(uint64_t)terms) return 2;
+    uint128 bound = (uint128)max_a*max_b*(uint64_t)terms;
+    int size = 1;
+    while (size < len) size *= 2;
+    if (size > (1<<21)) return 3;
+    uint32_t *x = malloc((size_t)size*sizeof(*x));
+    uint32_t *y = malloc((size_t)size*sizeof(*y));
+    uint128 *values = calloc((size_t)need, sizeof(*values));
+    int status = 0;
+    if (!x || !y || !values) { status = 4; goto done; }
+
+    uint64_t base = 1;
+    for (int k = 0; k < 3; ++k) {
+        TransformPlan *plan = &plans[k];
+        if (!prepare(plan, size)) { status = 4; goto done; }
+        uint32_t p = plan->prime, inv = plan->neg_inverse, r2 = plan->r_squared;
+        for (int i = 0; i < sa; ++i)
+            x[i] = multiply((uint32_t)((uint64_t)a[a0+i]%p), r2, p, inv);
+        for (int i = 0; i < sb; ++i)
+            y[i] = multiply((uint32_t)((uint64_t)b[b0+i]%p), r2, p, inv);
+        memset(x+sa, 0, (size_t)(size-sa)*sizeof(*x));
+        memset(y+sb, 0, (size_t)(size-sb)*sizeof(*y));
+        forward(x, size, plan);
+        forward(y, size, plan);
+        for (int i = 0; i < size; ++i) x[i] = multiply(x[i], y[i], p, inv);
+        inverse(x, size, plan);
+        uint32_t norm = mod_power((uint32_t)size, p-2, p);
+        uint32_t crt_inverse = mod_power((uint32_t)(base%p), p-2, p);
+        for (int i = 0; i < need; ++i) {
+            uint32_t residue = multiply(x[i], norm, p, inv);
+            uint32_t old = (uint32_t)(values[i]%p);
+            uint32_t diff = residue >= old ? residue-old : residue+p-old;
+            values[i] += (uint128)base*((uint64_t)diff*crt_inverse%p);
+        }
+        if ((uint128)base*p > bound || k == 2) break;
+        base *= p;
+    }
+    uint128 den = (uint128)(uint64_t)n*(uint64_t)scale;
+    for (int i = 0; i < need; ++i) {
+        uint128 result = values[i]/den + (ceiling && values[i]%den);
+        if (result > INT64_MAX) { status = 5; goto done; }
+        out[a0+b0+1+i] = (int64_t)result;
+    }
+done:
+    free(x);
+    free(y);
+    free(values);
+    return status;
+}

@@ -1,0 +1,1176 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\fN}{\mathfrak{N}}
+\newcommand{\fP}{\mathfrak{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vth}{\vartheta}
+\newcommand{\Sg}{\varSigma}
+\newcommand{\tF}{\widetilde{F}}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\sumst}{\sideset{}{^*}\sum}
+\newcommand{\RE}{\operatorname{Re}}
+\newcommand{\IM}{\operatorname{Im}}
+
+\begin{document}
+
+\title[Even integers of the form $p+P_3$ with a small prime]{Even integers of the form $p+P_3$\\ with a small prime}
+\author{Wren Aquila}
+\date{16 December 2026}
+\subjclass[2020]{Primary 11P32, Secondary 11N35, 11N36, 11M26}
+\keywords{Goldbach problem, almost primes, weighted sieve, switching principle, primes in short intervals, Bombieri--Vinogradov theorem}
+
+\begin{abstract}
+Let $N$ be a large even integer and let $0.63\le\theta<1$. We prove that the number of primes $p\le N^{\theta}$ such that $N-p$ has at most three prime factors, counted with multiplicity, is $\gg C(N)N^{\theta}/(\log N)^{2}$, where $C(N)=\prod_{\ell>2}(1-(\ell-1)^{-2})\prod_{\ell\mid N,\,\ell>2}(\ell-1)/(\ell-2)$ and $\ell$ runs over primes. The proof uses a weighted sieve of Kuhn's type whose weights stop at $N^{1/5}$, the Bombieri--Vinogradov theorem and the switching principle. The switched sums are estimated by a theorem of Bombieri--Vinogradov type for products of several primes in the interval $[N-N^{\theta},N)$, which is proved by means of the hybrid large sieve, the explicit formula, mean values of Dirichlet polynomials at the zeros of $L$-functions and the zero density estimate with exponent $12/5$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $N$ be a large even integer. For $0<\theta\le1$ we consider the number
+\[
+D_3(N,\theta)=\#\{p\le N^{\theta}\colon \Omega(N-p)\le3\}
+\]
+of primes $p\le N^{\theta}$ for which $N-p$ has at most three prime factors, counted with multiplicity. For every fixed $\theta$ in the range $0.63\le\theta<1$ we prove a lower bound of size $C(N)N^{\theta}/(\log N)^{2}$ for $D_3(N,\theta)$, where
+\[
+C(N)=\prod_{\ell>2}\Bigl(1-\frac{1}{(\ell-1)^{2}}\Bigr)\prod_{\substack{\ell\mid N\\ \ell>2}}\frac{\ell-1}{\ell-2},
+\]
+the products being over primes $\ell$. The bound is obtained by counting only the primes $p$ for which $N-p$ has no prime factor below $N^{13/200}$, and for the number of these primes it is of the right order of magnitude, since the linear sieve and the Bombieri--Vinogradov theorem give an upper bound of the same size (Lemmas \ref{lem:sieve}, \ref{lem:V} and \ref{lem:Rd}).
+
+To state the result with its constant we put
+\begin{equation}\label{eq:ab}
+a=\frac{13}{200},\qquad b=\frac15,\qquad E=2e^{\gamma},
+\end{equation}
+where $\gamma$ is Euler's constant, and
+\[
+V(z)=\prod_{\substack{2<\ell<z\\ \ell\nmid N}}\Bigl(1-\frac{1}{\ell-1}\Bigr).
+\]
+Let $F$ and $f$ be the functions of the linear sieve, see Lemma \ref{lem:sieve}, and let
+\begin{equation}\label{eq:mu}
+\begin{aligned}
+\mu_{40}&=\int\limits_{\substack{b\le t_1\le t_2\le t_3\le t_4\\ t_1+t_2+t_3+t_4=1}}\frac{dt_1\,dt_2\,dt_3}{t_1t_2t_3t_4},\qquad
+\mu_{41}=\int\limits_{\substack{a\le t_1\le b\le t_2\le t_3\le t_4\\ t_1+t_2+t_3+t_4=1}}\frac{dt_1\,dt_2\,dt_3}{t_1t_2t_3t_4},\\
+\mu_{51}&=\int\limits_{\substack{a\le t_1\le b\le t_2\le t_3\le t_4\le t_5\\ t_1+t_2+t_3+t_4+t_5=1}}\frac{dt_1\,dt_2\,dt_3\,dt_4}{t_1t_2t_3t_4t_5},
+\end{aligned}
+\end{equation}
+where in each integral the last variable is determined by the others. For $\frac12<\theta<1$ define
+\begin{equation}\label{eq:NET}
+\fN(\theta)=f\Bigl(\frac{\theta}{2a}\Bigr)-\frac12\int_a^b F\Bigl(\frac{\theta/2-t}{a}\Bigr)\frac{dt}{t}-\frac{\theta Ea}{\theta-\frac12}\Bigl(\mu_{40}+\frac{\mu_{41}}{2}+\frac{\mu_{51}}{2}\Bigr).
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Let $\theta$ be fixed with $\frac{63}{100}\le\theta<1$, and let $a=\frac{13}{200}$. Then for every sufficiently large even integer $N$
+\begin{equation}\label{eq:main}
+\#\{p\le N^{\theta}\colon \Omega(N-p)\le3\}\ \ge\ \bigl(\fN(\theta)+o(1)\bigr)\li(N^{\theta})\,V(N^{a})\ \gg\ \frac{C(N)N^{\theta}}{(\log N)^{2}},
+\end{equation}
+where $\fN(\theta)$ is defined by \eqref{eq:NET} and satisfies
+\[
+\fN(\theta)\ \ge\ \fN\bigl(\tfrac{63}{100}\bigr)\ \ge\ 0.091135 .
+\]
+The same lower bound holds for the number of primes $p\le N^{\theta}$ such that $\Omega(N-p)\le3$ and $N-p$ has no prime factor below $N^{a}$. The proof does not give an effectively computable threshold beyond which \eqref{eq:main} holds.
+\end{theorem}
+
+Here and throughout $\Omega(n)$ counts the prime factors of $n$ with multiplicity and $\li(x)=\int_2^x dt/\log t$. By Lemma \ref{lem:V} we have $V(N^{a})\sim2e^{-\gamma}C(N)/(a\log N)$, so that the middle term of \eqref{eq:main} equals
+\[
+\Bigl(\frac{2e^{-\gamma}\,\fN(\theta)}{a\theta}+o(1)\Bigr)\frac{C(N)N^{\theta}}{(\log N)^{2}} .
+\]
+Numerically $\fN(\frac{63}{100})=0.0911356903\ldots$, see Section \ref{sec:number}. The theorem is proved for each fixed $\theta$ separately. The inclusion of the sets of primes $p\le N^{\theta}$ for different $\theta$ would not give a lower bound of the order $N^{\theta}$. The ineffectivity comes from Siegel's theorem, which enters through the Bombieri--Vinogradov theorem (Lemma \ref{lem:BV}) and through Theorem \ref{thm:short} below.
+
+\subsection*{Earlier results}
+Li \cite[Theorem 1.1]{Li24} proved the lower bound
+\[
+D_3(N,\theta)\gg\frac{C(N)N^{\theta}}{(\log N)^{2}}
+\]
+for $0.838\le\theta\le1$, and the preprint \cite[Theorem 1.1]{Li3} gives it for $\theta=0.817$.
+
+The weighted sieve of Greaves \cite{Gr82,Gr86} also applies to this problem. By the theorem of Bombieri and Vinogradov the sequence $N-p$, $p\le N^{\theta}$, has level of distribution $y=N^{\theta/2}(\log N)^{-B}$, so that $N-p<y^{g}$ for every fixed $g>2/\theta$ and all sufficiently large $N$, and on the support of the weights the numbers $N-p$ with a repeated prime factor can be removed in the usual way. Hence Theorem 1 and Corollary 1 of \cite{Gr82} give a lower bound of the same order for $D_3(N,\theta)$ whenever $2/\theta<3-\delta_3$, where $\delta_3$ is the number $\delta_R$ of \cite[(1.28)]{Gr82} for $R=3$. With the bound $\delta_3<0.106$, which is stated in \cite[p.~331]{Gr82} on the basis of numerical computations, this gives the lower bound for $\theta>2/(3-0.106)=0.69108\ldots$, and with the value $\delta_3=0.099995\ldots$, which is stated in the note added in proof to \cite{Gr82} as the result of a further computation, it gives the lower bound for $\theta>2/(3-\delta_3)=0.68965\ldots$. With the value $\delta_3=0.074267$ of the corresponding number of \cite{Gr86}, which is given in \cite[(1.4)]{Gr86} on the basis of numerical calculations, Theorem 1 of \cite{Gr86} gives the lower bound for $\theta>2/(3-0.074267)=0.68358\ldots$. Theorem \ref{thm:main} covers in addition the values of $\theta$ between $0.63$ and these ranges.
+
+Matom\"aki and Zuniga-Alterman \cite{MZ} analyse weighted sieves combined with switching and show that, in their framework, pairs $(p,P_3)$ can be found when both the original and the switched problem have level of distribution at least $0.267$.
+
+\subsection*{The method}
+We sieve the set $\cA=\{N-p\colon p\le N^{\theta}\}$ by the primes below $N^{a}$ and attach to the surviving numbers $v$ a weight of Kuhn's type (see \cite[Chapter 12]{Ri}),
+\[
+W(v)=1-\tfrac12\,\#\{r\ \text{prime}\colon N^{a}\le r<N^{b},\ r\mid v\}.
+\]
+The primes $r$ with $N^{a}\le r<N^{b}$ are called marks. Because $b=\frac15$, a number $v<N$ with $\Omega(v)\ge4$ and $W(v)>0$ is, apart from numbers with a repeated prime factor, of one of three kinds only: a product of four primes $\ge N^{1/5}$, a mark times three primes $\ge N^{1/5}$, or a mark times four primes $\ge N^{1/5}$ (Proposition \ref{prop:weight}). The weighted sum itself is bounded from below by the linear sieve and the Bombieri--Vinogradov theorem, with level $N^{\theta/2}$ (Proposition \ref{prop:prime}). The three kinds of exceptional numbers are removed by switching: one fixes the prime factors of $v$ in short boxes and sieves $N-v$ for primes. This requires the distribution in arithmetic progressions of the products of four or five primes of prescribed sizes in the short interval $[N-N^{\theta},N)$, on average over moduli up to about $N^{\theta-1/2}$.
+
+Such a result is Theorem \ref{thm:short} below, a theorem of Bombieri--Vinogradov type for products $n_1p_2\cdots p_k$ in $[N-N^{\theta},N)$ with the primes $p_2,\dots,p_k$ in boxes $(P_i,(1+\kappa)P_i]$ and with the weight $\Lambda(n_1)$. It holds under two conditions on the sizes of the factors. The first, (T2), asks that the factors can be split into two groups both of size at least $N^{1-\theta+\eps}$. It allows us to treat the characters of large conductor by the hybrid large sieve. The second, (MZ), is used for the characters of small conductor. There we apply the explicit formula to the variable $n_1$ and estimate the resulting sum over zeros by H\"older's inequality, mean values of powers of the prime polynomials at the zeros, the zero density estimate with exponent $12/5$, the zero-free region and Siegel's theorem. In the application to Theorem \ref{thm:main} the two conditions are verified for all the boxes that occur (Proposition \ref{prop:size}), and the resulting constant $\fN(\frac{63}{100})$ is bounded from below by a computation in interval arithmetic (Proposition \ref{prop:number}).
+
+For primes, a theorem of Bombieri--Vinogradov type in the intervals $(z,z+x^{\theta}]$ with $x/2<z\le x$, for every $\theta>3/5$ and with moduli up to $x^{\theta-1/2}(\log x)^{-B}$, was proved by Perelli, Pintz and Salerno \cite{PPS1}, see \cite[(1.1), (1.2)]{PPS2}. For the products $ap$ of a prime $p$ and an integer $a\le x^{\beta}$, where $0\le\beta<(5\theta-3)/2$, with coefficients $g(a)$ such that $\sum_{n\le x}g(n)^{2}/n$ is bounded by a fixed power of $\log x$, a theorem with the same range of moduli is stated in \cite[Lemma 3]{CaiLu}, where it is attributed to Wu \cite{Wu93}. In Theorem \ref{thm:short} no factor needs to be large, at the cost of the conditions (T2) and (MZ). We have not found this statement in the literature in the stated generality.
+
+\subsection*{Plan of the paper}
+Section \ref{sec:inputs} contains the notation and the results that we quote. Section \ref{sec:weight} gives the weighted inequality and Section \ref{sec:prime} the lower bound for the weighted sum. Theorem \ref{thm:short} is stated and proved in Section \ref{sec:short}. In Section \ref{sec:switch} the exceptional numbers are bounded by switching, the size conditions are verified in Section \ref{sec:size}, and the functional $\fN$ is evaluated in Section \ref{sec:number}, where the proof of Theorem \ref{thm:main} is completed. Section \ref{sec:remarks} contains remarks on the range of $\theta$. The appendix gives the reductions to one-dimensional integrals and the details of the numerical computation.
+
+\section{Notation and the inputs}\label{sec:inputs}
+
+\subsection{Notation}\label{ss:notation}
+The letters $p$ and $\ell$ denote primes, and so does $r$ from Section \ref{sec:weight} on. Throughout, $N$ is a large integer, which is even except in Section \ref{sec:short}, the number $\theta\in(\frac12,1)$ is fixed, and
+\[
+L=\log N,\qquad Y=N^{\theta},\qquad T=N/Y=N^{1-\theta},\qquad \vth=1-\theta .
+\]
+As usual $\varphi$ is Euler's function, $\mu$ the M\"obius function, $\Lambda$ the von Mangoldt function, $\tau(n)$ the number of divisors of $n$, and $\omega(n)$ and $\Omega(n)$ the number of prime factors of $n$ counted without and with multiplicity. For $n>1$ we write $P^{-}(n)$ for the least prime factor of $n$. We use
+\[
+\psi(x,d,c)=\sum_{\substack{n\le x\\ n\equiv c\,(d)}}\Lambda(n),\qquad \pi(x,d,c)=\sum_{\substack{p\le x\\ p\equiv c\,(d)}}1,\qquad \psi(x,\chi)=\sum_{n\le x}\Lambda(n)\chi(n),
+\]
+and $\psi(x)=\sum_{n\le x}\Lambda(n)$. A sum $\sumst_{\chi\bmod q}$ is over the primitive characters modulo $q$, and the trivial character, of modulus $1$, is regarded as primitive. The zeros $\rho=\beta+i\gamma$ of $L(s,\chi)$ are the non-trivial ones and are counted with multiplicity, and $N(\sigma,T_0,\chi)$ is the number of zeros of $L(s,\chi)$ with $\sigma\le\beta\le1$ and $|\gamma|\le T_0$. A half-integer is a number of the form $n+\frac12$ with $n\in\mathbb{Z}$.
+
+The symbols $\ll$, $O$ and $o(1)$ refer to $N\to\infty$. The implied constants depend only on $\theta$ and on the fixed parameters $a$, $b$, $k$, $\eps$, $A$ occurring in the statement in question, unless indicated otherwise. For even $N$ we put
+\[
+\cP=\{\ell>2\colon \ell\nmid N\},\qquad P(z)=\prod_{\substack{\ell<z\\ \ell\in\cP}}\ell,\qquad V(z)=\prod_{\substack{\ell<z\\ \ell\in\cP}}\Bigl(1-\frac{1}{\ell-1}\Bigr).
+\]
+We shall use the elementary bounds, valid for $x\ge2$,
+\begin{equation}\label{eq:tau}
+\begin{gathered}
+\sum_{d\le x}\frac{\mu^{2}(d)\tau(d)^{4}}{\varphi(d)}\ll(\log x)^{16},\qquad \sum_{d\le x}\mu^{2}(d)\tau(d)^{4}\ll x(\log x)^{16},\\
+\sum_{d\le x}\frac{\mu^{2}(d)}{\varphi(d)}\ll\log x,
+\end{gathered}
+\end{equation}
+which follow from $\sum_{d\le x}\mu^{2}(d)\tau(d)^{4}/\varphi(d)\le\prod_{\ell\le x}(1+16/(\ell-1))$ and the analogous products.
+
+\subsection{Sieve inputs}
+
+\begin{lemma}[Bombieri--Vinogradov]\label{lem:BV}
+For every $A>0$ there is $B=B(A)>0$ such that, for $x\ge2$,
+\[
+\sum_{d\le x^{1/2}(\log x)^{-B}}\ \max_{y\le x}\ \max_{(c,d)=1}\Bigl|\psi(y,d,c)-\frac{y}{\varphi(d)}\Bigr|\ll_A\frac{x}{(\log x)^{A}} .
+\]
+\end{lemma}
+
+This follows from \cite[Corollary 1.1.1]{Va75}, see also \cite[(6.24)]{Ri}. The term $d=1$ is the prime number theorem in the form $\max_{y\le x}|\psi(y)-y|\ll_A x(\log x)^{-A}$, and by partial summation
+\begin{equation}\label{eq:PNT}
+\pi(u)=\li(u)+O_A\bigl(x(\log x)^{-A}\bigr)\qquad(2\le u\le x).
+\end{equation}
+
+\begin{lemma}[Linear sieve]\label{lem:sieve}
+Let $\cP$ be a set of primes, $P(z)=\prod_{\ell<z,\ \ell\in\cP}\ell$, and let $\omega$ be a multiplicative function with $0<\omega(\ell)<\ell$ for $\ell\in\cP$ such that, for some constant $K\ge2$,
+\begin{equation}\label{eq:dim}
+\prod_{\substack{w\le\ell<z\\ \ell\in\cP}}\Bigl(1-\frac{\omega(\ell)}{\ell}\Bigr)^{-1}<\frac{\log z}{\log w}\Bigl(1+\frac{K}{\log w}\Bigr)\qquad(z>w\ge2).
+\end{equation}
+Let $(a_n)_{n\ge1}$ be non-negative real numbers, only finitely many of them non-zero, let $X>0$, and for squarefree $d$ put
+\[
+r_d=\sum_{n\equiv0\,(d)}a_n-\frac{\omega(d)}{d}X .
+\]
+Write $V(z)=\prod_{\ell<z,\ \ell\in\cP}(1-\omega(\ell)/\ell)$ and $S(z)=\sum_{(n,P(z))=1}a_n$. Then for all $y\ge z\ge2$, with $s=\log y/\log z$,
+\begin{align*}
+S(z)&\le XV(z)\bigl\{F(s)+O\bigl((\log y)^{-1/3}\bigr)\bigr\}+\sum_{\substack{d<y\\ d\mid P(z)}}|r_d|,\\
+S(z)&\ge XV(z)\bigl\{f(s)-O\bigl((\log y)^{-1/3}\bigr)\bigr\}-\sum_{\substack{d<y\\ d\mid P(z)}}|r_d|,
+\end{align*}
+where the implied constants depend only on $K$. Here $F$ and $f$ are the continuous functions on $(0,\infty)$ determined by
+\begin{equation}\label{eq:Ff}
+\begin{aligned}
+sF(s)&=E\quad(0<s\le3),&\qquad sf(s)&=0\quad(0<s\le2),\\
+(sF(s))'&=f(s-1)\quad(s>3),&\qquad (sf(s))'&=F(s-1)\quad(s>2),
+\end{aligned}
+\end{equation}
+with $E=2e^{\gamma}$. The function $F$ is decreasing, $f$ is non-decreasing, and $0<f(s)<1<F(s)$ for $s>2$.
+\end{lemma}
+
+For integer sequences, that is, when $a_n$ is the number of occurrences of $n$ in a finite sequence, this is Theorem 1 of Iwaniec \cite{Iw80} in dimension one. The error terms there are $e^{\sqrt{K}}Q(s)(\log y)^{-1/3}$ with a function $Q$ that is bounded for $s\ge1$ by \cite[(1.6)]{Iw80}, the functions $F$ and $f$ are defined by (1.8) and (1.9) of \cite{Iw80} with the values $\beta=2$, $A=2e^{\gamma}$ of \cite[Table 2]{Iw80} and $B=0$ of \cite[p.~173]{Iw80}, and their monotonicity and the inequalities $0<f<1<F$ are stated in \cite[p.~173]{Iw80}. Both inequalities of the lemma are homogeneous in the pair $((a_n),X)$, so they hold for rational $a_n$ after multiplication by a common denominator. They then hold for real $a_n\ge0$ by continuity, because only finitely many $d$ and $n$ occur.
+
+\begin{lemma}\label{lem:V}
+Let $N$ be even and let $0<v_0<1$ be fixed. Uniformly for $N^{v_0}\le z\le N$,
+\[
+V(z)=\frac{2e^{-\gamma}C(N)}{\log z}\Bigl(1+O\Bigl(\frac{1}{\log z}\Bigr)\Bigr).
+\]
+Moreover the condition \eqref{eq:dim} holds for $\cP=\{\ell>2\colon\ell\nmid N\}$ and $\omega(\ell)=\ell/(\ell-1)$ with an absolute constant $K$.
+\end{lemma}
+
+\begin{proof}
+For $\ell>2$ we have $1-1/(\ell-1)=(1-1/\ell)(1-1/(\ell-1)^{2})$. Hence, by Mertens' formula $\prod_{\ell<z}(1-1/\ell)=e^{-\gamma}(\log z)^{-1}(1+O(1/\log z))$ \cite[(10.8)]{Ri},
+\[
+\prod_{2<\ell<z}\Bigl(1-\frac{1}{\ell-1}\Bigr)=\frac{2e^{-\gamma}}{\log z}\prod_{\ell>2}\Bigl(1-\frac{1}{(\ell-1)^{2}}\Bigr)\Bigl(1+O\Bigl(\frac{1}{\log z}\Bigr)\Bigr).
+\]
+Removing the primes $\ell\mid N$ with $2<\ell<z$ multiplies this by $\prod_{\ell\mid N,\ 2<\ell<z}(\ell-1)/(\ell-2)$. The integer $N$ has at most $1/v_0$ prime factors $\ell\ge z\ge N^{v_0}$, and for each of them $(\ell-1)/(\ell-2)=1+O(N^{-v_0})$. This gives the first assertion. In \eqref{eq:dim} the left side does not decrease when $\cP$ is replaced by the set of all primes $\ell>2$. It then equals $\prod_{w\le\ell<z,\ \ell>2}(1-1/\ell)^{-1}(1-1/(\ell-1)^{2})^{-1}$, which is $(\log z/\log w)(1+O(1/\log w))$ by Mertens' formula.
+\end{proof}
+
+\begin{lemma}\label{lem:primes}
+\textup{(a)} Let $\eps>0$ be fixed and $\kappa=L^{-2}$. Uniformly for $N^{\eps}\le P\le N$,
+\begin{align*}
+\#\{p\colon P<p\le(1+\kappa)P\}&=\frac{\kappa P}{\log P}\Bigl(1+O\Bigl(\frac1L\Bigr)\Bigr),\\
+\sum_{P<p\le(1+\kappa)P}\frac1p&=\frac{\kappa}{\log P}\Bigl(1+O\Bigl(\frac1L\Bigr)\Bigr).
+\end{align*}
+\textup{(b)} Let $0<a<b\le1$ be fixed and let $G$ be continuous on $[a,b]$. Then, the sum being over primes $r$,
+\[
+\sum_{N^{a}\le r<N^{b}}\frac{1}{r-1}\,G\Bigl(\frac{\log r}{L}\Bigr)=\int_a^b G(t)\,\frac{dt}{t}+o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+(a) By \eqref{eq:PNT} with $x=(1+\kappa)P$ and $A=5$ the number of primes in question is
+\[
+\int_P^{(1+\kappa)P}\frac{dt}{\log t}+O\bigl(PL^{-5}\bigr)=\frac{\kappa P}{\log P}\Bigl(1+O\Bigl(\frac{\kappa}{\log P}\Bigr)\Bigr)+O\bigl(PL^{-5}\bigr),
+\]
+and $\log P\ge\eps L$. The second formula follows since $1/p=(1+O(\kappa))/P$ for these primes.
+
+(b) Here $r$ denotes a prime. For $N^{a}\le u<u'\le N^{b}$ partial summation and \eqref{eq:PNT} give
+\[
+\sum_{u\le r<u'}\frac1r=\int_u^{u'}\frac{dt}{t\log t}+O\bigl(L^{-4}\bigr)=\log\frac{\log u'}{\log u}+O\bigl(L^{-4}\bigr),
+\]
+and $\sum_{r\ge N^{a}}(1/(r-1)-1/r)\ll N^{-a}$. Divide $[a,b]$ into $j$ equal parts by points $a=\alpha_0<\dots<\alpha_j=b$. On the primes $r$ with $\alpha_{i}\le\log r/L<\alpha_{i+1}$ the function $G(\log r/L)$ differs from $G(\alpha_i)$ by at most the oscillation $\varrho_j$ of $G$ on intervals of length $(b-a)/j$. Hence the sum in (b) equals $\sum_{i<j}G(\alpha_i)\log(\alpha_{i+1}/\alpha_i)+O(\varrho_j)+O(jL^{-4})$, with implied constants depending on $a$, $b$ and $\max|G|$ only. The first term is a Riemann sum of $\int_a^bG(t)\,dt/t$ and differs from the integral by $O(\varrho_j)$. Now let $N\to\infty$ and then $j\to\infty$.
+\end{proof}
+
+\subsection{Inputs on Dirichlet polynomials and zeros}
+
+\begin{lemma}[Hybrid large sieve]\label{lem:hybrid}
+There is an absolute constant $C_0$ such that, for all complex numbers $a_n$ with $\sum_n|a_n|<\infty$, all $T_0\ge1$ and all positive integers $Q$,
+\[
+\sum_{q\le Q}\frac{q}{\varphi(q)}\ \sumst_{\chi\bmod q}\int_{-T_0}^{T_0}\Bigl|\sum_{n=1}^{\infty}a_n\chi(n)n^{-it}\Bigr|^{2}dt\ \le\ C_0\sum_{n=1}^{\infty}\bigl(T_0Q^{2}+n\bigr)|a_n|^{2}.
+\]
+\end{lemma}
+
+This is \cite[Theorem 5.1]{Ri}. Without the factor $q/\varphi(q)$ it is Theorem 3 of Gallagher \cite{Ga70}.
+
+\begin{lemma}[Mean value at well spaced points]\label{lem:spaced}
+Let $T_0$ and $T_1>0$ be real, let $M\ge2$ be an integer, and let $t_0<t_1<\dots<t_R<t_{R+1}$ be real numbers with $t_0=T_0$, $t_{R+1}=T_0+T_1$ and $t_{r+1}-t_r\ge\delta>0$ for $0\le r\le R$. Then for all complex numbers $a_n$
+\[
+\sum_{r=1}^{R}\Bigl|\sum_{n=1}^{M}a_nn^{-it_r}\Bigr|^{2}\le\bigl(T_1+4M\log M\bigr)\bigl(\log M+\delta^{-1}\bigr)\sum_{n=1}^{M}|a_n|^{2}.
+\]
+\end{lemma}
+
+This is \cite[Theorem 4.1]{Ri}, a result of Davenport.
+
+\begin{lemma}[Density estimate]\label{lem:density}
+Let $\eps>0$. Uniformly for $q\ge1$, $T_0\ge2$ and $\frac12\le\sigma\le1$,
+\[
+\sum_{\chi\bmod q}N(\sigma,T_0,\chi)\ll_{\eps}(qT_0)^{(\frac{12}{5}+\eps)(1-\sigma)} .
+\]
+\end{lemma}
+
+This is (6.11) of \cite{Ri}, where it is deduced from the results of Montgomery, Huxley \cite{Hu75} and Jutila \cite{Ju77} collected in \cite[(6.10)]{Ri}. For $q\ge2$ it is also stated as Theorem 2.1 of \cite{TZ}. Note that $\eps$ multiplies $1-\sigma$, so the bound is useful up to $\sigma=1$.
+
+\begin{lemma}[Zeros in unit intervals]\label{lem:unit}
+Let $\chi$ be a character modulo $q$. For every real $t$ the number of zeros $\rho=\beta+i\gamma$ of $L(s,\chi)$ with $0\le\beta\le1$ and $t\le\gamma\le t+1$ is $\ll\log(q(|t|+2))$.
+\end{lemma}
+
+This is \cite[Theorem 10.17]{MV}.
+
+\begin{lemma}[Explicit formula]\label{lem:explicit}
+Let $c>1$ be a constant, $x\ge c$ and $T_0\ge2$, and let $\langle x\rangle$ denote the distance from $x$ to the nearest prime power other than $x$ itself. Then
+\[
+\psi_0(x)=x-\sum_{|\gamma|\le T_0}\frac{x^{\rho}}{\rho}-\log2\pi-\frac12\log\bigl(1-x^{-2}\bigr)+R(x,T_0),
+\]
+where $\rho$ runs over the zeros of $\zeta(s)$, and if $\chi$ is a primitive character modulo $q>1$, then
+\[
+\psi_0(x,\chi)=-\sum_{|\gamma|\le T_0}\frac{x^{\rho}}{\rho}-\frac12\log(x-1)-\frac{\chi(-1)}{2}\log(x+1)+C(\chi)+R(x,T_0,\chi),
+\]
+where $\rho$ runs over the zeros of $L(s,\chi)$ and $C(\chi)$ depends only on $\chi$. In both cases, with $q=1$ in the first,
+\[
+R\ll(\log x)\min\Bigl(1,\frac{x}{T_0\langle x\rangle}\Bigr)+\frac{x}{T_0}\bigl(\log(qxT_0)\bigr)^{2},
+\]
+with an implied constant depending only on $c$. Here $\psi_0(x,\chi)=\psi(x,\chi)$ when $x$ is not a prime power.
+\end{lemma}
+
+These are Theorems 12.5 and 12.10 of \cite{MV}. No upper bound for $T_0$ in terms of $x$ is required.
+
+\begin{lemma}[Zero-free region and Siegel's theorem]\label{lem:zerofree}
+There is an absolute constant $c_2>0$ with the following property. Let $q\ge2$ and $T_0\ge3$. Then the function $\prod_{\chi\bmod q}L(s,\chi)$ has no zero in the region
+\[
+\RE s\ge1-\frac{c_2}{\log q+(\log T_0)^{2/3}(\log\log T_0)^{1/3}},\qquad|\IM s|\le T_0,
+\]
+except possibly one zero $\beta_1$. If $\beta_1$ exists, it is real and simple and is a zero of $L(s,\chi)$ for exactly one character $\chi$ modulo $q$, which is real and non-principal. For every $\eps'>0$ there is a number $b(\eps')>0$ such that $1-\beta_1\ge b(\eps')q^{-\eps'}$. For $\eps'<\frac12$ the classical proofs do not give an effectively computable value of this number.
+\end{lemma}
+
+In this form the lemma is taken from Thorner and Zaman \cite{TZ}: the description of $\beta_1$ is in \cite[Section 1.1]{TZ}, the region is (2.4) of \cite{TZ} (see Theorem 2.3 there for its meaning), and the bound for $1-\beta_1$ is Siegel's theorem as stated in \cite[(1.2)]{TZ}, where it is noted that $b(\eps')$ is effectively computable when $\eps'\ge\frac12$. For Siegel's theorem and its ineffectivity see also \cite[Chapter 21]{Da80}. The region (3.1) of \cite{TZ}, for which see also \cite{Iw74}, would serve equally well.
+
+\section{The weighted inequality}\label{sec:weight}
+
+In this section and the next, $N$ is even, $\theta\in(\frac12,1)$ is fixed, and $a$, $b$ are fixed real numbers with
+\begin{equation}\label{eq:abgen}
+0<a<b,\qquad \tfrac15\le b<\tfrac{\theta}{2}.
+\end{equation}
+Let
+\[
+\cA=\{N-p\colon 2<p\le Y,\ p\nmid N\}.
+\]
+If a prime $\ell$ divides both $N$ and $N-p$, then $\ell=p$. Hence every $v\in\cA$ is coprime to $2N$. A \emph{mark} is a prime $r$ with $N^{a}\le r<N^{b}$. For $v\in\cA$ with $P^{-}(v)\ge N^{a}$ let $i(v)$ be the number of marks dividing $v$ and
+\[
+W(v)=1-\tfrac12\,i(v).
+\]
+Put
+\[
+S=\#\{v\in\cA\colon P^{-}(v)\ge N^{a}\},\qquad S_r=\#\{v\in\cA\colon r\mid v,\ P^{-}(v)\ge N^{a}\}
+\]
+for a mark $r$. A squarefree $v\in\cA$ with $P^{-}(v)\ge N^{a}$, $\Omega(v)=k$ and $i(v)=i$ is said to be of \emph{type} $(k,i)$, and $B_{k,i}$ denotes the number of $v\in\cA$ of type $(k,i)$.
+
+\begin{proposition}\label{prop:weight}
+Assume \eqref{eq:abgen}. Then
+\begin{multline*}
+\#\{p\le Y\colon \Omega(N-p)\le3,\ P^{-}(N-p)\ge N^{a}\}\\
+\ge S-\frac12\sum_{r}S_r-B_{4,0}-\frac12B_{4,1}-\frac12B_{5,1}-O\bigl(YN^{-a}+N^{1/2}\bigr),
+\end{multline*}
+where $r$ runs over the marks and the implied constant depends only on $a$.
+\end{proposition}
+
+\begin{proof}
+Interchanging summations,
+\[
+\sum_{\substack{v\in\cA\\ P^{-}(v)\ge N^{a}}}W(v)=S-\frac12\sum_rS_r .
+\]
+A number $v<N$ has fewer than $1/a$ prime factors $\ge N^{a}$, so $|W(v)|\le1+1/(2a)$. If $v\in\cA$ is divisible by $\ell^{2}$ for a prime $\ell\ge N^{a}$, then $\ell\le N^{1/2}$, and for a given $\ell$ there are at most $Y/\ell^{2}+1$ such $v$. Hence the number of $v\in\cA$ with $P^{-}(v)\ge N^{a}$ that are not squarefree is at most
+\[
+\sum_{N^{a}\le\ell\le N^{1/2}}\Bigl(\frac{Y}{\ell^{2}}+1\Bigr)\ll YN^{-a}+N^{1/2},
+\]
+and their contribution to the sum of the weights is $O(YN^{-a}+N^{1/2})$.
+
+Now let $v\in\cA$ be squarefree with $P^{-}(v)\ge N^{a}$, of type $(k,i)$. If $k\le3$, then $W(v)\le1$ and $v=N-p$ is counted on the left side of the proposition. Let $k\ge4$ and $W(v)>0$. Then $i\le1$. The $k-i$ prime factors of $v$ that are not marks are distinct and $\ge N^{b}\ge N^{1/5}$, and five such primes would have a product larger than $N>v$. Hence $k-i\le4$, and $(k,i)$ is one of $(4,0)$, $(4,1)$, $(5,1)$, with $W(v)=1$, $\frac12$, $\frac12$ respectively. All other squarefree $v$ with $\Omega(v)\ge4$ have $W(v)\le0$. Therefore
+\[
+\sum_{\substack{v\in\cA\ \text{squarefree}\\ P^{-}(v)\ge N^{a}}}W(v)\le\#\{v\colon\Omega(v)\le3\}+B_{4,0}+\frac12B_{4,1}+\frac12B_{5,1},
+\]
+where the first term on the right counts the squarefree $v\in\cA$ with $P^{-}(v)\ge N^{a}$ and $\Omega(v)\le3$. The proposition follows.
+\end{proof}
+
+\begin{remark}\label{rem:b}
+The condition $b\ge\frac15$ is needed for the classification of the numbers $v$ with $\Omega(v)\ge4$ and $W(v)>0$ in the proof of Proposition \ref{prop:weight}. For $b<\frac15$ this classification must also allow the type $(5,0)$, with weight $1$. For instance, when $b=0.195$, a squarefree number $v<N$ can be the product of five primes $\ge N^{b}$ of sizes about $N^{0.195}$, $N^{0.195}$, $N^{0.195}$, $N^{0.2}$, $N^{0.215}$.
+\end{remark}
+
+\section{The prime side}\label{sec:prime}
+
+We keep the notation of Section \ref{sec:weight}. For $d\ge1$ with $(d,2N)=1$ let $\cA_d=\{v\in\cA\colon d\mid v\}$ and
+\[
+X=\li(Y),\qquad R_d=|\cA_d|-\frac{X}{\varphi(d)} .
+\]
+
+\begin{lemma}\label{lem:Rd}
+For every $A>0$ there is $B=B(A)>0$ such that
+\[
+\sum_{\substack{d\le Y^{1/2}L^{-B}\\ (d,2N)=1}}\mu^{2}(d)\tau(d)^{2}|R_d|\ll YL^{-A}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $(d,2N)=1$. The elements of $\cA_d$ correspond to the primes $p\le Y$ with $p\equiv N\pmod d$, except $p=2$ and the primes dividing $N$. Hence $0\le\pi(Y,d,N)-|\cA_d|\le1+\omega(N)\le2L$. Let $\Delta^{*}(d)$ denote the maximum over $y\le Y$ and $(c,d)=1$ of $|\psi(y,d,c)-y/\varphi(d)|$, and let $\Theta(y,d,c)=\sum_{p\le y,\ p\equiv c\,(d)}\log p$. The prime powers $p^{j}\le y$ with $j\ge2$ contribute $O(y^{1/2})$ to $\psi(y,d,c)$, so $|\Theta(y,d,c)-y/\varphi(d)|\le \Delta^{*}(d)+O(Y^{1/2})$ for $y\le Y$. By partial summation
+\[
+\pi(Y,d,c)-\frac{\li(Y)}{\varphi(d)}=\frac{\Theta(Y,d,c)-Y/\varphi(d)}{\log Y}+\int_2^Y\frac{\Theta(t,d,c)-t/\varphi(d)}{t(\log t)^{2}}\,dt+\frac{2}{\varphi(d)\log2},
+\]
+and therefore $|R_d|\ll \Delta^{*}(d)+Y^{1/2}+L$. Lemma \ref{lem:BV} with $x=Y$ gives, for every $A'>0$ and a suitable $B=B(A')$,
+\[
+\sum_{d\le Y^{1/2}L^{-B},\ (d,2N)=1}|R_d|\ll YL^{-A'}.
+\]
+On the other hand $|R_d|\le Y/d+1+Y/\varphi(d)$, so that $\sum_{d\le Y^{1/2}}\mu^{2}(d)\tau(d)^{4}|R_d|\ll YL^{16}$ by \eqref{eq:tau}. The lemma follows by the Cauchy--Schwarz inequality on taking $A'=2A+16$.
+\end{proof}
+
+\begin{proposition}\label{prop:prime}
+Assume \eqref{eq:abgen}. Then
+\[
+S-\frac12\sum_rS_r\ \ge\ X\,V(N^{a})\Bigl\{f\Bigl(\frac{\theta}{2a}\Bigr)-\frac12\int_a^bF\Bigl(\frac{\theta/2-t}{a}\Bigr)\frac{dt}{t}+o(1)\Bigr\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $B=B(4)$ be as in Lemma \ref{lem:Rd} and $y=Y^{1/2}L^{-B}$. We apply Lemma \ref{lem:sieve} with $\cP=\{\ell>2\colon\ell\nmid N\}$ and $\omega(\ell)=\ell/(\ell-1)$, so that $\omega(d)/d=1/\varphi(d)$ for $d\mid P(z)$ and $V(z)$ is the product of Section \ref{ss:notation}. The condition \eqref{eq:dim} holds by Lemma \ref{lem:V}. Note that $XV(N^{a})\gg Y/L^{2}$ by Lemma \ref{lem:V}, since $C(N)\ge\prod_{\ell>2}(1-1/(\ell-1)^{2})>0$.
+
+\emph{The lower bound for $S$.} Since the elements of $\cA$ are coprime to $2N$, the condition $P^{-}(v)\ge N^{a}$ is equivalent to $(v,P(N^{a}))=1$. For $d\mid P(N^{a})$ we have $|\cA_d|=X/\varphi(d)+R_d$. Lemma \ref{lem:sieve} with $z=N^{a}$ and $s=\log y/\log z=\theta/(2a)+O(\log L/L)$ gives, by the continuity of $f$ and Lemma \ref{lem:Rd},
+\begin{equation}\label{eq:Slow}
+S\ge XV(N^{a})\Bigl\{f\Bigl(\frac{\theta}{2a}\Bigr)+o(1)\Bigr\}-O\bigl(YL^{-4}\bigr).
+\end{equation}
+
+\emph{The upper bound for $S_r$.} Let $r$ be a mark and $t=\log r/L\in[a,b)$. If $r\mid N$, then $S_r=0$. Let $r\nmid N$. For $d\mid P(N^{a})$ we have $(d,r)=1$ and
+\[
+|\cA_{rd}|=\frac{X}{r-1}\cdot\frac{1}{\varphi(d)}+R_{rd}.
+\]
+Put $y_r=y/r$, $z_r=\min(N^{a},y_r^{1/2})$ and $s_r=\log y_r/\log z_r\ge2$. Since $b<\theta/2$ we have $\log y_r\ge(\theta/2-b)L-B\log L\gg L$. As $z_r\le N^{a}$, Lemma \ref{lem:sieve} gives
+\[
+S_r\le\#\{v\in\cA_r\colon(v,P(z_r))=1\}\le\frac{X}{r-1}V(z_r)\bigl\{F(s_r)+O(L^{-1/3})\bigr\}+\sum_{\substack{d<y_r\\ d\mid P(z_r)}}|R_{rd}| .
+\]
+If $z_r=N^{a}$, then $s_r=(\theta/2-t)/a+O(\log L/L)$ and $F(s_r)=F((\theta/2-t)/a)+o(1)$ by the uniform continuity of $F$ on $[1,\theta/(2a)]$. If $z_r=y_r^{1/2}<N^{a}$, then $s_r=2$, $F(2)=E/2$ and $(\theta/2-t)/a<2+o(1)$. In this case Lemma \ref{lem:V} gives
+\[
+V(z_r)=V(N^{a})\,\frac{aL}{\log z_r}\,(1+o(1))=V(N^{a})\,\frac{2a}{\theta/2-t}\,(1+o(1)),
+\]
+so that $V(z_r)F(2)=V(N^{a})\{F((\theta/2-t)/a)+o(1)\}$, because $F(s)=E/s$ for $s\le3$. In both cases, uniformly in $r$,
+\begin{equation}\label{eq:Sr}
+S_r\le\frac{X}{r-1}V(N^{a})\Bigl\{F\Bigl(\frac{\theta/2-t}{a}\Bigr)+o(1)\Bigr\}+\sum_{\substack{d<y_r\\ d\mid P(z_r)}}|R_{rd}| .
+\end{equation}
+
+\emph{Summation over the marks.} The integers $n=rd$ in the last sum of \eqref{eq:Sr} are squarefree, coprime to $2N$ and less than $y$, and a given $n$ arises from at most $\omega(n)\le\tau(n)$ marks. By Lemma \ref{lem:Rd} the remainder sums contribute $O(YL^{-4})$ in total. The function $G(t)=F((\theta/2-t)/a)$ is continuous and positive on $[a,b]$, and $\sum_r1/(r-1)\ll1$. Lemma \ref{lem:primes}(b) therefore gives
+\[
+\sum_rS_r\le XV(N^{a})\Bigl\{\int_a^bF\Bigl(\frac{\theta/2-t}{a}\Bigr)\frac{dt}{t}+o(1)\Bigr\}+O\bigl(YL^{-4}\bigr).
+\]
+Together with \eqref{eq:Slow} and $YL^{-4}=o(XV(N^{a}))$ this proves the proposition.
+\end{proof}
+
+\section{Products of primes in a short interval}\label{sec:short}
+
+In this section $N$ is a large integer, not necessarily even, and
+\[
+\kappa=L^{-2}.
+\]
+
+\begin{theorem}\label{thm:short}
+Fix $\theta\in(\frac12,1)$, an integer $k\ge2$, a real number $\eps\in(0,\frac{1}{100})$ with $\eps<(\theta-\frac12)/2$, and $A\ge1$. There is a number $B=B(A,k,\eps)$ such that the following holds for all sufficiently large $N$. Let $x_1<x_2$ be half-integers with
+\[
+N-Y-1\le x_1,\qquad x_2\le N,\qquad x_2-x_1\ge Y/2 .
+\]
+Let $P_2,\dots,P_k\ge N^{\eps}$ be real numbers with $M_0=P_2\cdots P_k\le N^{1-\eps}$, and put
+\[
+I_i=(P_i,(1+\kappa)P_i],\qquad t_i=\frac{\log P_i}{L}\quad(2\le i\le k),\qquad t_1=1-t_2-\dots-t_k .
+\]
+For $(d,N)=1$ let
+\[
+\Psi_d=\sum\Lambda(n_1),
+\]
+where the sum is over all primes $p_i\in I_i$ $(2\le i\le k)$ and all positive integers $n_1$ such that $x_1<n_1p_2\cdots p_k<x_2$ and $n_1p_2\cdots p_k\equiv N\pmod d$, and let
+\[
+J=(x_2-x_1)\prod_{i=2}^{k}\ \sum_{p\in I_i}\frac1p .
+\]
+Assume that the following two conditions hold.
+\begin{itemize}
+\item[(T2)] The set $\{1,\dots,k\}$ is the union of two disjoint sets $\cG'$ and $\cG''$ with
+\[
+\sum_{i\in\cG'}t_i\ge\vth+\eps,\qquad \sum_{i\in\cG''}t_i\ge\vth+\eps .
+\]
+\item[(MZ)] The set $\{2,\dots,k\}$ is a disjoint union of sets $g$, to each of which an integer $k_g\ge1$ is attached, such that $k_g\sum_{i\in g}t_i\ge\vth+\eps$ for every $g$ and, with
+\[
+\Sg=\min\Bigl(1,\ \sum_{g}\frac{1}{2k_g}\Bigr),
+\]
+either $\Sg=1$ or $t_1\ge(\frac{12}{5}+\eps)(1-\Sg)\vth$.
+\end{itemize}
+Then
+\[
+\sum_{\substack{d\le N^{\theta-1/2}L^{-B}\\ (d,N)=1}}\mu^{2}(d)\tau(d)^{2}\Bigl|\Psi_d-\frac{J}{\varphi(d)}\Bigr|\ll YL^{-A}.
+\]
+The implied constant depends only on $\theta$, $k$, $\eps$, $A$, and the proof does not give an effectively computable value for it.
+\end{theorem}
+
+\begin{remark}\label{rem:short}
+The index $1$ plays a special role. The variable $n_1$ carries the weight $\Lambda$ and is not confined to a box: its range is determined by the window $(x_1,x_2)$ and by the primes $p_2,\dots,p_k$. Condition (T2) is used for the characters of large conductor and condition (MZ) for those of small conductor. The number $\frac{12}{5}$ in (MZ) is the exponent of the density estimate of Lemma \ref{lem:density}. The choice $\kappa=L^{-2}$ is a matter of convenience, and any fixed negative power of $L$ would do.
+\end{remark}
+
+The rest of this section contains the proof of Theorem \ref{thm:short}. The parameters $\theta$, $k$, $\eps$, $A$ are fixed, $N$ is sufficiently large, and $C,C',C_3$ denote positive constants that depend only on $\theta$, $k$, $\eps$, $A$.
+
+\subsection{Tuples}\label{ss:tuples}
+Put $P_1=N/M_0=N^{t_1}$, so that $P_1\ge N^{\eps}$. A \emph{tuple} is a vector $(n_1,p_2,\dots,p_k)$ of positive integers such that $p_i\in I_i$ is prime for $2\le i\le k$ and
+\[
+x_1<y<x_2,\qquad\text{where } y=n_1p_2\cdots p_k .
+\]
+For a tuple we write $m=p_2\cdots p_k$. Then $M_0<m\le(1+\kappa)^{k-1}M_0$, and since $x_1\ge N-Y-1$, for large $N$
+\begin{equation}\label{eq:n1}
+\frac{P_1}{2}<\frac{x_1}{(1+\kappa)^{k-1}M_0}<n_1<\frac{x_2}{M_0}\le P_1 .
+\end{equation}
+Because $x_1$ and $x_2$ are half-integers, no integer is equal to $x_1$ or to $x_2$. With this notation $\Psi_d$ is the sum of $\Lambda(n_1)$ over the tuples with $y\equiv N\pmod d$.
+
+\begin{lemma}\label{lem:mult}
+Let $j\ge0$. A positive integer has at most $(j+1)!$ representations as an ordered product $n_0p_1\cdots p_j$ of a prime power $n_0>1$ and $j$ primes, and at most $j!$ representations as an ordered product of $j$ primes. In particular an integer $y$ equals $n_1p_2\cdots p_k$ for at most $k!$ tuples with $\Lambda(n_1)\ne0$.
+\end{lemma}
+
+\begin{proof}
+Let $n=n_0p_1\cdots p_j$ with $n_0=r^{e}$, $r$ prime. Then $e=\Omega(n)-j$ is determined by $n$, the prime $r$ is one of the at most $j+1$ prime divisors of $n$, and $(p_1,\dots,p_j)$ is an ordering of the prime factors of $n/r^{e}$, counted with multiplicity. The second statement is proved in the same way.
+\end{proof}
+
+\subsection{Reduction to primitive characters}\label{ss:red}
+Let $D=N^{\theta-1/2}L^{-B}$, where $B$ will be chosen later, and for a Dirichlet character $\chi$ let
+\[
+\cS(\chi)=\sum_{\text{tuples}}\Lambda(n_1)\chi(y).
+\]
+
+\emph{Removing the divisor function.} There are at most $(Y+1)/d+1$ integers $y\equiv N\pmod d$ in $(x_1,x_2)$, and $\Lambda(n_1)\le L$. By Lemma \ref{lem:mult} therefore $\Psi_d\le k!\,L\,((Y+1)/d+1)$. Also $\sum_{p\in I_i}1/p\le\kappa+1/P_i\le1$, so that $J\le Y+1$. By \eqref{eq:tau},
+\[
+\sum_{\substack{d\le D\\ (d,N)=1}}\mu^{2}(d)\tau(d)^{4}\Bigl(\Psi_d+\frac{J}{\varphi(d)}\Bigr)\ll YL^{17}.
+\]
+By the Cauchy--Schwarz inequality, Theorem \ref{thm:short} follows if for every $A_1\ge1$ there is a $B$ such that
+\begin{equation}\label{eq:unw}
+\sum_{\substack{d\le D\\ (d,N)=1}}\mu^{2}(d)\Bigl|\Psi_d-\frac{J}{\varphi(d)}\Bigr|\ll YL^{-A_1}.
+\end{equation}
+Indeed, one then applies \eqref{eq:unw} with $A_1=2A+17$.
+
+\begin{lemma}\label{lem:char}
+For squarefree $d$ with $(d,N)=1$,
+\[
+\Psi_d=\frac{1}{\varphi(d)}\sum_{q\mid d}\ \sumst_{\chi\bmod q}\overline{\chi}(N)\,\cS(\chi)-\Delta_d,
+\]
+where $\Delta_d\ge0$ and
+\[
+\sum_{\substack{d\le D\\ (d,N)=1}}\mu^{2}(d)\Delta_d\ll YN^{-\eps/3}.
+\]
+\end{lemma}
+
+\begin{proof}
+For every integer $y$ we have
+\[
+\mathbf{1}_{y\equiv N\,(d)}=\frac{1}{\varphi(d)}\sum_{\chi\bmod d}\overline{\chi}(N)\chi(y),
+\]
+both sides being zero if $(y,d)>1$. Every character $\chi$ modulo $d$ is induced by a primitive character $\chi^{*}$ modulo some $q\mid d$, every primitive character of conductor dividing $d$ arises in this way exactly once, $\chi(N)=\chi^{*}(N)$, and $\chi(y)=\chi^{*}(y)$ if $(y,d)=1$. Hence
+\[
+\Psi_d=\frac{1}{\varphi(d)}\sum_{q\mid d}\ \sumst_{\chi\bmod q}\overline{\chi}(N)\sum_{\substack{\text{tuples}\\ (y,d)=1}}\Lambda(n_1)\chi(y)=\frac{1}{\varphi(d)}\sum_{q\mid d}\ \sumst_{\chi\bmod q}\overline{\chi}(N)\,\cS(\chi)-\Delta_d
+\]
+with
+\[
+\Delta_d=\frac{1}{\varphi(d)}\sum_{\substack{\text{tuples}\\ (y,d)>1}}\Lambda(n_1)c_d(y),\qquad c_d(y)=\sum_{q\mid d}\ \sumst_{\chi\bmod q}\overline{\chi}(N)\chi(y).
+\]
+Let $d_1=(y,d)$ and $d_2=d/d_1$. Since $d$ is squarefree, a primitive character $\chi$ modulo $q\mid d$ has $\chi(y)\ne0$ exactly when $q\mid d_2$. The primitive characters of conductor dividing $d_2$ induce all the characters modulo $d_2$, and both $y$ and $N$ are coprime to $d_2$. Therefore
+\[
+c_d(y)=\sum_{\chi\bmod d_2}\overline{\chi}(N)\chi(y)=\varphi(d_2)\,\mathbf{1}_{y\equiv N\,(d_2)}\ \ge0,
+\]
+and, as $\varphi(d)=\varphi(d_1)\varphi(d_2)$,
+\begin{equation}\label{eq:Delta}
+\Delta_d=\sum_{\substack{d_1d_2=d\\ d_1>1}}\frac{1}{\varphi(d_1)}\sum_{\substack{\text{tuples}\\ (y,d)=d_1,\ y\equiv N\,(d_2)}}\Lambda(n_1).
+\end{equation}
+We sum this over the squarefree $d\le D$, and consider first the tuples with $n_1$ prime. By \eqref{eq:n1} all prime factors of $y$ are then larger than $\frac12N^{\eps}$, so that $d_1\ge\frac12N^{\eps}$. For given $d_1$ and $d_2$ the integers $y$ with $d_1\mid y$ and $y\equiv N\pmod{d_2}$ lie in one residue class modulo $d_1d_2$. At most $(Y+1)/(d_1d_2)+1$ of them lie in $(x_1,x_2)$, and by Lemma \ref{lem:mult} each belongs to at most $k!$ tuples, of weight at most $L$. Since $D\le Y$ and $\varphi(d_1)\gg d_1/L$ for $d_1\le N$, the contribution of these tuples to $\sum_d\mu^{2}(d)\Delta_d$ is at most
+\[
+k!\,L\sum_{\substack{d_1\le D\\ d_1\ge\frac12N^{\eps}}}\frac{1}{\varphi(d_1)}\sum_{d_2\le D/d_1}\Bigl(\frac{Y+1}{d_1d_2}+1\Bigr)\ll L^{3}\,Y\sum_{d_1\ge\frac12N^{\eps}}\frac{1}{d_1^{2}}\ll YL^{3}N^{-\eps}\ll YN^{-\eps/2}.
+\]
+Now consider the tuples for which $n_1$ is a prime power $r^{e}$ with $e\ge2$. By \eqref{eq:n1} there are $O(P_1^{1/2})$ possibilities for $n_1$, and for each of them $m$ lies in an interval of length at most $(Y+1)/n_1$, so that by Lemma \ref{lem:mult} there are at most $(k-1)!\,((Y+1)/n_1+1)$ vectors $(p_2,\dots,p_k)$. Hence there are $O(YP_1^{-1/2}+P_1^{1/2})$ such tuples. By \eqref{eq:Delta} a tuple contributes to $\Delta_d$ only if $d=d_1d_2$ with $d_1\mid y$ and $d_2\mid N-y$, where $N-y\ge1$. This happens for at most $\tau(y)\tau(N-y)=N^{o(1)}$ values of $d$, and each time the contribution is at most $L$. Since $N^{\eps}\le P_1\le N$ and $N^{1/2}\le YN^{-2\eps}$, these tuples contribute
+\[
+\ll N^{o(1)}\bigl(YN^{-\eps/2}+N^{1/2}\bigr)\ll YN^{-\eps/3}.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:red}
+Let $A_1\ge1$ and $B_1=A_1+6$. For a character $\chi$ put $\delta_\chi=1$ if $\chi$ is trivial and $\delta_\chi=0$ otherwise. Suppose that
+\begin{itemize}
+\item[(i)] $|\cS(\chi)-\delta_\chi J|\ll YL^{-A_1-2B_1-2}$ whenever $\chi$ is the trivial character or a primitive character modulo $q$ with $1<q\le L^{B_1}$,
+\item[(ii)] $\displaystyle\sum_{Q<q\le2Q}\frac{1}{\varphi(q)}\ \sumst_{\chi\bmod q}|\cS(\chi)|\ll YL^{-A_1-2}$ whenever $L^{B_1}\le Q\le D$.
+\end{itemize}
+Then \eqref{eq:unw} holds.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:tau}, for every $q\ge1$
+\[
+\sum_{\substack{d\le D\\ q\mid d}}\frac{\mu^{2}(d)}{\varphi(d)}\le\frac{1}{\varphi(q)}\sum_{d'\le D}\frac{\mu^{2}(d')}{\varphi(d')}\ll\frac{L}{\varphi(q)} .
+\]
+Hence Lemma \ref{lem:char} gives
+\[
+\sum_{\substack{d\le D\\ (d,N)=1}}\mu^{2}(d)\Bigl|\Psi_d-\frac{J}{\varphi(d)}\Bigr|\ll L\,|\cS(1)-J|+L\sum_{1<q\le D}\frac{1}{\varphi(q)}\ \sumst_{\chi\bmod q}|\cS(\chi)|+YN^{-\eps/3},
+\]
+where $\cS(1)$ belongs to the trivial character. There are at most $\varphi(q)$ primitive characters modulo $q$, so by (i) the first term and the moduli $q\le L^{B_1}$ contribute $\ll L^{1+B_1}\,YL^{-A_1-2B_1-2}$. The moduli $q>L^{B_1}$ are covered by at most $L$ intervals $(Q,2Q]$ with $L^{B_1}\le Q\le D$, to which (ii) applies.
+\end{proof}
+
+It remains to prove (i) and (ii). We use the Dirichlet polynomials
+\[
+F_1(s,\chi)=\sum_{n\in I_1^{*}}\Lambda(n)\chi(n)n^{-s},\qquad F_i(s,\chi)=\sum_{p\in I_i}\chi(p)p^{-s}\quad(2\le i\le k),
+\]
+where $I_1^{*}$ is the open interval with the endpoints $x_1/((1+\kappa)^{k-1}M_0)$ and $x_2/M_0$ of \eqref{eq:n1}.
+
+\subsection{Large conductors: proof of (ii)}\label{ss:large}
+Let $\cG'$, $\cG''$ be as in (T2) and put
+\[
+G'(s,\chi)=\prod_{i\in\cG'}F_i(s,\chi)=\sum_ng'_n\chi(n)n^{-s},\qquad U'=\prod_{i\in\cG'}P_i=N^{\sum_{i\in\cG'}t_i},
+\]
+and similarly $G''(s,\chi)=\sum_ng''_n\chi(n)n^{-s}$ and $U''$. By (T2),
+\begin{equation}\label{eq:UU}
+U'U''=N,\qquad U'\ge TN^{\eps},\qquad U''\ge TN^{\eps}.
+\end{equation}
+By Lemma \ref{lem:mult} and \eqref{eq:n1} we have $0\le g'_n\le k!\,L$, and $g'_n=0$ unless $n\le(1+\kappa)^{k}U'\le2U'$. The same holds for $g''_n$ and $U''$. Hence, for all $Q,Z\ge1$,
+\begin{equation}\label{eq:norm}
+\sum_n\bigl(18Q^{2}Z+n\bigr)(g'_n)^{2}\le\bigl(18Q^{2}Z+2U'\bigr)(k!\,L)^{2}\,2U'\le CL^{2}\bigl(Q^{2}Z+U'\bigr)U',
+\end{equation}
+and likewise for $g''_n$.
+
+The product $G'G''$ is the Dirichlet polynomial $\sum_nc_n\chi(n)n^{-s}$, where $c_n$ is the sum of $\Lambda(n_1)$ over all vectors $(n_1,p_2,\dots,p_k)$ with $n_1\in I_1^{*}$, $p_i\in I_i$ prime and $n_1p_2\cdots p_k=n$. By \eqref{eq:n1} the tuples are exactly the vectors of this kind with $x_1<n<x_2$, so that $\cS(\chi)=\sum_{x_1<n<x_2}c_n\chi(n)$. Moreover $0\le c_n\le k!\,L$, and $c_n=0$ unless $N/2<n<2N$.
+
+\emph{Perron's formula.} By the lemma in \cite[Chapter 17]{Da80}, for $x>0$, $n\ge1$ with $x\ne n$, and $\sigma_0,H>0$, the integral $(2\pi i)^{-1}\int_{\sigma_0-iH}^{\sigma_0+iH}(x/n)^{s}s^{-1}ds$ differs from $\mathbf{1}_{n<x}$ by at most $(x/n)^{\sigma_0}H^{-1}|\log(x/n)|^{-1}$. We use this with $\sigma_0=1/L$, $H=N^{4}$ and $x=x_1,x_2$. For the integers $n$ with $c_n\ne0$ we have $(x_j/n)^{1/L}\le e$ and $|\log(x_j/n)|\ge|x_j-n|/(2N)\ge1/(4N)$. Hence
+\begin{equation}\label{eq:perron}
+\cS(\chi)=\frac{1}{2\pi i}\int_{1/L-iN^{4}}^{1/L+iN^{4}}G'(s,\chi)G''(s,\chi)\,\frac{x_2^{s}-x_1^{s}}{s}\,ds+O\bigl(N^{-1}\bigr).
+\end{equation}
+For $s=1/L+it$ we have, since $N/2\le x_1<x_2\le N$ and $x_2-x_1\le Y+1$,
+\[
+\Bigl|\frac{x_2^{s}-x_1^{s}}{s}\Bigr|=\Bigl|\int_{x_1}^{x_2}u^{s-1}du\Bigr|\le(x_2-x_1)\frac{e}{x_1}\le\frac8T,\qquad \Bigl|\frac{x_2^{s}-x_1^{s}}{s}\Bigr|\le\frac{2e}{|t|}\le\frac{8}{|t|},
+\]
+that is,
+\begin{equation}\label{eq:kernel}
+\Bigl|\frac{x_2^{s}-x_1^{s}}{s}\Bigr|\le8\min\Bigl(\frac1T,\frac1{|t|}\Bigr)\qquad(\RE s=1/L).
+\end{equation}
+
+\emph{The hybrid large sieve.} We cut the range $|t|\le N^{4}$ into the range $|t|\le T$ and the ranges $Z<|t|\le2Z$ with $Z=2^{j}T$, $j\ge0$, $Z\le N^{4}$. There are at most $6L$ ranges. Consider one of them, and put $Z=T$ for the first. For $q>Q$ we have $1/\varphi(q)\le Q^{-1}q/\varphi(q)$. The Cauchy--Schwarz inequality and Lemma \ref{lem:hybrid}, applied with $T_0=2Z$ and with the integer $\lceil2Q\rceil\le3Q$ in place of $Q$, give
+\begin{align*}
+\sum_{Q<q\le2Q}\frac{1}{\varphi(q)}\ &\sumst_{\chi\bmod q}\int_{-2Z}^{2Z}\bigl|G'G''(\tfrac1L+it,\chi)\bigr|\,dt\\
+&\le\frac{C_0}{Q}\Bigl[\sum_n\bigl(18Q^{2}Z+n\bigr)(g'_n)^{2}\Bigr]^{1/2}\Bigl[\sum_n\bigl(18Q^{2}Z+n\bigr)(g''_n)^{2}\Bigr]^{1/2}\\
+&\le\frac{CL^{2}}{Q}\Bigl[\bigl(Q^{2}Z+U'\bigr)U'\bigl(Q^{2}Z+U''\bigr)U''\Bigr]^{1/2},
+\end{align*}
+by \eqref{eq:norm}. Here we used that the coefficients of $G'(\frac1L+it,\chi)$ are $g'_nn^{-1/L}\chi(n)$, of modulus at most $g'_n$. On the range considered the kernel is at most $8/Z$ by \eqref{eq:kernel}. Using $U'U''=N$ and $(\alpha+\beta)^{1/2}\le\alpha^{1/2}+\beta^{1/2}$ twice, we see that the range contributes to the left side of (ii) at most
+\begin{align*}
+CL^{2}\,&\frac{N^{1/2}}{QZ}\bigl(QZ^{1/2}+U'^{1/2}\bigr)\bigl(QZ^{1/2}+U''^{1/2}\bigr)\\
+&\le CL^{2}\Bigl(QN^{1/2}+N^{1/2}\bigl(U'^{1/2}+U''^{1/2}\bigr)Z^{-1/2}+\frac{N}{QZ}\Bigr)\\
+&\le CL^{2}\,Y\Bigl(\frac{QT}{N^{1/2}}+\Bigl(\frac{T}{U'}\Bigr)^{1/2}+\Bigl(\frac{T}{U''}\Bigr)^{1/2}+\frac1Q\Bigr),
+\end{align*}
+because $Z\ge T$, $Y=N/T$ and $U'/N=1/U''$. Now $L^{B_1}\le Q\le D=N^{1/2}T^{-1}L^{-B}$, and \eqref{eq:UU} holds. So each range contributes at most $CL^{2}Y(L^{-B}+2N^{-\eps/2}+L^{-B_1})$. The error term of \eqref{eq:perron} contributes $O(Q^{2}N^{-1})=O(1)$ to (ii). Summing over the at most $6L$ ranges we obtain (ii), provided that $B_1\ge A_1+6$ and $B\ge A_1+6$. We take
+\[
+B_1=B=A_1+6 .
+\]
+The first of the four terms, $QTN^{-1/2}$, is the one that limits the moduli to $N^{\theta-1/2}$.
+
+\subsection{Small conductors: proof of (i)}\label{ss:small}
+Let $\chi$ be the trivial character, in which case we put $q=1$, or a primitive character modulo $q$ with $1<q\le L^{B_1}$. Put
+\[
+A_2=A_1+2B_1+4,\qquad T_2=TL^{A_2},\qquad \pi_i=\#\{p\in I_i\}\quad(2\le i\le k).
+\]
+By Lemma \ref{lem:primes}(a), for large $N$,
+\begin{equation}\label{eq:pii}
+\frac{\kappa P_i}{2L}\le\pi_i\le2\kappa P_i .
+\end{equation}
+
+\emph{The explicit formula.} Collecting the tuples with the same $(p_2,\dots,p_k)$ we have
+\[
+\cS(\chi)=\sum_{p_2\in I_2}\cdots\sum_{p_k\in I_k}\chi(m)\Bigl\{\psi\Bigl(\frac{x_2}{m},\chi\Bigr)-\psi\Bigl(\frac{x_1}{m},\chi\Bigr)\Bigr\},\qquad m=p_2\cdots p_k .
+\]
+The numbers $x_j/m$ are not integers, and $x_j/m>P_1/2\ge2$ by \eqref{eq:n1}. We apply Lemma \ref{lem:explicit} with $c=2$, $x=x_j/m$ and $T_0=T_2$, and subtract the two formulas. The constants $\log2\pi$ and $C(\chi)$ cancel. Since $m\le2N^{1-\eps}$, $N/2\le x_1<x_2\le N$ and $x_2-x_1\le Y+1$, the terms $\frac12\log(x\mp1)$ and $\frac12\log(1-x^{-2})$ change by $O(Y/N)=O(1/T)$ between $x=x_1/m$ and $x=x_2/m$. For the trivial character the main terms give $\sum(x_2-x_1)/m=J$. Finally $\log(q(x_j/m)T_2)\le3L$. Hence, with $M(s,\chi)=\prod_{i=2}^{k}F_i(s,\chi)$,
+\begin{equation}\label{eq:expl}
+\cS(\chi)=\delta_\chi J-\sum_{|\gamma|\le T_2}\frac{x_2^{\rho}-x_1^{\rho}}{\rho}\,M(\rho,\chi)+\mathrm{Err},
+\end{equation}
+where
+\begin{equation}\label{eq:err}
+\mathrm{Err}\ll\sum_{p_2\in I_2}\cdots\sum_{p_k\in I_k}\Bigl\{\frac{NL^{2}}{mT_2}+\frac1T+L\sum_{j=1,2}\min\Bigl(1,\frac{x_j/m}{T_2\langle x_j/m\rangle}\Bigr)\Bigr\}.
+\end{equation}
+
+\emph{The error term.} By \eqref{eq:pii} the number of vectors $(p_2,\dots,p_k)$ is $\pi_2\cdots\pi_k\le M_0$. Since $m>M_0$ and $M_0\le N^{1-\eps}$, the first two terms in \eqref{eq:err} contribute
+\[
+\ll\frac{NL^{2}}{T_2}+\frac{M_0}{T}\ll YL^{2-A_2}+YN^{-\eps}.
+\]
+For the third term fix $j\in\{1,2\}$ and attach to each vector $(p_2,\dots,p_k)$ the least integer $\nu\ge0$ such that $\langle x_j/m\rangle\le2^{\nu}(x_j/m)/T_2$. Since $\langle x\rangle<x$ for $x\ge2$, we have $2^{\nu-1}<T_2$ when $\nu\ge1$, so that $\nu\le2L$. By the minimality of $\nu$ a vector with a given $\nu$ contributes at most $2^{1-\nu}L$. For such a vector there is a prime power $n$ with $|x_j/m-n|\le2^{\nu}(x_j/m)/T_2$, and then the integer $mn$ satisfies $|x_j-mn|\le2^{\nu}N/T_2$. There are at most $2^{\nu+1}N/T_2+1$ integers in this range, and by Lemma \ref{lem:mult} each of them equals $mn$ for at most $k!$ pairs consisting of a vector $(p_2,\dots,p_k)$ and a prime power $n$. So at most $k!\,(2^{\nu+1}N/T_2+1)$ vectors have a given $\nu$, and together they contribute at most $k!\,L\,(4N/T_2+2)$. Summing over $\nu\le2L$ and $j$ we get
+\begin{equation}\label{eq:errbound}
+\mathrm{Err}\ll\frac{L^{2}N}{T_2}+L^{2}+YL^{2-A_2}+YN^{-\eps}\ll YL^{2-A_2}.
+\end{equation}
+
+\emph{The sum over zeros.} For a zero $\rho=\beta+i\gamma$ we have
+\begin{align*}
+\Bigl|\frac{x_2^{\rho}-x_1^{\rho}}{\rho}\Bigr|&=\Bigl|\int_{x_1}^{x_2}u^{\rho-1}du\Bigr|\le(x_2-x_1)\,x_1^{\beta-1}\le4YN^{\beta-1},\\
+\Bigl|\frac{x_2^{\rho}-x_1^{\rho}}{\rho}\Bigr|&\le\frac{2N^{\beta}}{|\gamma|}\le4YN^{\beta-1}\,\frac{T}{|\gamma|}.
+\end{align*}
+Put
+\[
+\tF_i(\rho)=F_i(\rho,\chi)\,\frac{P_i^{\beta}}{\pi_i}\qquad(2\le i\le k).
+\]
+Then $|\tF_i(\rho)|\le1$, because $|F_i(\rho,\chi)|\le\pi_iP_i^{-\beta}$, and since $N=P_1M_0$,
+\[
+|M(\rho,\chi)|\,N^{\beta-1}=\frac{\pi_2\cdots\pi_k}{M_0}\,P_1^{\beta-1}\prod_{i=2}^{k}|\tF_i(\rho)| .
+\]
+Moreover $J\ge\frac Y2\prod_{i=2}^{k}\pi_i/((1+\kappa)P_i)\ge\frac Y4\,\pi_2\cdots\pi_k/M_0$. Hence the sum over zeros in \eqref{eq:expl} is at most $16J\,\Xi$ in modulus, where
+\[
+\Xi=\sum_{|\gamma|\le T_2}P_1^{\beta-1}\min\Bigl(1,\frac{T}{|\gamma|}\Bigr)\prod_{i=2}^{k}|\tF_i(\rho)|,
+\]
+the zeros being counted with multiplicity and the minimum being read as $1$ when $\gamma=0$. Since $J\le Y+1$ and $A_2=A_1+2B_1+4$, it follows from \eqref{eq:expl} and \eqref{eq:errbound} that (i) is a consequence of
+\begin{equation}\label{eq:Xi}
+\Xi\ll L^{-A_3}\qquad\text{for every fixed } A_3\ge1 .
+\end{equation}
+
+\emph{Strips.} Let $\sigma$ run over the numbers $j/L$ with integers $0\le j<L$, and $Z$ over the powers of two with $1\le Z\le T_2$. Let $\cZ(\sigma,Z)$ be the set of zeros $\rho$ of $L(s,\chi)$, with multiplicity, such that
+\[
+\sigma\le\beta<\sigma+\frac1L,\qquad|\gamma|\le T_2,\qquad Z\le|\gamma|<2Z\quad(|\gamma|<2\ \text{if } Z=1).
+\]
+Every zero with $|\gamma|\le T_2$ lies in one of these sets, there are at most $2L^{2}$ of them, and for $\rho\in\cZ(\sigma,Z)$
+\begin{equation}\label{eq:strip}
+P_1^{\beta-1}\le e\,P_1^{\sigma-1},\qquad\#\cZ(\sigma,Z)\le N(\sigma,2T_2,\chi).
+\end{equation}
+
+\emph{Moments on a strip.} We may assume that each $k_g$ in (MZ) is the least positive integer with $k_g\sum_{i\in g}t_i\ge\vth+\eps$. Indeed, replacing $k_g$ by this integer does not decrease $\Sg$, so that (MZ) remains valid. Then, as $t_i\ge\eps$ for $i\ge2$,
+\begin{equation}\label{eq:kg}
+k_g\le\frac{\vth}{\eps}+2,\qquad\vth+\eps\le k_g\sum_{i\in g}t_i\le2 .
+\end{equation}
+In particular $\Sg$ takes only finitely many values, which depend on $\theta$, $k$, $\eps$ only, and there is a constant $c_0=c_0(\theta,k,\eps)>0$ such that
+\begin{equation}\label{eq:c0}
+1-\Sg\ge c_0\qquad\text{whenever }\Sg<1 .
+\end{equation}
+Fix a set $g$ of (MZ) and put
+\[
+H_g(s)=\prod_{i\in g}F_i(s,\chi)^{k_g}=\sum_nh_n\chi(n)n^{-s},\qquad V_g=\prod_{i\in g}P_i^{k_g},\qquad \Pi_g=\prod_{i\in g}\pi_i^{k_g}.
+\]
+By Lemma \ref{lem:mult} we have $0\le h_n\le(kk_g)!$, and $h_n=0$ unless $V_g<n\le(1+\kappa)^{kk_g}V_g\le2V_g$. Also $\sum_nh_n=\Pi_g$, and $N^{\vth+\eps}\le V_g\le N^{2}$ by \eqref{eq:kg}. By the definition of $\tF_i$,
+\begin{equation}\label{eq:HF}
+\prod_{i\in g}|\tF_i(\rho)|^{k_g}=\frac{|H_g(\rho)|\,V_g^{\beta}}{\Pi_g}.
+\end{equation}
+Let $\rho\in\cZ(\sigma,Z)$. Writing $(V_g/n)^{\beta}=(V_g/n)^{\sigma}\exp(-(\beta-\sigma)\log(n/V_g))$ and expanding the exponential we get
+\[
+H_g(\rho)V_g^{\beta}=\sum_{j\ge0}\frac{(\sigma-\beta)^{j}}{j!}\,D_j(\gamma),\qquad D_j(t)=\sum_nh_n\chi(n)\Bigl(\frac{V_g}{n}\Bigr)^{\sigma}\Bigl(\log\frac{n}{V_g}\Bigr)^{j}n^{-it}.
+\]
+As $0\le\beta-\sigma<1/L$, the Cauchy--Schwarz inequality with the weights $w_j=L^{-j}/j!$, whose sum is $e^{1/L}$, gives
+\begin{equation}\label{eq:Dj}
+\bigl|H_g(\rho)V_g^{\beta}\bigr|^{2}\le e\sum_{j\ge0}w_j|D_j(\gamma)|^{2}.
+\end{equation}
+By Lemma \ref{lem:unit} there is an integer $K_0\le CL$ such that every interval $[t,t+1]$ contains the ordinates of at most $K_0$ elements of $\cZ(\sigma,Z)$. For the trivial character we use here that the zeros of $\zeta(s)$ are zeros of $L(s,\chi_0)$, where $\chi_0$ is the principal character modulo $3$. Number the elements of $\cZ(\sigma,Z)$ in the order of their ordinates, and put two of them in the same class if their numbers are congruent modulo $K_0$. Then the ordinates of two different elements of a class differ by more than $1$, and all ordinates lie in $[-2Z,2Z]$. We apply Lemma \ref{lem:spaced} to each class, with the interval $[-2Z-1,2Z+1]$, with $\delta=1$, $M=\lfloor2V_g\rfloor$ and the coefficients $a_n=h_n\chi(n)(V_g/n)^{\sigma}(\log(n/V_g))^{j}$, which satisfy $|a_n|\le h_n$ because $0\le\log(n/V_g)\le\log2$. Summing over the $K_0$ classes and using \eqref{eq:Dj}, $\log(2V_g)\le3L$ and $\sum_nh_n^{2}\le(kk_g)!\,\Pi_g$, we obtain
+\begin{align*}
+\sum_{\rho\in\cZ(\sigma,Z)}\bigl|H_g(\rho)V_g^{\beta}\bigr|^{2}&\le e^{2}K_0\bigl(4Z+2+8V_g\log(2V_g)\bigr)\bigl(\log(2V_g)+1\bigr)\sum_nh_n^{2}\\
+&\le C'L^{3}(Z+V_g)\,\Pi_g .
+\end{align*}
+By \eqref{eq:pii} we have $\Pi_g\ge V_g(\kappa/(2L))^{kk_g}$, and $Z\le T_2\le V_g$ for large $N$ because $V_g\ge TN^{\eps}$. With \eqref{eq:HF} this gives
+\begin{equation}\label{eq:moment}
+\sum_{\rho\in\cZ(\sigma,Z)}\ \prod_{i\in g}|\tF_i(\rho)|^{2k_g}\le\frac{C'L^{3}(Z+V_g)}{\Pi_g}\le L^{C_3},
+\end{equation}
+where $C_3$ depends only on $\theta$, $k$, $\eps$.
+
+\emph{H\"older's inequality.} Choose real numbers $u_g\ge2k_g$ with $\sum_g1/u_g=\Sg$, namely $u_g=2k_g$ if $\sum_g1/(2k_g)\le1$, and $u_g=2k_g\sum_{g'}1/(2k_{g'})$ otherwise. Since $|\tF_i|\le1$, the bound \eqref{eq:moment} holds with $u_g$ in place of $2k_g$. H\"older's inequality with the exponents $u_g$ and, if $\Sg<1$, the exponent $1/(1-\Sg)$ for the constant function $1$, gives
+\begin{equation}\label{eq:holder}
+\sum_{\rho\in\cZ(\sigma,Z)}\ \prod_{i=2}^{k}|\tF_i(\rho)|\le\bigl(\#\cZ(\sigma,Z)\bigr)^{1-\Sg}L^{C_3}.
+\end{equation}
+
+\emph{Counting zeros.} By \eqref{eq:strip} and Lemma \ref{lem:density}, used with $\eps/4$ in place of $\eps$, for $\sigma\ge\frac12$
+\[
+\#\cZ(\sigma,Z)\le\sum_{\chi'\bmod q}N(\sigma,2T_2,\chi')\le C\bigl(2L^{B_1}T_2\bigr)^{(\frac{12}{5}+\frac{\eps}{4})(1-\sigma)},
+\]
+and for $\sigma<\frac12$ Lemma \ref{lem:unit} gives $\#\cZ(\sigma,Z)\le CT_2L$. By \eqref{eq:strip} and \eqref{eq:holder} the set $\cZ(\sigma,Z)$ contributes to $\Xi$ at most $e\,P_1^{\sigma-1}(\#\cZ(\sigma,Z))^{1-\Sg}L^{C_3}$.
+
+Suppose first that $\Sg<1$. Then (MZ) gives $P_1=N^{t_1}\ge T^{(\frac{12}{5}+\eps)(1-\Sg)}$. For $\sigma\ge\frac12$ the contribution of $\cZ(\sigma,Z)$ is therefore at most
+\begin{equation}\label{eq:strip1}
+CL^{C_3}\Bigl[\frac{(2L^{B_1}T_2)^{(\frac{12}{5}+\frac{\eps}{4})(1-\Sg)}}{P_1}\Bigr]^{1-\sigma}\le CL^{C_3}N^{-c_1(1-\sigma)},\qquad c_1=\frac{\eps}{4}(1-\Sg)\vth .
+\end{equation}
+Indeed, the expression in square brackets is at most $(2L^{B_1+A_2})^{3}\,T^{-\frac{3\eps}{4}(1-\Sg)}=(2L^{B_1+A_2})^{3}N^{-3c_1}$, and $c_1\ge\frac{\eps}{4}c_0\vth$ by \eqref{eq:c0}. For $\sigma<\frac12$ the contribution is at most
+\begin{equation}\label{eq:strip2}
+CL^{C_3+1}\,T_2^{1-\Sg}P_1^{-1/2}\le N^{-c_1},
+\end{equation}
+because $P_1^{1/2}\ge T^{\frac65(1-\Sg)}$. If $\Sg=1$, the contribution is at most $e\,L^{C_3}P_1^{\sigma-1}$ and $P_1\ge N^{\eps}$, so that \eqref{eq:strip1} and \eqref{eq:strip2} hold with $c_1=\eps/4$.
+
+\emph{The zero-free region.} Put $\eta=c_2L^{-3/4}(\log L)^{-3/4}$. If $q>1$, Lemma \ref{lem:zerofree} with $T_0=T_2\le N$ and $q\le L^{B_1}$ shows that every zero of $L(s,\chi)$ with $|\gamma|\le T_2$ satisfies $\beta\le1-\eta$, except possibly $\beta_1$. The same holds for the zeros of $\zeta(s)$, without exception, by the lemma applied with the modulus $3$, since the zeros of $\zeta(s)$ are zeros of $L(s,\chi_0)$ for the principal character $\chi_0$ modulo $3$, and $\beta_1$ is not a zero of $L(s,\chi_0)$. By \eqref{eq:strip1} and \eqref{eq:strip2} the sets $\cZ(\sigma,Z)$ with $\sigma\le1-\eta$ contribute to $\Xi$ at most
+\[
+2L^{2}\cdot CL^{C_3}N^{-c_1\eta}=2CL^{C_3+2}\exp\bigl(-c_1c_2L^{1/4}(\log L)^{-3/4}\bigr).
+\]
+A zero in one of the remaining sets has $\beta\ge\sigma>1-\eta$. So it is $\beta_1$, which is a simple zero, and its term in $\Xi$ is at most $P_1^{\beta_1-1}\le\exp(-\eps L(1-\beta_1))$. By the bound for \(1-\beta_1\) in Lemma \ref{lem:zerofree} with $\eps'=1/(2B_1)$ we have $1-\beta_1\ge b(\eps')q^{-\eps'}\ge b(\eps')L^{-1/2}$, so that this term is at most $\exp(-\eps\,b(\eps')L^{1/2})$. This proves \eqref{eq:Xi}, hence (i), and by Lemma \ref{lem:red} and Section \ref{ss:red} the proof of Theorem \ref{thm:short} is complete. The number $b(\eps')$ is the only source of ineffectivity.
+
+\section{Switching}\label{sec:switch}
+
+From now on $N$ is even, $\theta$ is fixed with $\frac{63}{100}\le\theta<1$, and $a=\frac{13}{200}$, $b=\frac15$ as in \eqref{eq:ab}. These values satisfy \eqref{eq:abgen}. In this section we bound the numbers $B_{4,0}$, $B_{4,1}$, $B_{5,1}$ of Section \ref{sec:weight}. Recall that $X=\li(Y)$ and that $\mu_{40}$, $\mu_{41}$, $\mu_{51}$ are defined in \eqref{eq:mu}.
+
+\begin{proposition}\label{prop:switch}
+We have
+\[
+B_{4,0}+\frac12B_{4,1}+\frac12B_{5,1}\le\frac{\theta Ea}{\theta-\frac12}\Bigl(\mu_{40}+\frac{\mu_{41}}{2}+\frac{\mu_{51}}{2}+o(1)\Bigr)X\,V(N^{a}).
+\]
+\end{proposition}
+
+The proof occupies this section. It uses the size conditions of Proposition \ref{prop:size}, which are verified in Section \ref{sec:size}.
+
+\subsection{Exponents and pieces}\label{ss:pieces}
+Let $v\in\cA$ be of type $(4,0)$, $(4,1)$ or $(5,1)$. We write
+\[
+v=\ell_1\ell_2\ell_3\ell_4,\qquad v=r\ell_1\ell_2\ell_3,\qquad v=r\ell_1\ell_2\ell_3\ell_4
+\]
+respectively, where $r$ is the mark dividing $v$ and $N^{b}\le\ell_1<\ell_2<\cdots$ are the other prime factors of $v$, and we put $\xi_0=\log r/L$ and $\xi_i=\log\ell_i/L$. The vector $\xi(v)$ of these exponents has four, four or five coordinates. They satisfy
+\begin{equation}\label{eq:xi}
+a\le\xi_0<b\le\xi_1<\xi_2<\cdots,\qquad 1-\frac{2}{TL}\le\sum_i\xi_i<1,
+\end{equation}
+where the conditions on $\xi_0$ are void for the type $(4,0)$. The second part of \eqref{eq:xi} holds because $N-Y\le v<N$.
+
+We define four closed sets, called \emph{pieces}, each contained in a hyperplane on which the sum of the coordinates is $1$:
+\begin{align*}
+\fP_1&=\{(\xi_1,\xi_2,\xi_3,\xi_4)\colon b\le\xi_1\le\xi_2\le\xi_3\le\xi_4\},\\
+\fP_2&=\{(\xi_0,\xi_1,\xi_2,\xi_3,\xi_4)\colon a\le\xi_0\le b\le\xi_1\le\xi_2\le\xi_3\le\xi_4\},\\
+\fP_3&=\{(\xi_0,\xi_1,\xi_2,\xi_3)\colon a\le\xi_0\le b\le\xi_1\le\xi_2\le\xi_3,\ \xi_2\ge\tfrac{6}{25}\},\\
+\fP_4&=\{(\xi_0,\xi_1,\xi_2,\xi_3)\colon a\le\xi_0\le b\le\xi_1\le\xi_2\le\xi_3,\ \xi_2\le\tfrac{6}{25}\},
+\end{align*}
+in each case with the additional condition that the coordinates add up to $1$. In each piece one coordinate is \emph{designated}: $\xi_4$ in $\fP_1$, the exponent $\xi_0$ of the mark in $\fP_2$, $\xi_2$ in $\fP_3$ and $\xi_3$ in $\fP_4$. A number $v$ of type $(4,0)$ is assigned to $\fP_1$, a number of type $(5,1)$ to $\fP_2$, and a number of type $(4,1)$ to $\fP_3$ if $\xi_2(v)\ge\frac{6}{25}$ and to $\fP_4$ otherwise. Thus every $v$ counted by $B_{4,0}$, $B_{4,1}$ or $B_{5,1}$ is assigned to exactly one piece.
+
+For the piece $\fP_j$ let $k=k_j$ be the number of coordinates, so that $k=4,5,4,4$ for $j=1,2,3,4$. We rename the coordinates as $t_1,\dots,t_k$ in such a way that $t_1$ is the designated one and $t_2,\dots,t_k$ are the others in their original order. Correspondingly, for $v$ assigned to $\fP_j$ we write $v=n_1p_2\cdots p_k$, where $n_1$ is the prime factor of $v$ belonging to the designated coordinate. Let $\fP_j^{\flat}\subset\mathbb{R}^{k-1}$ be the image of $\fP_j$ under the projection $(t_1,\dots,t_k)\mapsto(t_2,\dots,t_k)$, and
+\[
+m_j=\int_{\fP_j^{\flat}}\frac{dt_2\cdots dt_k}{t_1t_2\cdots t_k},\qquad t_1=1-t_2-\dots-t_k .
+\]
+On a hyperplane where the sum of the coordinates is $1$, the measure obtained by using all coordinates but one as parameters does not depend on the omitted coordinate, because the change of parameters is affine and its linear part has determinant $\pm1$. In \eqref{eq:mu} the last coordinate is omitted. Since $\fP_3\cup\fP_4$ is the domain of $\mu_{41}$ and $\fP_3\cap\fP_4$ has measure zero, we obtain
+\begin{equation}\label{eq:masses}
+m_1=\mu_{40},\qquad m_2=\mu_{51},\qquad m_3+m_4=\mu_{41}.
+\end{equation}
+
+\subsection{Boxes}\label{ss:boxes}
+Let $\kappa=L^{-2}$ and $\lambda=\log(1+\kappa)/L$. A \emph{box} for the piece $\fP_j$ is a product $\prod_{i=2}^{k}(P_i,(1+\kappa)P_i]$, where each $P_i$ is of the form $N^{a/2}(1+\kappa)^{h}$ with an integer $h\ge0$ and $P_i\le N$. For a box we put $t_i=\log P_i/L$ $(2\le i\le k)$ and $t_1=1-t_2-\dots-t_k$, as in Theorem \ref{thm:short}. The boxes are pairwise disjoint, every vector of $k-1$ primes between $N^{a}$ and $N$ lies in exactly one box, and there are at most $(2L^{3})^{k-1}$ boxes. A box is called \emph{admissible} for $\fP_j$ if there is a point $\hat\xi=(\hat\xi_1,\dots,\hat\xi_k)\in\fP_j$, written in the coordinates $t_1,\dots,t_k$, such that
+\begin{equation}\label{eq:adm}
+|t_i-\hat\xi_i|\le\frac{2\kappa}{L}\qquad(2\le i\le k).
+\end{equation}
+
+\begin{lemma}\label{lem:boxes}
+Let $N$ be sufficiently large and $1\le j\le4$.
+\begin{itemize}
+\item[(a)] If $v=n_1p_2\cdots p_k$ is assigned to $\fP_j$, then the box containing $(p_2,\dots,p_k)$ is admissible for $\fP_j$.
+\item[(b)] Every box that is admissible for $\fP_j$ satisfies the hypotheses of Theorem \ref{thm:short} with $\eps=\frac{1}{500}$, that is, $P_i\ge N^{\eps}$, $M_0\le N^{1-\eps}$, \textup{(T2)} and \textup{(MZ)}.
+\item[(c)] The sum of $\lambda^{k-1}/(t_1t_2\cdots t_k)$ over the boxes that are admissible for $\fP_j$ is at most $m_j+o(1)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\xi=\xi(v)$ and $\delta_v=1-\sum_i\xi_i$, so that $0<\delta_v\le2/(TL)$ by \eqref{eq:xi}. Let $\hat\xi$ be the vector obtained from $\xi$ by adding $\delta_v$ to its largest coordinate, which is $\xi_4$ for the types $(4,0)$ and $(5,1)$ and $\xi_3$ for the type $(4,1)$. Then $\hat\xi$ satisfies all the inequalities that define $\fP_j$, and its coordinates add up to $1$, so $\hat\xi\in\fP_j$. If the prime $p_i$ lies in $(P_i,(1+\kappa)P_i]$, then $t_i<\log p_i/L\le t_i+\lambda$, and $\lambda\le\kappa/L$. Hence $|t_i-\hat\xi_i|\le\lambda+2/(TL)\le2\kappa/L$ for $2\le i\le k$ and large $N$.
+
+(b) Let $\hat\xi\in\fP_j$ be as in \eqref{eq:adm}. By Proposition \ref{prop:size} there are sets $\cG'$, $\cG''$, sets $g$ and integers $k_g\le6$ such that the conditions (a) and (b) of that proposition hold at the point $\hat\xi$, with $\eps_0=\frac{3}{1000}$. Since both $(t_i)$ and $(\hat\xi_i)$ have sum $1$, \eqref{eq:adm} gives $|t_1-\hat\xi_1|\le2(k-1)\kappa/L\le8\kappa/L$. The conditions of Proposition \ref{prop:size} are linear inequalities in the coordinates with coefficients bounded by $6$, and in the last of them $1-\Sg\ge\frac14$, so that $(\frac{12}{5}+\frac{3}{1000})(1-\Sg)\vth$ exceeds $(\frac{12}{5}+\frac{1}{500})(1-\Sg)\vth$ by at least $\vth/4000$. As $\kappa/L\to0$, for large $N$ the numbers $t_1,\dots,t_k$ satisfy (T2) and (MZ) with the same sets and integers and with $\eps=\frac{1}{500}$. Moreover $P_i\ge N^{a/2}\ge N^{\eps}$, and $t_1\ge\hat\xi_1-8\kappa/L\ge a-8\kappa/L\ge\eps$ by Proposition \ref{prop:size}, that is, $M_0=N^{1-t_1}\le N^{1-\eps}$.
+
+(c) The set $\fP_j^{\flat}$ is compact. By \eqref{eq:adm} the cube $\prod_{i=2}^{k}(t_i,t_i+\lambda]$ of an admissible box lies in the set $K_N$ of all points of $\mathbb{R}^{k-1}$ within distance $3\kappa/L$ of $\fP_j^{\flat}$ in the maximum norm. These cubes are pairwise disjoint and have volume $\lambda^{k-1}$. The function $\Phi(t_2,\dots,t_k)=1/(t_1t_2\cdots t_k)$, with $t_1=1-t_2-\dots-t_k$, is continuous on a neighbourhood of $\fP_j^{\flat}$, since all coordinates of the points of $\fP_j$ are at least $a$. Hence its value at the corner of a cube differs by $o(1)$ from its values in the cube, uniformly, and the sum in (c) is at most $\int_{K_N}\Phi+o(1)$. Finally the volume of $K_N\setminus\fP_j^{\flat}$ tends to $0$, because the sets $K_N$ decrease to the compact set $\fP_j^{\flat}$. So $\int_{K_N}\Phi\to m_j$.
+\end{proof}
+
+\subsection{One box}\label{ss:onebox}
+Let $B$ be the larger of the numbers $B(14,4,\frac{1}{500})$ and $B(17,5,\frac{1}{500})$ of Theorem \ref{thm:short}. The theorem remains true when $B$ is increased, since this only removes moduli. Put
+\[
+D=N^{\theta-1/2}L^{-B},\qquad z=D^{1/2}.
+\]
+
+\begin{lemma}\label{lem:onebox}
+Let $1\le j\le4$ and $k=k_j$. For every box that is admissible for $\fP_j$, the number of $v=n_1p_2\cdots p_k$ assigned to $\fP_j$ with $(p_2,\dots,p_k)$ in the box is at most
+\[
+\bigl(e^{\gamma}+o(1)\bigr)\,V(z)\,\frac{Y}{L}\cdot\frac{\lambda^{k-1}}{t_1t_2\cdots t_k}+O\bigl(YL^{-3k-2}\bigr),
+\]
+uniformly in the box.
+\end{lemma}
+
+\begin{proof}
+Let $x_1=\lceil N-Y\rceil-\frac12$ and $x_2=N-\frac12$. These are half-integers with $N-Y-1\le x_1$, $x_2\le N$ and $x_2-x_1\ge Y-1\ge Y/2$, and every $v\in\cA$ satisfies $x_1<v<x_2$. We use the notation of Section \ref{sec:short} for this window and the given box, with $\eps=\frac{1}{500}$ and $A=3k+2$. By Lemma \ref{lem:boxes}(b) the hypotheses of Theorem \ref{thm:short} hold.
+
+Let $v=n_1p_2\cdots p_k$ be assigned to $\fP_j$, with $(p_2,\dots,p_k)$ in the box. Then $(n_1,p_2,\dots,p_k)$ is a tuple in the sense of Section \ref{ss:tuples} with $y=v$, the number $n_1$ is prime, and by \eqref{eq:n1}
+\[
+n_1>P_{-},\qquad\text{where } P_{-}=\frac{x_1}{(1+\kappa)^{k-1}M_0},
+\]
+so that $\Lambda(n_1)\ge\log P_{-}$. Moreover $N-y$ is a prime not dividing $2N$. Different $v$ give different tuples. Since all terms are non-negative, the number of $v$ in question is at most
+\begin{equation}\label{eq:count}
+\frac{1}{\log P_{-}}\sum_{\substack{\text{tuples}\\ N-y\ \text{prime},\ N-y\,\nmid\,2N}}\Lambda(n_1).
+\end{equation}
+We apply Lemma \ref{lem:sieve} to the numbers $a_n=\sum\Lambda(n_1)$, the sum being over the tuples with $N-y=n$, with $\cP$ and $\omega$ as in the proof of Proposition \ref{prop:prime}, with $J$ in the role of $X$, with $D$ in the role of the level, and with $z=D^{1/2}$, so that $s=2$ and $F(2)=E/2=e^{\gamma}$. For $d\mid P(z)$ we have $(d,N)=1$ and $\sum_{n\equiv0\,(d)}a_n=\Psi_d$, hence $r_d=\Psi_d-J/\varphi(d)$, and Theorem \ref{thm:short} gives $\sum_{d<D,\ d\mid P(z)}|r_d|\ll YL^{-A}$. Therefore
+\[
+\sum_{\substack{\text{tuples}\\ (N-y,P(z))=1}}\Lambda(n_1)\le J\,V(z)\bigl\{e^{\gamma}+o(1)\bigr\}+O\bigl(YL^{-A}\bigr).
+\]
+If $N-y$ is a prime not dividing $2N$ and $N-y\ge z$, then $(N-y,P(z))=1$. By Lemma \ref{lem:mult} there are at most $k!\,z$ tuples with $\Lambda(n_1)\ne0$ and $N-y<z$, and they contribute at most $k!\,zL$. So the sum in \eqref{eq:count} is at most $J\,V(z)\{e^{\gamma}+o(1)\}+O(YL^{-A})$.
+
+By Lemma \ref{lem:primes}(a) we have $\sum_{p\in I_i}1/p=(1+O(1/L))\kappa/(t_iL)=(1+O(1/L))\lambda/t_i$, so that
+\[
+J=\Bigl(1+O\Bigl(\frac1L\Bigr)\Bigr)\,Y\,\frac{\lambda^{k-1}}{t_2\cdots t_k}.
+\]
+Also $\log P_{-}=\log x_1-\log M_0-(k-1)\log(1+\kappa)=t_1L+O(\kappa)$, and $t_1\ge\frac{1}{500}$. Inserting this in \eqref{eq:count} gives the lemma.
+\end{proof}
+
+\subsection{Proof of Proposition \ref{prop:switch}}
+By Lemma \ref{lem:boxes}(a) every $v$ assigned to $\fP_j$ is counted in Lemma \ref{lem:onebox} for exactly one admissible box. There are at most $(2L^{3})^{k-1}$ boxes, and $(2L^{3})^{k-1}L^{-3k-2}\ll L^{-5}$. Hence Lemma \ref{lem:onebox} and Lemma \ref{lem:boxes}(c) give
+\[
+\#\{v\ \text{assigned to}\ \fP_j\}\le\bigl(e^{\gamma}+o(1)\bigr)V(z)\,\frac{Y}{L}\,\bigl(m_j+o(1)\bigr)+O\bigl(YL^{-5}\bigr).
+\]
+The numbers assigned to $\fP_1$ are those counted by $B_{4,0}$, the numbers assigned to $\fP_2$ are those counted by $B_{5,1}$, and the numbers assigned to $\fP_3$ or $\fP_4$ are those counted by $B_{4,1}$. By \eqref{eq:masses},
+\[
+B_{4,0}+\frac12B_{4,1}+\frac12B_{5,1}\le e^{\gamma}\,V(z)\,\frac{Y}{L}\Bigl(\mu_{40}+\frac{\mu_{41}}{2}+\frac{\mu_{51}}{2}+o(1)\Bigr)+O\bigl(YL^{-5}\bigr).
+\]
+By Lemma \ref{lem:V} we have $V(z)=(1+o(1))V(N^{a})\,aL/\log z=(1+o(1))V(N^{a})\,2a/(\theta-\frac12)$, and $Y/L=(\theta+o(1))X$. Since $e^{\gamma}=E/2$ and $XV(N^{a})\gg Y/L^{2}$, the proposition follows.\qed
+
+\section{The size conditions}\label{sec:size}
+
+\begin{proposition}\label{prop:size}
+Let $\frac{63}{100}\le\theta<1$, $\vth=1-\theta$, $a=\frac{13}{200}$, $b=\frac15$ and $\eps_0=\frac{3}{1000}$. Let $(t_1,\dots,t_k)$ be a point of one of the pieces $\fP_1,\dots,\fP_4$ of Section \ref{ss:pieces}, where $t_1$ is the designated coordinate. Then $t_1\ge a$, and the following holds.
+\begin{itemize}
+\item[(a)] The set $\{1,\dots,k\}$ is the union of two disjoint sets $\cG'$ and $\cG''$ with $\sum_{i\in\cG'}t_i\ge\vth+\eps_0$ and $\sum_{i\in\cG''}t_i\ge\vth+\eps_0$.
+\item[(b)] The set $\{2,\dots,k\}$ is a disjoint union of sets $g$ with integers $1\le k_g\le6$ such that $k_g\sum_{i\in g}t_i\ge\vth+\eps_0$ for every $g$ and, with $\Sg=\min(1,\sum_g1/(2k_g))$, either $\Sg=1$, or $\Sg\le\frac34$ and $t_1\ge(\frac{12}{5}+\eps_0)(1-\Sg)\vth$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+We use the original coordinates $\xi_i$ of the pieces. Put $\varrho=\vth+\eps_0$ and $c=(\frac{12}{5}+\eps_0)\vth$. Since $\theta\ge\frac{63}{100}$,
+\[
+\varrho\le0.373,\qquad c\le2.403\cdot0.37=0.88911,\qquad\frac c4\le0.2222775,\qquad\frac c2\le0.444555 .
+\]
+In every piece the designated coordinate is at least $a$, because $\xi_0\ge a$ and $\xi_i\ge b$ for $i\ge1$.
+
+\emph{The piece $\fP_1$.} Here $\frac15\le\xi_1\le\xi_2\le\xi_3\le\xi_4$ and $\xi_1+\dots+\xi_4=1$. For (a) take $\{\xi_1,\xi_2\}$ and $\{\xi_3,\xi_4\}$: the sums are $\xi_1+\xi_2\ge0.4\ge\varrho$ and $\xi_3+\xi_4\ge0.5\ge\varrho$. For (b) the designated coordinate is $\xi_4\ge\frac14$. Take the sets $\{\xi_1,\xi_2\}$ with $k_g=1$ and $\{\xi_3\}$ with $k_g=2$, for which $2\xi_3\ge0.4\ge\varrho$. Then $\Sg=\frac12+\frac14=\frac34$, and $\xi_4\ge0.25>0.2222775\ge c/4=c(1-\Sg)$.
+
+\emph{The piece $\fP_2$.} Here $a\le\xi_0\le b\le\xi_1\le\dots\le\xi_4$. For (a) take $\{\xi_1,\xi_2\}$ and $\{\xi_0,\xi_3,\xi_4\}$. We have $\xi_1+\xi_2\ge0.4$, and $\xi_1+\xi_2\le\xi_3+\xi_4$ gives $\xi_1+\xi_2\le(1-\xi_0)/2$, so that $\xi_0+\xi_3+\xi_4\ge(1+\xi_0)/2\ge0.5325$. For (b) the designated coordinate is $\xi_0$. Take the sets $\{\xi_1,\xi_2\}$ and $\{\xi_3,\xi_4\}$, both with $k_g=1$ and with sums at least $0.4\ge\varrho$. Then $\Sg=1$.
+
+\emph{The pieces $\fP_3$ and $\fP_4$.} Here $a\le\xi_0\le b\le\xi_1\le\xi_2\le\xi_3$. For (a) take $\{\xi_1,\xi_2\}$ and $\{\xi_0,\xi_3\}$. We have $\xi_1+\xi_2\ge0.4\ge\varrho$, and since $\xi_3\ge(1-\xi_0)/3$,
+\begin{equation}\label{eq:thin}
+\xi_0+\xi_3\ge\frac{1+2\xi_0}{3}\ge\frac{1+2a}{3}=\frac{113}{300}=0.37666\ldots>0.373\ge\varrho .
+\end{equation}
+In $\fP_3$ the designated coordinate is $\xi_2\ge0.24$. For (b) take the sets $\{\xi_0,\xi_3\}$ with $k_g=1$, which is admissible by \eqref{eq:thin}, and $\{\xi_1\}$ with $k_g=2$, for which $2\xi_1\ge0.4\ge\varrho$. Then $\Sg=\frac34$ and $\xi_2\ge0.24>0.2222775\ge c(1-\Sg)$.
+
+In $\fP_4$ we have $\xi_2\le0.24$, hence $\xi_1+\xi_2\le0.48$ and
+\[
+\xi_3\ge0.52-\xi_0 .
+\]
+The designated coordinate is $\xi_3$. For (b) take the sets $\{\xi_1,\xi_2\}$ with $k_g=1$ and $\{\xi_0\}$ with $k_g=k_0$, where $k_0=\lceil\varrho/\xi_0\rceil$. Then $k_0\xi_0\ge\varrho$ and $k_0\le\lceil0.373/0.065\rceil=6$. If $k_0=1$, then $\Sg=1$. Let $k_0\ge2$. Then $\Sg=\frac12+\frac{1}{2k_0}\le\frac34$, and since $k_0<\varrho/\xi_0+1$ we have $1/k_0>\xi_0/(\varrho+\xi_0)$ and
+\[
+c(1-\Sg)=\frac c2\Bigl(1-\frac{1}{k_0}\Bigr)<\frac c2\cdot\frac{\varrho}{\varrho+\xi_0}\le0.444555\cdot\frac{0.373}{0.373+\xi_0}.
+\]
+The function
+\[
+h(x)=0.52-x-0.444555\cdot\frac{0.373}{0.373+x}
+\]
+is concave on $[0.065,0.2]$, with $h(0.065)=0.07641\ldots$ and $h(0.2)=0.03061\ldots$, so it is positive on this interval. Hence $\xi_3\ge0.52-\xi_0>c(1-\Sg)$.
+\end{proof}
+
+\begin{remark}\label{rem:thin}
+The inequality \eqref{eq:thin} is the narrowest point of the argument. When $\xi_0=a$ and $\xi_1=\xi_2=\xi_3=(1-a)/3$, the best partition for (T2) has the smaller sum $(1+2a)/3$. So condition (T2) with a given $\eps$ forces
+\[
+a\ge\frac{3(1-\theta+\eps)-1}{2}.
+\]
+\end{remark}
+
+\begin{remark}\label{rem:125}
+The exponent $\frac{12}{5}$ of the density estimate is used in an essential way. Suppose that Lemma \ref{lem:density} were only available with the exponent $3$ in place of $\frac{12}{5}$, so that (MZ) would require $t_1\ge(3+\eps)(1-\Sg)\vth$. At $\theta=0.63$ consider the point $\xi_0=0.19$, $\xi_1=\xi_2=\xi_3=0.27$ of $\fP_3$. Whichever coordinate is designated, each of the other three needs $k_g\ge2$ when it forms a set by itself, so that three sets give $\Sg\le\frac34$, two sets give $\Sg\le\frac12+\frac14$, and one set gives $\Sg\le\frac12$. Thus $\Sg\le\frac34$ in every case, and for $\eps=0.003$ the condition (MZ) would require a designated exponent of at least $3.003\cdot0.37/4=0.2777775$, whereas the largest exponent is $0.27$. With the exponent $\frac{12}{5}$ the requirement is $0.2222775$, and the argument of Proposition \ref{prop:size} applies.
+\end{remark}
+
+\section{The functional and the proof of Theorem \ref{thm:main}}\label{sec:number}
+
+Throughout this section $a=\frac{13}{200}$ and $b=\frac15$, and $\fN(\theta)$ is defined by \eqref{eq:NET}.
+
+\begin{lemma}\label{lem:mono}
+The function $\fN$ is non-decreasing on $(\frac12,1)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lem:sieve} the function $f$ is non-decreasing and $F$ is decreasing. Hence $f(\theta/(2a))$ is non-decreasing in $\theta$ and, for each $t\in[a,b]$, $F((\theta/2-t)/a)$ is non-increasing in $\theta$. The numbers $\mu_{40}$, $\mu_{41}$, $\mu_{51}$ are positive and do not depend on $\theta$, and $\theta/(\theta-\frac12)=1+\frac12(\theta-\frac12)^{-1}$ is decreasing.
+\end{proof}
+
+\begin{proposition}\label{prop:number}
+We have
+\[
+0.091135\le\fN\bigl(\tfrac{63}{100}\bigr)\le0.091137 .
+\]
+\end{proposition}
+
+At $\theta=\frac{63}{100}$ the three terms of \eqref{eq:NET} are
+\[
+f\Bigl(\frac{63}{13}\Bigr)=0.997363457\ldots,\qquad\frac12\int_a^bF\Bigl(\frac{0.315-t}{a}\Bigr)\frac{dt}{t}=0.712867491\ldots,
+\]
+\[
+\frac{\theta Ea}{\theta-\frac12}\Bigl(\mu_{40}+\frac{\mu_{41}}{2}+\frac{\mu_{51}}{2}\Bigr)=0.193360275\ldots,
+\]
+with $\mu_{40}=0.014886346\ldots$, $\mu_{41}=0.312386584\ldots$, $\mu_{51}=0.002488215\ldots$ and $\theta Ea/(\theta-\frac12)=\frac{63}{200}E$. The proof of Proposition \ref{prop:number} consists of two steps, which are carried out in the appendix. First the three terms are reduced to integrals of explicit functions of one variable (Lemmas \ref{lem:A1}, \ref{lem:A2} and \ref{lem:A3}). The integrands are products of non-negative monotone factors. Then a computation in interval arithmetic gives the bounds
+\begin{equation}\label{eq:cert}
+\begin{gathered}
+f\bigl(\tfrac{63}{13}\bigr)\ge0.997363435,\qquad \frac12\int_a^bF\Bigl(\frac{0.315-t}{a}\Bigr)\frac{dt}{t}\le0.712867535,\\
+\mu_{40}\le0.014886392,\qquad\mu_{41}\le0.312386925,\\
+\mu_{51}\le0.002488232,\qquad E\le3.562144836 .
+\end{gathered}
+\end{equation}
+These give $\frac{63}{200}E(\mu_{40}+\frac12\mu_{41}+\frac12\mu_{51})\le0.193360527$ and therefore
+\[
+\fN\bigl(\tfrac{63}{100}\bigr)\ge0.997363435-0.712867535-0.193360527=0.091135373 .
+\]
+The upper bound of the proposition is obtained in the same way from the opposite bounds of Table \ref{tab:encl}.
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Let $\theta$ be fixed with $\frac{63}{100}\le\theta<1$, and $a=\frac{13}{200}$, $b=\frac15$. Propositions \ref{prop:weight}, \ref{prop:prime} and \ref{prop:switch} give
+\begin{multline*}
+\#\{p\le Y\colon\Omega(N-p)\le3,\ P^{-}(N-p)\ge N^{a}\}\\
+\ge X\,V(N^{a})\bigl\{\fN(\theta)+o(1)\bigr\}-O\bigl(YN^{-a}+N^{1/2}\bigr),
+\end{multline*}
+where $X=\li(N^{\theta})$. Since $XV(N^{a})\gg Y/L^{2}$ and $\theta>\frac12$, the last term is $o(XV(N^{a}))$. This proves the first inequality in \eqref{eq:main}, also for the smaller set of the primes $p$ for which $N-p$ has no prime factor below $N^{a}$. By Lemma \ref{lem:mono} and Proposition \ref{prop:number} we have $\fN(\theta)\ge\fN(\frac{63}{100})\ge0.091135$, and Lemma \ref{lem:V} gives $XV(N^{a})\gg C(N)N^{\theta}/(\log N)^{2}$. The threshold for $N$ is ineffective because the implied constants in Lemma \ref{lem:BV} and Theorem \ref{thm:short} are.
+\end{proof}
+
+\section{Remarks on the range of \texorpdfstring{$\theta$}{theta}}\label{sec:remarks}
+
+\begin{remark}
+The lower end $0.63$ of the range is governed by the size conditions and not by the sign of the functional. By Remark \ref{rem:thin} condition (T2), for a mark of size $N^{a}$ and three nearly equal primes, forces $a\ge(3(1-\theta+\eps)-1)/2$. For $a=\frac{13}{200}$ this means $\theta\ge0.6233\ldots+\eps$. For example, at $\theta=0.62$ the exponents $(0.065,\,0.310,\,0.312,\,0.313)$ cannot be split into two sets with sums at least $0.38$, since the best partition has the smaller sum $0.378$.
+\end{remark}
+
+\begin{remark}
+The functional itself changes sign near $\theta=0.60$. With $(a,b)=(\frac{13}{200},\frac15)$ the computation described in the appendix gives $\fN(\frac{61}{100})\ge0.025$ and $\fN(\frac35)\le-0.014$, and for the functional \eqref{eq:NET} formed with $(a,b)=(\frac{3}{50},\frac15)$ it gives a value $\le-0.002578$ at $\theta=\frac35$.
+\end{remark}
+
+\appendix
+
+\section{Reduction to one-dimensional integrals and the computation}\label{sec:app}
+
+We write $E=2e^{\gamma}$ as before.
+
+\subsection{The sieve functions}
+
+\begin{lemma}\label{lem:A1}
+For the functions $F$ and $f$ of Lemma \ref{lem:sieve} we have
+\begin{align*}
+sf(s)&=E\log(s-1)&&(2\le s\le4),\\
+sF(s)&=E\Bigl(1+\int_3^{s}\frac{\log(v-2)}{v-1}\,dv\Bigr)&&(3\le s\le5),\\
+sf(s)&=E\Bigl(\log(s-1)+\int_3^{s-1}\frac{\log(v-2)}{v-1}\,\log\frac{s-1}{v}\,dv\Bigr)&&(4\le s\le6).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:Ff}, for $2\le s\le4$ we have $(sf(s))'=F(s-1)=E/(s-1)$ and $2f(2)=0$, which gives the first formula. For $3\le s\le5$ we have $(sF(s))'=f(s-1)=E\log(s-2)/(s-1)$ and $3F(3)=E$, which gives the second. For $4\le s\le6$,
+\[
+(sf(s))'=F(s-1)=\frac{E}{s-1}\Bigl(1+\int_3^{s-1}\frac{\log(v-2)}{v-1}\,dv\Bigr),\qquad 4f(4)=E\log3 .
+\]
+Integrating from $4$ to $s$ and interchanging the order of integration in the double integral, where $3\le v\le s-1$ and $v+1\le u\le s$, we get
+\[
+sf(s)=E\log(s-1)+E\int_3^{s-1}\frac{\log(v-2)}{v-1}\Bigl(\int_{v+1}^{s}\frac{du}{u-1}\Bigr)dv,
+\]
+and the inner integral is $\log((s-1)/v)$.
+\end{proof}
+
+\subsection{The term from the marks}
+
+\begin{lemma}\label{lem:A2}
+Let $0<a<b$ and $D_0>0$ be real numbers and $s=D_0/a$. Assume that $4\le s\le6$ and $D_0-3a\le b<D_0$. Then
+\[
+\frac12\int_a^bF\Bigl(\frac{D_0-t}{a}\Bigr)\frac{dt}{t}=\frac{E}{2s}\Bigl(\log\frac{b(D_0-a)}{a(D_0-b)}+\int_3^{s-1}\frac{\log(v-2)}{v-1}\,\log\frac{(s-v)(s-1)}{v}\,dv\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+For $a\le t\le b$ put $x(t)=(D_0-t)/a$, so that $0<x(t)\le s-1\le5$. By Lemma \ref{lem:A1} and \eqref{eq:Ff},
+\[
+F(x)=\frac Ex\bigl(1+\Upsilon(x)\bigr),\qquad\text{where}\quad \Upsilon(x)=\int_3^{x}\frac{\log(v-2)}{v-1}\,dv\quad(3\le x\le5)
+\]
+and $\Upsilon(x)=0$ for $0<x\le3$.
+Since $E/x(t)=Ea/(D_0-t)$ and $a/((D_0-t)t)=(a/D_0)(1/t+1/(D_0-t))$,
+\[
+\int_a^b\frac{a\,dt}{(D_0-t)t}=\frac{a}{D_0}\log\frac{b(D_0-a)}{a(D_0-b)} .
+\]
+We have $\Upsilon(x(t))\ne0$ only for $t<D_0-3a$, and $a\le D_0-3a\le b$. In the integral of $\Upsilon(x(t))\,a/((D_0-t)t)$ we interchange the integrations: $v$ runs over $[3,s-1]$, and for given $v$ the variable $t$ runs over $a\le t\le D_0-av$. Since
+\[
+\int_a^{D_0-av}\frac{a\,dt}{(D_0-t)t}=\frac{a}{D_0}\log\frac{(D_0-av)(D_0-a)}{a^{2}v}=\frac{a}{D_0}\log\frac{(s-v)(s-1)}{v},
+\]
+the lemma follows on multiplying by $E/2$ and using $a/D_0=1/s$.
+\end{proof}
+
+At $\theta=\frac{63}{100}$, $a=\frac{13}{200}$, $b=\frac15$ we have $D_0=\theta/2=\frac{63}{200}$, $s=\frac{63}{13}$, $D_0-3a=\frac{3}{25}$, and the argument of the first logarithm is $\frac{2000}{299}$.
+
+\subsection{The masses}
+For $0<w\le\frac13$ and $0<c\le\frac13$ put
+\begin{gather*}
+\phi(w)=\frac{1}{w(1-w)}\log\frac{1-2w}{w},\\
+K(c)=\int_c^{1/3}\phi(w)\,dw,\qquad \cL(c)=\int_c^{1/3}\phi(w)\log\frac wc\,dw .
+\end{gather*}
+
+\begin{lemma}\label{lem:A3}
+Let $a=\frac{13}{200}$ and $b=\frac15$. Then
+\begin{align*}
+\mu_{40}&=\int_{1/4}^{1/3}\phi(w)\log(4w)\,dw,\\
+\mu_{41}&=\int_{40/187}^{1/4}\phi(w)\log\frac{935w-187}{13}\,dw+K\bigl(\tfrac14\bigr)\log\frac{187}{52},\\
+\mu_{51}&=\int_{40/147}^{1/3}\cL(d)\,\frac{5\,dd}{(4d-1)(d+1)} .
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+We use two elementary integrals. For $0<x\le R/2$,
+\begin{equation}\label{eq:in1}
+\int_x^{R/2}\frac{du}{u(R-u)}=\frac1R\log\frac{R-x}{x},
+\end{equation}
+since $1/(u(R-u))=(1/R)(1/u+1/(R-u))$. For $0<x\le R/3$ the substitution $u=Rw$ gives
+\begin{equation}\label{eq:in2}
+\int_x^{R/3}\frac{1}{u(R-u)}\log\frac{R-2u}{u}\,du=\frac1R\,K\Bigl(\frac xR\Bigr).
+\end{equation}
+Also, interchanging the integrations,
+\begin{equation}\label{eq:in3}
+\int_d^{1/3}K(c)\,\frac{dc}{c}=\cL(d)\qquad(0<d\le\tfrac13).
+\end{equation}
+
+\emph{The mass $\mu_{40}$.} In \eqref{eq:mu} integrate first over $t_3$. With $R=1-t_1-t_2$ we have $t_4=R-t_3$, and $t_3$ runs over $[t_2,R/2]$. By \eqref{eq:in1} the integral over $t_3$ is $(1/R)\log((R-t_2)/t_2)$. Now put $R_1=1-t_1$, so that $R=R_1-t_2$. The variable $t_2$ runs over $[t_1,R_1/3]$, and by \eqref{eq:in2} the integral over $t_2$ and $t_3$ is $(1/R_1)K(t_1/R_1)$. Finally $t_1$ runs over $[b,\frac14]$. Hence
+\[
+\mu_{40}=\int_b^{1/4}K\Bigl(\frac{t_1}{1-t_1}\Bigr)\frac{dt_1}{t_1(1-t_1)}=\int_{c_b}^{1/3}K(c)\,\frac{dc}{c}=\cL(c_b),\qquad c_b=\frac{b}{1-b}=\frac14,
+\]
+by the substitution $c=t_1/(1-t_1)$, for which $dc/c=dt_1/(t_1(1-t_1))$, and by \eqref{eq:in3}.
+
+\emph{The mass $\mu_{41}$.} The same computation, with $t_2$ running over $[b,R_1/3]$, shows that the integral over $t_2$ and $t_3$ is $(1/R_1)K(b/R_1)$. Hence
+\[
+\mu_{41}=\int_a^bK\Bigl(\frac{b}{1-t_1}\Bigr)\frac{dt_1}{t_1(1-t_1)}=\int_{c_0}^{c_b}K(c)\,\frac{dc}{c-b},\qquad c_0=\frac{b}{1-a}=\frac{40}{187},
+\]
+by the substitution $c=b/(1-t_1)$, for which $dt_1/(t_1(1-t_1))=dc/(c-b)$. Interchanging the integrations,
+\[
+\mu_{41}=\int_{c_0}^{1/3}\phi(w)\log\frac{\min(w,c_b)-b}{c_0-b}\,dw=\int_{c_0}^{c_b}\phi(w)\log\frac{w-b}{c_0-b}\,dw+K(c_b)\log\frac{c_b-b}{c_0-b},
+\]
+and $c_0-b=\frac{13}{935}$, $c_b-b=\frac{1}{20}$.
+
+\emph{The mass $\mu_{51}$.} Integrate first over $t_4$. With $R=1-t_1-t_2-t_3$ we have $t_5=R-t_4$, and $t_4$ runs over $[t_3,R/2]$, which gives $(1/R)\log((R-t_3)/t_3)$ by \eqref{eq:in1}. With $R_2=1-t_1-t_2$ the variable $t_3$ runs over $[t_2,R_2/3]$, and by \eqref{eq:in2} the integral over $t_3$ and $t_4$ is $(1/R_2)K(t_2/R_2)$. With $R_1=1-t_1$ the variable $t_2$ runs over $[b,R_1/4]$. The substitution $c=t_2/(R_1-t_2)$, for which $dt_2/(t_2(R_1-t_2))=dc/(R_1c)$, and \eqref{eq:in3} show that the integral over $t_2$, $t_3$, $t_4$ is
+\[
+\frac{1}{R_1}\int_{b/(R_1-b)}^{1/3}K(c)\,\frac{dc}{c}=\frac{1}{1-t_1}\,\cL\Bigl(\frac{b}{1-t_1-b}\Bigr).
+\]
+The variable $t_1$ runs over $[a,1-4b]=[a,b]$. With $d=b/(1-b-t_1)$ we have $t_1=((1-b)d-b)/d$, $1-t_1=b(d+1)/d$ and $dt_1=b\,dd/d^{2}$, so that
+\[
+\mu_{51}=\int_a^{b}\cL\Bigl(\frac{b}{1-t_1-b}\Bigr)\frac{dt_1}{t_1(1-t_1)}=\int_{d_0}^{1/3}\cL(d)\,\frac{dd}{((1-b)d-b)(d+1)},
+\]
+where $d_0=b/(1-a-b)=\frac{40}{147}$.
+For $b=\frac15$ the last denominator is $(4d-1)(d+1)/5$.
+\end{proof}
+
+\subsection{The computation}\label{ss:comp}
+Let $s=\frac{63}{13}$ and
+\begin{align*}
+I_f&=\int_3^{s-1}\frac{\log(v-2)}{v-1}\,\log\frac{s-1}{v}\,dv,\\
+I_F&=\int_3^{s-1}\frac{\log(v-2)}{v-1}\,\log\frac{(s-v)(s-1)}{v}\,dv .
+\end{align*}
+By Lemmas \ref{lem:A1} and \ref{lem:A2},
+\[
+f(s)=\frac Es\bigl(\log(s-1)+I_f\bigr),\qquad\frac12\int_a^bF\Bigl(\frac{0.315-t}{a}\Bigr)\frac{dt}{t}=\frac{E}{2s}\Bigl(\log\frac{2000}{299}+I_F\Bigr).
+\]
+Together with Lemma \ref{lem:A3} this expresses $\fN(\frac{63}{100})$ through $E$, logarithms of rational numbers, and the integrals $I_f$, $I_F$, $K(\frac14)$, $\mu_{40}$, $\mu_{41}$, $\mu_{51}$.
+
+On the ranges of integration all factors of the integrands are non-negative and monotone: $\log(v-2)$ is increasing and $1/(v-1)$, $\log((s-1)/v)$, $\log((s-v)(s-1)/v)$ are decreasing on $[3,s-1]$, the function $\phi$ is decreasing on $(0,\frac13]$, since $(1-2w)/w$ is decreasing and $w(1-w)$ is increasing there, the factors $\log(4w)$, $\log((935w-187)/13)$ and $\log(w/d)$ are increasing in $w$, and $\cL(d)$ and $5/((4d-1)(d+1))$ are decreasing in $d$ for $d>\frac14$. Therefore, on an interval $[u,u']$ of the range, an integrand is at most the product of the values of its factors at those endpoints where they are largest, and at least the product of the values at the opposite endpoints. Summing over the cells of a mesh gives upper and lower sums for each integral.
+
+A computation in interval arithmetic along these lines gives the enclosures of Table \ref{tab:encl}. Its details are as follows. Each range of integration is divided into $10^{6}$ cells of equal length. In the integral for $\mu_{51}$ the same mesh points $d_i$ serve for the outer variable $d$ and for the inner variable $w$: the number $\cL(d_i)$ is bounded from above and from below by the upper and lower sums of $\int_{d_i}^{1/3}\phi(w)\log(w/d_i)\,dw$ over the cells to the right of $d_i$. All real numbers are represented by lower and upper bounds that are integers at the scale $2^{128}$, every operation is rounded downwards in lower bounds and upwards in upper bounds, and the final combination of the terms is carried out in exact rational arithmetic. Logarithms of positive rationals are computed from $\log y=2\operatorname{artanh}((y-1)/(y+1))$, after a reduction of the argument by a power of $2$ and a factor $1+j/256$, and from the series $\operatorname{artanh}x=\sum_{i\ge0}x^{2i+1}/(2i+1)$, whose remainder after the term $x^{n}/n$ is at most $x^{n+2}/((n+2)(1-x^{2}))$ for $0\le x\le\frac13$. Euler's constant is enclosed by
+\[
+H_n-\log n-\frac{1}{2n}<\gamma<H_n-\log\bigl(n+\tfrac12\bigr),\qquad H_n=\sum_{i\le n}\frac1i,
+\]
+with $n=10^{6}$. These inequalities hold for every $n\ge1$, because the left side is increasing in $n$, the right side is decreasing, and both tend to $\gamma$. Finally $e^{\gamma}$ is computed from the exponential series, whose remainder after the term $x^{j}/j!$ is positive and at most $2/(j+1)!$ for $0<x<1$, with $j=60$.
+
+\begin{table}[ht]
+\caption{Enclosures at $\theta=\frac{63}{100}$, $a=\frac{13}{200}$, $b=\frac15$, rounded outwards.}\label{tab:encl}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{lll}
+quantity & lower bound & upper bound\\
+\hline
+$E$ & $3.562144835980$ & $3.562144835981$\\
+$I_f$ & $0.009798930057$ & $0.009798991288$\\
+$f(\frac{63}{13})$ & $0.997363435073$ & $0.997363480080$\\
+$I_F$ & $0.039195727214$ & $0.039195958167$\\
+$\frac12\int_a^bF((0.315-t)/a)\,dt/t$ & $0.712867449520$ & $0.712867534401$\\
+$K(\frac14)$ & $0.147220522926$ & $0.147220830992$\\
+$\mu_{40}$ & $0.014886302267$ & $0.014886391187$\\
+$\mu_{41}$ & $0.312386243833$ & $0.312386924891$\\
+$\mu_{51}$ & $0.002488198637$ & $0.002488231881$\\
+$\frac{63}{200}E(\mu_{40}+\frac12\mu_{41}+\frac12\mu_{51})$ & $0.193360025050$ & $0.193360525574$\\
+$\fN(\frac{63}{100})$ & $0.091135375098$ & $0.091136005509$
+\end{tabular}
+\end{table}
+
+The bounds \eqref{eq:cert} are those of Table \ref{tab:encl}, rounded further. The values stated in the remarks of Section \ref{sec:remarks} are obtained by the same computation with the other parameters, for which Lemmas \ref{lem:A1} and \ref{lem:A2} apply as well, and with the formulas for $\mu_{41}$ and $\mu_{51}$ in terms of $c_0$, $c_b$, $d_0$ given in the proof of Lemma \ref{lem:A3}.
+
+\begin{thebibliography}{99}
+
+\bibitem{CaiLu}
+Y.~C. Cai and M.~G. Lu, \emph{Chen's theorem in short intervals}, Acta Arith. \textbf{91} (1999), 311--323.
+
+\bibitem{Da80}
+H. Davenport, \emph{Multiplicative number theory}, 2nd ed., revised by H.~L. Montgomery, Graduate Texts in Mathematics 74, Springer, New York, 1980.
+
+\bibitem{Ga70}
+P.~X. Gallagher, \emph{A large sieve density estimate near $\sigma=1$}, Invent. Math. \textbf{11} (1970), 329--339.
+
+\bibitem{Gr82}
+G. Greaves, \emph{A weighted sieve of Brun's type}, Acta Arith. \textbf{40} (1982), 297--332.
+
+\bibitem{Gr86}
+G. Greaves, \emph{The weighted linear sieve and Selberg's $\lambda^{2}$-method}, Acta Arith. \textbf{47} (1986), 71--96.
+
+\bibitem{Hu75}
+M.~N. Huxley, \emph{Large values of Dirichlet polynomials III}, Acta Arith. \textbf{26} (1975), 435--444.
+
+\bibitem{Iw74}
+H. Iwaniec, \emph{On zeros of Dirichlet's $L$ series}, Invent. Math. \textbf{23} (1974), 97--104.
+
+\bibitem{Iw80}
+H. Iwaniec, \emph{Rosser's sieve}, Acta Arith. \textbf{36} (1980), 171--202.
+
+\bibitem{Ju77}
+M. Jutila, \emph{On Linnik's constant}, Math. Scand. \textbf{41} (1977), 45--62.
+
+\bibitem{Li24}
+R. Li, \emph{A remark on large even integers of the form $p+P_3$}, preprint, arXiv:2403.09691, 2024.
+
+\bibitem{Li3}
+R. Li, \emph{On Chen's theorem, Goldbach's conjecture and almost prime twins III}, preprint, doi:10.33774/coe-2025-5kl50.
+
+\bibitem{MZ}
+K. Matom\"aki and S. Zuniga-Alterman, \emph{Weighted sieves with switching}, Math. Proc. Cambridge Philos. Soc. \textbf{179} (2025), 351--372, arXiv:2405.19063.
+
+\bibitem{MV}
+H.~L. Montgomery and R.~C. Vaughan, \emph{Multiplicative number theory I. Classical theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, Cambridge, 2007.
+
+\bibitem{PPS1}
+A. Perelli, J. Pintz and S. Salerno, \emph{Bombieri's theorem in short intervals}, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{11} (1984), 529--539.
+
+\bibitem{PPS2}
+A. Perelli, J. Pintz and S. Salerno, \emph{Bombieri's theorem in short intervals. II}, Invent. Math. \textbf{79} (1985), 1--9.
+
+\bibitem{Ri}
+H.-E. Richert, \emph{Lectures on sieve methods}, Tata Institute of Fundamental Research, Bombay, 1976.
+
+\bibitem{TZ}
+J. Thorner and A. Zaman, \emph{Refinements to the prime number theorem for arithmetic progressions}, Math. Z. \textbf{306} (2024), Paper No. 54. The numbering used here is that of the version arXiv:2108.10878v2.
+
+\bibitem{Va75}
+R.~C. Vaughan, \emph{Mean value theorems in prime number theory}, J. London Math. Soc. (2) \textbf{10} (1975), 153--162.
+
+\bibitem{Wu93}
+J. Wu, \emph{Th\'eor\`emes g\'en\'eralis\'es de Bombieri--Vinogradov dans les petits intervalles}, Quart. J. Math. Oxford Ser. (2) \textbf{44} (1993), 109--128.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,230 @@
+
+\makeatletter
+\@ifundefined{introthm}{%
+  \theoremstyle{plain}%
+  \providecommand{\introthmname}{}%
+  \newtheorem*{introthminner}{\protect\introthmname}%
+  \newenvironment{introthm}[1]{\renewcommand{\introthmname}{#1}\begin{introthminner}}{\end{introthminner}}%
+}{}
+\makeatother
+\providecommand{\QRH}{\mathrm{QRH}}
+\providecommand{\RE}{\mathrm{RE}}
+\providecommand{\Bexp}{\mathfrak B_{\mathrm{exp}}}
+\providecommand{\Bpoly}{\mathfrak B_{\mathrm{poly}}}
+\providecommand{\Bwide}{\mathfrak B_{\mathrm{wide}}}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Sums over \texorpdfstring{$N-p$}{N - p}}\label{ssec:intro-Np}
+Let $N$ be a large integer. This paper studies sums $\sum_{p<N}f(N-p)$ over primes $p$; with $f=\Lambda$ such a sum counts, with
+weights, the representations of $N$ as a prime plus a prime power. They are the reflected counterparts of the shifted sums
+$\sum_{p\le x}f(p+h)$, but a theorem for a fixed shift $h$ does not give them: at the reflection the shift is $-N$, which grows with the
+range of summation, the arguments $p$ and $N-p$ move in opposite directions, and the error terms of fixed-shift theorems may depend
+on $h$.
+
+At fixed shifts there has been recent progress by a method that weights a shifted value by its divisors $a=p_1\cdots p_K$ with one
+prime from each of $K$ bands of auxiliary primes, and controls the resulting bilinear sums by an operator method \cite{PD}. L\"u, Wang
+and Wu used it to obtain $\sum_{p\le x}\mu(p+2)=o(\pi(x))$ \cite{LWW}. Jiang, Lau and L\"u obtained an asymptotic formula for primes
+of the form $u^2+v^2+1$ \cite{JLL}, and Hu, L\"u, Wang and Wu, building also on \cite{WDG} and \cite{Walsh}, obtained
+$\sum_{x<n\le2x}\Lambda(n)\tau_k(n+h)=C_{k,h}\,x(\log x)^{k-1}+o_{k,h}(x(\log x)^{k-1})$ for every fixed $k\ge2$ and every fixed
+$h\ne0$ \cite[Theorem~1.1]{HLWW}. At the reflection, Guo carried the arguments of \cite{LWW} over to $\sum_{p<N}\mu(N-p)$, under
+hypotheses recalled in \S\ref{ssec:credit} \cite{Guo}. All of these are recent preprints.
+
+Classically, binary Goldbach with the Hardy--Littlewood asymptotic is known for almost all even $N$
+\cite{Chudakov37,vdCorput37,Estermann38}, and every large even $N$ is the sum of a prime and a number with at most two prime factors
+\cite{Chen73}. For divisor weights of dimension two the reflected problem is classical: the
+case $k=2$ of the sum $\sum_{1\le t<N}\Lambda(t)\tau_k(N-t)$ of Theorem~A below is covered by Assing, Blomer and Li's uniform
+Titchmarsh divisor theorem \cite[Theorem~1.1]{ABL}, and Elliott and Halberstam's asymptotic for $\sum_{p<n}2^{\omega(n-p)}$ holds for
+every $n\ge3$ \cite{EH66}, \cite[(1.1)]{GG}.
+
+\emph{Parity.} Selberg's sequence $a_n=1+\lambda(n)$, with $\lambda$ the Liouville function, vanishes at every prime, yet its sums
+over the multiples of $d$ behave like those of the sequence $a_n=1$, on average over $d$ up to every level $x^{1-\varepsilon}$
+\cite{Selberg}, \cite[p.~1045]{FI98}, \cite[p.~1664]{Ford05}. In the dimension-one setting of Bombieri's asymptotic sieve, under its additional growth and regularity conditions, information
+of this kind up to every level $x^{1-\varepsilon}$ determines the weighted counts described in \cite[\S2]{FIent}, for a given number
+of distinct prime factors, only up to one factor $\delta(x)\in[0,2]$. This enters as $\delta(x)$ for one parity of that number and as
+$2-\delta(x)$ for the other, and every value in $[0,2]$ occurs for some sequence \cite{Bombieri76}, \cite[\S2]{FIent}; see also
+\cite[Theorem~1]{Ford05}. The counts in Theorems~B and~C below are restricted to integers $N-p$ with exactly $K+1$ prime factors, and
+Theorem~D concerns the primes themselves. Their proofs use an input that sees parity: Hypothesis~RE of \S\ref{ssec:RE}, reflected
+bilinear estimates of the kind on which the reflected theorems for $\mu$ and $\lambda$ rest. Theorem~A is not of this kind: its
+asymptotic would follow from distribution in progressions at a level above $1-1/k$ (\S\ref{ssec:credit}).
+
+\subsection{Results}\label{ssec:intro-results}
+For even $n$ put $\mathfrak S(n)=2C_2\prod_{p\mid n,\ p>2}(p-1)/(p-2)$, with $C_2=\prod_{p>2}(1-(p-1)^{-2})$, and
+$G(N)=\sum_{1\le n<N}\Lambda(n)\Lambda(N-n)$. The premises named below are stated in \S\ref{sec:hyp}: the zero-free half-plane
+$\QRH(\theta)$ of Definition~\ref{def:qrh}, the numbered statements of preprints listed in \S\ref{ssec:preprints}, Hypothesis
+$\RE(\mathfrak B,\theta)$ of \S\ref{ssec:RE}, and the classical inputs of \S\ref{ssec:classical}. Table~\ref{tab:inputs} shows which
+theorem uses which. The zero-free half-plane has two sources (\S\ref{ssec:qrh}): the preprint \cite{QRH} asserts $\QRH(7/8)$, and
+$\QRH(\theta)$ for every $\theta\in[1/2,1)$ would follow from the generalised Riemann hypothesis for Dirichlet $L$-functions, of which a
+proof has been announced \cite{Alpoge}. We keep it as a premise. The statements below are short forms; the full statements are in
+\S\S\ref{sec:thmA}--\ref{sec:thmD}.
+
+\begin{introthm}{Theorem A}
+Assume $\QRH(7/8)$, the statements of \cite{PD}, \cite{WDG}, \cite{Walsh} and \cite{HLWW} listed in \S\ref{ssec:preprints}, and the
+classical inputs of \S\ref{ssec:classical}. Fix an integer $k\ge3$ and put
+\begin{equation}\label{eq:intro-Ck}
+C_k(N)=\frac1{(k-1)!}\prod_{p\mid N}\bigl(1-p^{-1}\bigr)^{k-1}\prod_{p\nmid N}\frac{1-p^{-1}(1-p^{-1})^{k-1}}{1-p^{-1}}.
+\end{equation}
+Then
+\[
+\lim_{X\to\infty}\ \sup_{N\ge X}\ \Biggl|\frac{\sum_{1\le t<N}\Lambda(t)\tau_k(N-t)}{C_k(N)\,N(\log N)^{k-1}}-1\Biggr|=0,
+\]
+the supremum being over all integers $N\ge X$, even and odd. Moreover,
+$\sum_{p<N}\tau_k(N-p)=C_k(N)N(\log N)^{k-2}(1+o(1))$ as $N\to\infty$ through all integers.
+\end{introthm}
+
+Here $k$ is fixed: the theorem does not allow $k$ to grow with $N$. The order of magnitude $C_k(N)N(\log N)^{k-1}$ follows from
+classical sieve inputs (\S\ref{sec:thmA}); the content of Theorem~A is the ratio $1$. In our proof $\QRH(7/8)$ enters only through the
+estimates of \S\ref{ssec:A-arith}, and without it two arithmetic estimates that the proof needs remain unproved.
+
+Theorems~B--D assume Hypothesis~RE, a pair of reflected minor- and major-arc estimates for one bilinear square, at three systems
+$\Bexp$, $\Bpoly$, $\Bwide$ of auxiliary prime bands. Hypothesis~RE is ours; it is not proved in this paper, and no proof of it is in
+print. Given it, each of these proofs follows the plan of \cite{LWW}: a form of Vaughan's identity on integers without small prime
+factors (Proposition~\ref{prop:vaughan}, which is \cite[Proposition~2.1]{LWW}) splits the sum into Type~I sums, which we estimate by
+theorems of Bombieri--Vinogradov type, and a Type~II sum, which Cauchy's inequality reduces to the square that Hypothesis~RE
+controls. The zero-free half-plane $\QRH(\theta)$ enters Theorems~B--D only through the major-arc half of Hypothesis~RE.
+
+For Theorems~B and~C, $\delta\in(0,1/4)$ is fixed, $\mathcal X_N^\delta=\{N/2^j:\ j\ge2\text{ an integer},\ 2^{-j}\ge\delta\}$, and
+$L=\log x$. For $K$ bands $\mathcal P_1,\dots,\mathcal P_K$ of primes, put $\mathcal P_i^N=\{p\in\mathcal P_i:\ p\nmid N\}$, let
+$\mathcal A^N$ be the set of products $p_1\cdots p_K$ with $p_i\in\mathcal P_i^N$, and let $P_N(x)$ be the number of primes
+$p\in(x,2x]$ with $N-p=ah$ for some $a\in\mathcal A^N$ and some prime $h$.
+
+\begin{introthm}{Theorem B}
+Assume $\QRH(\theta)$ and Hypothesis $\RE(\Bexp,\theta)$ for a fixed $\theta<1$, together with Proposition~\ref{prop:vaughan} and the
+classical inputs. Fix $A'>0$, an integer $K\ge K_0(A')$, where $K_0(A')$ is the explicit threshold of \S\ref{sec:thmB}, and exponents
+$1/10<a_1<\dots<a_K<1/5$, and let $\mathcal P_i=\{p:\ \exp(L^{a_i})<p\le\exp(2L^{a_i})\}$. Then there is $x_0$, depending only on
+$\delta$, $A'$, $K$, $(a_i)$ and $\theta$, such that for every even $N$ and every $x\in\mathcal X_N^\delta$ with $x\ge x_0$,
+\[
+P_N(x)=\sum_{a\in\mathcal A^N}\frac{\mathfrak S(aN)}a\int_x^{2x}\frac{du}{\log u\,\log((N-u)/a)}+O\bigl(xL^{-A'-1}\bigr),
+\]
+and the main term equals $\mathfrak S(N)(\log2)^K(x/L^2)\bigl(1+O_{K,\delta}(L^{-0.1})\bigr)$. If $A'>1$, every sufficiently large
+even $N$ is $p+ah$ with $p\in(N/4,N/2]$ and $h$ prime and $a\in\mathcal A^N$ for the bands at $L=\log(N/4)$. The implied constants
+depend only on $\delta$, $A'$, $K$, $(a_i)$ and $\theta$; neither they nor $x_0$ are effective.
+\end{introthm}
+
+\begin{introthm}{Theorem C}
+Assume $\QRH(7/8)$ and Hypothesis $\RE(\Bpoly,7/8)$, together with Proposition~\ref{prop:vaughan} and the classical inputs. Fix
+$A'>1$, and choose $K$, $c_1$ and $c_i=5^{i-1}c_1$ as in \S\ref{sec:thmC}; let $\mathcal P_i=\{p:\ L^{c_i}<p\le L^{2c_i}\}$ and
+$S_K=c_1+\dots+c_K$. Then there is $x_0$, depending only on $\delta$, $A'$ and the choices of \S\ref{sec:thmC}, such that for every
+even $N$ and every $x\in\mathcal X_N^\delta$ with $x\ge x_0$,
+\[
+P_N(x)=\mathfrak S(N)(\log2)^K\frac x{L^2}\Bigl(1+O_K\Bigl(\frac1{c_1\log L}\Bigr)+O_\delta\Bigl(\frac{S_K\log L}L\Bigr)
++O\bigl(L^{1-A'}\bigr)\Bigr).
+\]
+Hence every sufficiently large even $N$ is $p+aq$ with $p$ and $q$ prime and $a$ a product of exactly $K$ distinct primes, one from
+each band at $L=\log(N/4)$, none dividing $N$, with $(\log(N/4))^{S_K}<a\le(\log N)^{2S_K}$. The implied constants depend only on
+$\delta$, $A'$ and these choices; neither they nor $x_0$ are effective.
+\end{introthm}
+
+The bands of Theorem~C are polylogarithmic, but their fixed exponent is enormous. Here $2S_K=c_1(5^K-1)/2$, and the choices of \S\ref{sec:thmC} force
+$K\ge4801$ and $c_1>8K^2$, so that $2S_K>10^{3363}$; the bound $a\le(\log N)^{2S_K}$ improves on the trivial bound $a<N$ only when
+$\log N>7.7\cdot10^{3366}$ (\S\ref{sec:thmC}).
+
+For Theorem~D let $L=\log N$. For a modulus $d$ and a real $y$ we compare the prime count $\Psi(y;d,N)$ with the local model
+$M_N(y;d)$, where
+\begin{gather*}
+\Psi(y;d,N)=\sum_{\substack{1\le n\le\min(y,N-1)\\ n\equiv N\ (\mathrm{mod}\ d)}}\Lambda(n),\\
+M_N(y;d)=\frac d{\varphi(d)}\frac N{\varphi(N)}\,\#\{k\ge1:\ 1\le N-kd\le y,\ (k,N)=1\},
+\end{gather*}
+and put
+\begin{equation}\label{eq:intro-E}
+\mathcal E'_N(Q)=\sum_{\substack{1\le d<Q\\(d,N)=1}}\ \max_{0\le y\le N}\bigl|\Psi(y;d,N)-M_N(y;d)\bigr|.
+\end{equation}
+
+\begin{introthm}{Theorem D}
+Assume $\QRH(\theta)$ and Hypothesis $\RE(\Bwide,\theta)$ for a fixed $\theta<1$, together with Proposition~\ref{prop:vaughan} and the
+classical inputs. Fix $0<a<1/5$, and choose the number $K$ of bands, their width, their exponents and the other parameters as in
+\S\ref{sec:thmD}, the bands after $a$. Then, uniformly over even $N$,
+\[
+G(N)=\mathfrak S(N)N+O\bigl(L\,\mathcal E'_N(Ne^{-L^a/2})\bigr)+o(N).
+\]
+If, moreover, there are fixed $\varepsilon>0$ and $C_H$ such that, for every sufficiently large even $N$,
+\begin{equation}\label{eq:intro-Ia}
+(I'_a)\qquad\mathcal E'_N(Ne^{-L^a/2})\le C_HNL^{-1-\varepsilon},
+\end{equation}
+then $G(N)\sim\mathfrak S(N)N$, and every sufficiently large even $N$ is a sum of two primes.
+\end{introthm}
+
+The second assertion is a conditional implication: $(I'_a)$ is beyond known techniques and is not proved here, and Theorem~D is not a
+present route to Goldbach's conjecture. The level $Ne^{-L^a/2}$ exceeds every fixed power $N^\nu$ with $\nu<1$. For general
+sequences, distribution information of this kind does not by itself detect primes: Selberg's example above satisfies an analogue of
+$(I'_a)$ at the same level, with the model $t/d$ in place of $M_N(y;d)$ (\S\ref{sec:thmD}). In Theorem~D the parity-sensitive input is
+a cancellation estimate for a smoothed truncation of $\Lambda$ at the integers $N-p$, and it is deduced from Hypothesis~RE.
+
+\subsection{What is not claimed}\label{ssec:intro-limits}
+Nothing in this paper is unconditional. Each theorem rests on preprints that had not been refereed when this paper was written, and
+Theorems~B--D also on Hypothesis~RE. If $\QRH(7/8)$ or one of the preprint statements that Theorem~A uses fails, Theorem~A says
+nothing; if Hypothesis~RE fails for the band system that one of Theorems~B--D uses, that theorem says nothing. $\QRH(7/8)$ can fail
+only if both \cite[Theorem~1.1]{QRH} and the proof announced in \cite{Alpoge} are wrong. No threshold in this
+paper is claimed to be effective, and Theorem~A gives no rate. Theorems~B and~C are proved only for the dyadic
+$x\in\mathcal X_N^\delta$, and they are statements about the sum over $a\in\mathcal A^N$: they give some $a$ for each large even $N$,
+and nothing for an individual $a$. Since
+$1\notin\mathcal A^N$, neither Theorem~B nor Theorem~C gives a representation of $N$ as a sum of two primes, and Theorem~A, which
+concerns $\tau_k(N-p)$ with $k\ge3$, gives none either. We claim no result for $\mu(N-p)$ or
+$\lambda(N-p)$. Hypothesis $(I'_a)$ is not proved; we know of no result that contradicts it, and \S\ref{sec:thmD} compares it with the
+known irregularities of primes in progressions to large moduli.
+
+\subsection{Prior work and credit}\label{ssec:credit}
+The auxiliary band primes and the operator method behind Theorems~B--D come from OpenAI's preprint \cite{PD}, whose method builds on
+the work of Helfgott and Radziwi{\l}{\l} \cite{HR} and its development by Pilatte \cite{Pil} and whose Theorem~3.1 is stated
+for every function $F$ with $|F|\le1$ that is invariant under multiplication by the band primes, and from L\"u, Wang and Wu
+\cite{LWW}, who adapted it to
+$\sum_{p\le x}\mu(p+2)$. Guo \cite{Guo} carried these arguments over to the reflection $N-p$. Assuming that the arguments of
+\cite[version~1, \S\S4.2--4.7 and (A.2)--(A.4)]{LWW} are correct as written and, for general $N$, a zero-free region for Dirichlet
+$L$-functions close to the line $\Re s=1$, which any zero-free half-plane $\Re s>\theta$ with $\theta<1$ implies, he proves
+$\sum_{p<N}\mu(N-p)=o(\pi(N))$ as $N\to\infty$ through the even integers, and the same for $\lambda$; version~2 adds the rate
+$O(\pi(N)/\sqrt{\log\log N})$. When $\operatorname{rad}(N)\le(\log N)^{O(1)}$ he does not need the zero-free assumption; if the
+proof announced in \cite{Alpoge} holds, it supplies that zero-free region for all large $N$. His proof
+contains reflected minor- and major-arc estimates for the cofactor square \cite[version~2, Propositions~5.3 and~6.1 and
+Theorem~6.13]{Guo}, and Hypothesis~RE asserts estimates of the same form. For bands of the type of Theorem~B he obtains such
+estimates, under the same assumptions, with different parameters; for instance, in version~2 his bilinear variables are
+$\exp((\log N)^{3/4})$-rough, and his bands are based on $\log N$ rather than on $\log x$. His major-arc estimate is proved for the
+specific coefficients of his proof, not for the whole class in (RE2). The bands of Theorem~C, of polylogarithmic primes, lie below
+the range of exponents that Guo treats, all of which exceed $1/10$; and each of his bands has reciprocal mass $\log2+o(1)$, while
+the bands of Theorem~D have reciprocal mass tending to infinity.
+
+The extraction of a band divisor $a=p_1\cdots p_K$ from a shifted value also appears at fixed shifts, in Jiang, Lau and L\"u
+\cite{JLL} and in Hu, L\"u, Wang and Wu \cite{HLWW}. Theorem~A transfers the method of \cite{HLWW}, which rests on \cite{PD},
+\cite{WDG} and Walsh's work \cite{Walsh}, from fixed shifts to the reflection; their Theorem~1.1 as stated does not imply it, since its
+error term and threshold may depend on the shift. The divisor model, the auxiliary marks, the graph constructions and the final
+assembly are those of \cite{PD}, \cite{WDG}, \cite{Walsh} and \cite{HLWW}; the arguments written here are the transfer lemmas of
+\S\ref{sec:thmA} and their uniformity in $N$. For $k=2$ the reflected problem is classical, and \cite[Theorem~1.1]{ABL} gives a sharper
+unconditional result, uniform in $N$; we claim nothing for $k=2$.
+Elliott's Gaussian refinement of the asymptotic for $\sum_{p<n}2^{\omega(n-p)}$ was proved by Gorodetsky and Grimmelt
+\cite[Theorem~1.1]{GG}. Under an Elliott--Halberstam hypothesis at a level above $1-1/k$, the asymptotic of Theorem~A follows by a
+classical argument (\S\ref{sec:thmA}; for fixed shifts see \cite[\S1.1]{MRT}).
+
+Read for the weight $\one_{\mathcal A^N}$, which depends on $N$ and vanishes at $1$ (Friedlander and Iwaniec take their weight to be $1$ at $1$ \cite[\S8]{FIent}), their generalised Hardy--Littlewood conjecture \cite[(12-1)--(12-2)]{FIent} predicts the
+asymptotics of Theorems~B and~C. Li and Liu \cite[Theorem~1.1]{LL},
+extending Chen \cite{Chen73}, state that every sufficiently large even $N$ is $p+rq$ with $p$ and $q$ prime and $r=1$ or a prime
+$r\le q^{0.9}$; in Theorems~B and~C the cofactor $a$ is composite. Under zero-free half-plane hypotheses the exceptional set of binary
+Goldbach has been bounded further \cite{PA,LiLiu2}. J.~Li and J.~Liu have posted a derivation of binary Goldbach for every large even
+$N$ under the generalised Riemann hypothesis for Dirichlet $L$-functions together with a further hypothesis of theirs \cite{LiLiuCG}.
+Gou, Wang and Xu derive
+$G(N)=\mathfrak S(N)N+O_\varepsilon(N^{1-\omega_D+\varepsilon})$ for every even $N$ and every $\varepsilon>0$ from the generalised
+Riemann hypothesis for Dirichlet $L$-functions and a ratios conjecture for primitive Dirichlet $L$-functions, which they assume
+uniformly over all conductors with a power saving $\omega_D>0$ in the error term \cite[Theorem~1.1 and Hypothesis~1.1]{GWX}. If the
+proof announced in \cite{Alpoge} holds, the first of these derivations rests on the further hypothesis of Li and Liu alone, and the
+second on the ratios conjecture alone.
+
+Conditional reductions of binary Goldbach of a related kind are known. Continuing work of Pan \cite{Pan82}, Huang and Li show that the
+Elliott--Halberstam conjecture for the primes at level $N^{\theta_{\mathrm{HL}}}(\log N)^{12+\epsilon}$, together with its variant twisted by the
+M\"obius function at level $N^{1-\theta_{\mathrm{HL}}}$, for some fixed $0<\theta_{\mathrm{HL}}<1$, implies that every sufficiently large even integer is a sum of
+two primes, and remark that their hypotheses are needed only for the residue class $N\bmod q$ \cite[Theorem~1, Corollary~1 and the
+remark after it]{HL}. An analogous result for twin primes is due to Murty and Vatwani \cite{MV}. Theorem~D differs in its levels and in
+the form of its inputs. Where Huang and Li fix $\theta_{\mathrm{HL}}<1$, the distribution hypothesis $(I'_a)$ is at the level $Ne^{-L^a/2}$, which eventually
+exceeds $N^\nu$ for every fixed $\nu<1$, but asks only for a saving $L^{-1-\varepsilon}$ against the exact local model $M_N(y;d)$. Its
+M\"obius-twisted input is one smoothed combination of M\"obius sums at moduli below $\exp(L^a)$, deduced from Hypothesis~RE rather
+than assumed. \S\ref{sec:thmD} also compares Theorem~D with the asymptotic sieves of Bombieri \cite{Bombieri76} and of Friedlander and
+Iwaniec \cite{FI98}, and with \cite{Ford05}.
+
+We found no earlier statement of Theorems~A--D in the literature we searched.
+
+\subsection{Organisation}\label{ssec:intro-org}
+\S\ref{sec:hyp} states the zero-free half-plane, the preprint inputs, the band systems and Hypothesis~RE, and the classical inputs, with
+a table of which theorem uses which. \S\ref{sec:thmA} proves Theorem~A, \S\ref{sec:thmB} Theorem~B, and \S\ref{sec:thmC} Theorem~C,
+by the changes that polylogarithmic bands require in the proof of Theorem~B. \S\ref{sec:thmD} proves Theorem~D, the conditional
+reduction. Appendix~\ref{app:contracts} restates the numbered statements of the preprints that are used, with their versions, and
+Appendix~\ref{app:poly} records how the band scale enters estimates of the kind that Hypothesis~RE asserts for polylogarithmic bands,
+as evidence for $\RE(\Bpoly,7/8)$; it is a census of uses, not a proof.
+
+

@@ -1,0 +1,469 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[textwidth=6.12in,textheight=8.65in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Jacobsthal's function and domination in unitary Cayley graphs},
+  pdfauthor={Wren Aquila},pdfsubject={Graph domination and elementary number theory}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\gt}{\gamma_{\mathrm t}}
+\title[Jacobsthal's function and graph domination]{Jacobsthal's function and domination\\in unitary Cayley graphs}
+\author{Wren Aquila}
+\date{8 December 2026}
+
+\begin{document}
+\begin{abstract}
+For every pair of positive integers $j,T$ there is an integer $n$ with at
+least $T$ distinct prime factors for which Jacobsthal's function exceeds
+the total domination number of the unitary Cayley graph by at least $j$.
+This proves a conjecture of Vemuri. Every sufficiently large primorial
+works, and along the primorials the ratio of the two quantities tends to
+infinity. We prove that both the ordinary and the total domination numbers
+are asymptotic to $\omega(n)n/\varphi(n)$, uniformly as $\omega(n)\to\infty$.
+More generally, the least length of a simple cycle giving each vertex
+at least $r$ distinct neighbours on the cycle is asymptotic to
+$(\omega(n)+r)n/\varphi(n)$ throughout $1\le r\le\varphi(n)$.
+\end{abstract}
+\maketitle
+
+\section{The gap on primorials}\label{sec:intro}
+
+For an integer $n\ge2$, let $X_n$ be the graph on $\Z/n\Z$ in which $u$ and $v$ are adjacent
+when $\gcd(u-v,n)=1$. The neighbourhood of a vertex $b$ is the translate
+$b+(\Z/n\Z)^\times$ of the units. A dominating set contains a neighbour of each
+vertex outside the set. A total dominating set contains a neighbour of
+every vertex, including its own members. Write $\gamma(X_n)$ and
+$\gt(X_n)$ for their respective minimum sizes. Jacobsthal's function
+$g(n)$ is the least $k$ for which every $k$ consecutive integers contain
+an integer coprime to $n$. Any $g(n)$ consecutive residues form a total
+dominating set, since their differences from a given vertex are
+consecutive. Thus $\gamma(X_n)\le\gt(X_n)\le g(n)$.
+
+In 2019 Vemuri conjectured that, for every $j\ge1$, a gap of at least $j$
+occurs at moduli with arbitrarily many distinct prime factors
+\cite[Conjecture~1.11]{vemuri}. Write $\omega(n)$
+for their number, $\varphi$ for Euler's totient, $\pi(y)$ for the number
+of primes up to $y$, and $P(y)$ for their product. Write $\gamma_{\rm E}$
+for Euler's constant. The results below are unconditional.
+
+\begin{theorem}\label{thm:gap}
+For every pair of positive integers $j,T$, there exists an integer $n$
+such that $\omega(n)\ge T$ and $\gt(X_n)\le g(n)-j$. In fact every
+$n=P(y)$ with $y$ sufficiently large in terms of $j,T$ satisfies both
+inequalities. As $y\to\infty$,
+\begin{equation}\label{eq:primorial}
+ \gamma(X_{P(y)})\sim\gt(X_{P(y)})\sim e^{\gamma_{\rm E}}y,
+ \qquad \frac{g(P(y))}{\gt(X_{P(y)})}\longrightarrow\infty .
+\end{equation}
+In particular $g(n)-\gamma(X_n)$ is unbounded, answering the question
+of Defant and Iyer.
+\end{theorem}
+
+If $n$ is the product of $t$ distinct primes greater than $t+1$, each
+prime divides at most one member of a block of length $t+1$, so
+$g(n)\le t+1$. Given any $t$ proposed vertices, the Chinese remainder
+theorem supplies a target agreeing with each vertex at its own assigned
+prime. Hence $\gt(X_n)=g(n)=t+1$.
+
+Let $m_r(n)$ be the least size of a set containing at least $r$ distinct
+neighbours of every vertex, and $c_r(n)$ the least length of a simple
+cycle with this property. All graph edges count, including chords. For $n\ge3$ the natural
+cyclic order of the residues attains multiplicity $\varphi(n)$.
+Thus $m_1(n)=\gt(X_n)$ and $c_1(n)$ is the length of a shortest dominating cycle.
+
+\begin{theorem}\label{thm:uniform}
+Put $t=\omega(n)$, $\kappa=n/\varphi(n)$ and
+$\eps=(\log\log t/\log t)^{1/2}$. Uniformly over all $n$ as $t\to\infty$,
+\[
+ \gamma(X_n)=(1+O(\eps))t\kappa,\qquad
+ \gt(X_n)=(1+O(\eps))t\kappa .
+\]
+For all integers $1\le r\le\varphi(n)$, uniformly in $n$ and $r$,
+\begin{equation}\label{eq:multiple}
+ m_r(n)=(1+O(\eps))(t+r)\kappa,\qquad
+ c_r(n)=(1+O(\eps))(t+r)\kappa .
+\end{equation}
+All implied constants are absolute. The prime powers dividing $n$ are unrestricted.
+\end{theorem}
+
+Defant and Iyer constructed moduli with unbounded $\omega(n)$ satisfying
+$\gt(X_n)\le g(n)-1$ and asked whether $g(n)-\gamma(X_n)$ could grow
+arbitrarily large \cite[Theorem~3.4 and the question following it]{defant}.
+Burcroff constructed dominating cycles of length at most $g(n)-2$ with
+unbounded $\omega(n)$, and asked for a single example with
+$\gt(X_n)\le g(n)-3$ \cite[Theorem~3.1 and Corollary~3.2]{burcroff}.
+Vemuri proved that any one example of a fixed total-domination gap gives
+examples with arbitrarily many distinct prime factors. He obtained a
+gap of at least $16$ in this sense \cite[Theorems~1.9 and~1.10]{vemuri}.
+
+The numerical distinction used there concerns two values of Jacobsthal's
+function. Let $H(k)=\max_{\omega(n)=k}g(n)$ and let $h(k)$ denote $g$
+at the product of the first $k$ primes. Hajdu and Saradha proved
+$H(k)=h(k)$ for $1\le k\le23$ and $H(24)=236>234=h(24)$
+\cite[Theorem~1.2]{hajdu}. Ziller computed $H(k)$ through $k=43$.
+The values $H(41)=566$ and $h(41)=550$ give Vemuri's numerical input
+\cite[Table~2]{ziller}. Vemuri's Conjecture~4.7 predicts that
+$g(\prod_i p_i)-g(\prod_i q_i)$ can be arbitrarily large for two
+increasing $k$-tuples of primes with $q_i\le p_i$ for every $i$.
+Theorem~\ref{thm:gap} compares the graph and Jacobsthal's function
+at a single modulus.
+
+For squarefree $n$, Vemuri already gave the lower bound
+$\gamma(X_n)\ge(1-o(1))t\kappa$, and at the product of the first $t$
+primes he obtained $t\log t\ll\gamma(X_n)\ll t(\log t)^2$
+\cite[Corollaries~2.2 and~2.4]{vemuri}. The projection onto the radical
+observed by Defant and Iyer extends the lower bound to general $n$
+\cite[\S3]{defant}.
+Stumpf studied coverings by translates of the reduced residues.
+For a subset of positive density $\alpha$ in a finite additive group of order
+$m$, his greedy bound is
+$\lfloor(\log m)/\alpha\rfloor+1$ translates. His application to the
+primorial gives $O(t(\log t)^2)$ translates. He also proved that the
+next consecutive translate minimizes the sum of its pairwise overlaps
+with an initial run of consecutive translates
+\cite[Theorems~2.8, 3.9 and pp.~29--30]{stumpf}.
+Our upper bound uses that the residue alphabets have distinct prime sizes.
+We give several prospective vertices the same label on the large primes.
+After the small-prime coordinates are chosen, we count each surviving
+label once. This limits how many of them a target can eliminate on the
+remaining coordinates.
+
+\section{Counting surviving labels}\label{sec:labels}
+
+Write $L=\log t$ and $\eps=\sqrt{(\log L)/L}$. In this section we
+prove the ordinary and total domination estimates, together with the
+estimate for $m_r$ in the range $1\le r\le tL^9$. All bounds are for
+sufficiently large $t$ and are uniform throughout this range. By the
+Chinese remainder theorem (CRT), each vector of residues modulo the
+distinct primes dividing $n$ has exactly $n/\rad(n)$ lifts in $\Z/n\Z$,
+where $\rad(n)=\prod_{p\mid n}p$. Two lifts are adjacent precisely when
+their vectors differ in every coordinate.
+
+Put $S=t+r$ and define
+\[
+ z=t/L^5,\qquad A=\lceil S/\eps\rceil,\qquad
+ R=\prod_{\substack{p\mid n\\p\le z}}p,\qquad \kappa_s=R/\varphi(R).
+\]
+An empty product is one. The estimates we need are
+\begin{equation}\label{eq:small}
+ \sum_{z<p<A}\frac1p\ll\eps^2,\qquad
+ \kappa=(1+O(\eps))\kappa_s,\qquad
+ \kappa_s\ll L,\qquad \log R\ll z .
+\end{equation}
+Indeed $\log z=L-5\log L$ and $\log A=L+O(\log L)$. Mertens'
+product estimate
+$\prod_{p\le u}(1-1/p)^{-1}=e^{\gamma_{\rm E}}\log u+O(1)$
+bounds the first sum by the logarithm of the ratio of the two endpoint
+products, up to the harmless endpoint terms. Of the primes dividing $n$,
+at most $t$ are at least $A$, and their reciprocal sum is at most
+$t/A\le\eps$. This proves the second estimate. Mertens' estimate and
+the prime number theorem give the last two
+\cite[Theorems~3.4(c) and~8.1]{kouk}.
+
+\subsection{The lower bounds}
+Suppose a list of $s\le(1-2\eps)S\kappa_s$ vertices is proposed for
+$r$-fold total domination. Choose a target residue uniformly at each
+$p\mid R$, independently. Any listed vertex differs from the target
+on all these coordinates with probability $1/\kappa_s$. Some small
+target therefore leaves at most $s/\kappa_s$ candidates, counted
+with multiplicity. There are at least $t-\pi(z)$ further coordinates.
+On each of them one can eliminate a candidate by making the target
+agree with it. Since $\pi(z)+1=o(S\eps)$, one can leave at most $r-1$
+candidates. CRT supplies a target with these digits. By \eqref{eq:small},
+\begin{equation}\label{eq:lower}
+ m_r(n)\ge (1-O(\eps))S\kappa .
+\end{equation}
+
+For ordinary domination start with $s\le(1-2\eps)t\kappa_s$.
+The same procedure eliminates every candidate and leaves at least
+$t\eps$ free coordinates. Varying those digits gives at least
+$2^{\lfloor t\eps\rfloor}>s$ possible target vectors, since
+$s=O(tL)$. At least one is absent from the projection of the list.
+Any lift of it is an exterior vertex with no neighbour on the list.
+This proves $\gamma(X_n)\ge(1-O(\eps))t\kappa$.
+
+\subsection{The upper bound}
+Take $k=\lceil(1+C\eps)S\kappa_s\rceil$ slots, with $C$ an absolute
+constant to be chosen. Label them by repeating $0,1,\ldots,A-1$ in
+this order. In a slot of label $a$, take the digit $a\bmod p$ at
+every prime $p\mid n$ greater than $z$. At every prime $p\mid R$
+draw the digit uniformly and independently, with fresh draws in each
+slot.
+
+Fix a small target vector modulo $R$. Call a slot surviving if it
+differs from that target at each $p\mid R$, and let $U$ count the
+labels with at least one surviving slot. If $d_a$ is the number of
+slots with label $a$, two terms of inclusion--exclusion give
+\begin{equation}\label{eq:mean}
+ \frac{k}{\kappa_s}-\frac{k^2}{2A\kappa_s^2}
+ \ \le\ \sum_a\left(\frac{d_a}{\kappa_s}
+           -\frac{\binom{d_a}{2}}{\kappa_s^2}\right)
+ \ \le\ \E U\ \le\ \frac{k}{\kappa_s}.
+\end{equation}
+Indeed $d_a-1\le k/A$ for every occupied label. At a prime $p>z$ a
+single target digit agrees with at most $\lceil A/p\rceil$ labels.
+No choice of all the remaining digits can eliminate more than
+\begin{equation}\label{eq:loss}
+ B=\sum_{\substack{p\mid n\\p>z}}\lceil A/p\rceil
+ \le t+A\sum_{z<p<A}\frac1p\le t+O(S\eps)
+\end{equation}
+surviving labels. Both the subtraction in \eqref{eq:mean} and the
+excess over $t$ in \eqref{eq:loss} are $O(S\eps)$ with absolute
+constants independent of $C$, once $t$ is large enough that
+$C\eps\le1$. We can therefore fix $C$ such that
+$\E U\ge r+B+2S\eps$.
+
+The indicators of survival for distinct labels are independent. Their
+sum has mean $O(S)$, so the Chernoff lower-tail inequality gives
+$\Prb(U<r+B)\le\exp(-cS\eps^2)$ for an absolute $c>0$.
+There are $R$ small target vectors and $\log R=O(z)=o(S\eps^2)$.
+With probability tending to one, at least $r$ labels survive every
+full target. Distinct labels give distinct residue vectors, since the
+product of the primes in the remaining coordinates is at least
+$2^{t-\pi(z)}>A$. Taking one lift per distinct vector thus retains
+$r$ distinct neighbours of each target, even after duplicate slots
+are discarded. This gives $m_r(n)\le k\le(1+O(\eps))S\kappa$.
+Together with \eqref{eq:lower} and $\gamma\le\gt=m_1$, this proves
+both ordinary and total domination estimates in Theorem~\ref{thm:uniform}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+At $n=P(y)$, the prime number theorem gives $t=\pi(y)\sim y/\log y$,
+and Mertens' estimate gives $\kappa\sim e^{\gamma_{\rm E}}\log y$.
+The estimates just proved give the first part of \eqref{eq:primorial}.
+For an integer $x\ge2$, let $Y(x)$ be the largest $h$ such that one residue
+class modulo each prime $p\le x$ suffices to cover $1,\ldots,h$.
+If the classes are $a_p\bmod p$, choose $d\equiv-a_p\bmod p$ for each
+$p$ by CRT. Then every $d+i$, $1\le i\le h$, has a prime divisor at
+most $x$. Conversely a run beginning at $d+1$ supplies the classes
+$-d\bmod p$. Hence $Y(x)=g(P(x))-1$.
+Ford, Green, Konyagin, Maynard and Tao proved the bound
+\begin{equation}\label{eq:fgkmt}
+ Y(x)\gg x\log x\,\frac{\log_3 x}{\log_2 x}
+\end{equation}
+for all sufficiently large $x$, where $\log_i$ is the $i$-fold iterated
+logarithm \cite[(1.1)--(1.2), pp.~67--68]{fgkmt}. Taking $x=\lfloor y\rfloor$
+shows $g(P(y))/y\to\infty$. Thus the ratio in \eqref{eq:primorial}
+tends to infinity and the difference tends to infinity as well.
+For given $j,T$, take $y$ large enough that the difference is at least
+$j$ and that $\pi(y)\ge T$. The same primorials give the ordinary
+domination conclusion since $\gamma\le\gt$.
+\end{proof}
+
+\section{A cycle through the selected vertices}\label{sec:cycle}
+
+Continue to assume $1\le r\le tL^9$. We keep the labels, $A$ and $k$
+from Section~\ref{sec:labels}, and modify how the small digits are drawn.
+Divide each run of labels $0,\ldots,A-1$, including the final partial
+run, into consecutive blocks of $b=\lceil1/\eps\rceil$ slots, with a
+possibly shorter last block per run. There are at most
+$k/b+\lceil k/A\rceil=O(\eps k+1)$ blocks.
+
+At each $p\mid R$ start a block with a uniform digit. At each later slot
+in the block draw uniformly from the digits different from its predecessor.
+Make these walks independent over primes and blocks. Every marginal is
+uniform, also at $p=2$. Within a block successive slots differ at every
+prime. On the large primes this holds because their integer labels differ
+by one. Slots with any one fixed label occupy different blocks. For a
+fixed small target their survival events are therefore independent, and
+\eqref{eq:mean} still gives $\E U\ge r+B+2S\eps$.
+
+Changing the walks on a block of $h$ slots changes $U$ by at most $h$.
+The bounded differences inequality gives
+\begin{equation}\label{eq:walk}
+ \Prb(U<r+B)\le
+ \exp\!\left(-\frac{2(S\eps)^2}{\sum_{\rm blocks}h^2}\right)
+ \le \exp(-cS\eps^3/L).
+\end{equation}
+Indeed, revealing the independent blocks in turn gives conditional
+expectation differences of mean zero and range of length at most $h$.
+Their conditional exponential moments at $\lambda$ are at most
+$\exp(\lambda^2h^2/8)$. Multiplication and optimization give the first
+bound, and $\sum h^2\le bk\ll SL/\eps$ gives the second.
+Since $S\ge t$ and $z=o(t\eps^3/L)$, all small targets
+again satisfy the required bound with probability tending to one.
+
+We can also take the slots to represent distinct vertices. Distinct labels
+already differ in the large coordinates. Repeated labels require $k>A$,
+which implies $\kappa_s\gg1/\eps$. For any integer $M\ge1$,
+\[
+ M/\varphi(M)\ll 1+\log\log(3M).
+\]
+To see this, apply Mertens' estimate up to $(\log(3M))^2$. The sum
+of reciprocals of the remaining prime factors is bounded using
+$\omega(M)\le\log M/\log 2$. If $R\le t^{10}$, this would give
+$\kappa_s=O(\log L)=o(1/\eps)$. Thus $R>t^{10}$ when labels repeat.
+Two slots of the same label have independent uniform small vectors,
+and the probability that any such pair coincides is at most
+$k^2/R=o(1)$, since $k=O(tL^{10})$. Fix an outcome giving both
+distinctness and domination, and choose one lift per slot.
+
+The blocks now form disjoint paths, with one-vertex paths allowed.
+Call two vertices compatible if $n$ is odd or they have the same
+parity. A compatible pair has at least
+$\prod_{p\mid n,\ p>2}(p-2)$ common neighbours, by choosing one
+allowed digit at each prime and then a lift. At $2$ the common digit
+must have the opposite parity. The displayed product is at least
+$(t-2)!$ for large $t$, as one sees by ordering the odd primes.
+The same bound holds for the number of neighbours of one vertex.
+Join the paths in cyclic order, forbidding every original vertex
+and every connector already used. For compatible endpoints use one
+fresh common neighbour. For opposite parities first take a fresh
+neighbour of the first endpoint and then a fresh common neighbour
+of that vertex and the second endpoint. The forbidden list has size
+$O(k)$, much smaller than $(t-2)!$. There are at least two blocks
+since $k\ge t>b$. This constructs a simple cycle of length
+$k+O(\eps k+1)$ containing all the slots. In view of \eqref{eq:lower}
+and $m_r(n)\le c_r(n)$ it proves \eqref{eq:multiple} throughout the
+present range. In particular $c_1(P(y))\sim e^{\gamma_{\rm E}}y$,
+so \eqref{eq:fgkmt} gives $g(P(y))/c_1(P(y))\to\infty$ as well.
+
+\section{Large multiplicities}\label{sec:dense}
+
+It remains to prove \eqref{eq:multiple} for $tL^9<r\le\varphi(n)$.
+Counting ordered incidences between a proposed set and the vertices
+it dominates gives
+\begin{equation}\label{eq:degree}
+ m_r(n)\varphi(n)\ge nr .
+\end{equation}
+Here $t/r=o(\eps)$ uniformly, so the leading term $r\kappa$ suffices
+for both bounds. To handle moduli with very large prime factors, we
+first reduce the number of distinct target vectors that must be tested.
+
+\subsection{A cycle with bounded coordinate sizes}
+Put $Q=r^2$. For each $p\mid n$ with $p\le Q$, retain all $d_p=p$
+digits. For each $p>Q$ choose a different unused prime
+$d_p\in[Q/2,Q]$ and retain the digits $0,\ldots,d_p-1$. There are
+enough unused primes by the prime number theorem, since
+$Q/(t\log Q)\to\infty$ uniformly in this range. The retained vertex set $V'$ contains all lifts of
+these vectors. Its size $N'$ and the fraction $\rho$ adjacent to
+each retained target are
+\begin{equation}\label{eq:retained}
+ N'=\frac{n}{\rad(n)}\prod_{p\mid n}d_p,\qquad
+ \rho=\prod_{p\mid n}(1-1/d_p)=\frac{1+O(t/Q)}{\kappa}.
+\end{equation}
+Only the replaced coordinates contribute to the error in the product.
+If a target has a digit outside the retained range, replace that digit
+by any retained digit. Every neighbour of the resulting target in $V'$
+is also a neighbour of the original one. Thus at most $Q^t$ target
+vectors suffice. We have $N'\rho\ge r$. With no replacement this is
+$\varphi(n)\ge r$. With a replacement we have $N'\ge Q/2$ and
+$\kappa\ll L$ by \eqref{eq:small} applied at $r=1$.
+
+There is a simple cycle through $V'$. List the vectors
+$(j\bmod d_p)_{p\mid n}$ for $0\le j<\prod d_p$. The $d_p$ are
+pairwise coprime, so each vector occurs once. Successive vectors,
+including the last and the first, differ at every coordinate. Repeat
+the list $n/\rad(n)$ times, taking a different lift of each vector on
+each pass. This lists each retained vertex exactly once on a cycle.
+
+\subsection{Sampling paths and joining them}
+Set $p_0=(1+4\eps)r/(N'\rho)$. If $p_0>1-\eps$, the whole cycle
+has at most $(1+O(\eps))r\kappa$ vertices and gives the required
+multiplicity. Otherwise break the cycle into paths of $b=\lceil L^4\rceil$
+vertices each, with a possible shorter last path. Select each path
+independently with probability $p_0$.
+
+For a fixed retained target, the number of its neighbours on selected paths is
+a sum of independent Bernoulli variables with weights in $[0,b]$ and
+mean $(1+4\eps)r$. The selected size has the same form and mean
+$p_0N'\ge r$. The probability of fewer than $r$ neighbours or of a
+total size above $(1+\eps)p_0N'$ is $O(\exp(-c\eps^2r/b))$, for each
+fixed target. Here we use the usual multiplicative Chernoff estimates
+for sums with weights at most $b$. Dividing by $b$ reduces the summands
+to $[0,1]$, where $e^{\lambda u}\le1+u(e^\lambda-1)$ gives the
+exponential moment bound for either tail.
+
+We also need common neighbours outside the selected paths. Any compatible
+pair in $V'$ has at least $cN'\rho^2$ common neighbours in $V'$ for
+an absolute $c>0$. In an odd coordinate with $d_p=d$, at least $d-2$
+digits are available, and
+\[
+ \frac{1-2/d}{(1-1/d)^2}=1-\frac1{(d-1)^2}.
+\]
+The product of these ratios over all odd primes is positive, and the
+$d_p$ are distinct. In a binary coordinate a compatible pair leaves
+one digit out of two. Identical endpoints are included, which also
+bounds the supply of neighbours of a single vertex. For each such pair
+the common neighbours on unselected paths have mean at least
+$c(1-p_0)N'\rho^2$. The same weighted tail estimate bounds the
+probability of having fewer than half their mean by
+$\exp(-c'(1-p_0)N'\rho^2/b)$.
+
+Both exponents $\eps^2r/b$ and $(1-p_0)N'\rho^2/b$ exceed
+$t\log Q$ by factors tending uniformly to infinity. For the second
+use $1-p_0\ge\eps$, $N'\ge r$ and $\rho\gg1/L$, giving a lower bound
+$\gg\eps r/L^6$. The comparisons hold at $r=tL^9$ and $r/\log r$
+increases thereafter. The union bound over at most $Q^t$ targets and
+$Q^{2t}$ ordered pairs gives a selection with all the stated properties.
+
+At most $1+(1+\eps)p_0N'/b$ paths have been selected, since at most
+one can be short. At least two are selected because each target has
+$r>b$ neighbours among them. Every compatible pair has
+$\gg\eps N'/L^2$ common neighbours outside the selected paths.
+This exceeds $2(1+2N'/b)$ for large $t$. Join the paths in cyclic
+order by the procedure of Section~\ref{sec:cycle}, choosing all
+connectors outside the selected paths and avoiding earlier connectors.
+The lower bound on individual neighbours covers the first choice
+at opposite parities. The resulting simple cycle contains at least
+$r$ neighbours of every target. Its length is at most
+\[
+ (1+\eps)p_0N'+O(1+p_0N'/b)=(1+O(\eps))r\kappa .
+\]
+Together with \eqref{eq:degree} this completes the proof of
+Theorem~\ref{thm:uniform}.
+
+\begin{thebibliography}{9}
+\bibitem{burcroff}
+A. Burcroff,
+\href{https://bibliotekanauki.pl/articles/59594430.pdf}{Domination parameters
+of the unitary Cayley graph of $\mathbb Z/n\mathbb Z$},
+\emph{Discuss. Math. Graph Theory} \textbf{43} (2023), 95--114.
+
+\bibitem{defant}
+C. Defant and S. Iyer,
+\href{https://arxiv.org/pdf/1708.01305}{Domination and upper domination
+of direct product graphs},
+\emph{Discrete Math.} \textbf{341} (2018), 2742--2752.
+
+\bibitem{fgkmt}
+K. Ford, B. Green, S. Konyagin, J. Maynard, and T. Tao,
+\href{https://www.ford126.web.illinois.edu/wwwpapers/primegaps2.pdf}{Long gaps between primes},
+\emph{J. Amer. Math. Soc.} \textbf{31} (2018), 65--105.
+
+\bibitem{hajdu}
+L. Hajdu and N. Saradha,
+\href{https://math.unideb.hu/sites/default/files/inline-files/jacobsrevsaradha.pdf}{Disproof of a conjecture of Jacobsthal},
+\emph{Math. Comp.} \textbf{81} (2012), 2461--2471.
+
+\bibitem{kouk}
+D. Koukoulopoulos,
+\href{https://dms.umontreal.ca/~koukoulo/documents/publications/primes.pdf}{\emph{The Distribution of Prime Numbers}},
+Graduate Studies in Mathematics \textbf{203}, American Mathematical Society, 2019.
+
+\bibitem{stumpf}
+P. Stumpf,
+\href{https://opus.bibliothek.uni-wuerzburg.de/files/29350/Stumpf_Pascal_Dissertation.pdf}{\emph{On coverings and reduced residues in combinatorial number theory}},
+doctoral thesis, Universit\"at W\"urzburg, 2022.
+
+\bibitem{vemuri}
+H. Vemuri,
+\href{https://arxiv.org/pdf/1908.02445}{Domination in direct products of complete graphs},
+arXiv:1908.02445 (2019), published in
+\emph{Discrete Appl. Math.} \textbf{285} (2020), 473--482.
+
+\bibitem{ziller}
+M. Ziller,
+\href{https://arxiv.org/pdf/1903.11973}{New computational results on a conjecture of Jacobsthal},
+arXiv:1903.11973 (2019).
+\end{thebibliography}
+\end{document}

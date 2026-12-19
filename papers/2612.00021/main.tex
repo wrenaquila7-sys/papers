@@ -1,0 +1,908 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks,pdfauthor={Wren Aquila},pdftitle={Four powers of two in the Linnik-Goldbach problem under GRH}]{hyperref}
+\usepackage{bookmark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1em}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\SSer}{\mathfrak S}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rpart}{\operatorname{Re}}
+\newcommand{\Impart}{\operatorname{Im}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pin}{bc611043fda1cc648fd1e07f9392467403303d8f}
+\newcommand{\src}[3]{\href{https://github.com/alpha-squared-labs/Lean-Goldbach/blob/\pin/LeanGoldbach/#1.lean\#L#2-L#3}{\texttt{#1}, ll.~#2--#3}}
+\title{Four powers of two in the Linnik--Goldbach\\problem under GRH}
+\author{Wren Aquila}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\@title\par}\vspace{.55em}%
+    {\large\@author\par}%
+    \ifx\@date\@empty\else\vspace{.4em}{\@date\par}\fi
+  \end{center}\vspace{.25em}}
+\makeatother
+\date{1 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Independently of a recent proof by Droll, we show that, under Dirichlet
+GRH and the stated analytic inputs, every sufficiently large even integer
+is a sum of two primes and exactly four positive powers of two. A signed-square estimate
+in the $2/5$ case of Lean-Goldbach yields a minor-arc fourth moment
+$\ll_\varepsilon N^{12/5+\varepsilon}$. We retain the target phase at
+denominator three and correlate two exponent parities when $3\nmid N$.
+This gives a uniform lower bound for the weighted count and a larger
+constant on multiples of six.
+\end{abstract}
+
+\section{Introduction}
+
+Droll has posted a proof of the four-power representation from
+Dirichlet GRH \cite{dro}, with a Lean~4 formalisation in
+\emph{goldbach-frontier} \cite{gf}. His argument uses prime weights modulo
+three, a power-saving $L^2$ bound for the centred prime sum on the
+exceptional set of the digit sums, and a Selberg upper-bound sieve, and
+it uses no analytic input beyond Dirichlet GRH and classical results.
+Our proof is independent and takes a different route, through a minor-arc
+fourth moment derived from Lean-Goldbach and the target phase on the
+major arcs of denominator three. Both arguments use signed combinations of
+digit-pattern counts, as in Li--Liu \cite{ll}, and the parity of the
+exponents.
+
+Put $e(x)=\exp(2\pi i x)$ and give $\T=\mathbb R/\mathbb Z$ mass one.
+Logarithms without a subscript are natural. For a large even integer $N$ let
+\begin{equation}
+ L=\big\lfloor\log_2 N-\sqrt{\log_2 N}\big\rfloor,\qquad
+ r_j(N)=
+ \sum_{\substack{N=p_1+p_2+2^{\nu_1}+\cdots+2^{\nu_j}\\
+                  N^{3/4}<p_1,p_2\le N,\quad 1\le\nu_i\le L}}
+ (\log p_1)(\log p_2).
+ \label{eq:count}
+\end{equation}
+The primes and the exponents are ordered and may repeat. The threshold in the following theorem is nonexplicit.
+
+\begin{theorem}\label{thm:main}
+Assume Dirichlet GRH in the sense that, for every modulus $q\ge1$ and every Dirichlet
+character $\chi\bmod q$, each zero of $L(s,\chi)$ in $0<\Rpart s<1$
+has $\Rpart s=1/2$. This includes $\zeta(s)$.
+Under the estimates listed below, every sufficiently large even $N$ is the sum of two primes greater
+than $N^{3/4}$ and exactly four powers $2^\nu$ with $1\le\nu\le L$.
+More precisely,
+\begin{align}
+ \liminf_{\substack{N\to\infty\\2\mid N}}\frac{r_4(N)}{2NL^4}
+       &\ge 0.0003566841,\label{eq:all}\\
+ \liminf_{\substack{N\to\infty\\6\mid N}}\frac{r_4(N)}{2NL^4}
+       &\ge 0.0015970152.\label{eq:six}
+\end{align}
+The inputs, in the ranges used here, are
+\begin{enumerate}\renewcommand{\labelenumi}{\textnormal{(\roman{enumi})}}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item the conditional squared-comparison moment in the
+$2/5$ case of the Alpha Squared Labs \emph{Lean-Goldbach} repository,
+commit \texttt{bc611043}, for the empty marking on both sides
+\textup{\cite{asl}}, as specified in \eqref{eq:square}.
+\item the Romanov expansion and convergence, the diagonal Gram identity
+and the GRH minor-arc energy estimate of Li--Liu
+\textup{\cite[\S3, (15), Proposition~3.2 and Lemma~4.4, (40)]{ll}}.
+The latter uses the nonzero-difference formula of Pintz--Ruzsa
+\textup{\cite[Lemma~1]{pr1}} and the uniform difference sieve of
+Johnston--Trudgian \textup{\cite[Proposition~2]{jt}}, with Lichtman's
+constant $C_1=6.7814$ \textup{\cite[Theorem~1.2]{licht}}.
+\item the diagonal bounds of Khalfalah--Pintz \textup{\cite[Theorem~2]{kp}},
+used in the form $A(1)<0.27926$, $A(2)<0.05549$ quoted in
+Johnston--Trudgian \textup{\cite[\S3.1]{jt}}, in the normalisation there.
+\item the GRH binary major-arc formula of Liu--Liu--Wang
+\textup{\cite[Theorem~2, (2.7) and its proof, pp.~136--139]{llw}}.
+\end{enumerate}
+\end{theorem}
+
+Linnik proved that a bounded number of powers suffices \cite{lin}. Liu, Liu and Wang obtained 200 under GRH \cite[Theorem~1]{llw}.
+Heath-Brown and Puchta obtained seven powers under GRH and thirteen
+unconditionally \cite[Theorems~1--2]{hp}. Pintz and Ruzsa obtained
+seven under GRH and subsequently eight unconditionally
+\cite{pr1,pr2}. Johnston and Trudgian obtained six under GRH and
+four under the Elliott--Halberstam conjecture \cite[Theorems~1 and~3]{jt}.
+Li and Liu give positive weighted counts with six powers unconditionally
+and five under GRH \cite[Theorems~1.1 and~1.2]{ll}. We adapt their family
+of signed quadratics from a reflected one-prime count to a direct binary
+coefficient. For the passage from a smoothed fourth moment to a sharp prime
+sum on a small exceptional set, we adapt the argument of Astra 6.0, prompted
+by Ingo Alth\"ofer, in the note revised on 21 October 2026
+\cite[Propositions~3.1 and~4.1]{oct}.
+
+\begin{remark}
+L.~Alp\"oge has announced a proof of Dirichlet GRH, formalised in
+Lean \cite{alp}. If the announced proof establishes this hypothesis,
+the conclusion of Theorem~\ref{thm:main} follows unconditionally from
+the cited estimates.
+\end{remark}
+
+\section{From a signed square to a fourth moment}\label{sec:raw}
+
+For $X\ge2$ set $Q_A=\lfloor X^{1/3}\rfloor$ and
+\[
+ F_X(\alpha)=\sum_{n\ge1}\Lambda(n)e^{-n/X}e(n\alpha).
+\]
+Let $\M_A(X)$ be the union of the arcs of radii $Q_A/(qX)$ around
+reduced $a/q$ with $q\le Q_A$, and put $\m_A(X)=\T\setminus\M_A(X)$.
+We first specify the statement used from \cite{asl}.
+Under Dirichlet GRH the repository's $2/5$ theorem bounds by
+$O_\varepsilon(X^{2/5+\varepsilon})$ the number of even $4\le n\le X$
+whose ordered logarithmically weighted prime-pair count is less than
+$(4/25)n\SSer(n)$. We use the signed-square moment field of the
+certificate in that proof. Lemma~\ref{lem:raw} derives the minor-arc
+fourth moment from this field and the support of the comparison sum.
+
+Fix $0<g<10^{-5}$. For the endpoint $1/10$ take the parameter
+$\delta=1/10-g$. With both marked index sets empty, let $T_{X,g}$ be
+the logarithmic comparison sum and let $U_{X,g}$ be the signed-square
+error after subtracting its local major-arc reference. The imported
+inequality is, for every fixed $\eta>0$ and all sufficiently large $X$,
+\begin{equation}
+  \int_{\T}|U_{X,g}(\alpha)|^2\dd\alpha
+       \ll_{g,\eta}X^{5/2-\delta+\eta}.                       \label{eq:square}
+\end{equation}
+In the source this is the predicate \texttt{CubeRootMomentBound},
+applied via \texttt{of\_markedMeans}. The two constant windows are
+smooth, the two conditions on marked means are vacuous, and the bilinear
+premise is \texttt{cubeRootBilinearEstimate}. The moment is the moment
+field of the certificate used by \texttt{TwoFifths.lowRepresentationCount\_bound}.
+The source locators in Table~\ref{tab:lean} specify this specialisation
+and the definitions used to simplify it.
+
+
+
+\begin{lemma}\label{lem:raw}
+Under input \textup{(i)} of Theorem~\ref{thm:main}, for every $\varepsilon>0$,
+\begin{equation}
+  \int_{\m_A(X)} |F_X(\alpha)|^4\dd\alpha\ll_\varepsilon
+  X^{12/5+\varepsilon}.                                        \label{eq:raw}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The comparison signal is $T_{X,g}$. The signed square has the form
+$F_X^2-T_{X,g}^2-2\mathcal C$. In $\mathcal C$ the sum over marked pairs is empty and each of the two boundary terms contains a compensation
+sum over an empty index set. Thus $\mathcal C=0$. The local reference
+vanishes on $\m_A(X)$, so $U_{X,g}=F_X^2-T_{X,g}^2$ there.
+
+It remains to bound $T_{X,g}$. A term in its $n$th coefficient has
+at most $100$ prime-power atoms $t_i$ whose product is $n$.
+Write $v_i=\log t_i/\log X$,
+$A=1/5-g/8$ and $B=2/5+g/8$. In this parameter case the lower
+and upper block exponents are $1/5$ and $2/5$. The deletion factor
+vanishes if the sum of any nonempty subset of the $v_i$ lies in $[A,B]$.
+More explicitly, if $v(S)=\sum_{i\in S}v_i$, the partition factor is
+\[
+ \sum_{\pi}(-1)^{|\pi|-1}(|\pi|-1)!
+       \prod_{S\in\pi}\psi(v(S)),
+\]
+where $\pi$ ranges over the partitions of the atom labels. Here
+$\psi(s)$ is the smooth transition at
+$(1/5+2w/3-s)/(w/3)$ with $w=2/5-1/5$. It vanishes for $s\ge1/3$,
+in particular for $s>B$. If some $v_i>B$, the block containing it
+kills every partition. Otherwise every surviving $v_i$ is less than $A$.
+If their total reached $A$, the first partial sum to reach $A$ would
+belong to $[A,2A)\subset[A,B]$. Hence every nonzero term has
+$n<X^A<X^{1/5}$.
+
+The number of exponent patterns and partitions for fixed arity is
+bounded absolutely. For a specified pattern, the number of ordered
+factorisations of $n$ into $k$ atoms is at most
+$d_k(n)\ll_{k,\varepsilon}n^\varepsilon$, and a prescribed power and
+its exponent determine the base. All transition, damping and individual
+Euler weights have absolute value at most one. The remaining factor
+$\log n$ and bounded partition coefficients give
+$\|T_{X,g}\|_\infty\ll X^{1/5+o(1)}$. Now use
+\[
+ |F_X|^4 \le 2|F_X^2-T_{X,g}^2|^2+2|T_{X,g}|^4
+\]
+on $\m_A(X)$. In \eqref{eq:square} take
+$g=\min(10^{-6},\varepsilon/4)$ and $\eta=\varepsilon/4$.
+This proves \eqref{eq:raw}. It is a deduction from the signed-square
+estimate and the support of the comparison.
+\end{proof}
+
+\begin{table}[!hb]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.61\linewidth}@{}}
+\toprule
+Mathematical object & Source file and lines at \texttt{bc611043} \\
+\midrule
+Damping, arcs, prime sum & \src{Basic}{229}{233}, \src{Basic}{287}{303}, \src{Basic}{347}{349} \\
+Empty marking and $2/5$ case & \src{TwoFifths}{75}{94}, \src{TwoFifths}{127}{146} \\
+Bilinear premise and moment & \src{CubeRootReduction}{54}{60}, \src{CubeRootReduction}{199}{203}, \src{CubeRootReduction}{275}{331} \\
+Comparison value and cross terms & \src{CubeRootMarkedComparison}{306}{313}, \src{CubeRootArcs}{72}{114}, \src{CubeRootArcs}{466}{469} \\
+Reference on the minor arcs & \src{RationalArcs}{643}{646} \\
+Windows and coefficients & \src{CubeRootModel}{24}{28}, \src{CubeRootModel}{56}{76}, \src{CubeRootModel}{102}{148} \\
+Factorisations and local weights & \src{GroupedLog}{630}{633}, \src{RoughLog}{261}{265}, \src{RoughLog}{373}{395}, \src{CubeRootRoughEuler}{37}{46} \\
+\bottomrule
+\end{tabular}
+\caption{Locators in the public Lean-Goldbach source \cite{asl}.
+Each file name links to the indicated lines.}\label{tab:lean}
+\end{table}
+
+\section{The sharp prime sum on sparse minor arcs}\label{sec:transfer}
+
+Put $X=N$. The arcs and sums used in the binary coefficient are defined by
+\begin{align}
+ L_0&=\lfloor\log_2 N\rfloor,\qquad P=N^{1/2}L_0^{-8},
+          \qquad Q=N^{1/2},\nonumber\\
+ \M_G&=\bigcup_{q\le P}\ \bigcup_{a\bmod q}^{*}
+       \{\alpha\in\T:\|\alpha-a/q\|\le 1/(qQ)\},
+       \qquad \m_G=\T\setminus\M_G,\label{eq:arcs}\\
+ S(\alpha)&=\sum_{N^{3/4}<p\le N}(\log p)e(p\alpha),\qquad
+ z(\alpha)=L^{-1}\sum_{\nu=1}^{L}e(2^\nu\alpha).\label{eq:sums}
+\end{align}
+A star on a residue sum restricts it to reduced residues, with $0$
+at modulus $1$.
+
+\begin{lemma}\label{lem:sparse}
+Under input \textup{(i)} of Theorem~\ref{thm:main}, if $E=E_N\subseteq\T$ is measurable and $|E|\le N^{-\gamma+o(1)}$
+for a fixed $\gamma>2/5$, then
+$\displaystyle\int_{E\cap\m_G}|S(\alpha)|^2\dd\alpha=o(N)$.
+\end{lemma}
+\begin{proof}
+The transfer from a smoothed fourth moment uses the principle in
+\cite[\S\S3--4]{oct}. For large $N$, $Q_A<P$. At every centre of $\M_A$,
+the difference between its radius in \eqref{eq:arcs} and in $\M_A$
+is at least $(N^{-1/2}-N^{-2/3})/Q_A\gg N^{-5/6}$.
+Consequently $\m_G+\xi\subseteq\m_A$ whenever $\|\xi\|\le N^{-11/12}$.
+
+Choose $w_N\in C_c^\infty([-1,1])$ equal to $e^t$ on
+$0\le t\le 1-(\log N)^{-4}$, with $|w_N(t)|\le e$ and
+$\|w_N^{(j)}\|_1\ll_j(1+\log N)^{4j}$. Two fixed smooth cutoffs
+suffice, rescaling the upper one over an interval of length
+$(\log N)^{-4}$. Set
+\[
+ S'(\alpha)=\sum_{n\ge1}w_N(n/N)\Lambda(n)e^{-n/N}e(n\alpha),\qquad
+ K_N(\xi)=\sum_{n\in\mathbb Z}w_N(n/N)e(n\xi).
+\]
+Then $S'=F_N*K_N$. Poisson summation expresses $K_N$ as the
+periodisation of a rescaled Fourier transform $N\widehat w_N(\pm N\xi)$.
+Two integrations by parts bound $\|K_N\|_1\ll(1+\log N)^8$.
+For every fixed $B>0$, taking $j>12(B+2)$ derivatives gives
+\[
+ \int_{\|\xi\|>N^{-11/12}}|K_N(\xi)|\dd\xi
+ \ll_j (1+\log N)^{4j}(N^{1/12})^{1-j}\ll_B N^{-B}.
+\]
+Minkowski's integral inequality on $\m_G$, Lemma~\ref{lem:raw}
+on its small translates, and the trivial global bound
+$\|F_N\|_\infty\ll N\log N$ therefore give
+$\int_{\m_G}|S'|^4\ll_\varepsilon N^{12/5+\varepsilon}$
+for arbitrary $\varepsilon>0$, absorbing the logarithms into its loss.
+
+By Parseval,
+\[
+ \|S-S'\|_2^2\ll N(\log N)^{-2}+N^{3/4}(\log N)^2+
+                         N^{1/2}(\log N)^3=o(N).
+\]
+The three terms bound the upper transition interval, discarded small
+primes, and proper prime powers (at most $O(\sqrt N\log N)$ bases with
+multiplicity). By Cauchy--Schwarz,
+\[
+ \int_{E\cap\m_G}|S'|^2\ll_\varepsilon
+             N^{6/5+\varepsilon/2-\gamma/2+o(1)}.
+\]
+Choose $0<\varepsilon<\gamma-2/5$ and use the $L^2$ approximation.
+In particular $\gamma=2001/5000$ and $\varepsilon=10^{-5}$
+give the exponent $0.999905$ before the $o(1)$.
+\end{proof}
+
+\section{The two binary coefficients}\label{sec:coeff}
+
+Keep the first two digit factors unrestricted. For multiples of six
+take $a=61/250$, $b=11/500$ and set
+\begin{equation}
+ D_0=z^2-az-b,\qquad
+ J_0=\int_{\T} S^2 z^2 D_0 e(-N\alpha)\dd\alpha
+     =\frac{r_4}{L^4}-a\frac{r_3}{L^3}-b\frac{r_2}{L^2}.
+ \label{eq:scalar}
+\end{equation}
+In particular $r_4/L^4\ge J_0$. Here we use the family $z^2-az-b$ from Li--Liu's
+signed one-prime representation function \cite[\S2, (9)--(10)]{ll}, with the
+coefficients chosen above. The binary coefficient in \eqref{eq:scalar} retains
+the phase of $N$.
+
+For $3\nmid N$ put
+\begin{gather}
+ y(\alpha)=L^{-1}\sum_{\nu=1}^L(-1)^\nu e(2^\nu\alpha),\qquad
+ w(\alpha)=z(3\alpha),\nonumber\\
+ t=.73,\qquad a=.2063,\qquad b=.0269,\qquad d=.0616,\label{eq:params}\\
+ D_1=z^2+t y^2-az-b-dw,\qquad
+ J_1=\int_{\T} S^2 z^2 D_1 e(-N\alpha)\dd\alpha.            \label{eq:period}
+\end{gather}
+All finite decimals in this paper denote rationals. The four-digit terms
+in $J_1$ give the last two exponents the joint weight
+$1+t(-1)^{\nu_3+\nu_4}\in[.27,1.73]$. The three subtracted terms
+are nonnegative weighted counts. In particular, the term with $w$
+counts the shift $2^{\nu_1}+2^{\nu_2}+3\cdot2^{\nu_3}$, whose
+nonnegativity holds also at $\nu_3=L$. Orthogonality gives
+\begin{equation}
+             J_1\le (1+t)r_4/L^4=1.73\,r_4/L^4.              \label{eq:positive}
+\end{equation}
+
+\subsection{The common minor-arc loss}
+
+For even $h\ne0$, write
+\[
+ C_0=\prod_{p>2}\left(1-\frac1{(p-1)^2}\right),\qquad
+ \SSer(h)=2C_0\prod_{\substack{p\mid h\\p>2}}\frac{p-1}{p-2}.
+\]
+Sums with a prime on the summation sign run over odd squarefree
+integers including $1$. Write $g(d)=\prod_{p\mid d}(p-2)^{-1}$,
+$o_d=\ord_d(2)$ with $o_1=1$, and
+\begin{equation}
+ R_0=\mathop{\sum\nolimits'}_{d}\frac{g(d)}{o_d}<\infty,\qquad
+ \frac{\SSer(h)}{2C_0}=\mathop{\sum\nolimits'}_{d\mid h}g(d).
+ \label{eq:romanov}
+\end{equation}
+For the divisor expansion and convergence see Li--Liu
+\cite[(15)]{ll} and Pintz--Ruzsa II \cite[Lemma~1 and its proof]{pr2}. In this normalisation $C_0R_0=1+A(1)$
+\cite[Proposition~3.2]{ll}. With $\kappa=1/4$, the prime sum, digit
+length and arcs in Li--Liu's Lemma~4.4 coincide with
+\eqref{eq:count} and \eqref{eq:arcs}--\eqref{eq:sums}.
+Their inequality (40) gives
+\begin{equation}
+ \frac1{2N}\int_{\m_G}|S z|^2\dd\alpha
+ \le\frac{C_1-2}{2}C_0R_0+\frac{\log 2}{4}+o(1)
+ \le K+o(1),\qquad K=3.231614382.                         \label{eq:energy}
+\end{equation}
+Here the difference estimate inside Lemma~4.4 is Pintz--Ruzsa I,
+Lemma~1 \cite[pp.~170--171]{pr1}. For $0<h<N$, the sieve upper bound
+for $\#\{p_1,p_2\le N:p_1-p_2=h\}$ is that of Johnston--Trudgian
+\cite[Proposition~2]{jt}, who transfer the constant $6.7814$ from
+Lichtman's Theorem~1.2 \cite{licht}. The Goldbach multiplier $3.3907$ there corresponds to $6.7814$ in the $C_0$ normalisation of \cite[Proposition~1]{jt}. The difference bound for even $h$
+is $(6.7814+\varepsilon)N\SSer(h)/(2\log^2 N)$, uniformly for
+large $N$. We use the bounds of Khalfalah--Pintz \cite[Theorem~2]{kp}
+in the form $A(1)<.27926$, $A(2)<.05549$ quoted in \cite[\S3.1]{jt}.
+Thus the last inequality in \eqref{eq:energy} follows from
+\begin{equation}
+        \frac{6.7814-2}{2}(1.27926)+\frac{.69315}{4}
+                         =3.231614382,\qquad \log2<.69315.    \label{eq:K}
+\end{equation}
+If $D$ is either of our polynomials, $|D|\ll1$ and $|z|\le1$.
+By Lemma~\ref{lem:sparse}, a bound
+$|\{\alpha:|D|>H\}|\ll 2^{-.4002L}$ implies
+\begin{equation}
+ \left|\frac1{2N}\int_{\m_G}S^2z^2D e(-N\alpha)\dd\alpha\right|
+                          \le HK+o(1),                        \label{eq:minor}
+\end{equation}
+since $2^{-.4002L}=N^{-.4002+o(1)}$. Section~\ref{sec:cert} proves the
+required measure estimates.
+
+\subsection{The major arcs with the target phase}\label{sec:major}
+
+At a reduced odd squarefree fraction $\xi=v/q$ define
+\begin{align}
+ m_q&=\lcm(2,o_q),&
+ Z(\xi)&=m_q^{-1}\sum_{j=0}^{m_q-1}e(2^j\xi),\nonumber\\
+ Y(\xi)&=m_q^{-1}\sum_{j=0}^{m_q-1}(-1)^j e(2^j\xi),&
+ W(\xi)&=Z(3\xi).                                           \label{eq:means}
+\end{align}
+Thus $Z(0)=W(0)=1$, $Y(0)=0$. Put an atom of mass
+$\mu_\xi=1/\varphi(q)^2$ at each such fraction, including $0$.
+Li--Liu's Gram formula \cite[Proposition~3.2, (21)]{ll} gives
+\begin{equation}
+ \sum_\xi \mu_\xi |Z(\xi)|^{2k}=1+A(k),\qquad k=1,2.       \label{eq:gram}
+\end{equation}
+Indeed their $B_{kk}$ is the limiting normalised nonzero-difference
+average of $\SSer(h)$ for two $k$-tuples of digits, which is $1+A(k)$
+in \cite[\S3.1]{jt}. Their $A_{kk}$ is the sum over $q>1$ in
+\eqref{eq:gram}. At $k=1$, orthogonality gives
+$d^{-1}\sum_{a\bmod d}|Z(a/d)|^2=1/o_d$, since distinct elements of
+the doubling orbit modulo $d$ have distinct residues. Multiplying by
+$C_0g(d)$ and summing over $d$ gives $C_0R_0$ by the Euler identity
+below. Using a full period starting at $j=0$ in
+\eqref{eq:means} has no effect on the period average for $1\le\nu\le L$.
+
+\begin{prop}\label{prop:major}
+Assume Dirichlet GRH and inputs \textup{(ii)} and \textup{(iv)} of Theorem~\ref{thm:main}.
+For $i=0,1$ let $D_i(Z,Y,W)$ mean the polynomial in
+\eqref{eq:scalar} or \eqref{eq:period} evaluated at the period means.
+Then, uniformly over even targets in the corresponding class,
+\begin{equation}
+ \frac1{2N}\int_{\M_G} S^2 z^2 D_i e(-N\alpha)\dd\alpha
+  =\sum_\xi\mu_\xi Z(\xi)^2 D_i(Z,Y,W)e(-N\xi)+o(1).
+ \label{eq:target}
+\end{equation}
+\end{prop}
+\begin{proof}
+Expand a monomial in the digit sums. Every shift $u$ occurring is even
+and $0<u\le5\cdot2^L$, so for $M=N-u$ one has
+$M=N+O_A(N(\log N)^{-A})$ for every fixed $A$. Set
+$T_M(\alpha)=\sum_{n\le M}\Lambda(n)e(n\alpha)$.
+Liu--Liu--Wang \cite[Theorem~2, (2.7)]{llw} evaluate
+$\int_{\M_G} T_M^2e(-M\alpha)\dd\alpha$ with main term $M\SSer(M)$.
+Their target range $N(\log_2 N)^{-2}<M\le N$ contains all these
+shifts for large $N$. Their proof, last display on p.~139, gives for
+general $P,Q$ the error
+\[
+ O\!\left(\frac{d(M)M\log M}{P}+PQ\log M+
+       \frac{PM\log^4 M}{Q}+\frac{P^{1/2}M\log^3 M}{Q^{1/2}}\right),
+\]
+where $d(M)$ counts divisors. With \eqref{eq:arcs} these four terms are,
+respectively, $N^{1/2+o(1)}$, $O(N/\log^7 N)$, $O(N/\log^4 N)$
+and $O(N/\log N)$. This uniform use of the parameter error permits
+all the coefficients to be evaluated on one set of arcs.
+
+Parseval gives
+\[
+ \|T_M-S\|_2^2\ll(N^{3/4}+5\cdot2^L+1)\log^2 N+
+                 \sqrt N\log^3 N.
+\]
+Since $\|T_M\|_2+\|S\|_2\ll\sqrt N\log N$, Cauchy--Schwarz makes
+the cost of replacing the square $T_M^2$ by $S^2$ on $\M_G$ equal to
+$o(N)$. The bound $\SSer(M)\ll\log\log N$ follows by splitting the product at
+$(\log N)^2$, using Mertens' bound below this point and the number of
+prime divisors of $M$ above it. Replacing $M\SSer(M)$ with $N\SSer(M)$
+again costs $o(N)$. All errors remain $o(N)$ after the normalised digit
+averages, whose absolute weights are bounded.
+
+Apply the one-free-exponent argument in the proof of Li--Liu's Lemma~3.1 \cite{ll} to the positive divisor expansion in \eqref{eq:romanov} on these
+averages. At least one digit in the factor $z^2$ is unrestricted
+in every monomial. Fix all other exponents and write $M=m-2^\nu$.
+All factors of $U=\prod_{\nu=1}^L(m-2^\nu)$ are positive and at most
+$N$, giving $\log U=O(L\log N)=O(L^2)$. A congruence $2^\nu\equiv
+m\pmod d$ has at most $L/o_d+1$ solutions. After taking absolute
+values the average contribution from $d>D$, up to the fixed digit
+weights, is at most
+\begin{equation}
+ \mathop{\sum\nolimits'}_{d>D}\frac{g(d)}{o_d}
+ +\frac1L\prod_{\substack{p\mid U\\p>2}}\left(1+\frac1{p-2}\right).
+ \label{eq:tail-div}
+\end{equation}
+The first term tends to zero as $D\to\infty$. In the second, primes
+up to $L^3$ contribute a product $O(\log L)$ by Mertens' estimate. Larger primes contribute $O(L^2/L^3)$ to the logarithm of the product.
+This proves uniform truncation in the varying target.
+
+For fixed $d$ each exponent class modulo $m_d$ has frequency
+$1/m_d+O(1/L)$. Fourier inversion of the congruence modulo $d$
+therefore replaces each digit by the corresponding full-period mean
+and gives a factor $e(-Nv/d)/d$ for each $v\bmod d$. Reduce $v/d$
+to $a/q$. The Euler product in \cite[proof of Proposition~3.2]{ll}
+gives
+\[
+ C_0\mathop{\sum\nolimits'}_{q\mid d}\frac{g(d)}{d}
+      =\frac1{\varphi(q)^2}\qquad(q\text{ odd and squarefree}).
+\]
+Indeed, $1+1/(p(p-2))$ cancels the factor of $C_0$ at each $p>2$.
+Requiring $p\mid d$ changes this local product by the ratio
+$1/(p-1)^2$. For absolute rearrangement apply this positive identity
+and Tonelli to the absolute terms. All means have modulus at most one and every monomial
+retains $|Z|^2$, whose $\mu$-sum is finite by \eqref{eq:gram}.
+First take $N\to\infty$ with $D$ fixed and then $D\to\infty$ using
+\eqref{eq:tail-div}. The expressions on the right of \eqref{eq:target}
+may depend on $N$ throughout. Conjugate fractions pair, so their sum is real.
+\end{proof}
+
+\section{Lower bounds for the arithmetic main term}\label{sec:lower}
+
+\subsection{Multiples of six}
+
+For $D_0$, the atom at $0$ contributes $1-a-b$. Both primitive
+fractions of denominator three have $Z=-1/2$ and weight $1/4$. If
+$6\mid N$, their target phases are both $1$, giving the contribution
+\begin{equation}
+          \frac1{32}+\frac{a}{16}-\frac b8=\frac7{160}.
+ \label{eq:threeplus}
+\end{equation}
+When $3\nmid N$ their phases sum to $-1$, reversing the sign and
+halving this contribution. For $6\mid N$ remove the atoms of
+denominators $1,3$ from \eqref{eq:gram}. The remaining second and
+fourth masses are bounded above by
+\[
+ u=.27926-1/8=.15426,\qquad v=.0555-1/32=.02425,
+\]
+where $A(2)<.05549<.0555$. Cauchy--Schwarz bounds the third mass by
+$\sqrt{uv}<.0612$, upon squaring the decimal. The absolute remaining
+contribution to \eqref{eq:target} is at most
+$v+.0612a+bu=.04257652$. Hence its right side is at least
+\begin{equation}
+              1-a-b+7/160-.04257652+o(1)=.73517348+o(1).
+ \label{eq:major6}
+\end{equation}
+
+\subsection{Even targets prime to three}
+
+The term $y^2$ in $D_1$ has zero period mean factor at $\xi=0$. At
+$\xi=1/3$, $Z=-1/2$, $Y=i\sqrt3/2$, $W=1$, with conjugate values at $2/3$. Consequently $tY^2$ has negative real sign at both
+nonprincipal fractions, whose target phases now sum to $-1$. With
+\eqref{eq:params}, the atoms at $0,1/3,2/3$ contribute
+$.7052+.017678125=.722878125$.
+
+Group all atoms into triples
+\begin{equation}
+              \xi_0=a'/\ell,\qquad \xi_\pm=\xi_0\pm1/3,
+       \quad (\ell,6)=1,\quad\ell\text{ squarefree},          \label{eq:triples}
+\end{equation}
+where $a'$ is a unit and $a'=0$ for $\ell=1$.
+The side denominators are $3\ell$, so the three weights are in the ratio
+$1:1/4:1/4$. Every atom occurs once. Retain the groups $\ell\le801$.
+For each $\ell$ take the minimum over all $N\bmod 3\ell$ with
+$3\nmid N$ of the contribution of its \emph{two} denominators together.
+The sum of these minima is a lower bound for every such $N$.
+
+Here are the integer formulas for that finite computation. For
+$q=\ell,3\ell$, form arrays $u,v,h$ indexed by $r\bmod q$.
+Over $0\le j<m_q$, add $1$ to $u(2^j)$, $(-1)^j$ to $v(2^j)$ and
+$1$ to $h(3\cdot2^j)$, with indices read modulo $q$.
+Write $u_k=u^{*k}$ for circular convolution powers. Define
+\begin{equation}
+ B_q=10000u_4+7300\,u_2*v*v-2063m_q u_3
+                     -269m_q^2 u_2-616m_q\,u_2*h.             \label{eq:array}
+\end{equation}
+With $c_q(x)=\sum_{d\mid(q,x)}d\,\mu_{\rm M\ddot ob}(q/d)$ the
+Ramanujan sum, the contribution of denominator $q$ is
+\begin{equation}
+   \frac{\sum_{r\bmod q} B_q(r)c_q(r-N)}
+                  {10000m_q^4\varphi(q)^2}.                  \label{eq:ram}
+\end{equation}
+Indeed, expanding each factor in \eqref{eq:means} convolves its array,
+and summing over the primitive numerators gives $c_q(r-N)$.
+For the two positive traces at $q$, use $u*\check u$ and
+$u_2*\check u_2$, with $\check u(r)=u(-r)$, in the numerator
+transform at $N=0$, with denominators $m_q^2\varphi(q)^2$ and
+$m_q^4\varphi(q)^2$, respectively. Table~\ref{tab:finite} records
+the outward-rounded results. The computation uses integer
+convolution and rational summation throughout.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llr@{}}
+\toprule
+Quantity & Direction & Bound \\ \midrule
+Retained signed sum, 245 groups & lower & $0.712733093751$ \\
+Retained second mass & lower & $1.272855250569$ \\
+Retained fourth mass & lower & $1.054388475425$ \\
+Complementary second mass $T_2$ & upper & $0.006404749431$ \\
+Complementary fourth mass $T_4$ & upper & $0.001101524575$ \\
+Absolute complementary cost in \eqref{eq:tailcost} & upper & $0.003717378704$ \\
+\bottomrule
+\end{tabular}
+\caption{Finite sums from \eqref{eq:ram} and their tails. The trace
+totals used for subtraction are bounded by $1.27926$ and $1.05549$.
+The last line uses the exact retained masses.}\label{tab:finite}
+\end{table}
+
+Write $T_j=\sum_{\rm tail}\mu_\xi|Z(\xi)|^j$ for $j=2,4$.
+The two extra means satisfy
+\[
+ W(\xi)=Z(3\xi),\qquad
+ Y(\xi)=\frac{Z(\xi+1/3)-Z(\xi-1/3)}{i\sqrt3}.
+\]
+The second follows from $e(2^j/3)-e(-2^j/3)=i\sqrt3(-1)^j$,
+taking a common even period. In a triple, multiplication by three
+sends all three atoms to $3\xi_0$, and multiplication by three permutes the central numerators as $a'$ ranges. Thus $\sum_{\rm tail}\mu_\xi|W|^2\le(3/2)T_2$.
+The two shifts by $1/3$ permute each triple. At a side atom, the
+combined weights of its two preimages are $1+1/4$ in units of the
+central weight, five times its own weight. The ratio at the central
+atom is $1/2$. Using $|A-B|^4\le8(|A|^4+|B|^4)$ gives
+$\sum_{\rm tail}\mu_\xi|Y|^4\le(40/9)T_4$. Cauchy--Schwarz
+now bounds the full absolute tail in \eqref{eq:target} by
+\begin{equation}
+ (1+t\sqrt{40/9})T_4+a\sqrt{T_2T_4}+bT_2+d\sqrt{3T_2T_4/2}.
+ \label{eq:tailcost}
+\end{equation}
+Inserting $A(2)<.05549$ before rounding gives the last line of
+Table~\ref{tab:finite}. For the statement of the theorem we can use
+the weaker bound $.003746157651$. The major integral for $D_1$,
+in units of $2N$, is therefore bounded below by
+\begin{equation}
+         .712733093751-.003746157651+o(1)=.708986936100+o(1).
+ \label{eq:majorother}
+\end{equation}
+
+\section{Certificates for the dyadic exceptional sets}\label{sec:cert}
+
+\begin{prop}\label{prop:exceptional}
+For every positive integer $L$, with $z,y,w$ as in
+\eqref{eq:sums} and \eqref{eq:params}, one has
+\[
+  |\{\alpha:|D_0|>.227\}|\ll 2^{-\gamma L},\qquad
+  |\{\alpha:|D_1|>.2192\}|\ll 2^{-\gamma L},
+  \qquad \gamma=2001/5000 .
+\]
+The constants are absolute.
+\end{prop}
+
+Pintz and Ruzsa bound large values of the dyadic sum by exponential
+moments \cite[Theorem~2 and \S\S3--7]{pr1}. Here the potentials also track
+a direction, and for $D_1$ the parity of the orbit index.
+For a real bounded potential $V$ and $\tau>0$ put
+\[
+       \mathcal L_V h(x)=\tfrac12\sum_{2u=x\bmod1}e^{\tau V(u)}h(u).
+\]
+Here $e^{\tau V}$ denotes the real exponential.
+If $h$ is a bounded step function with $\min h>0$ and
+$\mathcal L_V h\le R h$, positivity gives
+$\mathcal L_V^L1\le R^L\max h/\min h$. Changing variables under
+doubling gives
+\[
+ \int_{\T}\mathcal L_V^L1\dd x
+   =\int_{\T}\exp\!\left(\tau\sum_{j=0}^{L-1}V(2^j\alpha)\right)\dd\alpha .
+\]
+Lebesgue invariance permits the orbit to start at $j=1$. Thus the
+probability that the orbit mean exceeds $k$ is $O(2^{-\gamma L})$
+whenever $R\le\exp(\tau k-\gamma\log2)$. Only finitely many witnesses,
+all independent of $L$, will be used.
+
+\subsection{A polygon for the single digit mean}\label{sec:polygon}
+
+For $\theta_j=2\pi j/128$ use $V(u)=\cos(2\pi u-\theta_j)$. For $0\le j\le64$,
+the rows of \texttt{scalar.tsv} give the scaled tilt, ratio and support
+$(1000\tau,10^9R,10^8 k_j)$. Conjugation gives the reflected normals.
+For each row the verifier establishes
+\begin{equation}
+      \mathcal L_V h\le Rh,\qquad R\le\exp(\tau k_j-\gamma\log2).
+      \label{eq:scalarpressure}
+\end{equation}
+Outside a set of measure $O(2^{-\gamma L})$ the point $z$ lies in the
+unit disk and in all the half-planes $\Rpart(e^{-i\theta_j}z)\le k_j$.
+
+Here are details of the first inequality. Partition the output circle
+into $n=8192$ equal cells and take $h$ constant on each.
+For cell $i$, the two inverse branches lie in input cells
+$\lfloor i/2\rfloor$ and $\lfloor i/2\rfloor+n/2$. On each inverse
+half-cell use its left endpoint and an angular allowance $\pi/n$ to
+bound $V$ from above. Round $10^4\tau V$ upwards to an integer $b$.
+An upper bound for $10^7\exp(b/10^4)/2$ is then formed as follows.
+For $x=\pm10^{-4}$, take the degree-three Taylor sum for $e^x$ plus
+$2|x|^4/4!$, round up on scale $10^{22}$ and iterate integer
+multiplication, rounding upwards. Divide by two and round upwards to
+the scale $10^7$. From the resulting two weights in each row, 72
+normalised iterations give a positive integer vector. The final test
+of \eqref{eq:scalarpressure} compares every integer row with $Rh$.
+Its validity requires only a positive vector passing this test.
+For the second inequality use the degree-24 lower Taylor sum of $e^s$
+at the nonnegative rational $s=\tau k_j-.69315\gamma$.
+The bound $\log2<.69315$ follows from the first eight terms of
+$2\operatorname{arctanh}(1/3)$ and the geometric tail
+$2(1/3)^{17}/(17(1-1/9))$.
+
+To pass from the linear supports to $D_0$, write $z=x+iv$.
+By reflection it suffices to enclose $v\ge0$. Divide $[-1,1]$ into
+panels of length $10^{-4}$. On a panel $[l,h]$ use the lesser of the
+two endpoint products for $x\cos\theta_j$, allowing for the cosine
+error at both signs of $x$. Each positive lower bound for
+$\sin\theta_j$ gives an upper bound on $v$ from its half-plane.
+The axis normals can discard entire panels. With $s=x^2+v^2$,
+\begin{equation}
+ |z^2-az-b|^2=s^2+(a^2+2b-2ax)s-4bx^2+2abx+b^2.          \label{eq:polysq}
+\end{equation}
+For $s\ge x^2$ the derivative in $s$ is positive, because
+$2x^2-2ax+a^2+2b=x^2+(x-a)^2+2b$. Use the smaller of $1$ and the
+panel upper bound on $s$, then $l$ in $-2axs$, the panel minimum of
+$x^2$ in $-4bx^2$, and $h$ in $2abx$. The rational maximum over
+the panels is at most $.051269390163<.227^2$. This proves the first
+inequality of Proposition~\ref{prop:exceptional}.
+
+\subsection{Period two and the joint polynomial}\label{sec:periodproof}
+
+Fix one normal $\theta=2\pi j/128$. Write
+\[
+ e^{-i\theta/2}z=u+iv,\qquad e^{-i\theta/2}y=r+ih.
+\]
+For grid parameters $s,q$ put
+\[
+ B(s,q)=2su+2tqr-v^2-th^2
+        -a\Rpart(e^{-i\theta}z)-d\Rpart(e^{-i\theta}w)-b\cos\theta .
+\]
+At $s=u$, $q=r$ one has
+$B(s,q)-s^2-tq^2=\Rpart(e^{-i\theta}D_1)$. At a grid vertex choose
+real tangencies $\lambda,\kappa$. The inequalities
+$-v^2\le -2\lambda v+\lambda^2$ and
+$-th^2\le -2t\kappa h+t\kappa^2$
+bound $B$ above by a linear orbit mean plus the constant
+$\lambda^2+t\kappa^2-b\cos\theta$. Its alternating potentials are
+\begin{align}
+ V_\pm(x)={}&2(s\pm tq)\cos(2\pi x-\theta/2)
+          -2(\lambda\pm t\kappa)\sin(2\pi x-\theta/2)\nonumber\\
+           &\hspace{10mm}-a\cos(2\pi x-\theta)-d\cos(6\pi x-\theta).
+                                                               \label{eq:V}
+\end{align}
+With $\mathcal L_\pm=\mathcal L_{V_\pm}$ for the same tilt $\tau$,
+the verifier constructs two positive vectors $h_0,h_1$ and checks
+\begin{equation}
+       \mathcal L_+h_0\le R_+h_1,\qquad
+       \mathcal L_-h_1\le R_-h_0.                              \label{eq:twostep}
+\end{equation}
+Iterating in pairs bounds the alternating exponential integral by
+$O((R_+R_-)^{L/2})$. Either initial sign is allowed, since the two
+compositions act on $h_0,h_1$, respectively. An unpaired step when $L$
+is odd costs a fixed constant. Markov's inequality therefore gives an
+exceptional set of measure $O(2^{-\gamma L})$ for a linear support
+$k$ as soon as
+\begin{equation}
+                   R_+R_-\le\exp(2\tau k-2\gamma\log2).
+                                                               \label{eq:pairpressure}
+\end{equation}
+Interchanging the two signs also permits $y$ to be replaced by $-y$.
+
+For each vertex the file \texttt{period.tsv} specifies the direction,
+point, cell count, tangencies, tilt and a proposed upper bound. The
+quantity ultimately bounded there is $B(s,q)-s^2-tq^2$. If $b_*$ is
+the vertex bound, the verifier uses a lower approximation to
+\[
+              k=b_*+s^2+tq^2-\lambda^2-t\kappa^2+b\cos\theta
+\]
+on the right of \eqref{eq:pairpressure}. Thus this inequality and
+\eqref{eq:twostep} imply the desired bound at the vertex outside a
+set of the stated measure.
+
+The vectors are step functions on $n$ equal output cells.
+Each inverse half-cell has angular radius $\pi/(2n)$ about its
+midpoint. In \eqref{eq:V} use the midpoint values with this allowance
+times the sum of the absolute amplitudes, counting the third harmonic
+three times. Include the tabular trigonometric error for each
+amplitude and round $10^4\tau V_\pm$ upwards to obtain the two upper branch weights. Integer iteration, alternating for 25 pairs,
+produces $h_0,h_1$. Row-wise division with upper rounding on scale $10^8$
+gives $R_\pm$. For \eqref{eq:pairpressure} round the exponent
+\emph{down}, using $\log2<.69315$, and use a lower exponential
+table. These steps verify each vertex by integer comparisons.
+
+To cover $s\in[-1,1]$, $q\in[0,1]$, subdivide a rectangle until
+its four corners certify the required bound. The bilinear interpolant
+of $B(s,q)$ equals $B(s,q)$. For a rectangle of widths $\Delta s$,
+$\Delta q$, replacing the interpolated square terms by their actual
+values costs at most
+\begin{equation}
+                    ((\Delta s)^2+t(\Delta q)^2)/4,             \label{eq:interp}
+\end{equation}
+because in one variable the difference on $[l,h]$ is $(s-l)(h-s)$.
+This gives the stated bound at $s=u$, $q=|r|$, using the choice of
+initial signs for which the second rotated real part is nonnegative.
+All rectangles and angles are fixed independently of $L$.
+
+For $0\le j\le64$, the 5,703 vertex inequalities and the rectangle covers
+bound each real projection above by $.219097314$ outside a finite union
+of exceptional sets. Conjugation supplies $65\le j<128$ with the
+same measure bound. One normal lies within $\pi/128$ of the argument
+of any nonzero complex number. Since
+\[
+ .2192\cos(\pi/128)\ge .2192(1-(\pi/128)^2/2)>.21911>.219097314 ,
+\]
+we obtain $|D_1|\le.2192$ off this union. This proves the second
+inequality of Proposition~\ref{prop:exceptional}.
+
+\subsection{Reproducing the finite inequalities}\label{sec:replay}
+
+The accompanying \texttt{anc/} directory contains both witness files,
+the generator of the integer table, the finite arithmetic and all
+verification code. Two of its files carry an added \texttt{.txt} suffix
+and the binary table is regenerated: \texttt{README.md} gives the three
+commands that restore \texttt{SHA256SUMS}, \texttt{period.cpp} and
+\texttt{tables.bin}. Then, on a little-endian system with Python~3.9 or
+later and a C++17 compiler supporting 128-bit integers, run from that
+directory
+\begin{verbatim}
+sha256sum -c SHA256SUMS
+python3 -B verify.py
+\end{verbatim}
+The second command rebuilds the tables in a temporary directory, checks
+their bytes, reconstructs the positive vectors and all row inequalities,
+covers the panels and rectangles, and evaluates \eqref{eq:ram} and
+\eqref{eq:tailcost}. It ends with \texttt{PASS all finite inequalities}.
+It uses the Python standard library. The file \texttt{README.md}
+describes the integer scales and the meaning of each column.
+
+For completeness, the common trigonometric table has $65536$ entries,
+in units of $10^{-8}$. The angular constant is bracketed by
+$3.14159265358<\pi<3.14159265359$ using Machin's arctangent identity
+and alternating remainders. On the first quadrant the cosine series
+through degree $18$ has remainder less than $10^{-12}$. Truncation
+to the integer scale, the error in $\pi$, and reflection into the
+other quadrants cost less than two table units in total. For the period-two
+exponential table use the degree-four series at $x=\pm10^{-4}$
+with absolute remainder at most $2|x|^5/5!$. Repeated integer products
+round up and down separately on scale $10^{26}$. The upper branch
+table bounds $10^7 e^{k/10^4}/2$ from above and the lower pressure
+table bounds $10^{10}e^{k/10^4}$ from below. In the arithmetic tail
+each square root of a nonnegative rational is rounded up to a multiple
+of $10^{-15}$ by integer square root and exact comparison.
+
+\section{Completion of the proof}
+
+Apply \eqref{eq:minor} with Proposition~\ref{prop:exceptional}.
+For $6\mid N$, \eqref{eq:scalar} and \eqref{eq:major6} give
+\[
+ \frac{r_4}{2NL^4}\ge\frac{J_0}{2N}
+ \ge .73517348-.227(3.231614382)+o(1)
+ =\frac{798507643}{500000000000}+o(1).
+\]
+The fraction is $.001597015286$, giving \eqref{eq:six}.
+For $2\mid N$ and $3\nmid N$, \eqref{eq:majorother} gives
+\[
+ \frac{J_1}{2N}\ge .708986936100-.2192(3.231614382)+o(1)
+       =.0006170635656+o(1).
+\]
+By \eqref{eq:positive} the liminf of $r_4/(2NL^4)$ on these
+targets is at least $771329457/2162500000000>.0003566841$.
+Together the two classes exhaust the even integers. In particular,
+eventually $r_4>.000713NL^4$ for all even $N$, and
+$r_4>.0031NL^4$ for multiples of six. The positivity of the
+weights in \eqref{eq:count} proves the representation.\hfill$\square$
+
+\begin{thebibliography}{12}
+\bibitem{alp} L. Alp\"oge, untitled announcement of a proof of the Riemann
+hypothesis and the generalized Riemann hypothesis,
+\href{https://alpo.ge/remark.pdf}{\texttt{alpo.ge/remark.pdf}}, November 2026.
+
+\bibitem{asl} Alpha Squared Labs,
+\href{https://github.com/alpha-squared-labs/Lean-Goldbach/tree/\pin}{\emph{Lean-Goldbach}},
+$2/5$ case, \href{https://github.com/alpha-squared-labs/Lean-Goldbach/commit/\pin}{commit \texttt{bc611043}}.
+The file and line references in Table~\ref{tab:lean} are pinned to this revision.
+
+\bibitem{oct} Astra 6.0, prompted by Ingo Alth\"ofer,
+\href{https://althofer.de/five_powers_Linnik_Goldbach.pdf}{\emph{Five powers of 2 suffice for Linnik--Goldbach:
+A conditional result from a fourth-moment input}}, revised 21 October 2026,
+Propositions~3.1 and~4.1.
+
+\bibitem{dro} A. D. Droll,
+\href{https://doi.org/10.5281/zenodo.24658988}{Every sufficiently large even integer is a sum
+of two primes and four powers of two}, preprint, Zenodo, 29 November 2026,
+doi:10.5281/zenodo.24658988.
+
+\bibitem{gf} A. D. Droll, Claude, Gemini and GPT,
+\href{https://doi.org/10.5281/zenodo.24657047}{\emph{goldbach-frontier}: Lean 4 proofs of bounds
+for the exceptional set in the binary Goldbach problem}, version 0.1.0, 2026,
+doi:10.5281/\allowbreak{}zenodo.24657047.
+
+\bibitem{hp} D. R. Heath-Brown and J.-C. Puchta,
+\href{https://doi.org/10.4310/AJM.2002.v6.n3.a7}{Integers represented as
+a sum of primes and powers of two}, \emph{Asian J. Math.} \textbf{6}
+(2002), 535--566.
+
+\bibitem{jt} D. R. Johnston and T. Trudgian,
+\href{https://arxiv.org/abs/2605.17825v2}{An update on the
+Linnik--Goldbach problem}, arXiv:2605.17825v2 (2026).
+
+\bibitem{kp} A. Khalfalah and J. Pintz, On the representation of
+Goldbach numbers by a bounded number of powers of two, in
+\emph{Elementare und analytische Zahlentheorie}, Schr. Wiss. Ges.
+Johann Wolfgang Goethe Univ. Frankfurt am Main \textbf{20},
+Franz Steiner Verlag, Stuttgart, 2006, 129--142, Theorem~2.
+
+\bibitem{ll} H. Li and Z. Liu,
+\href{https://arxiv.org/abs/2610.15784v1}{$6$ powers of $2$ in the
+Linnik--Goldbach problem}, arXiv:2610.15784v1 (2026).
+
+\bibitem{licht} J. D. Lichtman,
+\href{https://arxiv.org/abs/2309.08522}{Primes in arithmetic progressions
+to large moduli, and Goldbach beyond the square-root barrier},
+arXiv:2309.08522 (2023).
+
+\bibitem{lin} Yu. V. Linnik,
+\href{https://www.mathnet.ru/eng/sm5297}{Addition of prime numbers with
+powers of one and the same number}, \emph{Mat. Sb. (N.S.)}
+\textbf{32(74)} (1953), 3--60.
+
+\bibitem{llw} J. Liu, M.-C. Liu and T. Wang,
+\href{https://doi.org/10.5802/jtnb.242}{On the almost Goldbach problem of
+Linnik}, \emph{J. Th\'eor. Nombres Bordeaux} \textbf{11} (1999), 133--147.
+
+\bibitem{pr1} J. Pintz and I. Z. Ruzsa,
+\href{https://doi.org/10.4064/aa109-2-6}{On Linnik's approximation to
+Goldbach's problem, I}, \emph{Acta Arith.} \textbf{109} (2003), 169--194.
+
+\bibitem{pr2} J. Pintz and I. Z. Ruzsa,
+\href{https://real.mtak.hu/124682/}{On Linnik's approximation to Goldbach's
+problem, II}, \emph{Acta Math. Hungar.} \textbf{161} (2020), 569--582.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,36 @@
+# Papers
+
+Preprints by Wren Aquila. The canonical record of each published paper is on Hexagon, linked below, and this repository mirrors its files. Papers marked "deposit pending" are not on Hexagon yet.
+
+| Title | Hexagon | Version date | Files |
+|---|---|---|---|
+| The Aldous–Fill stationary cover-time bound at small and large orders | deposit pending | 2026-12-19 | [papers/new-aldous-fill-cover-time](papers/new-aldous-fill-cover-time) |
+| Sharp entropy bounds for fermionic reduced density matrices | deposit pending | 2026-12-19 | [papers/new-fermionic-entropy](papers/new-fermionic-entropy) |
+| Four intervals without semiprimes beside reflected blocks of consecutive primes | [2612.03655v1](https://hexagonmath.org/abs/2612.03655v1) | 2026-12-18 | [papers/2612.03655](papers/2612.03655) |
+| Practical shifted primes under the Elliott–Halberstam conjecture | [2612.03161v1](https://hexagonmath.org/abs/2612.03161v1) | 2026-12-17 | [papers/2612.03161](papers/2612.03161) |
+| Even integers of the form p + P_3 with a small prime | [2612.02590v1](https://hexagonmath.org/abs/2612.02590v1) | 2026-12-16 | [papers/2612.02590](papers/2612.02590) |
+| The Liouville function on practical numbers, and practical shifted primes | [2612.02183v1](https://hexagonmath.org/abs/2612.02183v1) | 2026-12-15 | [papers/2612.02183](papers/2612.02183) |
+| Small prime summands in binary Goldbach representations | [2612.01859v1](https://hexagonmath.org/abs/2612.01859v1) | 2026-12-14 | [papers/2612.01859](papers/2612.01859) |
+| Practical numbers at a fixed shift and in squarefree sums | [2612.01519v1](https://hexagonmath.org/abs/2612.01519v1) | 2026-12-13 | [papers/2612.01519](papers/2612.01519) |
+| Chen's theorem on either side of the midpoint | [2612.01320v1](https://hexagonmath.org/abs/2612.01320v1) | 2026-12-12 | [papers/2612.01320](papers/2612.01320) |
+| Chen's theorem with a prime below N^0.915 | [2612.01170v1](https://hexagonmath.org/abs/2612.01170v1) | 2026-12-11 | [papers/2612.01170](papers/2612.01170) |
+| Möbius and Liouville on prime complements in arithmetic progressions | [2612.00985v2](https://hexagonmath.org/abs/2612.00985v2) | 2026-12-19 | [papers/2612.00985](papers/2612.00985) |
+| The cubic bound for additive complements of sets of prime-like growth | [2612.00864v1](https://hexagonmath.org/abs/2612.00864v1) | 2026-12-09 | [papers/2612.00864](papers/2612.00864) |
+| Jacobsthal's function and domination in unitary Cayley graphs | [2612.00735v1](https://hexagonmath.org/abs/2612.00735v1) | 2026-12-08 | [papers/2612.00735](papers/2612.00735) |
+| On Ruzsa's density-one conjecture for additive complements of the primes | [2612.00379v2](https://hexagonmath.org/abs/2612.00379v2) | 2026-12-07 | [papers/2612.00379](papers/2612.00379) |
+| An explicit threshold for two primes and four powers of two under GRH | [2612.00269v1](https://hexagonmath.org/abs/2612.00269v1) | 2026-12-03 | [papers/2612.00269](papers/2612.00269) |
+| The equality case in a density version of the binary Goldbach problem | [2612.00171v1](https://hexagonmath.org/abs/2612.00171v1) | 2026-12-02 | [papers/2612.00171](papers/2612.00171) |
+| Four powers of two in the Linnik–Goldbach problem under GRH | [2612.00021v1](https://hexagonmath.org/abs/2612.00021v1) | 2026-12-01 | [papers/2612.00021](papers/2612.00021) |
+| Bounded gaps between Goldbach primes for almost all even numbers | [2611.01403v1](https://hexagonmath.org/abs/2611.01403v1) | 2026-11-30 | [papers/2611.01403](papers/2611.01403) |
+| Additive energy and the exceptional set in Goldbach's problem | [2611.01316v2](https://hexagonmath.org/abs/2611.01316v2) | 2026-12-06 | [papers/2611.01316](papers/2611.01316) |
+| The least cap for removing primes below the square-root twisted level | [2611.01251v1](https://hexagonmath.org/abs/2611.01251v1) | 2026-11-28 | [papers/2611.01251](papers/2611.01251) |
+| Both Liouville signs at a fixed even total with a prime or semiprime summand | [2611.01153v1](https://hexagonmath.org/abs/2611.01153v1) | 2026-11-27 | [papers/2611.01153](papers/2611.01153) |
+| Fractional moments of the sharp Möbius divisor sum on integers and reflected primes | [2611.01098v1](https://hexagonmath.org/abs/2611.01098v1) | 2026-11-26 | [papers/2611.01098](papers/2611.01098) |
+| The Selberg integral at polynomial lengths and pair correlation beyond one | [2611.01021v1](https://hexagonmath.org/abs/2611.01021v1) | 2026-11-25 | [papers/2611.01021](papers/2611.01021) |
+| Conditional results at N − p: higher divisor sums, band-prime cofactors, and a conditional reduction | [2611.00959v1](https://hexagonmath.org/abs/2611.00959v1) | 2026-11-24 | [papers/2611.00959](papers/2611.00959) |
+| Three isolated primes in the ternary Goldbach problem | [2611.00904v1](https://hexagonmath.org/abs/2611.00904v1) | 2026-11-23 | [papers/2611.00904](papers/2611.00904) |
+| The mean square of the Goldbach error at every large endpoint | [2611.00850v1](https://hexagonmath.org/abs/2611.00850v1) | 2026-11-22 | [papers/2611.00850](papers/2611.00850) |
+| Hooley's twisted cancellation below level 4/15 does not force primes | [2611.00798v1](https://hexagonmath.org/abs/2611.00798v1) | 2026-11-21 | [papers/2611.00798](papers/2611.00798) |
+| Every even integer greater than 2 is a prime plus a product of at most 18 primes | [2611.00415v2](https://hexagonmath.org/abs/2611.00415v2) | 2026-12-05 | [papers/2611.00415](papers/2611.00415) |
+
+The papers are licensed under CC BY 4.0; see [LICENSE](LICENSE).

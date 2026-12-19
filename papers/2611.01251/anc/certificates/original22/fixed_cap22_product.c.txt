@@ -1,0 +1,86 @@
+/* Nonnegative cell convolution. Reconstruct three prime residues by the
+   Chinese remainder theorem. Reject a product outside the exact range. */
+#include <stdint.h>
+#include <stdlib.h>
+#include <limits.h>
+typedef unsigned __int128 wide;
+static uint32_t power(uint32_t a, uint32_t e,uint32_t p){
+    uint64_t r=1,t=a;
+    while(e){if(e&1)r=r*t%p;t=t*t%p;e>>=1;}
+    return (uint32_t)r;
+}
+static void transform(uint32_t *a,int n,int inverse,uint32_t p){
+    for(int i=1,j=0;i<n;i++){
+        int bit=n>>1;
+        while(j&bit){j^=bit;bit>>=1;}
+        j^=bit;
+        if(i<j){uint32_t tmp=a[i];a[i]=a[j];a[j]=tmp;}
+    }
+    for(int len=2;len<=n;len*=2){
+        uint32_t root=power(3,(p-1)/(uint32_t)len,p);
+        if(inverse)root=power(root,p-2,p);
+        for(int start=0;start<n;start+=len){
+            uint64_t w=1;
+            for(int k=start;k<start+len/2;k++){
+                uint32_t u=a[k],v=(uint32_t)(w*a[k+len/2]%p);
+                a[k]=u+v>=p?u+v-p:u+v;
+                a[k+len/2]=u>=v?u-v:u+p-v;
+                w=w*root%p;
+            }
+        }
+    }
+    if(inverse){
+        uint32_t inv=power((uint32_t)n,p-2,p);
+        for(int i=0;i<n;i++)a[i]=(uint32_t)((uint64_t)a[i]*inv%p);
+    }
+}
+int cell_product(const int64_t *a,const int64_t *b,int n,int64_t scale,
+                 int ceiling,int64_t *out){
+    int a0=0,b0=0,a1=n,b1=n;
+    while(a0<a1 && a[a0]==0)a0++;
+    while(b0<b1 && b[b0]==0)b0++;
+    while(a1>a0 && a[a1-1]==0)a1--;
+    while(b1>b0 && b[b1-1]==0)b1--;
+    if(a0==a1 || b0==b1 || a0+b0>=n)return 0;
+    if(a1>n-b0)a1=n-b0;
+    if(b1>n-a0)b1=n-a0;
+    uint64_t ma=0,mb=0;
+    for(int i=a0;i<a1;i++){if(a[i]<0)return 1;if((uint64_t)a[i]>ma)ma=a[i];}
+    for(int i=b0;i<b1;i++){if(b[i]<0)return 1;if((uint64_t)b[i]>mb)mb=b[i];}
+    const uint32_t p[]={998244353,1004535809,469762049};
+    wide product=(wide)p[0]*p[1]*p[2];
+    if((wide)ma*mb>=(product/(uint64_t)n))return 2;
+    int len=a1-a0+b1-b0-1, need=n-a0-b0,size=1;
+    if(need>len)need=len;
+    while(size<len)size*=2;
+    if(size>(1<<21))return 3;
+    uint32_t *x=calloc((size_t)size,sizeof(uint32_t));
+    uint32_t *y=calloc((size_t)size,sizeof(uint32_t));
+    wide *result=calloc((size_t)need,sizeof(wide));
+    if(!x||!y||!result){free(x);free(y);free(result);return 4;}
+    uint64_t base=1;
+    for(int k=0;k<3;k++){
+        uint32_t mod=p[k], inv=power((uint32_t)(base%mod),mod-2,mod);
+        for(int i=0;i<size;i++){
+            x[i]=i<a1-a0?(uint32_t)((uint64_t)a[i+a0]%mod):0;
+            y[i]=i<b1-b0?(uint32_t)((uint64_t)b[i+b0]%mod):0;
+        }
+        transform(x,size,0,mod); transform(y,size,0,mod);
+        for(int i=0;i<size;i++)x[i]=(uint32_t)((uint64_t)x[i]*y[i]%mod);
+        transform(x,size,1,mod);
+        for(int i=0;i<need;i++){
+            uint32_t r=(uint32_t)(result[i]%mod);
+            uint32_t diff=x[i]>=r?x[i]-r:x[i]+mod-r;
+            result[i]+=(wide)base*((uint64_t)diff*inv%mod);
+        }
+        if(k<2)base*=mod;
+    }
+    wide den=(wide)(uint64_t)n*(uint64_t)scale;
+    int rc=0;
+    for(int i=0;i<need;i++){
+        wide q=result[i]/den+(ceiling && result[i]%den!=0);
+        if(q>INT64_MAX){rc=5;break;}
+        out[a0+b0+1+i]=(int64_t)q;
+    }
+    free(x);free(y);free(result);return rc;
+}

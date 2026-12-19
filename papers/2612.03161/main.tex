@@ -1,0 +1,3975 @@
+\documentclass[11pt]{article}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.72in,centering]{geometry}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Practical shifted primes under the Elliott-Halberstam conjecture},
+  pdfauthor={Wren Aquila},pdfsubject={Practical numbers, shifted primes, Elliott-Halberstam conjecture, asymptotic sieve, Liouville function}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\B}{\mathcal B}
+\newcommand{\eu}{\mathrm e}
+\newcommand{\Sing}{\mathfrak S}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\fA}{\mathfrak A}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bk}{\mathbf k}
+\newcommand{\bj}{\mathbf j}
+\newcommand{\tL}{\widetilde\Lambda}
+\newcommand{\tf}{\widetilde f}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\li}{li}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Rem}{Rem}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\title{Practical shifted primes under the\\Elliott--Halberstam conjecture}
+\author{Wren Aquila}
+\date{17 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+Let \(h\) be a fixed odd integer and let \(S_h(x)\) be the number of primes
+\(p\le x\) for which \(p-h\) is a practical number. We prove that the
+Elliott--Halberstam conjecture implies
+\[
+ S_h(x)\sim\frac{C_hx}{(\log x)^2}\qquad(x\to\infty),
+\]
+where \(C_h\) is the constant of an earlier paper, in which this asymptotic
+formula was stated as a conjecture and the upper limit of
+\(S_h(x)(\log x)^2/x\) was shown to be at most \(2C_h\) on the same
+hypothesis. No rate of convergence is obtained. The proof has two parts.
+The first, which is conditional on the conjecture, is a transfer theorem
+in the manner of Bombieri's asymptotic sieve, for a family of
+sequences. Let \(0<\varepsilon\le1/100\), let \(\sigma\) be the sum of
+divisors function, and let \(s\le x^{\sqrt\varepsilon}\) be a practical
+number coprime to \(h\) and composed of primes up to \(x^{\varepsilon}\)
+with \(\sigma(s)+1\ge x^{\varepsilon}\). Consider the
+primes \(p\) for which \(p-h\) lies in an interval \((x2^{-j-1},x2^{-j}]\)
+with \(2^{j+1}\le x^{\sqrt\varepsilon}\) and is a practical number whose
+part
+composed of primes up to \(x^{\varepsilon}\) is \(s\). For every fixed
+\(\varpi>0\), their number differs from its prediction by at most
+\(1+\varpi\) times the modulus of a signed sum, namely the sum of the
+prediction against the Liouville function over the same practical numbers,
+plus \(\varpi\) times a normalisation supplied by the sieve, plus
+remainders which are small on average over \(s\) and \(j\). The second
+part is unconditional.
+Let \(w\ge2\). For a practical number \(s\) composed of primes up to
+\(w\), let
+\(D_{s,w}(X)\) be the sum of the Liouville function over the integers up to
+\(X\) which are free of prime factors up to \(w\) and complete \(s\) to a
+practical number. If \(s=1\) or \(\sigma(s)+1<w\), the only such integer
+is \(1\). For \(s\ge2\) and \(\sigma(s)+1\ge w\) we prove a formula for
+\(D_{s,w}(X)\) with one oscillating
+term and with absolute constants. It gives
+\(|D_{s,w}(X)|\ll(X/\log\sigma(s))\,(\log\sigma(s)/\log(\sigma(s)X))^{1.99646\ldots}\)
+for \(X\ge\sigma(s)\ge w-1\), uniformly in \(s\) and \(w\). For
+\(2\le w\le x\), the sum of \(|D_{s,w}(x/s)|\) over all practical numbers
+\(s\le x\) composed of primes up to \(w\) is at
+most a constant times \((\log w/\log x)^{0.99646\ldots}\) times the number of
+practical numbers up to \(x\). The exponent \(0.99646\ldots\) is
+\(-1-\Re\rho_1\) for the zero \(\rho_1\) of the entire function which
+governs the Liouville function on the practical numbers.
+\end{abstract}
+\begin{center}\small
+\textit{2020 Mathematics Subject Classification.} Primary 11N25.
+Secondary 11N35, 11N36, 11N37, 11N13.
+\end{center}
+
+\section{Introduction and results}\label{sec:intro}
+
+\subsection{Practical shifted primes}
+A positive integer \(n\) is \emph{practical} if every integer from \(1\)
+to \(n\) is a sum of distinct positive divisors of \(n\). Write \(\B\) for
+the set of practical numbers, which contains \(1\), and \(B(x)\) for the
+number of them up to \(x\). Let \(\sigma(n)\) be the sum of the positive
+divisors of \(n\) and put \(\theta(n)=\sigma(n)+1\). By the criterion of
+Stewart and Sierpi\'nski \cite{Stewart,Sierpinski}, an integer
+\(n=p_1^{a_1}\cdots p_k^{a_k}\) with primes \(p_1<\cdots<p_k\) is practical
+precisely when
+\begin{equation}\label{eq:criterion}
+ p_j\le\theta\bigl(p_1^{a_1}\cdots p_{j-1}^{a_{j-1}}\bigr)
+ \qquad(1\le j\le k).
+\end{equation}
+The empty product is \(1\). Every practical number greater than \(1\) is
+even. For a fixed odd integer \(h\) put
+\[
+ S_h(x)=\#\{p\le x:\ p\text{ prime},\ p-h\in\B\}.
+\]
+Guo and Weingartner \cite[p.~2]{GW} expected \(S_1(x)\) to be asymptotic to
+\(Cx/(\log x)^2\) for some positive constant \(C\). Pomerance and
+Weingartner \cite[Theorem 1 and Corollary 1]{PW} proved the upper bound
+\(S_h(x)\ll_hx/(\log x)^2\), together with a lower bound in which the
+exponent \(2\) is replaced by \(3.1648\). Weingartner
+\cite[Corollary 4]{W22} improved this exponent to \(3.01712\), and the
+lower bound \(S_h(x)\gg_hx/(\log x)^2\) is proved in the preprint
+\cite[Theorem 1]{Aq}. The paper
+\cite{AqI}, to which the present paper is a sequel, determined the constant
+which the independence heuristic predicts. Let
+\(C_2=\prod_{p>2}p(p-2)/(p-1)^2\) be the twin prime constant, and for an
+odd integer \(h\) and a positive integer \(n\) put
+\begin{equation}\label{eq:sing}
+ \Sing_h(n)=
+ \begin{cases}
+ 2C_2\displaystyle\prod_{p>2,\ p\mid nh}\frac{p-1}{p-2}
+   & \text{if \(n\) is even and }\gcd(n,h)=1,\\[2pt]
+ 0 & \text{otherwise.}
+ \end{cases}
+\end{equation}
+For even \(n\) this is the weight of \cite[(1.4)]{AqI}. By
+\cite[Theorem 2]{AqI} the limit
+\begin{equation}\label{eq:Ch}
+ C_h=\lim_{y\to\infty}\frac{\log y}{y}
+ \sum_{b\in\B,\ 2\le b\le y}\Sing_h(b)
+\end{equation}
+exists and is positive, and it is given there as an absolutely convergent
+series in the constant \(c_0\) of the asymptotic formula
+\(B(x)\sim c_0x/\log x\) proved by Weingartner \cite{W15,W20} and in the
+relative
+densities of the practical numbers divisible by a given integer, which
+exist by a theorem of Weingartner
+\cite[Corollary 3 and the display preceding it]{WSW}. In
+\cite[Conjecture 1.4]{AqI} it was
+conjectured that \(S_h(x)\sim C_hx/(\log x)^2\) for every fixed odd \(h\).
+The purpose of this paper is to prove this under the Elliott--Halberstam
+conjecture.
+
+Let \(\pi(x,k,c)\) be the number of primes \(p\le x\) with
+\(p\equiv c\pmod k\), and \(\li(x)=\int_2^x\dd t/\log t\). We use the
+Elliott--Halberstam conjecture in the following form.
+
+\medskip\noindent\textbf{Hypothesis EH.} \emph{For every \(\vartheta\) with
+\(0<\vartheta<1\) and every \(A>0\) we have, for \(x\ge2\),}
+\begin{equation}\label{eq:EH}
+ \sum_{k\le x^{\vartheta}}\ \max_{2\le y\le x}\ \max_{\gcd(c,k)=1}
+ \Bigl|\pi(y,k,c)-\frac{\li(y)}{\varphi(k)}\Bigr|
+ \ll_{\vartheta,A}\frac{x}{(\log x)^{A}} .
+\end{equation}
+
+\medskip
+This is the conjecture as stated in \cite[Remark 18.10]{Kouk}, namely the
+estimate \cite[(18.11)]{Kouk} of the Bombieri--Vinogradov theorem for all
+moduli up to \(x^{1-\eta}\), for every fixed \(\eta>0\). The
+maximum over the endpoint \(y\) is part of that estimate, and we use it,
+because we count primes in intervals. Nothing is assumed at
+\(\vartheta=1\), where the corresponding statement is false
+\cite[Remark 8.5]{AqI}.
+
+\begin{theorem}\label{thm:main}
+Assume Hypothesis EH. Then for every fixed odd integer \(h\), as
+\(x\to\infty\),
+\[
+ S_h(x)\sim\frac{C_hx}{(\log x)^2},
+\]
+where \(C_h\) is the constant \eqref{eq:Ch}.
+\end{theorem}
+
+The proof gives no rate of convergence, for reasons explained after
+Theorem~\ref{thm:transfer}. It uses \eqref{eq:EH} only for the residue
+class \(c\equiv h\pmod k\), for the moduli \(k\) coprime to \(h\)
+(Lemma~\ref{lem:EH}). Hypothesis EH implies the hypothesis
+\(\mathsf H(\vartheta)\) of \cite[(1.7)]{AqI} for every \(\vartheta<1\), so
+by \cite[Theorem 3]{AqI} it implies that the upper limit of
+\(S_h(x)(\log x)^2/x\) is at most \(2C_h\). Theorem~\ref{thm:main} replaces
+this bound by the asymptotic formula. Unconditionally the same theorem of
+\cite{AqI} shows that this upper limit is at most \(4C_h\), and the method
+of the present
+paper does not give the asymptotic formula at any fixed level
+\(\vartheta<1\) (Remark~\ref{rem:level}). Pomerance and Weingartner mention the
+Elliott--Halberstam conjecture in connection with a different problem,
+lower bounds for the number of \(k\)-tuples of practical numbers
+\cite[\S1]{PW}.
+
+For comparison, the corresponding statement for smooth shifted primes is a
+known consequence of the Elliott--Halberstam conjecture. Granville
+\cite[\S5.3]{Granville} remarks that the expected asymptotic formula
+\(\pi(x)\rho(u)\), with Dickman's function \(\rho\), for the number of
+primes \(p\le x\) such that \(p-1\) has no prime factor greater than
+\(x^{1/u}\) follows for all \(u\ge1\) from a weak form of the conjecture.
+A proof for a fixed nonzero shift and fixed \(u\ge1\) is given by Wang
+\cite[Lemme 4.1]{Wang}. The indicator function of the integers up to
+\(x\) without prime factors greater than \(x^{1/u}\) is, by inclusion and
+exclusion, a combination of divisibility conditions by integers composed
+of large primes. Practicality is a chain of conditions which involve all
+the prime factors, and our proof takes a different route.
+
+\subsection{The transfer theorem}
+Let \(h\) be a fixed odd integer. For integers \(n\ge1\) define
+\begin{equation}\label{eq:aa}
+ a(n)=\begin{cases}1&\text{if \(n+h\) is prime and }n+h\ge3,\\
+ 0&\text{otherwise,}\end{cases}\qquad
+ a^{\circ}(n)=\begin{cases}\dfrac{\Sing_h(n)}{\log(n+h)}
+ &\text{if }n+h\ge3,\\[4pt] 0&\text{otherwise.}\end{cases}
+\end{equation}
+We call \(a^\circ\) the \emph{model} of the sequence \(a\). With the
+prediction
+\begin{equation}\label{eq:Ph}
+ P_h(x)=\sum_{\substack{n\in\B,\ n>1\\2\le n+h\le x}}
+ \frac{\Sing_h(n)}{\log(n+h)}
+\end{equation}
+of \cite[(1.6)]{AqI} we have
+\begin{equation}\label{eq:SP}
+ \sum_{n\in\B,\ n\le x}a(n)=S_h(x+h)+O(1),\qquad
+ \sum_{n\in\B,\ n\le x}a^\circ(n)=P_h(x+h).
+\end{equation}
+Indeed the first sum counts the primes \(p\) with \(3\le p\le x+h\) and
+\(p-h\in\B\), and the prime \(2\) contributes at most \(1\) to
+\(S_h(x+h)\). In the second sum \(a^\circ(1)=0\), and \(n+h\ge3\) for the
+even \(n\) with \(n+h\ge2\). By \cite[Lemma 7.1]{AqI},
+\(P_h(x)\sim C_hx/(\log x)^2\). So Theorem~\ref{thm:main} is the statement
+that the sums of \(a\) and of \(a^\circ\) over the practical numbers up to
+\(x\) are asymptotically equal.
+
+Let \(0<\varepsilon\le1/100\) and put \(w=x^{\varepsilon}\). Every positive
+integer factors uniquely as \(n=sm\), where all prime factors of \(s\) are
+at most \(w\) and all prime factors of \(m\) exceed \(w\). We call \(s\)
+the \emph{\(w\)-smooth part} of \(n\). The \(w\)-smooth part of a practical
+number is practical (Lemma~\ref{lem:base}). The \emph{bases} are the
+elements of
+\begin{equation}\label{eq:bases}
+ \cS=\cS(x,\varepsilon)=\bigl\{s\in\B:\ P^+(s)\le w,\ \gcd(s,h)=1,\
+ s\le x^{\sqrt{\varepsilon}},\ \sigma(s)+1\ge w\bigr\}.
+\end{equation}
+If \(w\ge3\), every base is even, because \(\sigma(s)+1\ge w\) excludes
+\(s=1\). The \emph{shells} are the
+intervals
+\[
+ J_j=(x_{j+1},x_j],\qquad x_j=x2^{-j},\qquad
+ 0\le j<j_0:=\Bigl\lfloor\frac{\sqrt{\varepsilon}\,\log x}{\log2}\Bigr\rfloor .
+\]
+For \(s\in\cS\) and \(j<j_0\) let
+\[
+ I_{s,j}=\{m:\ sm\in J_j\}=(X/2,X],\qquad
+ X=X_{s,j}=\frac{x_j}{s}\ge x^{1-2\sqrt{\varepsilon}},
+\]
+and for an integer \(m\ge1\) let
+\[
+ f_s(m)=\begin{cases}1&\text{if }P^-(m)>w\text{ and }sm\in\B,\\
+ 0&\text{otherwise.}\end{cases}
+\]
+So \(f_s\) is the indicator function of the integers which complete the
+base \(s\) to a practical number with \(w\)-smooth part \(s\). Let
+\(\lambda\) be the Liouville function. We define the signed model mass of
+the completions of \(s\) in the shell \(J_j\), and the \emph{parity
+functional},
+\begin{equation}\label{eq:PF}
+ \cD_{s,j}=\sum_{m\in I_{s,j}}a^\circ(sm)\,\lambda(m)\,f_s(m),\qquad
+ \cD(x,\varepsilon)=\sum_{s\in\cS}\ \sum_{j<j_0}\bigl|\cD_{s,j}\bigr| .
+\end{equation}
+The parity functional is defined by the model alone and does not involve
+primes in arithmetic progressions. Finally let
+\begin{equation}\label{eq:Amb}
+ \fA_{s,j}=m_s(I_{s,j})\,V_s(w),\qquad
+ m_s(I)=\frac{1}{\varphi(s)}\int_{sI}\frac{\dd t}{\log(t+h)},\qquad
+ V_s(w)=\prod_{p\mid s}\Bigl(1-\frac1p\Bigr)
+ \prod_{\substack{p\le w\\p\nmid sh}}\frac{p-2}{p-1},
+\end{equation}
+where \(sI\) is the interval \(\{st:\ t\in I\}\). The number \(\fA_{s,j}\)
+is the normalisation which the sieve attaches to the integers
+\(m\in I_{s,j}\) free of prime factors up to \(w\). It is in general not
+equal to
+their model mass \(\sum a^\circ(sm)\), and only its definition is used in
+the proofs.
+
+\begin{theorem}[Transfer theorem]\label{thm:transfer}
+Assume Hypothesis EH. Let \(h\) be an odd integer, \(0<\varepsilon\le1/100\)
+and \(0<\varpi\le1\). There is a number \(x_0=x_0(h,\varepsilon,\varpi)\)
+such that for every \(x\ge x_0\) there are numbers \(R_{s,j}\ge0\), for
+\(s\in\cS\) and \(j<j_0\), with
+\[
+ \sum_{s\in\cS}\ \sum_{j<j_0}R_{s,j}\le\frac{x}{(\log x)^3}
+\]
+and
+\begin{equation}\label{eq:transfer}
+ \Bigl|\sum_{m\in I_{s,j}}\bigl(a(sm)-a^\circ(sm)\bigr)f_s(m)\Bigr|
+ \le(1+\varpi)\,\bigl|\cD_{s,j}\bigr|+\varpi\,\fA_{s,j}+R_{s,j}
+ \qquad(s\in\cS,\ j<j_0).
+\end{equation}
+Consequently, for \(x\ge x_0\),
+\begin{equation}\label{eq:transfersum}
+ \Bigl|\sum_{s\in\cS}\ \sum_{j<j_0}\ \sum_{m\in I_{s,j}}
+ \bigl(a(sm)-a^\circ(sm)\bigr)f_s(m)\Bigr|
+ \le(1+\varpi)\,\cD(x,\varepsilon)
+ +K_h\,\frac{\varpi}{\varepsilon}\,\frac{x}{(\log x)^2}
+ +\frac{x}{(\log x)^3},
+\end{equation}
+where \(K_h\) depends only on \(h\).
+\end{theorem}
+
+The inequality \eqref{eq:transfer} holds for every base and every shell
+with the same \(\varpi\), and \(x_0\) does not depend on \(s\) or \(j\).
+The theorem gives no rate. The number \(x_0\) depends on \(\varepsilon\)
+and \(\varpi\) through an application of Weierstrass' approximation
+theorem and through the unspecified dependence on \(\vartheta\) of the
+constant in \eqref{eq:EH}. The bases with \(s>x^{\sqrt\varepsilon}\) are
+not covered by the theorem. They are treated in
+Proposition~\ref{prop:exceptional}.
+
+Theorem~\ref{thm:transfer} is a form of Bombieri's asymptotic sieve
+\cite{Bombieri1,Bombieri2} for the sequences \(m\mapsto a(sm)\) attached
+to the bases. For this sieve
+we refer also to Friedlander and Iwaniec \cite{FI78},
+\cite[Chapters 3 and 16]{Opera} and to the notes of Tao \cite{Tao}. A
+different proof of Bombieri's asymptotic formula for the functions
+\(\Lambda_k\), \(k\ge2\), was given by Friedlander and Iwaniec \cite{FI96}
+(see \cite[p.~1664]{Ford}). In the description of Ford
+\cite[p.~1664]{Ford}, Bombieri showed essentially that a level of
+distribution \(x^{\nu}\) for all \(\nu<1\), and no other information about
+a sequence \((a_n)\), implies an asymptotic formula for
+\(\sum_{n\le x}a_nf(n)\) if and only if \(f\) gives equal weight to
+numbers with an even number of prime factors and to numbers with an odd
+number of prime factors. For the twin prime problem, and under the
+Elliott--Halberstam conjecture, the notes \cite{Tao} describe the outcome
+as follows. For weights of the form
+\(g_r(\log p_1/\log n,\ldots,\log p_r/\log n)\) on the products
+\(n=p_1\cdots p_r\) of \(r\) primes, with \(g_r\) continuous and vanishing
+suitably at the boundary, the sum against \(\Lambda(n+2)\) is determined
+up to one unknown scalar \(\delta_x\in[0,2]\), which enters through the
+factor \(\delta_x\) for odd \(r\) and \(2-\delta_x\) for even \(r\). In
+\eqref{eq:transfer} the factor \(1+\varpi\) has this origin. It comes from
+the upper bound of the
+linear sieve at a level \(x^{1-o(1)}\), which exceeds the expected count
+of the primes in question by a factor close to \(2\).
+
+Theorem~\ref{thm:transfer} is to be compared with two earlier results.
+The first is Bombieri's own. In \cite[p.~177]{Bombieri1} he considers the
+sums \(\sum_{n\le x}\Lambda(n+2)\Lambda_k(n)\) and obtains their asymptotic
+behaviour for \(k\ge2\), assuming a conjecture of Halberstam and Richert
+on the
+distribution of primes in arithmetic progressions. The main theorem of
+\cite[pp.~243--246]{Bombieri2} is for sequences \(a_n\ge0\) which satisfy
+five conditions \((A_1)\) to \((A_5)\). The condition \((A_2)\) is a level
+of distribution \(x^{1-\eta}\) for every \(\eta>0\), with remainders whose
+sum is small against the mass \(\sum_{n\le x}a_n\) of the sequence. The
+theorem attaches the factor \(\delta_x\) to the squarefree products
+\(n=p_1\cdots p_r\) of an odd number \(r\) of primes and the factor
+\(2-\delta_x\) to those of an even number, where \(0\le\delta_x\le2\). Its
+corollary \cite[p.~246]{Bombieri2} is for the following test functions.
+Fix \(R\). The test function is supported on the squarefree products of
+at most \(R\) primes. On the primes it has a constant value \(G_1\), and
+on the products \(n=p_1\cdots p_r\) of \(2\le r\le R\) primes it is given
+by a function \(G_r\) of the numbers \(u_i=\log p_i/\log n\), piecewise
+continuous with compact support on the set \(T_r\) of the
+\((u_1,\ldots,u_r)\) with \(0<u_1\le\cdots\le u_r<1\) and
+\(u_1+\cdots+u_r=1\). The corollary states that the sum of \(a_n\)
+against such
+a test function lies between \((G^+-|G^-|+o(1))\,HA(x)/\log x\) and
+\((G^++|G^-|+o(1))\,HA(x)/\log x\), where \(A(x)=\sum_{n\le x}a_n\),
+\(H\) is a constant, \(G^+\) is the sum over \(1\le r\le R\) of
+integrals of the \(G_r\), with the value \(G_1\) for \(r=1\), and
+\(G^-\) is the alternating sum of the same integrals. So the
+bound of a discrepancy by the
+imbalance of the test function between the two parities is Bombieri's,
+for one sequence and a fixed test function.
+
+The second is the work of Friedlander and Iwaniec \cite{FI78}. In their
+setting \cite[Section 1, pp.~719--721]{FI78} the coefficients of the
+sequence may depend on the parameter \(X\), and the multiplicative
+function which gives the local densities may vary with \(X\) and with
+the exceptional prime factors of a parameter \(N\), under
+assumptions A1 to A6 with uniform constants. Their Example 1 is a shifted
+von Mangoldt sequence, and their Example 3 is an arithmetic progression
+with a modulus \(q<X^{\alpha}\), for which the level is \(1-\alpha\).
+Their Theorem 1 (Bombieri) \cite[p.~722]{FI78} gives a full-level
+asymptotic formula for the sum weighted by
+\(\Lambda_{k_1}*\cdots*\Lambda_{k_r}\), for a fixed tuple with
+\(\max_\nu k_\nu\ge2\), under A1 to A5 with, in their notation,
+\(\theta_0=N=1\), \(K=\mathbb Q\) and \(\beta(x)\to0\). Their Theorem 2,
+on the same page, gives a quantitative estimate under its stated
+hypotheses, with a constant which is independent of the tuple, of its
+length and of \(N\). So neither uniformity in a parameter nor
+local densities which vary with the sequence are new in
+Theorem~\ref{thm:transfer}. Ramar\'e \cite[Section 8.3]{Ramare} treats a
+weighted form of Goldbach's problem by a sieve of this type, namely the
+representations of an even integer as \(n+m\) counted with the weight
+\(\Lambda(n)\) and with weights of von Mangoldt type on \(m\), and he
+notes there that Friedlander and Iwaniec handled the uniformity which
+this problem requires.
+
+In the theorems of Bombieri and of Friedlander and Iwaniec the
+distribution hypothesis is imposed on the single sequence under
+consideration, at
+the scale of its own mass. In Theorem~\ref{thm:transfer} the hypothesis
+is the one estimate \eqref{eq:EH}, for all the sequences
+\(m\mapsto a(sm)\) together. For a base \(s\) the number \(m_s(I_{s,0})\)
+is of order \(x/(\varphi(s)\log x)\), and \eqref{eq:EH}, whose right side
+is \(x/(\log x)^{A}\), need not give remainders which are small against
+this number for every base \(s\le x^{\sqrt\varepsilon}\) separately. For
+this reason \eqref{eq:transfer} contains the numbers \(R_{s,j}\ge0\),
+which allow exceptional pairs \((s,j)\), and only their sum is bounded.
+Moreover the test function \(f_s\) depends on the base through
+\(\sigma(s)\), the boundaries of its region move with the base and the
+shell, and the integers which are divisible by the square of a prime
+have to be treated separately. Neither of these theorems, as stated,
+supplies an inequality
+with the right side of \eqref{eq:transfer} and with
+\(\sum R_{s,j}\le x/(\log x)^3\).
+
+Two features of
+Theorem~\ref{thm:transfer} are
+needed for Theorem~\ref{thm:main}. First, the theorem treats all the
+sequences \(m\mapsto a(sm)\), \(s\in\cS\), at once. The density of the
+sequence attached to \(s\) at a prime \(p\) depends on whether \(p\) divides
+\(s\). Local densities which vary with exceptional primes are allowed in
+the framework of \cite{FI78}. What is needed beyond
+the statements quoted above is that the remainders of all bases and
+shells are summed
+in the original modulus \(sd\) under the one estimate \eqref{eq:EH},
+and that the discrepancy of each base is paired with its own signed model
+sum
+\(\cD_{s,j}\). Second, the test function \(f_s\) is not balanced exactly.
+The theorem bounds the discrepancy by the size of its imbalance, and the
+second part of the paper shows that the total imbalance
+\(\cD(x,\varepsilon)\) is small when \(\varepsilon\) is small. The algebra
+of the generalised von Mangoldt functions in
+Section~\ref{sec:vonmangoldt} follows the presentation in \cite{Tao}.
+We have not found an asymptotic formula for \(S_h(x)\),
+conditional or unconditional, in the literature.
+
+\subsection{The Liouville function over the completions of a base}
+For real numbers \(w\ge2\) and \(T\ge1\) let \(\cC(w,T)\) be the set which
+consists of \(1\) and of all integers \(t=p_1^{a_1}\cdots p_k^{a_k}\) with
+primes \(w<p_1<\cdots<p_k\) such that
+\begin{equation}\label{eq:Cset}
+ p_j\le T\,\sigma\bigl(p_1^{a_1}\cdots p_{j-1}^{a_{j-1}}\bigr)+1
+ \qquad(1\le j\le k).
+\end{equation}
+For \(j=1\) the condition is \(p_1\le T+1\). Put
+\[
+ D_{w,T}(X)=\sum_{t\in\cC(w,T),\ t\le X}\lambda(t),\qquad
+ N_{w,T}(X)=\#\{t\in\cC(w,T):\ t\le X\}.
+\]
+If \(s\) is a practical number with \(P^+(s)\le w\), the integers \(t\)
+with \(P^-(t)>w\) for which \(st\) is practical are exactly the elements
+of \(\cC(w,\sigma(s))\) (Lemma~\ref{lem:base}). We call them the
+\emph{completions} of \(s\) and write
+\[
+ \cC_w(s)=\cC(w,\sigma(s)),\qquad D_{s,w}=D_{w,\sigma(s)},\qquad
+ N_{s,w}=N_{w,\sigma(s)} .
+\]
+So the base enters only through the number \(T=\sigma(s)\), and the
+function \(f_s\) of Theorem~\ref{thm:transfer} is the indicator function
+of \(\cC_w(s)\).
+
+For \(X\ge1\) and \(y\ge2\) let
+\[
+ \Phi(X,y)=\sum_{r\le X,\ P^-(r)>y}\lambda(r),
+\]
+where the term \(r=1\) is included. Let \(\rho\) be Dickman's function and
+\[
+ F(s)=1-\int_0^\infty\rho(u)\,(u+2)^{-s-1}\,\frac{\dd u}{u+1},
+\]
+the entire function of \cite[(1.3)]{AqI}. By \cite[Proposition 1.1]{AqI}
+its zeros in the half-plane \(\Re s\ge-5/2\) are \(-1\), \(\rho_1\) and
+\(\overline{\rho_1}\), all simple, where
+\[
+ \rho_1=-1.99646752084009200233\ldots+6.25979879844795548712\ldots\,i .
+\]
+Throughout the paper
+\begin{equation}\label{eq:kappa}
+ \kappa=-1-\Re\rho_1=0.99646752084009200233\ldots,
+ \qquad 1-\kappa=2+\Re\rho_1=0.0035324791599\ldots .
+\end{equation}
+
+\begin{theorem}\label{thm:completions}
+There is an absolute constant \(K_0\) with the following property. Let
+\(w\ge2\) and \(T\ge2\) be real numbers with \(T+1\ge w\), and for \(X\ge1\)
+write \(L=\log T\) and \(\cL=\log(TX)\). Then there is a complex number
+\(c=c_{w,T}\) with \(|c|\le K_0/L\) such that
+\begin{enumerate}
+\item[\textup{(i)}] \(D_{w,T}(X)=\Phi(X,w)\) for \(1\le X\le T+1\),
+\item[\textup{(ii)}] for all \(X\ge1\),
+\[
+ D_{w,T}(X)=\Phi(X,w)+X\,\Re\Bigl[c\Bigl(\frac{\cL}{L}\Bigr)^{\rho_1}\Bigr]
+ +R(X),\qquad|R(X)|\le K_0\,\frac{XL}{\cL^{2}},
+\]
+\item[\textup{(iii)}] for all \(X\ge T\) we have
+\(|\Phi(X,w)|\le K_0XL/\cL^{2}\), so that
+\(D_{w,T}(X)=X\,\Re[c\,(\cL/L)^{\rho_1}]+O(XL/\cL^{2})\) with an absolute
+implied constant, and
+\[
+ \bigl|D_{w,T}(X)\bigr|\le K_0\,\frac{X}{\log T}
+ \Bigl(\frac{\log T}{\log(TX)}\Bigr)^{1+\kappa}.
+\]
+\end{enumerate}
+If \(T+1<w\), or if \(1\le T<2\), then \(\cC(w,T)=\{1\}\) and
+\(D_{w,T}(X)=1\) for all \(X\ge1\). Consequently, if \(s\ge2\) is a
+practical number with \(P^+(s)\le w\) and \(\sigma(s)+1\ge w\), then
+\textup{(i)}, \textup{(ii)} and \textup{(iii)} hold for \(D_{s,w}\) with
+\(T=\sigma(s)\), and if \(s=1\) or \(\sigma(s)+1<w\), then
+\(\cC_w(s)=\{1\}\).
+\end{theorem}
+
+In (iii) the exponent is \(1+\kappa=-\Re\rho_1=1.99646\ldots\), and the
+modulus of the main term of (ii) decays at the same rate. The term
+\(\Phi(X,w)\) in (ii) cannot be omitted. For \(1\le X<w\) we have
+\(D_{w,T}(X)=1\), whereas the other two terms on the right of (ii) are
+together at most \(2K_0X/\log T\) in modulus, which is less than \(1\) at
+\(X=1\) when \(T\) is large. The proof gives
+\(c=2\widehat Y(\rho_1)/F'(\rho_1)\), where \(\widehat Y\) is the Laplace
+transform of the forcing term of the integral equation \eqref{eq:volterra}.
+The method does not compute \(c\), and we do not prove that \(c\ne0\) for
+any pair \((w,T)\). Theorem~\ref{thm:completions} is the analogue, uniform
+in the base, of the theorem on the practical numbers themselves
+\cite[Theorem 1]{AqI}, and its proof follows the same steps. The
+uniformity in \(T\) rests on an estimate of Pomerance and Weingartner
+\cite[Corollary 4]{PW}, which is uniform in the corresponding parameter
+(Lemma~\ref{lem:B}).
+
+\begin{theorem}\label{thm:summed}
+There is an absolute constant \(K_0'\) such that for all real numbers
+\(2\le w\le x\)
+\begin{equation}\label{eq:summed}
+ \sum_{\substack{s\in\B,\ s\le x\\P^+(s)\le w}}
+ \bigl|D_{s,w}(x/s)\bigr|
+ \le K_0'\,\frac{x\,(\log w)^{\kappa}}{(\log x)^{1+\kappa}} .
+\end{equation}
+\end{theorem}
+
+Since \(B(x)\) has exact order \(x/\log x\) by a theorem of Saias
+\cite{Saias}, the right side of \eqref{eq:summed} is of the order of
+\((\log w/\log x)^{\kappa}B(x)\).
+The left side is at most \(B(x)\), because the practical numbers up to
+\(x\) are the products \(st\) with \(s\) as in the sum and
+\(t\in\cC_w(s)\), \(t\le x/s\). So the theorem says that the numbers of
+completions with an even and with an odd number of prime factors are
+nearly equal on average over the bases when \(\log w/\log x\) is small,
+and for \(w>\sqrt x\) it says no more than the trivial bound.
+Theorems~\ref{thm:completions} and~\ref{thm:summed} are unconditional.
+
+\subsection{From the transfer theorem to Theorem~\ref{thm:main}}
+The parity functional of Theorem~\ref{thm:transfer} is bounded by means
+of Theorem~\ref{thm:summed}. On a shell the weight \(a^\circ(sm)\) is
+nearly constant on the completions \(m\) of \(s\), and \(\cD_{s,j}\) is
+close to a multiple of \(D_{s,w}(X)-D_{s,w}(X/2)\). The Cauchy--Schwarz
+inequality and the statement of Theorem~\ref{thm:summed} at the two ends
+of each shell then give (Proposition~\ref{prop:parity})
+\[
+ \cD(x,\varepsilon)\le K_h\,\varepsilon^{\kappa/2}\,\frac{x}{(\log x)^2}
+ \qquad(x\ge x_0(h,\varepsilon)).
+\]
+The practical numbers \(n\le x\) which are not of the form \(n=sm\) with
+\(s\in\cS\), \(m\in I_{s,j}\) for some \(j<j_0\) and \(P^-(m)>w\) are few.
+The sum of
+\(a(n)+a^\circ(n)\) over them is at most
+\[
+ K_h\Bigl(\eu^{-1/(21\varepsilon)}
+ +\varepsilon^{-3/2}\eu^{-1/(12\sqrt{\varepsilon})}\Bigr)\frac{x}{(\log x)^2}
+ +K_h\,\frac{x}{(\log x)^3}
+\]
+for large \(x\), unconditionally (Proposition~\ref{prop:exceptional}). The
+proof of this follows the proof of the upper bound of Pomerance and
+Weingartner \cite[Theorem 1]{PW}. With \eqref{eq:SP} and
+\eqref{eq:transfersum} these two estimates give
+\[
+ \limsup_{x\to\infty}\frac{|S_h(x)-P_h(x)|\,(\log x)^2}{x}
+ \le K_h\Bigl((1+\varpi)\varepsilon^{\kappa/2}+\frac{\varpi}{\varepsilon}
+ +\eu^{-1/(21\varepsilon)}
+ +\varepsilon^{-3/2}\eu^{-1/(12\sqrt{\varepsilon})}\Bigr)
+\]
+for all admissible \(\varepsilon\) and \(\varpi\), and
+Theorem~\ref{thm:main} follows on taking \(\varpi=\varepsilon^2\) and
+letting \(\varepsilon\to0\).
+
+The proof of Theorem~\ref{thm:transfer} has two layers. The first is a
+general inequality, the sandwich principle of
+Proposition~\ref{prop:sandwich}. Fix a base \(s\) and a dyadic interval
+\(I=(X/2,X]\), and let \(\tL=\Lambda/\log X\) be the normalised von
+Mangoldt function on \(I\). Suppose that a function \(f\) on \(I\) is
+written as \(f=c\,\tL+V+\Delta\), where \(c\) is a real number, \(V\) is a
+combination of divisor sums with divisors \(d\) such that \(sd\) is at
+most a fixed power \(x^{\vartheta}\), \(\vartheta<1\), and
+\(|\Delta|\le V^+\) for a nonnegative function \(V^+\) of the same kind.
+On average over the bases and shells, the functions \(V\) and \(V^+\) do
+not distinguish \(a\) from \(a^\circ\),
+by Hypothesis EH. The contribution of \(c\,\tL\) is controlled, up to the
+factor \(1+\varpi\), by the linear sieve, and the unknown constant \(c\)
+is eliminated by means of the same decomposition in the model, taken
+against the Liouville function, which has the value \(-1\) at the primes.
+The result is a
+bound for the discrepancy of \(f\) by \((1+\varpi)\) times the modulus of
+its signed model sum, plus a multiple of the model mass of \(V^+\), plus
+the modulus of the signed model sum of \(V\), plus terms which are
+controlled by the hypotheses on the reference function and by Hypothesis
+EH. The second layer is the construction of such a decomposition for \(f=f_s\)
+with a function \(V^+\) of small mass, uniformly in \(s\). On a dyadic
+interval and apart from thin layers, \(f_s(m)\) is a function of the
+numbers \(\log p/\log X\) for the primes \(p\mid m\)
+(Lemma~\ref{lem:offlayers}). This function is approximated by polynomials
+which vanish to the second order at the boundary, the polynomials are
+expressed by convolutions of the generalised von Mangoldt functions
+\(\Lambda_k=\mu*\log^k\), and for \(k\ge2\) a convolution which ends in
+\(\Lambda_k\) is a divisor sum of the required kind up to a small
+majorant (Lemma~\ref{lem:rough}). For \(k=1\) this fails, which is the
+parity phenomenon, and \(\Lambda\) itself remains as the reference
+function.
+
+\subsection{Organisation and notation}
+Section~\ref{sec:prelim} collects the facts on practical numbers, on the
+functions of \cite{AqI}, on primes and on sieves that we use.
+Sections~\ref{sec:volterra} and~\ref{sec:solution} prove
+Theorems~\ref{thm:completions} and~\ref{thm:summed}.
+Section~\ref{sec:typeI} sets up the information on the sequences \(a\) and
+\(a^\circ\) in arithmetic progressions, Section~\ref{sec:sandwich} proves
+the sandwich principle, Sections~\ref{sec:vonmangoldt}
+and~\ref{sec:region} construct the decomposition of \(f_s\), and
+Section~\ref{sec:transfer} proves Theorem~\ref{thm:transfer}.
+Section~\ref{sec:main} bounds the parity functional and the exceptional
+set and proves Theorem~\ref{thm:main}. Section~\ref{sec:remarks} contains
+remarks and open problems.
+
+Throughout, \(p\) and \(q\) denote primes, logarithms are natural and
+\(\gamma\) is Euler's constant. We write \(P^-(n)\) and \(P^+(n)\) for the
+least and the largest prime factor of \(n\), with \(P^-(1)=\infty\) and
+\(P^+(1)=1\). Further \(\varphi\) is Euler's function, \(\mu\) the
+M\"obius function, \(\Lambda\) the von Mangoldt function, \(\tau(n)\) the
+number of divisors of \(n\), \(\nu(n)\) the number of distinct prime
+factors of \(n\) and \(\Omega(n)\) the number of prime factors counted
+with multiplicity, so that \(\lambda(n)=(-1)^{\Omega(n)}\). The Dirichlet
+convolution of arithmetic functions is denoted by \(*\), and \(\log\)
+also stands for the arithmetic function \(n\mapsto\log n\). The symbol
+\(\rad(h)\) is the product of the primes dividing \(h\), and
+\(\varphi_2(e)=\prod_{p\mid e}(p-2)\). An interval \(I\) of real numbers
+is also used for the set of integers in it, and \(sI=\{st:\ t\in I\}\).
+
+The letters \(K,K_0,K_1,\ldots\) denote positive constants, and the value
+of \(K\) without index may change from one occurrence to the next. In
+Sections~\ref{sec:prelim} to~\ref{sec:solution} these constants and the
+constants implied by \(O\) and \(\ll\) are absolute unless a dependence is
+indicated by a subscript. From Section~\ref{sec:typeI} on, \(h\) is a
+fixed odd integer, and all these constants may depend on \(h\). Further
+dependences are indicated by subscripts. The letters \(c\) and \(c'\) in
+exponents stand for positive absolute constants.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Practical numbers and completions}
+We use the following elementary inequalities for the sum of divisors, for
+all positive integers \(m\) and \(n\),
+\begin{equation}\label{eq:sigma}
+ \sigma(mn)\le\sigma(m)\sigma(n),\qquad
+ n\le\sigma(n)\le n(1+\log n)\le n^2\quad(n\ge2),\qquad\sigma(1)=1 .
+\end{equation}
+The second follows from \(\sigma(n)/n=\sum_{d\mid n}1/d\le\sum_{d\le n}1/d\).
+For practical \(n\) we have \(\sigma(n)\ge2n-1\)
+\cite[proof of Lemma 2.1]{AqI}. Every practical number greater than \(1\)
+is even, and removing one copy of the largest prime factor from a
+practical number leaves a practical number, by \eqref{eq:criterion}.
+
+The next lemma says that the practical numbers with a given \(w\)-smooth
+part \(s\) are described by the sets \(\cC(w,T)\) of \eqref{eq:Cset} with
+\(T=\sigma(s)\).
+
+\begin{lemma}\label{lem:base}
+Let \(w\ge2\) be real, let \(s\) be a positive integer with \(P^+(s)\le w\)
+and \(t\) a positive integer with \(P^-(t)>w\). Then \(st\) is practical
+if and only if \(s\) is practical and \(t\in\cC(w,\sigma(s))\).
+Consequently
+\begin{enumerate}
+\item[\textup{(a)}] the \(w\)-smooth part of a practical number is
+practical,
+\item[\textup{(b)}] if \(s\) is practical and \(P^+(s)\le w\), then
+\(\{t\ge1:\ P^-(t)>w,\ st\in\B\}=\cC(w,\sigma(s))\),
+\item[\textup{(c)}] for \(x\ge1\) the sum of \(N_{s,w}(x/s)\) over the
+practical numbers \(s\le x\) with \(P^+(s)\le w\) equals \(B(x)\).
+\end{enumerate}
+If \(T+1<w\), or if \(1\le T<2\), then \(\cC(w,T)=\{1\}\).
+\end{lemma}
+\begin{proof}
+Let \(t=p_1^{a_1}\cdots p_k^{a_k}\) with \(w<p_1<\cdots<p_k\), and put
+\(t_j=p_1^{a_1}\cdots p_j^{a_j}\). The primes of \(st\) in increasing order
+are those of \(s\) followed by \(p_1,\ldots,p_k\). By \eqref{eq:criterion},
+\(st\) is practical if and only if the conditions of the criterion hold for
+the primes of \(s\), which means that \(s\) is practical, and
+\[
+ p_j\le1+\sigma(st_{j-1})=1+\sigma(s)\sigma(t_{j-1})\qquad(1\le j\le k).
+\]
+The last condition is the definition of \(\cC(w,\sigma(s))\). This proves
+the first assertion, and (a) and (b) follow. For (c), every practical
+\(n\le x\) is \(st\) with \(s\) its \(w\)-smooth part, which is practical
+by (a), and with \(t\in\cC_w(s)\), \(t\le x/s\), by (b). Conversely every
+such product is a practical number up to \(x\), and the factorisation is
+unique. Finally, the least prime \(p_1\) of an element \(t>1\) of
+\(\cC(w,T)\) satisfies \(w<p_1\le T+1\), which is impossible if \(T+1<w\),
+and also if \(T<2\), since then \(p_1\ge3>T+1\).
+\end{proof}
+
+\subsection{Estimates of Pomerance and Weingartner}
+For a real number \(z\ge1\) let \(\B_{z\theta}\) be the set of integers
+defined by \eqref{eq:criterion} with \(z\theta\) in place of \(\theta\). So
+\(\B_\theta=\B\). The following estimates are proved in \cite{PW} for
+general functions \(\theta\) under two hypotheses. The first is the
+inequality \(\theta(mn)\le Cm^A\theta(n)\), which is verified there for
+\(\theta=\sigma+1\) with \(A=2\) and \(C=1\) \cite[(2)]{PW}. The second is
+a growth condition which holds because \(\sigma(n)\le n(1+\log n)\). By
+\cite[Proposition 1]{PW},
+\begin{equation}\label{eq:PWprop}
+ \#\{n\le x:\ n\in\B_{z\theta},\ P^+(n)\le y\}
+ \ll\frac{x\log(2z)}{\log x}\exp\Bigl(-\frac{\log x}{3\log y}\Bigr)
+ \qquad(x\ge2,\ y\ge2,\ z\ge1),
+\end{equation}
+and by \cite[Corollary 4]{PW}, for every real \(\alpha\),
+\begin{equation}\label{eq:PWcor}
+ \sum_{\substack{n\le x,\ n\in\B_{z\theta}\\P^+(n)\le y}}
+ \Bigl(\frac{\sigma(n)}{n}\Bigr)^{\alpha}
+ \ll_\alpha\frac{x\log(2z)}{\log(2x)}\exp\Bigl(-\frac{\log x}{3\log y}\Bigr)
+ \qquad(x\ge1,\ y\ge2,\ z\ge1).
+\end{equation}
+The implied constants do not depend on \(z\). This uniformity is what
+makes Theorems~\ref{thm:completions} and~\ref{thm:summed} uniform in the
+base. With \(z=1\) we write
+\[
+ B(x,y)=\#\{n\le x:\ n\in\B,\ P^+(n)\le y\},
+\]
+so that \eqref{eq:PWprop} and \eqref{eq:PWcor} give, for \(y\ge2\),
+\begin{equation}\label{eq:PWsmooth}
+\begin{aligned}
+ B(x,y)&\ll\frac{x}{\log x}\exp\Bigl(-\frac{\log x}{3\log y}\Bigr)
+ &&(x\ge2),\\
+ \sum_{\substack{n\le x,\ n\in\B\\P^+(n)\le y}}
+ \Bigl(\frac{\sigma(n)}{n}\Bigr)^{\alpha}
+ &\ll_\alpha\frac{x}{\log(2x)}\exp\Bigl(-\frac{\log x}{3\log y}\Bigr)
+ &&(x\ge1).
+\end{aligned}
+\end{equation}
+With \(y=x\) these contain the bounds
+\begin{equation}\label{eq:PWall}
+ B(x)\ll\frac{x}{\log x},\qquad
+ \sum_{n\le x,\ n\in\B}\Bigl(\frac{\sigma(n)}{n}\Bigr)^{\alpha}
+ \ll_\alpha\frac{x}{\log x}\qquad(x\ge2).
+\end{equation}
+We also use the following consequence of \eqref{eq:PWsmooth} and partial
+summation. For \(y\ge2\), \(y_0\ge2\) and real \(\alpha\),
+\begin{equation}\label{eq:PWtail}
+ \sum_{\substack{n>y_0,\ n\in\B\\P^+(n)\le y}}
+ \frac1n\Bigl(\frac{\sigma(n)}{n}\Bigr)^{\alpha}
+ \ll_\alpha\int_{y_0}^{\infty}\exp\Bigl(-\frac{\log t}{3\log y}\Bigr)
+ \frac{\dd t}{t\log t}
+ \le\frac{3\log y}{\log y_0}\exp\Bigl(-\frac{\log y_0}{3\log y}\Bigr).
+\end{equation}
+The integral is also equal to \(\int_{v_0}^\infty\eu^{-v/3}\dd v/v\) with
+\(v_0=\log y_0/\log y\), which is bounded when \(v_0\) is bounded below.
+Finally, by \cite[Lemma 1]{PW} there is an absolute constant \(K\) such
+that for all integers \(a\ge1\) and \(b\ne0\) and all \(x>1\)
+\begin{equation}\label{eq:PWpairs}
+ \#\{m\le x:\ m\text{ and }am+b\text{ are both prime}\}
+ \le K\,\frac{a|b|}{\varphi(a|b|)}\cdot\frac{x}{\log^2x}.
+\end{equation}
+
+\subsection{The kernel, sifted Liouville sums and the resolvent}
+We quote four facts from \cite{AqI}. Let \(\omega\) be the function on the
+real line with \(\omega(u)=0\) for \(u<1\) and
+\[
+ \omega(u)=-\frac{\rho(u-1)}{u}\qquad(u\ge1).
+\]
+By \cite[Lemma 3.1]{AqI}, \(\omega\) is continuous and negative on
+\([1,\infty)\) with \(\omega(1)=-1\), it is continuously differentiable on
+\((1,2)\) and on \((2,\infty)\) with \(\omega'\ge0\), and there is an
+absolute constant \(K_\omega\) such that
+\begin{equation}\label{eq:omegadecay}
+ |\omega(u)|\le\frac1u,\qquad
+ |\omega(u)|+u\,|\omega'(u)|\le K_\omega u^{-4}\qquad(u\ge1),
+\end{equation}
+where at \(u=1\) the derivative is the right derivative and at \(u=2\)
+it is either of the one-sided derivatives. By \cite[Lemma 3.2]{AqI}, for \(2\le y\le X\) and
+\(u=\log X/\log y\),
+\begin{equation}\label{eq:sifted}
+ \Phi(X,y)-1=\frac{X\,\omega(u)}{\log y}
+ +O\Bigl(\frac{y}{\log y}+\frac{X}{u^4\log^2y}
+ +\frac{X}{\log^{10}(3X)}\Bigr).
+\end{equation}
+For \(1\le X<y\) we have \(\Phi(X,y)=1\).
+
+Let \(M(x)=\omega(\eu^x-1)\) for \(x\ge0\). Then \(|M|\le1\), and \(M\)
+vanishes on \([0,\log2)\). For locally bounded measurable functions on
+\([0,\infty)\) write \((f*g)(x)=\int_0^xf(u)g(x-u)\dd u\). Here
+and in Sections~\ref{sec:volterra} and~\ref{sec:solution} the symbol
+\(*\) has this meaning when it is applied to functions of a real
+variable. By
+\cite[\S5.2]{AqI} the series \(H=\sum_{k\ge1}(-1)^{k-1}M^{*k}\) converges,
+\(|H(x)|\le\eu^x\), and \(H\) is a locally bounded solution of
+\(H=M-H*M\). Let \(Y\) be a locally bounded measurable function on
+\([0,\infty)\). Then the equation
+\begin{equation}\label{eq:resolvent}
+ G=Y-G*M\qquad\text{has the unique locally bounded solution}\qquad
+ G=Y-Y*H .
+\end{equation}
+Indeed \(Y-(Y-Y*H)*M=Y-Y*M+Y*(H*M)\) and \(H*M=M-H\), so \(Y-Y*H\) is a
+solution. The difference \(G_0\) of two locally bounded solutions satisfies
+\(G_0=-G_0*M\), and since \(M\) vanishes on \([0,\log2)\) this gives
+\(G_0=0\) on successive intervals of length \(\log2\). This argument is
+that of \cite[\S5.2]{AqI}, where it is written for a particular function
+\(Y\). By \cite[Lemma 5.1]{AqI} and \(F'(-1)=1\) there is an absolute
+constant \(K_H\) such that
+\begin{equation}\label{eq:H}
+ H(x)=-\eu^{-x}-2\Re\Bigl[\frac{\eu^{\rho_1x}}{F'(\rho_1)}\Bigr]+H_2(x),
+ \qquad|H_2(x)|\le K_H\,\eu^{-5x/2}\qquad(x\ge0).
+\end{equation}
+Here \(F'(\rho_1)\ne0\), because \(\rho_1\) is a simple zero of \(F\).
+
+Finally, for every odd integer \(h\) the constant \(C_h\) of \eqref{eq:Ch}
+is positive and the prediction \eqref{eq:Ph} satisfies
+\begin{equation}\label{eq:PhCh}
+ P_h(x)\sim\frac{C_hx}{(\log x)^2}\qquad(x\to\infty),
+\end{equation}
+by \cite[Theorem 2 and Lemma 7.1]{AqI}.
+
+\subsection{Primes}
+We use Mertens' estimates \cite[Theorem 3.4]{Kouk} in the following
+forms, for \(t\ge2\),
+\begin{equation}\label{eq:mertens}
+ \sum_{p\le t}\frac{\log p}{p}=\log t+O(1),\quad
+ \sum_{p\le t}\frac1p=\log\log t+b+O\Bigl(\frac1{\log t}\Bigr),\quad
+ \prod_{p\le t}\Bigl(1-\frac1p\Bigr)
+ =\frac{\eu^{-\gamma}}{\log t}\Bigl(1+O\Bigl(\frac1{\log t}\Bigr)\Bigr),
+\end{equation}
+where \(b\) is a constant. In particular
+\(\sum_{y<p\le y'}1/p\le\log(\log y'/\log y)+K/\log y\) for
+\(2\le y\le y'\), and \(\prod_{y<p\le y'}(1-1/p)^{-1}\ll\log y'/\log y\).
+As in the proof of \cite[Lemma 8.2]{AqI}, the third estimate gives, for
+\(z\ge3\),
+\begin{equation}\label{eq:twinproduct}
+ \prod_{2<p\le z}\frac{p-2}{p-1}
+ =\frac{2C_2\,\eu^{-\gamma}}{\log z}
+ \Bigl(1+O\Bigl(\frac{1}{\log z}\Bigr)\Bigr).
+\end{equation}
+We use the prime number theorem with the classical error term
+\cite[Theorem 8.1]{Kouk} and the corresponding bound for the Liouville
+function \cite[proof of Lemma 3.2]{AqI},
+\begin{equation}\label{eq:pnt}
+ \pi(x)=\li(x)+O\bigl(x\,\eu^{-c\sqrt{\log x}}\bigr)\quad(x\ge2),\qquad
+ \sum_{m\le t}\lambda(m)\ll t\,\eu^{-c\sqrt{\log2t}}\quad(t\ge1).
+\end{equation}
+
+\subsection{Monotone weights}
+\begin{lemma}\label{lem:abel}
+Let \(I\) be a bounded interval, let \(c_n\) be real numbers for the
+integers \(n\in I\), and let \(\psi_1,\ldots,\psi_k\) be functions from
+\(I\) to \([0,1]\), each of which is nondecreasing or nonincreasing. Then
+\[
+ \Bigl|\sum_{n\in I}c_n\,\psi_1(n)\cdots\psi_k(n)\Bigr|
+ \le\sup_{I'}\Bigl|\sum_{n\in I'}c_n\Bigr|,
+\]
+where \(I'\) runs over the subintervals of \(I\).
+\end{lemma}
+\begin{proof}
+We have \(\psi_i(n)=\int_0^1\ind[\psi_i(n)>t_i]\dd t_i\). For fixed
+\(t_1,\ldots,t_k\) the set of \(n\in I\) with \(\psi_i(n)>t_i\) for all
+\(i\) is an intersection of intervals, hence an interval \(I'\). So the
+sum is the integral over \([0,1]^k\) of sums of \(c_n\) over intervals
+\(I'\).
+\end{proof}
+
+\subsection{Sieve estimates}
+The first estimate is the fundamental lemma of sieve theory in the form
+of Koukoulopoulos \cite[Theorem 19.1]{Kouk}, which we state in dimension
+one. Let \(C\ge1\). There is a number \(D_0=D_0(C)\) with the following
+property. Let \(y\ge1\), let \(\cP\) be a set of primes \(p\le y\), let
+\(u\ge4\), and suppose that \(D=y^u\ge D_0\). Then there are two arithmetic
+functions \(\xi^+\) and \(\xi^-\) such that
+\begin{enumerate}
+\item[\textup{(a)}] \(\xi^\pm(1)=1\), \(|\xi^\pm|\le1\), and \(\xi^\pm\) is
+supported on the squarefree integers \(d\le D\) composed of primes of
+\(\cP\),
+\item[\textup{(b)}] for all positive integers \(n\),
+\[
+ (1*\xi^-)(n)\le\ind\bigl[p\nmid n\text{ for all }p\in\cP\bigr]
+ \le(1*\xi^+)(n),
+\]
+\item[\textup{(c)}] if \(g\) is a multiplicative function with
+\(0\le g(p)<1\) for all \(p\in\cP\) and
+\begin{equation}\label{eq:axiom2}
+ \prod_{p\in\cP,\ y_1<p\le y_2}(1-g(p))^{-1}
+ \le\Bigl(1+\frac{C}{\log y_1}\Bigr)\frac{\log y_2}{\log y_1}
+ \qquad(3/2\le y_1\le y_2\le y),
+\end{equation}
+then
+\begin{equation}\label{eq:FL}
+ \sum_d\xi^+(d)g(d)\le4.9\prod_{p\in\cP}(1-g(p)),\qquad
+ \sum_d\xi^\pm(d)g(d)
+ =\bigl(1+O_C(u^{-u/2})\bigr)\prod_{p\in\cP}(1-g(p)).
+\end{equation}
+\end{enumerate}
+In \cite{Kouk} the statement is for a sifting dimension \(\kappa>0\), with
+\(u\ge1+2/(\eu^{0.53/\kappa}-1)\), and the condition \eqref{eq:axiom2} is
+Axiom 2 there for the function \(pg(p)\), with the exponent \(\kappa\) on
+the last factor. For dimension one the lower limit for \(u\) is
+\(3.86\ldots\). By (a) and (b), if \(n\) has no prime factor in \(\cP\),
+then \((1*\xi^\pm)(n)=1\), and otherwise
+\((1*\xi^-)(n)\le0\le(1*\xi^+)(n)\).
+
+The second estimate is the upper bound of the sieve of dimension one in
+the form of Iwaniec \cite[Theorem 1]{Iwaniec}, as it is stated in
+\cite[(8.5) and (8.6)]{AqI}. Let \(\cA\) be a finite list of positive
+integers, \(\cP\) a set of primes, \(X_0>0\), and \(g\) a multiplicative
+function with \(0<g(p)<1\) for \(p\in\cP\) such that the number of
+elements of \(\cA\) divisible by \(d\) is \(X_0g(d)+r_d\) for every
+squarefree \(d\) composed of primes of \(\cP\). Suppose that, for some
+\(K\ge2\),
+\begin{equation}\label{eq:iw13}
+ \prod_{p\in\cP,\ z_1\le p<z_2}(1-g(p))^{-1}
+ <\frac{\log z_2}{\log z_1}\Bigl(1+\frac{K}{\log z_1}\Bigr)
+ \qquad(z_2>z_1\ge2).
+\end{equation}
+Then for all \(y\ge z\ge2\), with \(s=\log y/\log z\), the number
+\(S^{<}(\cA,z)\) of elements of \(\cA\) divisible by no prime \(p<z\) of
+\(\cP\) satisfies
+\begin{equation}\label{eq:iwupper}
+ S^{<}(\cA,z)<X_0\prod_{p\in\cP,\ p<z}(1-g(p))
+ \bigl\{F_1(s)+\eu^{\sqrt K}Q(s)(\log y)^{-1/3}\bigr\}
+ +\sum_{d<y}|r_d|,
+\end{equation}
+where \(d\) runs over the squarefree integers composed of primes \(p<z\)
+of \(\cP\). Here \(Q\) is bounded on \([1,\infty)\), and \(F_1\) is the
+upper function of the sieve of dimension one, for which
+\(F_1(s)=2\eu^{\gamma}/s\) for \(0<s\le3\) \cite[(8.8)]{AqI}. We use
+\eqref{eq:iwupper} only with \(s=2\), where \(F_1(2)=\eu^{\gamma}\).
+
+\section{Completions of a base: the integral equation}\label{sec:volterra}
+In this section and the next we prove Theorems~\ref{thm:completions}
+and~\ref{thm:summed}. All constants are absolute unless a dependence is
+indicated. Let \(w\ge2\) and \(T\ge1\) be real numbers. We write
+\(\cC=\cC(w,T)\), \(D=D_{w,T}\) and \(N=N_{w,T}\), and for integers
+\(t\ge1\)
+\[
+ \theta_t=T\sigma(t)+1,\qquad b_t=\frac{\sigma(t)}{t},\qquad
+ \ell_t=\log\theta_t,\qquad\ell_t^0=\log(Tt).
+\]
+Note that \(\theta_t\) is not the number \(\theta(t)=\sigma(t)+1\). If
+\(T\ge2\), then for every integer \(t\ge1\) we have
+\(1\le b_t\le1+\log t\) by \eqref{eq:sigma}, and
+\(Tt<\theta_t\le Tt(b_t+\tfrac12)\) because \(1\le Tt/2\). Hence
+\begin{equation}\label{eq:elem}
+ 0<\ell_t-\ell_t^0\le\log\bigl(b_t+\tfrac12\bigr)\le b_t,\qquad
+ \ell_t\le3\ell_t^0,\qquad\theta_t\le\tfrac32\,T\sigma(t)
+ \qquad(T\ge2,\ t\ge1).
+\end{equation}
+The second inequality holds because \(\tfrac32+\log t\le4t^2\le(Tt)^2\),
+and the third because \(T\sigma(t)\ge2\). From \eqref{eq:sifted} we get,
+for a constant \(K_1\),
+\begin{equation}\label{eq:Phitrivial}
+ |\Phi(X,w)|\le K_1\,\frac{X}{\log w}\quad(X\ge w\ge2),\qquad
+ \Phi(X,w)=1\quad(1\le X<w).
+\end{equation}
+Indeed, for \(X\ge w\ge2\) each of the five terms \(1\),
+\(X|\omega(u)|/\log w\), \(w/\log w\), \(X/(u^4\log^2w)\) and
+\(X/\log^{10}(3X)\) is at most \(X/(\log2\cdot\log w)\).
+
+\subsection{The factorisation}
+The following lemma is the analogue for the sets \(\cC(w,T)\) of the
+factorisation of an integer into its practical part and a cofactor
+\cite[Lemma 2.1]{AqI} (see also the proof of \cite[Lemma 3.1]{TW}).
+
+\begin{lemma}\label{lem:A}
+Let \(w\ge2\) and \(T\ge1\) with \(T+1\ge w\). Every integer \(m\ge1\) with
+\(P^-(m)>w\) has a unique factorisation \(m=tr\) with \(t\in\cC(w,T)\) and
+either \(r=1\) or \(P^-(r)>\theta_t\). Conversely every such product
+satisfies \(P^-(tr)>w\). Hence, for \(X\ge1\),
+\begin{equation}\label{eq:factor}
+ \Phi(X,w)=\sum_{t\in\cC,\ t\le X}\lambda(t)\,\Phi(X/t,\theta_t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(m=p_1^{a_1}\cdots p_k^{a_k}\) with \(w<p_1<\cdots<p_k\) and put
+\(m_i=p_1^{a_1}\cdots p_i^{a_i}\) for \(0\le i\le k\). By definition
+\(m_i\in\cC\) if and only if \(p_l\le\theta_{m_{l-1}}\) for all \(l\le i\).
+So the indices \(i\) with \(m_i\in\cC\) form an initial segment
+\(\{0,\ldots,j\}\). Put \(t=m_j\) and \(r=m/m_j\). Then \(r=1\), or
+\(P^-(r)=p_{j+1}>\theta_{m_j}=\theta_t\), since otherwise \(m_{j+1}\) would
+be in \(\cC\). For the uniqueness let \(m=tr\) be a factorisation of the
+stated kind. The primes of \(r\) exceed \(\theta_t>t\ge P^+(t)\), so
+\(t=m_i\) for some \(i\), and \(i\le j\) because \(t\in\cC\). If \(i<j\),
+then \(p_{i+1}\) divides \(r\) and \(p_{i+1}\le\theta_{m_i}=\theta_t\),
+because \(m_{i+1}\in\cC\). This contradicts \(P^-(r)>\theta_t\). Conversely,
+if \(t\in\cC\) and \(r=1\) or \(P^-(r)>\theta_t\), then the primes of \(r\)
+exceed \(\theta_t\ge T+1\ge w\). Finally
+\(\lambda(tr)=\lambda(t)\lambda(r)\), which gives \eqref{eq:factor}.
+\end{proof}
+
+If \(\theta_t\ge X/t\ge1\), then \(\Phi(X/t,\theta_t)=1\), since only
+\(r=1\) occurs. So \eqref{eq:factor} reads
+\begin{equation}\label{eq:functional}
+ D(X)=\Phi(X,w)-\sum_{t\in\cC,\ t\theta_t\le X}\lambda(t)
+ \bigl(\Phi(X/t,\theta_t)-1\bigr)\qquad(X\ge1).
+\end{equation}
+The terms with \(t\theta_t=X\) vanish. They are kept because
+\eqref{eq:sifted}, applied with \(u=1\), turns each of them into the
+corresponding term of \eqref{eq:beta1} below plus an admissible error. In
+the sum we have \(Tt^2<t\theta_t\le X\), and the sum is empty unless
+\(X\ge\theta_1=T+1\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:completions}\textup{(i)}]
+For \(X<T+1\) the sum in \eqref{eq:functional} is empty. For \(X=T+1\) its
+only possible term is \(t=1\), and \(\Phi(T+1,T+1)-1=0\).
+\end{proof}
+
+\subsection{Counting completions}
+The next lemma is the only place where uniformity in the base is needed.
+
+\begin{lemma}\label{lem:B}
+There is a constant \(K_2\ge4\) such that for all \(T\ge2\), \(w\ge2\) and
+\(y\ge1\), with \(L=\log T\),
+\begin{equation}\label{eq:B}
+ S(y):=\sum_{t\in\cC(w,T),\ t\le y}\frac{\sigma(t)}{t}
+ \le K_2\,\frac{yL}{L+\log y}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If \(t=p_1^{a_1}\cdots p_k^{a_k}\in\cC(w,T)\) and
+\(t_j=p_1^{a_1}\cdots p_j^{a_j}\), then
+\(p_j\le T\sigma(t_{j-1})+1\le T\theta(t_{j-1})\) for all \(j\). So \(t\)
+belongs to the set \(\B_{T\theta}\) of \eqref{eq:PWcor}. We apply that
+estimate with \(\alpha=1\) and \(z=T\), with the present \(y\) as the
+bound for \(n\) and with \(\max(y,2)\) as the bound for the largest prime
+factor, which is no restriction. It gives
+\(S(y)\ll y\log(2T)/\log(2y)\). Trivially
+\[
+ S(y)\le\sum_{n\le y}\frac{\sigma(n)}{n}
+ =\sum_{d\le y}\frac1d\Bigl\lfloor\frac yd\Bigr\rfloor\le\zeta(2)\,y .
+\]
+Since \(\min(1,a/b)\le2a/(a+b)\) for \(a,b>0\), and since
+\(\log(2T)\le2L\) and \(\log(4Ty)\ge L+\log y\), the lemma follows.
+\end{proof}
+
+The condition \(P^-(t)>w\) is not used in this proof, so the bound
+\eqref{eq:B} does not reflect the fact that the elements of \(\cC(w,T)\)
+have no prime factors up to \(w\). This is harmless for upper bounds in
+the normalisation \(1/\log T\). Since \(b_t\ge1\), the numbers \(N(y)\) and \(|D(y)|\) are at
+most \(S(y)\). For \(T\ge2\), \(w\ge2\) and \(y\ge1\) we have, with a
+constant \(K_3\),
+\begin{align}
+ |D(y)|\le N(y)&\le K_2\,\frac{yL}{L+\log y},\label{eq:B2}\\
+ \sum_{t\in\cC,\ t\le y}\frac{\sigma(t)}{\log(Tt)}
+ &\le K_2\,\frac{y^2L}{(L+\log y)^2},\label{eq:B3}\\
+ \sum_{t\in\cC,\ t\le y}\frac{b_t\log^2(Tt)}{t}
+ &\le K_3\,L\,(L+\log y)^2 .\label{eq:B4}
+\end{align}
+For \eqref{eq:B3} write \(\sigma(t)/\log(Tt)=b_t\,g(t)\) with
+\(g(t)=t/\log(Tt)\). Let \(y\ge2\). We have \(g(1)\le g(2)\), which is the
+inequality \(T\ge2\), and \(g\) is increasing on \([2,\infty)\), because
+\(g'(t)\ge0\) when \(Tt\ge\eu\). So \(g(t)\le g(y)\) for the integers
+\(t\le y\), and the sum is at most \(g(y)S(y)\). For \(1\le y<2\) the sum
+is its term \(t=1\), which equals
+\(1/L\le4L/(L+\log2)^2\le4y^2L/(L+\log y)^2\). For \eqref{eq:B4} put
+\(h(t)=\log^2(Tt)/t\). Then \(-h'(t)\le\log^2(Tt)/t^2\), and by partial
+summation the sum equals
+\begin{align*}
+ S(y)h(y)-\int_1^yS(v)h'(v)\dd v
+ &\le K_2L(L+\log y)+K_2L\int_1^y(L+\log v)\frac{\dd v}{v}\\
+ &\le K_2L(L+\log y)+K_2L(L+\log y)^2 .
+\end{align*}
+Since \(L+\log y\ge\log2\), this gives \eqref{eq:B4}.
+
+\subsection{Inserting the sifted sums}
+From now on let \(T\ge2\) and \(T+1\ge w\ge2\). For \(X\ge1\) put
+\[
+ \beta(X)=\frac{D(X)}{X},\qquad L=\log T,\qquad\cL=\log(TX),\qquad
+ Z=\sqrt{X/T}.
+\]
+For the \(t\) in the sum of \eqref{eq:functional} we have \(Tt^2<X\), so
+\(t<Z\) and \(X/t>\sqrt{TX}\). Thus
+\begin{equation}\label{eq:Z}
+ \log(X/t)>\tfrac12\cL\quad(t<Z),\qquad L+\log Z=\tfrac12\cL,\qquad
+ TZ^2=X .
+\end{equation}
+For \(t\in\cC\) with \(t\theta_t\le X\) we apply \eqref{eq:sifted} with
+\(X/t\) in place of \(X\) and with \(y=\theta_t\). The condition
+\(2\le\theta_t\le X/t\) holds, and
+\(u_t:=\log(X/t)/\ell_t\ge1\), where the value \(u_t=1\) is allowed. This
+gives
+\[
+ \Phi(X/t,\theta_t)-1=\frac{X}{t}\cdot\frac{\omega(u_t)}{\ell_t}
+ +O\Bigl(\frac{\theta_t}{\ell_t}
+ +\frac Xt\cdot\frac{\ell_t^2}{\log^4(X/t)}
+ +\frac{X/t}{\log^{10}(3X/t)}\Bigr).
+\]
+If \(X<T+1\), there is no such \(t\), because
+\(t\theta_t\ge\theta_1=T+1\) for all \(t\ge1\). Let \(X\ge T+1\). Then
+\(Z\ge1\), so that \eqref{eq:B3} and \eqref{eq:B4} apply with \(y=Z\), and
+\(\sum_{t\le Z}1/t\le1+\log Z\).
+We sum the three error terms over these \(t\) and divide by \(X\). First,
+by \eqref{eq:elem}, \eqref{eq:B3} and \eqref{eq:Z},
+\[
+ \frac1X\sum_t\frac{\theta_t}{\ell_t}
+ \le\frac{3T}{2X}\sum_{t\in\cC,\ t\le Z}\frac{\sigma(t)}{\log(Tt)}
+ \le\frac{3T}{2X}\cdot\frac{K_2Z^2L}{(\cL/2)^2}=\frac{6K_2L}{\cL^2}.
+\]
+Second, by \eqref{eq:elem}, \eqref{eq:Z}, \eqref{eq:B4} and \(b_t\ge1\),
+\[
+ \sum_t\frac{\ell_t^2}{t\log^4(X/t)}
+ \le\frac{144}{\cL^4}\sum_{t\in\cC,\ t\le Z}\frac{\log^2(Tt)}{t}
+ \le\frac{36K_3L}{\cL^2}.
+\]
+Third, since \(\cL\ge L\ge\log2\),
+\[
+ \sum_t\frac{1}{t\log^{10}(3X/t)}
+ \le\Bigl(\frac{2}{\cL}\Bigr)^{10}(1+\log Z)\le\frac{2^{11}}{\cL^{9}}
+ \le\frac{2^{11}}{(\log2)^{8}}\cdot\frac{L}{\cL^2}.
+\]
+Since \(\omega(u)=0\) for \(u<1\), the equation \eqref{eq:functional}
+becomes, for all \(X\ge1\),
+\begin{equation}\label{eq:beta1}
+ \beta(X)=\frac{\Phi(X,w)}{X}-\sum_{t\in\cC}\frac{\lambda(t)}{t\,\ell_t}\,
+ \omega\Bigl(\frac{\log(X/t)}{\ell_t}\Bigr)
+ +O\Bigl(\frac{L}{\cL^2}\Bigr).
+\end{equation}
+For \(X<T+1\) the sum and the \(O\)-term are absent.
+
+\subsection{Replacing \texorpdfstring{\(\theta_t\)}{theta} by
+\texorpdfstring{\(Tt\)}{Tt}}
+Write \(\xi_t=\log(X/t)\). We compare
+\[
+ \omega_t=\frac{\omega(\xi_t/\ell_t)}{\ell_t}\qquad\text{with}\qquad
+ \omega_t^0=\frac{\omega(\xi_t/\ell_t^0)}{\ell_t^0},
+\]
+recalling that \(\ell_t^0<\ell_t\le\ell_t^0+b_t\) by \eqref{eq:elem}.
+
+\emph{Case A:} \(\xi_t\ge\ell_t\). The function
+\(\ell\mapsto\omega(\xi_t/\ell)/\ell\) is continuous and piecewise
+continuously differentiable on \([\ell_t^0,\ell_t]\), where
+\(\xi_t/\ell\ge1\). If the corner \(\xi_t/\ell=2\) lies in this interval,
+we integrate the derivative across it. The derivative is
+\(-(u\omega'(u)+\omega(u))/\ell^2\) with \(u=\xi_t/\ell\), and by
+\eqref{eq:omegadecay} its modulus is at most
+\(K_\omega u^{-4}/\ell^2=K_\omega\ell^2/\xi_t^4\le K_\omega\ell_t^2/\xi_t^4\).
+In this case \(X/t\ge\theta_t>Tt\), so \(t<Z\) and \eqref{eq:Z} applies.
+With \eqref{eq:elem} we get
+\[
+ |\omega_t-\omega_t^0|\le\frac{144K_\omega\,b_t\log^2(Tt)}{\cL^4},
+\]
+and by \eqref{eq:B4} the sum of \(|\omega_t-\omega_t^0|/t\) over the \(t\)
+of this case is at most \(36K_\omega K_3L/\cL^2\).
+
+\emph{Case B:} \(\xi_t<\ell_t^0\). Then \(\omega_t=\omega_t^0=0\).
+
+\emph{Case C:} \(\ell_t^0\le\xi_t<\ell_t\). Then \(\omega_t=0\) and
+\(|\omega_t^0|\le1/\ell_t^0\). The two inequalities say that \(t\le Z\) and
+that \(X<t\theta_t\le\tfrac32Tt\sigma(t)\). So
+\(1/t<\tfrac32T\sigma(t)/X\), and by \eqref{eq:B3} and \eqref{eq:Z}
+\[
+ \sum_{t\text{ in Case C}}\frac{1}{t\,\ell_t^0}
+ \le\frac{3T}{2X}\sum_{t\in\cC,\ t\le Z}\frac{\sigma(t)}{\log(Tt)}
+ \le\frac{6K_2L}{\cL^2}.
+\]
+The \(t\) of Case C are those for which \(\theta_t\) lies just above
+\(X/t\). They are few because their weight \(\sigma(t)/X\) is summed by
+Lemma~\ref{lem:B}.
+
+Therefore, with
+\[
+ v(t)=\frac{\cL}{\log(Tt)}-1=\frac{\log(X/t)}{\log(Tt)},\qquad
+ g_X(t)=\frac{\omega(v(t))}{t\log(Tt)},
+\]
+we have, for all \(X\ge1\),
+\begin{equation}\label{eq:beta2}
+ \beta(X)=\frac{\Phi(X,w)}{X}-\sum_{t\in\cC}\lambda(t)\,g_X(t)
+ +O\Bigl(\frac{L}{\cL^2}\Bigr).
+\end{equation}
+
+\subsection{Summation by parts}
+If \(X<T\), then \(v(t)<1\) for all \(t\ge1\), and the sum in
+\eqref{eq:beta2} is empty. Let \(X\ge T\). The function \(g_X\) vanishes
+for \(t>Z\), it is continuous and piecewise continuously differentiable on
+\([1,Z]\), and \(g_X(Z)=\omega(1)/(Z\cL/2)=-2/(Z\cL)\). So
+\[
+ \sum_{t\in\cC}\lambda(t)\,g_X(t)=D(Z)\,g_X(Z)-\int_1^ZD(t)\,g_X'(t)\dd t .
+\]
+By \eqref{eq:B2} and \eqref{eq:Z}, \(|D(Z)g_X(Z)|\le4K_2L/\cL^2\). Write
+\(\ell=\log(Tt)=\cL/(v+1)\) with \(v=v(t)\). Since
+\(v'(t)=-(v+1)/(t\ell)\),
+\[
+ g_X'(t)=-\frac{1}{t^2\ell}
+ \Bigl[\omega(v)\Bigl(1+\frac1\ell\Bigr)
+ +\frac{(v+1)\,\omega'(v)}{\ell}\Bigr].
+\]
+By \eqref{eq:B2} we have \(|\beta(t)|\le K_2L/\ell\). By
+\eqref{eq:omegadecay} and \(v\ge(v+1)/2\),
+\[
+ |\omega(v)|+(v+1)|\omega'(v)|\le2K_\omega v^{-4}
+ \le32K_\omega\Bigl(\frac{\ell}{\cL}\Bigr)^4 .
+\]
+So the terms of \(-\int_1^ZD\,g_X'\) which carry the factor \(1/\ell\)
+contribute at most
+\[
+ \int_1^Z\frac{K_2L}{\ell}\cdot32K_\omega\Bigl(\frac{\ell}{\cL}\Bigr)^4
+ \frac{\dd t}{t\,\ell^2}
+ \le32K_2K_\omega\,\frac{L}{\cL^4}\cdot\frac{\cL}{2}\,\log Z
+ \le\frac{8K_2K_\omega L}{\cL^2}.
+\]
+Hence, for all \(X\ge1\),
+\begin{equation}\label{eq:beta3}
+ \beta(X)=\frac{\Phi(X,w)}{X}-\int_1^\infty\beta(t)\,
+ \omega\Bigl(\frac{\cL}{\log(Tt)}-1\Bigr)\frac{\dd t}{t\log(Tt)}
+ +O\Bigl(\frac{L}{\cL^2}\Bigr).
+\end{equation}
+For \(X<T\) the integrand vanishes, and \eqref{eq:beta3} is contained in
+part (i) of Theorem~\ref{thm:completions}.
+
+\subsection{The equation on a logarithmic scale}
+Define the variables \(W\ge0\) and \(U\ge0\) by
+\[
+ \eu^W=\frac{\cL}{L}=\frac{\log(TX)}{\log T},\qquad
+ \eu^U=\frac{\log(Tt)}{\log T}.
+\]
+So \(W\ge0\) corresponds to \(X\ge1\), with \(X=T^{\eu^W-1}\). Then
+\(\dd t/(t\log(Tt))=\dd U\) and \(\cL/\log(Tt)-1=\eu^{W-U}-1\). Put
+\[
+ G(W)=\beta(X),\qquad Y_0(W)=\frac{\Phi(X,w)}{X},
+\]
+and recall \(M(x)=\omega(\eu^x-1)\), which vanishes on \([0,\log2)\).
+Since \(L/\cL^2=\eu^{-2W}/L\), the equation \eqref{eq:beta3} reads
+\begin{equation}\label{eq:volterra}
+ G(W)=Y_0(W)-\int_0^WG(U)\,M(W-U)\dd U+E(W)\qquad(W\ge0),
+\end{equation}
+where the function \(E\) is defined by this equation and satisfies, for a
+constant \(K_4\),
+\begin{equation}\label{eq:Ebound}
+ |E(W)|\le\frac{K_4\,\eu^{-2W}}{L}\quad(W\ge0),\qquad
+ E(W)=0\quad(0\le W<\log2).
+\end{equation}
+The second assertion holds because \(W<\log2\) means \(X<T\). The
+functions \(G\), \(Y_0\) and \(E\) are bounded and measurable, and
+\(|G|\le1\) and \(|Y_0|\le1\). The equation \eqref{eq:volterra} has the
+kernel of the equation \cite[(4.7)]{AqI} for the practical numbers. It
+differs from that equation by the driving term \(Y_0\) and by the size
+\(1/L=1/\log T\) of the error term. The constant \(K_4\) is built from
+\(K_2\), \(K_3\), \(K_\omega\) and the constant of \eqref{eq:sifted}.
+
+\section{Completions of a base: solution of the equation}\label{sec:solution}
+We keep the notation of Section~\ref{sec:volterra}, with \(T\ge2\) and
+\(T+1\ge w\ge2\).
+
+\subsection{The driving term}
+We show that, for a constant \(K_5\),
+\begin{equation}\label{eq:driving}
+ \int_0^\infty|Y_0(W)|\,\eu^{2W}\dd W
+ =\frac{1}{L^2}\int_1^\infty|\Phi(X,w)|\,(L+\log X)\,\frac{\dd X}{X^2}
+ \le\frac{K_5}{L}.
+\end{equation}
+The equality holds because \(\dd W=\dd X/(X\cL)\) and
+\(\eu^{2W}=\cL^2/L^2\). On \(1\le X<w\) we have \(\Phi=1\), and
+\(\int_1^w(L+\log X)\dd X/X^2\le L+1\). On \(X\ge w\) we use
+\eqref{eq:sifted} with \(y=w\) and \(u=\log X/\log w\),
+\[
+ |\Phi(X,w)|\le1+\frac{X|\omega(u)|}{\log w}
+ +K\Bigl(\frac{w}{\log w}+\frac{X}{u^4\log^2w}
+ +\frac{X}{\log^{10}(3X)}\Bigr).
+\]
+We integrate term by term, using \(\log w\le\log(T+1)\le2L\) and
+\(1\le L/\log2\). First,
+\[
+ \int_w^\infty\Bigl(1+\frac{Kw}{\log w}\Bigr)(L+\log X)\frac{\dd X}{X^2}
+ =\Bigl(1+\frac{Kw}{\log w}\Bigr)\frac{L+\log w+1}{w}\ll L .
+\]
+Second, with \(\dd X/X=\log w\dd u\),
+\[
+ \int_w^\infty\frac{|\omega(u)|}{\log w}\,(L+\log X)\frac{\dd X}{X}
+ =\int_1^\infty|\omega(u)|\,(L+u\log w)\dd u\ll L,
+\]
+because \(\int_1^\infty(1+u)|\omega(u)|\dd u\) is finite by
+\eqref{eq:omegadecay}. Third,
+\[
+ \int_w^\infty\frac{L+\log X}{u^4\log^2w}\cdot\frac{\dd X}{X}
+ =\frac{1}{\log w}\int_1^\infty\frac{L+u\log w}{u^4}\dd u\ll L,
+ \qquad
+ \int_w^\infty\frac{L+\log X}{\log^{10}(3X)}\cdot\frac{\dd X}{X}\ll L .
+\]
+This proves \eqref{eq:driving}. The range \(1\le X<w\), where
+\(\Phi(X,w)=1\), contributes \(L+1-(L+\log w+1)/w\ge L/2\) to the integral
+on the right of \eqref{eq:driving}. So the bound \(K_5/L\) is of the right
+order.
+
+\subsection{The expansion}
+Let \(Y=Y_0+E\). By \eqref{eq:resolvent} the solution of
+\eqref{eq:volterra} is \(G=Y-Y*H\). For \(z=-1\) and \(z=\rho_1\) put
+\[
+ \widehat Y(z)=\int_0^\infty Y(U)\,\eu^{-zU}\dd U .
+\]
+Both integrals converge absolutely, by \eqref{eq:driving} and
+\eqref{eq:Ebound}. For \(z=\rho_1\) note that
+\(|\eu^{-\rho_1U}|=\eu^{(1+\kappa)U}\) and \(1+\kappa<2\), and that the
+contribution of \(E\) is at most
+\((K_4/L)\int_0^\infty\eu^{-(1-\kappa)U}\dd U=K_4/((1-\kappa)L)\). Here
+\(1/(1-\kappa)=283.08\ldots\) by \eqref{eq:kappa}. Inserting \eqref{eq:H}
+into \(G=Y-Y*H\) and using that \(Y\) is real, we obtain
+\begin{equation}\label{eq:Gexp}
+ G(W)=Y_0(W)+\beta_1\,\eu^{-W}+\Re\bigl[c\,\eu^{\rho_1W}\bigr]+R_1(W),
+ \qquad\beta_1:=\widehat Y(-1),\quad
+ c:=\frac{2\widehat Y(\rho_1)}{F'(\rho_1)},
+\end{equation}
+where
+\begin{align*}
+ R_1(W)=E(W)&-\eu^{-W}\int_W^\infty Y(U)\,\eu^{U}\dd U
+ -2\Re\Bigl[\frac{\eu^{\rho_1W}}{F'(\rho_1)}
+ \int_W^\infty Y(U)\,\eu^{-\rho_1U}\dd U\Bigr]\\
+ &-\int_0^WY(U)\,H_2(W-U)\dd U .
+\end{align*}
+We bound \(R_1\). Consider first the part \(Y_0\) of \(Y\). For
+\(U\ge W\) we have \(\eu^{U-W}\le\eu^{2(U-W)}\) and
+\(|\eu^{\rho_1(W-U)}|=\eu^{(1+\kappa)(U-W)}\le\eu^{2(U-W)}\). So by
+\eqref{eq:driving} the two tail terms are together at most
+\[
+ \Bigl(1+\frac{2}{|F'(\rho_1)|}\Bigr)\eu^{-2W}
+ \int_W^\infty|Y_0(U)|\,\eu^{2U}\dd U
+ \le\Bigl(1+\frac{2}{|F'(\rho_1)|}\Bigr)\frac{K_5\,\eu^{-2W}}{L},
+\]
+and by \eqref{eq:H}
+\[
+ \int_0^W|Y_0(U)|\,|H_2(W-U)|\dd U
+ \le K_H\,\eu^{-5W/2}\,\eu^{W/2}\int_0^W|Y_0(U)|\,\eu^{2U}\dd U
+ \le\frac{K_HK_5\,\eu^{-2W}}{L}.
+\]
+For the part \(E\) of \(Y\) we use \eqref{eq:Ebound},
+\begin{align*}
+ \eu^{-W}\int_W^\infty|E(U)|\,\eu^{U}\dd U
+ &\le\frac{K_4\,\eu^{-2W}}{L},\qquad
+ \eu^{-(1+\kappa)W}\int_W^\infty|E(U)|\,\eu^{(1+\kappa)U}\dd U
+ \le\frac{K_4\,\eu^{-2W}}{(1-\kappa)L},\\
+ \int_0^W|E(U)|\,|H_2(W-U)|\dd U
+ &\le\frac{2K_HK_4\,\eu^{-2W}}{L}.
+\end{align*}
+Altogether, with a constant \(K_6\),
+\begin{equation}\label{eq:R1}
+ |R_1(W)|\le\frac{K_6\,\eu^{-2W}}{L}\quad(W\ge0),\qquad
+ |c|\le\frac{2}{|F'(\rho_1)|}\Bigl(K_5+\frac{K_4}{1-\kappa}\Bigr)\frac1L,
+ \qquad|\beta_1|\le\frac{K_5+K_4}{L}.
+\end{equation}
+The small number \(1-\kappa\) enters only through the absolute constant
+\(1/(1-\kappa)\), as in \cite[Proposition 5.2]{AqI}.
+
+\subsection{The coefficient \texorpdfstring{\(\beta_1\)}{beta1} vanishes}
+\begin{proposition}\label{prop:beta1}
+For every pair \((w,T)\) with \(T\ge2\) and \(T+1\ge w\ge2\) we have
+\(\beta_1=0\).
+\end{proposition}
+\begin{proof}
+Fix \(w\) and \(T\). In this proof the implied constants may depend on
+\(w\) and \(T\). No uniformity is needed, because \(\beta_1\) is a number
+attached to the pair \((w,T)\) by \eqref{eq:Gexp}, and the claim is that
+this number is zero. By \eqref{eq:Gexp} and \eqref{eq:R1}, and since
+\(\eu^{-W}=L/\log(Tt)\) at \(X=t\),
+\begin{equation}\label{eq:betasplit}
+ \beta(t)=\frac{\Phi(t,w)}{t}+\frac{\beta_1L}{\log(Tt)}+r(t),\qquad
+ r(t)\ll\bigl(\log(Tt)\bigr)^{-3/2}\qquad(t\ge1).
+\end{equation}
+Let \(0<\eta\le1\). By Lemma~\ref{lem:A} and absolute convergence,
+\[
+ \prod_{p>w}\bigl(1+p^{-1-\eta}\bigr)^{-1}
+ =\sum_{m\ge1,\ P^-(m)>w}\frac{\lambda(m)}{m^{1+\eta}}
+ =\sum_{t\in\cC}\frac{\lambda(t)}{t^{1+\eta}}
+ \prod_{p>\theta_t}\bigl(1+p^{-1-\eta}\bigr)^{-1}.
+\]
+We multiply by \(\prod_{p>w}(1+p^{-1-\eta})\), which is finite and not
+zero, and recall that \(\theta_t\ge T+1\ge w\). This gives
+\begin{equation}\label{eq:dirichlet}
+ 1=\sum_{t\in\cC}\frac{\lambda(t)}{t^{1+\eta}}\,P(\theta_t),\qquad
+ P(y):=\prod_{w<p\le y}\bigl(1+p^{-1-\eta}\bigr),
+\end{equation}
+where \(P(y)=1\) for \(y<w\).
+
+\emph{Step 1.} We replace \(\theta_t\) by \(Tt\) in \eqref{eq:dirichlet}.
+We have
+\[
+ 0\le P(\theta_t)-P(Tt)
+ \le P(Tt)\Bigl(\exp\Bigl(\sum_{Tt<p\le\theta_t}\frac1p\Bigr)-1\Bigr).
+\]
+Since \(\theta_t\le Tt(\tfrac32+\log t)\), the estimate \eqref{eq:mertens}
+gives
+\(\sum_{Tt<p\le\theta_t}1/p\ll(1+\log(\tfrac32+\log t))/\log(Tt)\), which
+is bounded, and \(P(Tt)\ll\log(3Tt)\) uniformly in \(\eta\). So
+\(P(\theta_t)-P(Tt)\ll1+\log(\tfrac32+\log t)\). By \eqref{eq:B2} we have
+\(N(y)\ll y/\log(\eu y)\) for \(y\ge1\). Summing over the \(t\) with
+\(\eu^k<t\le\eu^{k+1}\), and treating \(t=1\) separately, we find that the
+change in \eqref{eq:dirichlet} is
+\[
+ \ll\sum_{t\in\cC}\frac{1+\log(\tfrac32+\log t)}{t^{1+\eta}}
+ \ll1+\sum_{k\ge0}\frac{(1+\log(k+3))\,\eu^{-k\eta}}{k+2}
+ \ll\log^2(2/\eta).
+\]
+
+\emph{Step 2.} Put \(\psi(t)=t^{-1-\eta}P(Tt)\) for \(t\ge1\). This
+function is right-continuous. Its jumps are at the points \(t=p/T\ge1\)
+with \(p>w\), and the jump at such a point is
+\((p/T)^{-1-\eta}\,p^{-1-\eta}P(p^-)\). The function \(D\) is
+right-continuous, \(D(1^-)=0\), and \(D(y)\psi(y)\to0\) as
+\(y\to\infty\). Integration by parts pairs each jump of \(\psi\) with the
+left limit of \(D\), so
+\begin{equation}\label{eq:stieltjes}
+ \sum_{t\in\cC}\lambda(t)\,\psi(t)
+ =(1+\eta)\int_1^\infty\beta(t)\,t^{-1-\eta}P(Tt)\dd t
+ -\sum_{p>w,\ p\ge T}D\bigl((p/T)^-\bigr)
+ \Bigl(\frac pT\Bigr)^{-1-\eta}p^{-1-\eta}P(p^-).
+\end{equation}
+Here \(|D(t^-)|\ll t/\log(\eu t)\), \(P(p^-)\ll\log p\), and
+\(\log p\le(1+\log T)\log(\eu p/T)\) for \(p\ge T\). So the last sum in
+\eqref{eq:stieltjes} is \(\ll\sum_pp^{-1-\eta}\ll\log(2/\eta)\).
+
+\emph{Step 3.} We insert \eqref{eq:betasplit} into the integral in
+\eqref{eq:stieltjes}. By \eqref{eq:sifted} and \eqref{eq:omegadecay} we
+have \(|\Phi(t,w)|/t\ll\log^{-4}(3t)+1/t\) for \(t\ge1\). With
+\(P(Tt)\ll\log(3Tt)\) this shows that the contribution of the first term
+of \eqref{eq:betasplit} is \(O(1)\), uniformly in \(\eta\). The
+contribution of \(r\) is
+\[
+ \ll\int_1^\infty t^{-1-\eta}(\log3t)^{-1/2}\dd t\ll\eta^{-1/2}.
+\]
+The contribution of the middle term is \(\beta_1L(1+\eta)I(\eta)\), where
+\[
+ I(\eta)=\int_1^\infty t^{-1-\eta}P(Tt)\,\frac{\dd t}{\log(Tt)} .
+\]
+For \(y\le\eu^{1/\eta}\) we have, by \eqref{eq:mertens},
+\[
+ \sum_{p\le y}\bigl(p^{-1}-p^{-1-\eta}\bigr)
+ \le\eta\sum_{p\le y}\frac{\log p}{p}\le1+K\eta .
+\]
+Since \(\log(1+a)-\log(1+b)\le a-b\) for \(a\ge b\ge0\), this gives
+\(P(y)\ge\eu^{-1-K}\prod_{w<p\le y}(1+1/p)\), which is at least a positive
+constant times \(\log y\) for \(y\ge y_0(w)\). Also \(t^{-\eta}\ge1/\eu\)
+for \(t\le\eu^{1/\eta}\). Integrating over the \(t\) with
+\(y_0(w)\le Tt\le\eu^{1/\eta}\) we get \(I(\eta)\gg1/\eta\) for all
+sufficiently small \(\eta\).
+
+Altogether \eqref{eq:dirichlet} becomes
+\[
+ 1=\beta_1L(1+\eta)\,I(\eta)+O\bigl(\eta^{-1/2}+\log^2(2/\eta)\bigr),
+\]
+where \(I(\eta)\gg1/\eta\). Letting \(\eta\to0\) we get \(\beta_1=0\).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:completions}}
+Part (i) was proved in Section~\ref{sec:volterra}. For (ii) we combine
+\eqref{eq:Gexp}, \eqref{eq:R1} and Proposition~\ref{prop:beta1}. They give
+\(G(W)=Y_0(W)+\Re[c\,\eu^{\rho_1W}]+R_1(W)\) for \(W\ge0\). We multiply by
+\(X\) and recall that \(\eu^W=\cL/L\) and \(\eu^{-2W}/L=L/\cL^2\). Thus
+\[
+ D(X)=\Phi(X,w)+X\,\Re\Bigl[c\Bigl(\frac{\cL}{L}\Bigr)^{\rho_1}\Bigr]
+ +XR_1,\qquad|XR_1|\le K_6\,\frac{XL}{\cL^2},
+\]
+and the bound for \(c\) is contained in \eqref{eq:R1}.
+
+For (iii) let \(X\ge T\). Then \(\log X\ge L\), \(\cL\le2\log X\) and
+\(\log w\le2L\). So \(XL/\cL^2\ge XL/(4\log^2X)\). If \(X<w\), which is
+possible only when \(T\le X<w\le T+1\), then \(\Phi(X,w)=1\). If
+\(X\ge w\), then by \eqref{eq:sifted} and \eqref{eq:omegadecay}
+\[
+ |\Phi(X,w)|\le1+K_\omega\frac{X\log^3w}{\log^4X}
+ +K\Bigl(\frac{w}{\log w}+\frac{X\log^2w}{\log^4X}
+ +\frac{X}{\log^{10}(3X)}\Bigr).
+\]
+We compare each term with \(XL/\cL^2\). First,
+\(X\log^3w/\log^4X\le8LX/\log^2X\le32XL/\cL^2\). Second,
+\(X\log^2w/\log^4X\le4X/\log^2X\le(16/\log2)XL/\cL^2\). Third,
+\(X/\log^{10}(3X)\ll XL/\cL^2\). Fourth, the function \(t/\log^2t\) is
+bounded below on \([2,\eu^2]\) and increasing for \(t\ge\eu^2\), so
+\(X/\log^2X\gg T/\log^2T\) for \(X\ge T\ge2\). Since \(w\le T+1\), this
+gives \(1+Kw/\log w\ll T/\log T\ll LX/\log^2X\ll XL/\cL^2\). The same
+bound covers the case \(X<w\). So there is a constant \(K_7\) with
+\begin{equation}\label{eq:Philarge}
+ |\Phi(X,w)|\le K_7\,\frac{XL}{\cL^2}\qquad(X\ge T),
+\end{equation}
+and (ii) gives \(D(X)=X\Re[c(\cL/L)^{\rho_1}]+O(XL/\cL^2)\) for
+\(X\ge T\). Finally
+\[
+ \Bigl|Xc\Bigl(\frac{\cL}{L}\Bigr)^{\rho_1}\Bigr|
+ \ll\frac XL\Bigl(\frac{L}{\cL}\Bigr)^{1+\kappa},\qquad
+ \frac{XL}{\cL^2}=\frac XL\Bigl(\frac{L}{\cL}\Bigr)^{2}
+ \le\frac XL\Bigl(\frac{L}{\cL}\Bigr)^{1+\kappa}.
+\]
+This proves (iii). The assertions on the cases \(T+1<w\) and
+\(1\le T<2\), and the assertions on bases, follow from
+Lemma~\ref{lem:base}. Note that a practical number \(s\ge2\) is even, so
+that \(\sigma(s)\ge3\). The theorem holds with \(K_0\) equal to the sum
+of the constants which occurred in (ii) and (iii). \qed
+
+\subsection{Proof of Theorem~\ref{thm:summed}}
+Let \(2\le w\le x\) and \(u=\log x/\log w\ge1\). Recall the notation
+\(B(y,w)\) of \eqref{eq:PWsmooth} for the number of practical \(s\le y\)
+with \(P^+(s)\le w\). By \eqref{eq:PWsmooth} and \eqref{eq:PWall} there is
+a constant \(K_8\) with
+\begin{equation}\label{eq:K8}
+ B(y,w)\le K_8\,\frac{y}{\log y}\exp\Bigl(-\frac{\log y}{3\log w}\Bigr),
+ \qquad B(y)\le K_8\,\frac{y}{\log y}\qquad(y\ge2).
+\end{equation}
+Let \(\Sigma\) denote the left side of \eqref{eq:summed}. By
+Lemma~\ref{lem:base}(c) and \(|D_{s,w}|\le N_{s,w}\) we have
+\(\Sigma\le B(x)\ll x/\log x\). This proves the theorem when \(w>\sqrt x\),
+since then \((\log w/\log x)^{\kappa}\ge2^{-\kappa}\). It also proves the
+theorem when \(x<10^6\), since then \(\Sigma\le10^6\) and the right side
+of \eqref{eq:summed} is bounded below by a positive constant times
+\(K_0'\).
+
+Assume now that \(x\ge10^6\) and \(w\le\sqrt x\). We split the practical
+numbers \(s\le x\) with \(P^+(s)\le w\) into three classes, writing
+\(T=\sigma(s)\).
+
+\emph{The class \(\cS_1\):} \(s=1\), or \(T+1<w\). Then \(\cC_w(s)=\{1\}\)
+by Lemma~\ref{lem:base}, so \(|D_{s,w}(x/s)|=1\). Also \(s\le T<w\). So
+the contribution of this class is at most
+\(w\le\sqrt x\ll x(\log w)^{\kappa}/(\log x)^{1+\kappa}\).
+
+\emph{The class \(\cS_2\):} \(s\notin\cS_1\) and \(x/s<T\). By
+Theorem~\ref{thm:completions}(i), \(D_{s,w}(x/s)=\Phi(x/s,w)\). Since
+\(x/s<\sigma(s)\le s(1+\log s)\) by \eqref{eq:sigma}, we have
+\[
+ s>s_0:=\sqrt{\frac{x}{1+\log x}}\ge x^{2/5},
+\]
+where the last inequality holds for \(x\ge10^6\). By
+\eqref{eq:Phitrivial} the contribution of this class is at most
+\[
+ \frac{K_1x}{\log w}\sum_{s_0<s\le x}\frac1s+B(x,w),
+\]
+where \(s\) runs over the practical numbers with \(P^+(s)\le w\). By
+partial summation and \eqref{eq:K8},
+\[
+ \sum_{s_0<s\le x}\frac1s\le\frac{B(x,w)}{x}
+ +\int_{s_0}^{x}B(y,w)\frac{\dd y}{y^2}
+ \le\frac{K_8\,\eu^{-u/3}}{\log x}+K_8\,\eu^{-2u/15}\log\frac52 .
+\]
+For the integral we used
+\(\exp(-\log y/(3\log w))\le\eu^{-2u/15}\) for \(y\ge s_0\) and
+\(\int_{s_0}^x\dd y/(y\log y)=\log(\log x/\log s_0)\le\log(5/2)\). Since
+\(x/\log w=u\,x/\log x\) and \(1/\log w\le1/\log2\), the contribution of
+this class is
+\[
+ \ll\frac{x}{\log x}\bigl(u\,\eu^{-2u/15}+\eu^{-u/3}\bigr)
+ \ll\frac{x}{\log x}\,u^{-\kappa}.
+\]
+
+\emph{The class \(\cS_3\):} \(s\notin\cS_1\) and \(x/s\ge T\). Here
+\(s\ge2\), so \(T\ge3\) and \(T+1\ge w\), and
+Theorem~\ref{thm:completions}(iii) applies with \(X=x/s\). Since
+\(T\ge s\) we have \(\log(Tx/s)\ge\log x\), and \(\log T\le2\log s\) by
+\eqref{eq:sigma}. So
+\[
+ \bigl|D_{s,w}(x/s)\bigr|
+ \le K_0\,\frac xs\cdot\frac{(\log T)^{\kappa}}{(\log(Tx/s))^{1+\kappa}}
+ \le K_0\,\frac{x}{s}\cdot\frac{(2\log s)^{\kappa}}{(\log x)^{1+\kappa}}.
+\]
+Let \(f(y)=(\log y)^{\kappa}/y\). Then
+\(|f'(y)|\le\tfrac52(\log y)^{\kappa}/y^2\) for \(y\ge2\), and by partial
+summation and \eqref{eq:K8}
+\[
+ \sum_{2\le s\le x}f(s)\le f(x)B(x,w)+\int_2^xB(y,w)\,|f'(y)|\dd y
+ \ll1+\int_{\log2}^\infty v^{\kappa-1}\,\eu^{-v/(3\log w)}\dd v
+ \ll(\log w)^{\kappa},
+\]
+where again \(s\) runs over the practical numbers with \(P^+(s)\le w\).
+So the contribution of this class is
+\(\ll x(\log w)^{\kappa}/(\log x)^{1+\kappa}\).
+
+Since \((x/\log x)u^{-\kappa}=x(\log w)^{\kappa}/(\log x)^{1+\kappa}\), the
+three classes together give \eqref{eq:summed}. \qed
+
+\medskip
+The size of the bound comes from the class \(\cS_3\), and within it from
+the bases for which \(\log\sigma(s)\) is of the order of \(\log w\).
+
+\subsection{Two supplements}
+The results of this subsection are not used in the rest of the paper.
+The first is a form of Theorems~\ref{thm:completions}
+and~\ref{thm:summed} for the completions in an interval
+\((X,(1+\eta)X]\).
+
+\begin{corollary}\label{cor:dyadic}
+\begin{enumerate}
+\item[\textup{(a)}] Let \(w\), \(T\) and \(c=c_{w,T}\) be as in
+Theorem~\ref{thm:completions}. For \(X\ge T\) and \(0<\eta\le1\),
+\[
+ \sum_{\substack{t\in\cC(w,T)\\X<t\le(1+\eta)X}}\lambda(t)
+ =\eta X\,\Re\Bigl[c\Bigl(\frac{\cL}{L}\Bigr)^{\rho_1}\Bigr]
+ +O\Bigl(\frac{XL}{\cL^2}\Bigr),
+\]
+with an absolute implied constant.
+\item[\textup{(b)}] For \(2\le w\le x\) and \(0<\eta\le1\),
+\[
+ \sum_{\substack{s\in\B,\ s\le x\\P^+(s)\le w}}
+ \Bigl|\sum_{\substack{t\in\cC_w(s)\\x/((1+\eta)s)<t\le x/s}}\lambda(t)\Bigr|
+ \ll\frac{x\,(\log w)^{\kappa}}{(\log x)^{1+\kappa}}.
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) Let \(X'=(1+\eta)X\), and let \(W\) and \(W'\) be the values of the
+variable of \eqref{eq:volterra} at \(X\) and \(X'\). By
+Theorem~\ref{thm:completions}(ii) at \(X\) and at \(X'\), and by
+\eqref{eq:Philarge} for the two values of \(\Phi\),
+\[
+ D(X')-D(X)=X'\,\Re\bigl[c\,\eu^{\rho_1W'}\bigr]
+ -X\,\Re\bigl[c\,\eu^{\rho_1W}\bigr]+O\Bigl(\frac{XL}{\cL^2}\Bigr).
+\]
+The difference of the two main terms is
+\(\eta X\Re[c\,\eu^{\rho_1W}]+X'\Re[c(\eu^{\rho_1W'}-\eu^{\rho_1W})]\). Now
+\(0\le W'-W=\log(1+\log(1+\eta)/\cL)\le\eta/\cL\), and
+\(|\eu^{\rho_1W'}-\eu^{\rho_1W}|\le|\rho_1|(W'-W)\,\eu^{\Re\rho_1W}\). With
+\(|c|\le K_0/L\) and \(\eu^{\Re\rho_1W}=(L/\cL)^{1+\kappa}\) the second
+term is
+\[
+ \ll\frac XL\Bigl(\frac{L}{\cL}\Bigr)^{1+\kappa}\frac{1}{\cL}
+ =\frac{XL}{\cL^2}\cdot\frac{1}{L}\Bigl(\frac{L}{\cL}\Bigr)^{\kappa}
+ \ll\frac{XL}{\cL^2}.
+\]
+(b) The inner sum is \(D_{s,w}(x/s)-D_{s,w}(x'/s)\) with
+\(x'=x/(1+\eta)\), and \(D_{s,w}(X)=0\) for \(X<1\). So the left side is
+at most the sum of the left sides of \eqref{eq:summed} at \(x\) and at
+\(x'\). If \(x'\ge w\), Theorem~\ref{thm:summed} applies to both, and
+\(x'\ge\max(2,x/2)\ge\sqrt x\), so that \(\log x'\ge\tfrac12\log x\). If
+\(x'<w\), then \(w\ge\max(2,x/2)\ge\sqrt x\), the sum at \(x'\) is at most
+\(B(x)\ll x/\log x\) by Lemma~\ref{lem:base}(c), and this is
+\(\ll x(\log w)^{\kappa}/(\log x)^{1+\kappa}\) because
+\(\log w\ge\tfrac12\log x\).
+\end{proof}
+
+The error term in (a) is not proportional to \(\eta\). So (a) has content
+only when \(\eta\) is not small compared with \((L/\cL)^{1-\kappa}\), in
+practice for \(\eta\) of order \(1\). We do not prove a version for short
+intervals (Section~\ref{sec:remarks}).
+
+The second supplement concerns the driving term \(Y_0\). Its transform
+vanishes at \(-1\), and at \(\rho_1\) it is smaller than the bound
+\eqref{eq:R1} for \(c\) when \(\log T/\log w\) is large.
+
+\begin{proposition}\label{prop:E}
+Let \(T\ge2\) and \(T+1\ge w\ge2\), and put
+\(\widehat{Y_0}(z)=\int_0^\infty Y_0(W)\,\eu^{-zW}\dd W\) and
+\(\widehat E(z)=\int_0^\infty E(W)\,\eu^{-zW}\dd W\) for \(z=-1\) and
+\(z=\rho_1\). Then
+\[
+ \widehat{Y_0}(-1)=0,\qquad
+ \bigl|\widehat{Y_0}(\rho_1)\bigr|\ll\frac{\log(2w)}{\log^2T}.
+\]
+Hence \(\widehat E(-1)=0\) and
+\[
+ c_{w,T}=\frac{2\widehat E(\rho_1)}{F'(\rho_1)}
+ +O\Bigl(\frac{\log(2w)}{\log^2T}\Bigr).
+\]
+\end{proposition}
+\begin{proof}
+By the substitution of \eqref{eq:driving},
+\[
+ \widehat{Y_0}(z)=\frac1L\int_1^\infty\Phi(X,w)
+ \Bigl(\frac{\cL}{L}\Bigr)^{-z-1}\frac{\dd X}{X^2}.
+\]
+At \(z=-1\) this is \((1/L)\int_1^\infty\Phi(X,w)\dd X/X^2\). For real
+\(\varsigma>1\),
+\[
+ \int_1^\infty\Phi(X,w)\,X^{-1-\varsigma}\dd X
+ =\frac1\varsigma\sum_{m\ge1,\ P^-(m)>w}\frac{\lambda(m)}{m^{\varsigma}}
+ =\frac1\varsigma\prod_{p>w}\bigl(1+p^{-\varsigma}\bigr)^{-1},
+\]
+which tends to \(0\) as \(\varsigma\to1\), because the product over
+\(p>w\) of \(1+1/p\) diverges. By \eqref{eq:sifted} and
+\eqref{eq:omegadecay} we have
+\(|\Phi(X,w)|/X\ll_w\log^{-4}(3X)+1/X\) for \(X\ge1\). So dominated
+convergence gives \(\int_1^\infty\Phi(X,w)\dd X/X^2=0\), that is,
+\(\widehat{Y_0}(-1)=0\). Consequently
+\[
+ \widehat{Y_0}(\rho_1)=\frac1L\int_1^\infty\Phi(X,w)
+ \Bigl[\Bigl(1+\frac{\log X}{L}\Bigr)^{a}-1\Bigr]\frac{\dd X}{X^2},
+ \qquad a:=-\rho_1-1 .
+\]
+Since \(\Re a=\kappa<1\), we have
+\(|(1+y)^a-1|\le|a|\int_0^y(1+v)^{\kappa-1}\dd v\le|a|y\) for \(y\ge0\).
+So
+\[
+ \bigl|\widehat{Y_0}(\rho_1)\bigr|
+ \le\frac{|a|}{L^2}\int_1^\infty|\Phi(X,w)|\log X\,\frac{\dd X}{X^2}.
+\]
+The part \(X<w\) of this integral is at most \(1\). On \(X\ge w\) the
+terms of \eqref{eq:sifted} give, with \(u=\log X/\log w\),
+\[
+ \Bigl(1+\frac{Kw}{\log w}\Bigr)\frac{\log w+1}{w}
+ +\log w\int_1^\infty u\,|\omega(u)|\dd u+K\int_1^\infty\frac{\dd u}{u^3}
+ +K\int_w^\infty\frac{\dd X}{X\log^{9}(3X)}\ll\log(2w).
+\]
+This proves the bound for \(\widehat{Y_0}(\rho_1)\). Finally
+\(\widehat Y=\widehat{Y_0}+\widehat E\) at both points. At \(-1\) this
+gives \(\widehat E(-1)=\beta_1-0=0\) by Proposition~\ref{prop:beta1}, and
+at \(\rho_1\) it gives the formula for
+\(c=2\widehat Y(\rho_1)/F'(\rho_1)\).
+\end{proof}
+
+When \(\log T/\log w\) is large, the bound for \(\widehat{Y_0}(\rho_1)\)
+is small against the bound \(K_0/\log T\) for \(c\). In that range
+Proposition~\ref{prop:E} says that \(c_{w,T}\) is equal to
+\(2\widehat E(\rho_1)/F'(\rho_1)\) up to an error
+\(O(\log(2w)/\log^2T)\). The function \(E\) collects the error terms of
+Section~\ref{sec:volterra}, which come from the lower order terms
+of \eqref{eq:sifted}, from the difference between \(\theta_t\) and \(Tt\),
+and from the summation by parts, and the constant \(c_1\) of
+\cite[Theorem 1]{AqI} is given in the same way by the transform of the
+corresponding error term. We have no lower bound for
+\(\widehat E(\rho_1)\), which may vanish or be smaller than this error.
+When \(\log T/\log w\) is bounded, we have only the upper bounds
+\(O(1/\log T)\) for \(\widehat{Y_0}(\rho_1)\) and for
+\(\widehat E(\rho_1)\), and Proposition~\ref{prop:E} does not separate the
+two parts.
+
+\section{The sequence, its model, and visible functions}\label{sec:typeI}
+From here on \(h\) is a fixed odd integer, \(a\) and \(a^\circ\) are the
+sequences \eqref{eq:aa}, and \(x\ge|h|+3\) is a real number. The constants
+\(K\) and the constants implied by \(O\) and \(\ll\) may depend on \(h\).
+
+\subsection{The model in arithmetic progressions}
+For integers \(k\ge1\) put
+\[
+ g(k)=\begin{cases}1/\varphi(k)&\text{if }\gcd(k,h)=1,\\
+ 0&\text{otherwise.}\end{cases}
+\]
+
+\begin{lemma}\label{lem:level}
+For all integers \(k\ge1\) and all real \(y\ge1\),
+\begin{equation}\label{eq:level}
+ \sum_{n\le y,\ k\mid n}\Sing_h(n)=g(k)\,y+O(\log2y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If \(\gcd(k,h)>1\), every term vanishes. Let \(\gcd(k,h)=1\). For even
+\(n\) with \(\gcd(n,h)=1\) we have, by \eqref{eq:sing},
+\[
+ \Sing_h(n)=\Sing_h(2)\prod_{p\mid n,\ p\nmid2h}\Bigl(1+\frac{1}{p-2}\Bigr)
+ =\Sing_h(2)\sum_{e\mid n,\ \gcd(e,2h)=1}\frac{\mu^2(e)}{\varphi_2(e)} .
+\]
+For a positive integer \(d\) coprime to \(h\), the number of \(n\le y\)
+with \(d\mid n\) and \(\gcd(n,h)=1\) is
+\[
+ \sum_{f\mid\rad(h)}\mu(f)\Bigl\lfloor\frac{y}{df}\Bigr\rfloor
+ =\frac yd\cdot\frac{\varphi(\rad(h))}{\rad(h)}+O\bigl(2^{\nu(|h|)}\bigr).
+\]
+We apply this with \(d\) equal to the least common multiple \([2,k,e]\).
+The left side of \eqref{eq:level} becomes
+\begin{equation}\label{eq:levelproof}
+ \Sing_h(2)\,\frac{\varphi(\rad(h))}{\rad(h)}\,y
+ \sum_{\substack{e\le y\\ \gcd(e,2h)=1}}\frac{\mu^2(e)}{\varphi_2(e)\,[2,k,e]}
+ +O\Bigl(\sum_{\substack{e\le y\\ \gcd(e,2h)=1}}\frac{\mu^2(e)}{\varphi_2(e)}\Bigr).
+\end{equation}
+To bound the \(O\)-term and the tail of the series, put
+\(b(e)=e/\varphi_2(e)=\prod_{p\mid e}(1+2/(p-2))\) if \(e\) is squarefree
+and \(\gcd(e,2h)=1\), and \(b(e)=0\) otherwise. Expanding the product we get,
+for \(t\ge1\),
+\[
+ \sum_{e\le t}b(e)
+ \le t\sum_{f\text{ odd}}\frac{\mu^2(f)\,2^{\nu(f)}}{f\,\varphi_2(f)}
+ =t\prod_{p>2}\Bigl(1+\frac{2}{p(p-2)}\Bigr)\ll t .
+\]
+By partial summation,
+\[
+ \sum_{\substack{e\le y\\ \gcd(e,2h)=1}}\frac{\mu^2(e)}{\varphi_2(e)}
+ =\sum_{e\le y}\frac{b(e)}{e}\ll\log2y,\qquad
+ y\sum_{\substack{e>y\\ \gcd(e,2h)=1}}\frac{\mu^2(e)}{e\,\varphi_2(e)}
+ =y\sum_{e>y}\frac{b(e)}{e^2}\ll1 .
+\]
+Without the factor \(\mu^2(e)\) the second estimate would fail in
+general, since \(\varphi_2(e)=3\) for all the numbers \(e=3^i5^j\) with
+\(i,j\ge1\). By the first estimate the \(O\)-term of
+\eqref{eq:levelproof} is \(\ll\log2y\). Since \(1/[2,k,e]\le1/e\), the
+second estimate shows that extending the sum in the main term to all
+\(e\) changes \eqref{eq:levelproof} by \(O(1)\).
+
+It remains to evaluate the complete series. With \(k_2=[2,k]\) it equals
+\[
+ \frac{1}{k_2}\prod_{p\nmid2h}
+ \Bigl(1+\frac{\gcd(p,k_2)}{p(p-2)}\Bigr),
+\]
+and the factor at \(p\) is \((p-1)/(p-2)\) if \(p\mid k\), and
+\((p-1)^2/(p(p-2))\) otherwise. We multiply by
+\(\Sing_h(2)=2C_2\prod_{p\mid h}(p-1)/(p-2)\) and by
+\(\varphi(\rad(h))/\rad(h)\) and collect the primes. Each prime
+\(p\mid h\) contributes
+\[
+ \frac{p(p-2)}{(p-1)^2}\cdot\frac{p-1}{p-2}\cdot\frac{p-1}{p}=1 ,
+\]
+each odd prime \(p\nmid hk\) contributes \(1\), and each odd prime
+\(p\mid k\) contributes \(p/(p-1)\). The factor \(2\) of \(\Sing_h(2)\)
+and the factor \(1/k_2\) give \(2/k\) if \(k\) is even and \(1/k\) if
+\(k\) is odd. So the main term is \(y/\varphi(k)\).
+\end{proof}
+
+For an interval \(I\) of positive real numbers we write
+\(\int_I^{*}\) for the integral over the \(t\in I\) with \(t+h\ge3\). For
+\(k\ge1\) with \(\gcd(k,h)=1\) let
+\[
+ \cE^*(k)=\max_{2\le y\le2x}
+ \Bigl|\pi(y,k,h)-\frac{\li(y)}{\varphi(k)}\Bigr| .
+\]
+Only the residue class of \(h\) modulo \(k\) occurs here.
+
+\begin{lemma}\label{lem:intervals}
+Let \(k\ge1\) and let \(I=(y_1,y_2]\) be an interval contained in
+\((0,x]\). Then
+\begin{equation}\label{eq:intervals}
+ \sum_{n\in I,\ k\mid n}a^\circ(n)
+ =g(k)\int_I^{*}\frac{\dd t}{\log(t+h)}+O(\log2x).
+\end{equation}
+If \(\gcd(k,h)=1\), then
+\[
+ \Bigl|\sum_{n\in I,\ k\mid n}a(n)
+ -g(k)\int_I^{*}\frac{\dd t}{\log(t+h)}\Bigr|\le2\,\cE^*(k)+2 .
+\]
+If \(\gcd(k,h)>1\), then \(\sum_{n\in I,\,k\mid n}a(n)\le\nu(|h|)\).
+\end{lemma}
+\begin{proof}
+The function \(t\mapsto\ind[t+h\ge3]/\log(t+h)\) is at most \(1/\log3\),
+and its total variation on \((0,\infty)\) is at most \(2/\log3\), because
+it has one jump and is monotone after it. So \eqref{eq:intervals} follows
+from \eqref{eq:level} by partial summation. For \(0<y<1\) the left side
+of \eqref{eq:level} is \(0\), so it differs from \(g(k)y\) by at most
+\(1\).
+
+The integers \(n\) counted by \(\sum_{n\in I,\,k\mid n}a(n)\) are the
+numbers \(p-h\), where \(p\ge3\) is a prime with \(y_1+h<p\le y_2+h\) and
+\(p\equiv h\pmod k\). Let \(\gcd(k,h)=1\) and put
+\(y_i'=\max(y_i+h,2)\le2x\). The number of these primes is
+\(\pi(y_2',k,h)-\pi(y_1',k,h)\), and
+\(\li(y_2')-\li(y_1')\) is the integral of \(1/\log(t+h)\) over the
+\(t\in I\) with \(t+h\ge2\), which differs from \(\int_I^*\) by at most
+\(\int_2^3\dd t/\log t<2\). If a prime \(q\) divides \(\gcd(k,h)\) and
+\(k\mid p-h\), then \(q\) divides \(p\), so \(p=q\) divides \(h\).
+\end{proof}
+
+For \(k\ge1\) define the \emph{discrepancy}
+\[
+ r(k)=\sup_I\Bigl|\sum_{n\in I,\ k\mid n}\bigl(a(n)-a^\circ(n)\bigr)\Bigr|,
+\]
+where \(I\) runs over the intervals contained in \((0,x]\). So \(r(k)=0\)
+for \(k>x\). By Lemma~\ref{lem:intervals}, and since \(a^\circ(n)=0\) when
+\(\gcd(n,h)>1\),
+\begin{equation}\label{eq:rk}
+ r(k)\le2\,\cE^*(k)+K\log2x\quad\text{if }\gcd(k,h)=1,\qquad
+ r(k)\le K\quad\text{if }\gcd(k,h)>1,
+\end{equation}
+and for all \(k\le x\)
+\begin{equation}\label{eq:rktrivial}
+ r(k)\le K\,\frac xk\,\log2x .
+\end{equation}
+For \eqref{eq:rktrivial} note that an interval in \((0,x]\) contains at
+most \(x/k\) multiples of \(k\), that \(a\le1\), that the sum of
+\(a^\circ\) over these multiples is \(\ll x/\varphi(k)+\log2x\) by
+\eqref{eq:level}, and that \(k/\varphi(k)\ll\log\log3k\le\log2x\).
+
+\begin{lemma}\label{lem:EH}
+Assume Hypothesis EH. For all \(\vartheta<1\) and all \(A_1\ge0\) and
+\(A\ge0\),
+\[
+ \sum_{k\le x^{\vartheta}}\tau(k)^{A_1}\,r(k)
+ \ll_{\vartheta,A_1,A}\frac{x}{(\log x)^{A}} .
+\]
+\end{lemma}
+\begin{proof}
+By the Cauchy--Schwarz inequality the sum is at most
+\[
+ \Bigl(\sum_{k\le x^{\vartheta}}\tau(k)^{2A_1}r(k)\Bigr)^{1/2}
+ \Bigl(\sum_{k\le x^{\vartheta}}r(k)\Bigr)^{1/2}.
+\]
+By \eqref{eq:rktrivial} and
+\(\sum_{k\le x}\tau(k)^{2A_1}/k\ll(\log2x)^{4^{A_1}}\), the first factor is
+\(\ll(x(\log2x)^{4^{A_1}+1})^{1/2}\). By \eqref{eq:rk} and by
+\eqref{eq:EH}, applied with \(2x\) in place of \(x\) and with a level
+between \(\vartheta\) and \(1\), the second factor is
+\(\ll(x/(\log x)^{A'})^{1/2}\) for every \(A'\).
+\end{proof}
+
+\subsection{Visible functions}
+\begin{definition}\label{def:visible}
+Let \(s\ge1\) be an integer and \(I\) an interval contained in
+\([1,x/s]\). Let \(D\ge1\), \(A_0\ge0\) and \(A_1\ge0\). A function
+\(V\) from \(I\) to the real numbers is \emph{visible of level \(D\) with
+bound \((A_0,A_1)\)} if it has a representation
+\[
+ V(m)=\sum_{d\mid m,\ d\le D}\ \sum_{i=1}^{n_d}c_i(d)\,\psi_{d,i}(m)
+ \qquad(m\in I),
+\]
+in which, for every \(d\), the \(c_i(d)\) are finitely many real numbers
+with \(\sum_i|c_i(d)|\le A_0\,\tau(d)^{A_1}\), and each \(\psi_{d,i}\) is
+a monotone function from \(I\) to \([0,1]\). It is \emph{plain visible}
+if all the functions \(\psi_{d,i}\) are equal to \(1\), in which case we
+write \(V(m)=\sum_{d\mid m,\,d\le D}c(d)\).
+\end{definition}
+
+Several weights are allowed at each modulus so that sums of visible
+functions are visible. More precisely, a sum of visible functions of
+levels \(D_1\) and \(D_2\) with bounds \((A_0,A_1)\) and \((A_0',A_1)\) is
+visible of level \(\max(D_1,D_2)\) with bound \((A_0+A_0',A_1)\). A
+visible function is always understood together with a representation, and
+the quantity \(\Rem_s(V)\) below refers to it.
+
+\begin{lemma}\label{lem:visible}
+Let \(V\) be visible of level \(D\) with bound \((A_0,A_1)\), as in
+Definition~\ref{def:visible}. Then
+\begin{equation}\label{eq:Rem}
+ \Bigl|\sum_{m\in I}\bigl(a(sm)-a^\circ(sm)\bigr)V(m)\Bigr|
+ \le\Rem_s(V):=A_0\sum_{d\le D}\tau(d)^{A_1}\,r(sd).
+\end{equation}
+Assume Hypothesis EH, and let \(\vartheta<1\). Suppose that for every
+pair \((s,j)\) of an index set, with at most \(\log x\) values of \(j\)
+for each \(s\), a function \(V_{s,j}\) is given on an interval
+\(I_{s,j}\subset[1,x/s]\) which is visible of a level \(D_{s,j}\) with
+\(sD_{s,j}\le x^{\vartheta}\) and with bound \((A_0,A_1)\). Then, for
+every \(A\ge0\),
+\begin{equation}\label{eq:Remsum}
+ \sum_{(s,j)}\Rem_s(V_{s,j})\ll_{\vartheta,A_1,A}A_0\,\frac{x}{(\log x)^{A}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For fixed \(d\), the integers \(n=sm\) with \(m\in I\) and \(d\mid m\) are
+the multiples of \(sd\) in the interval \(sI\subset(0,x]\). By
+Lemma~\ref{lem:abel},
+\[
+ \Bigl|\sum_{m\in I,\ d\mid m}\bigl(a(sm)-a^\circ(sm)\bigr)\psi_{d,i}(m)\Bigr|
+ \le r(sd)
+\]
+for each \(i\). Summing over \(i\) with the weights \(|c_i(d)|\) and then
+over \(d\) gives \eqref{eq:Rem}. For \eqref{eq:Remsum}, each
+\(k\le x^{\vartheta}\) is of the form \(k=sd\) for at most \(\tau(k)\)
+pairs \((s,d)\), and \(\tau(d)\le\tau(k)\). So the left side of
+\eqref{eq:Remsum} is at most
+\(A_0\log x\sum_{k\le x^{\vartheta}}\tau(k)^{A_1+1}r(k)\), and
+Lemma~\ref{lem:EH} applies.
+\end{proof}
+
+\subsection{Densities}
+From now on \(s\) denotes an even positive integer with \(\gcd(s,h)=1\).
+For integers \(d\ge1\) and intervals \(I\subset[1,x/s]\) put
+\begin{equation}\label{eq:gs}
+ g_s(d)=\frac{g(sd)}{g(s)}=\begin{cases}\varphi(s)/\varphi(sd)
+ &\text{if }\gcd(d,h)=1,\\ 0&\text{otherwise,}\end{cases}\qquad
+ m_s(I)=g(s)\int_{sI}^{*}\frac{\dd t}{\log(t+h)} .
+\end{equation}
+For the intervals \(I=(X/2,X]\) with \(X\ge x^{1/2}\) which occur below,
+and for \(x\) large in terms of \(h\), the condition \(t+h\ge3\) holds on
+all of \(sI\). In
+particular \eqref{eq:gs} agrees with \eqref{eq:Amb} for the intervals
+\(I_{s,j}\). The function \(g_s\) is multiplicative, with
+\[
+ g_s(p^a)=p^{-a}\quad(p\mid s),\qquad
+ g_s(p^a)=\frac{1}{p^{a-1}(p-1)}\quad(p\nmid sh),\qquad
+ g_s(p^a)=0\quad(p\mid h).
+\]
+In particular \(g_s(2)=1/2\), and \(g_s(p)\le1/(p-1)\) and
+\(g_s(p^a)\le g_s(p)^a\) for all \(p\ge3\) and \(a\ge1\). Hence
+\((1-g_s(p))^{-1}\) is at most \((p-1)/(p-2)\) for odd \(p\) and equal to
+\(2\) for \(p=2\). By \eqref{eq:mertens}, and because the product of
+\((p-1)^2/(p(p-2))\) over the primes \(p>\max(2,y_1)\) is \(1+O(1/y_1)\),
+there is
+an absolute constant \(C\ge2\) such that, for every \(s\),
+\begin{equation}\label{eq:gsaxiom}
+ \prod_{y_1<p\le y_2}(1-g_s(p))^{-1}
+ \le\Bigl(1+\frac{C}{\log y_1}\Bigr)\frac{\log y_2}{\log y_1}
+ \qquad(3/2\le y_1\le y_2).
+\end{equation}
+So \(g_s\) satisfies \eqref{eq:axiom2} for every set of primes, with a
+constant which does not depend on \(s\). The multiplicative function
+with the value \(1/p\) at every prime \(p\) satisfies \eqref{eq:gsaxiom}
+as well, since \((1-1/p)^{-1}\le(p-1)/(p-2)\) for odd \(p\). The same
+computation gives
+\eqref{eq:iw13}, for the products over \(z_1\le p<z_2\) and with an
+absolute constant \(K\ge2\), since the inclusion or exclusion of an
+endpoint prime changes such a product by a factor \(1+O(1/z_1)\). For
+real \(z\ge2\) put
+\[
+ V_s(z)=\prod_{p\le z}(1-g_s(p)),\qquad
+ V_s(z^-)=\prod_{p<z}(1-g_s(p)),\qquad
+ \Sing_h^*(s)=\frac{\varphi(s)}{s}\,\Sing_h(s).
+\]
+If \(z\ge\max(P^+(s),|h|,3)\), then by \eqref{eq:twinproduct} and
+\eqref{eq:sing}
+\begin{equation}\label{eq:Vs}
+ V_s(z)=\frac{\varphi(s)}{s}\prod_{\substack{2<p\le z\\p\nmid sh}}
+ \frac{p-2}{p-1}
+ =\frac{\eu^{-\gamma}\,\Sing_h^*(s)}{\log z}
+ \Bigl(1+O\Bigl(\frac{1}{\log z}\Bigr)\Bigr),
+\end{equation}
+and the asymptotic formula holds for \(V_s(z^-)\) as well. The first
+expression shows that
+\(V_s(w)\) is the product of \eqref{eq:Amb} when \(P^+(s)\le w\). We
+note that
+\begin{equation}\label{eq:Sstar}
+ C_2\le\Sing_h^*(s)\le K,\qquad
+ \Sing_h(s)\le K\Bigl(\frac{\sigma(s)}{s}\Bigr)^3,
+\end{equation}
+because the factor of \(\Sing_h^*(s)\) at \(p=2\) is \(C_2\), its factors
+at the odd primes \(p\mid s\) are \((1-1/p)(p-1)/(p-2)=1+1/(p(p-2))\), and
+\((p-1)/(p-2)\le(1+1/p)^3\) for \(p\ge3\). By \eqref{eq:gsaxiom}, for
+\(2\le z'\le z\),
+\begin{equation}\label{eq:Vratio}
+ V_s(z')\le K\,\frac{\log z}{\log z'}\,V_s(z),\qquad
+ \sum_{\substack{d\ge1\\p\mid d\,\Rightarrow\,z'<p\le z}}g_s(d)
+ \le\prod_{z'<p\le z}(1-g_s(p))^{-1}\le K\,\frac{\log z}{\log z'} .
+\end{equation}
+For the sum we used \(\sum_{a\ge0}g_s(p^a)\le(1-g_s(p))^{-1}\).
+
+\begin{lemma}\label{lem:plainmass}
+Let \(V^+(m)=\sum_{d\mid m,\,d\le D}c(d)\) be plain visible on an interval
+\(I\subset[1,x/s]\). Then
+\begin{equation}\label{eq:plainmass}
+ \sum_{m\in I}a^\circ(sm)\,V^+(m)
+ =m_s(I)\sum_{d\le D}c(d)\,g_s(d)
+ +O\Bigl(\log2x\sum_{d\le D}|c(d)|\Bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:intervals} with \(k=sd\) and the interval \(sI\), and use
+\(g(sd)=g(s)g_s(d)\).
+\end{proof}
+
+\subsection{Sieve weights}
+Let \(D_0\) be the constant of the fundamental lemma in
+Section~\ref{sec:prelim} for the constant \(C\) of \eqref{eq:gsaxiom}.
+For real \(z\ge2\) and \(u\ge4\) with \(z^u\ge D_0\) let
+\(\xi^{\pm}_{z,u}\) be the functions \(\xi^\pm\) of that lemma for the set
+of all primes \(p\le z\) and \(D=z^u\), and put
+\[
+ \Theta^{\pm}_{z,u}=1*\xi^{\pm}_{z,u}.
+\]
+Then \(\Theta^-_{z,u}(n)\le\ind[P^-(n)>z]\le\Theta^+_{z,u}(n)\) for all
+\(n\). Moreover \(\Theta^{\pm}_{z,u}(n)=1\) if \(P^-(n)>z\), and
+\(\Theta^-_{z,u}(n)\le0\le\Theta^+_{z,u}(n)\) otherwise. All the \(z\) used
+below are at least a fixed positive power of \(x\), so the condition
+\(z^u\ge D_0\)
+holds when \(x\) is large in terms of the exponent.
+
+\begin{lemma}\label{lem:sievemass}
+Let \(I\subset[1,x/s]\) be an interval, let \(z\ge2\) and \(u\ge4\) with
+\(z^u\ge D_0\), and let \(d'\) be a positive integer without prime
+factors \(p\le z\). Then
+\begin{align}
+ \sum_{m\in I,\ d'\mid m}a^\circ(sm)\,\Theta^+_{z,u}(m)
+ &\le4.9\,m_s(I)\,g_s(d')\,V_s(z)+O\bigl(z^u\log2x\bigr),\label{eq:sieveupper}\\
+ \sum_{m\in I,\ d'\mid m}a^\circ(sm)\,
+ \bigl(\Theta^+_{z,u}-\Theta^-_{z,u}\bigr)(m)
+ &\le K\,u^{-u/2}\,m_s(I)\,g_s(d')\,V_s(z)+O\bigl(z^u\log2x\bigr).
+ \label{eq:sievediff}
+\end{align}
+The same holds for the weights attached to the set of the primes
+\(p<z\), if \(d'\) has no prime factor \(p<z\), with \(V_s(z^-)\) in place
+of \(V_s(z)\).
+\end{lemma}
+\begin{proof}
+Let \(\xi\) be one of \(\xi^+_{z,u}\) and \(\xi^-_{z,u}\). An integer
+\(e\) in the support of \(\xi\) is coprime to \(d'\), so the conditions
+\(e\mid m\) and \(d'\mid m\) together mean \(d'e\mid m\). By
+\eqref{eq:intervals} with \(k=sd'e\) and by the multiplicativity of
+\(g_s\),
+\[
+ \sum_{m\in I,\ d'\mid m}a^\circ(sm)\,(1*\xi)(m)
+ =m_s(I)\,g_s(d')\sum_{e}\xi(e)\,g_s(e)+O\bigl(z^u\log2x\bigr).
+\]
+The claims now follow from \eqref{eq:FL}, which applies because of
+\eqref{eq:gsaxiom}.
+\end{proof}
+
+\subsection{The normalisation}
+For an interval \(I\subset[1,x/s]\) put
+\begin{equation}\label{eq:fA}
+ \fA=\fA_s(I)=m_s(I)\,V_s(w),\qquad w=x^{\varepsilon}.
+\end{equation}
+For \(s\in\cS\) and \(I=I_{s,j}\) this is the number \(\fA_{s,j}\) of
+\eqref{eq:Amb}. If \(w\ge\max(P^+(s),|h|,3)\), then by \eqref{eq:Vs}
+\begin{equation}\label{eq:fAasymp}
+ \fA=\Bigl(1+O\Bigl(\frac{1}{\log w}\Bigr)\Bigr)
+ \frac{\eu^{-\gamma}\,\Sing_h^*(s)\,m_s(I)}{\log w}.
+\end{equation}
+
+\section{The sandwich principle}\label{sec:sandwich}
+Let \(s\) be an even positive integer with \(\gcd(s,h)=1\), and let
+\(I=(X/2,X]\) be an interval contained in \([1,x/s]\) with
+\(X\ge x^{1/2}\). Put \(\ell=\log X\) and
+\begin{equation}\label{eq:tL}
+ \tL(m)=\frac{\Lambda(m)}{\ell}\quad(m\in I),\qquad
+ N_1=\sum_{m\in I}a^\circ(sm)\,\tL(m).
+\end{equation}
+For a real function \(f\) on \(I\) write
+\[
+ M(f)=\sum_{m\in I}a^\circ(sm)\,f(m)
+\]
+for its sum in the model. So \(M(\lambda f)\) is the sum of \(f\) in the
+model against the Liouville function, and \(N_1=M(\tL)\). Recall the
+quantity \(\Rem_s\) of \eqref{eq:Rem}.
+
+\begin{proposition}[Sandwich principle]\label{prop:sandwich}
+Let \(s\), \(I\), \(\tL\) and \(N_1\) be as above. Suppose that
+\(\varpi\ge0\), \(R^U\ge0\) and \(N_2\ge0\) are numbers such that
+\begin{align}
+ \Bigl|\sum_{m\in I}\bigl(a(sm)-a^\circ(sm)\bigr)\tL(m)\Bigr|
+ &\le(1+\varpi)N_1+R^U,\tag{U}\label{eq:U}\\
+ \bigl|M(\lambda\tL)+N_1\bigr|&\le N_2 .\tag{N}\label{eq:N}
+\end{align}
+Let \(f\) be a real function on \(I\) of the form
+\[
+ f=c\,\tL+V+\Delta ,
+\]
+where \(c\) is a real number, \(V\) is a visible function on \(I\), and
+\(|\Delta|\le V^+\) pointwise for a plain visible function \(V^+\ge0\) on
+\(I\). Then
+\begin{equation}\label{eq:sandwich}
+\begin{aligned}
+ \Bigl|\sum_{m\in I}\bigl(a(sm)-a^\circ(sm)\bigr)f(m)\Bigr|
+ \le{}&(1+\varpi)\,\bigl|M(\lambda f)\bigr|+(3+\varpi)\,M(V^+)\\
+ &+(1+\varpi)\bigl(|M(\lambda V)|+|c|\,N_2\bigr)+|c|\,R^U\\
+ &+\Rem_s(V)+\Rem_s(V^+).
+\end{aligned}
+\end{equation}
+\end{proposition}
+\begin{proof}
+We have
+\[
+ \sum_{m\in I}(a-a^\circ)(sm)f(m)
+ =c\sum_{m\in I}(a-a^\circ)(sm)\tL(m)
+ +\sum_{m\in I}(a-a^\circ)(sm)V(m)
+ +\sum_{m\in I}(a-a^\circ)(sm)\Delta(m).
+\]
+By \eqref{eq:U} the first term on the right is at most
+\(|c|((1+\varpi)N_1+R^U)\) in modulus. By Lemma~\ref{lem:visible} the
+second is at most \(\Rem_s(V)\). Since \(a\ge0\) and \(a^\circ\ge0\), the
+third is at most
+\[
+ \sum_{m\in I}(a+a^\circ)(sm)V^+(m)
+ =\sum_{m\in I}(a-a^\circ)(sm)V^+(m)+2M(V^+)\le\Rem_s(V^+)+2M(V^+).
+\]
+Now we use the same decomposition in the model, against \(\lambda\). We
+have \(M(\lambda f)=c\,M(\lambda\tL)+M(\lambda V)+M(\lambda\Delta)\) and
+\(|M(\lambda\Delta)|\le M(V^+)\). So by \eqref{eq:N}
+\[
+ |c|\,N_1\le|c|\,\bigl|M(\lambda\tL)\bigr|+|c|\,N_2
+ \le\bigl|M(\lambda f)\bigr|+\bigl|M(\lambda V)\bigr|+M(V^+)+|c|\,N_2 .
+\]
+Inserting this into the bound for the first term gives
+\eqref{eq:sandwich}.
+\end{proof}
+
+\begin{remark}\label{rem:sandwich}
+(a) The proposition asserts nothing about the sizes of \(R^U\), \(N_2\),
+\(M(\lambda V)\), \(\Rem_s(V)\) and \(\Rem_s(V^+)\). They are terms of the
+inequality, and they have to be bounded in each application. In
+particular \(M(\lambda V)\) need not be small for a visible function
+\(V\). For example \(\lambda=1*(\mu*\lambda)\) and
+\(|(\mu*\lambda)(d)|=2^{\nu(d)}\le\tau(d)\), so the function \(V=\lambda\)
+is plain visible of level \(X\) with bound \((1,1)\), and
+\(M(\lambda V)=M(1)\) is the whole model sum.
+
+(b) The constant \(c\) is never computed. The identity in the model, taken
+against \(\lambda\), eliminates it. This is possible because
+\(\lambda=-1\) on the primes, so that \(M(\lambda\tL)\) is close to
+\(-N_1\).
+
+(c) In Section~\ref{sec:transfer} the proposition is applied to a
+function which differs from \(f_s\) only on a set of
+\(\ll z_0+X^{3/4}\) integers. Up to this set, the left side of
+\eqref{eq:sandwich} is then the left side of \eqref{eq:transfer}, and
+\(|M(\lambda f_s)|=|\cD_{s,j}|\). The condition \eqref{eq:U} will come
+from the linear sieve at its own level \(X^{1-\varpi/8}\), and
+\eqref{eq:N} from the prime number theorem (Lemma~\ref{lem:reference}).
+The only terms which refer to primes in arithmetic progressions are
+\(R^U\) and the two terms \(\Rem_s\). In Lemma~\ref{lem:reference},
+\(R^U\) is a sum of discrepancies \(r(k)\) over moduli
+\(k<sX^{1-\varpi/8}\) plus terms which do not involve primes in
+progressions, and the terms \(\Rem_s\) are sums of \(r(k)\) over
+\(k\le sD\), where \(D\) is the level of \(V\) and \(V^+\). So the
+uniformity in the base is a matter of Lemma~\ref{lem:visible} and of
+computations in the model with the densities \(g_s\), which satisfy
+\eqref{eq:gsaxiom} with one constant. The sum \(M(\lambda V)\) will be
+small for the functions \(V\) which we use because their divisors leave a
+long cofactor (Lemma~\ref{lem:orth}).
+
+(d) The inequality \eqref{eq:sandwich} can be read as a form of the
+duality of sieve theory for a single test function. The functions
+\(V-V^+\) and \(V+V^+\) are a lower and an upper bound for
+\(f-c\,\tL\) by divisor sums.
+\end{remark}
+
+\section{Generalised von Mangoldt functions on rough integers}\label{sec:vonmangoldt}
+
+\subsection{The algebra}
+For integers \(k\ge1\) let \(\Lambda_k=\mu*\log^k\), so that
+\(\Lambda_1=\Lambda\). For a tuple \(\bk=(k_1,\ldots,k_r)\) of positive
+integers put
+\[
+ \Lambda_{\bk}=\Lambda_{k_1}*\cdots*\Lambda_{k_r},\qquad
+ |\bk|=k_1+\cdots+k_r,\qquad
+ \mu_{\bk}=\Lambda_{k_1}*\cdots*\Lambda_{k_{r-1}}*\mu,
+\]
+where \(\mu_{\bk}=\mu\) if \(r=1\). Thus
+\(\Lambda_{\bk}=\mu_{\bk}*\log^{k_r}\). We write \(\Lambda^{*r}\) for the
+\(r\)-fold convolution of \(\Lambda\) with itself, where \(\Lambda^{*0}\)
+is the indicator function of \(n=1\), and \((1^{r-1},2)\) for
+the tuple which consists of \(r-1\) entries \(1\) followed by an entry
+\(2\). For integers \(j_1,\ldots,j_r\ge0\) and \(\bj=(j_1,\ldots,j_r)\) let
+\[
+ \Lambda^{[\bj]}=(\Lambda\log^{j_1})*\cdots*(\Lambda\log^{j_r}).
+\]
+The functions \(\Lambda_k\) and their convolutions are the weights of
+Bombieri's asymptotic sieve \cite{Bombieri1,Bombieri2}. The identities and
+bounds of the next lemma are elementary. Our presentation follows the
+notes of Tao \cite{Tao}, which contain the bound for \(\mu_{\bk}\) in (a)
+as Lemma 2, the identity (b) as (30), and the first identity of (f). We
+include the short proofs.
+
+\begin{lemma}\label{lem:algebra}
+\begin{enumerate}
+\item[\textup{(a)}] We have \(\Lambda_k\ge0\), \(\Lambda_k*1=\log^k\) and
+\(\Lambda^{*k}\le\Lambda_k\le\log^k\). For every tuple \(\bk\) of length
+\(r\),
+\[
+ |\mu_{\bk}|\le\log^{|\bk|-k_r},\qquad0\le\Lambda_{\bk}\le\log^{|\bk|}.
+\]
+\item[\textup{(b)}] \(\log\cdot\Lambda_k=\Lambda_{k+1}-\Lambda*\Lambda_k\)
+for \(k\ge1\).
+\item[\textup{(c)}] \(\log\cdot(f*g)=(\log\cdot f)*g+f*(\log\cdot g)\) for
+arithmetic functions \(f\) and \(g\).
+\item[\textup{(d)}] Let \(\bA_J\) be the linear span over the rational
+numbers of the functions \(\Lambda_{\bk}\) with \(|\bk|=J\). Then
+\(\log\cdot f\in\bA_{J+1}\) for \(f\in\bA_J\), and \(f*f'\in\bA_{J+J'}\)
+for \(f\in\bA_J\) and \(f'\in\bA_{J'}\).
+\item[\textup{(e)}] The function \(\Lambda^{[\bj]}\) lies in \(\bA_J\) with
+\(J=r+j_1+\cdots+j_r\).
+\item[\textup{(f)}] For \(r\ge1\),
+\[
+ \Lambda^{*(r+1)}=\Lambda_{(1^{r-1},2)}-\frac1r\,\log\cdot\Lambda^{*r}.
+\]
+Hence for every \(J\ge1\) there are rational numbers \(c_{J,r}\) with
+\[
+ \Lambda^{*J}=\frac{(-1)^{J-1}}{(J-1)!}\,\log^{J-1}\cdot\Lambda
+ +\sum_{r=1}^{J-1}c_{J,r}\,\log^{J-1-r}\cdot\Lambda_{(1^{r-1},2)} .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(c) This is \(\log n=\log d+\log(n/d)\).
+
+(b) Applying (c) to \(\mu*1\), which is the indicator function of
+\(n=1\), gives \((\log\cdot\mu)*1=-\mu*\log=-\Lambda\), so
+\(\log\cdot\mu=-\Lambda*\mu\). Then
+\(\log\cdot\Lambda_k=(\log\cdot\mu)*\log^k+\mu*\log^{k+1}
+=-\Lambda*\Lambda_k+\Lambda_{k+1}\).
+
+(a) We have \(\Lambda_1=\Lambda\ge0\), and
+\(\Lambda_{k+1}=\log\cdot\Lambda_k+\Lambda*\Lambda_k\ge\Lambda*\Lambda_k\)
+by (b). By induction this gives \(\Lambda_k\ge0\) and
+\(\Lambda_k\ge\Lambda^{*k}\). Further
+\(\Lambda_k*1=\mu*1*\log^k=\log^k\), so \(\Lambda_k\le\log^k\). If
+\(|f|\le\log^a\) and \(k\ge1\), then
+\[
+ |(\Lambda_k*f)(n)|\le\sum_{d\mid n}\Lambda_k(d)\,(\log(n/d))^a
+ \le(\log n)^a\,(\Lambda_k*1)(n)=(\log n)^{a+k}.
+\]
+Induction over the factors, starting from \(|\mu|\le1\) and from
+\(0\le\Lambda_{k_r}\le\log^{k_r}\), gives the two bounds for tuples.
+
+(d) By (c) and (b),
+\[
+ \log\cdot\Lambda_{\bk}
+ =\sum_{i=1}^r\Lambda_{k_1}*\cdots*(\log\cdot\Lambda_{k_i})*\cdots*\Lambda_{k_r}
+ =\sum_{i=1}^r\bigl(\Lambda_{(k_1,\ldots,k_i+1,\ldots,k_r)}
+ -\Lambda_{(1,k_1,\ldots,k_r)}\bigr),
+\]
+which is a combination of functions \(\Lambda_{\bk'}\) with
+\(|\bk'|=|\bk|+1\). The second assertion is clear from the definition.
+
+(e) Since \(\Lambda\in\bA_1\), we have \(\log^j\cdot\Lambda\in\bA_{j+1}\) by
+(d), and the convolution of these functions lies in \(\bA_J\) by (d).
+
+(f) By (b) with \(k=1\), \(\Lambda_2=\log\cdot\Lambda+\Lambda*\Lambda\).
+Convolving with \(\Lambda^{*(r-1)}\) we get
+\(\Lambda_{(1^{r-1},2)}=\Lambda^{*(r-1)}*(\log\cdot\Lambda)+\Lambda^{*(r+1)}\).
+By (c) and symmetry,
+\(\log\cdot\Lambda^{*r}=r\,\Lambda^{*(r-1)}*(\log\cdot\Lambda)\). This gives
+the first identity. The expansion follows by induction on \(J\), with
+\(c_{J+1,J}=1\) and \(c_{J+1,r}=-c_{J,r}/J\) for \(r<J\).
+\end{proof}
+
+\begin{corollary}\label{cor:expansion}
+Let \(\bj=(j_1,\ldots,j_r)\) with all \(j_i\ge0\), and put
+\(J=r+j_1+\cdots+j_r\). Let \(\cG_J\) be the finite set of all pairs
+\((\bk,i)\) of a tuple \(\bk\) of positive integers whose last entry is at
+least \(2\) and an integer \(i\ge0\) with \(i+|\bk|=J\). There are rational
+numbers \(c_*(\bj)\) and \(c_{\bj}(\bk,i)\), for \((\bk,i)\in\cG_J\), such
+that
+\begin{equation}\label{eq:expansion}
+ \Lambda^{[\bj]}=c_*(\bj)\,\frac{(-1)^{J-1}}{(J-1)!}\,\log^{J-1}\cdot\Lambda
+ +\sum_{(\bk,i)\in\cG_J}c_{\bj}(\bk,i)\,\log^{i}\cdot\Lambda_{\bk}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:algebra}(e), \(\Lambda^{[\bj]}\) is a rational
+combination of the functions \(\Lambda_{\bk}\) with \(|\bk|=J\). We fix
+the combination which
+the proof of Lemma~\ref{lem:algebra}(d) and (e) produces. Convolution is
+commutative, so every tuple other than \((1,\ldots,1)\) may be reordered
+so that its last entry is at least \(2\). The tuple \((1,\ldots,1)\) of
+length \(J\) gives a multiple of \(\Lambda^{*J}\), to which we apply
+Lemma~\ref{lem:algebra}(f).
+\end{proof}
+
+\subsection{Auxiliary parameters}\label{sub:parameters}
+Let \(0<\varepsilon\le1/100\), \(w=x^{\varepsilon}\), and let \(\delta\)
+be a real number with
+\[
+ 0<\delta\le\frac{\varepsilon^2}{100}.
+\]
+Put
+\begin{equation}\label{eq:parameters}
+ u_0=\delta^{-1/4},\qquad z_0=x^{\delta},\qquad
+ \cM=\{m\ge1:\ P^-(m)>z_0\},\qquad
+ Y=z_0^{u_0}\,x^{2\delta}=x^{\delta(u_0+2)},
+\end{equation}
+and \(\Theta^{\pm}=\Theta^{\pm}_{z_0,u_0}\), with the notation of
+Section~\ref{sec:typeI}. Note that \(u_0\ge4\). These weights exist when
+\(z_0\ge2\) and \(z_0^{u_0}=x^{\delta^{3/4}}\ge D_0\), which we assume.
+
+In the rest of this section and in Section~\ref{sec:transfer}, \(s\) is an
+even positive integer with \(\gcd(s,h)=1\) and \(s\le x^{\sqrt\varepsilon}\),
+and \(I=(X/2,X]\) is an interval with
+\[
+ X\ge x^{1-2\sqrt\varepsilon},\qquad sX\le x,\qquad\ell=\log X .
+\]
+Thus \(\ell\ge\tfrac12\log x\), and the number
+\(\delta_1:=\log Y/\ell\) satisfies \(\delta_1\le2\delta(u_0+2)\le1\).
+We use the notation \(M(\cdot)\) of Section~\ref{sec:sandwich} and the
+normalisation \(\fA=m_s(I)V_s(w)\) of \eqref{eq:fA}. Since
+\(\log w/\log z_0=\varepsilon/\delta\), the first part of
+\eqref{eq:Vratio} gives
+\begin{equation}\label{eq:Vz0}
+ m_s(I)\,V_s(z_0)\le K\,\frac{\varepsilon}{\delta}\,\fA .
+\end{equation}
+
+\subsection{Convolutions which end in
+\texorpdfstring{\(\Lambda_k\)}{Lambda\_k} with
+\texorpdfstring{\(k\ge2\)}{k at least 2}}
+\begin{lemma}\label{lem:rough}
+Let \(\bk=(k_1,\ldots,k_r)\) be a tuple of positive integers with
+\(k_r\ge2\), let \(J=|\bk|\), and let \(i\ge0\) be an integer. Define, for
+\(m\in I\),
+\begin{align*}
+ \Upsilon(m)&=\frac{(\log m)^i\,\Lambda_{\bk}(m)\,\ind_{\cM}(m)}{\ell^{\,i+J}},\\
+ V(m)&=\Theta^+(m)\sum_{\substack{d\mid m,\ d\in\cM\\dY\le m}}
+ \frac{\mu_{\bk}(d)\,(\log m)^i\,(\log(m/d))^{k_r}}{\ell^{\,i+J}},\\
+ V^+(m)&=\bigl(\Theta^+-\Theta^-\bigr)(m)\,\tau'(m)
+ +\delta_1^{k_r}\,\Theta^+(m)\,\tau''(m),
+\end{align*}
+where \(\tau'(m)\) is the number of divisors \(d\in\cM\) of \(m\) with
+\(d\le X/Y\), and \(\tau''(m)\) is the number of divisors \(f\in\cM\) of
+\(m\) with \(f<Y\). Then, for \(x\ge x_0(\delta)\),
+\begin{enumerate}
+\item[\textup{(a)}] \(|\Upsilon-V|\le V^+\) on \(I\),
+\item[\textup{(b)}] \(V\) is visible of level \(Xx^{-2\delta}\) with bound
+\((1,0)\), and \(V^+\) is nonnegative and plain visible of level at most
+\(Xx^{-2\delta}\) with bound \((3,0)\),
+\item[\textup{(c)}] we have
+\[
+ M(V^+)\le K\varepsilon\bigl(u_0^{-u_0/2}\delta^{-2}
+ +\delta(u_0+2)^3\bigr)\fA+O\bigl(Xx^{-\delta}\bigr).
+\]
+\end{enumerate}
+The constants in \textup{(c)} depend only on \(h\).
+\end{lemma}
+\begin{proof}
+(a) Let \(m\in\cM\). Then \(\Theta^+(m)=\Theta^-(m)=1\), all divisors of
+\(m\) are in \(\cM\), and
+\[
+ \Lambda_{\bk}(m)=\sum_{d\mid m}\mu_{\bk}(d)\,(\log(m/d))^{k_r}
+ =\sum_{d\mid m,\ dY\le m}\ +\sum_{d\mid m,\ m/d<Y}.
+\]
+In the second sum \(|\mu_{\bk}(d)|\,(\log(m/d))^{k_r}
+\le\ell^{\,J-k_r}(\log Y)^{k_r}\) by Lemma~\ref{lem:algebra}(a), and
+\(f=m/d\) runs over the divisors \(f<Y\) of \(m\). So
+\[
+ |\Upsilon(m)-V(m)|\le\Bigl(\frac{\log Y}{\ell}\Bigr)^{k_r}\tau''(m)
+ =V^+(m).
+\]
+Let \(m\in I\) be outside \(\cM\). Then \(\Upsilon(m)=0\) and
+\(\Theta^-(m)\le0\le\Theta^+(m)\). Each term of the sum which defines
+\(V(m)\) is at most \(1\) in modulus and has \(d\le m/Y\le X/Y\). So
+\[
+ |V(m)|\le\Theta^+(m)\,\tau'(m)\le\bigl(\Theta^+-\Theta^-\bigr)(m)\,\tau'(m)
+ \le V^+(m).
+\]
+
+(b) Write \(\xi^\pm=\xi^\pm_{z_0,u_0}\). We have
+\[
+ V(m)=\sum_{e\mid m}\ \sum_{\substack{d\mid m,\ d\in\cM\\d\le X/Y}}
+ \xi^+(e)\,\frac{\mu_{\bk}(d)}{\ell^{\,J-k_r}}\,\psi_d(m),\qquad
+ \psi_d(m)=\ind[m\ge dY]\,
+ \frac{(\log m)^i\,(\log(m/d))^{k_r}}{\ell^{\,i+k_r}},
+\]
+where \(e\) runs over the integers composed of primes up to \(z_0\) with
+\(e\le z_0^{u_0}\). The function \(\psi_d\) is nondecreasing on \(I\) with
+values in \([0,1]\). The integers \(e\) and \(d\) are coprime, so the two
+divisibility conditions mean that \(q=de\) divides \(m\), and \(e\) and
+\(d\) are determined by \(q\). The modulus satisfies
+\(q\le(X/Y)z_0^{u_0}=Xx^{-2\delta}\), and the coefficient is at most \(1\)
+in modulus. So \(V\) is visible as stated. The function \(V^+\) is the sum
+of the two plain visible functions
+\[
+ \sum_{\substack{d\in\cM\\d\le X/Y}}\ \sum_{e:\ de\mid m}(\xi^+-\xi^-)(e),
+ \qquad
+ \delta_1^{k_r}\sum_{\substack{f\in\cM\\f<Y}}\ \sum_{e:\ ef\mid m}\xi^+(e),
+\]
+in which \(e\) runs over the same integers as before and is not required
+to lie in \(\cM\). These are the two terms in the definition of \(V^+\),
+because \(e\) is coprime to \(d\) and to \(f\). Their levels are
+\(Xx^{-2\delta}\) and \(z_0^{u_0}Y=x^{2\delta(u_0+1)}\),
+and their coefficients are at most \(2\) and at most \(1\) in modulus.
+The second level is smaller than the first. Both functions are
+nonnegative, because \(\Theta^+-\Theta^-\ge0\) and \(\Theta^+\ge0\).
+
+(c) By \eqref{eq:sievediff} with \(d'=d\), then by \eqref{eq:Vratio} and
+\eqref{eq:Vz0},
+\begin{align*}
+ M\bigl((\Theta^+-\Theta^-)\tau'\bigr)
+ &\le K\,u_0^{-u_0/2}\,m_s(I)\,V_s(z_0)
+ \sum_{d\in\cM,\ d\le X}g_s(d)+O\bigl(Xx^{-2\delta}\log2x\bigr)\\
+ &\le K\,u_0^{-u_0/2}\cdot\frac1\delta\cdot\frac{\varepsilon}{\delta}\,\fA
+ +O\bigl(Xx^{-2\delta}\log2x\bigr).
+\end{align*}
+By \eqref{eq:sieveupper} with \(d'=f\), by \eqref{eq:Vratio} and
+\eqref{eq:Vz0}, and since \(k_r\ge2\) and
+\(\delta_1\le2\delta(u_0+2)\le1\),
+\begin{align*}
+ M\bigl(\delta_1^{k_r}\Theta^+\tau''\bigr)
+ &\le\delta_1^2\cdot4.9\,m_s(I)\,V_s(z_0)\cdot K\,\frac{\log Y}{\log z_0}
+ +O\bigl(z_0^{u_0}\,Y\log2x\bigr)\\
+ &\le K\,\delta^2(u_0+2)^3\cdot\frac{\varepsilon}{\delta}\,\fA
+ +O\bigl(x^{2\delta(u_0+1)}\log2x\bigr).
+\end{align*}
+Both \(O\)-terms are \(O(Xx^{-\delta})\) when \(x\) is large in terms of
+\(\delta\).
+\end{proof}
+
+\begin{remark}\label{rem:barrier}
+Lemma~\ref{lem:rough} is the mechanism of Bombieri's sieve in the form
+which we need. For \(k_r\ge2\), cutting the divisor sum at the cofactor
+\(Y\) costs \((\log Y/\log X)^{k_r}\) for each small divisor. The small
+divisors of an integer without prime factors up to \(z_0\) cost a factor
+\(\log Y/\log z_0\), and the density of such integers costs \(1/\delta\)
+against \(1/\ell\). The product \((\delta u_0)^{k_r+1}\delta^{-2}\) tends
+to zero with \(\delta\) exactly when \(k_r\ge2\), given that
+\(u_0^3\delta\to0\). For \(k_r=1\) the same computation gives
+\((\delta u_0)^2/\delta^2=u_0^2\), and there is no gain. This is the
+parity phenomenon.
+\end{remark}
+
+\subsection{Polynomial test functions}\label{sub:polynomials}
+Let \(r_{\max}\ge1\) be an integer and, for \(1\le r\le r_{\max}\), let
+\(P_r\) be a real symmetric polynomial in \(u_1,\ldots,u_r\) which is
+divisible by \((u_1\cdots u_r)^2\). We write
+\[
+ P_r(u)=\sum_{\bj\in\cJ_r}c_{r,\bj}\prod_{i=1}^{r}u_i^{\,j_i+1},
+\]
+where \(\cJ_r\) is a finite set of tuples \(\bj=(j_1,\ldots,j_r)\) of
+integers \(j_i\ge1\). Put \(J(\bj)=r+j_1+\cdots+j_r\) and
+\(C_P=\sum_r\sum_{\bj}|c_{r,\bj}|\), and define on \(I\)
+\begin{equation}\label{eq:fP}
+ f_P(m)=\sum_{r\le r_{\max}}\frac{1}{r!}\sum_{\bj\in\cJ_r}c_{r,\bj}\,
+ \frac{\Lambda^{[\bj]}(m)}{\ell^{\,J(\bj)}} .
+\end{equation}
+The letter \(P\) stands for the family \((P_r)_{r\le r_{\max}}\).
+
+\begin{lemma}\label{lem:fP}
+\begin{enumerate}
+\item[\textup{(a)}] If \(m\in I\) is squarefree with exactly \(r\) prime
+factors \(p_1,\ldots,p_r\) and \(r\le r_{\max}\), then
+\[
+ f_P(m)=P_r\Bigl(\frac{\log p_1}{\ell},\ldots,\frac{\log p_r}{\ell}\Bigr).
+\]
+If \(m\in I\) is squarefree with more than \(r_{\max}\) prime factors,
+then \(f_P(m)=0\).
+\item[\textup{(b)}] \(|f_P(m)|\le C_P\) for all \(m\in I\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By definition \(\Lambda^{[\bj]}(m)\) is the sum, over the ordered
+factorisations \(m=n_1\cdots n_r\), of
+\(\prod_i\Lambda(n_i)(\log n_i)^{j_i}\). If \(m\) is squarefree, the
+\(n_i\) in a nonzero term are the primes of \(m\) in some order. So
+\(\Lambda^{[\bj]}(m)=0\) unless \(m\) has exactly \(r\) prime factors, and
+in that case, with \(u_i=\log p_i/\ell\),
+\[
+ \frac{\Lambda^{[\bj]}(m)}{\ell^{\,J(\bj)}}
+ =\sum_{\pi}\prod_{i=1}^{r}u_{\pi(i)}^{\,j_i+1},
+\]
+where \(\pi\) runs over the permutations of \(\{1,\ldots,r\}\). Multiplying
+by \(c_{r,\bj}\) and summing over \(\bj\) gives the sum of \(P_r\) over the
+permutations of the coordinates of \(u\), which is \(r!\,P_r(u)\).
+
+(b) By Lemma~\ref{lem:algebra}(a),
+\(0\le\Lambda^{[\bj]}\le\log^{j_1+\cdots+j_r}\cdot\Lambda^{*r}
+\le\log^{J(\bj)}\), and \(\log m\le\ell\) on \(I\).
+\end{proof}
+
+\begin{proposition}\label{prop:fP}
+Let the polynomials \(P_r\) be given. There are a real number \(c_P\) and
+a constant \(C_P'\ge1\), which depend only on the polynomials, with the
+following property. Let \(\varepsilon\), \(\delta\), \(s\) and \(I\) be as
+in Subsection~\ref{sub:parameters}, and let \(x\ge x_0(\delta)\). Then
+there are a function \(V_P\) on \(I\) which is visible of level
+\(Xx^{-2\delta}\) with bound \((C_P',0)\), and a nonnegative function
+\(V_P^+\) on \(I\) which is plain visible of level at most
+\(Xx^{-2\delta}\) with bound \((4C_P',0)\), such that
+\begin{align}
+ \bigl|f_P\,\ind_{\cM}-c_P\,\tL-V_P\bigr|
+ &\le V_P^++C_P'\,\ind_{\cZ}\qquad\text{on }I,\label{eq:fPapprox}\\
+ M(V_P^+)&\le K\,C_P'\,\varepsilon\Bigl(u_0^{-u_0/2}\delta^{-2}
+ +\delta(u_0+2)^3+\frac{1}{\delta\ell}\Bigr)\fA
+ +O\bigl(C_P'\,Xx^{-\delta}\bigr),\label{eq:fPmass}
+\end{align}
+where \(\cZ\) is the set of the \(m\in I\) which are powers of a prime
+\(p\le z_0\). The set \(\cZ\) has at most \(z_0\) elements. The constants
+\(K\) and the constant implied in \eqref{eq:fPmass} depend only on \(h\).
+\end{proposition}
+\begin{proof}
+We insert \eqref{eq:expansion} into \eqref{eq:fP} and multiply by
+\(\ind_{\cM}\). With \(J=J(\bj)\) this gives
+\[
+ f_P\,\ind_{\cM}=\sum_{r,\bj}\frac{c_{r,\bj}}{r!}\Bigl[
+ c_*(\bj)\,\frac{(-1)^{J-1}}{(J-1)!}
+ \Bigl(\frac{\log}{\ell}\Bigr)^{J-1}\frac{\Lambda\,\ind_{\cM}}{\ell}
+ +\sum_{(\bk,i)\in\cG_J}c_{\bj}(\bk,i)\,\Upsilon_{\bk,i}\Bigr],
+\]
+where \(\Upsilon_{\bk,i}\) is the function \(\Upsilon\) of
+Lemma~\ref{lem:rough} for the tuple \(\bk\) and the integer \(i\). Put
+\[
+ c_P=\sum_{r,\bj}\frac{c_{r,\bj}}{r!}\,c_*(\bj)\,\frac{(-1)^{J-1}}{(J-1)!},
+\]
+and let \(V_P\) be the combination of the functions \(V\) of
+Lemma~\ref{lem:rough} with the coefficients which the functions
+\(\Upsilon_{\bk,i}\) have in the display. Let \(C_P'\) be the sum of the
+moduli of all the coefficients in the display, multiplied by the largest
+value of \(J(\bj)\), or \(1\) if this is smaller. By
+Lemma~\ref{lem:rough}(a) the second part of the display differs from
+\(V_P\) by at most the combination of the functions \(V^+\) of
+Lemma~\ref{lem:rough} with the moduli of the coefficients. For the first
+part note that on \(I\) we have
+\(0\le1-(\log m/\ell)^{J-1}\le(J-1)\log2/\ell\) and
+\(0\le\Lambda/\ell\le1\), and that \(\Lambda(m)\ind_{\cM}(m)\) differs from
+\(\Lambda(m)\) only if \(m\) is a power of a prime \(p\le z_0\). So
+\[
+ \Bigl|\Bigl(\frac{\log}{\ell}\Bigr)^{J-1}\frac{\Lambda\,\ind_{\cM}}{\ell}
+ -\tL\Bigr|\le\frac J\ell\,\ind_{\cM}+\ind_{\cZ}
+ \le\frac J\ell\,\Theta^++\ind_{\cZ}.
+\]
+Hence \eqref{eq:fPapprox} holds if \(V_P^+\) is defined as the combination
+of the functions \(V^+\) just mentioned plus \(C_P'\,\Theta^+/\ell\). The
+assertions on the levels and bounds follow from
+Lemma~\ref{lem:rough}(b), since \(\Theta^+\) is plain visible of level
+\(z_0^{u_0}\) with bound \((1,0)\) and \(\ell\ge1\). The bound
+\eqref{eq:fPmass} follows from Lemma~\ref{lem:rough}(c) and from
+\[
+ M(\Theta^+)\le4.9\,m_s(I)\,V_s(z_0)+O\bigl(z_0^{u_0}\log2x\bigr)
+ \le K\,\frac{\varepsilon}{\delta}\,\fA+O\bigl(z_0^{u_0}\log2x\bigr),
+\]
+which holds by \eqref{eq:sieveupper} and \eqref{eq:Vz0}. A prime
+\(p\le z_0\) has at most one power in \((X/2,X]\), so \(\cZ\) has at most
+\(z_0\) elements.
+\end{proof}
+
+The number \(c_P\) is not evaluated anywhere in the paper. What matters is
+the structure of \eqref{eq:fPapprox}, in which \(\tL\) is the only function
+which is not visible, apart from the term \(C_P'\ind_{\cZ}\) on a set of
+at most \(z_0\) integers, and the fact that \(c_P\) and \(C_P'\) do not
+depend on \(s\), \(I\), \(x\) or \(\delta\).
+
+\section{The completions of a base on a dyadic shell}\label{sec:region}
+In this section \(0<\varepsilon\le1/100\), \(w=x^{\varepsilon}\),
+\(s\in\cS\), and \(I=(X/2,X]\) is one of the intervals \(I_{s,j}\) with
+\(j<j_0\) of Section~\ref{sec:intro}. So \(s\) and \(I\) are as in
+Subsection~\ref{sub:parameters}, \(P^+(s)\le w\), and
+\(\ell=\log X\ge\tfrac12\log x\). The aim is
+Proposition~\ref{prop:decomposition}, which writes the function \(f_s\) on
+\(I\) in the form required by the sandwich principle.
+
+\subsection{The region and its polynomial approximation}
+Put
+\[
+ \alpha=\frac{\log w}{\ell}\in[\varepsilon,2\varepsilon],\qquad
+ \beta=\frac{\log\sigma(s)}{\ell}\in[0,4\sqrt\varepsilon\,].
+\]
+The second range follows from \(\sigma(s)\le s^2\) and
+\(s\le x^{\sqrt\varepsilon}\). Let \(\varepsilon_1\) and \(\varepsilon_2\)
+be real numbers with
+\[
+ 0<\varepsilon_1\le\frac{\varepsilon}{8},\qquad0<\varepsilon_2\le1,
+\]
+and put
+\[
+ r_{\max}=\Bigl\lfloor\frac2\varepsilon\Bigr\rfloor,\qquad
+ w_-=x^{\varepsilon/4},\qquad z_2=x^{\varepsilon^2/64},\qquad
+ \Theta_2^+=\Theta^+_{z_2,4}.
+\]
+The weight \(\Theta_2^+\) has level \(z_2^4=x^{\varepsilon^2/16}\). Let
+\(\Gamma\) be the finite set of the pairs \((\beta_0,\alpha_0)\) of
+integer multiples of \(\varepsilon_1\) with
+\[
+ -\varepsilon_1\le\beta_0\le4\sqrt\varepsilon+\varepsilon_1,\qquad
+ \varepsilon-\varepsilon_1\le\alpha_0\le2\varepsilon+\varepsilon_1 .
+\]
+For the pair \((s,I)\) we fix a point \((\beta_0,\alpha_0)\in\Gamma\) with
+\(|\beta-\beta_0|\le\varepsilon_1/2\) and
+\(|\alpha-\alpha_0|\le\varepsilon_1/2\). Let \(\chi\) be the function on
+the real line with
+\[
+ \chi(y)=0\quad(y\le-\varepsilon_1),\qquad
+ \chi(y)=\frac{y+\varepsilon_1}{2\varepsilon_1}\quad(|y|\le\varepsilon_1),
+ \qquad\chi(y)=1\quad(y\ge\varepsilon_1).
+\]
+For \(1\le r\le r_{\max}\) and \(u\in[0,1]^r\), with the coordinates in
+increasing order \(u_{(1)}\le\cdots\le u_{(r)}\), put
+\begin{equation}\label{eq:tfr}
+ \tf_r(u)=\chi\bigl(u_{(1)}-\alpha_0\bigr)\prod_{j=1}^{r}
+ \chi\bigl(\beta_0+u_{(1)}+\cdots+u_{(j-1)}-u_{(j)}\bigr).
+\end{equation}
+The function \(\tf_r\) is continuous and symmetric, with values in
+\([0,1]\). It vanishes when \(u_{(1)}\le\alpha_0-\varepsilon_1\), and in
+particular when \(\min_iu_i\le\varepsilon/2\). So the function
+\(\tf_r(u)/(u_1\cdots u_r)^2\), extended by \(0\), is continuous on
+\([0,1]^r\). By Weierstrass' approximation theorem, and after averaging
+over the permutations of the coordinates, there is a symmetric polynomial
+\(Q_r\) with
+\(|\tf_r(u)/(u_1\cdots u_r)^2-Q_r(u)|\le\varepsilon_2\) on \([0,1]^r\).
+Put \(P_r=Q_r\cdot(u_1\cdots u_r)^2\). Then the \(P_r\) are polynomials of
+the kind considered in Subsection~\ref{sub:polynomials}, and
+\begin{equation}\label{eq:weierstrass}
+ \bigl|\tf_r(u)-P_r(u)\bigr|\le\varepsilon_2\,(u_1\cdots u_r)^2
+ \le\varepsilon_2\min_iu_i^2\qquad(u\in[0,1]^r).
+\end{equation}
+For every point of \(\Gamma\) we fix such polynomials \(P_r\),
+\(1\le r\le r_{\max}\), once and for all. They depend only on
+\(\varepsilon\), \(\varepsilon_1\), \(\varepsilon_2\) and the point. Let
+\begin{equation}\label{eq:Cstar}
+ C^*=C^*(\varepsilon,\varepsilon_1,\varepsilon_2)
+ =\max_{\Gamma}\bigl(C_P'+C_P+|c_P|\bigr)\ge1,
+\end{equation}
+with the constants of Subsection~\ref{sub:polynomials}. For \(m\in I\)
+define
+\[
+ \tf(m)=\tf_r\Bigl(\frac{\log p_1}{\ell},\ldots,\frac{\log p_r}{\ell}\Bigr)
+\]
+if \(m=p_1\cdots p_r\) is squarefree with \(r\le r_{\max}\) prime factors,
+and \(\tf(m)=0\) otherwise. If \(0<\delta\le\varepsilon^2/100\) and
+\(z_0=x^{\delta}\), then \(\tf(m)=0\) for all \(m\) with a prime factor
+\(p\le z_0\), because \(\log z_0/\ell\le\varepsilon/2\).
+
+\begin{lemma}\label{lem:offlayers}
+Let \(x\) be so large that \(4/\ell\le\varepsilon_1\) and
+\(w\ge r_{\max}\). Let \(m=p_1\cdots p_r\in I\) be squarefree with primes
+\(p_1<\cdots<p_r\) and \(r\le r_{\max}\), and put \(u_i=\log p_i/\ell\).
+If
+\[
+ |u_1-\alpha_0|>2\varepsilon_1\qquad\text{and}\qquad
+ \bigl|u_j-\beta_0-(u_1+\cdots+u_{j-1})\bigr|>2\varepsilon_1
+ \quad(1\le j\le r),
+\]
+then \(f_s(m)=\tf(m)\). If \(m\in I\) is squarefree with more than
+\(r_{\max}\) prime factors, then \(f_s(m)=0=\tf(m)\).
+\end{lemma}
+\begin{proof}
+If \(u_1<\alpha_0-2\varepsilon_1\), then \(P^-(m)<w\), because
+\(\alpha\ge\alpha_0-\varepsilon_1/2\). So \(f_s(m)=0\), and \(\tf(m)=0\).
+Otherwise \(u_1>\alpha_0+2\varepsilon_1>\alpha\), that is,
+\(P^-(m)>w\ge P^+(s)\). By Lemma~\ref{lem:base} the integer \(sm\) is
+practical if and only if
+\[
+ p_j\le\sigma(s)\prod_{i<j}(p_i+1)+1\qquad(1\le j\le r).
+\]
+The logarithm of the right side is
+\(\log\sigma(s)+\sum_{i<j}\log p_i+\eta_j\) with
+\(0<\eta_j\le r/w+1\le2\). So the \(j\)-th condition reads
+\(u_j\le\beta+\sum_{i<j}u_i+\eta_j/\ell\). The number
+\(\beta+\eta_j/\ell-\beta_0\) lies in
+\([-\varepsilon_1/2,\varepsilon_1/2+2/\ell]\), hence in
+\([-\varepsilon_1,\varepsilon_1]\). By hypothesis the number
+\(\beta_0+\sum_{i<j}u_i-u_j\) has modulus greater than \(2\varepsilon_1\).
+So it has the sign of \(\beta+\sum_{i<j}u_i+\eta_j/\ell-u_j\), and the
+value of \(\chi\) at it is \(1\) or \(0\) accordingly. Likewise
+\(\chi(u_1-\alpha_0)=1\). Hence \(\tf(m)=f_s(m)\). For the last assertion
+note that an integer \(m\le X\) with \(P^-(m)>w\) has at most
+\(\log X/\log w=1/\alpha\le r_{\max}\) prime factors.
+\end{proof}
+
+\subsection{Majorants for the layers}
+Let \(\cY\) be the set of the squarefree \(m\in I\) with at most
+\(r_{\max}\) prime factors for which \(f_s(m)\ne\tf(m)\). By
+Lemma~\ref{lem:offlayers} and its proof, every \(m=p_1\cdots p_r\in\cY\)
+has \(u_1\ge\alpha_0-2\varepsilon_1\ge\varepsilon/2\), so that all its
+prime factors are at least \(X^{\varepsilon/2}\ge w_-\), and it satisfies
+one of the conditions
+\begin{equation}\label{eq:layers}
+ |u_1-\alpha_0|\le2\varepsilon_1,\qquad
+ \bigl|u_j-\beta_0-(u_1+\cdots+u_{j-1})\bigr|\le2\varepsilon_1
+ \quad\text{for some }j\le r .
+\end{equation}
+Let \(0<\delta\le\varepsilon^2/100\), and let \(z_0\) and \(\cM\) be as in
+\eqref{eq:parameters}. We define five nonnegative functions on \(I\). In
+these definitions \(p\) and \(q_i\) denote primes, and \(m'\) and \(d\)
+positive integers. First,
+\begin{align*}
+ W_0(m)&=\sum_{\substack{p\mid m\\|\log p/\ell-\alpha_0|\le2\varepsilon_1}}
+ \Theta_2^+(m/p),\\
+ W'(m)&=\sum_{m'\mid m,\ m'\in\cU}\Theta_2^+(m/m'),\qquad
+ W''(m)=\sum_{d\mid m,\ d\in\cT}\Theta_2^+(m/d),
+\end{align*}
+where \(\cU\) is the set of the squarefree \(m'\le X^{1-\varepsilon/4}\)
+with \(P^-(m')\ge w_-\) such that, for some \(j\le\nu(m')\), the \(j\)
+smallest prime factors \(q_1<\cdots<q_j\) of \(m'\) satisfy
+\[
+ \bigl|\log q_j-\beta_0\ell-\log(q_1\cdots q_{j-1})\bigr|
+ \le2\varepsilon_1\ell,
+\]
+and \(\cT\) is the set of the squarefree \(d>1\) with \(P^-(d)\ge w_-\)
+and
+\[
+ \Bigl|\frac{\log d}{\ell}-\frac{1-\beta_0}{2}\Bigr|\le2\varepsilon_1 .
+\]
+Second,
+\begin{align*}
+ W_{\mathrm{sq}}(m)&=\#\{p:\ z_0<p\le X^{1/4},\ p^2\mid m\},\\
+ W_2(m)&=\varepsilon_2\Bigl[\Theta_2^+(m)
+ +\sum_{\substack{p\mid m\\z_0<p\le z_2}}
+ \Bigl(\frac{\log p}{\ell}\Bigr)^2\Theta^+_{(p)}(m/p)\Bigr],
+\end{align*}
+where \(\Theta^+_{(p)}=1*\xi^+\) for the weight \(\xi^+\) of the
+fundamental lemma in Section~\ref{sec:prelim} with the set of all primes
+\(q<p\), with \(y=p\) and \(u=4\). These weights exist when
+\(z_0^4\ge D_0\) and \(z_2^4\ge D_0\). Finally let \(\cQ\) be the set of
+the \(m\in I\) which are divisible by \(p^2\) for some prime
+\(p>X^{1/4}\). Then \(\#\cQ\ll X^{3/4}\).
+
+Each of the five functions is plain visible. Indeed, if \(m'\) has no
+prime factor up to \(z_2\), then
+\(\Theta_2^+(m/m')\ind[m'\mid m]=\sum_e\xi^+_{z_2,4}(e)\ind[m'e\mid m]\),
+where \(e\) is coprime to \(m'\), and \(m'\) and \(e\) are determined by
+their product. The same applies to \(\Theta^+_{(p)}(m/p)\). The primes
+\(p\) in \(W_0\) and the elements of \(\cU\) and \(\cT\) have all their
+prime factors greater than \(z_2\). The levels of \(W_0\), \(W'\), \(W''\),
+\(W_{\mathrm{sq}}\) and \(W_2\) are at most
+\(X^{1-\varepsilon/4}x^{\varepsilon^2/16}\le Xx^{-\varepsilon/16}\), and
+their bounds are \((1,1)\) for the first four and \((\varepsilon_2,1)\)
+for \(W_2\).
+
+\begin{lemma}\label{lem:pointwise}
+Let \(x\ge x_0(\varepsilon,\varepsilon_1,\delta)\).
+\begin{enumerate}
+\item[\textup{(a)}] \(\ind_{\cY}\le W_0+W'+W''\) on \(I\).
+\item[\textup{(b)}] If \(m\in I\cap\cM\) is squarefree, then
+\(|\tf(m)-f_P(m)|\le W_2(m)\), where \(f_P\) is the function
+\eqref{eq:fP} for the polynomials of the point of \(\Gamma\) fixed for
+\((s,I)\).
+\item[\textup{(c)}] If \(m\in I\cap\cM\) is not squarefree, then
+\(m\in\cQ\) or \(W_{\mathrm{sq}}(m)\ge1\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We take \(x\) so large that Lemma~\ref{lem:offlayers} applies and the
+sieve weights exist.
+
+(a) Let \(m=p_1\cdots p_r\in\cY\) with \(p_1<\cdots<p_r\). All prime
+factors of \(m\) exceed \(z_2\). If \(|u_1-\alpha_0|\le2\varepsilon_1\),
+then the term \(p=p_1\) of \(W_0(m)\) is \(\Theta_2^+(m/p_1)=1\).
+Otherwise, by \eqref{eq:layers}, the condition
+\(|u_j-\beta_0-(u_1+\cdots+u_{j-1})|\le2\varepsilon_1\) holds for some
+\(j\le r\). Suppose first that \(j<r\), and put \(m'=m/p_r\). The \(j\)
+smallest prime factors of \(m'\) are \(p_1,\ldots,p_j\), and
+\(p_r\ge m^{1/r}\ge(X/2)^{\varepsilon/2}\ge X^{\varepsilon/4}\), so that
+\(m'\le X^{1-\varepsilon/4}\). So \(m'\in\cU\), and the term \(m'\) of
+\(W'(m)\) is \(\Theta_2^+(p_r)=1\).
+Suppose now that \(j=r\), and put \(d=m/p_r\) and \(v=\log d/\ell\). Then
+\(u_r=\log m/\ell-v\), where \(\log m/\ell\) lies in \([1-1/\ell,1]\), and
+the condition \(|u_r-\beta_0-v|\le2\varepsilon_1\) gives
+\[
+ \Bigl|v-\frac{1-\beta_0}{2}\Bigr|\le\varepsilon_1+\frac1\ell
+ \le2\varepsilon_1 .
+\]
+This forces \(d>1\), because \((1-\beta_0)/2\ge1/4>2\varepsilon_1\). So
+\(d\in\cT\), and the term \(d\) of \(W''(m)\) is \(\Theta_2^+(p_r)=1\).
+
+(b) Let \(r\) be the number of prime factors of \(m\). If \(r>r_{\max}\),
+both \(\tf(m)\) and \(f_P(m)\) vanish, by the definition of \(\tf\) and
+by Lemma~\ref{lem:fP}(a). If
+\(r\le r_{\max}\), then by Lemma~\ref{lem:fP}(a) and
+\eqref{eq:weierstrass}, \(|\tf(m)-f_P(m)|\le\varepsilon_2u_1^2\) with
+\(u_1=\log P^-(m)/\ell\). Let \(p=P^-(m)\), so that \(p>z_0\). If
+\(p\le z_2\), then the term \(p\) of \(W_2(m)\) is
+\(\varepsilon_2u_1^2\,\Theta^+_{(p)}(m/p)=\varepsilon_2u_1^2\), since
+\(m/p\) has no prime factor less than \(p\), and the other terms are
+nonnegative. If \(p>z_2\), then \(\Theta_2^+(m)=1\ge u_1^2\).
+
+(c) This is clear from the definitions.
+\end{proof}
+
+\begin{lemma}\label{lem:masses}
+Let \(x\ge x_0(\varepsilon,\varepsilon_1,\delta)\). Then
+\begin{align*}
+ M(W_0+W'+W'')&\le K\Bigl(\frac{\varepsilon_1}{\varepsilon^{4}}
+ +\frac{1}{\varepsilon^{4}\log x}\Bigr)\fA
+ +O\bigl(X^{1-\varepsilon/16}\bigr),\\
+ M(W_{\mathrm{sq}})&\le K\,\frac{m_s(I)}{z_0}+O\bigl(X^{1/2}\bigr),\qquad
+ M(W_2)\le K\,\frac{\varepsilon_2}{\varepsilon}\,\fA
+ +O\bigl(x^{\varepsilon^2/8}\bigr),
+\end{align*}
+with constants which depend only on \(h\).
+\end{lemma}
+\begin{proof}
+By \eqref{eq:Vratio}, \(V_s(z_2)\le K(64/\varepsilon)V_s(w)\), so that
+\begin{equation}\label{eq:Vz2}
+ m_s(I)\,V_s(z_2)\le\frac{K}{\varepsilon}\,\fA .
+\end{equation}
+A squarefree integer \(m'\le X\) with \(P^-(m')\ge w_-\) has at most
+\(4/\varepsilon\) prime factors. Since \(g_s(p)\le1/(p-1)\) for every
+prime \(p\), we have for such \(m'\)
+\begin{equation}\label{eq:gsrough}
+ g_s(m')\le\prod_{p\mid m'}\frac{1}{p-1}\le\frac{2}{m'},
+\end{equation}
+when \(x\) is so large that \((1+2/w_-)^{4/\varepsilon}\le2\). If \(m'\)
+has no prime factor up to \(z_2\), then
+\(\Theta_2^+(m/m')=\Theta_2^+(m)\) for all multiples \(m\) of \(m'\). So
+\eqref{eq:sieveupper} with \(d'=m'\) gives
+\begin{equation}\label{eq:Wprime}
+ M(W')\le4.9\,m_s(I)\,V_s(z_2)\sum_{m'\in\cU}\frac{2}{m'}
+ +O\bigl(X^{1-\varepsilon/4}z_2^4\log2x\bigr).
+\end{equation}
+Every \(m'\in\cU\) can be written as \(m'=d'q_jm''\), where
+\(d'=q_1\cdots q_{j-1}\) and \(m''\) are squarefree integers up to \(X\)
+with all prime factors at least \(w_-\), and where \(q_j\ge w_-\) is a
+prime in the interval
+\(|\log q_j-\beta_0\ell-\log d'|\le2\varepsilon_1\ell\). We drop the
+conditions which relate the sizes of the primes of \(d'\), \(q_j\) and
+\(m''\), which enlarges the sum. By \eqref{eq:mertens},
+\begin{align*}
+ \sum_{m'\in\cU}\frac{1}{m'}
+ &\le\Bigl(\sum_{\substack{d'\le X\text{ squarefree}\\P^-(d')\ge w_-}}
+ \frac{1}{d'}\Bigr)^{2}\ \sup_{A\ge1}
+ \sum_{\substack{A\le q\le A\eu^{4\varepsilon_1\ell}\\q\ge w_-}}\frac1q\\
+ &\le\Bigl(\frac{K\log X}{\log w_-}\Bigr)^{2}
+ \Bigl(\frac{4\varepsilon_1\ell}{\log w_-}+\frac{K}{\log w_-}\Bigr)
+ \le\frac{K}{\varepsilon^{2}}
+ \Bigl(\frac{\varepsilon_1}{\varepsilon}
+ +\frac{1}{\varepsilon\log x}\Bigr).
+\end{align*}
+With \eqref{eq:Vz2} and \eqref{eq:Wprime} this gives
+\(M(W')\le K(\varepsilon_1\varepsilon^{-4}+\varepsilon^{-4}/\log x)\fA
++O(X^{1-\varepsilon/8})\).
+
+For \(W_0\) the primes \(p\) lie in the interval
+\([X^{\alpha_0-2\varepsilon_1},X^{\alpha_0+2\varepsilon_1}]\), whose lower
+end is at least \(w_-\). So \(\sum_pg_s(p)\le
+K(\varepsilon_1/\varepsilon+1/(\varepsilon\log x))\), and by
+\eqref{eq:sieveupper} and \eqref{eq:Vz2}
+\[
+ M(W_0)\le K\Bigl(\frac{\varepsilon_1}{\varepsilon^{2}}
+ +\frac{1}{\varepsilon^{2}\log x}\Bigr)\fA+O\bigl(x^{3\varepsilon}\bigr).
+\]
+
+For \(W''\), the elements of \(\cT\) lie in an interval
+\([A,A\eu^{4\varepsilon_1\ell}]\) with
+\(A=X^{(1-\beta_0)/2-2\varepsilon_1}\ge X^{1/5}\ge w_-^5\). For
+\(B\ge w_-^5\) the number of integers in \((B,2B]\) without prime factors
+less than \(w_-\) is \(\ll B/\log w_-\). This follows from the fundamental
+lemma of Section~\ref{sec:prelim} for the set of the primes \(p<w_-\),
+with \(g(p)=1/p\) and \(u=4\), since the remainder is at most
+\(w_-^4\le B/w_-\). Covering the interval by intervals \((B,2B]\) we get
+\(\sum_{d\in\cT}1/d\le K(4\varepsilon_1\ell+1)/\log w_-\). With
+\eqref{eq:gsrough}, \eqref{eq:sieveupper} and \eqref{eq:Vz2},
+\[
+ M(W'')\le K\Bigl(\frac{\varepsilon_1}{\varepsilon^{2}}
+ +\frac{1}{\varepsilon^{2}\log x}\Bigr)\fA+O\bigl(X^{0.7}\bigr).
+\]
+The three bounds together give the first assertion.
+
+For \(W_{\mathrm{sq}}\) we use Lemma~\ref{lem:plainmass} and
+\(\sum_{p>z_0}g_s(p^2)\le4/z_0\). The number of moduli \(p^2\) is at most
+\(X^{1/4}\).
+
+For \(W_2\), the first term contributes at most
+\(\varepsilon_2(K/\varepsilon)\fA+O(z_2^4\log2x)\), by
+\eqref{eq:sieveupper} and \eqref{eq:Vz2}. In the second term
+\(\Theta^+_{(p)}(m/p)=\Theta^+_{(p)}(m)\) for the multiples \(m\) of
+\(p\). By Lemma~\ref{lem:sievemass} for the set of the primes \(q<p\),
+with \(d'=p\), and by \(V_s(p^-)\le K(\log w/\log p)V_s(w)\), which follows
+from \eqref{eq:Vratio}, the second term contributes at most
+\[
+ \varepsilon_2\,K\,\fA\sum_{z_0<p\le z_2}
+ \Bigl(\frac{\log p}{\ell}\Bigr)^2\frac2p\cdot\frac{\log w}{\log p}
+ +O\bigl(z_2^5\log2x\bigr)
+ \le K\,\varepsilon_2\,\varepsilon^{3}\,\fA+O\bigl(z_2^5\log2x\bigr).
+\]
+Here we used \eqref{eq:mertens} in the form
+\(\sum_{p\le z_2}\log p/p\ll\log z_2\), and
+\(\log w\log z_2/\ell^2\le\varepsilon^3/16\). Since
+\(z_2^5\log2x\le x^{\varepsilon^2/8}\) for large \(x\), the last assertion
+follows.
+\end{proof}
+
+\subsection{The decomposition}
+\begin{proposition}\label{prop:decomposition}
+Fix \(\varepsilon\), \(\varepsilon_1\), \(\varepsilon_2\) and \(\delta\)
+with \(0<\varepsilon\le1/100\), \(0<\varepsilon_1\le\varepsilon/8\),
+\(0<\varepsilon_2\le1\) and \(0<\delta\le\varepsilon^2/100\), and let
+\(u_0=\delta^{-1/4}\). There are a constant \(K_9\ge1\), which depends
+only on \(h\) and not on the four parameters, and a number
+\(x_0=x_0(h,\varepsilon,\varepsilon_1,\varepsilon_2,\delta)\) such that the
+following holds for all \(x\ge x_0\), all \(s\in\cS\) and all \(j<j_0\).
+Let \(I=I_{s,j}\), let \(c_P\), \(V_P\) and \(V_P^+\) be the objects of
+Proposition~\ref{prop:fP} for the polynomials of the point of \(\Gamma\)
+fixed for \((s,I)\), and put
+\[
+ V^+=V_P^++W_0+W'+W''+(C^*+1)\,W_{\mathrm{sq}}+W_2 .
+\]
+Then on \(I\)
+\begin{equation}\label{eq:decomposition}
+ f_s=c_P\,\tL+V_P+\Delta,\qquad
+ |\Delta|\le V^++(C^*+2)\,\ind_{\cZ\cup\cQ},
+\end{equation}
+and
+\begin{equation}\label{eq:massVplus}
+\begin{aligned}
+ M(V^+)\le K_9\Bigl[&C^*\varepsilon\Bigl(u_0^{-u_0/2}\delta^{-2}
+ +\delta(u_0+2)^3+\frac{1}{\delta\ell}\Bigr)
+ +\frac{\varepsilon_1}{\varepsilon^{4}}
+ +\frac{\varepsilon_2}{\varepsilon}
+ +\frac{1}{\varepsilon^{4}\log x}\Bigr]\fA\\
+ &+K_9\,C^*\,Xx^{-\delta}.
+\end{aligned}
+\end{equation}
+The function \(V^+\) is nonnegative and plain visible of level at most
+\(Xx^{-2\delta}\) with bound \((5C^*+5,1)\).
+\end{proposition}
+\begin{proof}
+The first relation of \eqref{eq:decomposition} defines \(\Delta\). Write
+\[
+ \Delta=(f_s-\tf)+(\tf-f_P\,\ind_{\cM})
+ +(f_P\,\ind_{\cM}-c_P\,\tL-V_P).
+\]
+By \eqref{eq:fPapprox} the third bracket is at most
+\(V_P^++C^*\ind_{\cZ}\) in modulus. Outside \(\cM\) the function \(f_s\)
+vanishes because \(z_0<w\), the function \(\tf\) vanishes by the remark
+which follows its definition, and \(f_P\ind_{\cM}\) vanishes trivially. On
+the
+squarefree \(m\in\cM\) we have
+\(|f_s-\tf|\le\ind_{\cY}\le W_0+W'+W''\) by
+Lemmas~\ref{lem:offlayers} and~\ref{lem:pointwise}(a), and
+\(|\tf-f_P|\le W_2\) by Lemma~\ref{lem:pointwise}(b). On the \(m\in\cM\)
+which are not squarefree we have \(\tf=0\), \(|f_s|\le1\) and
+\(|f_P|\le C_P\le C^*\) by Lemma~\ref{lem:fP}(b), and
+\(W_{\mathrm{sq}}\ge1\) or \(m\in\cQ\) by Lemma~\ref{lem:pointwise}(c).
+The sets \(\cZ\) and \(\cQ\) are disjoint. This proves
+\eqref{eq:decomposition}.
+
+The bound \eqref{eq:massVplus} follows from \eqref{eq:fPmass} and
+Lemma~\ref{lem:masses}. For the term with \(W_{\mathrm{sq}}\) note that
+\(\fA\ge m_s(I)/(K\log w)\) by \eqref{eq:fAasymp} and \eqref{eq:Sstar},
+so that \(m_s(I)/z_0\le\fA/\log x\) for large \(x\), and that
+\((C^*+1)/\log x\le C^*\varepsilon/(\delta\ell)\). The terms
+\(X^{1-\varepsilon/16}\), \(C^*X^{1/2}\) and \(x^{\varepsilon^2/8}\) are
+at most \(C^*Xx^{-\delta}\). The last assertion follows from the levels
+and bounds stated in Proposition~\ref{prop:fP} and before
+Lemma~\ref{lem:pointwise}, since \(2\delta\le\varepsilon/16\).
+\end{proof}
+
+The threshold \(x_0\) of Proposition~\ref{prop:decomposition} cannot be
+chosen independently of \(\delta\). The proof needs \(z_0=x^{\delta}\) to
+be large, it needs \(z_0^{u_0}=x^{\delta^{3/4}}\ge D_0\) and
+\(z_0^4\ge D_0\) for the sieve weights, and it needs \(x^{\delta}\) to
+exceed a multiple of \(\log x\log w\) for the term with
+\(W_{\mathrm{sq}}\). On the other hand the polynomials and the constant
+\(C^*\) do not depend on \(\delta\). In the proof of
+Theorem~\ref{thm:transfer} they are fixed before \(\delta\) is chosen, and
+\(x\) is taken large after \(\delta\).
+
+\section{Proof of the transfer theorem}\label{sec:transfer}
+
+\subsection{The reference function}
+The next lemma supplies the hypotheses \eqref{eq:U} and \eqref{eq:N} of
+the sandwich principle. The factor \(1+\varpi\) in \eqref{eq:U} comes from
+the upper bound of the linear sieve at the level \(X^{1-\varpi/8}\), which
+exceeds the expected number of primes by a factor close to \(2\).
+
+\begin{lemma}\label{lem:reference}
+Assume Hypothesis EH. Let \(0<\varepsilon\le1/100\) and
+\(0<\varpi\le1\). There is a number \(x_0=x_0(h,\varpi)\) such that the
+following holds for \(x\ge x_0\). Let \(s\le x^{\sqrt\varepsilon}\) be an
+even positive integer with \(\gcd(s,h)=1\), and let \(I=(X/2,X]\) with
+\(X\ge x^{1/2}\) and \(sX\le x\). Then the conditions \eqref{eq:U} and
+\eqref{eq:N} of Proposition~\ref{prop:sandwich} hold with this
+\(\varpi\), with \(N_2=KX^{1/2}\log x\) and with
+\begin{equation}\label{eq:RU}
+ R^U=R^U_{s,I}=\sum_{d<X^{1-\varpi/8}}\bigl(r(sd)+K\log2x\bigr)+2X^{1/2}.
+\end{equation}
+For every family of such pairs \((s,I)\) with at most \(\log x\)
+intervals \(I\) for each \(s\), and every \(A\ge0\),
+\begin{equation}\label{eq:RUsum}
+ \sum_{(s,I)}R^U_{s,I}\ll_{\varpi,A}\frac{x}{(\log x)^{A}} .
+\end{equation}
+Moreover
+\begin{equation}\label{eq:N1}
+ N_1=\Bigl(1+O\Bigl(\frac{1}{\log x}\Bigr)\Bigr)
+ \frac{\Sing_h^*(s)\,m_s(I)}{\ell},
+\end{equation}
+and if \(P^+(s)\le w\) and \(x\ge x_0(h,\varepsilon)\), then
+\(K^{-1}(\log w/\ell)\fA\le N_1\le K(\log w/\ell)\fA\).
+\end{lemma}
+\begin{proof}
+A prime \(p\in I\) satisfies \(p>X/2>\max(w,|h|,s)\), so \(p\nmid sh\) and
+\[
+ a^\circ(sp)=\Sing_h(s)\,\frac{p-1}{p-2}\cdot\frac{1}{\log(sp+h)} .
+\]
+By the prime number theorem \eqref{eq:pnt},
+\[
+ \sum_{p\in I}\frac{\log p}{\ell}\,a^\circ(sp)
+ =\Bigl(1+O\Bigl(\frac{1}{\log x}\Bigr)\Bigr)
+ \frac{\Sing_h(s)\,X/2}{\ell\,\log(sX)},
+ \qquad
+ m_s(I)=\Bigl(1+O\Bigl(\frac{1}{\log x}\Bigr)\Bigr)
+ \frac{s}{\varphi(s)}\cdot\frac{X/2}{\log(sX)} .
+\]
+There are at most \(2X^{1/2}\) prime powers \(p^k\in I\) with \(k\ge2\),
+and \(a^\circ(n)\le K\log\log x\) for \(n\le x\). This gives
+\eqref{eq:N1}. It also gives \eqref{eq:N} with \(N_2=KX^{1/2}\log x\),
+since \(\lambda(p)=-1\), so that the primes do not contribute to
+\(M(\lambda\tL)+N_1\). The last assertion of the lemma follows from
+\eqref{eq:N1}, \eqref{eq:fAasymp} and \eqref{eq:Sstar}, when \(x\) is so
+large that \(w\ge\max(|h|,3)\) and the factor \(1+O(1/\log w)\) of
+\eqref{eq:fAasymp} lies between \(1/2\) and \(2\).
+
+We turn to \eqref{eq:U}. Since \(a\ge0\), the sum on the left of
+\eqref{eq:U} is at least \(-N_1\). For the upper bound let \(\cA\) be the
+list of the \(m\in I\) for which \(sm+h\) is prime. For squarefree \(d\)
+composed of primes which do not divide \(h\), the number of elements of
+\(\cA\) divisible by \(d\) is \(\sum_{m\in I,\,d\mid m}a(sm)\), and by
+Lemma~\ref{lem:intervals} and the definition of \(r\) it equals
+\[
+ g_s(d)\,m_s(I)+R_d,\qquad|R_d|\le r(sd)+K\log2x .
+\]
+We apply \eqref{eq:iwupper} to \(\cA\) with the set of the primes which
+do not divide \(h\), with \(X_0=m_s(I)\) and the density \(g_s\). On these
+primes \(0<g_s(p)<1\), and \eqref{eq:iw13} holds with an absolute
+constant, as was noted after \eqref{eq:gsaxiom}. We take
+\[
+ y=X^{1-\varpi/8},\qquad z=y^{1/2}.
+\]
+Every prime \(p\in I\) exceeds \(z\). So the number of primes \(p\in I\)
+with \(sp+h\) prime is at most \(S^{<}(\cA,z)\), and since
+\(g_s(p)=0\) for \(p\mid h\),
+\[
+ S^{<}(\cA,z)<m_s(I)\,V_s(z^-)
+ \bigl\{F_1(2)+\eu^{\sqrt K}Q(2)(\log y)^{-1/3}\bigr\}
+ +\sum_{d<y}|R_d| .
+\]
+Here \(F_1(2)=\eu^{\gamma}\), and
+\(V_s(z^-)=\eu^{-\gamma}\Sing_h^*(s)(1+O(1/\log z))/\log z\) by
+\eqref{eq:Vs}, which applies because \(z>\max(s,|h|,3)\). With
+\(\log z=(1-\varpi/8)\ell/2\), with \eqref{eq:N1}, and with the bound for
+the number of prime powers in \(I\), we get
+\[
+ \sum_{m\in I}a(sm)\,\tL(m)
+ \le2X^{1/2}+\Bigl(\frac{2}{1-\varpi/8}+o(1)\Bigr)N_1+\sum_{d<y}|R_d|
+ \le\Bigl(2+\frac\varpi2\Bigr)N_1+R^U
+\]
+for \(x\ge x_0(h,\varpi)\), where the term \(o(1)\) tends to zero as
+\(x\to\infty\) uniformly in \(s\) and \(I\). Subtracting \(N_1\) gives
+\eqref{eq:U}.
+
+It remains to prove \eqref{eq:RUsum}. The moduli \(sd\) in \eqref{eq:RU}
+satisfy \(sd<sX^{1-\varpi/8}\le xX^{-\varpi/8}\le x^{1-\varpi/16}\). So
+the sum of the terms \(r(sd)\) over the family is
+\(\ll_{\varpi,A}x/(\log x)^A\) by \eqref{eq:Remsum}, applied to the plain
+visible functions with all coefficients equal to \(1\). The remaining
+terms of \(R^U_{s,I}\) are \(\ll(x/s)^{1-\varpi/8}\log2x\), and
+\[
+ \sum_{s\le x^{\sqrt\varepsilon}}\log x\cdot
+ \Bigl(\frac xs\Bigr)^{1-\varpi/8}\log2x
+ \ll x^{1-\varpi/8+\sqrt\varepsilon\,\varpi/8}\log^3x
+ \ll_{\varpi}x^{1-\varpi/16} .
+\]
+\end{proof}
+
+\subsection{Visible functions and the Liouville function in the model}
+\begin{lemma}\label{lem:lambdaAP}
+There is an absolute constant \(c>0\) such that for every even positive
+integer \(k\) with \(\gcd(k,h)=1\), every interval \((M_1,M_2]\) with
+\(M_1\ge0\) and \(M_2\ge2\), and every monotone function \(\psi\) from
+\((M_1,M_2]\) to \([0,1]\),
+\[
+ \Bigl|\sum_{M_1<m\le M_2}\lambda(m)\,\Sing_h(km)\,\psi(m)\Bigr|
+ \le K\,\Sing_h(k)\,M_2\exp\bigl(-c\sqrt{\log M_2}\,\bigr).
+\]
+The same bound holds with a product of two monotone functions with values
+in \([0,1]\) in place of \(\psi\).
+\end{lemma}
+\begin{proof}
+For such \(k\) we have \(\Sing_h(km)=\Sing_h(k)\,\varkappa_k(m)\), where
+\[
+ \varkappa_k(m)=\ind[\gcd(m,h)=1]
+ \prod_{p\mid m,\ p\nmid2kh}\frac{p-1}{p-2}.
+\]
+Further \(\varkappa_k=1*\varrho_k\), where \(\varrho_k\) is the
+multiplicative function supported on the squarefree integers with
+\(\varrho_k(p)=-1\) for \(p\mid h\), \(\varrho_k(p)=1/(p-2)\) for
+\(p\nmid2kh\), and \(\varrho_k(p)=0\) for the other primes. Since
+\(\lambda\) is completely multiplicative, for \(M\ge1\)
+\[
+ \sum_{m\le M}\lambda(m)\,\varkappa_k(m)
+ =\sum_{f\ge1}\varrho_k(f)\,\lambda(f)\sum_{m'\le M/f}\lambda(m').
+\]
+By \eqref{eq:pnt} the inner sum is
+\(\ll(M/f)\exp(-c\sqrt{\log(2M/f)})\) for \(f\le M^{1/2}\), and it is at
+most \(M/f\) in modulus for all \(f\). The Euler product of
+\(\sum_f|\varrho_k(f)|f^{-1/2}\) is bounded in terms of \(h\), uniformly in
+\(k\). So \(\sum_f|\varrho_k(f)|/f\le K\) and
+\(\sum_{f>M^{1/2}}|\varrho_k(f)|/f\le KM^{-1/4}\). Hence
+\[
+ \Bigl|\sum_{m\le M}\lambda(m)\,\varkappa_k(m)\Bigr|
+ \le K\,M\exp\bigl(-c\sqrt{\log2M}\,\bigr)\qquad(M\ge1),
+\]
+with a smaller constant \(c\), uniformly in \(k\). The assertions for
+intervals and for monotone weights follow from Lemma~\ref{lem:abel},
+because the right side of the last display is, up to a constant factor,
+an increasing function of \(M\).
+\end{proof}
+
+\begin{lemma}\label{lem:orth}
+Let \(\varepsilon\), \(\delta\), \(s\) and \(I\) be as in
+Subsection~\ref{sub:parameters}, let \(x\ge x_0(\delta)\), and let \(V_P\)
+and \(C_P'\) be the function and the constant of
+Proposition~\ref{prop:fP} for a family of polynomials. Then
+\[
+ \bigl|M(\lambda V_P)\bigr|
+ \le K\,C_P'\,X\,(\log x)^{3}\exp\bigl(-c\sqrt{\delta\log x}\,\bigr).
+\]
+\end{lemma}
+\begin{proof}
+The function \(V_P\) is a combination, with coefficients whose moduli
+have sum at most \(C_P'\), of functions \(V\) of Lemma~\ref{lem:rough}. For
+such a function, with the notation of the proof of
+Lemma~\ref{lem:rough}(b),
+\[
+ M(\lambda V)=\sum_{e}\ \sum_{d\in\cM,\ d\le X/Y}\xi^+(e)\,
+ \frac{\mu_{\bk}(d)}{\ell^{\,J-k_r}}
+ \sum_{m\in I,\ de\mid m}a^\circ(sm)\,\lambda(m)\,\psi_d(m).
+\]
+In the inner sum write \(m=dem'\). Then
+\(\lambda(m)=\lambda(de)\lambda(m')\), and \(a^\circ(sm)\) is the quotient
+of \(\Sing_h(sdem')\) by \(\log(sdem'+h)\). The terms with
+\(\psi_d(m)\ne0\) have \(m\ge dY\), that is,
+\(m'\ge Y/e\ge x^{2\delta}\). On the interval of these \(m'\) the weight
+\(\psi_d(dem')/\log(sdem'+h)\) is the product of a nondecreasing and a
+nonincreasing function with values in \([0,1]\). If \(\gcd(sde,h)>1\) the
+inner sum vanishes. Otherwise Lemma~\ref{lem:lambdaAP}, with the even
+integer \(sde\) in place of \(k\), bounds the inner sum by
+\[
+ K\,\Sing_h(sde)\,\frac{X}{de}\exp\bigl(-c\sqrt{2\delta\log x}\,\bigr).
+\]
+Finally \(|\xi^+(e)|\le1\), \(|\mu_{\bk}(d)|\le\ell^{\,J-k_r}\),
+\(\Sing_h(n)\le K\log\log x\) for \(n\le x\), and
+\(\sum_{d\le X}\sum_{e\le x}1/(de)\ll(\log x)^2\).
+\end{proof}
+
+\subsection{The sum of the normalisations}
+\begin{lemma}\label{lem:ambient}
+For \(0<\varepsilon\le1/100\) and \(x\ge x_0(h,\varepsilon)\),
+\[
+ \sum_{s\in\cS}\ \sum_{j<j_0}\fA_{s,j}
+ \le K\,\frac{x}{\varepsilon\,(\log x)^2}.
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:fAasymp} and \eqref{eq:Sstar},
+\[
+ \fA_{s,j}\le K\,\frac{m_s(I_{s,j})}{\log w}
+ \le K\,\frac{x_j}{\varphi(s)\,\log x\,\log w}.
+\]
+For \(s\in\cS\) the inequalities \(\sigma(s)+1\ge w\) and
+\(\sigma(s)\le s^2\) give \(s>w^{0.49}\) when \(x\) is large, and
+\(1/\varphi(s)\ll\sigma(s)/s^2\). By \eqref{eq:PWtail} with \(\alpha=1\),
+\(y=w\) and \(y_0=w^{0.49}\),
+\[
+ \sum_{\substack{s\in\B,\ P^+(s)\le w\\s>w^{0.49}}}
+ \frac{1}{s}\cdot\frac{\sigma(s)}{s}
+ \ll\int_{0.49}^{\infty}\eu^{-v/3}\,\frac{\dd v}{v}\ll1 .
+\]
+Since \(\sum_jx_j\le2x\) and \(\log w=\varepsilon\log x\), the lemma
+follows.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:transfer}}
+Let \(h\), \(\varepsilon\) and \(\varpi\) be given, with
+\(0<\varepsilon\le1/100\) and \(0<\varpi\le1\). We choose the remaining
+parameters in the following order.
+
+\emph{First}, with the constant \(K_9\ge1\) of
+Proposition~\ref{prop:decomposition}, which depends only on \(h\), put
+\[
+ \varepsilon_1=\min\Bigl(\frac{\varepsilon}{8},\,
+ \frac{\varpi\,\varepsilon^{4}}{100K_9}\Bigr),\qquad
+ \varepsilon_2=\frac{\varpi\,\varepsilon}{100K_9}.
+\]
+This fixes the set \(\Gamma\), the polynomials attached to its points, and
+the constant \(C^*\) of \eqref{eq:Cstar}. They depend only on \(h\),
+\(\varepsilon\) and \(\varpi\).
+
+\emph{Second}, choose \(\delta\) with \(0<\delta\le\varepsilon^2/100\) so
+small that, with \(u_0=\delta^{-1/4}\),
+\[
+ K_9\,C^*\,\varepsilon\bigl(u_0^{-u_0/2}\delta^{-2}+\delta(u_0+2)^3\bigr)
+ \le\frac{\varpi}{100}.
+\]
+This is possible, because both terms in the bracket tend to zero with
+\(\delta\). The number \(\delta\) depends only on \(h\), \(\varepsilon\)
+and \(\varpi\).
+
+\emph{Third}, let \(x\ge x_0\), where \(x_0=x_0(h,\varepsilon,\varpi)\) is
+so large that Proposition~\ref{prop:decomposition} applies, that
+Lemma~\ref{lem:reference} applies with \(\varpi/4\) in place of
+\(\varpi\), that Lemmas~\ref{lem:orth} and~\ref{lem:ambient} apply, and
+that for all \(s\in\cS\) and \(j<j_0\)
+\[
+ K_9\Bigl[\frac{C^*\varepsilon}{\delta\ell}
+ +\frac{1}{\varepsilon^{4}\log x}\Bigr]\fA_{s,j}+K_9\,C^*\,Xx^{-\delta}
+ \le\frac{\varpi}{100}\,\fA_{s,j},\qquad
+ a^\circ(n)\le1\quad(n>x^{1/2}).
+\]
+The first condition can be met because
+\(\fA_{s,j}\ge X/(K\log x\log w)\), by \eqref{eq:fAasymp} and
+\eqref{eq:Sstar}. Further conditions on \(x_0\) will be imposed at the end
+of the proof. With these choices \eqref{eq:massVplus} gives
+\begin{equation}\label{eq:Vplussmall}
+ M(V^+)\le\frac{4\varpi}{100}\,\fA_{s,j}\le\frac{\varpi}{16}\,\fA_{s,j}
+ \qquad(s\in\cS,\ j<j_0).
+\end{equation}
+
+Fix \(s\in\cS\) and \(j<j_0\), and write \(I=I_{s,j}\). By
+Proposition~\ref{prop:decomposition},
+\(f_s=c_P\tL+V_P+\Delta\) with
+\(|\Delta|\le V^++(C^*+2)\ind_{\cZ\cup\cQ}\). We truncate \(\Delta\). Put
+\[
+ \Delta'=\max\bigl(-V^+,\min(V^+,\Delta)\bigr),\qquad
+ \Delta''=\Delta-\Delta' .
+\]
+Then \(|\Delta'|\le V^+\) on \(I\) and
+\(|\Delta''|\le(C^*+2)\ind_{\cZ\cup\cQ}\). Note that \(\Delta\) itself
+need not be bounded on \(\cQ\), because \(V_P\) is not. Let
+\[
+ f'=f_s-\Delta''=c_P\,\tL+V_P+\Delta' .
+\]
+We apply Proposition~\ref{prop:sandwich} to \(f'\), with \(V=V_P\), with
+the function \(V^+\) of Proposition~\ref{prop:decomposition}, and with
+\(\varpi/4\) in place of \(\varpi\), where \(N_2\) and \(R^U=R^U_{s,I}\)
+are the quantities of Lemma~\ref{lem:reference} for \(\varpi/4\). Since
+\(|c_P|\le C^*\), this gives
+\begin{align*}
+ \Bigl|\sum_{m\in I}(a-a^\circ)(sm)f'(m)\Bigr|
+ \le{}&\Bigl(1+\frac\varpi4\Bigr)\bigl|M(\lambda f')\bigr|
+ +\Bigl(3+\frac\varpi4\Bigr)M(V^+)
+ +2\bigl(|M(\lambda V_P)|+C^*N_2\bigr)\\
+ &+C^*R^U+\Rem_s(V_P)+\Rem_s(V^+).
+\end{align*}
+Since \(0\le a\le1\) and \(0\le a^\circ\le1\) on the integers \(sm\) with
+\(m\in I\), and since \(\cZ\cup\cQ\) has \(\ll z_0+X^{3/4}\) elements,
+\[
+ \Bigl|\sum_{m\in I}(a-a^\circ)(sm)\Delta''(m)\Bigr|
+ +2\,\bigl|M(\lambda\Delta'')\bigr|\le K\,C^*\bigl(z_0+X^{3/4}\bigr).
+\]
+Now \(M(\lambda f_s)=\cD_{s,j}\) by \eqref{eq:PF}. Hence
+\begin{equation}\label{eq:shellbound}
+ \Bigl|\sum_{m\in I}(a-a^\circ)(sm)f_s(m)\Bigr|
+ \le\Bigl(1+\frac\varpi4\Bigr)\bigl|\cD_{s,j}\bigr|+4M(V^+)+R_{s,j},
+\end{equation}
+where
+\[
+ R_{s,j}=2\bigl(|M(\lambda V_P)|+C^*N_2\bigr)+C^*R^U_{s,I}
+ +\Rem_s(V_P)+\Rem_s(V^+)+K\,C^*\bigl(z_0+X^{3/4}\bigr).
+\]
+By \eqref{eq:Vplussmall}, \(4M(V^+)\le\varpi\,\fA_{s,j}\). So
+\eqref{eq:shellbound} implies \eqref{eq:transfer}.
+
+It remains to bound the sum of the \(R_{s,j}\). The functions \(V_P\) and
+\(V^+\) are visible of levels at most \(Xx^{-2\delta}\), with bounds
+\((C^*,0)\) and \((5C^*+5,1)\). So the moduli \(sd\) in \(\Rem_s(V_P)\)
+and \(\Rem_s(V^+)\) are at most \(sXx^{-2\delta}\le x^{1-2\delta}\). For
+each \(s\) there are at most \(j_0\le\log x\) values of \(j\). By
+\eqref{eq:Remsum} with \(\vartheta=1-2\delta\),
+\[
+ \sum_{s\in\cS}\ \sum_{j<j_0}\bigl(\Rem_s(V_P)+\Rem_s(V^+)\bigr)
+ \ll_{\delta,A}C^*\,\frac{x}{(\log x)^{A}}
+\]
+for every \(A\). By \eqref{eq:RUsum} the sum of the terms \(C^*R^U_{s,I}\)
+is \(\ll_{\varpi,A}C^*x/(\log x)^A\). By Lemma~\ref{lem:orth}, by
+\(C_P'\le C^*\) and by
+\[
+ \sum_{s\in\cS}\ \sum_{j<j_0}X_{s,j}
+ \le2x\sum_{s\le x}\frac1s\ll x\log x,
+\]
+the terms \(2|M(\lambda V_P)|\) contribute
+\(\ll C^*x(\log x)^{4}\exp(-c\sqrt{\delta\log x})\). Finally the number of
+pairs \((s,j)\) is at most \(x^{\sqrt\varepsilon}\log x\), so
+\[
+ \sum_{s\in\cS}\ \sum_{j<j_0}
+ \bigl(C^*N_2+C^*z_0+C^*X^{3/4}\bigr)
+ \ll C^*\,x^{3/4+\sqrt\varepsilon}\log^2x .
+\]
+All these bounds are \(o(x/(\log x)^3)\) as \(x\to\infty\), for fixed
+\(h\), \(\varepsilon\) and \(\varpi\). We enlarge \(x_0\) so that their sum
+is at most \(x/(\log x)^3\) for \(x\ge x_0\). This proves the first part of
+the theorem. The inequality \eqref{eq:transfersum} follows by summing
+\eqref{eq:transfer} over \(s\in\cS\) and \(j<j_0\) and using
+Lemma~\ref{lem:ambient}. \qed
+
+\section{The parity functional, the exceptional set, and the proof of
+Theorem~\ref{thm:main}}\label{sec:main}
+In this section \(0<\varepsilon\le1/100\) and \(w=x^{\varepsilon}\). No
+hypothesis on primes in arithmetic progressions is used before the proof
+of Theorem~\ref{thm:main}.
+
+\subsection{The parity functional}
+\begin{lemma}\label{lem:weightedD}
+For all real numbers \(2\le w\le y\),
+\[
+ \sum_{\substack{s\in\B,\ s\le y\\P^+(s)\le w}}\Sing_h(s)\,
+ \bigl|D_{s,w}(y/s)\bigr|
+ \le K\,\frac{y}{\log y}\Bigl(\frac{\log w}{\log y}\Bigr)^{\kappa/2}.
+\]
+\end{lemma}
+\begin{proof}
+By the Cauchy--Schwarz inequality and \(|D_{s,w}|\le N_{s,w}\), the left
+side is at most
+\[
+ \Bigl(\sum_s\Sing_h(s)^2\,N_{s,w}(y/s)\Bigr)^{1/2}
+ \Bigl(\sum_s\bigl|D_{s,w}(y/s)\bigr|\Bigr)^{1/2},
+\]
+where both sums are over the practical \(s\le y\) with \(P^+(s)\le w\).
+By \eqref{eq:Sstar} we have
+\(\Sing_h(s)^2\le K(\sigma(s)/s)^6\le K(\sigma(n)/n)^6\) for every
+multiple \(n\) of \(s\). The products \(st\) with \(s\) as in the sum and
+\(t\in\cC_w(s)\), \(t\le y/s\), are distinct practical numbers up to
+\(y\), by Lemma~\ref{lem:base}. So the first sum is at most
+\(K\sum_{n\le y,\,n\in\B}(\sigma(n)/n)^6\ll y/\log y\), by
+\eqref{eq:PWall}. The second sum is bounded by
+Theorem~\ref{thm:summed}.
+\end{proof}
+
+\begin{proposition}\label{prop:parity}
+For \(0<\varepsilon\le1/100\) and \(x\ge x_0(h,\varepsilon)\),
+\[
+ \cD(x,\varepsilon)\le K\,\varepsilon^{\kappa/2}\,\frac{x}{(\log x)^2}.
+\]
+\end{proposition}
+\begin{proof}
+Let \(s\in\cS\) and \(j<j_0\), and write \(I=I_{s,j}=(X/2,X]\). For
+\(m\in I\) we have \(f_s(m)=1\) if and only if \(m\in\cC_w(s)\), by
+Lemma~\ref{lem:base}. Let \(m\in I\cap\cC_w(s)\). Then
+\(\gcd(m,h)=1\), because \(w>|h|\), and
+\[
+ a^\circ(sm)=\frac{\Sing_h(s)}{\log(sm+h)}
+ \prod_{p\mid m}\frac{p-1}{p-2}.
+\]
+The integer \(m\) has at most \(1/\varepsilon\) prime factors, all greater
+than \(w\), so the product lies between \(1\) and
+\(1+4/(\varepsilon w)\). Also \(sm\in J_j\), so
+\(1/\log(sm+h)=(1+O(1/\log x))/\log x_j\). Hence, for
+\(x\ge x_0(\varepsilon)\),
+\[
+ \cD_{s,j}=\frac{\Sing_h(s)}{\log x_j}
+ \bigl(D_{s,w}(X)-D_{s,w}(X/2)\bigr)
+ +O\Bigl(\frac{\Sing_h(s)\,\#(I\cap\cC_w(s))}{(\log x)^2}\Bigr).
+\]
+We sum over \(s\) and \(j\). For the \(O\)-terms we use
+\(\Sing_h(s)\le K(\sigma(s)/s)^3\le K(\sigma(sm)/(sm))^3\) and the fact
+that the integers \(sm\) are distinct practical numbers up to \(x\). By
+\eqref{eq:PWall} their total is
+\[
+ \ll\frac{1}{(\log x)^2}\sum_{n\le x,\ n\in\B}
+ \Bigl(\frac{\sigma(n)}{n}\Bigr)^3\ll\frac{x}{(\log x)^3}.
+\]
+For the main terms note that \(X=x_j/s\) and \(X/2=x_{j+1}/s\), and that
+\(s\le x^{\sqrt\varepsilon}\le x_{j+1}\) and \(w\le x_{j+1}\). So
+Lemma~\ref{lem:weightedD}, applied with \(y=x_j\) and with \(y=x_{j+1}\),
+gives
+\[
+ \sum_{s\in\cS}\frac{\Sing_h(s)}{\log x_j}
+ \bigl|D_{s,w}(X)-D_{s,w}(X/2)\bigr|
+ \le\frac{K}{\log x_j}\sum_{i\in\{j,\,j+1\}}\frac{x_i}{\log x_i}
+ \Bigl(\frac{\log w}{\log x_i}\Bigr)^{\kappa/2}
+ \le K\,\varepsilon^{\kappa/2}\,\frac{x_j}{(\log x)^2}.
+\]
+Here we used \(\log x_{j+1}\ge(1-\sqrt\varepsilon)\log x\). Since
+\(\sum_jx_j\le2x\), the proposition follows.
+\end{proof}
+
+\begin{remark}\label{rem:weighted}
+Only the bound of Theorem~\ref{thm:summed} at the two ends of each dyadic
+shell is used here, through the Cauchy--Schwarz inequality, and this is
+why the exponent is \(\kappa/2\). If one repeats the proof of
+Theorem~\ref{thm:summed} with the weight \((\sigma(s)/s)^3\) attached to
+\(s\), using \eqref{eq:PWsmooth} with \(\alpha=3\) in the partial
+summations, one obtains the bound of Lemma~\ref{lem:weightedD} with the
+exponent \(\kappa\) in place of \(\kappa/2\), and then
+Proposition~\ref{prop:parity} with \(\varepsilon^{\kappa}\). We do not
+need this and omit the details.
+\end{remark}
+
+\subsection{The exceptional set}
+Let \(\cX=\cX(x,\varepsilon)\) be the set of the practical numbers
+\(n\le x\) which are not of the form \(n=sm\) with \(s\in\cS\),
+\(m\in I_{s,j}\) for some \(j<j_0\), and \(P^-(m)>w\).
+
+\begin{proposition}\label{prop:exceptional}
+For \(0<\varepsilon\le1/100\) and \(x\ge x_0(h,\varepsilon)\),
+\[
+ \sum_{n\in\cX}\bigl(a(n)+a^\circ(n)\bigr)
+ \le K\Bigl(\eu^{-1/(21\varepsilon)}
+ +\varepsilon^{-3/2}\,\eu^{-1/(12\sqrt\varepsilon)}\Bigr)
+ \frac{x}{(\log x)^2}+K\,\frac{x}{(\log x)^3}.
+\]
+\end{proposition}
+
+The proof occupies the rest of this subsection. It follows the proof of
+the upper bound in \cite[Theorem 1]{PW}, with one more constraint on the
+integers which are counted. For a positive integer \(n\) we write
+\(n_w\) for its \(w\)-smooth part.
+
+\emph{Reduction.} We claim that
+\begin{equation}\label{eq:Xsets}
+ \cX\subset\{n\le2x^{1-\sqrt\varepsilon}\}\cup\{n:\ \gcd(n,h)>1\}\cup\cX_1,
+ \qquad\cX_1=\{n\in\B:\ n\le x,\ n_w>x^{\sqrt\varepsilon}\}.
+\end{equation}
+Let \(n\in\cX\) with \(n>2x^{1-\sqrt\varepsilon}\) and \(\gcd(n,h)=1\).
+Then \(n>x_{j_0}\), so \(n\in J_j\) for some \(j<j_0\). The integer
+\(n_w\) is practical, by Lemma~\ref{lem:base}. If \(n=n_w\), then
+\(n_w>x^{\sqrt\varepsilon}\). If \(n>n_w\), then \(m=n/n_w\) is an element
+of \(\cC_w(n_w)\) other than \(1\), so \(\sigma(n_w)+1\ge w\) by
+Lemma~\ref{lem:base}, and \(m\in I_{n_w,j}\). Since \(n\in\cX\), the
+integer \(n_w\) is not in \(\cS\), and the only condition of
+\eqref{eq:bases} which can fail is \(n_w\le x^{\sqrt\varepsilon}\). This
+proves \eqref{eq:Xsets}.
+
+The integers \(n\le2x^{1-\sqrt\varepsilon}\) contribute
+\(O(x^{1-\sqrt\varepsilon})\) to the sum of the proposition. If
+\(\gcd(n,h)>1\), then \(a^\circ(n)=0\), and \(a(n)=1\) only if \(n+h\) is
+a prime which divides \(h\). So these \(n\) contribute \(O(1)\). It
+remains to bound the sums of \(a\) and of \(a^\circ\) over \(\cX_1\).
+
+\emph{The sequence \(a\) on \(\cX_1\).} The \(n\le x/(\log x)^3\)
+contribute at most \(x/(\log x)^3\). Let \(n\in\cX_1\) with
+\(n>x/(\log x)^3\), and write \(n=mq\) with \(q=P^+(n)\). Then
+\(m\in\B\) and \(P^+(m)\le q\le\theta(m)\), by \eqref{eq:criterion}. So
+\(n\le m\theta(m)\), which gives \(m>x^{1/3}\) by \eqref{eq:sigma}, and
+\(m_w\ge n_w/w>x^{\sqrt\varepsilon/2}\). Given \(m\), the prime \(q\)
+satisfies \(q\le x/m\), and \(mq+h\) is prime if \(a(n)=1\). By
+\eqref{eq:PWpairs} the number of such \(q\) is at most
+\[
+ K\,\frac{m|h|}{\varphi(m|h|)}\cdot\frac{x/m}{\log^2(x/m)}
+ \le K\,\frac{\sigma(m)}{m}\cdot\frac{x}{m\,\log^2P^+(m)},
+\]
+because \(x/m\ge q\ge P^+(m)\). Now write \(m=kp\) with \(p=P^+(m)\). As
+before \(k\in\B\) and \(P^+(k)\le p\le\theta(k)\), hence \(k>x^{1/7}\) and
+\(k_w\ge m_w/w>x^{\sqrt\varepsilon/4}\), and
+\(\sigma(m)/m\le2\sigma(k)/k\). The \(m\) with \(p=2\) are powers of
+\(2\), and since \(m>x^{1/3}\) they contribute \(O(x^{2/3})\). So
+\begin{equation}\label{eq:Xa}
+ \sum_{n\in\cX_1}a(n)\le K\,x\sum_{p\ge3}\frac{\Sigma(p)}{p\,\log^2p}
+ +O\Bigl(\frac{x}{(\log x)^3}\Bigr),\qquad
+ \Sigma(p)=\sum_{\substack{k\in\B,\ P^+(k)\le p\\k>x^{1/7},\
+ k_w>x^{\sqrt\varepsilon/4}}}\frac1k\cdot\frac{\sigma(k)}{k}.
+\end{equation}
+
+Let \(p\le w\). We drop the condition on \(k_w\) and apply
+\eqref{eq:PWtail} with \(\alpha=1\), \(y=p\) and \(y_0=x^{1/7}\). This
+gives
+\[
+ \Sigma(p)\ll\frac{\log p}{\log x}\exp\Bigl(-\frac{\log x}{21\log p}\Bigr).
+\]
+To sum over \(p\) we group the primes \(3\le p\le w\) according to the
+integer \(i\ge1\) with \(i<\log p\le i+1\). By \eqref{eq:mertens} the sum
+of \(1/(p\log p)\) over the primes of one group is \(\ll1/i^2\). The
+factor \(\exp(-\log x/(21\log p))\) increases with \(p\). So the
+contribution of each group is majorised by a constant times the integral
+of \(\exp(-\log x/(21t))\,t^{-2}\) over \(i+1\le t\le i+2\), and
+\[
+ \sum_{3\le p\le w}\frac{1}{p\log p}
+ \exp\Bigl(-\frac{\log x}{21\log p}\Bigr)
+ \ll\int_0^{\log w+2}\exp\Bigl(-\frac{\log x}{21t}\Bigr)\frac{\dd t}{t^2}
+ =\frac{21}{\log x}\exp\Bigl(-\frac{\log x}{21(\log w+2)}\Bigr).
+\]
+If \(\log x\ge\varepsilon^{-2}\), the last exponential is at most
+\(\eu\cdot\eu^{-1/(21\varepsilon)}\). So the primes \(p\le w\) contribute
+\(\ll\eu^{-1/(21\varepsilon)}\,x/(\log x)^2\) to \eqref{eq:Xa}.
+
+Let \(p>w\). We write \(k=k_wk'\), where \(k_w\) is practical with
+\(P^+(k_w)\le w\) and \(k_w>x^{\sqrt\varepsilon/4}\), and \(k'\) is
+composed of primes in \((w,p]\). Since \(\sigma(k)/k\) is multiplicative,
+\[
+ \Sigma(p)\le\Bigl(\sum_{k_w}\frac{1}{k_w}\cdot\frac{\sigma(k_w)}{k_w}\Bigr)
+ \prod_{w<q\le p}\Bigl(1+\frac1q+\frac{K}{q^2}\Bigr)
+ \ll\sqrt\varepsilon\,\eu^{-1/(12\sqrt\varepsilon)}\cdot\frac{\log p}{\log w},
+\]
+by \eqref{eq:PWtail} with \(\alpha=1\), \(y=w\) and
+\(y_0=x^{\sqrt\varepsilon/4}\) for the first factor, and by
+\eqref{eq:mertens} for the second. Since
+\(\sum_{p>w}1/(p\log p)\ll1/\log w\), the primes \(p>w\) contribute
+\[
+ \ll x\,\sqrt\varepsilon\,\eu^{-1/(12\sqrt\varepsilon)}\,\frac{1}{\log^2w}
+ =\varepsilon^{-3/2}\,\eu^{-1/(12\sqrt\varepsilon)}\,\frac{x}{(\log x)^2}
+\]
+to \eqref{eq:Xa}.
+
+\emph{The model \(a^\circ\) on \(\cX_1\).} The \(n\le x^{1/2}\) contribute
+\(O(x^{1/2})\). For \(n>x^{1/2}\) we have
+\(a^\circ(n)\le K(\sigma(n)/n)^3/\log x\), by \eqref{eq:Sstar}. Write
+\(n=sm\) with \(s=n_w>x^{\sqrt\varepsilon}\) and \(P^-(m)>w\). Then \(s\)
+is practical, and \((\sigma(n)/n)^3\le2(\sigma(s)/s)^3\) for
+\(x\ge x_0(\varepsilon)\), since \(m\) has at most \(1/\varepsilon\) prime
+factors, all greater than \(w\). The number of integers \(m\le x/s\) with
+\(P^-(m)>w\) is at most \(K(x/s)/\log w+1\). Indeed, if \(x/s<w\), only
+\(m=1\) occurs. If \(T=x/s\ge w\), we apply the fundamental lemma of
+Section~\ref{sec:prelim} to the integers up to \(T\), with the set of the
+primes below \(z=\min(w,T^{1/5})\), with \(g(p)=1/p\) and \(u=4\). The
+remainder is at most \(z^4\le T^{4/5}\), and \(\log z\ge\tfrac15\log w\).
+Hence
+\[
+ \sum_{n\in\cX_1}a^\circ(n)\ll x^{1/2}+\frac{1}{\log x}
+ \Bigl(\frac{x}{\log w}
+ \sum_{\substack{s\in\B,\ P^+(s)\le w\\s>x^{\sqrt\varepsilon}}}
+ \frac1s\Bigl(\frac{\sigma(s)}{s}\Bigr)^3
+ +\sum_{\substack{s\in\B,\ P^+(s)\le w\\s\le x}}
+ \Bigl(\frac{\sigma(s)}{s}\Bigr)^3\Bigr).
+\]
+By \eqref{eq:PWtail} with \(\alpha=3\), \(y=w\) and
+\(y_0=x^{\sqrt\varepsilon}\), the first sum over \(s\) is
+\(\ll\sqrt\varepsilon\,\eu^{-1/(3\sqrt\varepsilon)}\). By
+\eqref{eq:PWsmooth} with \(\alpha=3\), the second is
+\(\ll(x/\log x)\,\eu^{-1/(3\varepsilon)}\). So
+\[
+ \sum_{n\in\cX_1}a^\circ(n)\ll x^{1/2}
+ +\Bigl(\varepsilon^{-1/2}\,\eu^{-1/(3\sqrt\varepsilon)}
+ +\eu^{-1/(3\varepsilon)}\Bigr)\frac{x}{(\log x)^2},
+\]
+which is smaller than the bound of the proposition. This completes the
+proof of Proposition~\ref{prop:exceptional}. \qed
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+Assume Hypothesis EH. Let \(0<\varepsilon\le1/100\) and
+\(0<\varpi\le1\), and let \(x\) be large in terms of \(h\),
+\(\varepsilon\) and \(\varpi\). By Lemma~\ref{lem:base}, every practical
+\(n\le x\) outside \(\cX\) has exactly one representation \(n=sm\) with
+\(s\in\cS\), \(j<j_0\), \(m\in I_{s,j}\) and \(f_s(m)=1\), and conversely
+every such product is a practical number up to \(x\) outside \(\cX\). So
+by \eqref{eq:SP}
+\[
+ S_h(x+h)-P_h(x+h)=\sum_{s\in\cS}\ \sum_{j<j_0}\ \sum_{m\in I_{s,j}}
+ \bigl(a(sm)-a^\circ(sm)\bigr)f_s(m)
+ +\sum_{n\in\cX}\bigl(a(n)-a^\circ(n)\bigr)+O(1).
+\]
+By \eqref{eq:transfersum}, Proposition~\ref{prop:parity} and
+Proposition~\ref{prop:exceptional},
+\begin{equation}\label{eq:final}
+ \bigl|S_h(x+h)-P_h(x+h)\bigr|
+ \le K\Bigl((1+\varpi)\,\varepsilon^{\kappa/2}+\frac{\varpi}{\varepsilon}
+ +\eu^{-1/(21\varepsilon)}
+ +\varepsilon^{-3/2}\,\eu^{-1/(12\sqrt\varepsilon)}\Bigr)
+ \frac{x}{(\log x)^2}+K\,\frac{x}{(\log x)^3},
+\end{equation}
+where \(K\) depends only on \(h\). We take \(\varpi=\varepsilon^2\),
+divide by \(x/(\log x)^2\) and let \(x\to\infty\). This gives
+\[
+ \limsup_{x\to\infty}\frac{|S_h(x)-P_h(x)|\,(\log x)^2}{x}
+ \le K\bigl(2\varepsilon^{\kappa/2}+\varepsilon
+ +\eu^{-1/(21\varepsilon)}
+ +\varepsilon^{-3/2}\,\eu^{-1/(12\sqrt\varepsilon)}\bigr).
+\]
+The right side tends to zero with \(\varepsilon\). So
+\(S_h(x)-P_h(x)=o(x/(\log x)^2)\), and the theorem follows from
+\eqref{eq:PhCh}. \qed
+
+\section{Remarks and open problems}\label{sec:remarks}
+
+\begin{remark}[A level below one does not suffice for the method]\label{rem:level}
+Let \(0<\vartheta<1\), and suppose that \eqref{eq:EH} is known only for
+this one value of \(\vartheta\). Then the proof of
+Theorem~\ref{thm:transfer} breaks down, and it does so in the
+approximation of \(f_s\) and not only in the reference sieve. The
+hypothesis now bounds the remainders only for the moduli
+\(sd\le x^{\vartheta}\). This is a condition on the modulus \(sd\), and it
+is not the same as a level \(X^{\vartheta}\) in the variable \(m\). On the
+shell \(j=0\) we have \(sX^{\vartheta}=x^{\vartheta}s^{1-\vartheta}\),
+which exceeds \(x^{\vartheta}\) for \(s>1\). In the reference sieve of
+Lemma~\ref{lem:reference} one can take the level \(X^{\vartheta'}\) with
+\(\vartheta'=(\vartheta-\sqrt\varepsilon)/(1-\sqrt\varepsilon)\) in place
+of \(X^{1-\varpi/8}\), when \(\varepsilon\) is so small in terms of
+\(\vartheta\) that \(\sqrt\varepsilon<\vartheta\) and
+\(X^{\vartheta'/2}>w\) on every shell. The second condition is wanted for
+\eqref{eq:Vs} at \(z=X^{\vartheta'/2}\). Then
+\(sX^{\vartheta'}\le x^{\vartheta'}s^{1-\vartheta'}\le x^{\vartheta}\) for
+all bases and shells, and the factor \(1+\varpi\) of \eqref{eq:transfer}
+is replaced by a bounded factor, about \(2/\vartheta'-1\), in front of a
+parity functional which is small. This factor tends to
+\(2/\vartheta-1\) as \(\varepsilon\to0\). By itself this would do no harm.
+But the functions \(V\) of Lemma~\ref{lem:rough} involve the moduli
+\(sde\) with \(d\) up to \(X/Y\), and on the shell \(j=0\) these moduli
+reach \(x/Y\). The mass of the majorant \(V^+\) is small only because
+\(\log Y/\log X\) is small, and in the proof of
+Theorem~\ref{thm:transfer} the number
+\(\log Y/\log x=\delta^{3/4}+2\delta\) tends to zero with \(\varpi\). With
+moduli restricted to \(x^{\vartheta}\) one would have to take
+\(Y\ge x^{1-\vartheta}\), and the factor \((\log Y/\log X)^{k_r}\) in the
+proof of Lemma~\ref{lem:rough}(a) could not be made small.
+
+This is in accordance with a theorem of Ford \cite[Theorem 1]{Ford}. For
+every fixed \(\nu\) with \(0<\nu<1\) he constructs sequences \((a_n)\)
+whose remainders are small on average over the moduli up to \(x^{\nu}\),
+with the density \(g(d)=1/d\), and for which the asymptotic formula of
+Bombieri's sieve for \(\sum_{n\le x}a_n\Lambda_k(n)\) fails for every
+\(k\ge1\). These are statements about general sequences. We do not know
+whether the asymptotic formula for \(S_h(x)\) follows from
+\eqref{eq:EH} at some fixed level \(\vartheta<1\) by other means. What is
+known at a fixed level is the upper bound \((2/\vartheta)C_h\) for the
+upper limit of \(S_h(x)(\log x)^2/x\) \cite[Theorem 3]{AqI}, which gives
+the upper bound \(4C_h\) unconditionally, and the lower
+bound \(S_h(x)\gg_hx/(\log x)^2\) of \cite[Theorem 1]{Aq}.
+\end{remark}
+
+\begin{remark}[The parity functional cannot be dropped]\label{rem:control}
+Propositions~\ref{prop:parity} and~\ref{prop:exceptional} have the
+following unconditional consequence. For every fixed odd \(h\),
+\begin{equation}\label{eq:lambdamodel}
+ \sum_{n\in\B,\ n\le x}\lambda(n)\,a^\circ(n)
+ =o\Bigl(\frac{x}{(\log x)^2}\Bigr)\qquad(x\to\infty).
+\end{equation}
+Indeed the left side is
+\(\sum_{s\in\cS}\sum_{j<j_0}\lambda(s)\,\cD_{s,j}
++\sum_{n\in\cX}\lambda(n)a^\circ(n)\), which is at most
+\(\cD(x,\varepsilon)+\sum_{n\in\cX}a^\circ(n)\) in modulus, and we let
+\(x\to\infty\) and then \(\varepsilon\to0\). By \eqref{eq:SP},
+\eqref{eq:PhCh} and \eqref{eq:lambdamodel}, the practical numbers with an
+odd number of prime factors carry half of the model,
+\begin{equation}\label{eq:halfmodel}
+ \sum_{\substack{n\in\B,\ n\le x\\ \lambda(n)=-1}}a^\circ(n)
+ =\Bigl(\frac{C_h}{2}+o(1)\Bigr)\frac{x}{(\log x)^2}.
+\end{equation}
+Now consider the sequence
+\[
+ b(n)=a^\circ(n)\,\bigl(1+\lambda(n)\bigr)\ge0 .
+\]
+It has the same behaviour in arithmetic progressions as the model, at
+every level below one and without any hypothesis. To see this, let
+\(k\le x^{\vartheta}\) with \(\vartheta<1\), and let \(I\subset(0,x]\) be an
+interval. The sum of \(b(n)-a^\circ(n)=\lambda(n)a^\circ(n)\) over the
+\(n\in I\) divisible by \(k\) is a sum over the multiples \(n=k_2m\) of
+\(k_2=[2,k]\), and it vanishes if \(\gcd(k_2,h)>1\). Otherwise
+Lemma~\ref{lem:lambdaAP}, with \(k_2\) in place of \(k\) and with the
+weight \(1/\log(k_2m+h)\), bounds it by
+\(K\,\Sing_h(k_2)(x/k_2)\exp(-c\sqrt{\log(x/k_2)})\). So the analogue of
+Lemma~\ref{lem:EH} holds for \(b\) in place of \(a\). On the other hand
+\(b(n)=0\) whenever \(\lambda(n)=-1\). So the sum of \(b\) over the
+practical numbers \(n\le x\) with \(\lambda(n)=-1\) is zero, while the
+sum of the model over the same numbers is given by \eqref{eq:halfmodel}.
+
+Two conclusions can be drawn. First, an inequality of the type
+\eqref{eq:transfer} without the term \(|\cD_{s,j}|\) cannot hold for
+general test functions in place of \(f_s\) if it is to be derived from
+the nonnegativity of the sequence and from estimates of the kind of
+Lemma~\ref{lem:EH} alone. For the test function
+\(f_s(m)(1-\lambda(sm))/2\), which selects the completions \(m\) with
+\(\lambda(sm)=-1\), the signed sum in the model is, up to the sign
+\(-\lambda(s)\), the whole sum in the model, and the discrepancy shown by
+\(b\) is of exactly this size. Second, information of this kind does not
+determine how the primes counted by \(S_h(x)\) are divided between even
+and odd values of \(\Omega(p-h)\). Theorem~\ref{thm:main} gives the
+asymptotic formula for their total number only, and we do not obtain,
+under Hypothesis EH, an asymptotic formula for the number of primes
+\(p\le x\) for which \(p-h\) is practical and \(\Omega(p-h)\) is odd.
+\end{remark}
+
+\begin{remark}[A restriction to a residue class]\label{rem:residue}
+Let \(h=1\). If \(n\equiv2\pmod3\), then \(n+1\) is divisible by \(3\), so
+\(a(n)=0\) for all such \(n>2\). The model does not vanish on this class.
+By a theorem of Weingartner \cite[Corollary 3]{WSW}, the number of
+practical \(n\le x\) with \(n\equiv2\pmod3\) is asymptotic to a constant
+times \(x/\log x\), and the constant is positive because the class
+contains more than one practical number, for instance \(2\) and \(8\).
+Since \(\Sing_1(n)\ge2C_2\) for even \(n\), the sum of \(a^\circ\) over
+the practical \(n\le x\) in this class is \(\gg x/(\log x)^2\). So the
+analogue of Theorem~\ref{thm:main} for the practical numbers in the class
+\(2\) modulo \(3\) is false, as it must be, since \(a^\circ\) is a model
+for \(a\) only on the progressions \(n\equiv0\pmod k\).
+
+The proof does not apply to this class. By Lemma~\ref{lem:offlayers} the
+function \(f_s\) is given on the squarefree \(m\), away from thin layers,
+by the functions
+\(\tf_r\) of the numbers \(\log p/\ell\), \(p\mid m\). These functions are
+continuous, and they belong to a finite set which depends only on
+\(\varepsilon\) and \(\varepsilon_1\). The indicator function of the \(m\)
+with \(f_s(m)=1\) and \(sm\equiv2\pmod3\) has no description of this kind,
+as the following example shows. Let \(\varepsilon=1/100\), let \(s\) be
+the largest power of \(2\) with \(s\le x^{1/16}\), and consider the shell
+\(J_0\), so that \(X=x/s\), \(I=I_{s,0}=(X/2,X]\) and \(\ell=\log X\). When
+\(x\) is large, \(s\) is a base, since a power of \(2\) is practical,
+\(P^+(s)=2\le w\), \(\gcd(s,h)=1\),
+\(s\le x^{\sqrt\varepsilon}\) and \(\sigma(s)+1=2s>x^{1/16}>w\). We use the
+notation of Section~\ref{sec:region}. Since
+\(\tfrac{15}{16}\log x\le\ell<\tfrac{15}{16}\log x+\log2\) and
+\(\sigma(s)=2s-1\), we have
+\[
+ \alpha=\frac{\log w}{\ell}\le\frac{4}{375},\qquad
+ \Bigl|\beta-\frac{1}{15}\Bigr|\le\frac1\ell .
+\]
+Put \(y_1=(0.6X)^{1/20}\) and \(y_2=(0.9X)^{1/20}\). By the prime number
+theorem for arithmetic progressions, when \(x\) is large there are primes
+\(p_1<\cdots<p_{19}\) in the lower half of the interval \((y_1,y_2)\), and
+primes \(p_{20}\equiv1\pmod3\) and \(p_{20}'\equiv2\pmod3\) in its upper
+half. Put
+\[
+ m=p_1\cdots p_{19}\,p_{20},\qquad m'=p_1\cdots p_{19}\,p_{20}' .
+\]
+Both integers are squarefree with \(20\) prime factors, and
+\(20\le r_{\max}\). They lie in \((0.6X,0.9X)\subset I\). Their prime
+factors exceed \(w\) and
+are less than \(s\), because \(y_1>x^{1/100}\) and \(y_2<x^{1/16}/2<s\)
+for large \(x\). Since \(s\le\sigma(s)\), the conditions \eqref{eq:Cset}
+hold with \(T=\sigma(s)\), so that \(sm\) and \(sm'\) are practical by
+Lemma~\ref{lem:base}, that is, \(f_s(m)=f_s(m')=1\). Let
+\(u_i=\log p_i/\ell\) for \(i\le20\) and \(u_{20}'=\log p_{20}'/\ell\) be
+the coordinates of \(m\) and \(m'\).
+These numbers lie in the interval \([1/20-1/\ell,1/20]\). Since
+\(|\alpha-\alpha_0|\le\varepsilon_1/2\),
+\(|\beta-\beta_0|\le\varepsilon_1/2\) and \(\varepsilon_1\le1/800\), we
+get for large \(x\), for \(m\) and in the same way for \(m'\),
+\[
+ u_1-\alpha_0\ge\frac{1}{30},\qquad
+ \beta_0+u_1+\cdots+u_{j-1}-u_j\ge\frac{1}{70}\quad(1\le j\le20),
+\]
+whereas \(2\varepsilon_1\le1/400\). So none of the conditions
+\eqref{eq:layers} holds for \(m\) or for \(m'\), and both integers stay
+away from the layers by a fixed amount. Their coordinates differ only in
+the last one, and there by at most \(1/\ell\), which tends to zero as
+\(x\to\infty\). But \(sm'\equiv2sm\pmod3\), and \(3\nmid sm\) because
+\(s\) is a power of \(2\) and the primes \(p_i\) exceed \(3\). So exactly
+one of \(sm\) and \(sm'\) lies in the class \(2\) modulo \(3\), and the
+indicator function takes both of its values at two points, both away
+from the layers, whose coordinates are arbitrarily close when \(x\) is
+large.
+Finitely many continuous functions on \([0,1]^{20}\) are uniformly
+equicontinuous. Hence the indicator function is not given, away from the
+layers \eqref{eq:layers}, by continuous functions of the coordinates from
+a finite set which does not depend on \(x\), and
+Lemma~\ref{lem:offlayers} has no analogue for it.
+\end{remark}
+
+\subsection*{Open problems}
+\emph{A rate of convergence.} Theorem~\ref{thm:main} comes without a rate,
+for three reasons. The polynomials of Section~\ref{sec:region} are supplied
+by Weierstrass' theorem, with no control of their degrees and
+coefficients, the constant in \eqref{eq:EH} is an unspecified function
+of \(\vartheta\), and the asymptotic formula \eqref{eq:PhCh} for the
+prediction is quoted without a rate. To quantify the proof, with
+\(\varepsilon\) tending to
+zero as \(x\to\infty\), one would have to control the degrees and the
+coefficients of the approximating polynomials, for instance by an
+explicit smoothing in place of the approximation step, to make the
+thresholds \(x_0\) of Sections~\ref{sec:vonmangoldt}
+to~\ref{sec:main} explicit, to assume a form of the Elliott--Halberstam
+conjecture with an explicit dependence on \(\vartheta\), and to supply a
+rate in \eqref{eq:PhCh}. The
+present proof does not show that a rate would need estimates for the
+completions in short intervals. Proposition~\ref{prop:parity} uses
+Theorem~\ref{thm:summed}, which is uniform in \(w\), only at the two ends
+of each shell, together with
+\(\log x_{j+1}\ge(1-\sqrt\varepsilon)\log x\) and \(\sum_jx_j\le2x\).
+
+\emph{Completions in short intervals.} The error term of
+Corollary~\ref{cor:dyadic}(a) is independent of the relative length
+\(\eta\) of the interval. A form of Theorem~\ref{thm:completions} for
+short intervals, with an error term proportional to the length of the
+interval, is a separate problem. For such a form one would
+need \eqref{eq:sifted} for short intervals and a treatment of the terms
+of Section~\ref{sec:volterra} in which \(\theta_t\) is close to \(X/t\),
+or smooth weights in place of intervals. We have not attempted this.
+
+\emph{The constants \(c_{w,T}\).} The method does not compute the
+constants \(c_{w,T}\). Some lower bounds are trivial. We
+have \(D_{w,T}(1)=1\), the term \(s=1\) of the left side of
+\eqref{eq:summed} is equal to \(1\), and for \(w=x\) the left side of
+\eqref{eq:summed} is equal to \(B(x)\), because an element of
+\(\cC_w(s)\) other than \(1\) exceeds \(w\). If \(c_{w,T}\ne0\) for a
+pair \((w,T)\), then the modulus of \(D_{w,T}(X)\)
+reaches the order of magnitude \(X/(\log X)^{1+\kappa}\) of the
+oscillating term of Theorem~\ref{thm:completions}\textup{(ii)} along an
+unbounded sequence of \(X\), by
+Theorem~\ref{thm:completions}\textup{(iii)}, because the modulus of the
+oscillating term is then equal to \(|c_{w,T}|\,X(L/\cL)^{1+\kappa}\) for
+an unbounded sequence of \(X\), with \(L=\log T\) and \(\cL=\log(TX)\),
+and the error term \(O(XL/\cL^2)\) is of smaller order. We do not know
+whether the factor \((\log w/\log x)^{\kappa}\) in
+Theorem~\ref{thm:summed} is best possible as \(\log w/\log x\to0\). A
+nonzero constant \(c_{w,T}\) for one pair would not decide this
+question.
+
+\emph{The unconditional problem.} We have no unconditional approach to
+\cite[Conjecture 1.4]{AqI}. By Remark~\ref{rem:control}, an asymptotic
+formula for the number of primes \(p\le x\) for which \(p-h\) is practical
+and \(\Omega(p-h)\) is odd would need information which distinguishes the
+sequence \(a\) from sequences such as \(b\). This is open even under
+Hypothesis EH.
+
+\emph{Twin practical numbers.} Margenstern conjectured that the number of
+\(n\le x\) for which \(n\) and \(n+2\) are both practical is asymptotic to
+a constant times \(x/(\log x)^2\), and Pomerance and Weingartner proved
+the corresponding upper bound and a lower bound \(x/(\log x)^{9.5367}\)
+(see \cite[\S1]{PW}). Weingartner \cite[Corollary 5]{W22} improved the
+exponent of the lower bound to \(8.32231\), and the order of magnitude
+\(x/(\log x)^2\) is proved in \cite[Theorem 2]{Aq}. Cui
+\cite[Theorem 1.1]{Cui} proved Margenstern's asymptotic formula at the
+shift \(2\) and determined a second term. The proof uses a zero-free
+half-plane \(\Re s>7/8\) for Dirichlet \(L\)-functions. The sandwich
+principle of
+Section~\ref{sec:sandwich} is not tied to shifted primes. Does the
+asymptotic formula for twin practical numbers follow, by the method of
+this paper, from a suitable hypothesis on the distribution of the
+practical numbers in arithmetic progressions to large moduli, and does
+an asymptotic formula for the pairs \(n\),~\(n+h\) of practical numbers
+with a fixed even \(h\ne0\) follow in the same way?
+
+\begin{thebibliography}{99}
+\bibitem{AqI} W. Aquila,
+\href{https://hexagonmath.org/2612.02183v1}{The Liouville function on
+practical numbers, and practical shifted primes}, preprint,
+hexagon:2612.02183v1, December 2026.
+
+\bibitem{Aq} W. Aquila,
+\href{https://hexagonmath.org/2612.01519v1}{Practical numbers at a fixed
+shift and in squarefree sums}, preprint, hexagon:2612.01519v1,
+December 2026.
+
+\bibitem{Bombieri1} E. Bombieri,
+\href{https://doi.org/10.4064/aa-28-2-177-193}{On twin almost primes},
+\emph{Acta Arith.} \textbf{28} (1975), no.~2, 177--193. Corrigendum and
+addendum, \emph{Acta Arith.} \textbf{28} (1976), no.~4, 457--461.
+
+\bibitem{Bombieri2} E. Bombieri, The asymptotic sieve, \emph{Rend. Accad.
+Naz. XL} (5) \textbf{1--2} (1976), 243--269.
+
+\bibitem{Cui} Z. Cui,
+\href{https://hexagonmath.org/2612.00526v2}{On the distribution of twin
+practical numbers}, preprint, hexagon:2612.00526v2, December 2026.
+
+\bibitem{Ford} K. Ford,
+\href{https://doi.org/10.1090/S0002-9947-04-03579-2}{On Bombieri's
+asymptotic sieve}, \emph{Trans. Amer. Math. Soc.} \textbf{357} (2005),
+no.~4, 1663--1674.
+
+\bibitem{FI78} J. Friedlander and H. Iwaniec, On Bombieri's asymptotic
+sieve, \emph{Ann. Scuola Norm. Sup. Pisa Cl. Sci.} (4) \textbf{5} (1978),
+no.~4, 719--756.
+
+\bibitem{FI96} J. Friedlander and H. Iwaniec, Bombieri's sieve, in
+\emph{Analytic Number Theory, Vol.~1 (Allerton Park, IL, 1995)}, Progress
+in Mathematics \textbf{138}, Birkh\"auser, Boston, 1996, 411--430.
+
+\bibitem{Opera} J. Friedlander and H. Iwaniec,
+\href{https://doi.org/10.1090/coll/057}{\emph{Opera de Cribro}}, American
+Mathematical Society Colloquium Publications \textbf{57}, American
+Mathematical Society, Providence, RI, 2010.
+
+\bibitem{Granville} A. Granville, Smooth numbers: computational number
+theory and beyond, in \emph{Algorithmic Number Theory: Lattices, Number
+Fields, Curves and Cryptography}, Mathematical Sciences Research
+Institute Publications \textbf{44}, Cambridge University Press,
+Cambridge, 2008, 267--323.
+
+\bibitem{GW} V. Z. Guo and A. Weingartner,
+\href{https://math.colgate.edu/~integers/s93/s93.pdf}{The practicality of
+shifted primes}, \emph{Integers} \textbf{18} (2018), Paper A93, 7 pp.
+
+\bibitem{Iwaniec} H. Iwaniec,
+\href{https://doi.org/10.4064/aa-36-2-171-202}{Rosser's sieve},
+\emph{Acta Arith.} \textbf{36} (1980), 171--202.
+
+\bibitem{Kouk} D. Koukoulopoulos,
+\href{https://doi.org/10.1090/gsm/203}{\emph{The Distribution of Prime Numbers}},
+Graduate Studies in Mathematics \textbf{203}, American Mathematical
+Society, Providence, RI, 2019.
+
+\bibitem{PW} C. Pomerance and A. Weingartner,
+\href{https://doi.org/10.1007/s11139-020-00354-y}{On primes and practical
+numbers}, \emph{Ramanujan J.} \textbf{57} (2022), 981--1000.
+\href{https://arxiv.org/abs/2007.11062v3}{arXiv:2007.11062v3}.
+
+\bibitem{Ramare} O. Ramar\'e,
+\href{https://doi.org/10.1016/j.jnt.2009.10.014}{On Bombieri's asymptotic
+sieve}, \emph{J. Number Theory} \textbf{130} (2010), no.~5, 1155--1189.
+
+\bibitem{Saias} E. Saias, Entiers \`a diviseurs denses 1, \emph{J. Number
+Theory} \textbf{62} (1997), 163--191.
+
+\bibitem{Sierpinski} W. Sierpi\'nski,
+\href{https://doi.org/10.1007/BF02410762}{Sur une propri\'et\'e des
+nombres naturels}, \emph{Ann. Mat. Pura Appl.} (4) \textbf{39}
+(1955), 69--74.
+
+\bibitem{Stewart} B. M. Stewart,
+\href{https://doi.org/10.2307/2372651}{Sums of distinct divisors},
+\emph{Amer. J. Math.} \textbf{76} (1954), 779--785.
+
+\bibitem{Tao} T. Tao,
+\href{https://terrytao.wordpress.com/2016/07/17/notes-on-the-bombieri-asymptotic-sieve/}{Notes
+on the Bombieri asymptotic sieve}, blog post of 17 July 2016.
+
+\bibitem{TW} G. Tenenbaum and A. Weingartner, An Erd\H{o}s--Kac theorem
+for integers with dense divisors, \emph{Q. J. Math.} \textbf{75} (2024),
+161--195. \href{https://arxiv.org/abs/2211.05819v3}{arXiv:2211.05819v3}.
+
+\bibitem{Wang} Z. Wang,
+\href{https://doi.org/10.1093/qmath/hay010}{Autour des plus grands
+facteurs premiers d'entiers cons\'ecutifs voisins d'un entier cribl\'e},
+\emph{Q. J. Math.} \textbf{69} (2018), no.~3, 995--1013. We cite the
+numbering of the preprint version
+\href{https://hal.science/hal-01647898v1}{hal-01647898v1}.
+
+\bibitem{W15} A. Weingartner, Practical numbers and the distribution of
+divisors, \emph{Q. J. Math.} \textbf{66} (2015), no.~2, 743--758.
+\href{https://arxiv.org/abs/1405.2585v3}{arXiv:1405.2585v3}.
+
+\bibitem{W20} A. Weingartner, The constant factor in the asymptotic for
+practical numbers, \emph{Int. J. Number Theory} \textbf{16} (2020),
+no.~3, 629--638.
+\href{https://arxiv.org/abs/1906.07819v3}{arXiv:1906.07819v3}.
+
+\bibitem{WSW} A. Weingartner,
+\href{https://doi.org/10.1090/proc/15607}{An extension of the
+Siegel--Walfisz theorem}, \emph{Proc. Amer. Math. Soc.} \textbf{149}
+(2021), no.~11, 4699--4708.
+\href{https://arxiv.org/abs/2011.06627v2}{arXiv:2011.06627v2}.
+
+\bibitem{W22} A. Weingartner,
+\href{https://doi.org/10.1016/j.jnt.2021.11.003}{The number of prime
+factors of integers with dense divisors}, \emph{J. Number Theory}
+\textbf{239} (2022), 57--77.
+\href{https://arxiv.org/abs/2101.11585v2}{arXiv:2101.11585v2}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,96 @@
+\section{Design and external inputs}\label{sec:inputs}
+Let \(W(0)=0,\ W(1)=1+\kappa,\ W(2)=1-\kappa\) on residues modulo \(3\), where \(\kappa=1/5\) for \(N\equiv2\pmod3\) and \(-1/5\) otherwise. Define
+\[
+ S_W(\alpha)=\sum_{n\le N}\Lambda(n)W(n)e(n\alpha),\qquad
+ (u,v)=\frac1\ell\left(\sum_{\substack{\nu\le\ell\\2\mid\nu}}e(2^\nu\alpha),
+                      \sum_{\substack{\nu\le\ell\\2\nmid\nu}}e(2^\nu\alpha)\right).
+\]
+All digit sums start at \(1\). The following rows give the monomials and integer coefficients of \(10^6\psi(u,v)\), in corresponding order.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Monomials & Coefficients \\ \midrule
+\(v^4,uv^3,u^2v^2,u^3v,u^4\)& \(1\,000\,000,\ 2\,116\,124,\ 4\,398\,740,\ 3\,833\,420,\ 700\,995\)\\
+\(u^3,u^2v,uv^2,v^3\)& \(-152\,351,\ -415\,470,\ -442\,320,\ -144\,383\)\\
+\(u^2,uv,v^2\)& \(-27\,197,\ -30\,407,\ -6\,171\)\\
+\(u\bar u,u\bar v,v\bar v\)& \(-3\,142,\ -5\,017,\ -2\,060\)\\ \bottomrule
+\end{tabular}
+\end{center}
+Swap \(u,v\) throughout for \(N\equiv1\pmod3\), and call the resulting polynomial \(\psi_N=\sum_m\gamma_m m\). Put \(A=389/2500,\ B=5703/40000\),
+\[
+ \mathcal P(u,v)=A(|u|^2+|v|^2)+2B\Re(u\bar v),\qquad
+ T_N=\Re\int_{\T}S_W(\alpha)^2\psi_N(u,v)e(-N\alpha)\dd\alpha .
+\]
+The full Mangoldt count \(R_\Lambda\) uses all \(1\le n_1,n_2\le N\) with weights \(\Lambda(n_1)\Lambda(n_2)\) and four exponents in \([1,\ell]\). In \(T_N\) each negative monomial subtracts a nonnegative convolution. The five positive quartic coefficients are at most \(1,4,6,4,1\), the multiplicities of the ordered parity patterns, and \(0\le W\le6/5\). Hence
+\begin{equation}\label{eq:dom}
+ T_N\le(36/25)R_\Lambda/\ell^4,\qquad
+ \sum_m|\gamma_m|=13277797/10^6<14 .
+\end{equation}
+This coefficient argument is independent of the choice of \(\ell\). \cite[\S7.1, Lemma 7.1(i)]{D}
+
+\paragraph{The four certificate inputs.}
+We use the following statements in the published numbering of Droll's preprint and the associated versioned data. \cite{D,GF}
+Three elementary statements proved there are used where they are cited below: the minimizing Selberg weights, the order-four identity on \([1,2X]\), and the finite Fourier expansion of the hyperbolic cutoff. \cite[Lemmas 5.1, 4.7 and A.1]{D}
+
+\emph{(i) Facets.} Write \(a_0=67/200\). A facet \((\tau_0,\tau_1,b)\) acts on the real and imaginary parts of the two coordinates by its two real two-vectors. Write \(\mathcal R_c\) for the intersection of its inequalities \(h(u,v)\le cb\), where \(h\) denotes the linear part. The four symmetry images of 1,614 base facets give 6,456 entries and 6,452 distinct half-spaces. The list is invariant under conjugation and parity swap, with \(b>0,\ |\tau_i|\le4\). For \(c(y)=(\cos 2\pi y,\sin 2\pi y)\) define
+\[
+ (\mathcal L_\tau f)(x)=\tfrac12\sum_{2y=x\bmod1}e^{\tau\cdot c(y)} f(y).
+\]
+For each facet there are positive continuous periodic \(f_1,f_2\) and positive \(\mu_1,\mu_2\) such that \(\mathcal L_{\tau_0} f_2\le\mu_1 f_1,\ \mathcal L_{\tau_1} f_1\le\mu_2 f_2\) and \(\tfrac12\log(\mu_1\mu_2)+a_0\log2\le b\). \cite[Definition 4.1, Lemma 4.2 and Appendix B, item 1]{D}
+
+\emph{(ii) Polynomial.} On \(\mathcal R_{1+10^{-4}}\), either orientation satisfies \(|\psi_N|\le(1-10^{-5})\mathcal P\). \cite[Lemma 7.1(ii), Appendix B]{D}
+
+\emph{(iii) Periodic singular series.} Write \(g(d)=\mu^2(d)\prod_{p\mid d}(p-2)^{-1}\) for odd \(d\), zero for even \(d\), and \(o_d=\ord_d 2,\ o_1=1\). Set
+\(\lambda_+(j)=\sum_{r\bmod3}W(r)W(j-r)\) and
+\(\lambda_-(j)=\sum_{r\bmod3}W(r)W(r+j)\).
+A monomial of degree \(k_m\) contributes a target \(j=N-\sum_{\rm ordinary}2^\nu+\sum_{\rm conjugate}2^\nu\). Its value \(\lambda_m=\lambda_+(j)\) is fixed by its digit parities. For \((d,6)=1\), let \(p_{d,m}(r)\) be the probability of target zero modulo \(d\), with \(N\) replaced by \(r\), drawing its even powers independently from \(\langle4\rangle\) and odd powers from \(2\langle4\rangle\), uniformly. Let \(F_d(r)=\sum_m\gamma_m\lambda_m 2^{-k_m}p_{d,m}(r)\).
+Let \(\mathcal J\) be the 16 divisors of \(5005\), \(\mathcal E\) the 594 other squarefree \(d\le2001\) prime to \(6\), and \(\mathcal D=\mathcal J\cup\mathcal E\). Write \(c=0\) for \(3\mid N\), \(c=2\) otherwise, and \(\bar K(o)=3/2\) for odd \(o\), \(2\) for even \(o\). The input is
+\begin{align}
+ \min_{r\bmod5005}\sum_{d\in\mathcal J}g(d)F_d(r\bmod d)
+       +\sum_{d\in\mathcal E}g(d)\min_{r\bmod d}F_d(r)&\ge C_c,\notag\\
+ \sum_{d\in\mathcal D}\bar K(o_d)g(d)/o_d&\ge H_*,\notag\\
+ \sum_{\gamma_m<0}|\gamma_m|\lambda_m2^{-k_m}=U_c,\qquad
+ \sum_m|\gamma_m|\lambda_m&\le20, \label{eq:cert}
+\end{align}
+where \(H_*=964728963181/500000000000\) and
+\[
+\begin{array}{c|cc}
+ c&C_c&U_c\\ \hline
+ 0&241300793487/250000000000&2671851/12500000\\
+ 2&121262154483/125000000000&693987/3125000 .
+\end{array}
+\]
+These are the finite inequalities in the proof of Proposition 7.2, equation (7) and its accompanying bounds. \cite[\S7.2 and Appendix B]{D}
+
+\emph{(iv) Order sums.} With positive odd \(d\) in the first sum, put
+\begin{equation}\label{eq:order}
+ \sigma=\sum_d g(d)/o_d<1.952,\qquad
+ \sigo=\sum_{\substack{(d,6)=1\\o_d\ {\rm odd}}}\frac{g(d)}{2o_d}\ge .54.
+\end{equation}
+Since \(g(3d)=g(d)\) and \(o_{3d}=\lcm(2,o_d)\) when \((d,6)=1\), the paired sums satisfy
+\[
+ \sigma=\sum_{(d,6)=1}\frac{\bar K(o_d)g(d)}{o_d}
+       =2\sum_{(d,6)=1}\frac{g(d)}{\lcm(2,o_d)}+\sigo .
+\]
+\cite[Lemma 6.2(ii)--(iii)]{D}
+
+\paragraph{Explicit analytic inputs.}
+Use the following statements of the two Karalis--Cleveland preprints. For a primitive character of conductor \(q\ge3\), or for \(\zeta\) with \(q=1\), let \(\delta_\chi\) indicate the latter, \(z=(1-2\pi i B)/N\) for real \(B\), and \(\delta=\pi/2-|\arg z|\). With \(\rho=\tfrac12+i\gamma\), their order-one zero formula gives
+\begin{align}
+ \sum_n\Lambda(n)\chi(n)(n/N)e^{-nz}
+ &=\frac{\delta_\chi}{Nz^2}-\frac1N\sum_\rho\Gamma(1+\rho)z^{-1-\rho}+E,\notag\\
+ |E|&\le\sin\delta+
+ \frac{|z|^{1/2}\sin\delta}{\sqrt{2\pi}}
+ \int_{\mathbb R}(d_\chi+\log(|s|+3))e^{-|s|\delta}\dd s ,
+ \label{eq:kc}
+\end{align}
+where \(d_\chi=\log q+4.16\) for \(q\ge3\), \(6.4\) for \(\zeta\). The change from an induced character modulo \(q'\) to its primitive character for this weight costs at most \(1.8106\log q'\). The principal Gauss sum is \(\mu(q')\). \cite[Lemma 5.3, (5.2)--(5.4), and Lemma 5.26, (5.27) and proof]{KC}
+
+For parity \(\epsilon\) of a primitive nonprincipal character and \(s=3/2+ib\), the one-kernel case is
+\begin{equation}\label{eq:poisson}
+ \sum_\gamma\frac1{1+(\gamma-b)^2}
+ =\tfrac12\log(q/\pi)+\tfrac12\Re\psi_0((s+\epsilon)/2)
+       -\Re\sum_n\Lambda(n)\chi(n)n^{-s},
+\end{equation}
+where \(\psi_0=\Gamma'/\Gamma\). \cite[Lemma 5.10(a)]{KC}\cite[Lemma 2]{KC1} These lemmas are stated for \(q\ge3\). For \(\zeta\) the same proof applied to the Hadamard product of \(\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)\) adds \(\Re(1/s+1/(s-1))\) to the right-hand side of \eqref{eq:poisson} taken with \(q=1,\epsilon=0\).
+
+For the contour shift we use good heights in \([k,k+1]\) with \(|L'/L(\sigma\pm iT_k)|\ll\log^2(q(k+2))\) on \(-1/2\le\sigma\le2\), the bound \(|b(\chi)|\le2\log q+1.13\) for the finite part of \(L'/L\) at zero when \(\chi\) is primitive and nonprincipal, the identity \(\zeta'(0)/\zeta(0)=\log(2\pi)\), and \(|(L'/L)(-1/2+iy)|\le d_\chi+\log(|y|+3)\). These are the conductor-and-height estimates in Steps 2--5 of the proof of Lemma 1, which impose no relation between \(q\) and \(N\). The unspecified horizontal-edge constant occurs only in a limit at fixed \(q,N\). Finally the twin-prime product \(\Ctw=\prod_{p>2}(1-(p-1)^{-2})\) is in \([.6601618158,.6601618159]\). \cite[Lemma 1, proof, Steps 2--5]{KC1}\cite[\S5.2 and \S16.2, main-term paragraph]{KC}

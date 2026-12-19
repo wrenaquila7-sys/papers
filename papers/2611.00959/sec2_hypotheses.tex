@@ -1,0 +1,476 @@
+
+\makeatletter
+\@ifundefined{hypothesisRE}{\theoremstyle{plain}\newtheorem*{hypothesisRE}{Hypothesis $\mathrm{RE}(\mathfrak B,\theta)$}}{}
+\makeatother
+\providecommand{\QRH}{\mathrm{QRH}}
+\providecommand{\RE}{\mathrm{RE}}
+\providecommand{\Bexp}{\mathfrak B_{\mathrm{exp}}}
+\providecommand{\Bpoly}{\mathfrak B_{\mathrm{poly}}}
+\providecommand{\Bwide}{\mathfrak B_{\mathrm{wide}}}
+\providecommand{\Qsgn}{Q^{\mathrm{sgn}}_Y}
+\providecommand{\Qmaj}{Q^{(N),\mathrm{maj}}_Y}
+\providecommand{\fN}{\mathfrak N}
+\providecommand{\TT}{\mathbb T}
+\providecommand{\one}{\mathbf 1}
+\providecommand{\cpoly}{c_{\mathrm{poly}}}
+
+\section{Hypotheses, inputs and notation}\label{sec:hyp}
+
+Every result of this paper is conditional, and this section states every premise. There are two kinds. The first are statements
+from recent preprints, none of which had been refereed when this paper was written: a zero-free half-plane for Dirichlet
+$L$-functions, $\QRH(7/8)$, asserted in \cite{QRH} (it would also follow from the result announced in \cite{Alpoge};
+\S\ref{ssec:qrh}), and numbered statements of \cite{PD}, \cite{WDG},
+\cite{Walsh}, \cite{HLWW} and \cite{LWW} (\S\ref{ssec:preprints}).
+The second is Hypothesis $\RE(\mathfrak B,\theta)$ of \S\ref{ssec:RE}, which we formulate ourselves: a pair of reflected minor- and
+major-arc estimates for a determinant square of L\"u, Wang and Wu \cite{LWW}, at three systems $\mathfrak B$ of auxiliary prime
+bands. Hypothesis RE is not proved in this paper, and no proof of it is in print.
+
+If $\QRH(7/8)$ or one of the inputs of \S\ref{ssec:preprints} that Theorem~A uses fails, Theorem~A says nothing. If Hypothesis RE
+fails for the band system that one of Theorems~B, C and~D uses, that theorem says nothing. In Theorems~B--D the zero-free half-plane enters only through the major-arc half (RE2) of Hypothesis RE.
+Table~\ref{tab:inputs} in \S\ref{ssec:table} lists which theorem uses which input.
+
+\begingroup\dimen0=5\baselineskip\vskip0pt plus\dimen0\penalty-100\vskip0pt plus-\dimen0\vskip\dimen0\penalty9999\vskip-\dimen0
+\vskip0pt\endgroup
+\subsection{The zero-free half-plane}\label{ssec:qrh}
+
+\begin{definition}\label{def:qrh}
+For a real number $\theta<1$, $\QRH(\theta)$ is the statement: for every integer $q\ge1$ and every Dirichlet character $\chi$ modulo $q$,
+$L(s,\chi)\ne0$ for $\Re s>\theta$. (For $q=1$ this includes $\zeta(s)$; the pole of $L(s,\chi)$ at $s=1$ for principal $\chi$ is
+allowed.)
+\end{definition}
+
+Theorem~1.1 of the preprint \cite{QRH} asserts $\QRH(7/8)$. That preprint has not been refereed, and we use $\QRH(7/8)$, and in
+Theorems~B and~D $\QRH(\theta)$ for a fixed $\theta<1$, as a hypothesis.
+On 20 November 2026 L.~Alp\"oge announced a proof, formalised in Lean, of the Riemann hypothesis and of the generalised Riemann
+hypothesis for Dirichlet $L$-functions \cite{Alpoge}. The generalised Riemann hypothesis for Dirichlet $L$-functions implies
+$\QRH(\theta)$ for every $\theta\in[1/2,1)$, so $\QRH(7/8)$ has a second source. We have not checked the announced proof, and it has
+not been refereed; we keep $\QRH(\theta)$ as a hypothesis, and no proof in this paper uses the announcement.
+If $\theta\le\theta'<1$, then $\QRH(\theta)$ implies $\QRH(\theta')$. Each theorem is stated with the exponent its proof uses:
+Theorems~A and~C under $\QRH(7/8)$, the case asserted in \cite{QRH}, and Theorems~B and~D under $\QRH(\theta)$ for an arbitrary
+fixed $\theta<1$, which includes the case $\theta=7/8$. In the proof of Theorem~A, $\QRH(7/8)$ is used only through the estimates
+of \S\ref{ssec:A-arith}.
+
+\subsection{Inputs from preprints}\label{ssec:preprints}
+
+\emph{Theorem~A} uses the following statements; Appendix~\ref{app:contracts} lists each one with its quantifiers.
+\begin{itemize}
+\item From \cite{PD} (version of 24 September 2026): Lemmas~2.1--2.6; Theorem~3.1 with the part of its proof in \S\S3--4, namely
+  Lemmas~3.2--3.4, Proposition~4.1 and equations (3.12)--(4.64), applied to bands from which the primes dividing $N$ are deleted
+  (\S\ref{sec:thmA} checks that \cite[\S\S3--4]{PD} use the bands only through properties that such subsets inherit).
+\item From \cite{WDG} (version of 24 September 2026): Lemma~2.9, Definitions~3.1--3.3, Lemmas~3.4 and~3.6--3.10, Theorem~3.5
+  and Theorem~4.1. Theorem~3.5 is printed for a polylogarithmic displacement; its extension is proved in
+  \S\ref{sec:thmA}.
+\item From \cite{Walsh} (arXiv version~1, whose numbering version~2 of 12 November 2026 keeps): Lemmas~2.1--2.3, 5.2, 6.2 and~7.1,
+  and the definitions (7.1)--(7.14). For bands from which the primes dividing $N$ are deleted, Lemma~2.3 is used through its proof.
+\item From \cite{HLWW} (arXiv version~1): Lemmas~2.1--2.2, the divisor progression estimate (3.2), the finite-convolution algebra of
+  \S\S3 and~5, and the selection and damping-removal arguments of \S\S5--6, with the constants of (2.7).
+\end{itemize}
+The main fixed-shift theorems of these four papers are not used at the shift $-N$; where a proof is transferred to the reflection, the
+transfer is written out in \S\ref{sec:thmA}. Theorem~A does not use \cite{LWW}.
+
+\emph{Theorems~B, C and~D} use from \cite{LWW} (arXiv version~1, whose numbering is used throughout) the following identity, a form of Vaughan's identity on $Z$-sifted integers, and
+Theorem~D also uses the Bombieri--Vinogradov bound for $\mu$ in the form quoted in \cite[(3.1)]{LWW} (Lemma~\ref{lem:BVmu});
+the other arguments of \cite{LWW} that \S\S\ref{sec:thmB}--\ref{sec:thmD} adapt are written out there. We copy it with the notation
+of \cite[(2.1)]{LWW}.
+
+\begin{proposition}[{\cite[Proposition~2.1]{LWW}}]\label{prop:vaughan}
+Let $x\ge2$, and put $L=\log x$, $Z=\exp(L^{0.24})$, $U=V=x^{1/5}$ and $R_Z(n)=\one_{P^-(n)>Z}$, with the convention $P^-(1)=\infty$, so
+that $R_Z(1)=1$. Put $c_V(r)=\sum_{\ell\mid r,\ \ell>V}\Lambda(\ell)$. If $F$ is bounded on $(x,2x]$, then
+\[
+\sum_{x<n\le2x}\Lambda(n)F(n)=T_1(F)-T_2(F)+T_3(F)+O\bigl(\|F\|_\infty Z\bigr),
+\]
+where $\|F\|_\infty=\max_{x<n\le2x}|F(n)|$ and
+\begin{align*}
+T_1(F)&=\sum_{d\le U}\mu(d)R_Z(d)\sum_{x<dk\le2x}R_Z(k)(\log k)F(dk),\\
+T_2(F)&=\sum_{\substack{d\le U\\ \ell\le V}}\mu(d)\Lambda(\ell)R_Z(d\ell)\sum_{x<d\ell k\le2x}R_Z(k)F(d\ell k),\\
+T_3(F)&=\sum_{\substack{d>U,\ r>V\\ x<dr\le2x}}\mu(d)R_Z(d)c_V(r)R_Z(r)F(dr).
+\end{align*}
+\end{proposition}
+
+The proof in \cite{LWW} multiplies Vaughan's identity, valid for $n>V$, by $R_Z(n)F(n)$, uses $R_Z(dk)=R_Z(d)R_Z(k)$, and bounds by
+$O(\|F\|_\infty Z)$ the prime powers $p^j\in(x,2x]$ with $p\le Z$, which $R_Z$ removes. We call $T_1$ and $T_2$ the Type~I sums and
+$T_3$ the Type~II sum, as in \cite{LWW}.
+
+\begin{remark}[Type~I forms]\label{rem:typeI-forms}
+Put $\gamma_q=\sum_{u\ell=q,\ u\le U,\ \ell\le V}\mu(u)\Lambda(\ell)$, so that $|\gamma_q|\le\log q$. Grouping $q=d\ell$ gives
+$T_2(F)=\sum_{q\le x^{2/5},\,R_Z(q)=1}\gamma_q\sum_{x<qk\le2x}R_Z(k)F(qk)$, and $q$, $k$ are odd because $Z>2$. In $T_1(F)$ write
+$\log k=\log(qk)-\log q$ and remove $\log(qk)$ by partial summation in the upper endpoint. Then both Type~I sums are controlled,
+at the cost of a factor $O(L)$, by sums $\sum_{q\le x^{2/5}}\gamma'_q\sum_{x<qk\le y}R_Z(k)F(qk)$ with $y\in(x,2x]$, $q$ odd and
+$Z$-rough, and $|\gamma'_q|\le L$; so a bound for these sums that is uniform in the upper endpoint $y$ bounds both Type~I sums
+\cite[proof of Proposition~3.1]{LWW}.
+\end{remark}
+
+Proposition~3.1 of \cite{LWW} is not used as stated: it concerns $\mu(n+2)$ with a band weight, and its proof is the template for the
+Type~I estimates of \S\S\ref{ssec:B-typeI} and~\ref{ssec:D-typeI}, which we write out. Propositions~4.2 and~5.3 of \cite{LWW} are the
+models for Hypothesis RE (Remark~\ref{rem:RE-LWW}) and are not used otherwise.
+
+\subsection{Band systems and Hypothesis RE}\label{ssec:RE}
+
+\subsubsection*{Common data}
+Throughout this subsection $N$ is even and $x$ is a real number of the form $x=2^{-j}N$ with $j\ge1$ an integer. We put $L_x=\log x$,
+$Z=\exp(L_x^{0.24})$ and $R_Z(n)=\one_{P^-(n)>Z}$ as in Proposition~\ref{prop:vaughan}; we write $L_x$ rather than $L$ so that the
+hypothesis reads the same in every section. The Type~II variables run over $m\in(M,2M]$ and $n\in(\fN,2\fN]$ with real
+$M,\fN\ge x^{1/5}/2$, and $X:=M\fN$.
+
+Fix, once and for all, a smooth $\eta\colon(0,\infty)\to[0,1]$ supported in $[1,4]$ with $\sum_{k\in\mathbb Z}\eta(u/2^k)=1$ for every
+$u>0$ (for instance $\eta(u)=\rho(u)-\rho(u/2)$ with $\rho$ smooth, nondecreasing, $\rho=0$ on $(0,1]$ and $\rho=1$ on $[2,\infty)$),
+and a real $\psi_1\in C_c^\infty(\mathbb R)$ with $\psi_1=1$ on $[-4,4]$ \cite[(4.9)]{LWW}. The mark scale $Y$ runs over $2^{\mathbb Z}$.
+
+\subsubsection*{The precision chain}
+\begin{definition}\label{def:chain}
+Let $A>0$ and $C>0$. A pair $(E_0,K)$ is \emph{admissible for $(A,C)$} if $E_0$ is real with $E_0>A+4C+2$ and $K$ is an integer with
+$K>200(E_0+8)$. We then put
+\[
+G:=E_0+5,\qquad A_0:=\lceil G+4\rceil,
+\]
+so that $K>200(G+3)$.
+\end{definition}
+
+Here $A$ is the precision of the estimates, $C$ the exponent in the coefficient bound $L_x^C$, and $A_0$ the exponent of the
+major arcs below. The choices $E_0>A+4C+2$, $G=E_0+5$, $A_0>G+3$ and $K>200(G+3)$, made in this order and independently of the band
+exponents, are those of \cite[\S\S4.4--4.7 and~5.3]{LWW}; Definition~\ref{def:chain} fixes $A_0=\lceil G+4\rceil$.
+
+\subsubsection*{The three band systems}
+\begin{definition}\label{def:bands}
+Let $A,C>0$ and let $(E_0,K)$ be admissible for $(A,C)$. A \emph{band system} with $K$ bands assigns to each large $x$ sets
+$\mathcal P_1,\dots,\mathcal P_K$ of primes, given below in terms of $L_x$. Its \emph{puncturing} at the even integer $N$ is
+\[
+\mathcal P_i^N:=\{p\in\mathcal P_i:\ p\nmid N\},\qquad V_i^N:=\sum_{p\in\mathcal P_i^N}\frac1p,\qquad
+\mathcal A^N:=\{p_1\cdots p_K:\ p_i\in\mathcal P_i^N\ (1\le i\le K)\}.
+\]
+A \emph{datum for $\mathfrak B$ at $(A,C)$} is $(E_0,K)$ together with the band parameters of one of the following.
+\begin{itemize}
+\item[$\Bexp$:] fixed exponents $1/10<a_1<\dots<a_K<1/5$, and
+  $\mathcal P_i=\{p:\ \exp(L_x^{a_i})<p\le\exp(2L_x^{a_i})\}$.
+\item[$\Bpoly$:] a fixed $\varepsilon_\sharp>0$ and a fixed real $c_1>\cpoly$, where, with
+  \begin{gather*}
+  C^\sharp:=2K+3A_0+4,\qquad b_\sharp:=2C^\sharp+2E_0+15,\qquad h_\sharp:=C^\sharp+E_0+4,\\
+  \varkappa:=2.02K+2G+A+4C+3A_0+2+\varepsilon_\sharp,\\
+  \Gamma^{\mathrm{LWW}}:=A+\max\bigl(C_1^{\mathrm{LWW}},C_3^{\mathrm{LWW}},C_4^{\mathrm{LWW}}+3A_0\bigr)+1,\\
+  \cpoly:=\max\bigl\{5+h_\sharp b_\sharp,\ \varkappa,\ 4K+6A_0+2G+2,\ G+3A_0+2,\ \Gamma^{\mathrm{LWW}},\
+  80(A+20A_0+2C+15)\bigr\};
+  \end{gather*}
+  then $c_i:=5^{i-1}c_1$ and $\mathcal P_i=\{p:\ L_x^{c_i}<p\le L_x^{2c_i}\}$. Here $C_1^{\mathrm{LWW}}$ is the exponent called $C_1$
+  in the proof of \cite[Lemma~4.1]{LWW}, which depends only on the coefficient-size exponent, and $C_3^{\mathrm{LWW}}$,
+  $C_4^{\mathrm{LWW}}$ are the fixed exponents called $C_3$, $C_4$ in \cite[(4.74) and~(4.76)]{LWW}, which depend on the coefficient
+  bounds; no numerical values for them are printed there. The system $\Bpoly$ is used only with $\theta=7/8$.
+\item[$\Bwide$:] a fixed $g'$ with $0<g'\le1/(40K)$ and fixed exponents with
+  \[
+  \frac1{10}<a_1,\qquad a_{i+1}-a_i\ge2g'\ \ (1\le i<K),\qquad a_K+g'<\frac15,
+  \]
+  and $\mathcal P_i=\{p:\ \exp(L_x^{a_i})<p\le\exp(L_x^{a_i+g'})\}$.
+\end{itemize}
+\end{definition}
+
+\begin{remark}\label{rem:bands}
+(i) In each system the bands are pairwise disjoint for large $x$, and every band prime is odd and lies below $Z$. Band primes exceed
+every fixed power of $L_x$ for $\Bexp$ and $\Bwide$, and exceed $L_x^{c_1}$ for $\Bpoly$. By construction no band prime divides $N$;
+we call this convention \textup{(G1)}.
+
+(ii) Let $N$ be even and $x=2^{-j}N$ with $N\le xL_x$. For large $x$ this holds at every triple of $\mathcal R_{\delta_0}(N)$,
+with $\delta_0$ fixed, and of $\mathcal R_{\mathrm{wide}}(N)$ (Definition~\ref{def:range}), at the scales $x\in\mathcal X_N^\delta$
+of Theorems~B and~C, and on the blocks of \S\ref{ssec:D-blocks}. Then $\omega(N)\le\log N/\log2\le(L_x+\log L_x)/\log2\le2L_x$ for
+large $x$, and, uniformly in such $N$, Mertens' theorem gives $V_i^N=\log2+o(1)$ for
+$\Bexp$; $V_i^N=\log2+O(1/(c_1\log L_x))$ for $\Bpoly$; and
+$V_i^N=g'\log L_x+O(L_x^{-a_i})+O(\omega(N)e^{-L_x^{a_i}})$ for $\Bwide$. In particular $\prod_iV_i^N=L_x^{o(1)}$ in every case,
+and $\prod_iV_i^N\asymp_K1$ for $\Bexp$ and $\Bpoly$.
+
+(iii) For $\Bpoly$, $S_K:=c_1+\dots+c_K=c_1(5^K-1)/4$ and every $a\in\mathcal A^N$ satisfies $L_x^{S_K}<a\le L_x^{2S_K}$. Since
+$h_\sharp b_\sharp>2(C^\sharp)^2>8K^2$, the condition $c_1>\cpoly$ gives $c_1>8K^2$. It also gives $c_1>G+3A_0+2>A+7$ and
+$c_1>A_0+1$. So the conditions $c_1>2$, $c_1\ge A+7$ and $c_{i+1}>2c_i$ that the deduction in \S\ref{ssec:C-deduction} uses
+hold for every datum of $\Bpoly$. The entry
+$80(A+20A_0+2C+15)$ is $80(1+2A_{\mathrm s})$ at the least value $2A_{\mathrm s}=A+20A_0+2C+14$ of the threshold $A_{\mathrm s}$ of
+Appendix~\ref{app:poly}, and its factor $80$ is tied to $\theta=7/8$; Appendix~\ref{app:poly} explains how each entry of $\cpoly$
+arises.
+
+(iv) For $\Bwide$ the masses $V_i^N$ grow like $g'\log L_x$, and the bands lie in $(\exp(L_x^{1/10}),\exp(L_x^{1/5}))$.
+\end{remark}
+
+\subsubsection*{Coefficients and ranges}
+\begin{definition}\label{def:coeff}
+Let $C,B>0$. A sequence $\alpha=(\alpha_m)$ of complex numbers is in $\mathcal C_N(M)$ if, for some interval $I\subseteq(M,2M]$, it is
+supported on the integers $m\in I$ with $R_Z(m)=1$ and $(m,N)=1$, and satisfies $|\alpha_m|\le L_x^C$; similarly for
+$\mathcal C_N(\fN)$. It is in $\mathcal C^\mu_N(M;B)$ if
+\[
+\alpha_m=\mu(m)R_Z(m)\one_{(m,N)=1}\one_I(m)\,m^{iv}
+\]
+for an interval $I\subseteq(M,2M]$ and a real $v$ with $|v|\le L_x^{2B}$. The support condition $(m,N)=1$ is convention
+\textup{(G2)}.
+\end{definition}
+
+\begin{definition}\label{def:range}
+Let $N$ be even. For a fixed $\delta_0\in(0,1)$, the range $\mathcal R_{\delta_0}(N)$ is the set of triples $(x,M,\fN)$ with
+$x=2^{-j}N$ for an integer $j\ge1$, real $M,\fN\ge x^{1/5}/2$, and $X=M\fN$ satisfying
+\[
+x/5<X<\min(3x,N)\qquad\text{and}\qquad X\ge\delta_0N.
+\]
+The range $\mathcal R_{\mathrm{wide}}(N)$ is defined in the same way with $X\ge\delta_0N$ replaced by $N/X\le L_x^{1/40}$.
+\end{definition}
+
+\subsubsection*{The two squares}
+\begin{definition}\label{def:squares}
+Let a datum for $\mathfrak B$ at $(A,C)$ be given, let $N$ be even, $(x,M,\fN)$ as above, $Y\in2^{\mathbb Z}$, and
+$\alpha=(\alpha_m)$, $\beta=(\beta_n)$ complex sequences supported on $(M,2M]$ and $(\fN,2\fN]$ respectively. For
+$h\in\mathbb Z\smallsetminus\{0\}$ put
+\[
+S_Y(h):=\sum_{a\in\mathcal A^N}\eta(a/Y)\sum_{\substack{m,n\ge1\\ N-mn=ah}}\alpha_m\beta_n ,
+\]
+and define the \emph{signed square}
+\begin{align*}
+\Qsgn&:=\Bigl(\prod_{i=1}^KV_i^N\Bigr)^{-2}\sum_{h\in\mathbb Z\smallsetminus\{0\}}|S_Y(h)|^2\\
+&=\Bigl(\prod_{i=1}^KV_i^N\Bigr)^{-2}\sum_{a,b\in\mathcal A^N}\eta\Bigl(\frac aY\Bigr)\eta\Bigl(\frac bY\Bigr)
+\sum_{\substack{m,n,r,s\ge1\\ (N-mn)/a=(N-rs)/b\in\mathbb Z\smallsetminus\{0\}}}\alpha_m\overline{\alpha_r}\beta_n\overline{\beta_s}.
+\end{align*}
+With the torus $\TT=\mathbb R/\mathbb Z$, $\|\cdot\|$ the distance to the nearest integer and $e(t)=e^{2\pi it}$, put
+\[
+\mathfrak M_1:=\bigcup_{1\le k\le L_x^{A_0}}\ \bigcup_{\substack{h\bmod k\\(h,k)=1}}\bigl\{\varphi\in\TT:\ \|\varphi-h/k\|\le2L_x^{A_0}/Y\bigr\},
+\qquad
+\mathfrak M_N:=\{\varphi\in\TT:\ N\varphi\in\mathfrak M_1\},
+\]
+with $A_0$ from Definition~\ref{def:chain}, and for integers $t$
+\[
+H_N(t;a,b):=\psi_1\Bigl(\frac t{NY}\Bigr)\int_{\mathfrak M_N}e\bigl(\varphi\,(t-N(b-a))\bigr)\,d\varphi .
+\]
+The \emph{reflected major-arc model} is
+\[
+\Qmaj:=\Bigl(\prod_{i=1}^KV_i^N\Bigr)^{-2}\sum_{a,b\in\mathcal A^N}\eta\Bigl(\frac aY\Bigr)\eta\Bigl(\frac bY\Bigr)
+\sum_{m,n,r,s\ge1}\alpha_m\overline{\alpha_r}\beta_n\overline{\beta_s}\,H_N(bmn-ars;a,b).
+\]
+In both squares the pairs $(a,b)$ with a common prime factor are included.
+\end{definition}
+
+\begin{lemma}\label{lem:kernel}
+\textup{(i)} For every integer $t$,
+\[
+H_N(t;a,b)=\psi_1\Bigl(\frac t{NY}\Bigr)\,\one_{N\mid t}\int_{\mathfrak M_1}e\bigl(\varphi\,(t/N-b+a)\bigr)\,d\varphi .
+\]
+\textup{(ii)} If $(a,b)=1$, the integers $m,n,r,s$ are odd and $N$ is even, then $(N-mn)/a=(N-rs)/b\in\mathbb Z\smallsetminus\{0\}$
+if and only if
+\begin{equation}\label{eq:det}
+bmn-ars=-N(a-b).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+(i) Let $\widetilde{\mathfrak M}_1\subset[0,1)$ represent $\mathfrak M_1$. Then $\mathfrak M_N$ is represented by the disjoint union of
+the sets $(\widetilde{\mathfrak M}_1+j)/N$, $0\le j<N$. For an integer $u$,
+$\int_{\mathfrak M_N}e(\varphi u)\,d\varphi=N^{-1}\sum_{0\le j<N}e(ju/N)\int_{\widetilde{\mathfrak M}_1}e(\varphi'u/N)\,d\varphi'$,
+which is $\one_{N\mid u}\int_{\mathfrak M_1}e(\varphi'u/N)\,d\varphi'$, since for $N\mid u$ the integrand is $1$-periodic. Take
+$u=t-N(b-a)$; then $N\mid u$ if and only if $N\mid t$, and $u/N=t/N-b+a$.
+
+(ii) If both quotients equal $h\ne0$, then $b(N-mn)=a(N-rs)$, which is \eqref{eq:det}. Conversely, \eqref{eq:det} says
+$b(N-mn)=a(N-rs)$; since $(a,b)=1$, $a\mid N-mn$ and $b\mid N-rs$, and the two quotients are equal. They are nonzero because
+$N-mn$ is odd.
+\end{proof}
+
+Since the coefficients of Definition~\ref{def:coeff} are supported on $Z$-rough, hence odd, integers, Lemma~\ref{lem:kernel}(ii)
+applies to every pair of coprime marks in $\Qsgn$.
+
+\begin{remark}[The model at the shift $+2$]\label{rem:RE-LWW}
+L\"u, Wang and Wu define the corresponding quantities $Q_Y$ and $Q_Y^{\mathrm{maj}}$ for the shifted values $mn+2$ in place of the
+reflected values $N-mn$ \cite[(4.5) and~(4.9)]{LWW}, with unpunctured bands. Replacing $mn+2$ by $N-mn$ turns their determinant
+equation $bmn-ars=2(a-b)$ into \eqref{eq:det} and their kernel $H_{-2}$ into $H_N$. Their Proposition~4.2 bounds $Q_Y-Q_Y^{\mathrm{maj}}$
+and their Proposition~5.3 bounds $Q_Y^{\mathrm{maj}}$. In $\Qsgn$ the common quotient $h$ runs over all nonzero integers, since
+$N-mn$ need not be positive for $m$, $n$ in a dyadic box.
+\end{remark}
+
+\subsubsection*{The hypothesis}
+\begin{hypothesisRE}
+Let $\mathfrak B$ be one of $\Bexp$, $\Bpoly$, $\Bwide$, and let $\theta<1$, with $\theta=7/8$ if $\mathfrak B=\Bpoly$. Let $A,C,B>0$
+be fixed, let a datum for $\mathfrak B$ at $(A,C)$ be fixed (Definitions~\ref{def:chain} and~\ref{def:bands}), and, if
+$\mathfrak B\ne\Bwide$, let $\delta_0\in(0,1)$ be fixed. Then there are $x_0$ and $C_0$ such that, for every even $N$, every
+$(x,M,\fN)$ in $\mathcal R_{\delta_0}(N)$ (or in $\mathcal R_{\mathrm{wide}}(N)$ if $\mathfrak B=\Bwide$) with $x\ge x_0$, and every
+$Y\in2^{\mathbb Z}$, the following hold.
+\begin{itemize}
+\item[\textup{(RE1)}] \textup{(Reflected minor arcs.)} For all $\alpha\in\mathcal C_N(M)$ and $\beta\in\mathcal C_N(\fN)$,
+\[
+\bigl|\Qsgn-\Qmaj\bigr|\le C_0\,XY\,L_x^{-A}.
+\]
+\item[\textup{(RE2)}] \textup{(Reflected major arcs.)} If $\QRH(\theta)$ holds, then for all $\alpha\in\mathcal C^\mu_N(M;B)$ and
+$\beta\in\mathcal C_N(\fN)$,
+\[
+\bigl|\Qmaj\bigr|\le C_0\,XY\,L_x^{-A}.
+\]
+\end{itemize}
+The numbers $x_0$ and $C_0$ may depend on $A$, $C$, $B$, the datum, $\delta_0$ (if present), $\theta$, $\eta$ and $\psi_1$, but not
+on $N$, $x$, $M$, $\fN$, $Y$, $v$, the intervals or the coefficients. They need not be effective.
+\end{hypothesisRE}
+
+
+\begin{remark}\label{rem:RE-use}
+(i) \emph{How RE is used.} Theorems~B--D use Hypothesis RE only through the consequence
+$|\Qsgn|\le2C_0\,XY\,L_x^{-A}$ of (RE1) and (RE2), for $\alpha\in\mathcal C^\mu_N(M;B)$ and $\beta\in\mathcal C_N(\fN)$. Theorems~B
+and~C apply it with $C=2$ and $A=2A'+4$, where $A'$ is their target precision (\S\S\ref{ssec:B-typeII} and~\ref{ssec:C-deduction}),
+and Theorem~D with $C=1$ and $A=D_*>18$ (\S\ref{ssec:D-typeII}).
+
+(ii) \emph{Where $\QRH(\theta)$ enters.} (RE2) is formulated as a consequence of $\QRH(\theta)$, and (RE1) involves no zero-free
+region. In the proofs of Theorems~B--D, $\QRH(\theta)$ is used nowhere else. If the proof announced in \cite{Alpoge} holds, the
+antecedent of (RE2) is true for every $\theta\in[1/2,1)$, so that for such $\theta$ (RE2) asserts its major-arc bound outright;
+Hypothesis~RE remains unproved (part~(v)).
+
+(iii) \emph{Normalisation.} $\Qsgn\ge0$. Replacing $\beta$ by $\beta/c$ with $c>0$ multiplies $\Qsgn$ and $\Qmaj$ by $c^{-2}$, and
+likewise for $\alpha$. So if $|\beta_n|\le c\,L_x^C$ for a fixed $c\ge1$, (RE1) and (RE2) applied to $(\alpha,\beta/c)$ give the same
+bounds for $(\alpha,\beta)$ with $c^2C_0$ in place of $C_0$. In (RE1) a sequence $\alpha$ with $|\alpha_m|\le c\,L_x^C$ may be rescaled
+in the same way, at a further factor $c^2$. A sequence in $\mathcal C^\mu_N(M;B)$ satisfies $|\alpha_m|\le1$ and is not rescaled.
+
+(iv) \emph{Uniformity in $N$.} Hypothesis RE is stated uniformly over all even $N$, including those with many small prime factors.
+Under the puncturing (G1) and the support condition (G2), every mark and every Type~II variable is a unit modulo $N$.
+
+(v) \emph{Status.} Hypothesis RE is a statement of ours. It is not proved in this paper, and no proof of it is in print;
+\S\ref{ssec:credit} describes the earlier work closest to it. For $\Bpoly$, Appendix~\ref{app:poly}
+records how the band scale enters estimates of this kind, as evidence for $\RE(\Bpoly,7/8)$; that record is a census of uses,
+not a proof.
+\end{remark}
+
+\subsection{Classical inputs}\label{ssec:classical}
+
+We use the following results from the literature in the forms stated.
+
+\begin{lemma}[Bombieri--Vinogradov; {\cite[Theorem~18.9, display (18.11)]{Ko}}]\label{lem:BV}
+Fix $A\ge0$. For $x\ge2$ and $1\le Q\le x^{1/2}/(\log x)^{A+3}$,
+\[
+\sum_{q\le Q}\ \max_{y\le x}\ \max_{(a,q)=1}\Bigl|\pi(y;q,a)-\frac{\operatorname{li}(y)}{\varphi(q)}\Bigr|\ll_A\frac x{(\log x)^{A+1}},
+\qquad \operatorname{li}(y)=\int_2^y\frac{dt}{\log t}.
+\]
+\end{lemma}
+
+This is due to Bombieri \cite{Bombieri65} and A.~I.~Vinogradov \cite{Vinogradov65}; the proof gives no effectively computable implied
+constant \cite[\S7, p.~57]{Bombieri74}.
+Applied with $\max(A-1,0)$ in place of $A$ and restricted to $2\le z\le H$, it gives, for
+every $A>0$, $H\ge2$ and $Q\le H^{1/2}(\log H)^{-\max(A,1)-2}$,
+\[
+\sum_{m\le Q}\ \max_{(c,m)=1}\ \max_{2\le z\le H}\Bigl|\pi(z;m,c)-\frac{\operatorname{li}(z)}{\varphi(m)}\Bigr|\ll_A H(\log H)^{-A},
+\]
+the form used in \S\ref{ssec:B-typeI}.
+
+The next two statements are the M\"obius analogue and its divisor-weighted form; with Proposition~\ref{prop:vaughan} and
+Lemma~\ref{lem:rankin} below they are the inputs of the Type~I estimate in \S\ref{ssec:D-typeI}, and they are not part of
+Hypothesis RE.
+
+\begin{lemma}[{\cite[(3.1)]{LWW}}]\label{lem:BVmu}
+For every $A>0$ there is $B=B(A)>0$ such that, for $x\ge2$,
+\[
+\sum_{q\le x^{1/2}(\log x)^{-B}}\ \max_{(a,q)=1}\ \max_{y\le x}\ \Bigl|\sum_{\substack{n\le y\\ n\equiv a\ (\mathrm{mod}\ q)}}\mu(n)\Bigr|
+\ll_A\frac x{(\log x)^A}.
+\]
+\end{lemma}
+
+\begin{lemma}\label{lem:BVmu-weighted}
+For every integer $j\ge0$ and every $P>0$ there is $B=B(P,j)$ such that, for $y\ge2$,
+\[
+\sum_{q\le y^{1/2}(\log y)^{-B}}\tau(q)^j\ \max_{(c,q)=1}\ \max_{z\le y}\ \Bigl|\sum_{\substack{n\le z\\ n\equiv c\ (\mathrm{mod}\ q)}}\mu(n)\Bigr|
+\ll_{P,j}y(\log y)^{-P}.
+\]
+\end{lemma}
+
+\begin{proof}
+This is the argument of \cite[\S3]{LWW} for $j=1$. Let $E(q)$ denote the double maximum, so that $E(q)\le y/q+1$, and let
+$Q=y^{1/2}(\log y)^{-B}$. By Cauchy's inequality,
+\[
+\Bigl(\sum_{q\le Q}\tau(q)^jE(q)\Bigr)^2\le\Bigl(\sum_{q\le Q}E(q)\Bigr)\Bigl(\sum_{q\le Q}\tau(q)^{2j}\Bigl(\frac yq+1\Bigr)\Bigr)
+\ll_j\Bigl(\sum_{q\le Q}E(q)\Bigr)\,y(\log y)^{4^j},
+\]
+using $\sum_{q\le Q}\tau(q)^{2j}/q\ll_j(\log Q)^{4^j}$ and $\sum_{q\le Q}\tau(q)^{2j}\ll_jQ(\log Q)^{4^j-1}$. Lemma~\ref{lem:BVmu} with
+$A=2P+4^j$ and $B=B(2P+4^j)$ bounds the first factor by $y(\log y)^{-2P-4^j}$.
+\end{proof}
+
+\begin{lemma}[Rankin]\label{lem:rankin}
+Let $v_0\ge1$ be an integer and $0<\sigma<1$. For $E\ge1$ and $y\ge1$,
+\[
+\sum_{\substack{e>E\\ e\mid v_0^\infty}}\frac1e\le E^{-\sigma}\prod_{p\mid v_0}\bigl(1-p^{\sigma-1}\bigr)^{-1},\qquad
+\#\{e\le y:\ e\mid v_0^\infty\}\le y^{\sigma}\prod_{p\mid v_0}\bigl(1-p^{-\sigma}\bigr)^{-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Bound $\one_{e>E}\le(e/E)^\sigma$ and $\one_{e\le y}\le(y/e)^\sigma$, and sum over all $e\mid v_0^\infty$ by the Euler product.
+\end{proof}
+
+In \S\ref{ssec:D-typeI} the terms are grouped by their modulus before Lemma~\ref{lem:BVmu-weighted} is applied; each modulus arises
+from at most a fixed power of the divisor function many terms, which is why the weighted form is needed. This is the grouping of
+\cite[\S3]{LWW}. Lemma~\ref{lem:rankin} with $\sigma=1/2$ and $\sigma=1/20$ is used there as in \cite[(3.5)]{LWW}.
+
+We also use, in the forms stated at their first use:
+\begin{itemize}
+\item the prime number theorem for $\mu$ with de la Vall\'ee Poussin's error term, $\sum_{n\le y}\mu(n)\ll y\exp(-c_0\sqrt{\log y})$, hence
+  $\sum_{n\le y}\mu(n)\ll_b y(\log y)^{-b}$ for every fixed $b$, and $\sum_{n\ge1}\mu(n)/n=0$;
+\item Abel's theorem for Dirichlet series, and the Laurent expansion of the Riemann zeta function at $s=1$ (in the proof of
+  Lemma~\ref{lem:B-m01});
+\item Mertens' estimates $\sum_{p\le y}1/p=\log\log y+M_0+O(1/\log y)$ and $\prod_{p\le y}(1-1/p)^{-1}\ll\log y$
+  \cite[Theorem~3.4(b)--(c)]{Ko}, and Chebyshev's bound $\pi(z)\le2z/\log z$ for $z\ge2$;
+\item the divisor-moment bounds $\sum_{n\le y}\tau(n)^j\ll_jy(\log y)^{2^j-1}$ and $\tau^2\le\tau_4$, and the inequality
+  $\tau_4(n)\le4\sum_{d\mid n,\ d\le n^{3/4}}\tau_3(d)$;
+\item the Brun--Titchmarsh inequality in reduced residue classes, also on translated intervals \cite[Theorem~20.1]{Ko}
+  (\S\ref{ssec:D-sieve});
+\item Selberg's upper-bound sieve; the uniform constant and remainder that \S\ref{ssec:D-sieve} needs are proved there;
+\item for Theorem~A: Henriot's New Theorem~5 \cite[p.~377]{Henriot}, and the local formulas (L1)--(L3) for the logarithmic
+  derivatives of Dirichlet $L$-functions, uniform in the modulus \cite[Proposition~19, Exercise~45(i)--(ii) and display (46)]{TaoNotes},
+  stated in Appendix~\ref{app:contracts}.
+\end{itemize}
+
+\subsection{Table of inputs, and notation}\label{ssec:table}
+
+\begin{table}[ht]
+\small
+\caption{Inputs of Theorems~A--D. ``Preprint'' means not refereed; ``announced'' means a proof announced, not refereed, and not used
+in our proofs (\S\ref{ssec:qrh}); ``---'' means not used; ``template'' means that the proof is
+adapted and written out (\S\S\ref{ssec:B-typeI} and~\ref{ssec:D-typeI}). $\QRH(\theta)$ enters Theorem~A only through
+\S\ref{ssec:A-arith}, and Theorems~B--D only through (RE2). Mertens' estimates and divisor bounds are used throughout.}\label{tab:inputs}
+\begin{tabular}{@{}p{4.1cm}p{2.0cm}p{2.3cm}p{2.0cm}p{1.8cm}p{2.3cm}@{}}
+\toprule
+Input & Status & A & B & C & D\\
+\midrule
+\raggedright $\QRH(\theta)$; \cite[Thm.~1.1]{QRH} asserts $\theta=7/8$; for $\theta\in[1/2,1)$ it would follow from \cite{Alpoge} &
+  \raggedright preprint; announced & $\theta=7/8$ & fixed $\theta<1$ & $\theta=7/8$ & fixed $\theta<1$\\
+\cite{PD}, \cite{WDG}, \cite{Walsh}, \cite{HLWW} (\S\ref{ssec:preprints}) & preprints & used & --- & --- & ---\\
+\cite[Prop.~2.1]{LWW} (Prop.~\ref{prop:vaughan}) & preprint & --- & used & used & used\\
+\cite[Prop.~3.1]{LWW} & preprint & --- & template & template & template\\
+Hypothesis $\RE(\mathfrak B,\theta)$ & hypothesis & --- & $\Bexp$ & $\Bpoly$ & $\Bwide$\\
+Classical (\S\ref{ssec:classical}) & in print & \raggedright BV, Henriot, (L1)--(L3) & \raggedright BV, PNT for $\mu$ & as for B &
+  \raggedright BV for $\mu$, Brun--Titchmarsh, Selberg\tabularnewline
+$(I'_a)$, the hypothesis of Corollary~D.1 & open & --- & --- & --- & Corollary~D.1 only\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Hypothesis RE is modelled on \cite[Propositions~4.2 and~5.3]{LWW}, whose proofs draw on \cite{PD} and, through
+\cite[Proposition~2.2]{LWW}, on \cite[Lemma~3.9(ii)]{MSTT}. None of these is used in the proofs of Theorems~B--D beyond what
+Hypothesis RE states. Appendix~\ref{app:contracts} lists, for each preprint, the numbered statements used and the step that uses
+each one, with versions pinned.
+
+Table~\ref{tab:notation} fixes the notation that differs between sections.
+
+\begin{table}[ht]
+\small
+\caption{Notation.}\label{tab:notation}
+\begin{tabular}{@{}p{3.0cm}p{9.9cm}p{1.6cm}@{}}
+\toprule
+Symbol & Meaning & Where\\
+\midrule
+$N$ & the integer whose differences $N-p$ are studied: every large integer in Theorem~A, even in Theorems~B--D & all\\
+$L$, $L_x$ & $L=\log N$ in \S\S\ref{sec:thmA} and~\ref{sec:thmD}; $L=\log x$ in \S\S\ref{sec:thmB} and~\ref{sec:thmC}; $L_x=\log x$ always, and in Hypothesis RE & all\\
+$x$ & a block scale $x=2^{-j}N$; Theorems~B and~C take $x\in\mathcal X_N^\delta$ & \S\S2,4--6\\
+$Z$, $R_Z$, $U$, $V$, $c_V$ & $Z=\exp(L_x^{0.24})$; $R_Z(n)=\one_{P^-(n)>Z}$; $U=V=x^{1/5}$; $c_V(r)=\sum_{\ell\mid r,\,\ell>V}\Lambda(\ell)$ & \S2.2\\
+$K$; $K_0(A')$ & the number of bands; the least admissible $K$ in Theorem~B & \S\S2,4\\
+$E_0$, $G$, $A_0$ & the precision chain of Definition~\ref{def:chain}; $G=E_0+5$. With an argument, $G(N)$ is the Goldbach sum of \S\ref{sec:thmD} & \S\S2,4--6\\
+$\mathcal P_i^N$, $V_i^N$, $\mathcal A^N$ & punctured bands, their reciprocal masses, the marks & \S\S2,4--6\\
+$a$, $b$ & marks (elements of $\mathcal A^N$) in \S\S2, \ref{sec:thmB}, \ref{sec:thmC}. In \S\ref{sec:thmD}, where $a$ is the cut exponent of Theorem~D, the marks are written $A$, $B$ & \\
+$Y$; $Y'$ & the mark scale, $Y\in2^{\mathbb Z}$; the Bombieri--Vinogradov height in \S\ref{ssec:D-typeI} & \\
+$M$, $\fN$, $X$ & dyadic ranges of the Type~II variables, $X=M\fN$ & \\
+$A$; $D_*$; $C$; $B$ & the precision of RE; the precision at which \S\S\ref{sec:thmB}--\ref{sec:thmD} apply it; the coefficient exponent; the Mellin height exponent, $|v|\le L_x^{2B}$ & \\
+$\eta$, $\psi_1$, $\mathfrak M_1$, $\mathfrak M_N$, $H_N$ & dyadic cutoff, major-arc cutoff, major arcs, reflected kernel & \S2.3\\
+$\Qsgn$, $\Qmaj$, $S_Y(h)$ & the squares of Hypothesis RE; $Q_a=Ne^{-L^a/2}$ is the level in Theorem~D & \\
+$\theta$; $\theta_{\mathrm{HL}}$ & only the exponent in $\QRH(\theta)$; the level parameter of \cite{HL} & \S\S1,6\\
+$c_i$, $S_K$, $\varepsilon_\sharp$, $\varkappa$, $C^\sharp$, $b_\sharp$, $h_\sharp$ & the data of $\Bpoly$; $S_K=c_1+\dots+c_K$ & \S\S2,5, App.~B\\
+$g'$ & the width of the bands of $\Bwide$ & \S\S2,6\\
+$\delta$; $\delta_0$ & $x\ge\delta N$ in Theorems~B--C, and $\delta=L^{-g'}$ in \S\ref{sec:thmD}; the scale parameter of $\mathcal R_{\delta_0}(N)$ & \\
+$\varepsilon$, $C_H$ & the exponent and the constant in $(I'_a)$ only & \S\ref{sec:thmD}\\
+$C_B$ & the Bonferroni depth constant of the band indicator in \S\ref{ssec:D-typeI} & \S\ref{sec:thmD}\\
+$H$; $\one_H$ & the height in Lemma~\ref{lem:BV} and \S\ref{ssec:B-typeI}; in \S\ref{sec:thmD}, the property that every band is hit, and its indicator & \S\S2,4,6\\
+$\kappa$; $\varkappa$ & $\kappa(s)=\sum_{b\mid s}\mu(s/b)\log b\,\psi(\log b/\ell)$ in \S\ref{sec:thmD}; the hierarchy constant of $\Bpoly$ & \\
+$\Psi(y;d,N)$ & $\sum_{1\le n\le\min(y,N-1),\ n\equiv N\,(\mathrm{mod}\,d)}\Lambda(n)$ & \S\ref{sec:thmD}\\
+$k_0$; $D_0$ & the cutoff in the dual split of \S\ref{sec:thmD}, and $D_0=N/k_0$ & \S\ref{sec:thmD}\\
+\bottomrule
+\end{tabular}
+\end{table}
+

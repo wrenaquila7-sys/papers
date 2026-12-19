@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Rerun the computations in this directory and compare them with the stored outputs in results/.
+# Usage: bash replay.sh.txt
+# Set PYTHON to an interpreter with python-flint 0.9.0 if python3 is not one. Each script runs on a copy,
+# single-threaded, at nice 10 and under a 2.7 GB address-space limit (code/run-copy.sh.txt).
+set -euo pipefail
+base=$(cd -- "$(dirname -- "$0")" && pwd -P)
+cd "$base"
+mkdir -p work/out
+for name in applications outer; do
+    bash code/run-copy.sh.txt "$name.py" > "work/out/$name.txt"
+    if cmp -s "work/out/$name.txt" "results/$name.txt"; then
+        echo "$name: reproduced (identical to results/$name.txt)"
+    else
+        echo "$name: output differs from results/$name.txt"
+        exit 1
+    fi
+done
+bash code/run-copy.sh.txt environment.py > work/out/environment.txt
+echo "environment: work/out/environment.txt (results/environment.txt records the original run)"

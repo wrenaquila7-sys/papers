@@ -1,0 +1,1608 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[width=160mm,height=241mm,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,
+  urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={The Aldous-Fill stationary cover-time bound at small and large orders},
+  pdfauthor={Wren Aquila}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\avg}{avg}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\F}{\mathrm F}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\res}{\mathcal R}
+\newcommand{\cov}{\Sigma}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cb}{\mathcal C}
+\newcommand{\score}{\mathcal Q}
+\newcommand{\rankvec}{\xi}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title{The Aldous--Fill stationary cover-time bound\\ at small and large orders}
+\author{Wren Aquila}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Aldous and Fill conjectured that a reversible chain on $n$ states
+started in stationarity has expected cover time at least
+$(n-1)H_{n-1}$. We prove this for $n\le36$ and for $\log n\ge2000$.
+For $n\ge2$ in these ranges, only simple random walk on the complete
+graph attains the bound. We minimize the cover-occupation energy over
+weighted networks, using the starting law to charge for time spent
+at each vertex.
+Two independent discovery orders give a variance inequality at a
+minimum. We express the excess over the complete graph in terms of
+the order of first visits. For large orders, a change of rates bounds
+the probability of avoiding a state while covering a prescribed set.
+We use this to control the last few discoveries and prove the result
+by descent. For small orders the first-visit identity gives one
+quadratic form per order, for which we supply rational certificates.
+\end{abstract}
+
+\section{Introduction}
+
+Write $C$ for the cover time of a discrete-time Markov chain on $n$
+states. The initial state counts as visited at time zero. Put
+$H_j=\sum_{a=1}^j 1/a$, with $H_0=0$. All logarithms are natural.
+For simple random walk on $K_n$, the mean waiting time with $k$ states
+still unseen is $(n-1)/k$. Aldous and Fill ask whether the resulting
+mean cover time is minimal when the initial state has the stationary
+law $\pi$ \cite[Open Problem 6.30]{AF}. The starting law matters.
+For example, attach a leaf to $K_4$ and start there. The formulas for
+the mean and the number of returns in \cite[Example 6.29]{AF} give
+\[
+       \E_{\rm leaf}C=1+3H_3+2(1+H_3)/4=95/12<25/3=4H_4 ,
+\]
+where the last value is the mean on $K_5$ \cite[p.~1]{Goel}.
+
+\begin{theorem}\label{thm:main}
+Let the chain be finite, irreducible and reversible. If $n\le36$ or
+$\log n\ge2000$, then
+\[
+                     \E_\pi C\ \ge\ (n-1)H_{n-1}.
+\]
+For $n\ge2$ in these ranges, equality holds precisely when each
+state moves uniformly to the other $n-1$ states. For $n=1$ both
+sides are zero.
+\end{theorem}
+
+\paragraph{Network form.}
+We prove a stronger statement. On a connected weighted network with
+Laplacian $L$, run the continuous-time walk with generator $-L$ until
+its cover time $C_{\rm ct}$. Start with a probability law $w$ and
+charge $w_i$ per unit time spent at vertex $i$. The expected total
+charge is the \emph{cover-occupation energy} of $w$. Write $\gamma(L)$
+for its minimum over $w$. For $n\ge2$ in the ranges of
+Theorem~\ref{thm:main} and $\tr L=n-1$, we prove
+\[
+       \gamma(L)=\min_w \E_w\int_0^{C_{\rm ct}}w_{X_s}\,\dd s
+         \ \ge\ H_{n-1},
+       \qquad \text{with equality exactly at } L=P:=I-\one\one\T/n .
+\]
+The large-order proof is independent of the finite certificates.
+These results leave a finite middle range untreated.
+
+\subsection*{Prior work}
+Feige \cite{Feige} proved the asymptotically sharp lower bound
+$(1-o(1))n\log n$ for unweighted graphs, even from the best initial
+state. For stationary reversible chains with arbitrary weights,
+Goel \cite[Theorem 1.1]{Goel} obtained the sharp leading term
+$n\log n/(1-p_{\rm hold})$, where $p_{\rm hold}$ is the probability
+of a holding step in stationarity.
+
+Goel also proved the \emph{strict} Aldous--Fill inequality under
+several explicit conditions for $n\ge e^{15}$. Put
+$\delta=(3\log\log n+3.6)/\log n$. Write $v$ and $v_0$ for the
+total variation distances from uniform of $\pi$ and of the stationary
+law of the jump chain, respectively. By \cite[Theorem 1.1(2)--(3)]{Goel}
+the inequality is strict whenever
+\[
+ p_{\rm hold}\ge\frac{2\log\log n+3.07}{\log n},\qquad
+ v\ge\delta,\qquad\text{or}\qquad 1-(1-p_{\rm hold})(1-v_0)\ge\delta .
+\]
+Let $\mathsf P$ be the transition matrix and set
+$\eta=1+\max(0,-\lambda_{\min}(\mathsf P))$. With $\lambda_1(\mathsf P)=1$,
+write Kemeny's constant as $\sum_{j=2}^n(1-\lambda_j(\mathsf P))^{-1}$.
+Goel \cite[Theorem 1.2]{Goel} proves strict inequality if this constant
+is at least $3n(\log n)\sqrt\delta$, or at least $n(4\log\log n+1)$
+when $\pi$ is uniform. The same theorem gives strict inequality if
+$\tr(\mathsf P^{2j})/n\ge4\sqrt{\eta\delta}$ for some integer $j\ge1$,
+or if the simple support has average degree at most $D$ for some
+$D\ge2$ with $40\eta D\delta\le1$.
+These criteria cover planar supports for $\log n\ge16500$,
+supports of genus at most $g$ for $n\ge\max(12g,e^{20000})$,
+and graphs excluding a fixed minor once $80D\delta\le1$ for the
+corresponding average degree bound $D$ \cite[Corollary 1.3]{Goel}.
+Goel \cite[Section~9]{Goel} lists the restrictions these bounds
+impose simultaneously on any counterexample with $n\ge e^{15}$.
+
+Goel's exact results also include weighted trees, cycles, unicyclic
+graphs of order at least five and rank-one complete graphs, as well as
+classes of dense unweighted regular graphs
+\cite[Theorems 1.4--1.7]{Goel}.
+Shmalo \cite[Theorem 1]{ShmaloSmall} proved the exact inequality with
+uniqueness on three and four states. For simple random walk on
+connected simple graphs, Shmalo \cite[Theorems 1.1--1.2]{ShmaloLarge}
+proved it through order ten and at all sufficiently large orders,
+allowing arbitrary holding probabilities.
+
+We build on Goel's variational reduction, positive definiteness of the
+cover-occupation matrix and Schur complement comparison
+\cite[Lemma 2.1 and Theorem 1.4]{Goel}. Our discovery identity starts
+from his first-visit telescoping formula \cite[Lemma 2.4(1)]{Goel}.
+Long \cite[Theorem 1]{Long} disproved Goel's proposed degree-weighted
+elimination inequality. Our descent uses a single vertex chosen at a
+global minimum. Long also proved that the loopless uniformly weighted
+complete graph is a strict local minimum of the stationary mean
+up to common scaling at each fixed order $n\ge3$, even with holding
+allowed.
+This settles the local case of Goel's Open Problem~9.2 \cite{Goel}.
+Theorem~\ref{thm:main} answers that problem for all positive edge
+weights on $K_n$ when $5\le n\le36$.
+
+\subsection*{Outline}
+Under the optimal starting law the first and last discoveries have
+the same distribution. Using two independent walks,
+Section~\ref{sec:network} proves complete support at a minimum and
+bounds the variance under this law by a multiple of the squared
+Laplacian. Section~\ref{sec:order} writes the excess over the complete
+graph as a positive term plus an error quadratic in $L^+-P$.
+
+The challenge is to control this error even near the uniform network.
+At large orders, Sections~\ref{sec:avoid} and~\ref{sec:large} isolate
+a square and bound the remaining terms using the starting law and the
+probability that two given vertices are among the last few discoveries.
+Deleting one vertex at a time removes a temporary degree restriction.
+At small orders, adding terms of conditional mean zero leads to a
+positive definite form in $n(n-1)-1$ variables.
+Sections~\ref{sec:finite}--\ref{sec:replay} give the construction and
+its rational certificates.
+
+\section{Minimizing the occupation energy}\label{sec:network}
+
+For $n\ge2$ let $c_{ij}=c_{ji}\ge0$ be the conductances of a connected
+network on $V$, with $c_{ii}=0$. Write
+\[
+ d_i=\sum_j c_{ij},\qquad L=\diag(d)-c,\qquad
+ P=I-\one\one\T/n,\qquad A=L^+ .
+\]
+Thus $A$ inverts $L$ on the space $\one^\perp$ of contrasts and
+vanishes on constants. A centered matrix has zero row and column sums.
+We use column probabilities, coordinate vectors $e_i$ and the
+Frobenius pairing $\ip{U}{V}=\tr(U\T V)$. Matrix inequalities refer
+to the positive semidefinite order.
+
+\subsection{The first and last laws}
+
+Run the continuous-time walk with generator $-L$. For nonempty
+$J\subseteq V$, let $Z_J$ be the inverse of $L$ restricted to rows and
+columns outside $J$, padded with zeros, with $Z_V=0$. This is the
+matrix of mean occupation times before first hitting $J$, by the
+grounded Poisson equation. For starting law $w$ the hitting law is
+\begin{equation}\label{eq:flux}
+                 p_J=w-LZ_J w .
+\end{equation}
+Indeed the right side vanishes outside $J$, and on $J$ it counts the
+initial mass and the expected incoming flux before stopping. For
+nonempty $B\subseteq V$ set
+\[
+ \epsilon_J=(-1)^{|J|+1},\qquad
+ G_B=\sum_{\varnothing\ne J\subseteq B}\epsilon_J Z_J,\qquad G=G_V .
+\]
+For $G$ this is Long's principal-inverse formula \cite[(2)]{Long},
+with $J$ indexing the deleted vertices. Shmalo
+\cite[Section~2, (2)]{ShmaloSmall} gives the corresponding alternating
+sum for the stationary mean without holding.
+At any time the alternating sum over nonempty subsets of the unseen
+members of $B$ indicates that $B$ is still uncovered. Hence $G_Bw$
+gives the expected occupations before covering $B$. All means are
+finite, since from every state a covering walk has positive probability
+in a bounded time. Similarly, summing the point masses at the first
+member of $J$ in discovery order leaves just the last member of $B$.
+Thus $I-LG_B$ sends the initial law to the law of the last discovery
+in $B$.
+
+For $B=V$ the cover-occupation energy of $w$ is $w\T G w$. We recall
+Goel's variational argument \cite[Lemma 2.1(3)]{Goel}. A vertex can
+be last exactly when deleting it leaves connected support.
+Any such vertex can be last from every other start, and there are
+at least two by taking leaves of a spanning tree. Thus the
+column-stochastic matrix $Q=I-LG$ has a unique
+stationary probability $\mu$, positive precisely on these vertices.
+On contrasts $I-Q$ is self-adjoint for the inner product $x\T A y$,
+with associated bilinear form $x\T G y$. Its eigenvalues are positive,
+since $Q$ is an $\ell^1$ contraction and has no fixed contrast other
+than zero. Also $LG\mu=0$, so $G\mu=\gamma\one$ with
+$\gamma=\mu\T G\mu>0$ by the initial holding time. Splitting any
+vector into a multiple of $\mu$ and a contrast gives
+\begin{equation}\label{eq:min}
+ G\succ0,\qquad \gamma=\gamma(L)=\min_{\one\T w=1} w\T G w,\qquad
+ \mu=\frac{G^{-1}\one}{\one\T G^{-1}\one}.
+\end{equation}
+In particular $\gamma=1/(\one\T G^{-1}\one)$, as in
+\cite[(2)]{Long}. The expected cost of covering $V$ when charging
+$\mu_i$ per unit time at $i$ is $\gamma$ from \emph{every} start.
+
+For the discrete chain take $c_{ij}$ proportional to the off-diagonal
+stationary flows, symmetric by reversibility. With loop flows $\ell_i$
+in the same units put $m_i=d_i+\ell_i$, so $\pi=m/(\one\T m)$.
+Let $h$ be the vector of mean step counts to hit $J$. Multiplying
+the first-step equation at $i\notin J$ by $m_i$ gives $(Lh)_i=m_i$.
+Since $h$ vanishes on $J$, we have $h=Z_Jm$. Inclusion-exclusion
+therefore gives $Gm$ as the vector of mean cover times.
+
+Averaging and applying \eqref{eq:min} gives Goel's holding reduction
+\cite[Lemma 2.2(2a)]{Goel}. See also Shmalo's holding identity
+\cite[Proposition~3, (3)]{ShmaloSmall} and Long \cite[(3)]{Long}.
+\begin{equation}\label{eq:discrete}
+ \E_\pi C=\frac{m\T Gm}{\one\T m}
+       \ge(\one\T m)\gamma\ge(\tr L)\gamma .
+\end{equation}
+If any loop flow is positive the last inequality is strict. Since
+$\gamma(aL)=\gamma(L)/a$ for $a>0$, we normalize from now on by
+\[
+                \tr L=t=n-1,\qquad H=H_t .
+\]
+At $L=P$ symmetry gives uniform $\mu$ and $\gamma=H$ by the
+complete-graph calculation. Thus \eqref{eq:discrete} reduces
+Theorem~\ref{thm:main} to its network form.
+
+\subsection{Two orders and the first variation}
+
+For any initial law $w$ define
+\[
+ M_B(w)=\sum_{\varnothing\ne J\subseteq B}\epsilon_J p_Jp_J\T .
+\]
+It is supported on $B\times B$ and its row sums give the last law
+on $B$. For two independent walks from $w$, restrict the two orders
+of first appearances to $B$. For distinct $i,j\in B$, the sets $J$
+whose first members are $i,j$ respectively must contain both, with
+$i$ before $j$ in the first order and $j$ before $i$ in the second.
+Optional members are exactly those later than $i$ in the first and
+later than $j$ in the second. The alternating sum is $-1$ when the
+orders have these orientations and there is no optional member, and
+zero otherwise. In particular
+\begin{equation}\label{eq:sign}
+           (M_B(w))_{ij}\le0\quad(i\ne j),\qquad M_B(w)\succeq0 ,
+\end{equation}
+since this is a Laplacian plus a nonnegative diagonal.
+
+\begin{proposition}\label{prop:minimum}
+A global minimum at trace $t$ exists. At every such minimum the support
+is complete, $\mu>0$, $\gamma\le H$ and
+\begin{equation}\label{eq:circuit}
+ \cb:=M_V(\mu)-\mu\mu\T=\frac{\gamma}{t}L^2,\qquad
+ (L^2)_{ij}<0\quad(i\ne j),\qquad
+ \cov:=\diag(\mu)-\mu\mu\T\preceq\frac{\gamma}{n}L^2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The closed simplex of edge weights at fixed trace is compact. At a
+disconnected limit some cut has weight $\epsilon\to0$. Choose the
+side $S$ with $\mu(S)\ge1/2$. Paths starting there must exit before
+finishing, so by Cauchy--Schwarz
+\[
+ \gamma\ge\mu_S\T L_{SS}^{-1}\mu_S
+       \ge\frac{\mu(S)^2}{\one_S\T L_{SS}\one_S}
+       \ge\frac1{4\epsilon}.
+\]
+Here vectors in a principal submatrix use just those coordinates.
+Continuity on connected support follows from \eqref{eq:min}. The
+uniform competitor gives $\gamma\le H$ at a minimum.
+
+Put $h_J=Z_J\mu$ and $B_0=\sum_{J\ne\varnothing}\epsilon_J h_Jh_J\T$.
+The grounded inverses and the formula for $\mu$ are smooth locally,
+including along admissible variations of an incomplete support.
+Differentiation, using $G\mu=\gamma\one$ and $\one\T\dot\mu=0$, gives
+\[
+ \dot\gamma=-\ip{B_0}{\dot L},\qquad
+ \ip{L}{B_0}=\gamma,\qquad LB_0L=\cb .
+\]
+The second identity uses $Z_J L Z_J=Z_J$ and the third follows from
+\eqref{eq:flux} and $\sum_J\epsilon_J p_J=\mu$.
+
+Transferring weight from any present edge to any other pair shows
+that $b_{ij}=(e_i-e_j)\T B_0(e_i-e_j)$ is maximal on every present
+edge. Its maximum is $2\gamma/t$ by the weighted sum over edges.
+Let $k=\gamma/t$ and let $\Omega$ have diagonal zero and off-diagonal
+entries $k-b_{ij}/2$. Then $\Omega$ is entrywise nonnegative and supported
+on missing edges. Expanding $b_{ij}$ and using $L\one=0$ gives
+$\cb=kL^2+L\Omega L$. Pair with $\Omega$ to obtain
+\[
+ 0\ge\ip{\cb}{\Omega}
+    =k\ip{L^2}{\Omega}+\|L^{1/2}\Omega L^{1/2}\|_{\F}^2\ge0 .
+\]
+Indeed \eqref{eq:sign} gives the first sign, and on a missing edge
+$(L^2)_{ij}=\sum_a c_{ia}c_{aj}\ge0$. The vanishing square says that
+$\Omega$ vanishes as a form on contrasts. Testing $e_i-e_j$ gives
+$\Omega_{ij}=0$.
+Any incomplete connected support contains two nonadjacent vertices at
+distance two. They would have $(L^2)_{ij}>0$, contradicting
+$\cb=kL^2$. Thus all vertices can be last, and
+$\cb_{ij}\le-\mu_i\mu_j<0$ for $i\ne j$.
+
+To prove the variance bound, list the vertices with no vertex later
+in both independent orders, in increasing order of the first walk.
+Their positions in the other order strictly decrease. The list runs
+from the second walk's last vertex to the first walk's last vertex.
+Its consecutive pairs are exactly the oppositely ordered pairs with
+no optional member in the count above. Indeed a common later vertex
+can be extended to a maximal one between the pair, and domination of
+either endpoint would itself supply an optional member. Conversely
+any intervening maximal vertex is optional.
+
+Close this path by one edge, using zero energy for a singleton list.
+Then $\cb$ is half the expected Laplacian of the resulting circuit.
+For the path edges this follows off the diagonal from the alternating
+count and exchange of the two walks. Half the expected closing-edge
+Laplacian is $\cov$ by independence of their last vertices. The row
+sums determine the diagonals. On any real function the path energy
+is at least $1/t$ times the closing energy, since the path has at most
+$t$ edges. Hence $\cb\succeq(n/t)\cov$, as claimed.
+\end{proof}
+
+\subsection{Deleting one vertex}\label{sec:deletion}
+
+For $n\ge3$ let $L_i$ be the Schur complement on removing $i$, and put
+\[
+ s_i=\frac{(L^2)_{ii}}{d_i}=d_i+\frac{\sum_{j\ne i}c_{ij}^2}{d_i},
+ \qquad \gamma_n=\min_{\tr L=n-1}\gamma(L)
+\]
+where the minimum ranges over connected networks of order $n$.
+The new conductances are $c_{jk}+c_{ji}c_{ik}/d_i$, and
+$\tr L_i=t-s_i$. For each nonempty $J\subseteq V\setminus\{i\}$,
+completing the square in the grounded system gives
+\[
+ \mu\T Z_J\mu=\mu_i^2/d_i+w\T Z_J(L_i)w,\qquad
+ w_j=\mu_j+\mu_i c_{ij}/d_i\quad(j\ne i).
+\]
+The alternating sum over these $J$ is the cost to cover $V\setminus
+\{i\}$. Since $w$ is a probability, we obtain the comparison of
+\cite[proof of Theorem 1.4(2)]{Goel} and its rescaled form
+\begin{equation}\label{eq:delete}
+ \gamma(L)\ge\mu_i^2/d_i+\gamma(L_i),\qquad
+ \gamma_{n-1}\le\frac{t-s_i}{t-1}\gamma(L).
+\end{equation}
+In particular at a minimum, if $\gamma_{n-1}=H_{t-1}$, then
+\begin{equation}\label{eq:inductcap}
+                s_i\le 1+\frac{t-1}{tH}\quad\text{for every }i .
+\end{equation}
+More generally, at any minimum with $s_i\le s$ for all $i$,
+\begin{equation}\label{eq:degree}
+ d_i\le (t/n)s_i\le D:=ts/n,\qquad \lambda_{\max}(L)^2\le2Ds .
+\end{equation}
+These follow from Cauchy--Schwarz on the incident weights and the
+absolute row sums of $L^2$ in \eqref{eq:circuit}.
+
+\section{An identity for the excess}\label{sec:order}
+
+In this section the network is arbitrary with $\tr L=t$. Use the law
+$\mu$ of \eqref{eq:min} for both starting and charging. Put
+\[
+ R=(I-\one\mu\T)A(I-\mu\one\T),\qquad g_i=R_{ii},\qquad E=A-P .
+\]
+We have $R\mu=0$, $LR=I-\mu\one\T$ and $PRP=A$. The cost to hit $y$
+from $x$ has mean
+\begin{equation}\label{eq:hit}
+ g_y-R_{xy}=\tfrac12(\res_A(x,y)+g_y-g_x),\qquad
+ \res_Z(x,y)=(e_x-e_y)\T Z(e_x-e_y).
+\end{equation}
+Indeed the column $g_y\one-Re_y$ vanishes at $y$ and applying $L$
+gives $\mu$ off $y$. From $\mu$ the mean hitting cost is $g_y$.
+The same identities hold for any common starting and charging law
+when $R$ is centered using that law.
+
+\subsection{Averaging the order}
+
+For a target set $B$ of size $b_0\ge1$, write $v_{b_0},\ldots,v_1$ for
+its members in order of discovery. We count backwards so that $m$
+is the number of targets still unseen just before discovering $v_m$.
+For $B=V$, $v_n$ is the starting state and $v_1$ is the last state
+discovered. Let $T_x$ be the accumulated charge at the first visit
+to $x$. The pathwise identity
+\[
+ T_{v_1}-\frac1{b_0}\sum_{x\in B}T_x
+    =\sum_{m=2}^{b_0}\sum_{j<m}
+           \frac{T_{v_j}-T_{v_m}}{m(m-1)}
+\]
+follows by collecting coefficients. At the discovery of $v_m$ the set
+of remaining targets is known. Summing over that set before taking a
+conditional expectation permits use of the strong Markov property
+and \eqref{eq:hit}. Telescoping again on the $g$'s gives Goel's
+identity \cite[Lemma 2.4(1)]{Goel} in our clock,
+\begin{equation}\label{eq:targets}
+ \E T_{v_1}=\frac12\left(\frac1{b_0}\sum_{x\in B}g_x+\E g_{v_1}\right)
+       +\E\sum_{m=2}^{b_0}\sum_{j<m}
+               \frac{\res_A(v_m,v_j)}{2m(m-1)} .
+\end{equation}
+
+The stationary discrete-time version also follows from Shmalo's
+record identity \cite[Lemma 2.5]{ShmaloLarge}. Give the targets
+independent exponential priorities of equal mean. Conditional on
+the discovery order, the probability that $v_m$ and a specified
+later target form a consecutive record pair is
+$\int_0^1 u(1-u)^{m-2}\,\dd u=1/[m(m-1)]$. The auxiliary mean
+terms cancel by $H_{b_0}=1+\sum_{m=2}^{b_0}1/m$.
+
+Now take $B=V$ and write $\rankvec_m=e_{v_m}$ and
+$S_m=\{v_1,\ldots,v_m\}$. For $m<n$ this is the set still unseen
+immediately after discovering $v_{m+1}$. Both $v_n$ and $v_1$ have
+law $\mu$.
+For centered symmetric $Z$ put
+\begin{equation}\label{eq:W}
+ \ip WZ=\frac12\left(\frac{\tr Z}n+Z_{v_1v_1}\right)
+          +\sum_{m=2}^n\sum_{j<m}\frac{\res_Z(v_m,v_j)}{2m(m-1)} .
+\end{equation}
+We can take $W$ centered by projecting on both sides. It is positive
+definite on contrasts, and $\ip WP=H$. Expanding the two averages
+of $g$ in \eqref{eq:targets} cancels the terms in $\mu\T A\mu$.
+Thus $\gamma=\E\ip WA$.
+
+For a set $S$ let $u_S=\one_S/|S|$ and
+$P_S=\diag(\one_S)-|S|u_Su_S\T$, the projection onto contrasts
+supported on $S$. At size $m<n$, the past means the walk through the
+discovery of $v_{m+1}$. In particular $S=S_m$ is known. Write $p$ for
+the conditional law of $v_m$. By \eqref{eq:flux},
+$A(\rankvec_{m+1}-p)=P Z_S\rankvec_{m+1}$ is constant on $S$.
+Consequently any vector $f=P_S f$ known from this past satisfies
+\begin{equation}\label{eq:drift}
+ \E[\rankvec_m\T f\mid\text{past}]
+  =\E[(\rankvec_{m+1}-\rankvec_m)\T E f\mid\text{past}] .
+\end{equation}
+Indeed the $P$ part of $A=P+E$ contributes $-p\T f$.
+
+\begin{lemma}\label{lem:order}
+Set $a_2=0$ and
+\[
+ a_m=\frac{m(H_{m-1}-1)/(m-2)-1/2}{m-1}\quad(m\ge3),\qquad
+ b=\frac{t}{n}\left(\frac12-a_n\right).
+\]
+For $2\le m<n$ define
+\[
+ f_m(Z)=P_{S_m}\left(a_m\diag(P_{S_m} ZP_{S_m})+
+                     \frac b{m-1}\diag Z\right),\qquad
+ K(Z)=\sum_{m=2}^{n-1}(\rankvec_{m+1}-\rankvec_m) f_m(Z)\T .
+\]
+Here $\diag$ of a matrix denotes its diagonal vector. For any fixed
+symmetric centered $Z$ in site coordinates,
+\begin{equation}\label{eq:average}
+         \E\ip WZ=\frac Ht\tr Z-\E\ip E{K(Z)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On a suffix $S$ of size $m$ the uniform-permutation mean of the
+remaining double sum in \eqref{eq:W} is
+$\Phi(S)=(H_m-1)\tr(P_S Z)/(m-1)$, with value zero at size one.
+This uses $\sum_{\{i,j\}\subseteq S}\res_Z(i,j)=m\tr(P_S Z)$.
+Add $\Phi(S\setminus\{v_m\})-\Phi(S)$ to the summand at size $m$,
+summed over $j<m$. With $Z'=P_S ZP_S$ the summand is
+$(Z'_{v_mv_m}+\tr Z'/m)/(2(m-1))$ and the trace after removal drops
+by $mZ'_{v_mv_m}/(m-1)$. The result is
+$-a_m\rankvec_m\T P_S\diag Z'$, also at $m=2$ where it vanishes.
+
+The uniform mean of \eqref{eq:W} is $H\tr Z/t$. Beyond this mean,
+the size-$n$ term and the endpoint in \eqref{eq:W} contribute together
+$(1/2-a_n)(\mu-u_V)\T\diag Z$ in expectation. Telescoping
+$u_{S_{m-1}}-u_{S_m}=-(\rankvec_m-u_{S_m})/(m-1)$ and using both
+endpoint laws gives
+\[
+ \mu-u_V=-\frac tn\E\sum_{m=2}^{n-1}
+                     \frac{\rankvec_m-u_{S_m}}{m-1}.
+\]
+Thus the entire correction is $-\E\sum_{m=2}^{n-1}\rankvec_m\T f_m(Z)$.
+Apply \eqref{eq:drift}.
+\end{proof}
+
+\subsection{Two forms of the identity}
+Put $X=L-P$, $Y=P-A=-E$. Then $\tr X=0$ and
+\[
+             XY=YX=X-Y=A+L-2P\succeq0 .
+\]
+For large orders we apply \eqref{eq:average} directly to $E$,
+obtaining
+\begin{equation}\label{eq:energy}
+ \gamma-H=\frac Ht\tr E-\E\ip E{K(E)},\qquad
+ \tr E=\sum_{\lambda>0}\frac{(1-\lambda)^2}{\lambda}
+       \ge\frac{\|E\|_{\F}^2}{\|A\|_{\op}} ,
+\end{equation}
+where $\lambda$ runs over the positive eigenvalues of $L$ with
+multiplicity. For small orders we use $E=XY-X$ and apply
+\eqref{eq:average} to $X$. This gives
+\begin{equation}\label{eq:quadratic}
+              \gamma-H=\E\ip Y{WX-K(X)} .
+\end{equation}
+At $n=2$ the normalization forces $L=P$. At $n=3$ we have
+$a_3=1/2$ and $b=0$, so $K=0$. Then \eqref{eq:energy} already gives
+the claim with uniqueness.
+
+\section{Two ways to avoid a vertex}\label{sec:avoid}
+
+Throughout this section take a global minimum at trace $t$. Thus
+\eqref{eq:circuit} holds and $\mu_i\le1/2$, since the events of being
+first and last are disjoint for each vertex. If every $\mu_i\ge x$,
+then $\cov\succeq xP$ by minimizing the sum of squared deviations over
+the choice of center. In particular
+\begin{equation}\label{eq:massgap}
+             \lambda_2(L)\ge\sqrt{nx/H},
+\end{equation}
+where $\lambda_2$ is the least positive eigenvalue. We first estimate
+$\mu_i$ by deleting excursions into $i$. We then change the rates
+continuously to control the largest mean hitting cost $g_i$.
+
+\subsection{The trace walk}
+
+\begin{lemma}\label{lem:mass}
+Fix $i$, write $d=d_i$, $p_j=c_{ij}/d$ for $j\ne i$ and
+$r=\sum_{j\ne i}p_j^2$. In sums below $j,k$ exclude $i$, and sums over
+$j\ne k$ are ordered. Put
+\[
+ \phi(z)=\int_0^1\log(1+uz)\,\dd u=(1+1/z)\log(1+z)-1,\qquad
+ z_{jk}=\frac{d p_jp_k}{c_{jk}} .
+\]
+If $d_j\le D$ for all vertices, then with
+$\Psi(x)=(1-x)\log((1-x)/x)$ we have
+\begin{equation}\label{eq:mass}
+ \Psi(\mu_i)\le H\,\mathcal B_i,\qquad
+ \mathcal B_i=d+d\sum_{j\ne k}p_jp_k\phi(z_{jk})
+       \le d[1+(1-r)\phi(2D/d)]\le\tfrac32 D\log 3 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Start from $\mu$ conditional on starting outside $i$. Erase time spent
+at $i$ and stop the trace walk when it covers $V\setminus\{i\}$. At
+$j$ excursions via $i$ returning at $k$ have rate
+$w_{jk}=d p_jp_k$ in trace time. Those returning to $j$ are invisible
+marks of rate $w_{jj}$. A visible jump $j\to k$ has rate
+$c_{jk}+w_{jk}$. Conditional on the trace path with occupation times
+$t_j$ and jump counts $N_{jk}$, the probability of no excursion is
+\[
+       \exp\left(-\sum_j w_{jj}t_j\right)
+       \prod_{j\ne k}(1+w_{jk}/c_{jk})^{-N_{jk}} .
+\]
+This follows by competing exponential clocks, including the jump that
+completes the cover. Both $\E t_j$ and $\E N_{jk}$ use the initial
+law $\mu$ conditioned on starting outside $i$. Summing over visits
+before the trace cover gives $\E N_{jk}=(c_{jk}+w_{jk})\E t_j$.
+Coupling with the original walk gives
+$(1-\mu_i)\E t_j\le\gamma$ by $G\mu=\gamma\one$. No excursion implies
+that $i$ is last. Multiply by $1-\mu_i$ for the initial conditioning
+and apply Jensen's inequality to the exponential. This gives
+\[
+ \Psi(\mu_i)\le\gamma\left(\sum_j w_{jj}+
+       \sum_{j\ne k}(c_{jk}+w_{jk})\log(1+w_{jk}/c_{jk})\right)
+       =\gamma\mathcal B_i .
+\]
+By \eqref{eq:circuit}, $c_{ij}c_{ik}\le(d_j+d_k)c_{jk}$, so
+$z_{jk}\le2D/d$. The function $\phi$ is increasing and concave with
+$\phi(0)=0$, so $d\phi(2D/d)$ is nondecreasing in $d$. This proves
+the bounds.
+\end{proof}
+
+\subsection{A change of rates for a partial cover}
+
+Choose $i$ maximizing $g_i$, and put
+\[
+ g=g_i,\quad
+ g_*=\min\{g,\min_{x\ne i}(g-R_{xi})\},\quad
+ D_\mu=\diag(\mu),\quad \rho=\|D_\mu^{1/2}R D_\mu^{1/2}\|_{\op}.
+\]
+Since $R$ is positive semidefinite, $|R_{xi}|\le g$.
+The hitting costs give $g_*>0$. For $0\le z<1$ take
+$\mathcal V_z=\{x:R_{xi}>zg\}$ and $B=V\setminus\mathcal V_z$.
+Then $i\in\mathcal V_z$ and $B$ is nonempty since $\mu\T R e_i=0$.
+
+\begin{lemma}\label{lem:tilt}
+If $\rho<g_*$, then
+\begin{equation}\label{eq:avoid}
+ \mu(\mathcal V_z)\ge\frac12\exp\left\{-\frac{\gamma}{g(1-z)^2}
+             \exp\left(\frac{\rho g}{g_*^2(1-\rho/g_*)}\right)\right\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $0\le u\le1$ let
+\[
+ \psi=\one-uRe_i/g,\quad D_\psi=\diag(\psi),\quad w=D_\psi\mu,\quad
+ c^u_{xy}=\psi_x \psi_y c_{xy}.
+\]
+The vector $w$ is a probability. Write $L_u$ for the new Laplacian
+and $\mathcal T(u)$ for the expected cost to cover $B$, starting from and
+charging $w$. At $u=1$ omit the isolated vertex $i$.
+
+First compare paths at $u=1$. On $V\setminus\{i\}$ use rates
+$c_{xy} \psi_y/\psi_x$ and start with $w$. Their sum at $x$ is
+$d_x-\mu_x/(g\psi_x)$, since $L\psi=(\mu-e_i)/g$. Up to the time $\sigma$
+of covering $B$, the path density of the original process started from
+$\mu$ and killed on hitting $i$, relative to this new process, is
+\[
+ \frac{1}{\psi_{X_\sigma}}\exp\left(-\frac1g
+       \int_0^\sigma\frac{\mu_{X_a}}{\psi_{X_a}}\,\dd a\right).
+\]
+The jump ratios telescope to $\psi_{X_0}/\psi_{X_\sigma}$, cancelling the
+initial factor $1/\psi_{X_0}$. The exponential is the ratio of holding
+factors. This includes the covering jump and paths of length zero.
+Multiplying the rates at $x$ by $\psi_x^2$ gives the network $c^1$,
+dividing time there by $\psi_x^2$. Charging $w_x$ then shows that the
+integral has mean $\mathcal T(1)$. Covering $B$ before hitting $i$ puts the
+last vertex in $\mathcal V_z$. As $\max \psi\le2$, Jensen's inequality gives
+\begin{equation}\label{eq:likelihood}
+                      \mu(\mathcal V_z)\ge\tfrac12 e^{-\mathcal T(1)/g}.
+\end{equation}
+
+We next compare $\mathcal T(1)$ to $\mathcal T(0)$. For $u<1$ let
+$R_u=(I-\one w\T)L_u^+(I-w\one\T)$. Use $p_J,Z_J$ for this network
+and law. Direct multiplication gives
+\[
+              R_u p_J=(w\T Z_J w)\one-Z_Jw .
+\]
+This is constant on $J$, so $p_J\T R_u p_J=w\T Z_J w$ and the two
+terms involving $\dot p_J$ in its derivative vanish. Indeed $\dot p_J$
+is supported on $J$ and sums to zero. With $M_u=M_B(w)$ in the changing
+network, inclusion-exclusion gives
+\begin{equation}\label{eq:partial}
+                 \mathcal T(u)=\ip{M_u}{R_u},\qquad
+                 \dot{\mathcal T}(u)=\ip{M_u}{\dot R_u}.
+\end{equation}
+In addition to $M_u\succeq0$ we have
+\begin{equation}\label{eq:diag}
+ (M_u R_u)_{xx}=(M_u\one)_x(R_u)_{xx}
+     +\sum_{y\ne x}(-(M_u)_{xy})\big((R_u)_{xx}-(R_u)_{yx}\big)\ge0
+\end{equation}
+by \eqref{eq:sign} and the hitting-cost interpretation.
+
+Set $\mathcal A_u=D_\psi R_u D_\psi$. With componentwise division,
+\[
+ L_u=D_\psi N_u D_\psi,\qquad
+ N_u=L-\frac ug\diag\big((\mu-e_i)/\psi\big),\qquad
+ \mathcal A_u\mu=0,\qquad \mathcal A_u N_u=I-\psi\mu\T .
+\]
+Here $L\psi=u(\mu-e_i)/g$ gives the factorization. Thus
+$\mathcal A_u$ inverts the compression of $N_u$ to the fixed space
+$\mu^\perp$. Explicitly, for
+a matrix $O$ whose columns form an orthonormal basis of that space,
+$\mathcal A_u=O(O\T N_u O)^{-1}O\T$. Differentiating yields
+$\dot{\mathcal A}_u=-\mathcal A_u\dot N_u \mathcal A_u$.
+Since $(u/\psi_x)'=1/\psi_x^2$, undoing the factors $D_\psi$ gives
+\begin{equation}\label{eq:derivative}
+ \dot R_u=\Lambda_u R_u+R_u\Lambda_u+g^{-1} R_u(D_\mu-e_i e_i\T)R_u,\qquad
+ \Lambda_u=\diag(Re_i/(g \psi)).
+\end{equation}
+On $B$ we have $(\Lambda_u)_{xx}\le z/(1-uz)$. Hence the first two terms
+contribute at most $2z\mathcal T(u)/(1-uz)$ to \eqref{eq:partial} by
+\eqref{eq:diag}.
+
+At $u=0$ the compression formula says that $R$ inverts $L$ as a form
+on $\mu^\perp$. It follows from the definition of $\rho$ that
+$x\T D_\mu x\le\rho x\T Lx$ there, by taking the squared norm of
+$D_\mu^{1/2}R^{1/2}$. Off $i$ we have $\psi_x\ge g_*/g$. The exceptional
+coefficient at $i$ has favorable sign, so on $\mu^\perp$,
+$N_u\succeq(1-\rho/g_*)L$. Testing at $\mathcal A_u x$ gives
+$\mathcal A_u D_\mu \mathcal A_u\preceq \rho \mathcal A_u/(1-\rho/g_*)$. Also
+\[
+ D_\psi^{-1}(D_\mu-e_i e_i\T)D_\psi^{-1}\preceq(g/g_*)^2 D_\mu .
+\]
+Substitute these two bounds into the last term of
+\eqref{eq:derivative} and pair with $M_u\succeq0$. We get
+\[
+ \dot{\mathcal T}(u)\le\left(\frac{2z}{1-uz}+
+                   \frac{\rho g}{g_*^2(1-\rho/g_*)}\right)\mathcal T(u).
+\]
+
+The cost is continuous at $1$. In each system grounded on a nonempty
+$J\subseteq B$, eliminate $i$. Its degree is of order $1-u$, and its
+incident conductances and $w_i$ are also of order $1-u$. All Schur corrections
+to matrix, source and constant cost tend to zero. The remaining
+grounded matrix has an invertible limit by complete support, or is
+empty. Integrating the differential inequality, using $\mathcal T(0)\le\gamma$
+and then \eqref{eq:likelihood}, proves \eqref{eq:avoid}.
+\end{proof}
+
+\section{Large orders}\label{sec:large}
+
+Our main step is the following statement at a \emph{single} order.
+It requires no induction hypothesis.
+
+\begin{proposition}\label{prop:large}
+Suppose $\ell=\log n\ge1000$. At a global minimum, if
+\begin{equation}\label{eq:ceiling}
+                    s_i\le1+4/H\quad\text{for all }i ,
+\end{equation}
+then $L=P$.
+\end{proposition}
+
+Here is how the exponents enter the proof. Write $\tau=\|E\|_{\F}$.
+First the trace walk gives $\mu_i\ge n^{-1.68}$, so
+\eqref{eq:massgap} gives $\|A\|_{\op}\le n^{.35}$.
+The positive term in \eqref{eq:energy} is therefore at least
+$H n^{-1.35}\tau^2$. The change of rates bounds the entries of $R$.
+With these bounds we show that any given pair survives among the
+last $m$ discoveries with probability at most $3000(m/n)^{1.45}$.
+
+We next separate a nonnegative square by conditioning on the past
+just before each search for a new vertex. Summation by parts converts the pair
+bound into a loss of order $n^{-1.45}\tau^2$. The starting vertex
+contributes a boundary term of order $H^{3/2}n^{-3/2}\tau^2$.
+Both exponents $1.45$ and $3/2$ exceed $1+.35$, so the positive
+term dominates even for arbitrarily small $\tau>0$. Finally,
+Section~\ref{sec:descent} removes \eqref{eq:ceiling} by descent.
+Terminating decimals are exact rationals. Recall that
+$\ell\le H\le\ell+1$.
+
+\subsection{Bounds for the inverse}
+
+By \eqref{eq:degree}, $d_i\le1.004$ and $\lambda_{\max}(L)<2$.
+The diagonal of \eqref{eq:circuit} and $\mu_i\le1/2$ give
+$\mu_{\max}\le 3H/n$. Multiplying the variance inequality on both
+sides by $R$ gives
+\[
+ R D_\mu R\preceq\frac Hn(I-\one\mu\T)(I-\mu\one\T).
+\]
+Testing at $e_i$ and, separately, multiplying on both sides by
+$D_\mu^{1/2}$ gives
+\begin{equation}\label{eq:rho}
+       \sum_x\mu_x R_{xi}^2\le 2H/n,\qquad
+       \rho^2\le H\mu_{\max}/n,\qquad \rho\le 2H/n .
+\end{equation}
+For the norm bound use
+$D_\mu^{1/2}(I-\one\mu\T)=(I-\sqrt\mu\sqrt\mu\T)D_\mu^{1/2}$,
+where the square root of the probability vector is entrywise.
+
+We also have a coarse bound on the full inverse. In
+\eqref{eq:mass} use the looser degree bound $D=1+4/H$. Then
+$H\mathcal B_i\le (H+4)(3/2)\log 3<1.66\ell$.
+At $x=n^{-1.68}$, $\Psi(x)>1.67\ell$ by $\log(1-x)\ge-2x$.
+Since $\Psi$ decreases on $(0,1/2]$, \eqref{eq:massgap} yields
+\begin{equation}\label{eq:op}
+           \mu_i\ge n^{-1.68},\qquad
+           \|A\|_{\op}\le\sqrt{H n^{.68}}\le n^{.35}.
+\end{equation}
+
+Take $i,g,g_*$ as in Lemma~\ref{lem:tilt}. By trace
+Cauchy--Schwarz, $\tr R\ge\tr A\ge t$, so $t/n\le g\le\gamma$.
+For $x\ne i$, maximality gives
+\[
+ g-R_{xi}\ge\tfrac12\res_A(x,i)\ge1/\lambda_{\max}(L).
+\]
+Thus $g_*\ge1/2$. With the threshold $1/H$, \eqref{eq:rho} gives
+$\mu(\mathcal V_{1/H})\le8H^3/n$, while the inner exponent in \eqref{eq:avoid}
+is at most $16H^2/n$. Taking logarithms yields
+\begin{equation}\label{eq:gmax}
+ g\le\frac{H\exp(16H^2/n)}
+          {(1-1/H)^2(\ell-\log(16H^3))}<1.028 .
+\end{equation}
+Indeed $16H^2/n\le H^{-2}$, and an upper bound is
+\[
+ (1+2/H^2)(1-1/H)^{-2}
+    \left(1-\frac{1+\log16+3\log H}{H}\right)^{-1}.
+\]
+Each factor decreases for $H\ge1000$, and at $1000$ one can use
+$\log16<2.78$ and $\log1000<6.91$.
+
+In the $A$ inner product on contrasts project $e_x-\mu$ onto $Le_x$.
+The latter has squared norm $d_x$ and its inner products with
+$e_x-\mu$ and $e_y-\mu$ for $y\ne x$ are $1-\mu_x$ and $-\mu_x$.
+Cauchy--Schwarz on the residual gives
+\begin{equation}\label{eq:projection}
+ .995\le\frac{(1-\mu_x)^2}{d_x}\le g_x,\qquad
+ \left|R_{xy}+\frac{(1-\mu_x)\mu_x}{d_x}\right|
+   \le\sqrt{\left(g_x-\frac{(1-\mu_x)^2}{d_x}\right)g_y}.
+\end{equation}
+The first bound uses $d_x\le1.004$ and $\mu_x\le3H/n$.
+In particular $R_{xy}\le\sqrt{.033\cdot1.028}<.185$ off the diagonal.
+
+For a lower bound, set $a=H^2$. The minimum principle implies that
+$(L+aD_\mu)^{-1}$ is entrywise nonnegative. Subtracting $\one\one\T/a$
+gives the inverse of the compression to $\mu^\perp$, extended to
+annihilate $\mu$, as is seen by multiplying on the right by
+$L+aD_\mu$. On that space $L\preceq L+aD_\mu\preceq(1+a\rho)L$,
+as in the proof of Lemma~\ref{lem:tilt}. Thus
+\[
+ 0\preceq R-\left((L+aD_\mu)^{-1}-\one\one\T/a\right)\preceq a\rho R.
+\]
+Cauchy--Schwarz bounds each entry of the difference in modulus by
+$a\rho g$. In particular $R_{xy}\ge-1/a-a\rho g>-.001$ by
+\eqref{eq:rho} and \eqref{eq:gmax}. Together the bounds give
+\begin{equation}\label{eq:entries}
+ .995\le g_x\le1.028,\qquad
+ -.001\le R_{xy}\le.185\quad(x\ne y).
+\end{equation}
+In particular
+\begin{equation}\label{eq:diagbound}
+                1/2\le 1+E_{xx}=A_{xx}+1/n\le2 .
+\end{equation}
+For the lower bound use $A_{xx}d_x\ge(1-1/n)^2$. For the upper bound
+use $A=PRP$, the row means of $R$ being at least $-.001$ and its
+grand mean at most $.185+1.028/n$.
+
+For $x\notin S$ and $m=|S|\ge100$, the upper bound improves to
+\begin{equation}\label{eq:meanR}
+                   -.001\le e_x\T R u_S\le.045 .
+\end{equation}
+Indeed, $\tr(P_S A)\tr(P_S L)\ge(m-1)^2$ by Cauchy--Schwarz applied
+to $A^{1/2}P_S,L^{1/2}P_S$, and $\tr(P_S L)\le1.004m$. Hence
+\[
+ u_S\T R u_S=\avg_{y\in S}g_y-\tr(P_S A)/m
+              \le1.028-.99^2/1.004 .
+\]
+Apply the projection in \eqref{eq:projection} against $u_S-\mu$,
+dropping the nonpositive projection term. The upper bound is
+$\sqrt{.033(1.028-.99^2/1.004)}<.045$.
+
+\subsection{Two late discoveries}
+
+\begin{lemma}\label{lem:pair}
+Under the assumptions of Proposition~\ref{prop:large}, for any fixed
+pair $I$ of distinct vertices and $2\le k\le n$,
+\begin{equation}\label{eq:pair}
+                 \Prob(I\subseteq S_k)\le3000(k/n)^{1.45}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\chi_m$ indicate $I\subseteq S_m$. For $m<n$ put
+\[
+ \Phi_I(S,x)=\sum_{y\in I}R_{yx}-2u_S\T R e_x,\quad
+ c_*=1.215,\quad \Theta_m=\E[\chi_m(c_*-\Phi_I(S_m,v_{m+1}))].
+\]
+For $2\le m<n$ write $S=S_m$, $j=v_m$, $x_0=v_{m+1}$ and let $p$ be
+the conditional law of $j$ given the past. On $\chi_m=1$ the
+conditional mean of $\Phi_I(S,j)$ is $\Phi_I(S,x_0)$, since
+$R(e_{x_0}-p)$ is constant on $S$ by the voltage argument for
+\eqref{eq:drift}.
+Put $v=u_{S\setminus\{j\}}\T R e_j$ and $\Delta_j=g_j-v$. The mean on
+$S$ is $v+\Delta_j/m$. Replacing it by $v$ and removing paths with
+$j\in I$ gives the exact recursion
+\[
+ \Theta_{m-1}=\Theta_m-\frac2m\E[\chi_m\Delta_j]
+    +\E\left[\chi_m\one_{\{j\in I\}}
+                    \left(\sum_{x\in I}R_{xj}-2v-c_*\right)\right].
+\]
+The last term is nonpositive by \eqref{eq:entries}, since
+$1.028+.185+.002=c_*$. For $m\ge101$, \eqref{eq:meanR} gives
+$\Delta_j\ge.950$. For $m\ge100$ we have
+$.84\le c_*-\Phi_I(S,x_0)\le1.307$ on survival by the same two bounds.
+Hence $\Theta_{m-1}\le(1-1.45/m)\Theta_m$ for $m\ge101$, using
+$1.9/1.307>1.45$. Starting with $\Theta_{n-1}\le1.307$ and stopping at
+$k'=\max(k,100)$ for $k<n$ gives
+\[
+ \Prob(I\subseteq S_k)\le\frac{1.307}{.84}
+       \left(\frac{k'+1}{n}\right)^{1.45}
+\]
+by $\sum_{m=k'+1}^{n-1}1/m\ge\log(n/(k'+1))$. This suffices since
+$(1.307/.84)101^{1.45}<3000$, and $k=n$ is immediate.
+\end{proof}
+
+\subsection{The diagonal square}\label{sec:square}
+
+We now estimate the second term in \eqref{eq:energy}. The key is to
+separate the mean diagonal on the remaining set before applying any
+absolute bounds. The fluctuations around that mean then contribute
+a positive square.
+
+Write $z=\diag E$ for the diagonal vector and $F=E-\diag z$ for the
+off-diagonal part. For $S=S_m$ and $j=v_m$ put
+\[
+ \begin{gathered}
+ z^{(m)}=P_S z,\qquad \delta_m=z^{(m)}_j,\qquad
+ r^{(m)}=P_S F\one_S,\qquad \sigma_m=1+u_S\T z,\\
+ U_m=\sum_{i\in S}F_{ij}^2,\qquad
+ B_m=\sum_{i,k\in S}F_{ik}^2=2\sum_{k=1}^m U_k .
+ \end{gathered}
+\]
+In particular $U_1=0$ and $1/2\le\sigma_m\le2$ by
+\eqref{eq:diagbound}. For $2\le m<n$, expanding the projection in
+Lemma~\ref{lem:order} gives
+\begin{equation}\label{eq:coef}
+ \begin{gathered}
+ f_m(E)=\alpha_m z^{(m)}-q_m r^{(m)},\qquad
+ \alpha_m=\frac{H_m-3/2+b}{m-1},\qquad q_m=\frac{2a_m}{m},\\
+ \zeta_m=f_m(E)/\sigma_m,\qquad \zeta_1=0 .
+ \end{gathered}
+\end{equation}
+Indeed $P_S\diag(P_S E P_S)=P_S(z-2E u_S)$.
+
+Write $\E_m$ for expectation given the walk through the discovery
+of $v_{m+1}$. The set $S_m$ and hence $\sigma_m$ are then known.
+In \eqref{eq:drift} applied to $f_m(E)$ the diagonal contribution on
+the right is $-z_j f_m(E)_j$, since $v_{m+1}\notin S_m$.
+Write $z_j=\sigma_m-1+\delta_m$ and move the mean term to the left.
+Dividing by $\sigma_m$ gives
+\[
+ -\E_m[f_m(E)_j]
+    =\E_m\left[\delta_m(\zeta_m)_j+
+         (F_{\cdot j}-F_{\cdot v_{m+1}})\T\zeta_m\right].
+\]
+Now take expectations and use
+$\E\ip E{K(E)}=\E\sum_m f_m(E)_{v_m}$. Collecting columns of $F$ gives
+\begin{equation}\label{eq:square}
+ \begin{split}
+ -\E\ip E{K(E)}=\E\bigg[&
+  \sum_{m=2}^{n-1}\left(
+    \frac{\alpha_m}{\sigma_m}\delta_m^2
+    -\frac{q_m}{\sigma_m}\delta_m r^{(m)}_{v_m}
+    + F_{\cdot v_m}\T(\zeta_m-\zeta_{m-1})\right)\\
+    &\hspace{20mm}{}-F_{\cdot v_n}\T \zeta_{n-1}\bigg].
+ \end{split}
+\end{equation}
+The differences of the $\zeta_m$ arise only after the conditional
+expectation has been taken at each size.
+
+\begin{lemma}\label{lem:square}
+Under the assumptions of Proposition~\ref{prop:large}, put $\omega_m=H_m/m$.
+The expression inside the expectation on the right of
+\eqref{eq:square} is at least
+\begin{equation}\label{eq:error}
+       -10^{16}\sum_{m=2}^{n-1}\frac{\omega_m}{m}U_m
+       -10^4\frac Hn \tau\sqrt{U_n}
+\end{equation}
+on every discovery order.
+\end{lemma}
+
+\begin{proof}
+We give explicit bounds to keep the estimate uniform in $\tau$. Here
+$1/4\le b\le1/2$ by its definition and $a_n\le2H/t$. Write
+$\Delta x_m=x_m-x_{m-1}$ for $m\ge3$. From \eqref{eq:coef},
+\[
+ \omega_m/6\le \alpha_m\le2\omega_m,\qquad 0\le q_m\le12\omega_m/m,\qquad
+ |\Delta \alpha_m|\le10\omega_m/m,\qquad |\Delta q_m|\le100\omega_m/m^2 .
+\]
+For the first difference use $H_m-H_{m-1}=1/m$. For the second,
+$q_2=0$, $q_3=1/3$, and for $m\ge4$ subtract consecutive terms of
+$q_m=2(H_{m-1}-1)/((m-1)(m-2))-1/(m(m-1))$. This bounds the absolute
+difference by
+\[
+ \frac{2}{(m-1)^2(m-2)}+
+ \frac{4(H_{m-2}-1)}{(m-1)(m-2)(m-3)}+
+ \frac{2}{m(m-1)(m-2)} .
+\]
+Since $|\Delta\sigma_m|=|\delta_m|/(m-1)\le3/m$, the difference bounds
+for $\alpha_m/\sigma_m$ and $q_m/\sigma_m$ are respectively
+$500\omega_m/m$ and $5000\omega_m/m^2$.
+
+For the centered vectors we have
+\[
+ |r^{(m)}_j|^2\le2mU_m+2B_m,\qquad
+ \|r^{(m)}\|\le\sqrt{mB_m},\qquad
+ \|z^{(m)}\|^2=\sum_{k=2}^m\frac{k}{k-1}\delta_k^2 .
+\]
+The first two follow by Cauchy--Schwarz on the row sum and the
+overall mean. The last follows by subtracting the sums of centered
+squares before and after one removal. On the retained coordinates
+$S_{m-1}$ the change in $z^{(m)}$ has norm
+$|\delta_m|/\sqrt{m-1}$. The change in $r^{(m)}$ has norm at most
+$\sqrt{U_m}+|r^{(m)}_j|/\sqrt{m-1}$, by projecting the lost column
+and adjusting the mean of the old vector. Therefore, using
+$\omega_{m-1}\le2\omega_m$,
+\begin{equation}\label{eq:retained}
+ \|(\zeta_m-\zeta_{m-1})_{S_{m-1}}\|\le10^4 \omega_m
+  \left(\frac{\|z^{(m)}\|}m+\frac{|\delta_m|}{\sqrt m}
+       +\frac{\sqrt{B_m}}{m^{3/2}}+\frac{\sqrt{U_m}}m\right).
+\end{equation}
+At $m=2$ this follows directly from $q_2=0$. The lost coordinate
+does not enter the column pairing since $F_{jj}=0$. Also
+$\|\zeta_{n-1}\|\le10^4 H\tau/n$ by \eqref{eq:coef}, since
+$\|z^{(n-1)}\|\le \tau$ and $\|r^{(n-1)}\|\le\sqrt n \tau$.
+
+Put $S_0=\sum_{m=2}^{n-1}\omega_m\delta_m^2$ and
+$T_0=\sum_{m=2}^{n-1}(\omega_m/m)U_m$. Interchanging sums gives
+\[
+ \sum_{m=2}^{n-1}\frac{\omega_m}m\|z^{(m)}\|^2\le10 S_0,\qquad
+ \sum_{m=2}^{n-1}\frac{\omega_m}{m^2}B_m\le10 T_0 .
+\]
+Indeed $\sum_{m\ge k}H_m/m^2\le5H_k/k$ by summing
+$H_m\le H_k+\log(m/k)$ against $m^{-2}$ and comparing with the
+integral. An extra $1/m$ costs at most $1/k$. Multiply
+\eqref{eq:retained} by $\sqrt{U_m}$ and sum by Cauchy--Schwarz.
+The four terms, apart from $10^4$, cost at most
+$\sqrt{10 S_0T_0},\sqrt{S_0T_0},\sqrt{10}T_0,T_0$, respectively.
+The mixed diagonal term costs at most
+$24\sqrt{S_0}\sqrt{2T_0+20T_0}$ by the bound on $r^{(m)}_j$.
+The positive terms contribute at least $S_0/12$. Completing the
+square in
+$S_0/12-10^6(\sqrt{S_0T_0}+T_0)$ and using the bound on $\zeta_{n-1}$
+proves \eqref{eq:error}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:large}]
+Since $F$ has zero diagonal, Lemma~\ref{lem:pair} gives
+\[
+ \E B_m=\sum_{i\ne j} F_{ij}^2\Prob(\{i,j\}\subseteq S_m)
+       \le3000(m/n)^{1.45}\tau^2 .
+\]
+For $a_m^*=H_m/m^2$ we have
+$0\le a_m^*-a_{m+1}^*\le2H_m/m^3$. Extend the nonnegative sum
+defining $T_0$ in the preceding proof through $n$. Summation by parts
+with $2U_m=B_m-B_{m-1}$ gives
+\[
+ \E T_0\le \tfrac12 a_n^* \tau^2+
+       3000 n^{-1.45} \tau^2\sum_{m=2}^{n-1}H_m m^{-1.55}
+       \le 10^5 n^{-1.45}\tau^2 .
+\]
+For the last inequality use $H_m\le1+\log m$ and
+$\int_1^\infty(1+\log x)x^{-3/2}\,\dd x=6$.
+Also $\E U_n\le(3H/n)\tau^2$ by the starting law. Combining
+\eqref{eq:energy}, \eqref{eq:op}, \eqref{eq:square} and
+Lemma~\ref{lem:square} gives
+\[
+ \gamma-H\ge \tau^2\left(
+       \frac{H}{t n^{.35}}-10^{21}n^{-1.45}
+       -10^4\frac Hn\sqrt{\frac{3H}{n}}\right).
+\]
+Relative to the first term in parentheses the losses sum to at most
+$10^{21}n^{-.10}/H+10^4\sqrt{3H}\,n^{-.15}<1$.
+Indeed use $H\ge1000$ in the denominator and $H\le1+\ell$ in
+the numerator, after which both bounds decrease for $\ell\ge1000$.
+Since $\gamma\le H$, we have $\tau=0$ and $L=P$.
+\end{proof}
+
+\subsection{Descent without a base case}\label{sec:descent}
+
+By \eqref{eq:inductcap} and Proposition~\ref{prop:large}, the first
+order at which the network bound or its uniqueness fails, if any,
+must have $\log n<1000$. To obtain an unconditional result at large
+orders we need a bound that holds even after a possible first failure.
+We use
+\begin{equation}\label{eq:coarse}
+                 H/3\le\gamma_n\le H\qquad(\log n\ge1000).
+\end{equation}
+At least $n/5$ vertices have degree at most $5/4$ by the trace.
+For two distinct such vertices
+\[
+ \res_A(i,j)\ge\frac4{d_i+d_j+2c_{ij}}\ge\frac45
+\]
+by Cauchy--Schwarz. Apply \eqref{eq:targets} to the set of these
+vertices, of size $m$. The two endpoint terms are nonnegative,
+and the resistance sum gives at least $(2/5)(H_m-1)\ge H/3$,
+using $m\ge n/5$ and $H\le1+\log n$. This proves \eqref{eq:coarse}.
+
+If a nonuniform minimum exists at order $m$ with $\log m\ge1000$,
+Proposition~\ref{prop:large} gives some $s_i>1+4/H_{m-1}$. By
+\eqref{eq:delete},
+\begin{equation}\label{eq:descent}
+ \gamma_{m-1}<
+ \left(1-\frac4{(m-2)H_{m-1}}\right)\gamma_m
+ <\left(\frac{H_{m-2}}{H_{m-1}}\right)^4\gamma_m .
+\end{equation}
+The last inequality uses $(1-x)^4\ge1-4x$ at
+$x=1/((m-1)H_{m-1})$. Even if the original minimum ties the uniform
+one, the next minimum is strictly below uniform.
+
+Suppose $\log n\ge2000$ and there is a nonuniform minimum. Iterate
+\eqref{eq:descent} down to $k=\lceil\sqrt n\rceil$, taking a new
+global minimum at every order. All these orders have logarithm at
+least $1000$, and
+\[
+ \frac{\gamma_k}{H_{k-1}}<
+       \left(\frac{H_{k-1}}{H_{n-1}}\right)^3
+       \le\left(\frac{\tfrac12\log n+2}{\log n}\right)^3<\frac13 .
+\]
+This contradicts \eqref{eq:coarse} and proves the large-order
+assertion for networks.
+
+\section{Small orders and the quadratic form}\label{sec:finite}
+
+We now use induction, starting with $n=2,3$ as proved in
+Section~\ref{sec:order}. Suppose $4\le n\le36$ and
+$\gamma_{n-1}=H_{t-1}$. Fix a global minimum at order $n$. By
+\eqref{eq:inductcap} and \eqref{eq:degree} we can use
+\begin{equation}\label{eq:smallcap}
+ f=1/t,\qquad s=1+(1-f)/H,\qquad D=st/n,\qquad
+ s_i\le s,\quad d_i\le D .
+\end{equation}
+For each order Table~\ref{tab:intervals} specifies two rational
+numbers $h,k$. We prove that every nonzero eigenvalue of $L$ belongs
+to $[\lambda_*,h]$ with $\lambda_*=h/k$. We first describe how the
+certificate uses this information.
+
+\subsection{Terms with controlled expectation}
+
+Use rank coordinates, so $e_m$ now denotes the unit vector at rank
+$m$, $S_m=\{1,\ldots,m\}$ and $n$ is the starting rank. The
+matrices $W$ and the map $K$ of Section~\ref{sec:order} have the
+same formula in these coordinates on every path. Allow $X,Y$ to be
+arbitrary centered symmetric matrices, subject only to $\tr X=0$.
+Call the inputs $X=L-P$, $Y=P-A$ in the random rank coordinates
+the network inputs. Start with the quadratic form
+\[
+                     \score_0(X,Y)=\ip Y{WX-K(X)} .
+\]
+Its expectation on network inputs is $\gamma-H$ by
+\eqref{eq:quadratic}. We make three additions.
+
+\paragraph{Endpoints.}
+For $(U,V)=(X,X),(Y,Y),(X,Y)$ take arbitrary multiples of
+\begin{equation}\label{eq:endpoints}
+          (UV)_{nn}-(UV)_{11},\qquad U_{nn}V_{nn}-U_{11}V_{11}.
+\end{equation}
+These have mean zero because the two endpoints have the same law.
+
+\paragraph{Conditional identities.}
+For scalars $c_{mj}'$, $2\le m<n$ and $m\le j\le n$, set
+\[
+ F_m(V)=P_{S_m}\left(c_{mm}'\diag V+
+                 \sum_{j=m+1}^n c_{mj}' V e_j\right),\qquad
+ N(V)=\sum_{m=2}^{n-1}(e_{m+1}-e_m)F_m(V)\T .
+\]
+Let $J$ be the symmetric representative of the linear functional
+$\ip JV=-\sum_{m=2}^{n-1}e_m\T F_m(V)$ on symmetric matrices.
+Add
+\begin{equation}\label{eq:predict}
+           \ip Y{JX-N(X)}+\ip Y{N(Y)} .
+\end{equation}
+For network inputs write $Z_0=XY=YX=X-Y$. Since $e_{m+1}\T F_m(Z_0)=0$,
+\eqref{eq:predict} becomes
+$\sum_m(e_{m+1}-e_m)\T A F_m(Z_0)$.
+In site coordinates $F_m(Z_0)$ uses only the remaining set and the
+already discovered vertices of ranks $j>m$. It is centered on that
+set, so the constant-voltage argument for \eqref{eq:drift} makes
+each term have conditional mean zero.
+
+\paragraph{Variance.}
+Add a nonnegative multiple of
+\begin{equation}\label{eq:varadd}
+               \|Y(e_n-e_1)\|^2-\frac{4H}{n}\|X\|_{\F}^2 .
+\end{equation}
+This has nonpositive mean. Indeed, subtracting the common endpoint
+mean in site coordinates and using
+$\|a-b\|^2\le2\|a\|^2+2\|b\|^2$ gives
+\[
+ \E\|Y(e_n-e_1)\|^2\le4\tr(Y^2\cov)
+       \le(4H/n)\|LY\|_{\F}^2=(4H/n)\|X\|_{\F}^2 ,
+\]
+where the trace uses site coordinates and \eqref{eq:circuit}.
+This does not require independence of the endpoints.
+
+\subsection{A sufficient test}
+
+Let $\score$ be the resulting form. For a real matrix $Z$, require
+$Z+Z\T$ to be positive definite on contrasts and require the form
+\begin{equation}\label{eq:form}
+ \mathcal L(X,Y)=(\lambda_*+h)\big(\score(X,Y)-\ip Y{ZX}\big)
+                         +\ip Z{X^2+\lambda_* hY^2}
+\end{equation}
+to be positive definite on the indicated space of pairs. No symmetry
+of $Z$ is required. On network inputs the spectral interval gives
+\[
+                   (\lambda_*+h)XY-X^2-\lambda_* hY^2\succeq0 ,
+\]
+since the eigenvalue on a mode of eigenvalue $\lambda>0$ of $L$ is
+$(1-1/\lambda)^2(\lambda-\lambda_*)(h-\lambda)$. The matrix vanishes on
+constants. Also $\ip Y{ZX}=\ip Z{YX}=\ip Z{XY}$ on these inputs.
+Thus $(\lambda_*+h)\score\ge\mathcal L$ on each discovery order. If $L\ne P$
+the right side is strictly positive on every order, whereas
+$\E\score\le\gamma-H\le0$. This contradiction proves the induction
+step once the interval and the two definiteness tests are established.
+In particular one matrix on rank coordinates suffices for all
+labelings and all choices of conductances.
+
+\section{Certifying the spectral intervals}\label{sec:interval}
+
+\begin{table}[!htb]
+\centering
+\caption{Spectral intervals $[h/k,h]$. All entries are exact.}
+\label{tab:intervals}
+\smallskip
+\begin{tabular}{@{}rrr@{\hspace{2.4em}}rrr@{\hspace{2.4em}}rrr@{}}
+\toprule
+$n$ & $h$ & $k$ & $n$ & $h$ & $k$ & $n$ & $h$ & $k$\\
+\midrule
+4 & 1.7700 & 16.00 & 15 & 1.7650 & 28.00 & 26 & 1.7380 & 21.60 \\
+5 & 1.7700 & 11.00 & 16 & 1.7550 & 20.00 & 27 & 1.7370 & 20.40 \\
+6 & 1.7440 & 10.00 & 17 & 1.7530 & 21.00 & 28 & 1.7360 & 19.90 \\
+7 & 1.7600 & 14.00 & 18 & 1.7510 & 22.00 & 29 & 1.7340 & 19.40 \\
+8 & 1.7602 & 15.26 & 19 & 1.7490 & 23.00 & 30 & 1.7330 & 18.80 \\
+9 & 1.7626 & 17.85 & 20 & 1.7470 & 22.00 & 31 & 1.7280 & 19.60 \\
+10 & 1.7632 & 20.95 & 21 & 1.7450 & 18.00 & 32 & 1.7270 & 19.40 \\
+11 & 1.7628 & 23.71 & 22 & 1.7430 & 18.00 & 33 & 1.7251 & 19.20 \\
+12 & 1.7650 & 21.00 & 23 & 1.7430 & 21.00 & 34 & 1.7237 & 18.65 \\
+13 & 1.7650 & 23.00 & 24 & 1.7410 & 22.00 & 35 & 1.7224 & 18.75 \\
+14 & 1.7650 & 26.00 & 25 & 1.7400 & 22.20 & 36 & 1.7174 & 18.58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The upper endpoint and the diameter estimate}
+
+Keep \eqref{eq:smallcap}. For any unit contrast eigenvector $u$ with
+eigenvalue $\lambda$, let $s_j'=nd_j/t$. Center the $t$ conductances
+out of $j$ and the $t$ coordinates of $u$ other than $u_j$. Their
+inner product is $(s_j'-\lambda)u_j$ by the eigenvalue equation.
+The first squared norm is $\sum_{k\ne j}c_{jk}^2-d_j^2/t\le d_j(s-s_j')$,
+and the second is $1-(n/t)u_j^2$. Cauchy--Schwarz and rearrangement give
+\begin{equation}\label{eq:localdegree}
+ D-d_j\ge(s-2\lambda+\lambda^2/s_j')u_j^2
+            \ge\frac{(s-\lambda)^2}{s}u_j^2 .
+\end{equation}
+Since $L^2$ is a Laplacian, bounding each squared edge difference by
+twice the sum of the two squares gives
+$\lambda^2\le 2\sum_j(L^2)_{jj}u_j^2\le2s\sum_j d_j u_j^2$.
+Now $\sum_j u_j^4\ge1/n$, so an upper bound $h$ follows whenever
+\begin{equation}\label{eq:upper}
+             h>s,\qquad h^2\ge2s\big(D-(h-s)^2/(ns)\big).
+\end{equation}
+Indeed $\lambda>h$ would violate the resulting bound on $\lambda^2$.
+
+Take $\lambda=\lambda_2(L)$. By \eqref{eq:hit} and $G\mu=\gamma\one$,
+the resistance of any pair is at most $2\gamma\le2H$. On the other
+hand the spectral expansion gives, for $i\ne j$,
+\[
+ \res_A(i,j)\ge 2/h+(1/\lambda-1/h)(u_i-u_j)^2 .
+\]
+The squared range of $u$ is at least $n/\lfloor n^2/4\rfloor$.
+Indeed the sum of squared deviations from the mean is convex on the
+box with the given extrema. At a corner with $a$ coordinates at one
+endpoint it equals $a(n-a)/n$ times the squared range. Thus
+$\lambda\ge h/k$ follows if
+\begin{equation}\label{eq:diam}
+             k\ge 1+\frac{2\lfloor n^2/4\rfloor}{n}(hH-1).
+\end{equation}
+This suffices through order eleven.
+
+\subsection{Using the triangles through a vertex}
+
+For $12\le n\le36$ we refine Lemma~\ref{lem:mass}. At $i$ use
+$d,p_j,r,z_{jk}$ as there and put $v=\sum_j p_j d_j$.
+In particular $r\ge f$ and $d(1+r)\le s$. For $z_0>0$ the tangent
+bound $\phi(z)\le A_0+B_0 z$ gives
+\begin{equation}\label{eq:tangent}
+ \begin{aligned}
+ A_0&=(1+2/z_0)\log(1+z_0)-2,&
+ B_0&=(z_0-\log(1+z_0))/z_0^2,\\
+ \mathcal B_i&\le d[1+A_0(1-r)]+B_0 \mathcal G_i,&
+ \mathcal G_i&=d\sum_{j\ne k}p_jp_k z_{jk}.
+ \end{aligned}
+\end{equation}
+Use the following three sums over edges outside $i$,
+\[
+ T=\sum_{j<k}c_{jk}(\sqrt{p_j}-\sqrt{p_k})^2,\quad
+ V_0=\sum_{j<k}c_{jk}(p_j-p_k)^2,\quad
+ E_0=\sum_{j<k}c_{jk}\frac{(p_j-p_k)^2}{p_jp_k}.
+\]
+
+\begin{lemma}\label{lem:triangle}
+With $m_0=(t-2d)/2$ we have
+\begin{equation}\label{eq:tri}
+ \mathcal G_i\le v+dr(1-2r)+T-\tfrac32 V_0,\qquad
+ T^2\le V_0 F_0^2,\qquad F_0^2=\frac{E_0}{(\sqrt{4+E_0/m_0}+2)^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By $(L^2)_{jk}<0$ we have
+\[
+ d z_{jk}+\sum_{a\notin\{i,j,k\}}\frac{c_{ja}c_{ka}}{c_{jk}}
+ \le d_j+d_k .
+\]
+Multiply by $p_jp_k$ and sum over ordered pairs. In the triple sum,
+hold $j$ fixed and pair the two choices interchanging $k,a$. Their
+sum is at least $2p_j\sqrt{p_kp_a}\,c_{ka}$ by the arithmetic-geometric
+mean inequality. Thus the triple sum is at least
+\[
+ \sum_{k\ne a}\sqrt{p_kp_a}\,c_{ka}(1-p_k-p_a)
+ \ge v-dr-T-2\sum_j p_j^2d_j+2d\sum_j p_j^3+\tfrac32 V_0 .
+\]
+Here the sum without the factor $1-p_k-p_a$ is $v-dr-T$.
+For the subtracted part use
+$\sqrt{xy}(x+y)\le x^2+y^2-\tfrac34(x-y)^2$, whose slack is
+$((x+y)/2-\sqrt{xy})^2$. The summed right side is
+$2v-2\sum_j p_j^2d_j$. Subtract and use $\sum_j p_j^3\ge r^2$ to get
+the first inequality of \eqref{eq:tri}.
+
+On each edge put $a=(p_j-p_k)^2/(p_jp_k)$. Then
+\[
+ (\sqrt{p_j}-\sqrt{p_k})^2
+       =|p_j-p_k|\frac{\sqrt a}{\sqrt{4+a}+2}.
+\]
+The function $a/(\sqrt{4+a}+2)^2=1-4/(\sqrt{4+a}+2)$ is increasing
+and concave on $[0,\infty)$. Apply Cauchy--Schwarz and then Jensen's
+inequality with total edge weight $\sum_{j<k}c_{jk}=m_0$.
+\end{proof}
+
+The quantity $F_0^2$ increases in both $E_0$ and $m_0$. Given upper
+bounds $\widehat V,\widehat F^2$ for $V_0,F_0^2$, maximize the remaining
+one-variable expression in \eqref{eq:tri} to get
+\begin{equation}\label{eq:max}
+ T-\tfrac32 V_0\le\sqrt{\widehat F^2 z}-\tfrac32 z,\qquad
+                    z=\min(\widehat V,\widehat F^2/9).
+\end{equation}
+
+To bound the inputs, let $S=V\setminus\{i\}$, $p'=p-f\one_S$ on $S$
+and $U=(p')\T L_{SS}p'\le h(r-f)$. Using $L_{SS}\one_S=d p$ we get
+\[
+ p\T L_{SS}p=U+d(2fr-f^2)=V_0+d\sum_j p_j^3,\qquad
+ V_0\le U-d(r-f)^2 .
+\]
+The vector $b_0=dp+L_{SS}p=-(L^2)_{Si}/d$ is nonnegative.
+Its sum is $d(1+r)$ and $b_0\T p=d(r+2fr-f^2)+U$. Pairing opposite
+orientations of edges outside $i$ gives
+\[
+                 \sum_j (b_0)_j/p_j=nd-E_0 .
+\]
+Indeed $dp$ contributes $td$,
+the edges to $i$ contribute $d$, and each internal edge contributes
+$c_{jk}(2-p_j/p_k-p_k/p_j)$. Weighted Cauchy--Schwarz now gives
+\begin{equation}\label{eq:Ebound}
+ E_0\le nd-\frac{d^2(1+r)^2}{d(r+2fr-f^2)+U}.
+\end{equation}
+Finally, centering $p$ and the vector of the other degrees, whose
+sum of squares is at most $D(t-d)$, gives
+\begin{equation}\label{eq:vbound}
+ v\le\min\left(D,1-d/t+\sqrt{(r-f)(t-d)(D-1+d/t)}\right).
+\end{equation}
+
+\subsection{Retaining a coordinate of the eigenvector}
+
+Suppose for contradiction that $\lambda=\lambda_2(L)<\lambda_*$, and fix a
+unit eigenvector $u$ for $\lambda$. Use $w=u_i^2$. For a lower bound
+$y\le d$ put $\alpha=[1+f-\lambda_*/y]_+^2$ if $y>0$ and $\alpha=0$ otherwise,
+where $[a]_+=\max(a,0)$. The dot product of $p'$, padded with zero at
+$i$, with $u$ equals $(1+f-\lambda/d)u_i$. Projecting $u$ onto the
+contrasts on $S$ and, separately, isolating the mode $u$ in the
+spectral expansion of $U$ gives
+\begin{equation}\label{eq:eigen}
+ \alpha w\le (r-f)(1-(1+f)w),\qquad
+ U\le h(r-f)-(h-\lambda_*)\alpha w .
+\end{equation}
+If $y>\lambda_*$ and $s>2\lambda_*$, average \eqref{eq:localdegree}
+with weights $p_j$ and use $\sum_j p_j u_j=(1-\lambda/d)u_i$.
+Jensen's inequality yields
+\begin{equation}\label{eq:eigenv}
+                    v\le D-\frac{(s-\lambda_*)^2}s(1-\lambda_*/y)^2 w .
+\end{equation}
+
+Take $\beta=0$ through order 33, $\beta=4$ at 34 and 35, and
+$\beta=28/5$ at 36. With $x=H\lambda_*^2/(n+\beta)$ our scalar test is
+\begin{equation}\label{eq:target}
+               \mathcal B_i\le\Psi(x(1+\beta w))/H .
+\end{equation}
+Here $0<x(1+\beta)<1/2$. By \eqref{eq:mass} and monotonicity this
+implies $\mu_i\ge x(1+\beta u_i^2)$. For every real $a$,
+\[
+ \sum_i(u_i-a)^2\ge1,\qquad
+ \sum_i u_i^2(u_i-a)^2\ge\frac1n\left(\sum_i u_i(u_i-a)\right)^2
+                 =\frac1n .
+\]
+Thus \eqref{eq:circuit} gives the contradiction
+\[
+     H\lambda^2/n\ge\Var_\mu(u)\ge x(1+\beta/n)=H\lambda_*^2/n .
+\]
+It is essential that the same eigenvector enters the scalar test
+and the variance.
+
+\subsection{Rational enclosures}\label{sec:boxes}
+
+We describe the complete interval calculation in
+\texttt{anc/intervals.py}. First test \eqref{eq:upper} at every order
+and \eqref{eq:diam} through 11. For $n\ge12$ start with
+$[f,1]\times[0,D]\times[0,1]$ for $(r,d,w)$. On a box
+$[a,b]\times[y,d_+]\times[p,q]$ proceed as follows.
+
+\begin{enumerate}
+\item Reduce $d_+$ to at most $s/(1+a)$. When $\alpha>0$, reduce $q$
+to at most $(b-f)/(\alpha+(1+f)(b-f))$ by \eqref{eq:eigen}. Discard
+empty boxes. Try \eqref{eq:target} first using the upper bound
+$d_+[1+(1-a)\phi(2D/d_+)]$ from \eqref{eq:mass}. Use $q$ on the
+right of \eqref{eq:target} here and below, since $\Psi$ is decreasing.
+
+\item Otherwise take
+\[
+ \widehat U=h(b-f)-(h-\lambda_*)\alpha p,\qquad
+ \widehat V=\widehat U-y(a-f)^2,\qquad
+ \widehat E=nd_+-\frac{d_+^2(1+a)^2}{d_+(b+2fb-f^2)+\widehat U}.
+\]
+Discard if $\widehat V<0$ before computing $\widehat E$, or if
+$\widehat E<0$ afterwards. To justify $\widehat E$, in
+\eqref{eq:Ebound} first increase $U$, use $a$ in the numerator
+factor and $b$ in the denominator factor. The resulting bound is
+nondecreasing in $d$, since $n(b+2fb-f^2)\ge(1+a)^2$.
+Indeed $n(r+2fr-f^2)-(1+r)^2$ is concave and nonnegative at
+$f,1$. For \eqref{eq:tri} take $\widehat E$ and $(t-2y)/2$ as
+upper bounds for $E_0,m_0$. Use \eqref{eq:max} with the resulting
+$\widehat F^2$ and $\widehat V$.
+
+\item Bound $v$ by $\min(D,1-y/t+\sqrt{(b-f)t(D-1+d_+/t)})$
+and also by \eqref{eq:eigenv} at $p$ when applicable. In
+\eqref{eq:tri} bound $dr(1-2r)$ by $d_+b-2ya^2$, also taking
+the minimum with $d_+b(1-2a)$ if $b<1/2$. Use the resulting upper
+bound for $\mathcal G_i$ in \eqref{eq:tangent}, with $d_+,a$ for $d,r$ in
+its first term. Use $z_0=6/5$ for $\beta=0$ and $29/25$ otherwise.
+
+\item If \eqref{eq:target} is still undecided, bisect a coordinate
+with largest weight among $2(b-a),(d_+-y)/15,q-p$, in that order
+for ties, replacing the last weight by zero if $\beta=0$. Require
+both closed halves to pass. An undecided box at depth 35 rejects.
+\end{enumerate}
+
+All operations use rational bounds. A square root of $x\ge0$ is
+enclosed between $\lfloor\sqrt{\lfloor10^{20}x\rfloor}\rfloor/10^{10}$
+and that value plus $10^{-10}$. For a logarithm with argument at
+least one, divide by two until the argument is in $[1,2)$ and add
+back the corresponding multiples of $\log2$. For each argument $y$
+in $[1,2]$ use $z=(y-1)/(y+1)$ and
+\[
+ 0\le\log y-2\sum_{j=0}^{15}\frac{z^{2j+1}}{2j+1}
+       \le\frac{2\cdot3^{-33}}{33(1-1/9)}<10^{-16}.
+\]
+In particular an upper bound for $A_0$ uses the upper logarithm and
+one for $B_0$ uses the lower logarithm. All bounds in the tests are
+rounded outwards.
+
+\paragraph{The next order.}
+At $n=37$ the lower endpoint presents a difficulty. For instance,
+take $h=1.7162$, $k=18.34$, $\beta=28/5$ and $z_0=29/25$.
+The upper test \eqref{eq:upper} holds. Now consider the point
+$(r,d,w)=(1/20,1.17,0)$ in the scalar test. It satisfies
+$d(1+r)\le s$ and the constraint on $w$ in \eqref{eq:eigen}.
+Taking both endpoints in each coordinate equal to its value gives
+$\widehat V=.03756$, $\widehat F^2>1.46$ and $z=\widehat V$
+in \eqref{eq:max}. The two upper bounds for $\mathcal B_i$ in
+steps 1 and 3 exceed $1.90$ and $1.693$, respectively, while
+$\Psi(x)/H<1.690$. Thus finer subdivision alone cannot certify
+this choice of parameters. The point need not come from a network.
+
+\clearpage
+\section{The certificates and completion of the proof}\label{sec:replay}
+
+\begin{lemma}\label{lem:cert}
+At each order in Table~\ref{tab:intervals} the interval tests in
+Section~\ref{sec:boxes} pass, and there are coefficients in
+\eqref{eq:endpoints}--\eqref{eq:varadd} and a matrix $Z$ satisfying
+both strict definiteness tests of Section~\ref{sec:finite}.
+\end{lemma}
+
+\begin{proof}[Proof by rational certificates]
+The file \texttt{anc/certificates.jsonl} contains one JSON object per
+line, in increasing order from 4 through 36. The fields
+\texttt{n}, \texttt{h}, \texttt{k} give the order and exact interval
+parameters. Divide all remaining coefficients by the positive integer
+\texttt{den}. The rows of \texttt{Z} give $Z$ in rank coordinates,
+rank 1 first on both axes.
+The array \texttt{endpoint} lists the two coefficients in
+\eqref{eq:endpoints} for each of $XX,YY,XY$ in that order.
+The rows of \texttt{C} are $(c_{mm}',\ldots,c_{mn}')$ in increasing
+order of $m=2,\ldots,n-1$. The nonnegative coefficient in
+\eqref{eq:varadd} is \texttt{circuit}.
+
+Here are the matrix calculations in \texttt{anc/replay.py}.
+Use the contrasts $e_i-e_n$ for the test of $Z+Z\T$. For
+\eqref{eq:form} order the pairs $i<j$ lexicographically. The edge
+matrices $L^{ij}=(e_i-e_j)(e_i-e_j)\T$ form a basis of the centered
+symmetric matrices, by their off-diagonal entries. Use this basis
+for $Y$. For $X$ take differences of all but the last basis matrix
+with the last, imposing trace zero since every trace is two.
+
+The program forms the lower triangle of twice the matrix of
+\eqref{eq:form}, with $X$ variables first. For edge vectors $p,q$
+and any multiplier $B$ the elementary entry is
+$\ip{qq\T}{Bpp\T}=(q\T Bp)(q\T p)$. For the terms involving
+$K,N$, apply the defining vector formulas to $pp\T$ and pair with
+$qq\T$. For instance, on the first $m$ coordinates, before subtracting
+the mean, $f_m(pp\T)$ has entries
+\[
+ \left(a_m+\frac b{m-1}\right)p_i^2
+        -\frac{2a_m}m p_i\sum_{j\le m}p_j ,
+\]
+up to a common constant. Within each diagonal block add the coefficient
+array to its transpose. The mixed block enters once in the lower
+triangle. All denominators are cleared by a common multiple with
+exact divisibility required at each conversion.
+
+For each matrix, round entries down to units of $2^{-55}$ and subtract
+the dimension in units from every diagonal. The symmetric rounding
+error has maximum absolute row sum at most the dimension in units.
+Thus this gives a lower matrix in semidefinite order. At each positive
+pivot form the Schur complement of the current matrix, again rounding
+down and subtracting the new dimension on its diagonal. In integer
+units the update for remaining indices is
+\[
+       a_{ij}\ \longleftarrow\ a_{ij}
+       +\left\lfloor\frac{-a_{ik}a_{jk}}{a_{kk}}\right\rfloor
+       -d'\one_{\{i=j\}},
+\]
+where $k$ is the pivot index and $d'$ the number of remaining indices.
+If all pivots are positive, backward induction by the Schur complement
+criterion proves strict positive definiteness of the original matrix.
+
+Run \texttt{python3 -I anc/replay.py} with standard Python 3.10 or
+later and assertions enabled. The interval and matrix
+tests use the same $h,k$ in each record. The following are the minima
+of the compensated pivots over the indicated orders, in lattice units.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Orders & Largest dimension & $Z+Z\T$ & Joint form\\
+\midrule
+$4$--$11$  & 109 & 15704120451124065 & 1615108228075373\\
+$12$--$20$ & 379 & 10297357049839987 & 16355754193983\\
+$21$--$33$ & 1055 & 6316986510418816 & 66213659175460\\
+$34$ & 1121 & 6283771173006204 & 83269941432321\\
+$35$ & 1189 & 5847056686874950 & 49449454808032\\
+$36$ & 1259 & 5783350090245681 & 34816606374248\\
+\bottomrule
+\end{tabular}
+\end{center}
+All interval tests pass. The last three partitions visit respectively
+$977$, $1225$ and $9067$ boxes, including internal nodes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:cert} completes the induction of
+Section~\ref{sec:finite}. Together with Section~\ref{sec:descent}
+and scaling this proves, throughout both ranges for $n\ge2$,
+\[
+                    (\tr L)\gamma(L)\ge(n-1)H_{n-1},
+\]
+with equality only for constant positive conductances on the complete
+graph. By \eqref{eq:discrete}, equality for a stationary reversible
+chain also requires zero holding mass. The resulting chain is simple
+random walk on $K_n$, which attains the bound. The one-state claim
+follows from the time-zero convention.
+\end{proof}
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{AF}
+D. Aldous and J. A. Fill.
+\emph{Reversible Markov Chains and Random Walks on Graphs}.
+Unfinished monograph, 2002, recompiled 2014.
+\href{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch6.S6.html}{Chapter 6, Section 6.6.4}.
+
+\bibitem{Feige}
+U. Feige.
+A tight lower bound on the cover time for random walks on graphs.
+\emph{Random Structures \& Algorithms} \textbf{6} (1995), 433--438.
+\href{https://doi.org/10.1002/rsa.3240060406}{doi:10.1002/rsa.3240060406}.
+
+\bibitem{Goel}
+D. Goel.
+The Aldous--Fill (1994) cover-time conjecture holds asymptotically for
+all weighted chains and exactly for trees, cycles, and unicyclic graphs.
+Preprint, 2026.
+\href{https://hexagonmath.org/abs/2612.00837v1}{Hexagon 2612.00837v1},
+\href{https://doi.org/10.5281/zenodo.24985185}{Zenodo 24985185 (v1.02)}.
+
+\bibitem{Long}
+C. D. Long.
+A four-state counterexample to Goel's Kron-gap conjecture and a strict
+local minimum for cover time.
+Preprint, 2026.
+\href{https://hexagonmath.org/abs/2612.00978v1}{Hexagon 2612.00978v1}.
+
+\bibitem{ShmaloSmall}
+Y. Shmalo.
+The stationary cover time of reversible chains on three and four states.
+Preprint, 2026.
+\href{https://doi.org/10.5281/zenodo.24201019}{Zenodo 24201019}.
+
+\bibitem{ShmaloLarge}
+Y. Shmalo.
+The complete graph minimizes the stationary cover time among large
+connected graphs.
+Preprint, 2026.
+\href{https://doi.org/10.5281/zenodo.24981112}{Zenodo 24981112}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

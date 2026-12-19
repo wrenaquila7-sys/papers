@@ -1,0 +1,973 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[textwidth=6.05in,textheight=8.55in,centering]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On Ruzsa's density-one conjecture for additive complements of the primes},
+ pdfauthor={Wren Aquila},pdfsubject={Additive complements of the primes and uniform small divisors}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{sharpremark}{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\rad}{rad}
+\title[Ruzsa's density-one conjecture]{On Ruzsa's density-one conjecture for additive complements of the primes}
+\author{Wren Aquila}
+\date{Version 2, 7 December 2026 (version 1: 4 December 2026)}
+
+\begin{document}
+\begin{abstract}
+Let \(B\) be a set of nonnegative integers, let \(\PP\) be the positive
+primes, and let \(d\) denote natural density. We give an independent proof of Ruzsa's
+Conjecture 1, first proved by Ding, Li and Zhang.
+If \(d(\PP+B)=1\), then necessarily \(B(x)/\log x\to\infty\), where
+\(B(x)=\#(B\cap[0,x])\).
+For fixed \(A,C,\gamma>0\), let \(S\) be any set of at most \(C\log H\)
+integer shifts of diameter at most \(H^A\). In every interval of \(H\)
+consecutive integers, at least \(\delta H\) integers \(n\) have a prime
+divisor at most \(H^\gamma\) in each \(n+s\), \(s\in S\), once \(H\)
+is sufficiently large. One may take
+\(\delta=\exp\{-\exp(K_\gamma(1+C))\}\).
+The same positions can be required to avoid positive primes at every shift.
+The proof combines a sieve on individual residue classes with a squared
+M\"obius weight whose components alternate in sign with their dimension.
+\end{abstract}
+\maketitle
+
+\section{Additive complements and small divisors}\label{sec:intro}
+
+Write \(\PP\) for the positive primes. For \(E\subseteq\ZZ_{\ge0}\) put
+\(E(x)=\#(E\cap[0,x])\), and write \(d(E)\) for the natural density
+\(\lim_{x\to\infty}E(x)/x\) when it exists. Ruzsa takes \(B\) to be a
+set of positive integers, with \(B(x)=\#(B\cap[1,x])\), and writes
+\(S=\PP+B\). Allowing zero changes the counting function by at most one.
+His statement on
+page 270 of \cite{ruzsa} reads
+\begin{quote}
+\emph{Conjecture 1. If \(d(S)=1\), then necessarily
+\(B(x)/\log x\to\infty\).}
+\end{quote}
+
+\begin{theorem}\label{thm:main}
+Let \(B\subseteq\ZZ_{\ge0}\). If \(d(\PP+B)=1\), then
+\[
+                         \lim_{x\to\infty}\frac{B(x)}{\log x}=\infty .
+\]
+\end{theorem}
+
+Our finite estimate concerns an arbitrary prescribed family of translates.
+Put \(\diam S=\max_{s,t\in S}|s-t|\) for a nonempty finite set and
+\(\diam\varnothing=0\). Divisibility of a signed integer has its usual
+meaning, so every prime divides zero.
+\begin{theorem}\label{thm:finite}
+For each \(\gamma>0\) there is \(K_\gamma>0\) with the following
+property. Given fixed \(A,C>0\), set
+\(\delta=\exp\{-\exp(K_\gamma(1+C))\}\). There is
+\(H_0=H_0(A,C,\gamma)\) such that for every integer \(H\ge H_0\),
+every interval \(I\) of \(H\) consecutive integers, and every finite
+\(S\subset\ZZ\) with
+\[
+                 \#S\le C\log H,\qquad \diam S\le H^A ,
+\]
+at least \(\delta H\) integers \(n\in I\) satisfy, for every \(s\in S\),
+\[
+          p\mid n+s\ \text{ for some prime }p\le H^\gamma,
+          \qquad n+s\notin\PP .
+\]
+\end{theorem}
+
+Taking the shifts \(-b\) with \(b\in B\cap[0,x]\) explains the link
+between the two theorems. On any subsequence where \(B(x)/\log x\)
+is bounded, a fixed fraction of the integers in \((x/2,x]\) then
+fall outside \(\PP+B\).
+
+After version~1 of this paper appeared on 4 December 2026, we learned
+that Yuchen Ding, Huixi Li and Zihan Zhang had proved Ruzsa's
+Conjecture~1 earlier \cite{dlz}. The last assertion of their
+Corollary~1.1 is our Theorem~\ref{thm:main}, and the priority is theirs.
+Our proof was found independently. Both proofs adapt, in the same way,
+the method developed in \cite{openai} for large prime gaps. Their paper
+also treats primitive linear forms with bounded slopes, the analogous
+question for sums of two squares, and primes with large gaps on both
+sides. Our Theorem~\ref{thm:finite} is a different finite
+statement, which treats only shifts. It applies in every interval of
+\(H\) consecutive integers, allows shifts of diameter up to \(H^A\),
+gives a prime divisor at most \(H^\gamma\) in every translate, and has
+an explicit \(\delta\).
+
+Erd\H{o}s \cite[Theorem 1]{erdos} constructed a set of size
+\(O((\log x)^2)\) whose sum with the primes contains every sufficiently
+large integer. Erd\H{o}s problem 32 \cite{bloom} asks whether cofinite
+coverage is possible with \(o((\log x)^2)\) or with \(O(\log x)\)
+elements up to \(x\), and whether it forces
+\(\liminf B(x)/\log x>1\). For density-one coverage Kolountzakis
+\cite[Theorem 1]{kol} constructed a set of size \(O(\log x\log\log x)\),
+improving an earlier construction of Wolke \cite{wolke}.
+Ruzsa's Theorem 1(a) gives a set of size \(O_\varepsilon(\log x)\)
+with \(\PP+B\) of lower density greater than \(1-\varepsilon\), for every
+\(\varepsilon>0\). Part (b) gives density one with
+\(B(x)=O(\omega(x)\log x)\) for each prescribed \(\omega(x)\to\infty\).
+Together with Theorem~\ref{thm:main}, part (b) determines how slowly
+the ratio in the conjecture can diverge.
+
+Ruzsa's Conjecture 2 asks for the same divergence under cofinite coverage.
+His Conjecture 3 asks whether density one forces
+\(\limsup B(x)/\log x>1\). His Theorem 2 proves
+\(\liminf B(x)/\log x\ge e^{\gamma_{\rm E}}\), where
+\(\gamma_{\rm E}\) is Euler's constant, under the stronger hypothesis
+\[
+            x-(\PP+B)(x)\le x^{1-\log\log\log x/\log\log x}
+            \qquad\text{for all sufficiently large }x .
+\]
+Radomskii \cite[Theorems 1.1 and 1.2]{rad} proves Conjecture 2
+quantitatively by showing that every cofinite complement satisfies
+\(B(x)\gg\log x\log\log x\). The result was first posted on 9 October 2026,
+and we cite the revision of 1 November. He explicitly leaves Conjecture 1
+outside the scope of that argument. On 3 December 2026 the Goldbach
+Research task for problem 32 changed from the \(o((\log x)^2)\)
+existence question to a conjunction of three assertions about cofinite
+coverage. The recorded Lean formalization of Radomskii's result
+refutes the \(O(\log x)\) existence conjunct \cite{desk}.
+In a draft dated 2 December, Henriksson \cite[Theorem 1]{henriksson}
+constructs a set of order \((\log x)^{1+\log 12/\log 23}\).
+He proves that its sum with the primes contains every integer
+\(n\ge4\) under the Hou--Zeng hypothesis.
+These results concern representations of every sufficiently large integer.
+
+Radomskii's earlier large-shifts lemma \cite[Lemma 3.1]{radgap}
+takes \(Q=\prod_{p\le z}p\) and at most \(\eta z\) distinct shifts
+\(|s|\le e^{3z}\), for an absolute \(\eta>0\) and large \(z\).
+For each \(b\in\ZZ\) it gives one \(1\le t\le e^z\) such that every
+\(b+Qt+s\) has a prime divisor in \((z^6,\exp(z/(\log z)^5)]\).
+His treatment of the primes dividing a difference of shifts gives
+the reciprocal-prime bound in \cite[Lemma 3.2]{rad}.
+Theorem~\ref{thm:finite} gives a positive proportion in every
+interval, uniformly over the choice of shifts. For each \(c>0\),
+OpenAI \cite{openai} proved that a positive lower proportion of the
+prime indices \(\nu\) satisfy \(p_{\nu+1}-p_\nu>c\log p_\nu\).
+We use the square of divisor
+sums of alternating dimensions from that work. Its Proposition 5.1
+allows each shift to have absolute value at most \(D(\log X)^B\) for
+fixed \(D>0\) and \(B\ge1\). Its Lemma 5.4 averages a singular series
+over boxes of shifts, of logarithmic diameter in the application.
+Here the shifts may have polynomial diameter and are specified before
+the count begins. A primorial growing with \(H\) makes the collision
+factors small for each fixed tuple of eligible shifts separately. We
+derive the resulting divisor moments and the adjacent-dimension
+cancellation below. Deleting a potentially rough coordinate before
+bounding it by a square gives a count involving only divisibility.
+The last section gives a congruence example at the boundary of the
+logarithmic range.
+
+\section{Conditioning on a primorial}\label{sec:classes}
+
+Fix \(A,C,\gamma>0\). Throughout the proof of Theorem~\ref{thm:finite}
+set
+\begin{equation}\label{eq:param}
+ L=\log H,\quad u=L/32,\quad W=\prod_{p\le u}p,\quad
+ \kappa=\frac{W}{\varphi(W)},\quad h=\frac{\kappa}{L},\quad
+ \rho=\min\{\gamma/2,1/32\}.
+\end{equation}
+Here and below \(p\) in a product or sum denotes a prime. The prime
+number theorem and Mertens' product formula give, for sufficiently
+large \(H\),
+\[
+ W=H^{1/32+o(1)}\le H^{1/16},\qquad
+ \kappa\asymp\log u,\qquad h\longrightarrow0 .
+\]
+We also use \(\sum_{p\le u}(\log p)/p\ll\log(2u)\), by partial summation.
+These classical estimates, the Euler product and the simple pole of the
+Riemann zeta function at one are the prime number estimates used below
+\cite{kouk}.
+
+For \(a\bmod W\) define the set of eligible shifts and its intensity by
+\[
+ T_a=\{s\in S:\gcd(a+s,W)=1\},\qquad m_a=\#T_a,\qquad
+ \lambda_a=h m_a .
+\]
+Each \(s\notin T_a\) already has a divisor \(p\le u\) in \(n+s\) for
+every \(n\equiv a\bmod W\). With \(a\) uniform modulo \(W\), each shift
+has eligibility probability \(\varphi(W)/W\). Consequently
+\begin{equation}\label{eq:good}
+             \E_a\lambda_a=\#S/L\le C,\qquad
+             \#\{a\bmod W:\lambda_a\le2C\}\ge W/2 .
+\end{equation}
+In the second inequality we used Markov's inequality. Write
+\[
+             U_a f=\frac WH
+                   \sum_{\substack{n\in I\\ n\equiv a\bmod W}} f(n).
+\]
+This positive measure has \(U_a1=1+O(W/H)\), with absolute implied
+constant at most one. We shall obtain a uniform lower bound for the
+mass of the desired event in every class counted in \eqref{eq:good}.
+
+\section{Divisor moments for prescribed shifts}\label{sec:moment}
+
+Let \(F\) on \(\RR_{\ge0}^{j}\) have a smooth compactly supported
+extension to \(\RR^j\). Fix \(b_F\ge0\) such that on the orthant
+\(F(v)=0\) when \(\sum_i v_i>b_F\). For shifts \(s_1,\ldots,s_j\), put
+\begin{equation}\label{eq:divisor}
+ D_F(n,\boldsymbol s)=
+ \sum_{\substack{d_i\ge1\\d_i\mid n+s_i\ (1\le i\le j)}}
+      \left(\prod_{i=1}^{j}\mu(d_i)\right)
+      F\left(\frac{\log d_1}{L},\ldots,\frac{\log d_j}{L}\right).
+\end{equation}
+The support bounds the product of the \(d_i\) even when \(n+s_i=0\).
+In dimension zero \(D_F=F\) is a scalar and \(b_F=0\).
+
+Consider a product of factors \(D_{F_\ell}\) with fixed dimensions
+\(j_\ell\). Call each occurrence of a divisor variable a slot.
+Label the \(M=\sum_\ell j_\ell\) slots and partition them into
+\(M_1,\ldots,M_t\) according to equality of their integer shifts.
+Write \(s_1^*,\ldots,s_t^*\) for the distinct shifts. For functions of
+positive dimension let
+\(\mathcal DF=(-1)^j\partial_1\cdots\partial_j F\), with
+\(\mathcal DF=F\) in dimension zero.
+
+\begin{lemma}\label{lem:moment}
+Suppose \(s_i^*\in T_a\) for every \(i\), and
+\(WH^b\le H^{1-\xi}\) for some fixed \(\xi>0\), where
+\(b=\sum_\ell b_{F_\ell}\). There is a constant \(\mathfrak c\),
+depending only on the functions and the slot partition, such that
+\begin{equation}\label{eq:moment}
+                  U_a\prod_\ell D_{F_\ell}=h^t(\mathfrak c+o(1)).
+\end{equation}
+The error is uniform in the location of \(I\), the class \(a\), and the
+allowed shifts. If each \(M_i\) has one or two slots, form the product
+of the functions \(\mathcal DF_\ell\). In this product set a singleton
+coordinate to zero. For a pair of slots identify their coordinates and
+integrate over their common value in \([0,\infty)\). The result is
+\(\mathfrak c\).
+\end{lemma}
+
+\begin{proof}
+Expand \eqref{eq:divisor}. A nonzero selection of divisors is squarefree
+in each slot and coprime to \(W\). For a given prime in the selection
+the selected shifts must coincide modulo that prime. If this condition
+holds at every prime, the Chinese remainder theorem prescribes one
+residue modulo \(Wd\), with \(d\) the least common multiple of all slot
+divisors. Its normalized count is \(1/d+O(W/H)\), with absolute error
+at most \(W/H\). An incompatible selection has count zero. The product
+of the slot divisors is at most \(H^b\). For \(M\ge1\) the number of
+positive tuples of product at most \(Y\ge1\) is at most
+\(Y(1+\log Y)^{M-1}\), by summing reciprocals in the first \(M-1\)
+slots. Replacing each count by its complete density therefore costs at
+most
+\[
+  \frac WH\,H^b(1+bL)^{M-1}\prod_\ell\norm{F_\ell}_\infty
+  =O_{\boldsymbol F,M}(H^{-\xi}(1+L)^M)=o(h^t).
+\]
+The case \(M=0\)
+follows from \(U_a1\).
+
+To evaluate the complete sum, take a smooth compact extension
+\(\Psi_\ell(v)\) of \(e^{\sum_i v_i}F_\ell(v)\) and use the convention
+\[
+ \widehat\Psi_\ell(y)=(2\pi)^{-j_\ell}
+             \int_{\RR^{j_\ell}}\Psi_\ell(v)e^{iy\cdot v}\dd v .
+\]
+Inverting gives \(F_\ell(v)\) on the orthant as an integral of
+\(\exp(-\sum_\alpha w_\alpha v_\alpha)\) against \(\widehat\Psi_\ell\),
+where \(w_\alpha=1+iy_\alpha\). Write \(z_\alpha=w_\alpha/L\) and
+\(z_E=\sum_{\alpha\in E}z_\alpha\). The Euler factor at \(p\le u\)
+is one. For \(p>u\) it is
+\[
+ P_p=1+\frac1p
+      \sum_{\substack{\varnothing\ne E\subseteq\{1,\ldots,M\}\\
+                \text{shifts in }E\text{ coincide modulo }p}}
+                           (-1)^{|E|}p^{-z_E}.
+\]
+Indeed a nonempty compatible selection at \(p\) costs exactly \(1/p\).
+The product of the unsigned local sums is at most
+\(\prod_p(1+(2^M-1)p^{-1-1/L})\le\zeta(1+1/L)^{2^M-1}\).
+This bound justifies interchange with the Fourier integrals.
+Outside \(\max_\alpha|y_\alpha|\le\sqrt L\), rapid decay gives a
+contribution \(O_{N,\boldsymbol F,M}(L^{-N})\) for every fixed \(N\).
+
+Use the comparison factors
+\[
+ B_p=\prod_{i=1}^t\prod_{\varnothing\ne E\subseteq M_i}
+                 (1-p^{-1-z_E})^{-(-1)^{|E|}} .
+\]
+Let \(\Delta=\prod_{i<i'}|s_i^*-s_{i'}^*|\), with empty product one.
+Put \(U=2^M-1\). For \(p\ge4U\), let \(b_p\) be the linear term of
+\(B_p\), the signed sum of \(p^{-1-z_E}\) over all nonempty \(E\)
+contained in some \(M_i\). Expanding \(\log(1-z)\) on \(|z|\le1/2\) gives
+\(|\log B_p-b_p|\le U/p^2\) and \(|\log B_p|\le2U/p\).
+The exponential series then gives \(|B_p-1-b_p|\le5U^2/p^2\)
+and \(|B_p^{-1}|\le2\). When \(p\nmid\Delta\) we have \(P_p=1+b_p\).
+Any additional terms when \(p\mid\Delta\) have total absolute value
+at most \(U/p\). Hence, uniformly in the frequencies,
+\[
+       |P_p/B_p-1|\le 10U^2/p^2+(2U/p)\one_{p\mid\Delta}.
+\]
+The polynomial diameter enters through
+\begin{equation}\label{eq:collision}
+ \log\Delta\le A\binom t2 L,\qquad
+ \sum_{\substack{p>u\\p\mid\Delta}}\frac1p
+       \le\frac{\log\Delta}{u\log u}
+       \le\frac{32 A\binom t2}{\log u}.
+\end{equation}
+For \(u\ge4U\) the absolute difference between
+\(\prod_{p>u}(P_p/B_p)\) and one is consequently at most
+\[
+             \exp\left(\frac{20U^2}{u}
+                  +\frac{64AU\binom t2}{\log u}\right)-1=o(1).
+\]
+The discriminant uses just the shifts in the fixed moment. The
+collision term decays on the scale \(1/\log\log H\) for fixed
+\(A,M\), which is why the threshold is taken after the dimension has
+been chosen.
+
+At \(z_\alpha=0\) the factor \(B_p\) is \((1-1/p)^t\), since the sum of
+\((-1)^{|E|}\) over the nonempty subsets of a nonempty set is \(-1\).
+Along the line segment from zero to \(z_E\) on our frequency box, the
+change of the logarithm of each constituent factor is
+\(O_M(L^{-1/2}\log p/(p-1))\). It follows that
+\[
+       \prod_{p\le u} B_p^{-1}
+       =\kappa^t\bigl(1+O_M(L^{-1/2}\log(2u))\bigr).
+\]
+Over all primes, the product of the \(B_p\) equals
+\(\prod_{i,E}\zeta(1+z_E)^{(-1)^{|E|}}\). The Laurent expansion
+\(\zeta(1+z)=z^{-1}(1+O(|z|))\) therefore gives
+\[
+ \prod_p B_p=L^{-t}\bigl(1+O_M(L^{-1/2})\bigr)\mathcal K(\boldsymbol w),
+ \quad
+ \mathcal K(\boldsymbol w)=
+        \prod_{i=1}^t\prod_{\varnothing\ne E\subseteq M_i}
+                  \left(\sum_{\alpha\in E}w_\alpha\right)^{-(-1)^{|E|}} .
+\]
+Each denominator in \(\mathcal K\) is a product of sums with real part
+at least one. The kernel grows at most polynomially in the frequencies.
+Multiplying the three estimates and integrating against the rapidly
+decreasing transforms proves \eqref{eq:moment}. In particular its error
+is additive \(o(h^t)\), including when the integral \(\mathfrak c\)
+vanishes.
+
+A singleton contributes \(w_\alpha\), implementing a negative
+derivative at zero by Fourier inversion. A pair contributes
+\(w_\alpha w_\beta/(w_\alpha+w_\beta)\). Writing the reciprocal as
+\(\int_0^\infty e^{-(w_\alpha+w_\beta)v}\dd v\) takes a negative
+derivative in each slot and integrates the result on their diagonal.
+This proves the stated evaluation.
+\end{proof}
+
+The calculation also permits a separate divisor scale \(L\to\infty\)
+and primorial cutoff \(u\to\infty\). It suffices that \(h=\kappa/L\to0\),
+\(\log u=o(\sqrt L)\), \(\log(2+\diam S)=o(u\log u)\), and
+\(W e^{bL}(1+bL)^M/H=o(h^t)\) for the product in question.
+These conditions respectively control the intensity scale, the
+small-prime factors, \eqref{eq:collision}, and the residue-counting
+error. Raising fixed prime exponents in \(W\) changes the progression
+spacing with the small-prime Euler factors determined by its radical.
+
+\section{A square and the deletion of a rough coordinate}\label{sec:square}
+
+Fix one class with \(T=T_a\), \(m=\#T\), and \(\lambda=hm\le2C\).
+All functions in this section are real. For a fixed integer \(k\ge0\),
+take a scalar \(f_0\) and symmetric smooth functions \(f_j\) of compact
+support in the open simplex
+\[
+           t_i>0,\qquad \textstyle\sum_i t_i<\rho,\qquad 1\le j\le k .
+\]
+Extend each \(f_j\) of positive dimension by zero on \(\RR^j\).
+Set \(F_0=f_0\), \(f_{k+1}=F_{k+1}=0\), and put
+\[
+       F_j(v)=\int_{t_i\ge v_i\ (1\le i\le j)} f_j(t)\dd t,\qquad
+       \mathcal T f(t)=\int_0^\infty f(t,v)\dd v .
+\]
+Then \(\mathcal DF_j=f_j\) on the orthant. The full cumulative integral
+defines a smooth extension of \(F_j\) after multiplication by a cutoff
+in each negative coordinate. For an unordered subset \(U\) of \(T\) of
+size \(j\), the symmetric function gives the same \(D_{F_j}(n,U)\) in
+every ordering. Define
+\begin{align}
+ Z(n)&=\sum_{j=0}^k\sum_{\substack{U\subseteq T\\ |U|=j}}D_{F_j}(n,U),
+                                                        \label{eq:square}\\
+ w(\lambda)&=\sum_{j=0}^k\frac{\lambda^j}{j!}\norm{f_j}_2^2,\qquad
+ v(\lambda)=\lambda\sum_{j=0}^k\frac{\lambda^j}{j!}
+                  \norm{f_j+\mathcal T f_{j+1}}_2^2 .    \label{eq:wv}
+\end{align}
+The norms are on their respective orthants, with the absolute value in
+dimension zero. Let \(G\) be a smooth real function on \([0,\infty)\)
+equal to one at zero and vanishing for \(v\ge\rho\). Write
+\(c_G=\int_0^\infty|G'(v)|^2\dd v\). A specific \(G\) will be fixed in
+Section~\ref{sec:profiles}. For \(s\in T\), let \(E_s(n)\) be the event
+that \(n+s\) has no prime divisor at most \(H^\rho\).
+
+\begin{lemma}\label{lem:square}
+For the fixed functions and uniformly over the above classes and shift
+sets, as \(H\to\infty\),
+\begin{align}
+ U_a Z^2&=w(\lambda)+o(1),\qquad U_a Z^4=O(1),           \label{eq:m24}\\
+ U_a\left(Z^2\sum_{s\in T}\one_{E_s}\right)
+                 &\le c_G v(\lambda)+o(1).                \label{eq:marked}
+\end{align}
+The limiting fourth-moment bound depends on \(C,\rho,k\) and the
+functions. The error rates and the interval threshold may also
+depend on \(A\).
+\end{lemma}
+
+\begin{proof}
+In \(Z^2\), unequal subsets leave a shift in just one factor. The
+singleton evaluation of Lemma~\ref{lem:moment} sets a coordinate of
+\(f_j\) to zero, where \(f_j\) vanishes. Two identical subsets of size
+\(j\) contribute \(h^j(\norm{f_j}_2^2+o(1))\).
+In any product of up to four factors, a slot partition on \(t\)
+distinct shifts has at most \(m^t\) assignments, by ordering each
+subset. There are only finitely many partitions for the fixed \(k\).
+Thus their additive \(o(h^t)\) errors sum to \(o(1)\), since
+\(hm\le2C\). The fourth moment is bounded by the same argument using
+the finite coefficient for each partition. All products used here have
+total support budget at most \(4\rho\). In particular
+\(WH^{4\rho}\le H^{3/16}\), leaving a fixed power in the Chinese
+remainder estimate.
+
+If \(E_s(n)\) holds, the only divisor in the \(s\)-coordinate of any
+nonzero term in \eqref{eq:square} is 1. For each subset containing
+\(s\), delete \(s\) and combine the term with the one on the resulting
+subset. This gives a polynomial \(Z_s\) of the same form on
+\(T\setminus\{s\}\) with functions
+\[
+    F_j^{\,*}=F_j+F_{j+1}(\,\cdot\,,0),\qquad
+    \mathcal D F_j^{\,*}= f_j+\mathcal T f_{j+1}.
+\]
+The latter vanishes on the coordinate faces in positive dimension.
+Pointwise on \(E_s\), \(Z_s(n)=Z(n)\) and \(D_G(n,s)=G(0)=1\). Hence
+for every \(n\)
+\begin{equation}\label{eq:delete}
+                   Z(n)^2\one_{E_s(n)}\le Z_s(n)^2D_G(n,s)^2 .
+\end{equation}
+The right side is a square also when \(E_s(n)\) fails. The shift \(s\)
+now occurs in precisely two slots, both from \(G\), and contributes
+\(c_G\). Every other unmatched coordinate kills the coefficient, as
+before. After summing over \(s\), there are \(m\binom{m-1}{j}\)
+assignments for a matching pair of subsets of size \(j\).
+For fixed \(j\le k\) the two multiplicities just encountered satisfy
+\[
+ h^j\binom mj=\frac{\lambda^j}{j!}+O_{C,k}(h),\qquad
+ h^{j+1}m\binom{m-1}{j}=\frac{\lambda^{j+1}}{j!}+O_{C,k}(h).
+\]
+These follow by expanding the falling factorials, with zero
+assignments for impossible subset sizes, including \(m=0\) in the
+second formula. This proves \eqref{eq:m24} and \eqref{eq:marked}.
+\end{proof}
+
+\section{Choice of the test functions}\label{sec:profiles}
+
+We give the construction underlying \cite[Proposition 4.2]{openai}
+with its support and the dependence on \(C\) explicit. The aim is to
+choose finitely many families in \eqref{eq:wv} such that for each
+\(\lambda\in[0,2C]\) at least one family has
+\(w(\lambda)-c_Gv(\lambda)>1/2\).
+
+Let \(\beta(t)=e^{-1/t}\) for \(t>0\), and zero otherwise. Put
+\[
+ \theta(t)=
+ \frac{\int_t^\infty\beta(v)\beta(1-v)\dd v}
+      {\int_0^1\beta(v)\beta(1-v)\dd v},\qquad
+ \chi(t)=\theta(3t/\rho-1),\qquad G=\chi|_{[0,\infty)} .
+\]
+Thus \(0\le\chi\le1\), with \(\chi=1\) up to \(\rho/3\) and
+\(\chi=0\) from \(2\rho/3\) on. Set \(D_\chi=\norm{\chi'}_\infty\)
+and \(\lambda_*=\min(1,1/(16c_G))\). At any center
+\(0\le\lambda_0\le\lambda_*\) take the scalar \(f_0=1\) alone.
+Then \(w=1\), \(v(\lambda)=\lambda\), and the margin at this center
+is at least \(15/16\).
+
+For every \(C>0\), fix the parameters
+\begin{equation}\label{eq:R}
+        T_0=1+C,\qquad a_\rho=64/\rho,\qquad R=e^{a_\rho T_0},
+        \qquad B_*=2R,\qquad d_*=\frac{\lambda_*}{8(\log R)^2}.
+\end{equation}
+At a center \(\lambda_*<\lambda_0\le2C\) use the smooth nonnegative function
+\[
+  \phi_R(t)=\frac{(1-\theta(2t-1))\theta(t/R-1)}{t}\quad(t>0),
+        \qquad \phi_R(t)=0\quad(t\le0).
+\]
+It is \(1/t\) on \([1,R]\), supported on \([1/2,2R]\), and bounded by
+\(1/t\) there. If \(a_R=\int\phi_R\) and \(b_R=\int\phi_R^2\), then
+\(\log R\le a_R\le\log(4R)\) and \(1/2\le b_R\le2\). Define
+\[
+ d=\frac{\lambda_0 b_R}{a_R^2},\qquad
+ g(v)=\frac{\phi_R(v/d)}{\sqrt{d b_R}} .
+\]
+We have \(d_*\le d\le1\),
+\(\int g^2=1\), \(\int g=\sqrt{\lambda_0}\), and \(g\) is supported
+in \([d/2,B_*]\). The mean of the variable with density \(g^2\) is
+\begin{equation}\label{eq:mean}
+ \mu_g=\lambda_0\frac{\int t\phi_R(t)^2\dd t}{a_R^2}
+ \le\frac{2C\log(4R)}{(\log R)^2}\le\frac{\rho}{16}.
+\end{equation}
+Its variance is at most \(B_*^2\). The normalization of \(g\) will make
+successive dimensions cancel, while \eqref{eq:mean} keeps their mass
+inside the required simplex.
+
+One choice of a common largest degree for all the centers is
+\begin{equation}\label{eq:k}
+ k=\left\lceil\max\left\{16,\ 256(B_*/\rho)^2,\
+      [256(1+c_G)(1+2C)(1+D_\chi)(1+B_*)]^2\right\}\right\rceil .
+\end{equation}
+Pad the scalar families by zero up to this degree. Put
+\(r=\lfloor\sqrt k\rfloor\), \(j_0=k-r+1\), and
+\(\alpha_j=\lambda_0^j/j!\) at a nonscalar center. For \(0\le j\le k\)
+write \(S_j=\sum_{i=1}^j t_i\) and
+\(Q_j(t)=k^{j/2}\prod_{i=1}^j g(kt_i)\), taking \(Q_0=1\). Choose
+\[
+ f_j(t)=\frac{(-1)^j}{\sqrt{r\alpha_j}}Q_j(t)\chi(S_j)
+          \quad(j_0\le j\le k),\qquad f_j=0\quad\text{otherwise}.
+\]
+These are smooth symmetric functions supported strictly inside the
+open simplex. Under the product density \(Q_j^2\), the mean of \(S_j\)
+is \(j\mu_g/k\) and its variance is at most \(B_*^2/k\). The mean is
+at distance at least \(\rho/4\) from the start of the transition of
+\(\chi\). Chebyshev's inequality therefore gives
+\[
+     1-\norm{Q_j\chi(S_j)}_2^2\le\frac{16B_*^2}{\rho^2 k}.
+\]
+Averaging this bound over the \(r\) nonzero degrees gives
+\(w(\lambda_0)\ge15/16\).
+
+The integral of the last coordinate in \(Q_{j+1}\) is
+\(\sqrt{\lambda_0/k}\,Q_j\). Moving the factor \(\chi\) through this
+integral changes the result, relative to
+\(\sqrt{\lambda_0/k}\,Q_j\chi(S_j)\), by at most
+\(\sqrt{\lambda_0/k}\,D_\chi B_*/k\) in \(L^2\).
+Indeed the last coordinate is at most \(B_*/k\), \(g\ge0\), and
+\(\norm{Q_j}_2=1\). At an interior degree \(j_0\le j<k\), the
+opposite signs and
+\(\sqrt{\alpha_j/\alpha_{j+1}}\sqrt{\lambda_0/k}
+ =\sqrt{(j+1)/k}\) give
+\[
+ \sqrt{r\alpha_j}\norm{f_j+\mathcal T f_{j+1}}_2
+       \le |1-\sqrt{(j+1)/k}|+D_\chi B_*/k
+       \le r/k+D_\chi B_*/k .
+\]
+At \(j=j_0-1\) only the integral term survives, and its scaled norm
+is at most \(\sqrt{j_0/k}\). At \(j=k\) the scaled norm is at most one.
+Inserting these estimates in \eqref{eq:wv} gives
+\begin{equation}\label{eq:cancel}
+ v(\lambda_0)\le\lambda_0
+       \left\{\frac2r+\left(\frac r k+\frac{D_\chi B_*}{k}\right)^2\right\}.
+\end{equation}
+Here \(r\ge\sqrt k/2\) and \(D_\chi B_*\le\sqrt k\). Equation
+\eqref{eq:k} yields \(c_Gv(\lambda_0)<1/8\). The two boundary degrees
+account for the term \(2/r\).
+
+For each center, its two polynomials \eqref{eq:wv} are continuous in
+the argument \(\lambda\) after the functions have been fixed at that
+center. The strict margin at the center gives a neighborhood on which
+the margin exceeds \(1/2\). A finite subcover of \([0,2C]\) fixes all
+the functions before \(H\) tends to infinity. A class may then use the
+member of this finite list appropriate to its own \(\lambda_a\).
+The neighborhoods may be narrow. The number needed affects the
+interval threshold, while the same fourth-moment bound below works
+for every choice.
+
+\section{Removing the square and bounding the proportion}\label{sec:fourth}
+
+Let \(E(n)\) be the event that every shift in \(T_a\) has a prime
+divisor at most \(H^\rho\) in \(n+s\). Pointwise
+\(\one_E\ge1-\sum_{s\in T_a}\one_{E_s}\). Choose a family from
+Section~\ref{sec:profiles} for a class with \(\lambda_a\le2C\).
+Lemma~\ref{lem:square} gives, uniformly for large \(H\),
+\begin{equation}\label{eq:CS}
+ U_a(\one_EZ^2)\ge w(\lambda_a)-c_Gv(\lambda_a)-o(1)>\tfrac13,
+ \qquad
+ U_a\one_E\ge\frac{1}{9\,U_a Z^4}.
+\end{equation}
+The last inequality is Cauchy--Schwarz for \(U_a\).
+Every ineligible shift already has a divisor at most \(u\le H^\rho\).
+Finiteness of the fourth moment already gives a positive fraction
+in these classes. To obtain its dependence on \(C\) and \(\rho\), we
+bound the fourth moment in \eqref{eq:CS}. The bounds apply to every
+member of the fixed list, independently of which member a class uses.
+
+The cutoff in Section~\ref{sec:profiles} satisfies
+\begin{equation}\label{eq:gevrey}
+       \norm{\chi^{(n)}}_\infty\le D_\rho^{\,n+1}(n!)^2\quad(n\ge0)
+\end{equation}
+for a finite \(D_\rho\ge2\). Indeed, on the complex disk of radius
+\(t/2\) about a positive real \(t\), \(\Re(1/z)\ge 2/(9t)\).
+Cauchy's inequality bounds \(|\beta^{(n)}(t)|\) by
+\(n!(2/t)^n e^{-2/(9t)}\). Maximizing in \(t\) and using
+\((n/e)^n\le n!\) gives a bound \(9^n(n!)^2\) for \(n\ge1\).
+Leibniz' rule bounds the \(n\)-th derivative of
+\(\beta(t)\beta(1-t)\) by \(18^n(n!)^2\), using
+\(\sum_{j=0}^n\binom nj^{-1}\le n+1\).
+The normalizing integral in \(\theta\) is at least \(e^{-6}/3\) by
+restriction to \([1/3,2/3]\). Thus
+\(\norm{\theta^{(n)}}_\infty\le D_\theta^{\,n+1}(n!)^2\) for
+\(D_\theta=20+3e^6\), and \(D_\rho=(1+3/\rho)D_\theta\) works
+in \eqref{eq:gevrey}.
+
+Here are bounds retaining the dependence on the dimension. Define
+\[
+ \Xi=2^{11}D_\theta^{11}(10!)^2,\qquad
+ P=1+3^{10}\Xi^3,\qquad G_*=2P d_*^{-11}.
+\]
+For \(R'\ge2\), each of the three factors in \(\phi_{R'}\), on
+\([1/2,2R']\), has derivatives through order 10 bounded by \(\Xi\).
+The upper cutoff supplies factors \((R')^{-1}\), and \(1/t\) costs at
+most \(2^{11}10!\). Leibniz' rule gives
+\(\max_{b\le10}\norm{\phi_{R'}^{(b)}}_\infty\le P\).
+Since \(b_R\ge1/2\) and \(d_*\le d\le1\), all derivatives
+of \(g\) through order 10 have sup norm at most \(G_*\). Set
+\begin{equation}\label{eq:Pk}
+ P_k=\lambda_*^{-k/2}\sqrt{k!}\,
+       (2^{10}k^{11}G_*)^k D_\rho^{10k+1}((10k)!)^2 .
+\end{equation}
+For every chosen \(j\le k\), \(\norm{\partial^\nu f_j}_\infty\le P_k\)
+whenever each coordinate order \(\nu_i\le10\). The factor
+\((r\alpha_j)^{-1/2}\) is at most \(\lambda_*^{-k/2}\sqrt{k!}\).
+Leibniz' rule contributes total multiplicity at most \(2^{10j}\).
+The product of scaled \(g\)'s costs at most \((k^{11}G_*)^j\), and
+the radial cutoff receives at most \(10j\) derivatives. This proves
+the bound, also for the scalar choice. It gives an explicit finite list
+if desired. On \([0,2C]\) the derivative of \(w-c_Gv\) has absolute
+value at most \(L_*=P_k^2e^{2C}(1+4c_G(1+2C))\), by
+\eqref{eq:wv}. Indeed \(\norm{f_j}_2\le P_k\) and
+\(\norm{\mathcal T f_{j+1}}_2\le P_k\) since all supports lie in
+boxes of side at most one. Divide \([0,2C]\) into
+\(\max(1,\lceil16C(1+L_*)\rceil)\) equal subintervals and construct
+the functions at their endpoints. The margin decreases by at most
+\(1/8\) between an endpoint and any point of its subinterval.
+
+To apply Lemma~\ref{lem:moment} with this bound, take the extension
+\[
+ \Psi_j(v)=\left(\prod_{i=1}^j e^{v_i}(1-\theta(v_i+1))\right)
+                    \int_{t_i\ge v_i\ (1\le i\le j)} f_j(t)\dd t ,
+                  \qquad v\in\RR^j .
+\]
+Its support is contained in \([-1,\rho]^j\), and it has the required
+values on the orthant. A differentiated coordinate of the cumulative
+integral evaluates a derivative of \(f_j\) of order one less. Each
+undifferentiated coordinate integrates over a set of length at most
+\(\rho\). Put
+\[
+ D_0=1+\max_{0\le b\le10}\sup_{-1\le v\le\rho}
+             \left|\frac{\mathrm d^b}{\mathrm dv^b}
+                       \{e^v(1-\theta(v+1))\}\right|,
+ \quad I_8=(2\pi)^{-1}\int_{\RR}\frac{(1+|y|)^8}{(1+y^2)^5}\dd y .
+\]
+Every derivative of \(\Psi_j\) of individual orders at most 10 has
+\(L^1\) norm at most \((2^{11}D_0)^j P_k\), by Leibniz' rule and the
+volume of the box. Apply \(\prod_i(1-\partial_i^2)^5\) under the
+Fourier transform. Its coefficients have total absolute value \(2^{5j}\),
+so
+\begin{equation}\label{eq:fouriernorm}
+ \int_{\RR^j}|\widehat\Psi_j(y)|\prod_{i=1}^j(1+|y_i|)^8\dd y
+       \le V_k,\qquad V_k=P_k[2^{16}D_0(1+I_8)]^k .
+\end{equation}
+For numerical bounds on these fixed one-variable quantities,
+\(D_0\le1+2^{10}e\Xi\) and \(I_8\le8\), the latter by
+\((1+|y|)^2\le2(1+y^2)\).
+
+In the expansion of \(Z^4\), each shift has at most four slots,
+as it occurs at most once in each subset. In its factor in
+\(\mathcal K\), the numerator runs over the odd subsets of those slots.
+Each slot belongs to at most four odd subsets. Each numerator sum
+satisfies \(|\sum_{\alpha\in E}w_\alpha|
+\le 4\prod_{\alpha\in E}(1+|y_\alpha|)\), and each denominator has
+modulus at least one. There are at most \(8k\) such numerator sums,
+since a group of \(d\le4\) slots has at most \(2d\) odd subsets.
+In particular each slot needs exponent at most four in the Fourier
+weight. Thus \eqref{eq:fouriernorm} with exponent eight bounds each
+fourth-moment coefficient by \(|\mathfrak c|\le4^{8k}V_k^4\).
+There are at most \((k+1)^4\) choices of dimensions and
+\((4k)^{4k}\) partitions of the slots once these have been chosen.
+A partition on \(t\) shifts has weighted multiplicity
+\(h^t m_a^t\le (1+2C)^{4k}\). A uniform eventual upper bound for
+\(U_a Z^4\) is thus
+\begin{equation}\label{eq:M4}
+ M_4=1+(k+1)^4(4k)^{4k}(1+2C)^{4k}4^{8k} V_k^4 .
+\end{equation}
+The initial 1 absorbs the summed \(o(1)\) errors for the finite list.
+Only the threshold for this absorption depends on \(A\).
+
+For clarity, an admissible constant in Theorem~\ref{thm:finite} is
+\(K_\gamma=12J_\rho\), with
+\[
+ J_\rho=10^6(1+\rho^{-1}+a_\rho+c_G+D_\chi+\lambda_*^{-1}
+                          +D_\rho+P+D_0+I_8).
+\]
+We record the arithmetic of this choice. Write \(J=J_\rho\).
+By \eqref{eq:R} and \eqref{eq:k},
+\(k\le e^{10JT_0}\), and \(d_*^{-1}\le 8J^3T_0^2\) gives
+\(\log G_*\le JT_0\). Using \(n!\le n^n\) in \eqref{eq:Pk} yields
+\[
+  \log P_k\le400JT_0 k,\qquad \log V_k\le410JT_0 k .
+\]
+For the first inequality the coefficient of \(k\log k\) is at most
+\(1/2+11+20\), with the remaining terms bounded by
+\(k(12\log J+JT_0+60)\). The second follows from
+\eqref{eq:fouriernorm}. Equation \eqref{eq:M4} now gives
+\[
+       \log(36M_4)\le2000JT_0 k\le \exp(11JT_0).
+\]
+All these comparisons use \(T_0\ge1\) and \(J\ge10^6\). In particular
+\(1/(36M_4)\ge\exp\{-\exp(K_\gamma(1+C))\}\).
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:finite}]
+Summing \eqref{eq:CS} over the at least \(W/2\) classes with
+\(\lambda_a\le2C\) in \eqref{eq:good} gives at least \(H/(18M_4)\) positions
+where all original shifts have a prime divisor at most \(H^\rho\).
+If any such translate is itself a positive prime, it equals that
+divisor. For each \(s\) and prime \(p\le H^\rho\), the equality
+\(n+s=p\) specifies one \(n\). The discarded set therefore has size
+at most \(\#S\,\pi(H^\rho)\le C L H^\rho=o(H)\).
+Increase \(H_0(A,C,\gamma)\) so that this is at most \(H/(36M_4)\).
+Since \(\rho<\gamma\), the two conclusions of
+Theorem~\ref{thm:finite} hold at all remaining positions.
+The fraction is independent of \(A\). The threshold is taken after
+\(A,C,\gamma\), the dimensions and the finite list of functions have
+been fixed. No bound for \(H_0\) is claimed. With up to \(4k\) slots the
+collision term in \eqref{eq:collision} is small only when \(\log\log H\) is
+large compared with \(2^{4k}k^2A\), so any threshold extracted from this
+argument is of tower type in \(C\). The empty shift set satisfies the conclusion on all of \(I\).
+\end{proof}
+
+\section{Application to the sumset}\label{sec:deduce}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If \(B(x)/\log x\) does not tend to infinity, there are \(M_B>0\) and
+an unbounded sequence of \(x\)'s on which \(B(x)\le M_B\log x\).
+On each of these dyadic intervals use
+\[
+ I=(x/2,x]\cap\ZZ,\quad H=\lfloor x\rfloor-\lfloor x/2\rfloor,
+ \qquad S_x=\{-b:b\in B\cap[0,x]\}.
+\]
+Then \(H=x/2+O(1)\), \(\diam S_x\le x\le H^2\), and
+\(\#S_x\le 2(M_B+1)\log H\) for large \(x\). The same fixed
+\(A=2\), \(C=2(M_B+1)\) and \(\gamma=1/32\) apply at every such height.
+
+Take the simultaneous divisibility positions furnished by the proof of
+Theorem~\ref{thm:finite}, using \(\rho=1/64\). For \(b\ge n\) the
+difference \(n-b\) is negative or zero, so this \(b\) cannot
+represent \(n\). In particular every \(b>x\) may be omitted. One may
+discard all positions \(n=b\) and \(n=b+1\) with \(b\le x\) at a
+cost of at most \(2B(x)=o(H)\). This deals explicitly with
+\(n-b=0\), which is divisible by every prime, and \(n-b=1\),
+which has no prime divisor. Thus a
+representation would use \(b\in B\cap[0,x]\) and \(n-b=p\ge2\).
+At a divisibility position the prime \(p\) would itself be at most
+\(H^\rho\). Discard all \(n=b+p\) of this kind. Their number is at
+most \(B(x)\pi(H^\rho)=o(H)\). If \(0\in B\), the shift \(0\) is
+included in \(S_x\). For \(b=0\) the possible equality is \(n=p\le
+H^\rho\), which is already excluded and in fact lies below the dyad
+for large \(x\).
+
+The bound in Section~\ref{sec:fourth} leaves at least \(\delta H\)
+members of \(I\) outside \(\PP+B\), with the same \(\delta>0\) along
+the sequence. Consequently the upper natural density of the
+complement is at least \(\delta/2\), contradicting \(d(\PP+B)=1\).
+\end{proof}
+
+There is a relative version of the finite estimate which also treats
+restricted Goldbach representations. Fix an integer \(q\ge1\) and a
+class \(a_0\bmod q\). Replace \(W\) by \(W'=\operatorname{lcm}(W,q)\),
+and write \(\rad(q)=\prod_{p\mid q}p\), with \(\rad(1)=1\).
+For large \(H\) one has
+\[
+ \rad(W')=W,\qquad W'/W=q/\rad(q).
+\]
+Choose a lift \(a\bmod W'\) uniformly among those with
+\(a\equiv a_0\bmod q\). If \(\gcd(a_0+s,q)>1\) then \(s\) is never
+eligible. Otherwise, the Chinese remainder theorem gives its
+eligibility probability
+\(\prod_{p\le u,\ p\nmid q}(1-1/p)=q/(\varphi(q)\kappa)\).
+At least half of the \(W'/q\) lifts consequently have
+\(hm_a\le 2Cq/\varphi(q)\). Normalize the interval measure by \(W'/H\).
+Divisors in the moments are still coprime to \(W'\), and the proof
+of Lemma~\ref{lem:moment} has the identical Euler factors, with its
+counting error multiplied by the fixed factor \(q/\rad(q)\). Applying
+\eqref{eq:CS} with \(Cq/\varphi(q)\) in place of \(C\) gives a fixed
+positive proportion of \(H/q\) positions in the specified class.
+The small-prime deletion costs at most \(CLH^\rho=o(H/q)\).
+This proves the relative estimate for any fixed class.
+
+\begin{corollary}\label{cor:goldbach}
+Let \(B\subseteq\PP\). If all but \(o(x)\) even positive integers up
+to \(x\) admit a representation \(p+b\) with \(p\in\PP\) and \(b\in B\),
+then \(B(x)/\log x\to\infty\).
+\end{corollary}
+\begin{proof}
+A subsequence \(B(x)\le M_B\log x\) gives the same \(I,S_x,H\) as in
+the proof of Theorem~\ref{thm:main}. The relative estimate with
+\(q=2\), \(a_0=0\) leaves a fixed positive proportion of \(H/2\) even
+integers with every translate outside \(\PP\). No \(b>x\) can
+represent one of them. Their number is bounded below by a fixed
+positive multiple of \(x\) along the subsequence.
+\end{proof}
+For every \(\omega(x)\to\infty\), Dai and Pan \cite[Theorem 1.2]{daipan}
+constructed such a prime set with \(B(x)=O(\omega(x)\log x)\).
+Ding, Li and Zhang \cite{dlz} deduce Corollary~\ref{cor:goldbach} from
+their Corollary~1.1 applied to \(B\cup(B+1)\), whose sum with the primes
+then has density one.
+
+\section{The size of the shift set}\label{sec:sharp}
+
+\begin{sharpremark}[Sharpness of the logarithmic scale]
+Fix \(A,\gamma>0\). For every integer sequence \(D=D(H)\le H^A\)
+with \(D/\log H\to\infty\), take \(S=\{1,\ldots,D\}\).
+There are intervals of \(H\) consecutive integers in which only \(o(H)\)
+positions have a divisor \(p\le H^\gamma\) at all these shifts.
+In particular even arbitrarily slow divergence of \(D/\log H\)
+precludes a common positive proportion in the divisibility assertion.
+\end{sharpremark}
+
+\begin{proof}
+Put \(y=H^\gamma\), \(Q=\prod_{p\le y}p\), and
+\(\eta=\varphi(Q)/Q\). At a uniform \(a\bmod Q\), let \(X(a)\)
+count the \(i\in[1,D]\cap\ZZ\) with \(\gcd(a+i,Q)=1\).
+The simultaneous divisibility event is \(X=0\), and
+\(\E X=D\eta\asymp_\gamma D/\log H\to\infty\).
+Hooley's mean-square estimate \cite[p.~345, (5)]{hooley} and
+Chebyshev's inequality give
+\(\Pr(X=0)\ll (D\eta)^{-1}+D^{-1}\log(2D)\).
+We include a direct proof using the two-shift case of the truncation
+in \cite[Lemma 5.4]{openai}.
+
+For distinct \(i,j\), the joint survival probability divided by
+\(\eta^2\) is
+\[
+  \prod_{p\le y}\frac{1-\nu_p(i,j)/p}{(1-1/p)^2},
+ \qquad \nu_p(i,j)=\#\{i\bmod p,\,j\bmod p\}.
+\]
+Its mean over ordered distinct pairs in \([1,D]\) tends to one.
+To verify this, truncate at \(z=(\log D)/4\) and write
+\(Q_z=\prod_{p\le z}p\le D^{1/2}\) for large \(D\).
+For independent uniform residues \(i,j\bmod Q_z\) the truncated
+product has mean one. Indeed, after conditioning on a uniform start
+\(a\bmod Q_z\), the two translates are independent uniform residues.
+Replacing each sampling distribution by that on \([1,D]\cap\ZZ\)
+changes the expectation by
+\(O((Q_z/D)(\log z)^2)\). Each residue count differs from \(D/Q_z\)
+by at most one, and Mertens' formula bounds the product in absolute
+value by \(O((\log z)^2)\). Removing the diagonal costs a further
+\(O((\log z)^2/D)\).
+
+For \(z<p\le y\) the factors are positive for large \(D\).
+The log of their product is bounded in absolute value, uniformly for
+\(i\ne j\), by a constant times
+\[
+     \sum_{p>z}p^{-2}+
+     \sum_{\substack{p>z\\p\mid i-j}}p^{-1}
+             \ll \frac1z+\frac{\log D}{z\log z}=o(1).
+\]
+Here \(z<y\) eventually since \(D\le H^A\). Multiplication by
+\(1+o(1)\) also preserves the zero truncated factors. It follows that
+\(\E[X(X-1)]=(1+o(1))D(D-1)\eta^2\), so
+\[
+      \Pr(X=0)\le\frac{\Var X}{(\E X)^2}
+                \le\frac1{D\eta}+o(1)\longrightarrow0 .
+\]
+Average the fraction of simultaneous divisibility positions in an
+interval of length \(H\) over its initial residue modulo \(Q\).
+By translation invariance this average is exactly \(\Pr(X=0)\).
+At least one starting residue has fraction at most this average.
+\end{proof}
+
+The dependence on \(C\) is also visible in \eqref{eq:wv}. If \(d\)
+is the largest degree with \(f_d\ne0\) in a fixed family, the leading
+coefficients of \(w(\lambda)\) and \(v(\lambda)/\lambda\) are both
+\(\norm{f_d}_2^2/d!\). Thus \(v(\lambda)/w(\lambda)\sim\lambda\) as
+\(\lambda\to\infty\), and the positive margin used in \eqref{eq:CS}
+requires a new choice of functions as the intensity bound grows.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{bloom}
+T. F. Bloom, \emph{Erd\H{o}s Problem \#32}, Erd\H{o}s Problems,
+\url{https://www.erdosproblems.com/32}.
+
+\bibitem{daipan}
+L.-X. Dai and H. Pan,
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/83028}{The additive complements of primes and Goldbach's problem},
+\emph{Acta Arith.} \textbf{162} (2014), 209--221.
+
+\bibitem{dlz}
+Y. Ding, H. Li and Z. Zhang,
+\emph{Almost additive complements and cancellation between divisor sums
+of adjacent dimensions}, preprint, November 2026, ResearchGate publication
+417337549, listed there as \emph{Cancellation between adjacent dimensions
+for primes and sums of two squares}.
+\url{https://www.researchgate.net/publication/417337549_Cancellation_between_adjacent_dimensions_for_primes_and_sums_of_two_squares}.
+
+\bibitem{erdos}
+P. Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1954-09.pdf}{Some results on additive number theory},
+\emph{Proc. Amer. Math. Soc.} \textbf{5} (1954), 847--853.
+
+\bibitem{desk}
+Goldbach Research, \emph{Erd\H{o}s \#32, three logarithmic density questions
+for additive complements to the primes}, 3 December 2026.
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/7609}{Task revision},
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/8bf800a0b1c037d2f42eb4e520d2fd48e4015666/lean/Conjectures/Cuts/Refuted7a1545e802587f6f53de3e5.lean}{formal refutation},
+and \href{https://www.goldbach.tech/problems/erdos/api/task?lemma=L-erdos-p32-v2}{verification record}.
+
+\bibitem{henriksson}
+A. Henriksson,
+\href{https://zenodo.org/records/24762758/files/Catalan_prime_complements.pdf}{A thin additive complement to the primes from Fibonacci and Catalan numbers},
+preprint, 2 December 2026, Zenodo 24762758.
+
+\bibitem{hooley}
+C. Hooley,
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/95184}{On the difference of consecutive numbers prime to \(n\)},
+\emph{Acta Arith.} \textbf{8} (1963), 343--347.
+
+\bibitem{kol}
+M. N. Kolountzakis,
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa77/aa7711.pdf}{On the additive complements of the primes and sets of similar growth},
+\emph{Acta Arith.} \textbf{77} (1996), 1--8.
+
+\bibitem{kouk}
+D. Koukoulopoulos,
+\href{https://dms.umontreal.ca/~koukoulo/documents/publications/primes.pdf}{\emph{The Distribution of Prime Numbers}},
+Graduate Studies in Mathematics, vol.~203, American Mathematical Society,
+Providence, RI, 2019.
+
+\bibitem{openai}
+OpenAI, \emph{Positive lower density of large prime gaps},
+manuscript, 25 September 2026.
+\url{https://raw.githubusercontent.com/openai/math/main/preprints/Positive-lower-density-of-large-prime-gaps-September-25-2026/main.pdf}.
+
+\bibitem{radgap}
+A. Radomskii, \emph{Large gaps between Romanoff numbers},
+\href{https://arxiv.org/pdf/2609.38408}{arXiv:2609.38408}, 2026.
+
+\bibitem{rad}
+A. Radomskii, \emph{Additive complements to the primes and large gaps
+between Romanoff numbers},
+\href{https://arxiv.org/pdf/2610.14127v3}{arXiv:2610.14127v3},
+1 November 2026.
+
+\bibitem{ruzsa}
+I. Z. Ruzsa,
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa86/aa8638.pdf}{On the additive completion of primes},
+\emph{Acta Arith.} \textbf{86} (1998), 269--275.
+
+\bibitem{wolke}
+D. Wolke,
+\href{https://doi.org/10.1006/jnth.1996.0094}{On a problem of Erd\H{o}s in additive number theory},
+\emph{J. Number Theory} \textbf{59} (1996), 209--213.
+\end{thebibliography}
+\end{document}

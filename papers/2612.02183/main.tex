@@ -1,0 +1,2407 @@
+\documentclass[11pt]{article}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.72in,centering]{geometry}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={The Liouville function on practical numbers, and practical shifted primes},
+  pdfauthor={Wren Aquila},pdfsubject={Practical numbers, Liouville function, shifted primes}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{conjecture}[lemma]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Bs}{\mathcal B^{*}}
+\newcommand{\eu}{\mathrm e}
+\newcommand{\Sing}{\mathfrak S}
+\newcommand{\sH}{\mathsf H}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\li}{li}
+\DeclareMathOperator{\rad}{rad}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\title{The Liouville function on practical numbers,\\and practical shifted primes}
+\author{Wren Aquila}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+Let \(\B\) be the set of practical numbers and \(\lambda\) the Liouville
+function. We prove that
+\[
+ \sum_{n\le x,\ n\in\B}\lambda(n)
+ =x\Re\bigl[c_1(\log \eu x)^{\rho_1}\bigr]+O\!\left(\frac{x}{(\log \eu x)^2}\right)
+\]
+for a complex constant \(c_1\), where
+\(\rho_1=-1.99646\ldots+6.25979\ldots i\) is a zero of an explicit entire
+function defined by Dickman's function. The zeros of this function in the
+half-plane \(\Re s\ge-5/2\) are located by a computation in interval
+arithmetic, which is supplied as an ancillary file. Hence the practical
+numbers up to \(x\) with an even and with an odd number of prime factors
+differ in number by \(O(x/(\log x)^{1.99646})\). We do not prove that
+\(c_1\ne0\). The proof applies the method of Tenenbaum and Weingartner at
+the parameter \(z=-1\). In a second part we consider the primes \(p\le x\)
+for which \(p-h\) is practical, where \(h\) is a fixed odd integer. We show
+that the natural prediction for their number is governed by a constant
+\(C_h\), a convergent series in constants of Weingartner. We conjecture that
+the number of these primes is asymptotic to \(C_hx/(\log x)^2\), prove that
+its upper limit on this scale is at most \(4C_h\), and at most \(2C_h\)
+under the Elliott--Halberstam conjecture, and compare the conjecture with
+counts up to \(10^{10}\).
+\end{abstract}
+\begin{center}\small
+\textit{2020 Mathematics Subject Classification.} Primary 11N25.
+Secondary 11N37, 11N36, 11Y35.
+\end{center}
+
+\section{Introduction and results}\label{sec:intro}
+
+\subsection{The parity of the number of prime factors}
+A positive integer \(n\) is \emph{practical} if every integer from \(1\)
+to \(n\) is a sum of distinct positive divisors of \(n\). Write \(\B\) for
+the set of practical numbers, which contains \(1\), and \(B(x)\) for the
+number of them up to \(x\). Let \(\sigma(n)\) be the sum of the positive
+divisors of \(n\) and put
+\[
+ \theta(n)=\sigma(n)+1 .
+\]
+By the criterion of Stewart and Sierpi\'nski \cite{Stewart,Sierpinski}, an
+integer \(n=p_1^{a_1}\cdots p_k^{a_k}\) with primes \(p_1<\cdots<p_k\) is
+practical precisely when
+\begin{equation}\label{eq:criterion}
+ p_j\le\theta\bigl(p_1^{a_1}\cdots p_{j-1}^{a_{j-1}}\bigr)
+ \qquad(1\le j\le k).
+\end{equation}
+The empty product is \(1\). Saias \cite{Saias} showed that \(B(x)\) has
+order \(x/\log x\), and Weingartner \cite{W15,W20} proved Margenstern's
+conjecture that
+\begin{equation}\label{eq:count}
+ B(x)\sim\frac{c_0x}{\log x},\qquad c_0=1.33607\ldots
+\end{equation}
+(see \cite[\S1]{W15} and \cite[\S1]{PW}).
+
+Let \(\Omega(n)\) be the number of prime factors of \(n\) counted with
+multiplicity. On the practical numbers \(\Omega(n)\) has average and normal
+order \(C\log\log n\) with \(C=1/(1-\eu^{-\gamma})\), by a theorem of
+Weingartner \cite[Corollary 2]{W22}. His estimate for the average of the
+number of distinct prime factors over the practical numbers up to \(x\)
+\cite[Corollary 1]{W22} disproved a conjecture of Margenstern
+\cite[Conjecture 5]{Margenstern} on the sum of this function over the
+practical numbers (see \cite[\S1]{W22}).
+Tenenbaum and Weingartner \cite{TW} then proved an Erd\H{o}s--Kac theorem
+for practical numbers. Their proof rests on an asymptotic formula for the
+sum of \(z^{\Omega(n)}\) over the practical numbers up to \(x\), where
+\(|z|=1\) and \(z\) is close to \(1\) \cite[Theorem 10.1]{TW}. The present
+paper treats the point \(z=-1\) of the unit circle, which lies outside that
+range. Let \(\lambda(n)=(-1)^{\Omega(n)}\) be the Liouville function and
+\[
+ L_{\B}(x)=\sum_{n\in\B,\ n\le x}\lambda(n).
+\]
+Thus \(L_\B(x)\) is the number of practical \(n\le x\) with \(\Omega(n)\)
+even minus the number of those with \(\Omega(n)\) odd.
+
+Let \(\rho\) be Dickman's function, the continuous function on
+\([0,\infty)\) with \(\rho(u)=1\) for \(0\le u\le1\) and
+\(u\rho'(u)=-\rho(u-1)\) for \(u>1\). Define
+\begin{equation}\label{eq:F}
+ F(s)=1-\int_0^\infty\rho(u)\,(u+2)^{-s-1}\,\frac{\dd u}{u+1}.
+\end{equation}
+Since \(\rho(u)\le1/\Gamma(u+1)\) (Lemma~\ref{lem:dickman}), this is an
+entire function of \(s\).
+
+\begin{proposition}\label{prop:zeros}
+In the closed half-plane \(\Re s\ge-5/2\) the function \(F\) has exactly
+three zeros, all of them simple, namely \(s=-1\), \(s=\rho_1\) and
+\(s=\overline{\rho_1}\), where
+\[
+ \rho_1=-1.99646752084009200233\ldots+6.25979879844795548712\ldots\,i .
+\]
+\end{proposition}
+
+The proof of Proposition~\ref{prop:zeros} is computer-assisted. Analytic
+bounds reduce the statement to finitely many inequalities for values of
+\(F\) and \(F'\), and these are verified in interval arithmetic by the
+ancillary program \texttt{certify\_zeros.py}. The bounds, the program and
+its output are described in Appendix~\ref{sec:certificate}.
+
+\begin{theorem}\label{thm:liouville}
+There is a complex number \(c_1\) such that for all \(x\ge1\)
+\[
+ L_\B(x)=x\Re\bigl[c_1(\log \eu x)^{\rho_1}\bigr]
+ +O\!\left(\frac{x}{(\log \eu x)^2}\right).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:parity}
+We have \(L_\B(x)\ll x(\log \eu x)^{-1.99646}\) for \(x\ge1\). Consequently,
+for \(x\ge2\), the number of practical \(n\le x\) with \(\Omega(n)\) even
+and the number of those with \(\Omega(n)\) odd differ by
+\(O\bigl(B(x)(\log x)^{-0.99646}\bigr)\).
+\end{corollary}
+
+We do not know whether \(c_1\ne0\). The proof gives
+\(c_1=2\widehat E(\rho_1)/F'(\rho_1)\), where \(\widehat E\) is the Laplace
+transform of the remainder function \(E\) of the integral equation
+\eqref{eq:volterra}, and the method does not compute \(E\). A least-squares
+fit of the shape of Theorem~\ref{thm:liouville} to the values of \(L_\B\)
+at ten points \(10^7\le x\le10^{10}\) gives \(c_1\approx0.92+1.39\,i\)
+(Section~\ref{sec:numerics}). Such a fit to finite data and the existence
+statement of the theorem answer different questions about \(c_1\).
+
+If \(c_1\ne0\), Theorem~\ref{thm:liouville} describes the oscillation of
+\(L_\B\). Write \(\gamma_1=\Im\rho_1=6.2597\ldots\) and
+\(w=\log\log(\eu x)\).
+
+\begin{corollary}\label{cor:signs}
+Suppose that \(c_1\ne0\), and write \(c_1=|c_1|\eu^{i\varphi}\). Then
+\begin{enumerate}
+\item[\textup{(i)}] for \(x\ge1\),
+\[
+ \frac{L_\B(x)}{x(\log \eu x)^{\Re\rho_1}}
+ =|c_1|\cos(\gamma_1w+\varphi)+O\bigl(\eu^{-0.0035\,w}\bigr),
+\]
+\item[\textup{(ii)}] \(L_\B(x)\) takes positive values and negative values
+for arbitrarily large \(x\),
+\item[\textup{(iii)}] there are constants \(K\) and \(x_0\) such that, for
+\(x\ge x_0\), if
+\(|\gamma_1w+\varphi-(k+\tfrac12)\pi|\ge K\eu^{-0.0035\,w}\) for every
+integer \(k\), then \(L_\B(x)\) is not zero and has the sign of
+\(\cos(\gamma_1w+\varphi)\).
+\end{enumerate}
+\end{corollary}
+
+Thus, if \(c_1\ne0\), the main term has the amplitude
+\(|c_1|x(\log \eu x)^{\Re\rho_1}\). The ratio of this amplitude to the
+error scale \(x(\log \eu x)^{-2}\) of Theorem~\ref{thm:liouville} is
+\(|c_1|(\log \eu x)^{2+\Re\rho_1}\), with the exponent
+\(2+\Re\rho_1=0.00353\ldots\) of \eqref{eq:margin}, and it tends to
+infinity. The theorem bounds the remainder only from above. So for large
+\(x\) the amplitude exceeds the remainder, by a factor which is at least a
+positive constant times \((\log \eu x)^{2+\Re\rho_1}\). The main term
+itself vanishes at the nodes of the
+cosine, which occur at arbitrarily large \(x\). By (iii), all sign changes
+of \(L_\B\) at large \(x\) take place in shrinking neighbourhoods of the
+nodes \(w_k=((k+\tfrac12)\pi-\varphi)/\gamma_1\). Each of these
+neighbourhoods contains a sign change, and a selection of one sign change
+from each neighbourhood has successive values of \(\log x\) in ratio
+tending to \(\exp(\pi/\gamma_1)\approx1.652\). The expansion does not
+exclude several sign changes inside one neighbourhood, so we claim nothing
+about consecutive sign changes. The proof gives no effective threshold,
+and \((\log \eu x)^{2+\Re\rho_1}\) grows too slowly for this comparison to
+say anything at accessible \(x\).
+
+The proof of Theorem~\ref{thm:liouville} follows the method of Tenenbaum
+and Weingartner \cite{TW}. Every positive integer factors uniquely as
+\(m=nr\) with \(n\) practical and all prime factors of \(r\) greater than
+\(\theta(n)\) \cite[Lemma 3.1]{TW}. This expresses the sum of
+\(\lambda(m)\) over \(m\le x\) through \(L_\B\) and the sums
+\(\Phi(X,y)\) of \(\lambda(r)\) over the integers \(r\le X\) free of prime
+factors up to \(y\). For these sifted sums the relevant kernel is
+\(\omega(u)=-\rho(u-1)/u\), with \(u=\log X/\log y\)
+(Lemmas~\ref{lem:kernel} and~\ref{lem:sifted}). The corresponding sum of
+the M\"obius function was studied by Alladi \cite{Alladi}, who showed that
+it is asymptotic to \(X\rho'(u)/\log y\) for fixed \(u>1\) (see
+\cite[\S1]{AA}). Alamoudi and Alladi \cite[Theorem 1.1]{AA} show that it
+equals \(X\rho'(u)/\log y+y/\log y\) up to a remainder of modulus at most
+\(CX/(\log y)^2\), uniformly for \(1.9\le y\le X\). For sums of
+\(z^{\Omega(r)}\), the estimate \cite[Theorem 2.2]{TW} includes \(z=-1\),
+with a kernel defined by a delay equation. At \(z=-1\) its remainder is
+\(O\bigl(X(u^{-4}+(\log X)^3\eu^{-\sqrt{\log y}})/\log^2y\bigr)\). The
+first term decays in \(u\), which our argument needs. The second term
+does not, and it is at most of the order of the first when
+\(y\ge\exp(49(\log\log3X)^2)\), the range for which we quote this
+estimate at the end of Section~\ref{sec:sifted}. In an integral version
+the explicit form of the kernel is Lemma 9.4
+of Ford and Maynard \cite{FM}, who refer to \cite[Lemma 12.2]{Opera} for
+the corresponding result on sums of the Liouville function over rough
+integers. Section~\ref{sec:sifted} contains a self-contained proof of what
+we use.
+
+Inserting the sifted sums into the functional equation gives a Volterra
+equation of convolution type for \(L_\B(x)/x\) on the scale
+\(w=\log\log(\eu x)\), and the solution is governed by the zeros of \(F\).
+For \(z\) near \(1\) the sum of \(z^{\Omega(m)}\) over \(m\le x\) has a
+main term of order \(x(\log x)^{\Re z-1}\), which drives the equation. At
+\(z=-1\) this sum is smaller than \(x/(\log x)^A\) for every \(A\), so the
+equation has no driving term and its solution is driven by the remainder
+alone. This is why the method yields the exponent \(\rho_1\) and does not
+yield the value of \(c_1\). The zero \(s=-1\) of \(F\) would contribute a
+term of order \(x/\log x\) to \(L_\B(x)\). Section~\ref{sec:beta1} shows
+that its coefficient vanishes, by an argument which follows the pattern
+of \cite[Lemma 7.5]{TW}. The remainder \(O(x/(\log \eu x)^2)\) in
+Theorem~\ref{thm:liouville} depends on the bound
+\(\sum_{n\in\B,\,n\le x}\sigma(n)/n\ll x/\log x\) of Pomerance and
+Weingartner \cite[Corollary 5]{PW}, who used it to remove a factor
+\(\log\log x\) from the remainder in the asymptotic formula for \(B(x)\)
+\cite[Remark 1]{PW}. An exponent of \(\log x\) given by a zero of a
+function of the same form as \(F\) also occurs in a theorem of Weingartner
+\cite[Theorem 3 and Lemma 6]{Wmean}. The sum of the numbers of divisors of
+the practical numbers up to \(x\) is asymptotic to a positive constant
+times \(x(\log x)^{\delta}\), where \(\delta=0.7136\ldots\) is the zero in
+the interval \((0,1)\) of a function \(1+\widehat h\), and \(\widehat h\)
+is the meromorphic continuation of the Laplace transform of an explicit
+function \(h\). Our function is \(F=1+\widehat M\), where \(\widehat M\)
+is the Laplace transform of the kernel of the Volterra equation
+(Section~\ref{sec:solution}). We have not found an earlier estimate that shows cancellation in the
+sum of \(\lambda\) or of \(\mu\) over the practical numbers, or over the
+integers with dense divisors considered in \cite{TW}, in a search for such
+sums that covered the titles and abstracts of the arXiv, open repositories
+of research output, the On-Line Encyclopedia of Integer Sequences,
+question-and-answer sites for mathematics and the web at large.
+
+\subsection{Practical shifted primes}
+Every practical number greater than \(1\) is even. For a fixed odd integer
+\(h\) put
+\[
+ S_h(x)=\#\{p\le x:\ p\text{ prime},\ p-h\in\B\}.
+\]
+Guo and Weingartner \cite[p.~2]{GW} expected \(S_1(x)\) to be asymptotic
+to \(Cx/(\log x)^2\) for some positive constant \(C\). For general shifts
+the heuristic that the events ``\(p\) is prime'' and ``\(p+a\) is
+practical'' are roughly independent, so that the count should be about
+\(x/(\log x)^2\), is stated in \cite{GWslides}. Pomerance and Weingartner
+\cite[Theorem 1 and Corollary 1]{PW} proved the upper bound
+\(S_h(x)\ll_hx/(\log x)^2\). They remark that it is likely to be best
+possible apart from the dependence of the implied constant on \(h\), which
+their proof shows to be \(\ll|h|/\varphi(|h|)\). The lower bound
+\(S_h(x)\gg_hx/(\log x)^2\) is proved in the companion preprint
+\cite[Theorem 1]{Aq}. Here we determine the constant predicted by the independence
+heuristic and bound \(S_h(x)\) from above in terms of it.
+
+Let \(C_2=\prod_{p>2}p(p-2)/(p-1)^2\) be the twin prime constant. For an
+odd integer \(h\) and an even integer \(n\) put
+\begin{equation}\label{eq:sing}
+ \Sing_h(n)=
+ \begin{cases}
+ 0 & \text{if }\gcd(n,h)>1,\\[2pt]
+ 2C_2\displaystyle\prod_{p>2,\ p\mid nh}\frac{p-1}{p-2}
+   & \text{otherwise.}
+ \end{cases}
+\end{equation}
+For every integer \(m\ge1\) the practical numbers divisible by \(m\) have a
+relative density
+\[
+ r_m=\lim_{x\to\infty}\frac{\#\{n\in\B:\ n\le x,\ m\mid n\}}{B(x)}
+\]
+within the practical numbers, by a theorem of Weingartner
+\cite[Corollary 3 and the display preceding it]{WSW}. Let \(\rad(h)\) be the product of the primes
+dividing \(h\).
+
+\begin{theorem}\label{thm:constant}
+For every odd integer \(h\) the limit
+\[
+ C_h=\lim_{y\to\infty}\frac{\log y}{y}
+ \sum_{b\in\B,\ 2\le b\le y}\Sing_h(b)
+\]
+exists and is positive. It equals the absolutely convergent series
+\begin{equation}\label{eq:series}
+ C_h=2C_2\,c_0\prod_{p\mid h}\frac{p-1}{p-2}
+ \sum_{\substack{d\text{ odd, squarefree}\\ \gcd(d,h)=1}}
+ \frac{1}{\varphi_2(d)}\sum_{e\mid\rad(h)}\mu(e)\,r_{de},
+ \qquad\varphi_2(d)=\prod_{p\mid d}(p-2),
+\end{equation}
+in which the inner sum is the relative density of the practical numbers
+divisible by \(d\) and coprime to \(h\). In particular
+\(C_1=C_{-1}=2C_2c_0\sum_dr_d/\varphi_2(d)\), the sum being over the odd
+squarefree \(d\), and \(C_h\) depends only on the set of primes dividing
+\(h\).
+\end{theorem}
+
+\begin{conjecture}\label{conj:asymptotic}
+For every fixed odd integer \(h\), as \(x\to\infty\),
+\[
+ S_h(x)\sim\frac{C_hx}{(\log x)^2}.
+\]
+\end{conjecture}
+
+By Lemma~\ref{lem:Ph} the conjecture is equivalent to
+\(S_h(x)\sim P_h(x)\), where
+\begin{equation}\label{eq:Ph}
+ P_h(x)=\sum_{\substack{n\in\B,\ n>1\\2\le n+h\le x}}
+ \frac{\Sing_h(n)}{\log(n+h)}
+\end{equation}
+is the form in which the prediction is compared with data. This is the
+expectation of Guo and Weingartner with its constant made explicit. At
+\(x=10^{10}\) the ratio \(S_h(x)/P_h(x)\) lies between \(0.99985\) and
+\(1.00008\) for the seven shifts \(h=\pm1,3,5,7,9,15\)
+(Section~\ref{sec:numerics}).
+
+For the upper bound we use the following hypothesis on primes in
+arithmetic progressions. Let \(\pi(x,k,a)\) be the number of primes
+\(p\le x\) with \(p\equiv a\pmod k\) and \(\li(x)=\int_2^x\dd t/\log t\).
+For \(0<\vartheta\le1\) let \(\sH(\vartheta)\) be the following statement.
+For every \(A>0\) there is \(\Delta=\Delta(A)\ge0\) such that, for
+\(x\ge2\),
+\begin{equation}\label{eq:H}
+ \sum_{k\le x^{\vartheta}(\log x)^{-\Delta}}\ \max_{\gcd(a,k)=1}
+ \Bigl|\pi(x,k,a)-\frac{\li(x)}{\varphi(k)}\Bigr|
+ \ll_A\frac{x}{(\log x)^{A}} .
+\end{equation}
+
+\begin{theorem}\label{thm:upper}
+Let \(h\) be a fixed odd integer and \(0<\vartheta\le1\). If
+\(\sH(\vartheta)\) holds, then
+\[
+ \limsup_{x\to\infty}\frac{S_h(x)(\log x)^2}{x}\le\frac{2}{\vartheta}\,C_h .
+\]
+In particular this upper limit is at most \(4C_h\) unconditionally, and it
+is at most \(2C_h\) if \(\sH(\vartheta)\) holds for every \(\vartheta<1\).
+\end{theorem}
+
+The hypothesis \(\sH(1/2)\) follows from the Bombieri--Vinogradov theorem
+\cite[Theorem 18.9]{Kouk}. The Elliott--Halberstam conjecture, in the form
+of \cite[Remark 18.10]{Kouk}, gives \(\sH(\vartheta)\) for every
+\(\vartheta<1\), and the bound \(2C_h\) is the infimum of
+\((2/\vartheta)C_h\) over these \(\vartheta\). The hypothesis \(\sH(1)\)
+itself is false, by a theorem of Friedlander and Granville \cite{FG}
+(Remark~\ref{rem:FG}), so the case \(\vartheta=1\) of
+Theorem~\ref{thm:upper} has no content. In the proof the factor \(2\)
+arises as the value of
+\(\eu^{-\gamma}\bigl(2+\int_1^\infty(1-f_1(s))\dd s\bigr)\), where \(f_1\)
+is the lower function of the sieve of dimension one. With the upper
+function \(F_1\) of this sieve in place of \(f_1\) the same expression has
+the value \(0\), and the conjectured value \(C_h\) is the midpoint of the
+interval from \(0\cdot C_h\) to \(2C_h\) (Remark~\ref{rem:parity}). This
+is a comparison of two integrals. It gives no lower bound for \(S_h(x)\)
+and says nothing about other applications of the sieve.
+
+The proof of Theorem~\ref{thm:upper} splits the primes \(p\) with \(p-h\)
+not practical according to the practical part \(b\) of \(p-h\). Let
+\(D=x^{\vartheta}(\log x)^{-\Delta}\) with a suitable constant \(\Delta\),
+and let \(S_0\) be a large constant. The proof bounds the number of these
+primes from below for each \(b\le D^{1/2}\), by the fundamental lemma for
+\(b\le D^{1/S_0}\) and by the lower bound sieve of dimension one for
+\(D^{1/S_0}<b\le D^{1/2}\). The latter bound has a positive main term only
+if \(\log(D/b)>2\log(\theta(b)+1)\), which means roughly \(b<D^{1/3}\).
+For the other \(b\) in this range it says no more than that the number is
+nonnegative. The \(b>D^{1/2}\) are not sifted, and the mass of their
+weights enters the bound. The sieve weights
+\(w_h(b)\) attached to the practical numbers \(b\) have total mass exactly
+\(1\) (Lemma~\ref{lem:mass}), which cancels the main term \(\pi(x)\), and
+their distribution on the scale \(\log b/\log x\) is given by
+Theorem~\ref{thm:constant}.
+
+\subsection{Organisation and notation}
+Section~\ref{sec:prelim} collects the facts on practical numbers, on
+primes and on Dickman's function that we use.
+Sections~\ref{sec:sifted} to~\ref{sec:beta1} prove
+Theorem~\ref{thm:liouville} and its corollaries.
+Section~\ref{sec:constant} proves Theorem~\ref{thm:constant},
+Section~\ref{sec:upper} proves Theorem~\ref{thm:upper}, and
+Section~\ref{sec:numerics} reports the computations.
+Appendix~\ref{sec:certificate} proves Proposition~\ref{prop:zeros}.
+
+Throughout, \(p\) and \(q\) denote primes, logarithms are natural and
+\(\gamma\) is Euler's constant. We write \(P^-(n)\) and \(P^+(n)\) for the
+least and the largest prime factor of \(n\), with \(P^-(1)=\infty\) and
+\(P^+(1)=1\). Further \(\varphi\) is Euler's function, \(\mu\) the
+M\"obius function, \(\tau(n)\) the number of divisors of \(n\) and
+\(\nu(n)\) the number of distinct prime factors of \(n\). The letters
+\(c\) and \(C\), without index, stand for positive absolute constants which
+need not be the same at each occurrence. The constants implied by \(O\)
+and \(\ll\) are absolute unless a dependence is indicated by a subscript.
+In Sections~\ref{sec:constant} and~\ref{sec:upper} they may also depend on
+\(h\), and in Section~\ref{sec:upper} on \(\vartheta\) and on the constants
+in the hypothesis \(\sH(\vartheta)\).
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The practical part of an integer}
+The following factorisation is the starting point of both parts of the
+paper. For general functions \(\theta\) it is \cite[Lemma 3.1]{TW}, and
+for practical numbers it occurs in the proof of \cite[Lemma 6]{WSW}.
+
+\begin{lemma}\label{lem:factor}
+Every integer \(m\ge1\) has a unique factorisation \(m=nr\) with
+\(n\in\B\) and \(P^-(r)>\theta(n)\). If \(r>1\), then \(r>2n\).
+\end{lemma}
+\begin{proof}
+Write \(m=p_1^{a_1}\cdots p_k^{a_k}\) with \(p_1<\cdots<p_k\). Let \(j\) be
+the largest index such that
+\(p_i\le\theta(p_1^{a_1}\cdots p_{i-1}^{a_{i-1}})\) for all \(i\le j\), and
+put \(n=\prod_{i\le j}p_i^{a_i}\). Then \(n\in\B\) by
+\eqref{eq:criterion}, and if \(j<k\) then \(P^-(m/n)=p_{j+1}>\theta(n)\).
+Conversely, let \(m=nr\) with \(n\in\B\) and
+\(P^-(r)>\theta(n)\). Since \(\theta(n)>n\ge P^+(n)\), the integer \(n\) is
+an initial segment of the factorisation of \(m\). The tests
+\eqref{eq:criterion} hold up to its last prime, and the next test fails.
+So \(n\) is the integer constructed above. For practical \(n\) we have
+\(\sigma(n)\ge2n-1\). This is clear for \(n=1\), and for \(n>1\) the
+proper divisors of \(n\) represent \(n-1\). Hence
+\(r\ge P^-(r)>\theta(n)\ge2n\) if \(r>1\).
+\end{proof}
+
+We call \(n\) the \emph{practical part} of \(m\). Since \(\theta(1)=2\),
+every practical number greater than \(1\) is even, and \(2\) is the only
+practical prime.
+
+\subsection{Counting practical numbers}
+We use three estimates of Pomerance and Weingartner \cite{PW}. Their
+hypotheses on the function \(\theta\) are the inequality
+\(\theta(mn)\le Cm^A\theta(n)\), which they verify for
+\(\theta=\sigma+1\) with \(A=2\) and \(C=1\) \cite[(2)]{PW}, and a growth
+condition which follows from Gronwall's bound \cite{Gronwall}
+\begin{equation}\label{eq:gronwall}
+ \sigma(n)\ll n\log\log(3n).
+\end{equation}
+First, by \cite[Proposition 1]{PW} with \(y=x\) and \(z=1\) and by
+\cite[Corollary 5]{PW}, after a change of the constants for bounded \(t\),
+\begin{equation}\label{eq:PW}
+ B(t)\ll\frac{t}{\log(\eu t)},\qquad
+ B_\sigma(t):=\sum_{n\in\B,\ n\le t}\frac{\sigma(n)}{n}
+ \ll\frac{t}{\log(\eu t)}\qquad(t\ge1).
+\end{equation}
+Second, by \cite[Corollary 4]{PW} with \(z=1\), for every real \(\alpha\)
+\begin{equation}\label{eq:PWsmooth}
+ \sum_{\substack{n\in\B,\ n\le t\\P^+(n)\le y}}
+ \Bigl(\frac{\sigma(n)}{n}\Bigr)^{\alpha}
+ \ll_\alpha\frac{t}{\log(2t)}\exp\Bigl(-\frac{\log t}{3\log y}\Bigr)
+ \qquad(t\ge1,\ y\ge2).
+\end{equation}
+Third, for a constant \(z\ge1\) let \(\B_{z\theta}\) be the set of integers
+defined by \eqref{eq:criterion} with \(z\theta\) in place of \(\theta\).
+Then \cite[Proposition 1]{PW} gives
+\begin{equation}\label{eq:PWz}
+ \#\{k\le X:\ k\in\B_{z\theta}\}\ll\frac{X\log(2z)}{\log X}
+ \qquad(X\ge2,\ z\ge1),
+\end{equation}
+and by the first step of the proof of \cite[Corollary 4]{PW}, if
+\(kd\in\B\) then \(k\in\B_{d^2\theta}\).
+
+From \eqref{eq:gronwall} and \(\theta(n)\ge n+1\) we get, for all
+\(n\ge1\),
+\begin{equation}\label{eq:logtheta}
+ \tfrac12\log(\eu n)\le\log\theta(n)\le C\log(\eu n),\qquad
+ \log\theta(n)=\log n+O\bigl(1+\log\log\log(16n)\bigr).
+\end{equation}
+
+\subsection{Primes}
+We use Mertens' estimates \cite[Theorem 3.4]{Kouk} in the following
+forms, for \(t\ge2\),
+\begin{equation}\label{eq:mertens}
+ \sum_{p\le t}\frac{\log p}{p}=\log t+O(1),\quad
+ \sum_{p\le t}\frac1p=\log\log t+b+O\Bigl(\frac1{\log t}\Bigr),\quad
+ \prod_{p\le t}\Bigl(1-\frac1p\Bigr)
+ =\frac{\eu^{-\gamma}}{\log t}\Bigl(1+O\Bigl(\frac1{\log t}\Bigr)\Bigr),
+\end{equation}
+where \(b\) is a constant. Since the product of \(1-p^{-2}\) converges,
+the third estimate shows that \(\prod_{p\le t}(1+1/p)\) has exact order
+\(\log(\eu t)\) for \(t\ge1\). We also use the prime number theorem and
+the corresponding bound for the M\"obius function
+\cite[Theorem 8.1 and Exercise 8.4(d)]{Kouk},
+\begin{equation}\label{eq:pnt}
+ \pi(x)=\li(x)+O\bigl(x\,\eu^{-c\sqrt{\log x}}\bigr),\qquad
+ \sum_{n\le x}\mu(n)\ll x\,\eu^{-c\sqrt{\log x}}\qquad(x\ge2).
+\end{equation}
+
+\subsection{Dickman's function}
+Dickman's function satisfies \cite[(14.28) and (14.29)]{Kouk}
+\begin{equation}\label{eq:dickman}
+ u\rho(u)=\int_{u-1}^{u}\rho(v)\dd v\qquad(u\ge1).
+\end{equation}
+
+\begin{lemma}\label{lem:dickman}
+The function \(\rho\) is positive and nonincreasing on \([0,\infty)\), and
+\[
+ \rho(u)\le\frac{1}{\Gamma(u+1)},\qquad
+ \rho(u)\le\frac{1}{\lfloor u\rfloor!}\qquad(u\ge0).
+\]
+The first inequality is an equality at \(u=0\) and at \(u=1\).
+\end{lemma}
+\begin{proof}
+If \(\rho\) had a zero, the least zero \(u_0\) would be greater than \(1\),
+and \eqref{eq:dickman} would give
+\(0=u_0\rho(u_0)=\int_{u_0-1}^{u_0}\rho(v)\dd v>0\). So \(\rho>0\), and
+\(\rho'(u)=-\rho(u-1)/u<0\) for \(u>1\). Since \(\rho\) is nonincreasing,
+\eqref{eq:dickman} gives \(\rho(u)\le\rho(u-1)/u\) for \(u\ge1\). On
+\([0,1]\) we have \(\rho(u)=1\le1/\Gamma(u+1)\), because
+\(\Gamma(u+1)\le1\) there. Induction on the integer part of \(u\) now
+gives \(\rho(u)\le1/(u\Gamma(u))=1/\Gamma(u+1)\), and the same induction
+gives \(\rho(u)\le1/\lfloor u\rfloor!\).
+\end{proof}
+
+\section{Sifted Liouville sums and the kernel}\label{sec:sifted}
+Let \(\omega\) be the function on the real line with \(\omega(u)=0\) for
+\(u<1\), continuous on \([1,\infty)\), such that
+\begin{equation}\label{eq:omega}
+ u\,\omega(u)=-1\quad(1\le u\le2),\qquad
+ \bigl(u\,\omega(u)\bigr)'=-\omega(u-1)\quad(u>2).
+\end{equation}
+This is the function \(\omega_z\) of \cite[(2.1)]{TW} at \(z=-1\).
+
+\begin{lemma}\label{lem:kernel}
+For \(u\ge1\) we have \(\omega(u)=-\rho(u-1)/u\). Hence \(\omega\) is
+continuous and negative on \([1,\infty)\), and
+\(|\omega(u)|\le u^{-1}\min\{1,1/\Gamma(u)\}\), that is,
+\(|\omega(u)|\le1/u\) and \(|\omega(u)|\le1/(u\Gamma(u))\). On \((1,2)\)
+and on \((2,\infty)\) the function \(\omega\) is continuously
+differentiable, with
+\[
+ \omega'(u)=\frac{\rho(u-1)}{u^2}+\frac{\rho(u-2)}{u(u-1)}\ge0,
+\]
+where the second term is absent on \((1,2)\), and
+\begin{equation}\label{eq:omegadecay}
+ |\omega(u)|+u\,|\omega'(u)|\ll u^{-4}\qquad(u\ge1).
+\end{equation}
+At \(u=1\) the derivative in \eqref{eq:omegadecay} is the right
+derivative, and at \(u=2\) it is either of the one-sided derivatives. The
+function \(\omega\) jumps from \(0\) to \(-1\) at \(u=1\) and has a corner
+at \(u=2\).
+\end{lemma}
+\begin{proof}
+Put \(R(u)=-(u+1)\,\omega(u+1)\) for \(u\ge0\). Then \(R=1\) on \([0,1]\),
+and for \(u>1\) the equation \eqref{eq:omega} gives
+\(R'(u)=\omega(u)=-R(u-1)/u\). This is Dickman's equation with the same
+initial values, so \(R=\rho\). The two bounds for \(|\omega(u)|\) are the
+inequalities \(\rho(u-1)\le\rho(0)=1\) and \(\rho(u-1)\le1/\Gamma(u)\) of
+Lemma~\ref{lem:dickman}. Neither of them implies the other, since
+\(\Gamma\) is strictly convex on \((0,\infty)\) with
+\(\Gamma(1)=\Gamma(2)=1\), so that \(\Gamma(u)<1\) for \(1<u<2\) and
+\(\Gamma(u)>1\) for \(u>2\). The remaining assertions follow from
+\(\rho'(v)=-\rho(v-1)/v\) and from Lemma~\ref{lem:dickman}.
+\end{proof}
+
+For \(X\ge1\) and \(y\ge2\) let
+\[
+ \Phi(X,y)=\sum_{r\le X,\ P^-(r)>y}\lambda(r).
+\]
+The term \(r=1\) is included.
+
+\begin{lemma}\label{lem:sifted}
+For \(2\le y\le X\) and \(u=\log X/\log y\) we have
+\[
+ \Phi(X,y)-1=\frac{X\,\omega(u)}{\log y}
+ +O\Bigl(\frac{y}{\log y}+\frac{X}{u^4\log^2y}
+ +\frac{X}{\log^{10}(3X)}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+For bounded \(X\) every term is \(O(1)\). Let \(X\) be large and put
+\(Y_1=\exp\bigl(C_1(\log\log3X)^2\bigr)\), where \(C_1\) is an absolute
+constant to be chosen. We first prove, for all \(2\le y\le X\),
+\begin{equation}\label{eq:siftedfull}
+ \Phi(X,y)-1=\frac{X\,\omega(u)}{\log y}
+ +O\Bigl(\frac{y}{\log y}+\frac{X}{u^4\log^2y}
+ +X\log(3X)\,\eu^{-c\sqrt{\log y}}+\frac{X}{y}\Bigr).
+\end{equation}
+
+\emph{Step 1.} Let \(\cP\) be the counting measure of the primes in
+\((y,X]\), and let \(\cP^{*k}(X)\) be the number of ordered \(k\)-tuples of
+such primes with product at most \(X\), where \(\cP^{*0}(X)=1\). An integer
+\(r\le X\) with \(P^-(r)>y\), with \(k\) prime factors counted with
+multiplicity and with exponents \(a_1,\ldots,a_j\), arises from
+\(k!/(a_1!\cdots a_j!)\) such tuples. So
+\[
+ \sum_{k\ge0}\frac{(-1)^k}{k!}\,\cP^{*k}(X)
+ =\sum_{r\le X,\ P^-(r)>y}\frac{\lambda(r)}{a_1!\cdots a_j!}
+ =\Phi(X,y)+O\Bigl(\frac Xy\Bigr).
+\]
+The difference is supported on the \(r\) divisible by \(p^2\) for some
+\(p>y\), and there are at most \(X\sum_{p>y}p^{-2}\ll X/y\) of them.
+
+\emph{Step 2.} Let \(\cQ\) be the measure \(\dd t/\log t\) on \((y,X]\),
+and define \(\cQ^{*k}(X)\) as the \(\cQ^{\otimes k}\)-measure of the set of
+\(k\)-tuples with product at most \(X\). For \(y\le T\le X\) the prime
+number theorem \eqref{eq:pnt} gives
+\(|\cP((y,T])-\cQ((y,T])|\ll T\eu^{-c\sqrt{\log y}}\). Write
+\[
+ \cP^{\otimes k}-\cQ^{\otimes k}=\sum_{j=1}^{k}
+ \cP^{\otimes(j-1)}\otimes(\cP-\cQ)\otimes\cQ^{\otimes(k-j)}
+\]
+and, in the \(j\)-th term, integrate first over the \(j\)-th variable. If
+\(d\) is the product of the other \(k-1\) variables, this variable ranges
+over \((y,X/d]\), an interval which is empty if \(X/d<y\). So the inner
+integral is \(\ll(X/d)\eu^{-c\sqrt{\log y}}\). Integrating \(1/d\) over the
+other variables gives
+\[
+ \bigl|\cP^{*k}(X)-\cQ^{*k}(X)\bigr|
+ \ll kX\eu^{-c\sqrt{\log y}}M_0^{k-1},
+\]
+where, by \eqref{eq:mertens},
+\[
+ M_0:=\max\Bigl(\sum_{y<p\le X}\frac1p,\ \int_y^X\frac{\dd t}{t\log t}\Bigr)
+ \le\log\log(3X)+C_0 .
+\]
+Hence
+\[
+ \sum_{k\ge1}\frac{1}{k!}\bigl|\cP^{*k}(X)-\cQ^{*k}(X)\bigr|
+ \ll X\eu^{-c\sqrt{\log y}}\,\eu^{M_0}
+ \ll X\log(3X)\,\eu^{-c\sqrt{\log y}},
+\]
+with constants independent of \(u\).
+
+\emph{Step 3.} With \(t=y^v\) the measure \(\cQ\) becomes
+\(y^vh(v)\dd v\) on \(1<v\le u\), where \(h(v)=\ind_{v\ge1}/v\). So
+\(\cQ^{*k}(X)=\int_0^uy^vh^{*k}(v)\dd v\), with the additive convolution
+power \(h^{*k}\), and
+\[
+ \sum_{k\ge0}\frac{(-1)^k}{k!}\,\cQ^{*k}(X)=1+\int_1^uy^v\,W(v)\dd v,
+ \qquad W:=\sum_{k\ge1}\frac{(-1)^k}{k!}\,h^{*k}.
+\]
+The sum defining \(W\) is finite on bounded sets, because \(h^{*k}\) is
+supported on \([k,\infty)\). By symmetry
+\(v\,h^{*k}(v)=k\,\bigl((vh)*h^{*(k-1)}\bigr)(v)\), and
+\(v\,h(v)=\ind_{v\ge1}\). Summing over \(k\) we get
+\[
+ v\,W(v)=-\ind_{v\ge1}-\int_1^{v-1}W(t)\dd t,
+\]
+where the integral is \(0\) for \(v<2\). So \(vW(v)=-1\) on \([1,2]\) and
+\((vW(v))'=-W(v-1)\) for \(v>2\), that is, \(W=\omega\).
+
+\emph{Step 4.} We integrate by parts, using that \(\omega\) is continuous
+and piecewise continuously differentiable on \([1,\infty)\) and that
+\(\omega(1)=-1\),
+\[
+ 1+\int_1^uy^v\omega(v)\dd v
+ =1+\frac{X\omega(u)+y}{\log y}-\frac{1}{\log y}\int_1^uy^v\omega'(v)\dd v .
+\]
+The last integral is \(\ll Xu^{-4}/\log y\). Indeed, on
+\(v\ge\max(1,u/2)\) we have \(0\le\omega'(v)\ll u^{-4}\) by
+\eqref{eq:omegadecay}. The part \(v<u/2\), which is present if \(u>2\), is
+\(\ll\sqrt X/\log y\ll Xu^{-4}/\log y\), because \(u\le\log X/\log2\).
+Steps 1 to 4 together give \eqref{eq:siftedfull}.
+
+Now let \(y\ge Y_1\). If \(C_1\) is chosen so large that
+\(c\sqrt{C_1}\ge11\), the last two terms of \eqref{eq:siftedfull} are
+\(\ll X/\log^{10}(3X)\), and the lemma follows in this range.
+
+Finally let \(y<Y_1\). Let \(P(y)\) be the product of the primes up to
+\(y\) and \(L(t)=\sum_{m\le t}\lambda(m)\). Expanding the condition
+\(\gcd(r,P(y))=1\) by the M\"obius function and using
+\(\lambda(dm)=\lambda(d)\lambda(m)\) and \(\mu(d)\lambda(d)=1\) for
+squarefree \(d\), we get
+\[
+ \Phi(X,y)=\sum_{d\mid P(y)}L(X/d).
+\]
+From \(\lambda(n)=\sum_{k^2\mid n}\mu(n/k^2)\) and \eqref{eq:pnt} we have
+\(L(t)\ll t\,\eu^{-c\sqrt{\log2t}}\) for \(t\ge1\). To see this, split the
+sum over \(k\) at \(k=t^{1/4}\). The part \(k\le t^{1/4}\) is
+\(\ll t\,\eu^{-c\sqrt{\log2t}}\) by \eqref{eq:pnt}, and the part
+\(k>t^{1/4}\) is \(\ll t^{3/4}\). For \(d\le\sqrt X\) this gives a total
+\[
+ \ll X\eu^{-c\sqrt{\log X}}\sum_{d\mid P(y)}\frac1d
+ \ll X(\log y)\,\eu^{-c\sqrt{\log X}} .
+\]
+For \(d>\sqrt X\) we use \(|L(X/d)|\le X/d\) and Rankin's device with
+\(\eta=1/\log y\),
+\[
+ \sum_{d\mid P(y),\ d>\sqrt X}\frac1d
+ \le X^{-\eta/2}\prod_{p\le y}\bigl(1+p^{-1+\eta}\bigr)
+ \ll(\log y)^{\eu}\,\eu^{-u/2}.
+\]
+Here \(u>\log X/(C_1(\log\log3X)^2)\), so
+\(\Phi(X,y)\ll X/\log^{10}(3X)\). Also
+\(X|\omega(u)|/\log y\ll Xu^{-20}\ll X/\log^{10}(3X)\) by
+Lemma~\ref{lem:kernel}. So in this range both sides of the asserted
+formula are within its error term.
+\end{proof}
+
+For \(y\ge\exp(49(\log\log3X)^2)\), Lemma~\ref{lem:sifted} also follows
+from the estimate of Tenenbaum and Weingartner \cite[Theorem 2.2]{TW} at
+\(z=-1\), which reads
+\[
+ \Phi(X,y)=\frac{X\omega(u)+y}{\log y}
+ +O\Bigl(\frac{X}{\log^2y}\bigl(u^{-4}+(\log X)^3\eu^{-\sqrt{\log y}}\bigr)
+ \Bigr)\qquad(2\le y\le X).
+\]
+
+\section{The Volterra equation}\label{sec:volterra}
+In Sections~\ref{sec:volterra} to~\ref{sec:beta1} the letter \(n\) always
+denotes a practical number. Put
+\[
+ \beta(x)=\frac{L_\B(x)}{x},\qquad b_n=\frac{\sigma(n)}{n}\ge1 .
+\]
+By \eqref{eq:PW} we have \(|\beta(x)|\le B(x)/x\ll1/\log(\eu x)\) for
+\(x\ge1\). The aim of this section is the integral equation
+\eqref{eq:volterra} for \(\beta\).
+
+\subsection{The functional equation}
+Let \(L(x)=\sum_{m\le x}\lambda(m)\). By Lemma~\ref{lem:factor} and the
+complete multiplicativity of \(\lambda\),
+\(L(x)=\sum_{n\le x}\lambda(n)\,\Phi(x/n,\theta(n))\), and
+\(\Phi(x/n,\theta(n))=1\) when \(\theta(n)\ge x/n\ge1\). So, for
+\(x\ge1\),
+\begin{equation}\label{eq:functional}
+ x\beta(x)=L(x)-\sum_{n\theta(n)\le x}\lambda(n)
+ \bigl(\Phi(x/n,\theta(n))-1\bigr).
+\end{equation}
+The terms with \(n\theta(n)=x\) vanish. They are kept because
+Lemma~\ref{lem:sifted}, applied with \(u=1\), turns each of them into the
+corresponding term of \eqref{eq:beta2} below, with \(\omega(1)=-1\), plus
+an admissible error.
+
+In the sum we have \(n<\sqrt x\), since \(\theta(n)>n\), so
+\(\log(x/n)>\tfrac12\log x\). We insert Lemma~\ref{lem:sifted} with
+\(X=x/n\), \(y=\theta(n)\) and \(u_n=\log(x/n)/\log\theta(n)\). The
+condition \(2\le y\le X\) holds, and \(u_n=1\) is allowed. The three error
+terms contribute as follows. First, by \eqref{eq:logtheta} and
+\(\theta(n)\le2\sigma(n)\),
+\[
+ \sum_{n\theta(n)\le x}\frac{\theta(n)}{\log\theta(n)}
+ \ll\sum_{n<\sqrt x}\frac{\sigma(n)}{\log(\eu n)}
+ \ll\frac{x}{\log^2(\eu x)} .
+\]
+For the last step note that \(t/\log(\eu t)\) increases, so that
+\begin{equation}\label{eq:sigmasum}
+ \sum_{n\le N}\frac{\sigma(n)}{\log(\eu n)}
+ \le\frac{N}{\log(\eu N)}\,B_\sigma(N)\ll\frac{N^2}{\log^2(\eu N)}
+ \qquad(N\ge1)
+\end{equation}
+by \eqref{eq:PW}, and take \(N=\sqrt x\). Second, by \eqref{eq:logtheta},
+\[
+ \sum_{n<\sqrt x}\frac xn\,\frac{(\log\theta(n))^2}{\log^4(x/n)}
+ \ll\frac{x}{\log^4(\eu x)}\sum_{n<\sqrt x}\frac{\log^2(\eu n)}{n}
+ \ll\frac{x}{\log^2(\eu x)},
+\]
+because partial summation with \(B(t)\ll t/\log(\eu t)\) gives
+\(\sum_{n\le N}\log^2(\eu n)/n\ll\log^2(\eu N)\). Third,
+\[
+ \sum_{n<\sqrt x}\frac{x/n}{\log^{10}(3x/n)}\ll\frac{x}{\log^{9}(\eu x)},
+ \qquad L(x)\ll\frac{x}{\log^{9}(\eu x)} .
+\]
+Since \(\omega(u_n)=0\) when \(n\theta(n)>x\), we obtain, for \(x\ge1\),
+\begin{equation}\label{eq:beta2}
+ \beta(x)=-\sum_{n\in\B}\frac{\lambda(n)}{n\log\theta(n)}\,
+ \omega\Bigl(\frac{\log(x/n)}{\log\theta(n)}\Bigr)
+ +O\Bigl(\frac{1}{\log^2(\eu x)}\Bigr).
+\end{equation}
+
+\subsection{Replacing \texorpdfstring{\(\theta(n)\)}{theta(n)} by
+\texorpdfstring{\(\eu n\)}{en}}
+Let \(\ell_n=\log\theta(n)\), \(\ell_n^0=\log(\eu n)\) and
+\(\xi_n=\log(x/n)\). Since \(b_n<\theta(n)/n\le2b_n\), we have
+\begin{equation}\label{eq:elldiff}
+ |\ell_n-\ell_n^0|=\Bigl|\log\frac{\theta(n)}{n}-1\Bigr|
+ \le1+\log(2b_n)\le2b_n .
+\end{equation}
+Also \(\min(\ell_n,\ell_n^0)\ge\tfrac12\log(\eu n)\) and
+\(\max(\ell_n,\ell_n^0)\le C\log(\eu n)\) by \eqref{eq:logtheta}. We
+compare
+\[
+ \kappa=\frac{\omega(\xi_n/\ell_n)}{\ell_n}\qquad\text{with}\qquad
+ \kappa_0=\frac{\omega(\xi_n/\ell_n^0)}{\ell_n^0}
+\]
+in three cases.
+
+\emph{Case A:} \(\xi_n\ge\max(\ell_n,\ell_n^0)\). The function
+\(\ell\mapsto\omega(\xi/\ell)/\ell\) is continuous and piecewise
+continuously differentiable between the two values. If the corner
+\(\xi/\ell=2\) lies between them, we integrate the derivative across it.
+The derivative is \(-(u\omega'(u)+\omega(u))/\ell^2\ll u^{-4}/\ell^2\),
+with \(u=\xi/\ell\ge1\), by \eqref{eq:omegadecay}. In this case
+\(n\le\sqrt{x/\eu}\), \(\xi_n\ge\tfrac12\log(\eu x)\) and
+\(\ell\ll\log(\eu n)\), so by \eqref{eq:elldiff}
+\[
+ |\kappa-\kappa_0|\ll\frac{b_n\log^2(\eu n)}{\log^4(\eu x)} .
+\]
+Partial summation with \(B_\sigma(t)\ll t/\log(\eu t)\) gives
+\[
+ \sum_{n\le N}\frac{b_n\log^2(\eu n)}{n}\ll\log^2(\eu N)\qquad(N\ge1).
+\]
+So the sum of \(|\kappa-\kappa_0|/n\) over the \(n\) of this case is
+\(\ll1/\log^2(\eu x)\).
+
+\emph{Case B:} \(\xi_n<\min(\ell_n,\ell_n^0)\). Then
+\(\kappa=\kappa_0=0\).
+
+\emph{Case C:} \(\min(\ell_n,\ell_n^0)\le\xi_n<\max(\ell_n,\ell_n^0)\).
+One of \(\kappa\), \(\kappa_0\) is zero and \(|\omega|\le1\), so
+\(|\kappa-\kappa_0|\le1/\min(\ell_n,\ell_n^0)\le2/\log(\eu n)\). The two
+inequalities say that \(n<\sqrt x\) and that
+\(x<n\max(\theta(n),\eu n)\le3n\sigma(n)\). Therefore, by
+\eqref{eq:sigmasum},
+\[
+ \sum_{n\text{ in Case C}}\frac{1}{n\log(\eu n)}
+ \le\frac3x\sum_{n<\sqrt x}\frac{\sigma(n)}{\log(\eu n)}
+ \ll\frac{1}{\log^2(\eu x)} .
+\]
+
+Hence, with
+\[
+ v(t)=\frac{\log(\eu x)}{\log(\eu t)}-1=\frac{\log(x/t)}{\log(\eu t)},
+ \qquad g_x(t)=\frac{\omega(v(t))}{t\log(\eu t)},
+\]
+we have, for \(x\ge1\),
+\begin{equation}\label{eq:beta3}
+ \beta(x)=-\sum_{n\in\B}\lambda(n)\,g_x(n)
+ +O\Bigl(\frac{1}{\log^2(\eu x)}\Bigr).
+\end{equation}
+In Cases A and C we used the average bound \eqref{eq:PW} for
+\(\sigma(n)/n\) over the practical numbers. The pointwise bound
+\eqref{eq:gronwall} would lose a factor \(\log\log\log x\) here.
+
+\subsection{Summation by parts}
+The function \(g_x\) vanishes for \(t>T:=\sqrt{x/\eu}\), where \(v(t)<1\).
+It is continuous and piecewise continuously differentiable on \([1,T]\),
+and \(g_x(T)=-1/(T\log(\eu T))\). For \(1\le x<\eu\) the sum in
+\eqref{eq:beta3} is empty, and \eqref{eq:beta4} below is the statement
+\(\beta(x)=O(1)\). For \(x\ge\eu\),
+\[
+ \sum_{n\in\B}\lambda(n)\,g_x(n)
+ =g_x(T)\,T\beta(T)-\int_1^Tt\beta(t)\,g_x'(t)\dd t .
+\]
+The first term is \(\ll1/\log^2(\eu x)\). Since
+\(v'(t)=-(v+1)/(t\log(\eu t))\),
+\[
+ g_x'(t)=-\frac{1}{t^2\log(\eu t)}
+ \Bigl[\omega(v)\Bigl(1+\frac{1}{\log(\eu t)}\Bigr)
+ +\frac{(v+1)\,\omega'(v)}{\log(\eu t)}\Bigr],\qquad v=v(t).
+\]
+By \eqref{eq:omegadecay} and \(|\beta(t)|\ll1/\log(\eu t)\), the terms
+with the factor \(1/\log(\eu t)\) contribute
+\[
+ \ll\int_1^T\frac{1}{\log(\eu t)}
+ \Bigl(\frac{\log(\eu t)}{\log(\eu x)}\Bigr)^3
+ \frac{\dd t}{t\log^2(\eu t)}\ll\frac{1}{\log^2(\eu x)} .
+\]
+Therefore, for \(x\ge1\),
+\begin{equation}\label{eq:beta4}
+ \beta(x)=-\int_1^\infty\beta(t)\,
+ \omega\Bigl(\frac{\log(\eu x)}{\log(\eu t)}-1\Bigr)
+ \frac{\dd t}{t\log(\eu t)}+O\Bigl(\frac{1}{\log^2(\eu x)}\Bigr).
+\end{equation}
+
+\subsection{The equation on the scale
+\texorpdfstring{\(\log\log(\eu x)\)}{log log(ex)}}
+Put \(\eu^w=\log(\eu x)\) and \(\eu^u=\log(\eu t)\), and define
+\[
+ G(w)=\beta\bigl(\exp(\eu^w-1)\bigr),\qquad M(w)=\omega(\eu^w-1)
+ \qquad(w\ge0).
+\]
+So \(M=0\) on \([0,\log2)\) and
+\(M(w)=-\rho(\eu^w-2)/(\eu^w-1)\) for \(w\ge\log2\). Since
+\(\dd t/(t\log(\eu t))=\dd u\), the equation \eqref{eq:beta4} reads
+\begin{equation}\label{eq:volterra}
+ G(w)=-\int_0^wG(u)\,M(w-u)\dd u+E(w)\qquad(w\ge0),
+\end{equation}
+where the function \(E\) is defined by this equation and satisfies
+\begin{equation}\label{eq:Ebound}
+ |E(w)|\le C\eu^{-2w},\qquad\text{and}\qquad|G(w)|\ll\eu^{-w}
+ \qquad(w\ge0).
+\end{equation}
+The function \(E\) is bounded and measurable. The kernel \(M(w-u)\)
+vanishes unless \(w-u\ge\log2\).
+
+\section{Zeros of \texorpdfstring{\(F\)}{F} and the solution of the
+equation}\label{sec:solution}
+
+\subsection{The transform of the kernel}
+Let \(\widehat M(s)=\int_0^\infty M(w)\,\eu^{-sw}\dd w\). The
+substitution \(v=\eu^w-1\) and Lemma~\ref{lem:kernel} give
+\[
+ \widehat M(s)=\int_1^\infty\omega(v)\,(v+1)^{-s-1}\dd v
+ =-\int_0^\infty\rho(u)\,(u+2)^{-s-1}\,\frac{\dd u}{u+1},
+\]
+which is an entire function by Lemma~\ref{lem:dickman}. So
+\(F=1+\widehat M\), with \(F\) as in \eqref{eq:F}. We note three
+properties.
+
+\emph{(a)} For \(\Re s\ge1\) we have, using \(|\omega(v)|\le1/v\),
+\[
+ |\widehat M(s)|\le\int_1^\infty\frac{\dd v}{v(v+1)^2}
+ =\log2-\tfrac12<\tfrac15 .
+\]
+So \(F\) has no zero in this half-plane.
+
+\emph{(b)} We have \(F(-1)=0\) and \(F'(-1)=1\). Indeed
+\((u+1)\rho'(u+1)=-\rho(u)\), so
+\[
+ \int_0^\infty\rho(u)\,\frac{\dd u}{u+1}
+ =-\int_0^\infty\rho'(u+1)\dd u=\rho(1)=1,
+\]
+which is \(F(-1)=0\). One more integration by parts gives
+\[
+ F'(-1)=\int_0^\infty\rho(u)\log(u+2)\,\frac{\dd u}{u+1}
+ =\log2+\int_1^\infty\rho(t)\,\frac{\dd t}{t+1}
+ =\log2+(1-\log2)=1 .
+\]
+The value \(F(-1)=0\) can also be read off from the Laplace transform of
+\(\rho\) \cite[Exercise 14.10]{Kouk}.
+
+\emph{(c)} One integration by parts, with \(\omega(1)=-1\), gives
+\[
+ \widehat M(s)=-\frac{2^{-s}}{s}
+ +\frac1s\int_1^\infty\omega'(v)\,(v+1)^{-s}\dd v\qquad(s\ne0).
+\]
+The corner of \(\omega\) at \(v=2\) gives no boundary term, as \(\omega\)
+has no jump there. Since \(\omega'\ge0\), it follows that
+\begin{equation}\label{eq:T0}
+ |\widehat M(s)|\le\frac{T_0}{|s|}\quad(\Re s\ge-\tfrac52,\ s\ne0),
+ \qquad T_0:=2^{5/2}+V,\quad
+ V:=\int_1^\infty\omega'(v)\,(v+1)^{5/2}\dd v .
+\end{equation}
+The integral \(V\) is finite by \eqref{eq:omegadecay}. Its value is
+\(V=17.4636\ldots\), so that \(T_0=23.1205\ldots\)
+(Appendix~\ref{sec:certificate}). Only the finiteness of \(T_0\) is used
+in this section.
+
+\subsection{The resolvent}
+In this subsection \(*\) denotes the convolution on the half-line,
+\((f*g)(w)=\int_0^wf(u)g(w-u)\dd u\). Put
+\[
+ H=\sum_{k\ge1}(-1)^{k-1}M^{*k}.
+\]
+Since \(|M|\le1\), we have \(|M^{*k}(w)|\le w^{k-1}/(k-1)!\). So the series
+converges, \(|H(w)|\le\eu^w\), and \(H\) is a locally bounded solution of
+\(H=M-H*M\). A locally bounded solution of an equation \(G=-G*M+E\) is
+unique, by induction on successive intervals of length \(\log2\), because
+\(M\) vanishes on \([0,\log2)\). Hence the function \(G\) of
+\eqref{eq:volterra} is given by
+\begin{equation}\label{eq:resolvent}
+ G=E-E*H .
+\end{equation}
+To check this, note that
+\(-(E-E*H)*M+E=E-E*M+E*(H*M)\) and \(H*M=M-H\).
+
+Write \(H=M+H_1\) with \(H_1=-M*H\). The function \(H_1\) is continuous,
+because \(M\) is locally integrable and \(H\) is locally bounded. For
+\(\Re s>2\) the Laplace transforms satisfy
+\[
+ \widehat H=\frac{\widehat M}{F},\qquad
+ \widehat{H_1}=-\frac{\widehat M^{\,2}}{F} .
+\]
+The right side of the second formula continues \(\widehat{H_1}\) to a
+meromorphic function on the complex plane. By \eqref{eq:T0}, for
+\(\Re s\ge-5/2\) and \(|s|\ge2T_0\),
+\begin{equation}\label{eq:H1decay}
+ |F(s)|\ge\tfrac12,\qquad
+ \bigl|\widehat{H_1}(s)\bigr|\le\frac{2T_0^2}{|s|^2} .
+\end{equation}
+By Proposition~\ref{prop:zeros}, \(\widehat{H_1}\) has in the half-plane
+\(\Re s\ge-5/2\) exactly the three simple poles \(-1\), \(\rho_1\) and
+\(\overline{\rho_1}\). At a simple zero \(s_0\) of \(F\) we have
+\(\widehat M(s_0)=-1\), so the residue of
+\(\widehat{H_1}(s)\,\eu^{sw}\) at \(s_0\) is
+\[
+ r(s_0)\,\eu^{s_0w},\qquad r(s_0):=-\frac{1}{F'(s_0)} .
+\]
+
+\begin{lemma}\label{lem:H}
+For \(w\ge0\),
+\[
+ H(w)=r(-1)\,\eu^{-w}+2\Re\bigl[r(\rho_1)\,\eu^{\rho_1w}\bigr]
+ +O\bigl(\eu^{-5w/2}\bigr),
+\]
+and \(r(-1)=-1\).
+\end{lemma}
+\begin{proof}
+The function \(H_1\) is continuous, and by \eqref{eq:H1decay} and property
+(a) its transform is \(O((1+|s|)^{-2})\) on the line \(\Re s=3\). So the inversion integral over
+this line converges absolutely and represents \(H_1(w)\) for every
+\(w\ge0\). We move the line of integration to \(\Re s=-5/2\). The bound
+\eqref{eq:H1decay} holds in the whole strip \(-5/2\le\Re s\le3\) for
+\(|s|\ge2T_0\), so the integrals over the horizontal segments tend to
+\(0\) at fixed \(w\). On the line \(\Re s=-5/2\) the function \(F\) has no
+zero, by Proposition~\ref{prop:zeros}. Hence the integrand is bounded on
+the compact part of this line, and the integral over the line is
+\(O(\eu^{-5w/2})\). The residues at the three poles give the main terms,
+and \(r(\overline{\rho_1})=\overline{r(\rho_1)}\) because \(F\) is real on
+the real axis. Finally \(M(w)\ll\eu^{-5w/2}\) by
+Lemma~\ref{lem:kernel}, so the formula for \(H_1\) holds for \(H\) as
+well, also at the jump of \(M\) at \(w=\log2\). The value \(r(-1)=-1\)
+comes from property (b).
+\end{proof}
+
+\subsection{The asymptotic expansion of \texorpdfstring{\(G\)}{G}}
+Let \(\widehat E(s)=\int_0^\infty E(u)\,\eu^{-su}\dd u\). By
+\eqref{eq:Ebound} this integral converges absolutely for \(\Re s>-2\).
+The point \(\rho_1\) lies in this half-plane, with the margin
+\begin{equation}\label{eq:margin}
+ 2+\Re\rho_1=0.0035324791599\ldots>0 .
+\end{equation}
+
+\begin{proposition}\label{prop:G}
+For \(w\ge0\),
+\[
+ G(w)=\beta_1\,\eu^{-w}+\Re\bigl[c_1\,\eu^{\rho_1w}\bigr]
+ +O\bigl(\eu^{-2w}\bigr),
+\]
+where \(\beta_1=\widehat E(-1)\) is real and
+\(c_1=2\widehat E(\rho_1)/F'(\rho_1)\). Equivalently, for \(x\ge1\),
+\begin{equation}\label{eq:betaexpansion}
+ \beta(x)=\frac{\beta_1}{\log(\eu x)}
+ +\Re\bigl[c_1(\log \eu x)^{\rho_1}\bigr]
+ +O\Bigl(\frac{1}{\log^2(\eu x)}\Bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+We insert Lemma~\ref{lem:H} into \eqref{eq:resolvent} and use
+\(|E(u)|\le C\eu^{-2u}\). First,
+\[
+ \int_0^wE(u)\,\eu^{-(w-u)}\dd u
+ =\eu^{-w}\bigl(\widehat E(-1)+O(\eu^{-w})\bigr).
+\]
+Second,
+\[
+ \int_0^wE(u)\,\eu^{\rho_1(w-u)}\dd u
+ =\eu^{\rho_1w}\,\widehat E(\rho_1)+O\bigl(\eu^{-2w}\bigr),
+\]
+because \(\int_w^\infty|E(u)|\,\eu^{-\Re\rho_1u}\dd u
+\le C\eu^{-(2+\Re\rho_1)w}/(2+\Re\rho_1)\). The small margin
+\eqref{eq:margin} enters only through the absolute constant
+\(1/(2+\Re\rho_1)=283.08\ldots\) in this term. Third,
+\[
+ \int_0^w|E(u)|\,\eu^{-5(w-u)/2}\dd u\ll\eu^{-2w}.
+\]
+Since \(E\) is real, we obtain
+\(G(w)=-r(-1)\widehat E(-1)\eu^{-w}
+-2\Re[r(\rho_1)\widehat E(\rho_1)\eu^{\rho_1w}]+O(\eu^{-2w})\). This is
+the assertion, because \(r(s_0)=-1/F'(s_0)\) and \(F'(-1)=1\). The second
+form follows from \(\eu^w=\log(\eu x)\).
+\end{proof}
+
+\section{Removing the term of order
+\texorpdfstring{\(x/\log x\)}{x/log x}}\label{sec:beta1}
+By \eqref{eq:betaexpansion}, Theorem~\ref{thm:liouville} follows once we
+know that \(\beta_1=0\). We prove this by letting \(s\to1\) in a Dirichlet
+series identity. The identity is the analogue at \(z=-1\) of
+\cite[Lemma 7.4]{TW}, which is stated for \(|z-1|\le1/2\), and the
+argument takes the place of \cite[Lemma 7.5]{TW}, which is stated for
+\(z\) near \(1\).
+
+\begin{lemma}\label{lem:dirichlet}
+For real \(s>1\),
+\begin{equation}\label{eq:dirichlet}
+ 1=\sum_{n\in\B}\frac{\lambda(n)}{n^{s}}\,P_s(\theta(n)),\qquad
+ P_s(y):=\prod_{p\le y}\bigl(1+p^{-s}\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:factor} and absolute convergence,
+\[
+ \prod_p\bigl(1+p^{-s}\bigr)^{-1}=\sum_{m\ge1}\frac{\lambda(m)}{m^s}
+ =\sum_{n\in\B}\frac{\lambda(n)}{n^s}
+ \prod_{p>\theta(n)}\bigl(1+p^{-s}\bigr)^{-1}.
+\]
+Multiplying by \(\prod_p(1+p^{-s})\), which is finite and not zero, gives
+the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:beta1}
+We have \(\beta_1=0\).
+\end{proposition}
+\begin{proof}
+Let \(s=1+\eta\) with \(0<\eta\le1\). We first replace \(\theta(n)\) by
+\(n\) in \eqref{eq:dirichlet}. By \eqref{eq:logtheta} there is a constant
+\(C\) such that
+\(\Lambda(n):=C\log\log\log(16n)+C\ge|\log\theta(n)-\log(\eu n)|\). For
+\(n\ge2\), Mertens' estimate \eqref{eq:mertens} gives
+\[
+ \sum_{n<p\le\theta(n)}\frac1p
+ \ll\frac{1+\log(\theta(n)/n)}{\log(\eu n)}
+ \ll\frac{\Lambda(n)}{\log(\eu n)},
+\]
+which is bounded, and \(P_s(n)\ll\log(\eu n)\) uniformly in \(\eta\). So
+\[
+ 0\le P_s(\theta(n))-P_s(n)
+ \le P_s(n)\Bigl(\exp\Bigl(\sum_{n<p\le\theta(n)}\frac1p\Bigr)-1\Bigr)
+ \ll\Lambda(n),
+\]
+and this also holds for \(n=1\). By partial summation with
+\eqref{eq:PW}, the change in \eqref{eq:dirichlet} is
+\(\ll\sum_n\Lambda(n)\,n^{-1-\eta}\ll\log^2(2/\eta)\).
+
+Next put \(\psi_s(t)=t^{-s}P_s(t)\). The functions \(L_\B\) and \(\psi_s\)
+are both right-continuous. When a jump of \(L_\B\) meets a jump of
+\(\psi_s\), integration by parts pairs the jump of \(\psi_s\) with the
+left limit of \(L_\B\). So, with \(L_\B(1^-)=0\) and a vanishing boundary
+term at infinity,
+\begin{equation}\label{eq:stieltjes}
+ \sum_{n\in\B}\lambda(n)\,\psi_s(n)
+ =-\int_1^\infty L_\B(t^-)\dd\psi_s(t)
+ =s\int_1^\infty\beta(t)\,t^{-s}P_s(t)\dd t
+ -\sum_pL_\B(p^-)\,p^{-2s}P_s(p^-).
+\end{equation}
+Here we used that the jump of \(\psi_s\) at a prime \(p\) is
+\(p^{-s}(P_s(p)-P_s(p^-))=p^{-2s}P_s(p^-)\). The left limit matters only
+at \(p=2\), the one prime in \(\B\), where \(L_\B(2^-)=1\) and
+\(L_\B(2)=0\). Since \(|L_\B(p^-)|\ll p/\log(\eu p)\) and
+\(P_s(p^-)\ll\log(\eu p)\), the last sum in \eqref{eq:stieltjes} is
+\(\ll\sum_pp^{-1-2\eta}\ll\log(2/\eta)\).
+
+By \eqref{eq:betaexpansion} we can write
+\(\beta(t)=\beta_1/\log(\eu t)+r(t)\) with
+\(r(t)\ll(\log \eu t)^{-3/2}\). As \(P_s(t)\ll\log(\eu t)\), the
+contribution of \(r\) to the integral in \eqref{eq:stieltjes} is
+\[
+ \ll\int_1^\infty t^{-1-\eta}(\log \eu t)^{-1/2}\dd t\ll\eta^{-1/2}.
+\]
+For \(t\le\eu^{1/\eta}\) we have, by \eqref{eq:mertens},
+\[
+ \sum_{p\le t}\bigl(p^{-1}-p^{-1-\eta}\bigr)
+ \le\eta\sum_{p\le t}\frac{\log p}{p}\le1+C\eta,
+\]
+hence \(P_s(t)\ge c\log(\eu t)\), and also \(t^{-\eta}\ge1/\eu\). So
+\[
+ s\int_1^\infty t^{-s}P_s(t)\,\frac{\dd t}{\log(\eu t)}
+ \ge\frac{c}{\eu}\int_1^{\eu^{1/\eta}}\frac{\dd t}{t}=\frac{c}{\eu\,\eta}.
+\]
+Altogether \eqref{eq:dirichlet} becomes
+\[
+ 1=\beta_1\cdot s\int_1^\infty t^{-s}P_s(t)\,\frac{\dd t}{\log(\eu t)}
+ +O\bigl(\eta^{-1/2}+\log^2(2/\eta)\bigr),
+\]
+where the factor of \(\beta_1\) is at least \(c/(\eu\,\eta)\). Letting
+\(\eta\to0\) we get \(\beta_1=0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:liouville}]
+Combine \eqref{eq:betaexpansion} with Proposition~\ref{prop:beta1} and
+multiply by \(x\).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:parity}]
+The main term of Theorem~\ref{thm:liouville} is at most
+\(|c_1|x(\log \eu x)^{\Re\rho_1}\) in modulus, and
+\(-2<\Re\rho_1<-1.99646\) by Proposition~\ref{prop:zeros}. The difference
+of the two counts is \(L_\B(x)\), and \(B(x)\gg x/\log x\) for \(x\ge2\) by
+\eqref{eq:count}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:signs}]
+Dividing the formula of Theorem~\ref{thm:liouville} by
+\(x(\log \eu x)^{\Re\rho_1}\) gives (i), with the remainder
+\(O(\eu^{-(2+\Re\rho_1)w})\), and \(2+\Re\rho_1>0.0035\) by
+\eqref{eq:margin}. At the points where \(\gamma_1w+\varphi=k\pi\) the left
+side of (i) is \((-1)^k|c_1|+o(1)\), which gives (ii). For (iii), let
+\(\delta\) be the distance from \(\gamma_1w+\varphi\) to the nearest
+number of the form \((k+\tfrac12)\pi\). Then
+\(|\cos(\gamma_1w+\varphi)|\ge2\delta/\pi\). If
+\(\delta\ge K\eu^{-0.0035w}\) and \(K\) is large enough, the cosine term in
+(i) is larger in modulus than the remainder.
+\end{proof}
+
+\begin{remark}[The margin]\label{rem:margin}
+The main term of Theorem~\ref{thm:liouville} is at most
+\(|c_1|x(\log \eu x)^{\Re\rho_1}\) in modulus. If \(c_1\ne0\), it is this
+envelope times \(\cos(\gamma_1w+\varphi)\), in the notation of
+Corollary~\ref{cor:signs}. Every error term in Section~\ref{sec:volterra}
+is \(O(1/\log^2(\eu x))\) in the normalisation of \(\beta(x)\), that is,
+\(O(x/\log^2(\eu x))\) in the normalisation of \(L_\B(x)\). The margin
+\eqref{eq:margin} between the two exponents is positive but small, and
+the proof gives no effective point from which the envelope of the
+oscillating term exceeds the bound for the remainder. To see the
+oscillation dominate at accessible \(x\) one might look at second-order
+terms in Lemma~\ref{lem:sifted} and at cancellation in the sums over \(n\)
+of Section~\ref{sec:volterra}. We have not examined whether this is
+necessary or sufficient.
+\end{remark}
+
+\section{Practical shifted primes: the constant}\label{sec:constant}
+
+\subsection{The limit and the series}
+From here on \(h\) is a fixed odd integer, and \(\Sing_h\) is the weight
+\eqref{eq:sing}. For \(m\ge1\) let
+\[
+ B_m(y)=\#\{b\in\B:\ b\le y,\ m\mid b\}.
+\]
+Weingartner \cite[Corollary 3 and the display preceding it]{WSW} proved
+that for each fixed \(m\)
+\begin{equation}\label{eq:rm}
+ B_m(y)=\frac{c_0r_my}{\log y}\Bigl(1+O_m\Bigl(\frac{1}{\log y}\Bigr)\Bigr),
+\end{equation}
+with constants \(r_m\ge0\), and numerical values of \(r_m\) for small \(m\)
+are given in \cite[Table 2]{WSW}.
+For each fixed \(m\), Cui \cite[Theorem 1.2]{Cui} proved the second-order
+formula
+\[
+ B_m(y)=c_0r_m\li(y)-M_m\int_2^y\frac{\dd t}{(\log t)^2}
+ +o_m\Bigl(\frac{y}{(\log y)^2}\Bigr),
+\]
+where \(M_m\) is an explicit absolutely convergent series in the constants
+\(c_0r_n\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:constant}]
+Put
+\[
+ A_h(y)=\sum_{b\in\B,\ 2\le b\le y}\Sing_h(b).
+\]
+Every practical \(b\ge2\) is even. For even \(b\) coprime to \(h\) we have
+\[
+ \prod_{p>2,\ p\mid b}\frac{p-1}{p-2}
+ =\sum_{\substack{d\mid b\\d\text{ odd, squarefree}}}\frac{1}{\varphi_2(d)},
+\]
+every such \(d\) is coprime to \(h\), and the condition \(\gcd(b,h)=1\)
+is detected by \(\sum_{e\mid\gcd(b,\rad(h))}\mu(e)\). Hence
+\begin{equation}\label{eq:Ah}
+ A_h(y)=2C_2\prod_{p\mid h}\frac{p-1}{p-2}
+ \sum_{\substack{d\text{ odd, squarefree}\\ \gcd(d,h)=1}}
+ \frac{1}{\varphi_2(d)}\sum_{e\mid\rad(h)}\mu(e)\,B_{de}(y)+O_h(1),
+\end{equation}
+where the term \(O_h(1)\) accounts for \(b=1\).
+
+For each fixed \(m\) we have \(B_m(y)\log y/y\to c_0r_m\) by
+\eqref{eq:rm}. For all \(m\le y/2\), the two facts recalled around
+\eqref{eq:PWz} give
+\[
+ B_m(y)\le\#\{k\le y/m:\ k\in\B_{m^2\theta}\}
+ \ll\frac ym\cdot\frac{\log(2m)}{\log(2y/m)},
+\]
+and \(B_m(y)\le y/m\) always. Since
+\(\varphi_2(d)\ge d/3^{\nu(d)}\), the series
+\(\sum_d\log(2d)/(d\varphi_2(d))\) over the odd squarefree \(d\) converges.
+For \(de\le\sqrt y\) the term of \((\log y/y)A_h(y)\) belonging to
+\((d,e)\) is \(\ll\log(2de)/(de\,\varphi_2(d))\), a summable majorant which
+does not depend on \(y\). The terms with \(de>\sqrt y\) contribute
+\[
+ \ll_h\log y\sum_{d>\sqrt y/|h|}\frac{1}{d\,\varphi_2(d)},
+\]
+which tends to \(0\). By dominated convergence the limit \(C_h\) exists
+and equals the series \eqref{eq:series}, which converges absolutely.
+
+The inner sum \(\sum_{e\mid\rad(h)}\mu(e)B_{de}(y)\) counts the practical
+\(b\le y\) divisible by \(d\) and coprime to \(h\). So each term of the
+series \eqref{eq:series} is nonnegative, being a limit of proportions.
+The term \(d=1\) is positive. Indeed \cite[Lemma 5]{PW}, applied to
+\(|h|\) with \(p_0=2\), gives \(\gg_hx/\log x\) practical numbers coprime
+to \(h\) in \((x/2,x]\), while \(B(x)\sim c_0x/\log x\). Hence \(C_h>0\).
+The remaining assertions of the theorem are clear from
+\eqref{eq:series}.
+\end{proof}
+
+\subsection{The heuristic and the prediction}
+The weight \(\Sing_h(n)\) arises as follows. Let \(n\) be an even
+practical number coprime to \(h\). Then \(n+h\) is odd, and it is not
+divisible by any odd prime \(p\mid n\). For a prime \(p\nmid nh\),
+Weingartner's equidistribution theorem \cite[Corollary 1]{WSW} says that
+the practical numbers with a given greatest common divisor with the
+modulus are equidistributed over the corresponding residue classes. So,
+among the practical numbers not divisible by \(p\), the congruence
+\(n+h\equiv0\pmod p\) has frequency \(1/(p-1)\). For \(p\mid h\) with
+\(p\nmid n\) it never holds. Dividing the probabilities that
+\(p\nmid n+h\) by \(1-1/p\) gives the local factors
+\[
+ 2\quad(p=2),\qquad\frac{p}{p-1}\quad(p\mid nh,\ p>2),\qquad
+ \frac{p(p-2)}{(p-1)^2}\quad(p\nmid nh),
+\]
+and their product is \(\Sing_h(n)\). If \(\gcd(n,h)>1\), then \(n+h\) is
+composite or bounded. Treating the primality of \(n+h\) as an event of
+probability \(\Sing_h(n)/\log(n+h)\) leads to the prediction
+\(S_h(x)\approx P_h(x)\), with \(P_h\) as in \eqref{eq:Ph}. The step from
+the frequencies modulo fixed primes to the primality of \(n+h\) is the
+heuristic one.
+
+\begin{lemma}\label{lem:Ph}
+As \(x\to\infty\) we have \(P_h(x)\sim C_hx/(\log x)^2\).
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{thm:constant}, \(A_h(t)=(C_h+o(1))\,t/\log t\). Partial
+summation gives
+\[
+ \sum_{n\in\B,\ 1<n\le x}\frac{\Sing_h(n)}{\log n}
+ =\frac{A_h(x)}{\log x}+\int_2^x\frac{A_h(t)}{t\log^2t}\dd t
+ =(C_h+o(1))\frac{x}{(\log x)^2}.
+\]
+Replacing \(\log n\) by \(\log(n+h)\) and the range \(1<n\le x\) by
+\(2\le n+h\le x\) changes the sum by \(O_h(1)\). For the first change
+this holds because
+\(|1/\log(n+h)-1/\log n|\ll|h|/(n\log^2n)\) and
+\(\sum_n\Sing_h(n)/(n\log^2n)\) converges. The second change moves at
+most \(|h|\) terms near \(x\), each of which is
+\(\ll_h\log\log x/\log x\), and finitely many small \(n\).
+\end{proof}
+
+In \eqref{eq:Ph} the condition \(2\le n+h\) excludes the terms in which
+\(\log(n+h)\) would vanish or be undefined. Since \(n\) is even and \(h\)
+is odd, it means \(n+h\ge3\).
+
+\section{The upper bound}\label{sec:upper}
+In this section \(b\) denotes a practical number and \(q\) a prime. Let
+\[
+ \Bs=\{b\in\B:\ b\text{ even},\ \gcd(b,h)=1\},\qquad
+ w_h(b)=\frac1b\prod_{\substack{2<q\le\theta(b)\\q\nmid bh}}\frac{q-2}{q-1}
+ \quad(b\in\Bs).
+\]
+
+\subsection{The decomposition}
+For \(b\in\B\) let \(N_b(x)\) be the number of primes \(p\le x\) with
+\(p-h\ge1\) such that \(b\) is the practical part of \(p-h\) and
+\(p-h\ne b\). In other words \(b\mid p-h\), \((p-h)/b>1\) and
+\(P^-((p-h)/b)>\theta(b)\). By Lemma~\ref{lem:factor},
+\begin{equation}\label{eq:decomp}
+ S_h(x)=\#\{p\le x:\ p-h\ge1\}-\sum_{b\in\B}N_b(x)
+ \le\pi(x)-\sum_{b\in\Bs,\ b\le y}N_b(x)
+\end{equation}
+for every \(y\). The equality is exact, and each prime is counted by at
+most one \(N_b\).
+
+\subsection{The weights}
+The weights \(w_h(b)\) are the densities with which the sieve predicts
+\(N_b(x)/\li(x)\). Their total mass is \(1\).
+
+\begin{lemma}\label{lem:mass}
+We have \(\sum_{b\in\Bs}w_h(b)=1\).
+\end{lemma}
+\begin{proof}
+Fix \(Z\ge3\). Let \((v_q)_{q\le Z}\) be independent random variables with
+the following laws. For \(q=2\), \(v_2=j\) with probability \(2^{-j}\) for
+\(j\ge1\). For odd \(q\nmid h\), \(v_q=0\) with probability
+\((q-2)/(q-1)\) and \(v_q=j\) with probability \(q^{-j}\) for \(j\ge1\).
+For \(q\mid h\), \(v_q=0\). Put \(N=\prod_{q\le Z}q^{v_q}\). This is an
+even integer coprime to \(h\), and its practical part \(b(N)\) belongs to
+\(\Bs\) and satisfies \(P^+(b(N))\le Z\). Let \(b_0\in\Bs\) with
+\(P^+(b_0)\le Z\). By Lemma~\ref{lem:factor} the event \(b(N)=b_0\)
+occurs exactly when \(v_q\) equals the exponent of \(q\) in \(b_0\) for
+all \(q\le\min(\theta(b_0),Z)\), since then all prime factors of
+\(N/b_0\) lie in \((\theta(b_0),Z]\), and conversely. By independence its
+probability is
+\[
+ w_{h,Z}(b_0):=\frac{1}{b_0}
+ \prod_{\substack{2<q\le\min(\theta(b_0),Z)\\q\nmid b_0h}}\frac{q-2}{q-1}.
+\]
+These events are disjoint and exhaust the probability space, so
+\begin{equation}\label{eq:massZ}
+ \sum_{b\in\Bs,\ P^+(b)\le Z}w_{h,Z}(b)=1\qquad(Z\ge3).
+\end{equation}
+If \(\theta(b)\le Z\), then \(w_{h,Z}(b)=w_h(b)\) and the condition
+\(P^+(b)\le Z\) holds automatically. If \(\theta(b)>Z\), then
+\(b\ge\sqrt Z\), because \(\sigma(b)+1\le b^2\) for \(b\ge2\), and by
+\eqref{eq:mertens}
+\[
+ w_{h,Z}(b)\le\frac1b\prod_{2<q\le Z}\frac{q-2}{q-1}
+ \prod_{q>2,\ q\mid bh}\frac{q-1}{q-2}
+ \ll_h\frac{(\sigma(b)/b)^3}{b\log Z},
+\]
+where we used \((q-1)/(q-2)\le(1+1/q)^3\) for \(q\ge3\). By
+\eqref{eq:PWsmooth} with \(\alpha=3\) and \(y=Z\) and by partial
+summation,
+\[
+ \sum_{\substack{b\ge\sqrt Z\\P^+(b)\le Z}}\frac{(\sigma(b)/b)^3}{b}
+ \ll\int_{\sqrt Z}^\infty\exp\Bigl(-\frac{\log t}{3\log Z}\Bigr)
+ \frac{\dd t}{t\log t}
+ =\int_{1/2}^\infty\eu^{-v/3}\,\frac{\dd v}{v}\ll1 .
+\]
+So \eqref{eq:massZ} gives
+\(1=\sum_{b\in\Bs,\,\theta(b)\le Z}w_h(b)+O_h(1/\log Z)\), and the lemma
+follows on letting \(Z\to\infty\).
+\end{proof}
+
+The laws of the \(v_q\) are the limiting laws of the exponent of \(q\) in
+\(p-h\) as \(p\) runs over the primes. This motivates the construction and
+is not used in the proof, which does not involve primes \(p\) at all.
+
+\begin{lemma}\label{lem:weights}
+Let \(b\in\Bs\).
+\begin{enumerate}
+\item[\textup{(a)}] If \(\theta(b)\) is at least the largest prime factor
+of \(h\), or if \(|h|=1\), then
+\[
+ w_h(b)=\frac{\eu^{-\gamma}\,\Sing_h(b)}{b\log\theta(b)}
+ \Bigl(1+O\Bigl(\frac{1}{\log b}\Bigr)\Bigr),
+\]
+with an absolute implied constant.
+\item[\textup{(b)}] We have
+\(w_h(b)\ll_h(\sigma(b)/b)^3/(b\log2b)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For \(z\ge3\), by \eqref{eq:mertens},
+\[
+ \prod_{2<q\le z}\frac{q-2}{q-1}
+ =\prod_{2<q\le z}\Bigl(1-\frac1q\Bigr)
+ \prod_{2<q\le z}\frac{q(q-2)}{(q-1)^2}
+ =\frac{2\eu^{-\gamma}}{\log z}\Bigl(1+O\Bigl(\frac{1}{\log z}\Bigr)\Bigr)
+ \,C_2\Bigl(1+O\Bigl(\frac1z\Bigr)\Bigr).
+\]
+Take \(z=\theta(b)\) and divide by the factors at the odd primes
+\(q\mid bh\). Under the assumption of (a) all of them are at most
+\(\theta(b)\), and (a) follows. Part (b) is proved in the same way as the
+bound for \(w_{h,Z}(b)\) in the proof of Lemma~\ref{lem:mass}.
+\end{proof}
+
+\begin{lemma}\label{lem:sums}
+\begin{enumerate}
+\item[\textup{(a)}] For all \(y\ge2\) we have
+\(\sum_{b\in\Bs,\ b>y}w_h(b)\ll_h1/\log y\).
+\item[\textup{(b)}] Let \(0<\alpha_1<\alpha_2<\infty\) and let \(\Psi\) be
+a bounded Riemann integrable function on \([\alpha_1,\alpha_2]\). As
+\(D\to\infty\),
+\[
+ \sum_{\substack{b\in\Bs\\D^{\alpha_1}<b\le D^{\alpha_2}}}
+ w_h(b)\,\Psi\Bigl(\frac{\log b}{\log D}\Bigr)
+ =\frac{\eu^{-\gamma}C_h}{\log D}
+ \Bigl(\int_{\alpha_1}^{\alpha_2}\Psi(\alpha)\,\frac{\dd\alpha}{\alpha^2}
+ +o(1)\Bigr),
+\]
+and
+\[
+ \sum_{b\in\Bs,\ b>D^{\alpha_1}}w_h(b)
+ =\frac{\eu^{-\gamma}C_h}{\log D}\Bigl(\frac{1}{\alpha_1}+o(1)\Bigr).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By Lemma~\ref{lem:weights}(b), by \eqref{eq:PWsmooth} with \(\alpha=3\)
+and \(y=t\), and by partial summation,
+\[
+ \sum_{b>y}\frac{(\sigma(b)/b)^3}{b\log2b}
+ \ll\int_y^\infty\frac{\dd t}{t\log^2t}\ll\frac{1}{\log y}.
+\]
+
+(b) By Lemma~\ref{lem:weights}(a) and \eqref{eq:logtheta} we have
+\(w_h(b)=\eu^{-\gamma}\Sing_h(b)(1+o(1))/(b\log b)\) uniformly for
+\(b\ge D^{\alpha_1}\). The sum \(A_h(t)\) of the proof of
+Theorem~\ref{thm:constant} satisfies \(A_h(t)=(C_h+o(1))\,t/\log t\), and
+\(\Sing_h(b)=0\) for the even \(b\) outside \(\Bs\). So partial summation
+gives
+\begin{align*}
+ \sum_{y<b\le y'}\frac{\Sing_h(b)}{b\log b}
+ &=\Bigl[\frac{A_h(t)}{t\log t}\Bigr]_{y}^{y'}
+ +\int_y^{y'}\frac{A_h(t)\,(1+\log t)}{t^2\log^2t}\dd t\\
+ &=(C_h+o(1))\Bigl(\frac{1}{\log y}-\frac{1}{\log y'}\Bigr)
+ +O\Bigl(\frac{1}{\log^2y}\Bigr),
+\end{align*}
+uniformly in \(y'>y\) as \(y\to\infty\). With \(y=D^{a}\) and
+\(y'=D^{a'}\) this is the first assertion for the indicator function of
+an interval \((a,a']\). The case of a step function follows by linearity.
+A Riemann integrable \(\Psi\) is squeezed between step functions, and the
+weights are nonnegative. The second assertion is the case
+\(y'\to\infty\).
+\end{proof}
+
+\subsection{Sieve estimates}
+We use two sieve estimates for a finite list \(\mathcal A\) of positive
+integers and a finite set \(\cP\) of primes. In both, \(X>0\), and \(g\) is
+a multiplicative function with \(0<g(p)<1\) for \(p\in\cP\) such that the
+number of elements of \(\mathcal A\) divisible by \(d\) is
+\(Xg(d)+r_d\) for every squarefree \(d\) composed of primes of \(\cP\).
+
+The first is the fundamental lemma in the form of
+\cite[Theorem 18.11(a)]{Kouk}, for dimension one. Suppose that
+\begin{equation}\label{eq:axiom2}
+ \prod_{p\in\cP,\ y_1<p\le y_2}(1-g(p))^{-1}
+ \le\Bigl(1+\frac{K}{\log y_1}\Bigr)\frac{\log y_2}{\log y_1}
+ \qquad(3/2\le y_1\le y_2\le\max\cP).
+\end{equation}
+Then, with \(y=\max\cP\) and uniformly for \(u\ge1\), the number
+\(S(\mathcal A,\cP)\) of elements of \(\mathcal A\) divisible by no prime
+of \(\cP\) satisfies
+\begin{equation}\label{eq:FL}
+ S(\mathcal A,\cP)=\bigl(1+O_K(u^{-u/2})\bigr)X\prod_{p\in\cP}(1-g(p))
+ +O\Bigl(\sum_{d\le y^u}|r_d|\Bigr),
+\end{equation}
+where \(d\) runs over the squarefree integers composed of primes of
+\(\cP\).
+
+The second is the sieve of dimension one in the form of Iwaniec
+\cite[Theorem 1]{Iwaniec}. Suppose that, for some \(K\ge2\),
+\begin{equation}\label{eq:iw13}
+ \prod_{p\in\cP,\ w\le p<z}(1-g(p))^{-1}
+ <\frac{\log z}{\log w}\Bigl(1+\frac{K}{\log w}\Bigr)
+ \qquad(z>w\ge2).
+\end{equation}
+For \(z\ge2\) put \(V(z)=\prod_{p\in\cP,\,p<z}(1-g(p))\), and let
+\(S^{<}(\mathcal A,z)\) be the number of elements of \(\mathcal A\)
+divisible by no prime \(p<z\) of \(\cP\). Then for all \(y\ge z\ge2\), with
+\(s=\log y/\log z\),
+\begin{align}
+ S^{<}(\mathcal A,z)&<XV(z)\bigl\{F_1(s)+\eu^{\sqrt K}Q(s)(\log y)^{-1/3}\bigr\}
+ +\sum_{d<y}|r_d|,\label{eq:iwupper}\\
+ S^{<}(\mathcal A,z)&>XV(z)\bigl\{f_1(s)-\eu^{\sqrt K}Q(s)(\log y)^{-1/3}\bigr\}
+ -\sum_{d<y}|r_d|,\label{eq:iwlower}
+\end{align}
+where \(d\) runs over the squarefree integers composed of primes \(p<z\)
+of \(\cP\). Here \(Q(s)<\exp\{-s\log s+s\log\log3s+O(s)\}\) for
+\(s\ge1\), so that \(Q\) is bounded on \([1,\infty)\), and the implied
+constants are absolute. We put
+\[
+ \varepsilon(D')=\eu^{\sqrt K}\sup_{s\ge1}Q(s)\,(\log D')^{-1/3},
+\]
+which tends to \(0\) as \(D'\to\infty\), uniformly over all sieve problems
+with the same \(K\). Note that the sifting primes in \eqref{eq:iwupper}
+and \eqref{eq:iwlower} are the \(p<z\), with strict inequality.
+
+The functions \(F_1\) and \(f_1\) are the upper and lower functions of the
+sieve of dimension one, written with an index to distinguish them from
+the function \(F\) of \eqref{eq:F}. They are the continuous solutions of
+\begin{equation}\label{eq:sievefunctions}
+\begin{aligned}
+ sF_1(s)&=2\eu^{\gamma}\quad(0<s\le3),&\qquad
+ \bigl(sF_1(s)\bigr)'&=f_1(s-1)\quad(s>3),\\
+ f_1(s)&=0\quad(0<s\le2),&\qquad
+ \bigl(sf_1(s)\bigr)'&=F_1(s-1)\quad(s>2).
+\end{aligned}
+\end{equation}
+The function \(F_1\) is decreasing, \(f_1\) is increasing,
+\(0<f_1(s)<1<F_1(s)\) for \(s>2\), and
+\(F_1(s)=1+O(\eu^{-s})\), \(f_1(s)=1+O(\eu^{-s})\) (see
+\cite[pp.~172--173 and Table 2]{Iwaniec} and \cite[\S5]{JR}).
+
+\begin{lemma}\label{lem:integrals}
+We have
+\[
+ \int_2^\infty\bigl(1-f_1(s)\bigr)\dd s=2\eu^{\gamma}-3=0.56214\ldots,
+ \qquad\int_1^\infty\bigl(F_1(s)-1\bigr)\dd s=2 .
+\]
+\end{lemma}
+\begin{proof}
+The equation \((sF_1(s))'=f_1(s-1)\) holds for all \(s>1\), since both
+sides vanish on \((1,3]\). So
+\(\frac{\dd}{\dd s}[s(F_1(s)-1)]=f_1(s-1)-1\). We integrate from \(1\) to
+infinity. Since \(s(F_1(s)-1)\to0\) and \(F_1(1)=2\eu^\gamma\),
+\[
+ 2\eu^\gamma-1=\int_0^\infty\bigl(1-f_1(u)\bigr)\dd u
+ =2+\int_2^\infty\bigl(1-f_1(u)\bigr)\dd u .
+\]
+Likewise \(\frac{\dd}{\dd s}[s(f_1(s)-1)]=F_1(s-1)-1\) for \(s>2\).
+Integrating from \(2\) to infinity, with \(f_1(2)=0\), gives
+\(2=\int_1^\infty(F_1(u)-1)\dd u\).
+\end{proof}
+
+\subsection{The sieve problems}
+Assume \(\sH(\vartheta)\) and let \(D=x^{\vartheta}(\log x)^{-\Delta}\),
+where \(\Delta\) will be chosen in Subsection~\ref{sub:remainders}. Put
+\[
+ c_h=\pi(|h|)+1,\qquad
+ \cE(x,k)=\max_{\gcd(a,k)=1}\Bigl|\pi(x,k,a)-\frac{\li(x)}{\varphi(k)}\Bigr| .
+\]
+For \(b\in\Bs\) let \(\mathcal A_b\) be the list of the integers
+\(m=(p-h)/b\), where \(p\) runs over the primes with \(|h|<p\le x\),
+\(p\equiv h\pmod b\) and \(m\ge2\). Then
+\begin{equation}\label{eq:NbS}
+ N_b(x)\ge S(\mathcal A_b,\theta(b))
+ :=\#\{m\in\mathcal A_b:\ P^-(m)>\theta(b)\}.
+\end{equation}
+Let \(e\) be squarefree. If \(\gcd(e,h)>1\), no element of
+\(\mathcal A_b\) is divisible by \(e\), because a common prime factor of
+\(e\) and \(h\) would divide \(p\), and \(p>|h|\). If \(\gcd(e,h)=1\), then
+\begin{equation}\label{eq:divcount}
+ \#\{m\in\mathcal A_b:\ e\mid m\}
+ =\frac{\li(x)}{\varphi(b)}\,g_b(e)+r_b(e),\qquad
+ g_b(e)=\frac{\varphi(b)}{\varphi(be)},\qquad
+ |r_b(e)|\le\cE(x,be)+c_h .
+\end{equation}
+Indeed the left side differs from \(\pi(x,be,h)\) by at most \(c_h\). The
+primes counted by \(\pi(x,be,h)\) and not on the left are the
+\(p\le|h|\), of which there are at most \(\pi(|h|)\), and the \(p>|h|\)
+with \((p-h)/b\le1\). For \(p>|h|\) the integer \((p-h)/b\) is at least
+\(1\), so only \(p=h+b\) remains. This bound is uniform in \(b\) and
+\(e\).
+
+So \(\mathcal A_b\) is a sieve problem with \(X=X_b:=\li(x)/\varphi(b)\),
+with the set of sifting primes \(\{q:\ q\nmid h\}\) and with the density
+\(g_b\), which is multiplicative on squarefree \(e\) coprime to \(h\), with
+\[
+ g_b(q)=\frac1q\quad(q\mid b),\qquad
+ g_b(q)=\frac{1}{q-1}\quad(q\nmid bh).
+\]
+Since \(b\) is even, \(g_b(2)=1/2\), and \(g_b(q)\le1/(q-1)\) for odd
+\(q\). Hence, for an odd prime \(q\nmid h\),
+\[
+ (1-g_b(q))^{-1}\le\frac{q-1}{q-2}
+ =\Bigl(1-\frac1q\Bigr)^{-1}\frac{(q-1)^2}{q(q-2)},
+\]
+and \((1-g_b(2))^{-1}=(1-\tfrac12)^{-1}\). By \eqref{eq:mertens}, and
+because \(\prod_{q>w}(q-1)^2/(q(q-2))=1+O(1/w)\), the conditions
+\eqref{eq:axiom2} and \eqref{eq:iw13} hold with an absolute constant
+\(K\ge2\), for every \(b\in\Bs\). Finally, since every prime factor of
+\(b\) is at most \(\theta(b)\),
+\begin{equation}\label{eq:XV}
+ X_b\prod_{q\le\theta(b),\ q\nmid h}(1-g_b(q))
+ =\frac{\li(x)}{\varphi(b)}\prod_{q\mid b}\Bigl(1-\frac1q\Bigr)
+ \prod_{\substack{q\le\theta(b)\\q\nmid bh}}\Bigl(1-\frac{1}{q-1}\Bigr)
+ =\li(x)\,w_h(b).
+\end{equation}
+
+Put
+\[
+ u_b=\frac{\log(D/b)}{\log(\theta(b)+1)},\qquad
+ R_b=\sum_{e<D/b}4^{\nu(e)}\bigl(\cE(x,be)+c_h\bigr),
+\]
+where \(e\) runs over the squarefree integers composed of primes
+\(q\le\theta(b)\) with \(q\nmid h\). We apply \eqref{eq:FL} with the set of
+primes \(\{q\le\theta(b):\ q\nmid h\}\) and with \(u=u_b\ge1\). The largest
+of these primes is \(y\le\theta(b)<\theta(b)+1\), so
+\(y^{u_b}<(\theta(b)+1)^{u_b}=D/b\), and every \(d\) in the remainder sum
+is less than \(D/b\). With \eqref{eq:NbS} and \eqref{eq:XV} this gives,
+for an absolute constant \(K_1\) and all \(b\in\Bs\) with \(u_b\ge1\),
+\begin{equation}\label{eq:FLb}
+ \bigl|S(\mathcal A_b,\theta(b))-\li(x)\,w_h(b)\bigr|
+ \le K_1\,\li(x)\,w_h(b)\,u_b^{-u_b/2}+K_1R_b .
+\end{equation}
+Only the lower bound for \(S(\mathcal A_b,\theta(b))\) is needed for
+Theorem~\ref{thm:upper}.
+
+Next we apply \eqref{eq:iwlower} with \(y=D/b\) and \(z=\theta(b)+1\), so
+that \(s=u_b\). The primes \(q<z\) are the primes \(q\le\theta(b)\), so
+\(V(z)X_b=\li(x)w_h(b)\) by \eqref{eq:XV} and \(S^{<}(\mathcal A_b,z)\) is
+the count in \eqref{eq:NbS}. For \(b\le D^{1/2}\) the level \(D/b\) is at least
+\(D^{1/2}\). With
+\(\varepsilon^*(x):=\sup_{D'\ge D^{1/2}}\varepsilon(D')\), which tends to
+\(0\), we get for all \(b\in\Bs\) with \(b\le D^{1/2}\)
+\begin{equation}\label{eq:LSb}
+ N_b(x)\ge\li(x)\,w_h(b)\bigl(f_1(u_b)-\varepsilon^*(x)\bigr)-R_b .
+\end{equation}
+For \(u_b<2\) the right side is at most \(0\), and \(N_b(x)\ge0\). For
+\(u_b\ge2\) we have \(y\ge z\ge2\) as required, and the remainder of
+\eqref{eq:iwlower}, which carries no weight, is at most \(R_b\).
+
+\subsection{The remainders}\label{sub:remainders}
+Put \(a(k)=\tau(k)\,4^{\nu(k)}\). Every \(k<D\) is of the form \(be\) in at
+most \(\tau(k)\) ways, and \(4^{\nu(e)}\le4^{\nu(k)}\) for \(e\mid k\). So,
+for any set of \(b\),
+\[
+ \sum_bR_b\le\sum_{k<D}a(k)\bigl(\cE(x,k)+c_h\bigr)=\Sigma_1+c_h\Sigma_2,
+ \qquad\Sigma_1:=\sum_{k<D}a(k)\,\cE(x,k),\quad
+ \Sigma_2:=\sum_{k<D}a(k).
+\]
+We use three elementary facts. First, \(\cE(x,k)\ll x/\varphi(k)\) for
+\(k\le x\), since \(\pi(x,k,a)\le x/k+1\). Second,
+\[
+ \sum_{k\le D}\frac{a(k)^2}{\varphi(k)}\ll(\log2D)^{K_2},\qquad K_2=64 .
+\]
+Indeed \(a^2\) is multiplicative with \(a(p)^2/\varphi(p)=64/(p-1)\) and
+\(\sum_{j\ge2}a(p^j)^2/\varphi(p^j)\ll p^{-2}\), so the sum is at most
+\(\prod_{p\le D}(1+64/(p-1)+O(p^{-2}))\). Third,
+\(\sum_{k\le D}\varphi(k)\le D^2\).
+
+Let \(A>0\). By the Cauchy--Schwarz inequality, the first two facts, and
+\(\sH(\vartheta)\) with an exponent \(A'\) in place of \(A\), which
+requires \(\Delta\ge\Delta(A')\),
+\[
+ \Sigma_1\le\Bigl(\sum_{k<D}\cE(x,k)\Bigr)^{1/2}
+ \Bigl(\sum_{k<D}a(k)^2\,\cE(x,k)\Bigr)^{1/2}
+ \ll\bigl(x(\log x)^{-A'}\bigr)^{1/2}\bigl(x(\log x)^{K_2}\bigr)^{1/2}.
+\]
+By the Cauchy--Schwarz inequality and the last two facts, for large
+\(x\),
+\[
+ \Sigma_2\le\Bigl(\sum_{k<D}\frac{a(k)^2}{\varphi(k)}\Bigr)^{1/2}
+ \Bigl(\sum_{k<D}\varphi(k)\Bigr)^{1/2}
+ \ll D(\log2D)^{K_2/2}\le x(\log x)^{K_2/2-\Delta}.
+\]
+We choose first \(A'\ge2A+K_2+2\) and then
+\(\Delta\ge\max(\Delta(A'),A+K_2/2+1)\). Enlarging \(\Delta\) keeps the
+bound \eqref{eq:H}, since the sum only loses nonnegative terms. With
+this choice
+\begin{equation}\label{eq:remainders}
+ \sum_bR_b\ll_{A,h}\frac{x}{(\log x)^{A+1}}\ll\frac{\li(x)}{(\log x)^{A}},
+\end{equation}
+and the prime number theorem \eqref{eq:pnt} gives
+\(\pi(x)=\li(x)(1+O_A((\log x)^{-A}))\). The term \(c_h\Sigma_2\) comes
+from the primes lost in \eqref{eq:divcount}. At \(\vartheta=1\) it is
+small only because of the factor \((\log x)^{-\Delta}\) in \(D\).
+
+\subsection{Proof of Theorem~\ref{thm:upper}}
+Fix an integer \(S_0\ge16\) and take \(A=2\) in \eqref{eq:remainders}. In
+\eqref{eq:decomp} we take \(y=D^{1/2}\). We use \eqref{eq:NbS} and the
+lower bound of \eqref{eq:FLb} for \(b\le D^{1/S_0}\), and \eqref{eq:LSb}
+for \(D^{1/S_0}<b\le D^{1/2}\). By Lemma~\ref{lem:mass} we may replace
+the leading \(1\) in \(\pi(x)=\li(x)(1+O((\log x)^{-2}))\) by
+\(\sum_{b\in\Bs}w_h(b)\). This gives
+\begin{equation}\label{eq:assembly}
+ \frac{S_h(x)}{\li(x)}\le K_1T_1+T_2+T_3+\varepsilon^*(x)\,T_4
+ +O\bigl((\log x)^{-2}\bigr),
+\end{equation}
+where, with all sums over \(b\in\Bs\),
+\begin{align*}
+ T_1&=\sum_{b\le D^{1/S_0}}w_h(b)\,u_b^{-u_b/2},&
+ T_2&=\sum_{D^{1/S_0}<b\le D^{1/2}}w_h(b)\bigl(1-f_1(u_b)\bigr),\\
+ T_3&=\sum_{b>D^{1/2}}w_h(b),&
+ T_4&=\sum_{b>D^{1/S_0}}w_h(b).
+\end{align*}
+
+\emph{The sum \(T_4\).} By Lemma~\ref{lem:sums}(a),
+\(T_4\ll_hS_0/\log D\), so \(\varepsilon^*(x)T_4=o(1/\log D)\) for fixed
+\(S_0\).
+
+\emph{The sum \(T_3\).} By Lemma~\ref{lem:sums}(b),
+\(T_3=(\eu^{-\gamma}C_h/\log D)(2+o(1))\).
+
+\emph{The sum \(T_2\).} For \(D^{1/S_0}<b\le D^{1/2}\) write
+\(\alpha=\log b/\log D\in(1/S_0,1/2]\). By \eqref{eq:logtheta},
+\(u_b=(1/\alpha-1)(1+o(1))\) uniformly. The function \(f_1\) is uniformly
+continuous on \((0,S_0]\) and vanishes on \((0,2]\), so
+\(1-f_1(u_b)=1-f_1(1/\alpha-1)+o(1)\) uniformly, and the values
+\(u_b<1\) which can occur for \(\alpha\) near \(1/2\) are harmless.
+Lemma~\ref{lem:sums}(b) with \(\Psi(\alpha)=1-f_1(1/\alpha-1)\) and the
+substitution \(s=1/\alpha-1\) give
+\[
+ T_2=\frac{\eu^{-\gamma}C_h}{\log D}
+ \Bigl(\int_1^{S_0-1}\bigl(1-f_1(s)\bigr)\dd s+o(1)\Bigr)
+ =\frac{\eu^{-\gamma}C_h}{\log D}
+ \Bigl(1+\int_2^{S_0-1}\bigl(1-f_1(s)\bigr)\dd s+o(1)\Bigr).
+\]
+
+\emph{The sum \(T_1\).} Let \(D^{1/(j+1)}<b\le D^{1/j}\) with
+\(S_0\le j\le\log D/\log2\). These ranges cover all \(b\ge2\) with
+\(b\le D^{1/S_0}\). From \(\theta(b)+1\le b^2+1\) we get
+\(\log(\theta(b)+1)\le2\log D/j+1\), so
+\[
+ u_b\ge\frac{(1-1/j)\log D}{2\log D/j+1}=\frac{j-1}{2+j/\log D}
+ \ge\frac{j-1}{3.45}\ge\frac j4,
+\]
+as \(j\ge16\). In particular \(u_b\ge4\), which justifies the use of
+\eqref{eq:FLb}. Since \(u^{-u/2}\) decreases for \(u\ge1\), we have
+\(u_b^{-u_b/2}\le(j/4)^{-j/8}\). By Lemma~\ref{lem:sums}(a) the weights of
+these \(b\) have total mass \(\ll_h(j+1)/\log D\). If \(D^{1/(j+1)}<2\),
+the same bound holds because the total mass of all weights is
+\(1<(j+1)/\log D\). Hence
+\[
+ T_1\ll_h\frac{1}{\log D}\sum_{j\ge S_0}(j+1)\Bigl(\frac j4\Bigr)^{-j/8}
+ =:\frac{\eta(S_0)}{\log D},
+\]
+and \(\eta(S_0)\to0\) as \(S_0\to\infty\).
+
+Inserting these four estimates into \eqref{eq:assembly} we find, for
+every fixed \(S_0\ge16\) and with a constant \(K_3\) depending on \(h\),
+\[
+ \limsup_{x\to\infty}\frac{S_h(x)\log D}{\li(x)}
+ \le\eu^{-\gamma}C_h\Bigl(3+\int_2^{S_0-1}\bigl(1-f_1(s)\bigr)\dd s\Bigr)
+ +K_3\,\eta(S_0).
+\]
+We let \(S_0\to\infty\) and use Lemma~\ref{lem:integrals}. The bracket
+tends to \(3+(2\eu^\gamma-3)=2\eu^\gamma\). Since
+\(\log D\sim\vartheta\log x\) and \(\li(x)\sim x/\log x\), this gives
+\[
+ \limsup_{x\to\infty}\frac{S_h(x)(\log x)^2}{x}
+ \le\frac1\vartheta\,\eu^{-\gamma}C_h\cdot2\eu^{\gamma}
+ =\frac{2}{\vartheta}\,C_h .
+\]
+The unconditional bound \(4C_h\) is the case \(\vartheta=1/2\), and the
+bound \(2C_h\) follows by letting \(\vartheta\to1\). This proves
+Theorem~\ref{thm:upper}.
+
+In the bracket \(3+(2\eu^\gamma-3)\), the number \(3\) is the mass of the
+\(b>D^{1/3}\), for which only the trivial bound \(N_b(x)\ge0\) is
+available, and \(2\eu^\gamma-3\) is the loss of the lower bound sieve for
+\(b<D^{1/3}\). At \(\vartheta=1/2\) the range \(x^{1/6}<b<x^{1/2}\) is
+given up entirely.
+
+\subsection{The level one}
+\begin{remark}[The hypothesis \(\sH(1)\) is false]\label{rem:FG}
+Friedlander and Granville \cite{FG} showed that for any fixed \(N>0\)
+there exist arbitrarily large values of \(a\) and \(x\) for which
+\begin{equation}\label{eq:FG}
+ \sum_{\substack{q<x/\log^Nx\\ \gcd(q,a)=1}}
+ \Bigl|\psi(x,q,a)-\frac{x}{\varphi(q)}\Bigr|\gg_Nx,
+\end{equation}
+where \(\psi(x,q,a)\) is the sum of the von Mangoldt function over the
+integers up to \(x\) in the class \(a\) modulo \(q\). See also
+\cite[Remark 18.10]{Kouk}. This contradicts \(\sH(1)\). To see this,
+suppose that \(\sH(1)\) holds. Take \(A=2\) and \(\Delta=\Delta(2)\),
+enlarged if necessary so that \(\Delta\ge1\), and put \(N=\Delta+2\) and
+\(Q=x(\log x)^{-N}\). Let \(a\) be any integer. For
+\(x(\log x)^{-2}\le t\le x\) we have \(Q\le t(\log t)^{-\Delta}\), so
+\(\sH(1)\) at \(t\) gives \(\sum_{q\le Q}\cE(t,q)\ll t(\log x)^{-2}\). For
+\(2\le t<x(\log x)^{-2}\) we have trivially
+\(\sum_{q\le Q}\cE(t,q)\ll t\log x+Q\). Let
+\(\Theta(x,q,a)=\sum_{p\le x,\ p\equiv a\,(\mathrm{mod}\ q)}\log p\). By
+partial summation,
+\[
+ \Theta(x,q,a)-\frac{x}{\varphi(q)}
+ =\Bigl(\pi(x,q,a)-\frac{\li(x)}{\varphi(q)}\Bigr)\log x
+ -\int_2^x\Bigl(\pi(t,q,a)-\frac{\li(t)}{\varphi(q)}\Bigr)\frac{\dd t}{t}
+ +O\Bigl(\frac{1}{\varphi(q)}\Bigr).
+\]
+Summing over the \(q\le Q\) coprime to \(a\) and using the two bounds, we
+get
+\[
+ \sum_{q\le Q,\ \gcd(q,a)=1}\Bigl|\Theta(x,q,a)-\frac{x}{\varphi(q)}\Bigr|
+ \ll\frac{x}{\log x}.
+\]
+The difference \(\psi-\Theta\) comes from the prime powers \(p^j\le x\)
+with \(j\ge2\). For \(\gcd(a,q)=1\) the congruence \(n^2\equiv a\pmod q\)
+has at most \(2^{\nu(q)+1}\) solutions modulo \(q\), so at most
+\(2^{\nu(q)+1}(\sqrt x/q+1)\) integers \(n\le\sqrt x\) satisfy it, and the
+sum of this bound over \(q\le Q\) is \(\ll\sqrt x(\log x)^2+Q\log x\). The
+set \(\mathcal G\) of the prime powers \(p^j\le x\) with \(j\ge3\) has
+\(\ll x^{1/3}\) elements. The number \(m_q\) of its elements in the class
+\(a\) modulo \(q\) satisfies \(m_q\le1+\binom{m_q}{2}\), and
+\[
+ \sum_{q\le Q}\binom{m_q}{2}
+ \le\sum_{u<u',\ u,u'\in\mathcal G}\tau(u'-u)\ll x^{2/3+\varepsilon}.
+\]
+Each prime power has weight at most \(\log x\), so
+\(\sum_{q\le Q,\,\gcd(q,a)=1}(\psi(x,q,a)-\Theta(x,q,a))
+\ll Q(\log x)^2\le x/\log x\). Altogether the left side of \eqref{eq:FG}
+is \(\ll x/\log x\) for all large \(x\), uniformly in \(a\), which
+contradicts \eqref{eq:FG} for this \(N\).
+\end{remark}
+
+So the case \(\vartheta=1\) of Theorem~\ref{thm:upper} rests on a false
+hypothesis. The bound \(2C_h\) under the Elliott--Halberstam conjecture is
+not affected, since it only uses \(\sH(\vartheta)\) for \(\vartheta<1\).
+The next remark compares the factor \(2\) of Theorem~\ref{thm:upper} with
+its counterpart for the upper function \(F_1\). It is a comparison of the
+two integrals of Lemma~\ref{lem:integrals} and proves nothing about
+\(S_h(x)\).
+
+\begin{remark}[The parity interval]\label{rem:parity}
+In the proof of Theorem~\ref{thm:upper} the factor \(2\) arose as
+\[
+ \eu^{-\gamma}\Bigl(2+\int_1^\infty\bigl(1-f_1(s)\bigr)\dd s\Bigr)
+ =\eu^{-\gamma}\Bigl(3+\int_2^\infty\bigl(1-f_1(s)\bigr)\dd s\Bigr)=2 .
+\]
+Here the first \(2\) is the limit of the sum \(T_3\), the mass of the
+weights of the \(b>D^{1/2}\), on the scale \(\eu^{-\gamma}C_h/\log D\) of
+Lemma~\ref{lem:sums}(b), and the first integral is the limit as
+\(S_0\to\infty\) of the coefficient of the sum \(T_2\) on the same scale.
+By the second identity of Lemma~\ref{lem:integrals}, the
+same expression with the upper function \(F_1\) in place of \(f_1\) has
+the value
+\begin{equation}\label{eq:parity}
+ \eu^{-\gamma}\Bigl(2+\int_1^\infty\bigl(1-F_1(s)\bigr)\dd s\Bigr)=0 .
+\end{equation}
+In terms of the weights this means the following. For fixed \(S_0>2\),
+Lemma~\ref{lem:sums}(b) with \(\Psi(\alpha)=F_1(1/\alpha-1)-1\) and the
+substitution \(s=1/\alpha-1\) give, as \(D\to\infty\),
+\[
+ \sum_{\substack{b\in\Bs\\D^{1/S_0}<b\le D^{1/2}}}
+ w_h(b)\Bigl(F_1\Bigl(\frac{\log(D/b)}{\log b}\Bigr)-1\Bigr)
+ =\frac{\eu^{-\gamma}C_h}{\log D}
+ \Bigl(\int_1^{S_0-1}\bigl(F_1(s)-1\bigr)\dd s+o(1)\Bigr).
+\]
+The integral on the right increases to \(2\) as \(S_0\to\infty\), and
+\(2\) is also the limiting mass of the weights of the \(b>D^{1/2}\) on
+this scale. So the two expressions have the values \(2\) and \(0\), and
+the conjectured value \(C_h\) is the midpoint of the interval from
+\(0\cdot C_h\) to \(2C_h\).
+
+We claim no more than this. In particular we do not apply the upper bound
+\eqref{eq:iwupper} to the numbers \(N_b(x)\), and we do not show that
+such an application leads to the coefficient \(0\) of \eqref{eq:parity}. The hypothesis
+\(\sH(1)\), under which the level \(D\) would satisfy
+\(\log D\sim\log x\), is false by Remark~\ref{rem:FG}. A lower bound with
+the coefficient \(0\) would be no better than the trivial bound
+\(S_h(x)\ge0\). No lower bound for
+\(S_h(x)\) is obtained in this way, and \eqref{eq:parity} is not a
+statement about what other applications of the sieve can give.
+\end{remark}
+
+\section{Numerical data}\label{sec:numerics}
+All statements of this section are numerical observations at the stated
+checkpoints. They are not used in any proof.
+
+\subsection{Practical shifted primes}
+The practical numbers up to \(10^{10}\) were enumerated by a depth-first
+search based on \eqref{eq:criterion} and stored as a bitmap, and the
+primes were produced by a segmented sieve. The enumeration was compared
+with a direct test of the definition by subset sums of divisors for
+\(n\le10^6\), with a number-by-number application of the criterion up to
+\(10^8\), and with factorisations in windows up to \(10^{10}\). Two
+further programs served as checks. One recomputed the integer counts
+\(B(x)\), \(\pi(x)\) and \(S_h(x)\) at \(x=10^8\), \(10^9\),
+\(5\cdot10^9\) and \(10^{10}\) from the stored bitmap with its own prime
+sieve. The other recomputed all quantities, including the sums
+\(P_h(x)\), for \(x\le10^6\) from the list given by the direct test. The
+sums \(P_h(x)\) for \(x>10^6\) were computed by one program only. Counts were recorded at \(28\) checkpoints from \(10\) to
+\(10^{10}\), for the shifts \(h=\pm1,3,5,7,9,15\).
+
+Table~\ref{tab:h1} compares \(S_1(x)\) with the prediction \(P_1(x)\) of
+\eqref{eq:Ph}, and Table~\ref{tab:shifts} does the same for the seven
+shifts at \(x=10^{10}\). In Table~\ref{tab:shifts} the last column is
+\(A_h(x)\log x/x\), where \(A_h\) is the sum of the proof of
+Theorem~\ref{thm:constant}. By that theorem it tends to \(C_h\). The
+shifts \(3\) and \(9\) have the same weights \(\Sing_h\) and different
+counts \(S_h\), and each count agrees with its own prediction.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrcc}
+\toprule
+\(x\) & \(B(x)\) & \(S_1(x)\) & \(P_1(x)\) & \(S_1(x)/P_1(x)\)
+ & \(S_1(x)(\log x)^2/x\)\\
+\midrule
+\(10^{6}\) & 97385 & 20947 & 21037.23 & 0.995711 & 3.998119\\
+\(10^{7}\) & 829157 & 151721 & 151914.85 & 0.998724 & 3.941605\\
+\(10^{8}\) & 7266286 & 1152583 & 1153117.39 & 0.999537 & 3.910962\\
+\(10^{9}\) & 64782731 & 9076533 & 9079596.98 & 0.999663 & 3.897951\\
+\(10^{10}\) & 582798892 & 73209376 & 73211826.60 & 0.999967 & 3.881487\\
+\bottomrule
+\end{tabular}
+\caption{The count \(S_1(x)\) of primes \(p\le x\) with \(p-1\) practical
+and the prediction \(P_1(x)\).}\label{tab:h1}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrccc}
+\toprule
+\(h\) & \(S_h(x)\) & \(P_h(x)\) & \(S_h(x)/P_h(x)\)
+ & \(S_h(x)(\log x)^2/x\) & \(A_h(x)\log x/x\)\\
+\midrule
+\(1\) & 73209376 & 73211826.60 & 0.999967 & 3.881487 & 3.695624\\
+\(-1\) & 73210475 & 73211826.64 & 0.999982 & 3.881545 & 3.695624\\
+\(3\) & 32965999 & 32966603.31 & 0.999982 & 1.747824 & 1.663820\\
+\(5\) & 56173826 & 56175241.74 & 0.999975 & 2.978279 & 2.835576\\
+\(7\) & 60787773 & 60783292.53 & 1.000074 & 3.222906 & 3.068115\\
+\(9\) & 32961696 & 32966601.76 & 0.999851 & 1.747596 & 1.663820\\
+\(15\) & 21655193 & 21658306.80 & 0.999856 & 1.148136 & 1.093165\\
+\bottomrule
+\end{tabular}
+\caption{Seven shifts at \(x=10^{10}\).}\label{tab:shifts}
+\end{table}
+
+Over the \(49\) pairs of a shift and a checkpoint \(x\ge10^8\), the
+largest value of \(|S_h(x)/P_h(x)-1|\) is \(0.0026609\), at \(x=10^8\) and
+\(h=15\). Over the \(70\) pairs with \(x\ge10^7\) it is \(0.0039092\), at
+\(x=10^7\) and \(h=9\), and three of these pairs exceed \(3\cdot10^{-3}\),
+namely \((x,h,S_h/P_h)=(10^7,9,0.9960908)\),
+\((2\cdot10^7,3,1.0031008)\) and \((5\cdot10^7,15,0.9967726)\). These
+statements concern the recorded checkpoints only. The prediction is not a
+fit, since \(P_h\) uses only the factorisation of each practical \(n\), the
+twin prime constant and \(\log(n+h)\).
+
+Rough values of the constants are
+\[
+ C_1\approx3.70,\qquad C_3\approx1.65,\qquad C_5\approx2.83,\qquad
+ C_7\approx3.06,\qquad C_{15}\approx1.09 .
+\]
+These are estimates of the series \eqref{eq:series} and not proved
+digits. The values of \(r_d\) in \cite[Table 2]{WSW}, which stop at
+\(d=20\), supply only part of it. For \(h=1\) the terms with \(d\le19\)
+give \(3.46\), and the rest of the estimate is an allowance for the
+remaining terms. For \(h\ne1\) the series also needs values \(r_{de}\)
+with \(de>20\). The estimates agree to within \(0.015\) with the last
+column of Table~\ref{tab:shifts}, which tends to \(C_h\) by
+Theorem~\ref{thm:constant}. We attach an allowance of \(\pm0.03\) to
+them, which has no proved coverage. At \(x=10^{10}\) the
+quantity \(S_h(x)(\log x)^2/x\) exceeds these estimates by about
+\(5\,\%\). The ratios are \(1.049\), \(1.059\), \(1.052\), \(1.053\) and
+\(1.053\) for \(h=1,3,5,7,15\). This is an empirical observation.
+Neither Conjecture~\ref{conj:asymptotic} nor
+Theorem~\ref{thm:constant} prescribes a second-order term or its sign.
+By partial summation, if
+\(A_h(t)=Ct(1+a/\log t+o(1/\log t))/\log t\) for some constant \(a\), then
+\(P_h(x)=Cx(1+(a+1)/\log x+o(1/\log x))/(\log x)^2\). Such an expansion of
+\(A_h\) follows from the work of Cui. For each fixed \(m\), his formula
+\cite[Theorem 1.2]{Cui} is an expansion of this form for \(B_m\), and by
+\cite[(3.3) and (3.10)]{Cui} its error term is
+\(O(y\log^5(2m)/(m(\log y)^2))\) uniformly in \(m\). Inserted in
+\eqref{eq:Ah}, these expansions give one for \(A_h\) with \(C=C_h\), by
+dominated convergence as in the proof of Theorem~\ref{thm:constant}. We
+have not evaluated the resulting constant \(a\). For scale,
+\(1/\log10^{10}=0.0434\). The unconditional
+bound of Theorem~\ref{thm:upper}, about \(4C_1\approx14.8\) for \(h=1\), is
+far above the observed value \(3.88\), as one expects of a sieve bound.
+
+As a check of Lemma~\ref{lem:mass} and of Lemma~\ref{lem:sums}(b) we
+computed the weights \(w_1(b)\) for all even practical \(b\le10^7\). The
+partial sums \(\sum_{b\le y}w_1(b)\) are \(0.6476\), \(0.7420\),
+\(0.7987\), \(0.8350\), \(0.8604\), \(0.8790\) at \(y=10^2,\ldots,10^7\),
+and the scaled tails \(\eu^{\gamma}\log y\,(1-\sum_{b\le y}w_1(b))\) are
+\(2.89\), \(3.17\), \(3.30\), \(3.38\), \(3.43\), \(3.47\). They rise
+slowly towards the estimate of \(C_1\). This is consistent with the two
+lemmas. It proves no rate of convergence and gives no digits of \(C_1\).
+
+\subsection{The Liouville function on practical numbers}
+The sums \(L_\B(x)\) were computed at the same \(28\) checkpoints.
+Table~\ref{tab:liouville} lists them for \(x\ge10^5\), together with the
+scaled values
+\[
+ y(x)=\frac{L_\B(x)}{x}\,(\log \eu x)^{-\Re\rho_1}
+\]
+and with the values of \(\Re[c_1\eu^{i\gamma_1w}]\),
+\(w=\log\log(\eu x)\), for the fitted constant
+\begin{equation}\label{eq:fit}
+ c_1\approx0.9207+1.3907\,i,\qquad|c_1|\approx1.6679 .
+\end{equation}
+This constant is the least-squares fit of the shape of
+Theorem~\ref{thm:liouville} to \(y(x)\) at the ten checkpoints
+\(10^7\le x\le10^{10}\). The root mean square residual of the fit is
+\(0.0167\), about \(1\,\%\) of the fitted amplitude, and the largest
+observed value of \(|y(x)|\) is \(1.650\). If the fit is made over the
+sixteen checkpoints \(10^5\le x\le10^{10}\) the residual is \(0.1334\), so
+lower order terms are visible in that range.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+\(x\) & \(B(x)\) & \(L_\B(x)\) & \(y(x)\) & fit\\
+\midrule
+\(10^{5}\) & 11751 & \(-715\) & \(-1.1096\) & \(-0.7639\)\\
+\(2\cdot10^{5}\) & 22213 & \(-683\) & \(-0.5902\) & \(-0.2298\)\\
+\(5\cdot10^{5}\) & 51441 & 379 & 0.1498 & 0.4636\\
+\(10^{6}\) & 97385 & 2779 & 0.6042 & 0.9163\\
+\(2\cdot10^{6}\) & 185111 & 8891 & 1.0589 & 1.2725\\
+\(5\cdot10^{6}\) & 434171 & 27459 & 1.4670 & 1.5704\\
+\(10^{7}\) & 829157 & 56157 & 1.6291 & 1.6619\\
+\(2\cdot10^{7}\) & 1588962 & 105112 & 1.6504 & 1.6456\\
+\(5\cdot10^{7}\) & 3770259 & 212937 & 1.4782 & 1.4812\\
+\(10^{8}\) & 7266286 & 341938 & 1.2762 & 1.2701\\
+\(2\cdot10^{8}\) & 14023187 & 501923 & 1.0046 & 1.0042\\
+\(5\cdot10^{8}\) & 33503661 & 704841 & 0.6168 & 0.5989\\
+\(10^{9}\) & 64782731 & 609311 & 0.2844 & 0.2728\\
+\(2\cdot10^{9}\) & 125391086 & \(-201412\) & \(-0.0501\) & \(-0.0539\)\\
+\(5\cdot10^{9}\) & 300625968 & \(-4415236\) & \(-0.4754\) & \(-0.4659\)\\
+\(10^{10}\) & 582798892 & \(-13713432\) & \(-0.7828\) & \(-0.7499\)\\
+\bottomrule
+\end{tabular}
+\caption{The sums \(L_\B(x)\), the scaled values \(y(x)\), and the fitted
+main term \(\Re[c_1\eu^{i\gamma_1w}]\) with \(c_1\) as in
+\eqref{eq:fit}.}\label{tab:liouville}
+\end{table}
+
+What the data show is limited. Between \(10^7\) and \(10^{10}\) the phase
+\(\gamma_1w\) advances by \(2.12\), about one third of a period, and
+between \(10^5\) and \(10^{10}\) by \(4.08\). On this stretch the data
+follow the predicted shape, with the frequency \(\gamma_1\) and the
+exponent \(\Re\rho_1\) taken from Proposition~\ref{prop:zeros} and only
+the complex amplitude fitted. The fit does not prove that \(c_1\ne0\),
+and it does not test the remainder term of
+Theorem~\ref{thm:liouville}, because the margin \eqref{eq:margin} is too
+small to separate \((\log x)^{\Re\rho_1}\) from \((\log x)^{-2}\) at these
+\(x\).
+
+We also compared \(\beta(x)\) with the right sides of \eqref{eq:beta2},
+\eqref{eq:beta3} and \eqref{eq:beta4}, without their \(O\)-terms, at
+\(22\) checkpoints \(10^3\le x\le10^{10}\). The differences, multiplied by
+\(\log^2(\eu x)\), stay between \(-2.4\) and \(+1.5\) over the whole range
+and between \(-0.7\) and \(+0.6\) for \(x\ge10^7\). At \(x=10^{10}\) they
+are \(+0.38\), \(+0.23\) and \(-0.66\). So the three equations hold with
+errors of the stated order and moderate constants. At these \(x\) the
+error terms are of the same size as \(\beta(x)\) itself. The test
+confirms the structure of the equations and not the dominance of the
+main term.
+
+\appendix
+\section{The zeros of \texorpdfstring{\(F\)}{F}: proof of
+Proposition~\ref{prop:zeros}}\label{sec:certificate}
+The proof combines analytic bounds with a computation in interval
+arithmetic. The computation is carried out by the ancillary program
+\texttt{certify\_zeros.py}, and its output is the ancillary file
+\texttt{certificate.log}. Throughout this appendix
+\[
+ k(u)=\frac{\rho(u)}{u+1}.
+\]
+Thus \(k\ge0\), \(\int_0^\infty k(u)\dd u=1\) by property (b) of
+Section~\ref{sec:solution}, and
+\[
+ F(s)=1-\int_0^\infty k(u)\,(u+2)^{-s-1}\dd u,\qquad
+ F'(s)=\int_0^\infty k(u)\log(u+2)\,(u+2)^{-s-1}\dd u .
+\]
+
+\subsection{Analytic bounds}
+For \(\Re s\ge0\) we have
+\(|1-F(s)|\le\int_0^\infty k(u)(u+2)^{-1}\dd u\le1/2\). For
+\(\Re s\ge-5/2\) and \(s\ne0\) we have \(|1-F(s)|\le T_0/|s|\) by
+\eqref{eq:T0}. One more integration by parts in the definition of \(V\)
+gives
+\[
+ V=2^{5/2}+\tfrac52\,I,\qquad T_0=2\cdot2^{5/2}+\tfrac52\,I,\qquad
+ I:=\int_0^\infty k(u)\,(u+2)^{3/2}\dd u .
+\]
+On \(j\le u\le j+1\) we have \(\rho(u)\le1/j!\) by
+Lemma~\ref{lem:dickman} and
+\((u+2)^{3/2}/(u+1)\le2\sqrt{u+2}\le u+3\le j+4\). So
+\(I\le\sum_{j\ge0}(j+4)/j!=5\eu\) and \(T_0<49\). Hence \(\Re F(s)>0\) for
+\(\Re s\ge0\), and also for \(\Re s\ge-5/2\) with \(|s|\ge50\). Every zero
+of \(F\) in the half-plane \(\Re s\ge-5/2\) therefore lies in the rectangle
+\[
+ \mathcal R=\{s:\ -5/2\le\Re s\le0,\ |\Im s|\le50\},
+\]
+and not on its upper, lower or right edge. Moreover, since
+\(\log^2(u+2)\le u+2\),
+\begin{equation}\label{eq:F2}
+ \sup_{\Re s\ge-5/2}|F''(s)|
+ \le\int_0^\infty k(u)\,(u+2)^{3/2}\log^2(u+2)\dd u
+ \le\sum_{j\ge0}\frac{(j+4)(j+3)}{j!}=21\eu<63 .
+\end{equation}
+
+\subsection{Enclosures of \texorpdfstring{\(F\)}{F} and
+\texorpdfstring{\(F'\)}{F'}}
+Let \(s\in\mathcal R\). The program encloses \(F(s)\) and \(F'(s)\) in
+balls, in terms of three integers \(U\), \(D\) and \(q\), as follows.
+
+\emph{Truncation.} The integrals are cut at \(u=U\). For
+\(s\in\mathcal R\) the integrands of \(F\) and \(F'\) are at most
+\(k(u)(u+2)^{3/2}\) and \(k(u)(u+2)^{3/2}\log(u+2)\) in modulus. As in the
+bounds above, each discarded tail is at most
+\(\sum_{j\ge U}(j+4)^2/j!\le2(U+4)^2/U!\), where the last inequality holds
+for \(U\ge2\) because the ratio of successive terms is then below \(1/2\).
+
+\emph{Taylor expansion of \(\rho\).} The interval \([0,U]\) is divided
+into the \(4U\) cells \([a,a+1/4]\). On a cell write
+\(R_a(t)=\rho(a+t/4)\) for \(0\le t\le1\). No cell contains an integer in
+its interior. For \(a<1\) we have \(R_a=1\). For \(a\ge1\) the function
+\(R_a\) solves
+\[
+ (a+t/4)\,R_a'(t)=-\tfrac14\,R_{a-1}(t),\qquad R_a(0)=\rho(a),
+\]
+and by induction on the cells it extends to an analytic function on the
+disc \(|t|\le2\) with \(|R_a|\le2\) there. Indeed, integrating the
+equation along a radius gives
+\(|R_a(t)|\le\rho(a)+\tfrac12\sup|R_{a-1}|/(a-\tfrac12)\). This is at most
+\(1+\tfrac12/\tfrac12=2\) for \(1\le a<2\), where \(R_{a-1}=1\), and at
+most \(1+1/(a-\tfrac12)<2\) for \(a\ge2\). By Cauchy's estimate the Taylor
+coefficients \(c_k\) of \(R_a\) at \(t=0\) satisfy \(|c_k|\le2^{1-k}\). So
+on \(0\le t\le1\) the Taylor polynomial of degree \(D\) approximates
+\(R_a\) with an error of at most \(2^{1-D}\). If \(d_k\) are the Taylor
+coefficients of \(R_{a-1}\), the differential equation gives the
+recursion
+\[
+ a(k+1)\,c_{k+1}=-\tfrac14\,(d_k+k\,c_k)\qquad(k\ge0).
+\]
+The program carries out this recursion in ball arithmetic, cell by cell.
+It adds the error \(2^{1-D}\) at every evaluation of a Taylor polynomial,
+including the evaluation at \(t=1\) which supplies the initial value of
+the next cell.
+
+\emph{Quadrature.} On each cell the integrals over \(0\le t\le1\) are
+computed by the Gauss--Legendre rule with \(q\) nodes. As functions of
+\(t\) the integrands of \(F\) and of \(F'\) are analytic in the disc
+\(|t|\le2\), where \(u=a+t/4\) satisfies \(|u+1|\ge1/2\),
+\(3/2\le|u+2|\le U+3\) and \(|\arg(u+2)|\le1/3\). For \(s\in\mathcal R\)
+this gives \(|(u+2)^{-s-1}|\le(U+3)^{3/2}\eu^{50/3}\) and
+\(|\log(u+2)|\le U+3\). So both integrands are bounded in modulus by
+\[
+ M_U:=4\,(U+3)^3\,\eu^{17}
+\]
+on the disc, and their Taylor polynomials of degree \(2q-1\) have an error
+of at most \(2M_U2^{-2q}\) on \(0\le t\le1\). The rule integrates these
+polynomials exactly, and its weights are positive with sum \(1\). So its
+error on a cell is at most \(4M_U2^{-2q}\) in the variable \(t\), which is
+\(M_U2^{-2q}\) in the variable \(u\), and the total quadrature error is at
+most \(4UM_U2^{-2q}\).
+
+The program adds the tail bound and the quadrature bound to the real and
+to the imaginary part of each computed value. It refuses arguments \(s\)
+outside \(\mathcal R\).
+
+\subsection{The winding number}
+For this step the program uses \((U,D,q)=(14,60,32)\) and a working
+precision of \(100\) bits. The tail bound is less than
+\(7.44\cdot10^{-9}\) and the quadrature bound is less than
+\(1.45\cdot10^{-6}\). The program evaluates \(F\) at the points
+\(-5/2+ij/8\) for \(0\le j\le400\), and it obtains the values at
+\(-5/2-ij/8\) by conjugation. On each of the \(800\) segments between
+consecutive points, linear interpolation of \(F\) has an error of at most
+\(63\,(1/8)^2/8\), by \eqref{eq:F2}. So the image of a segment lies in the
+rectangle spanned by the enclosures of the two values at its ends,
+enlarged by this amount in both coordinates. The program tests that each
+of the \(800\) enlarged rectangles has positive distance from \(0\), and
+it prints a lower bound for the least of these distances. In our run this
+lower bound is greater than \(0.35999\). So \(|F(s)|>0.35999\) for
+\(\Re s=-5/2\) and \(|\Im s|\le50\), and \(F\) has no zero on the left
+edge of \(\mathcal R\).
+
+Each enlarged rectangle is convex and does not contain \(0\), so the image
+of each segment can be deformed to its chord without crossing \(0\). The
+images of the three other edges of \(\mathcal R\) lie in the half-plane
+\(\Re F>0\). Together they can be deformed, within this half-plane, to
+the path formed by the segment from \(F(-5/2-50i)\) to \(1\) and the
+segment from \(1\) to \(F(-5/2+50i)\). Therefore the winding number about
+\(0\) of the image of the boundary of \(\mathcal R\), traversed in the
+positive sense, equals that of a closed polygon, each side of which lies
+in a convex set not containing \(0\). This number is the sum of the
+principal arguments of the ratios of consecutive vertices, divided by
+\(2\pi\). The program encloses it in an interval and tests that this
+interval lies strictly between \(2.5\) and \(3.5\). In our run the
+interval is \(3.000\pm4.56\cdot10^{-4}\). So the winding number is \(3\),
+and by the
+argument principle \(F\) has exactly three zeros in \(\mathcal R\), counted
+with multiplicity.
+
+\subsection{The three zeros}
+One zero is \(s=-1\), with \(F'(-1)=1\), by property (b) of
+Section~\ref{sec:solution}. For \(\rho_1\) the program uses
+\((U,D,q)=(48,200,111)\) and a working precision of \(240\) bits. The tail
+bound is less than \(4.36\cdot10^{-58}\) and the quadrature bound is less
+than \(3.66\cdot10^{-52}\). Six steps of Newton's iteration starting from
+\(-2+6i\), each followed by rounding to the midpoint of the computed
+ball, produce a point \(c^*\) with dyadic coordinates. Let
+\(r=10^{-38}\). The program tests that the closed disc
+\(|s-c^*|\le r\) lies in the region \(-2<\Re s<-1\), \(0<\Im s<50\), and
+that
+\begin{equation}\label{eq:rouche}
+ |F(c^*)|+\tfrac{63}{2}\,r^2<r\,|F'(c^*)| ,
+\end{equation}
+with \(|F(c^*)|\) and \(|F'(c^*)|\) computed on balls from the enclosures
+of \(F(c^*)\) and \(F'(c^*)\). It prints an upper bound for \(|F(c^*)|\)
+and a lower bound for \(|F'(c^*)|\). In our run these bounds give
+\(|F(c^*)|\le5.164\cdot10^{-52}\) and \(|F'(c^*)|\ge0.95621\).
+By \eqref{eq:F2} we have
+\(|F(s)-F(c^*)-F'(c^*)(s-c^*)|\le\tfrac{63}{2}r^2\) on the circle
+\(|s-c^*|=r\). So \eqref{eq:rouche} and Rouch\'e's theorem, applied to
+\(F\) and \(F'(c^*)(s-c^*)\), show that \(F\) has exactly one zero in the
+disc and that this zero is simple. It is \(\rho_1\). The conjugate disc
+contains \(\overline{\rho_1}\) and is disjoint from the first disc, and
+\(-1\) lies in neither of them. Three zeros in three disjoint sets exhaust
+the winding number. So these are all the zeros of \(F\) in \(\mathcal R\),
+hence in the half-plane \(\Re s\ge-5/2\), and each of them is simple. This
+proves Proposition~\ref{prop:zeros}.
+
+\subsection{The ancillary files}
+The file \texttt{certify\_zeros.py} is a program of \(152\) lines in
+Python. It uses the ball arithmetic of the library Arb through the
+package \texttt{python-flint}, version 0.9.0, with one thread. With this
+package installed, the command
+\begin{center}
+ \texttt{python3 -B certify\_zeros.py}
+\end{center}
+runs it. The program tests the following conditions on balls, and it
+stops with an error if one of them cannot be confirmed. Every point at
+which \(F\) is evaluated lies in \(\mathcal R\). The enclosure of
+\(F(-5/2+50i)\) lies in the half-plane \(\Re F>0\). Each of the \(800\)
+enlarged rectangles has positive distance from \(0\). Each of the
+arguments in the sum for the winding number is less than \(\pi\) in
+modulus. The enclosure of the winding number lies strictly between
+\(2.5\) and \(3.5\). The disc \(|s-c^*|\le r\) lies in the region
+\(-2<\Re s<-1\), \(0<\Im s<50\). The inequality \eqref{eq:rouche} holds.
+The count of the zeros in Proposition~\ref{prop:zeros} and their
+simplicity use no other computed inequality. The program does not
+test the stronger bounds quoted in the last three subsections. These are
+the tail and quadrature bounds, the bound \(0.35999\) for the distances,
+the width \(4.56\cdot10^{-4}\) of the winding interval and the bounds for
+\(|F(c^*)|\) and \(|F'(c^*)|\). They are bounds computed on
+balls and printed by the program, and we have read them from its output,
+as we have read the enclosures listed below and the digits of \(\rho_1\)
+in Proposition~\ref{prop:zeros}. On success its last line of output is
+\begin{center}
+ {\small\texttt{CERTIFIED: three zeros counting multiplicity, one in each
+ of three disjoint sets.}}
+\end{center}
+The file \texttt{certificate.log} is the output of our run, which took a
+few seconds and less than \(40\) MiB of memory. It contains the
+bounds quoted above and the following enclosures. For the zero,
+\begin{align*}
+ \Re\rho_1&\in-1.9964675208400920023345463262852746068\pm2.05\cdot10^{-38},\\
+ \Im\rho_1&\in\phantom{-}6.2597987984479554871238282052380259224\pm1.81\cdot10^{-38}.
+\end{align*}
+For the derivative and for the coefficient \(r(\rho_1)=-1/F'(\rho_1)\) of
+Lemma~\ref{lem:H},
+\begin{align*}
+ \Re F'(\rho_1)&\in\phantom{-}0.89298323533594404955081223167922126\pm3.14\cdot10^{-36},\\
+ \Im F'(\rho_1)&\in-0.34194874729989631285879296601034373\pm3.01\cdot10^{-36},\\
+ \Re r(\rho_1)&\in-0.97663387579680759248767287174867727\pm4.26\cdot10^{-36},\\
+ \Im r(\rho_1)&\in-0.37398096311822046917919279157720430\pm2.42\cdot10^{-36}.
+\end{align*}
+For the constants of \eqref{eq:T0}, computed from \(I=1-F(-5/2)\),
+\begin{align*}
+ V&\in17.46368964884646335294243164252453893928582866704946
+ \pm3.08\cdot10^{-51},\\
+ T_0&\in23.12054389833884354814918653936333125356451616855725
+ \pm5.37\cdot10^{-51}.
+\end{align*}
+The program also checks that its enclosures of \(F(-1)\) and \(F'(-1)\)
+contain \(0\) and \(1\). The proof of Proposition~\ref{prop:zeros} thus
+depends on the correctness of Arb and of \texttt{python-flint}, and on the
+correctness of the program as an implementation of the steps described in
+this appendix.
+
+\begin{thebibliography}{99}
+\bibitem{AA} Y. Alamoudi and K. Alladi, Asymptotic estimates for sifted
+sums involving the M\"obius function and the number of prime factors,
+\href{https://arxiv.org/abs/2611.41891v1}{arXiv:2611.41891v1},
+preprint, 2026.
+
+\bibitem{Alladi} K. Alladi, Asymptotic estimates of sums involving the
+Moebius function, \emph{J. Number Theory} \textbf{14} (1982), 86--98.
+
+\bibitem{Aq} W. Aquila, Practical numbers at a fixed shift and in
+squarefree sums, preprint, December 2026,
+\href{https://hexagonmath.org/2612.01519v1}{hexagon:2612.01519v1}.
+
+\bibitem{Cui} Z. Cui, On the distribution of twin practical numbers,
+preprint, December 2026,
+\href{https://hexagonmath.org/2612.00526v1}{hexagon:2612.00526v1}.
+
+\bibitem{FM} K. Ford and J. Maynard, On the theory of prime-producing
+sieves, \href{https://arxiv.org/abs/2407.14368v1}{arXiv:2407.14368v1},
+preprint, 2024.
+
+\bibitem{FG} J. Friedlander and A. Granville,
+\href{https://doi.org/10.2307/1971450}{Limitations to the
+equi-distribution of primes I}, \emph{Ann. of Math.} (2) \textbf{129}
+(1989), no.~2, 363--382.
+
+\bibitem{Opera} J. Friedlander and H. Iwaniec,
+\href{https://doi.org/10.1090/coll/057}{\emph{Opera de Cribro}}, American
+Mathematical Society Colloquium Publications \textbf{57}, American
+Mathematical Society, Providence, RI, 2010.
+
+\bibitem{Gronwall} T. H. Gronwall, Some asymptotic expressions in the
+theory of numbers, \emph{Trans. Amer. Math. Soc.} \textbf{14} (1913),
+113--122.
+
+\bibitem{GW} V. Z. Guo and A. Weingartner,
+\href{https://math.colgate.edu/~integers/s93/s93.pdf}{The practicality of
+shifted primes}, \emph{Integers} \textbf{18} (2018), Paper A93, 7 pp.
+
+\bibitem{GWslides} V. Guo and A. Weingartner,
+\href{https://westcoastnumbertheory.org/wp-content/uploads/2016/12/andreas-shiftedprimespracticalprojector.pdf}{When
+shifted primes are practical}, slides of a talk at West Coast Number
+Theory, Pacific Grove, California, December 2016.
+
+\bibitem{Iwaniec} H. Iwaniec,
+\href{https://doi.org/10.4064/aa-36-2-171-202}{Rosser's sieve},
+\emph{Acta Arith.} \textbf{36} (1980), 171--202.
+
+\bibitem{JR} W. B. Jurkat and H.-E. Richert,
+\href{https://doi.org/10.4064/aa-11-2-217-240}{An improvement of Selberg's
+sieve method I}, \emph{Acta Arith.} \textbf{11} (1965), 217--240.
+
+\bibitem{Kouk} D. Koukoulopoulos,
+\href{https://doi.org/10.1090/gsm/203}{\emph{The Distribution of Prime Numbers}},
+Graduate Studies in Mathematics \textbf{203}, American Mathematical
+Society, Providence, RI, 2019.
+
+\bibitem{Margenstern} M. Margenstern, Les nombres pratiques: th\'eorie,
+observations et conjectures, \emph{J. Number Theory} \textbf{37} (1991),
+1--36.
+
+\bibitem{PW} C. Pomerance and A. Weingartner,
+\href{https://doi.org/10.1007/s11139-020-00354-y}{On primes and practical
+numbers}, \emph{Ramanujan J.} \textbf{57} (2022), 981--1000.
+\href{https://arxiv.org/abs/2007.11062v3}{arXiv:2007.11062v3}.
+
+\bibitem{Saias} E. Saias, Entiers \`a diviseurs denses 1, \emph{J. Number
+Theory} \textbf{62} (1997), 163--191.
+
+\bibitem{Sierpinski} W. Sierpi\'nski,
+\href{https://doi.org/10.1007/BF02410762}{Sur une propri\'et\'e des
+nombres naturels}, \emph{Ann. Mat. Pura Appl.} (4) \textbf{39}
+(1955), 69--74.
+
+\bibitem{Stewart} B. M. Stewart,
+\href{https://doi.org/10.2307/2372651}{Sums of distinct divisors},
+\emph{Amer. J. Math.} \textbf{76} (1954), 779--785.
+
+\bibitem{TW} G. Tenenbaum and A. Weingartner, An Erd\H{o}s--Kac theorem
+for integers with dense divisors, \emph{Q. J. Math.} \textbf{75} (2024),
+161--195. \href{https://arxiv.org/abs/2211.05819v3}{arXiv:2211.05819v3}.
+
+\bibitem{W15} A. Weingartner, Practical numbers and the distribution of
+divisors, \emph{Q. J. Math.} \textbf{66} (2015), no.~2, 743--758.
+\href{https://arxiv.org/abs/1405.2585v3}{arXiv:1405.2585v3}.
+
+\bibitem{W20} A. Weingartner, The constant factor in the asymptotic for
+practical numbers, \emph{Int. J. Number Theory} \textbf{16} (2020),
+no.~3, 629--638.
+\href{https://arxiv.org/abs/1906.07819v3}{arXiv:1906.07819v3}.
+
+\bibitem{WSW} A. Weingartner,
+\href{https://doi.org/10.1090/proc/15607}{An extension of the
+Siegel--Walfisz theorem}, \emph{Proc. Amer. Math. Soc.} \textbf{149}
+(2021), no.~11, 4699--4708.
+\href{https://arxiv.org/abs/2011.06627v2}{arXiv:2011.06627v2}.
+
+\bibitem{W22} A. Weingartner,
+\href{https://doi.org/10.1016/j.jnt.2021.11.003}{The number of prime
+factors of integers with dense divisors}, \emph{J. Number Theory}
+\textbf{239} (2022), 57--77.
+\href{https://arxiv.org/abs/2101.11585v2}{arXiv:2101.11585v2}.
+
+\bibitem{Wmean} A. Weingartner,
+\href{https://doi.org/10.1142/S1793042123501142}{The mean number of
+divisors for rough, dense and practical numbers}, \emph{Int. J. Number
+Theory} \textbf{19} (2023), no.~10, 2333--2351.
+\href{https://arxiv.org/abs/2104.07137v2}{arXiv:2104.07137v2}.
+\end{thebibliography}
+\end{document}

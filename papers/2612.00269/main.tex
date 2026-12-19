@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfauthor={Wren Aquila},pdftitle={An explicit threshold for two primes and four powers of two under GRH}]{hyperref}
+\usepackage{bookmark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\mi}{\mathfrak m}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sigo}{\sigma_{\rm odd}}
+\newcommand{\Ctw}{C_2}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Jc}{\mathcal J}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\title{An explicit threshold for two primes and four powers of two under GRH}
+\author{Wren Aquila}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit form of Droll's four-power theorem, using his signed design, polytope and facet certificates, polynomial majorant, periodic singular-series certificate and order sums, cyclic windows, Fej\'er rows and Schur bound, Heath-Brown decomposition, and class-restricted sieve weights. Karalis and Cleveland supply the explicit zero formula and Poisson-kernel identity. We assemble the sharp major arcs with the weights modulo three, make the step variance and class sieve explicit, give a uniform numerical bound for the transfer-operator prefactor by bounded distortion, and give two divisor estimates, one for lifted frequencies and one for truncated factorization counts. Under Dirichlet GRH and the stated preprint inputs, every even \(N\ge 2\exp(40\,000\,000)\) is a sum of two primes and exactly four positive powers of two. For \(L=\lfloor\log_2N-\sqrt{\log_2N}\rfloor\), the weighted count divided by \(2NL^4\) exceeds \(0.0038\), and exceeds \(0.0060\) if \(3\nmid N\). The threshold has about 17.4 million decimal digits. The range below it is untreated.
+\end{abstract}
+
+\section{Statement and notation}
+Droll's preprint gives a positive lower bound for his signed count above an existential threshold. His proof is effective in principle under Dirichlet GRH, and he writes that numerical thresholds were not tracked. \cite[\S1, opening paragraph of \S2, and Theorems 1.1 and 2.1]{D}
+To make his theorem explicit we keep the signed parity design, the polytope and facet certificates, the polynomial majorant, the periodic singular-series certificate and the order sums.
+His clipped progressions, cyclic windows, Heath-Brown decomposition with its finite Fourier cutoff, Fej\'er rows and Schur estimate transfer the exceptional-set bound to the primes. His weights modulo three, class-sieve weights and parity pair counts control the remaining pair energy. We use the zero formula and kernel identity of Karalis and Cleveland to put the modulus-three calculation on sharp arcs and to obtain an explicit variance constant and class sieve. Bounded distortion gives a uniform numerical upper bound for the finite-length constant stated existentially in Droll's Proposition~4.3(i). A divisor average over lifted frequencies and a truncation of the factorization coefficients then give a numerical onset for the row estimate. \cite[Theorems 1.1, 2.1 and \S7.3]{D}\cite[Lemmas 5.3 and 5.10]{KC}
+
+For the statement we take the counting function and its normalization from Aquila. The separate proof in that paper remains nonexplicit. The larger lower bound below occurs when \(3\nmid N\), as dictated by Droll's class margins. \cite[\S1]{Aq}\cite[Lemma 7.3, proof]{D}
+
+\begin{theorem}\label{th:main}
+Assume Dirichlet GRH, namely that every zero in \(0<\Re s<1\) of every Dirichlet \(L\)-function, including \(\zeta\), has real part \(1/2\).
+Take as inputs Droll's four certificate statements in \S\ref{sec:inputs} (facets, polynomial majorant, periodic singular series and order sums), and the Karalis--Cleveland explicit formulas and bounds specified there. Let \(N\ge 2\exp(40\,000\,000)\) be an even integer. Write
+\begin{equation}\label{eq:count}
+ L=\left\lfloor\log_2 N-\sqrt{\log_2 N}\right\rfloor,\qquad
+ r_4(N)=\!\!\!\sum_{\substack{N=p_1+p_2+\sum_{i=1}^4 2^{\nu_i}\\
+ N^{3/4}<p_1,p_2\le N,\quad 1\le\nu_i\le L}}\!\!(\log p_1)(\log p_2).
+\end{equation}
+The primes are ordered, the four exponents are ordered, and repetitions are allowed. Then
+\[
+ \frac{r_4(N)}{2NL^4}>0.0038,\qquad
+ \frac{r_4(N)}{2NL^4}>0.0060\quad\text{if }3\nmid N.
+\]
+In particular every such \(N\) has a representation with four positive powers of two.
+\end{theorem}
+
+Under GRH, Pintz and Ruzsa prove their result for each fixed \(K\ge7\) above a constant \(N_0(K)\) which they describe as explicit. They give no numerical value. \cite[Theorem 1]{PR}
+Heath-Brown and Puchta obtained seven powers under GRH independently of Pintz and Ruzsa. \cite[Theorem 2]{HBP}
+Under GRH, Johnston and Trudgian obtain six powers and Li and Liu at most five for all sufficiently large even integers. \cite[Theorem 1]{JT}\cite[Theorem 1.2]{LL}
+Signed combinations of representation counts were used in this problem by Li and Liu \cite[\S2]{LL}.
+Karalis and Cleveland reach every even integer from \(4\) onwards under GRH with at most six powers. \cite[Theorem 1]{KC}
+We know of no earlier numerical threshold for four powers. Theorem~\ref{th:main} says nothing about even \(N<2\exp(40\,000\,000)\).
+Alp\"oge has announced a proof of Dirichlet GRH. \cite{Al}
+
+Throughout the proof assume the hypotheses of Theorem~\ref{th:main} and fix an even integer \(N\ge 2\exp(40\,000\,000)\).
+All logs without subscripts are natural. The circle \(\T=\mathbb R/\mathbb Z\) has probability measure, \(e(x)=\exp(2\pi ix)\), and \(\|\alpha\|\) is distance to the nearest integer. Use the fixed parameters
+\begin{equation}\label{eq:scales}
+ \begin{gathered}
+ X=N/2,\qquad w=\log X,\qquad t=\log N,\qquad V=1+t,\\
+ \ell=2\lfloor L/2\rfloor,\qquad P=\sqrt N/t^{80},\qquad Q=\sqrt N\,t^{60}.
+ \end{gathered}
+\end{equation}
+Put \(\M=\bigcup_{q\le P}\bigcup_{(a,q)=1}\{a/q+\beta:|\beta|\le1/(qQ)\}\) on \(\T\) and \(\mi=\T\setminus\M\). Fractions are reduced, one per residue including \(0/1\), and the arcs are disjoint since \(2P<Q\). We use the exact sharp Mangoldt polynomial \(S(\alpha)=\sum_{1\le n\le N}\Lambda(n)e(n\alpha)\).
+
+\input{inputs}
+\input{variance}
+\input{arcs}
+\input{arithmetic}
+\input{rows}
+\input{assembly}
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{Al} L. Alp\"oge, announcement concerning the Riemann hypothesis and the generalized Riemann hypothesis, November 2026. \href{https://alpo.ge/remark.pdf}{Author's announcement}.
+\bibitem{Aq} W. Aquila, \emph{Four powers of two in the Linnik--Goldbach problem under GRH}, preprint, \href{https://hexagonmath.org/2612.00021v1}{hexagon:2612.00021v1}.
+\bibitem{D} A. D. Droll, \emph{Every sufficiently large even integer is a sum of two primes and four powers of two}, preprint, 29 November 2026. \href{https://doi.org/10.5281/zenodo.24658988}{doi:10.5281/zenodo.24658988}.
+\bibitem{GF} A. D. Droll, Claude, Gemini and GPT,
+\href{https://doi.org/10.5281/zenodo.24657047}{\emph{goldbach-frontier}: Lean 4 proofs of bounds for the exceptional set in the binary Goldbach problem}, version 0.1.0, 2026, doi:10.5281/\allowbreak{}zenodo.24657047. Pinned revision \href{https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/tree/4e22ecafd8d92998c7f9fc4814cdd9794acfa7e5/lean/Goldbach}{\texttt{4e22ecaf}}.
+\bibitem{HB} D. R. Heath-Brown, \emph{Prime numbers in short intervals and a generalized Vaughan identity}, Canad. J. Math. \textbf{34} (1982), 1365--1377. \href{https://doi.org/10.4153/CJM-1982-095-9}{doi:10.4153/CJM-1982-095-9}.
+\bibitem{HBP} D. R. Heath-Brown and J.-C. Puchta, \emph{Integers represented as a sum of primes and powers of two}, Asian J. Math. \textbf{6} (2002), 535--566. \href{https://doi.org/10.4310/AJM.2002.v6.n3.a7}{doi:10.4310/AJM.2002.v6.n3.a7}.
+\bibitem{JT} D. R. Johnston and T. Trudgian, \emph{An update on the Linnik--Goldbach problem}, preprint. \href{https://arxiv.org/abs/2605.17825v2}{arXiv:2605.17825v2}.
+\bibitem{KC1} C. Karalis and R. Cleveland, \emph{Goldbach exceptions under GRH: an explicit bound}, preprint. \href{https://doi.org/10.5281/zenodo.24513946}{doi:10.5281/zenodo.24513946}.
+\bibitem{KC} C. Karalis and R. Cleveland, \emph{Every even integer greater than 2 is a sum of two primes and at most six powers of 2, under GRH}, preprint. \href{https://doi.org/10.5281/zenodo.24688959}{doi:10.5281/zenodo.24688959}.
+\bibitem{LL} H. Li and Z. Liu, \emph{6 powers of 2 in the Linnik--Goldbach problem}, preprint. \href{https://arxiv.org/abs/2610.15784v1}{arXiv:2610.15784v1}.
+\bibitem{PR} J. Pintz and I. Z. Ruzsa, \emph{On Linnik's approximation to Goldbach's problem, I}, Acta Arith. \textbf{109} (2003), 169--194. \href{https://doi.org/10.4064/aa109-2-6}{doi:10.4064/aa109-2-6}.
+\bibitem{RS} J. B. Rosser and L. Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J. Math. \textbf{6} (1962), 64--94. \href{https://doi.org/10.1215/ijm/1255631807}{doi:10.1215/ijm/1255631807}.
+\end{thebibliography}
+\end{document}

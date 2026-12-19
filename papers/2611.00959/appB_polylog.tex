@@ -1,0 +1,266 @@
+
+\providecommand{\QRH}{\mathrm{QRH}}
+\providecommand{\RE}{\mathrm{RE}}
+\providecommand{\Bpoly}{\mathfrak B_{\mathrm{poly}}}
+\providecommand{\cpoly}{c_{\mathrm{poly}}}
+\providecommand{\fN}{\mathfrak N}
+\providecommand{\TT}{\mathbb T}
+
+\section{Polylogarithmic bands: the evidence for \texorpdfstring{$\RE(\Bpoly,7/8)$}{RE(B\_poly,7/8)}}\label{app:poly}
+
+Theorem~C assumes Hypothesis $\RE(\Bpoly,7/8)$ of \S\ref{ssec:RE}. This appendix records the evidence for it, and where each
+entry of the band condition $c_1>\cpoly$ of Definition~\ref{def:bands} comes from. It is evidence, not a proof
+(Remark~\ref{rem:RE-use}(v)). Estimates of the form (RE1) and (RE2) are modelled on \cite[Propositions~4.2 and~5.3]{LWW}, at the shift
+$+2$ and with bands of primes of size $\exp(L^{a_i})$ (Remark~\ref{rem:RE-LWW}). Below we record each place where the size of the band primes enters these arguments, with the condition it imposes at
+$\Bpoly$. Steps marked ${}^\dagger$ occur only in the reflected setting; for them we state the bound and the condition it imposes,
+without proof. At two places the printed argument does not carry over: the rank split in the
+moment bound (\S\ref{app:poly-rank}) and the second good-state test (\S\ref{app:poly-test}). For these we give statements with complete
+proofs. The other places are bookkeeping and are listed in Table~\ref{tab:B-census} (\S\ref{app:poly-census}). That no other use of
+the band scale exists is a census, not a proof. The deduction of Theorem~C from $\RE(\Bpoly,7/8)$ (\S\ref{ssec:C-deduction}) does not
+use this appendix.
+
+\emph{Conventions.} Throughout this appendix $L=\log x$ (this is $L_x$ of \S\ref{ssec:RE}), a datum for $\Bpoly$ at $(A,C)$ is fixed
+(Definitions~\ref{def:chain} and~\ref{def:bands}), $S_i:=c_1+\dots+c_i$ for $0\le i\le K$ (so $S_0=0$, and $S_K$ is as in
+Remark~\ref{rem:bands}(iii)), $J=\lfloor L^{0.01}\rfloor$ and $R=\lceil L^{1/2}/2\rceil$ as in \cite[(4.10)]{LWW}. Equation numbers
+of the form (4.$n$) and (5.$n$) refer to version~1 of \cite{LWW}. Only the dyadic $Y$ with $\eta(a/Y)\ne0$ for some $a\in\mathcal A^N$ matter,
+since for the others both squares of Definition~\ref{def:squares} vanish. As $\eta(a/Y)\ne0$ forces $a/4<Y<a$, and
+$L^{S_K}<a\le L^{2S_K}$, these $Y$ satisfy
+\begin{equation}\label{eq:B-Yrange}
+S_K\log L-\log4<\log Y\le2S_K\log L,\qquad\text{that is,}\qquad L^{S_K}/4<Y<a\le L^{2S_K}.
+\end{equation}
+The upper bounds control size bookkeeping, and the lower bound is used in the $Y$-dependent estimates, including those that feed
+the edge bound (4.51).
+
+\subsection{The rank split}\label{app:poly-rank}
+
+\begin{lemma}[Rank split]\label{lem:B-split}
+Let $G$, $A_0$, $C^\sharp$, $b_\sharp=5+2G+2C^\sharp$ and $h_\sharp=C^\sharp+E_0+4$ be as in Definitions~\ref{def:chain}
+and~\ref{def:bands}, let $c_1$ be real and $C_{\mathrm{hi}},C_{\mathrm{lo}}\ge1$, and put $\Upsilon:=4C_{\mathrm{hi}}(13K)^2$ and
+$\Theta:=\max\{\log(2\Upsilon),\,2\log C_{\mathrm{lo}}\}$. Let $L>1$, $\ell:=\log L$, let $R\ge1$ be an integer with $2R\ge L^{1/2}$, and let
+$1\le Q\le13KL^{5/2}$ and $0\le\Delta\le4L^{-c_1}$. Let $\mathcal S$ be a finite set with maps $r\colon\mathcal S\to\mathbb Z_{\ge0}$
+and $w,I\colon\mathcal S\to[0,\infty)$ such that
+\begin{itemize}
+\item[(S1)] $\sum_{r(s)=k}w(s)\le Q^{2k}$ for every integer $k\ge0$;
+\item[(S2)] $I(s)\le L^{C^\sharp(2R+1)}(C_{\mathrm{hi}}\Delta)^{r(s)}$ for every $s$;
+\item[(S3)] $I(s)\le2C_{\mathrm{lo}}^{2R+1}L^{-G(2R-2r(s))+2C^\sharp r(s)}$ for every $s$ with $r(s)<R$,
+\end{itemize}
+and put $\Sigma:=\sum_sw(s)I(s)$. Let $0<\gamma<1/2$, put $\varpi_{\mathrm{hi}}:=\gamma(c_1-5)-h_\sharp$ and
+$\varpi_{\mathrm{lo}}:=1-\gamma b_\sharp$, assume that both are positive, and put $\varpi:=\min\{\varpi_{\mathrm{hi}},\varpi_{\mathrm{lo}}\}$
+and $r_0:=\lceil2\gamma R\rceil$. If $L\ge\max\{\exp(6\Theta/\varpi),\,(6C^\sharp/\varpi_{\mathrm{hi}})^2\}$, then
+\begin{itemize}
+\item[(i)] $\Sigma_{\mathrm{hi}}:=\sum_{r(s)\ge r_0}w(s)I(s)\le L^{-2R(E_0+4+\varpi_{\mathrm{hi}}/2)}$;
+\item[(ii)] $\Sigma_{\mathrm{lo}}:=\sum_{r(s)<r_0}w(s)I(s)\le L^{-2R(E_0+4+\varpi_{\mathrm{lo}}/2)}$;
+\item[(iii)] $\Sigma\le2L^{-2R(E_0+4+\varpi/2)}\le L^{-2R(E_0+4)}$.
+\end{itemize}
+\end{lemma}
+
+The proof uses of the datum only $b_\sharp=5+2G+2C^\sharp$, $h_\sharp=C^\sharp+E_0+4$, $C^\sharp\ge6$, $E_0>0$ and $K\ge1$; in
+particular $b_\sharp\ge27$, $h_\sharp>10$ and $\log(2\Upsilon)\ge\log1352>7$.
+
+\begin{proof}
+\emph{Step 0.} Since $\varpi_{\mathrm{lo}}<1$, we have $\varpi<1$, so $\ell\ge6\Theta/\varpi>42$ and $L>2$. Next,
+$L^{1/2}=e^{\ell/2}\ge e^{3\Theta/\varpi}\ge e^{21/\varpi}\ge12/\varpi$, so $2R\ge12/\varpi$ and $2R\ell\ge12/\varpi$. From
+$\varpi_{\mathrm{hi}}>0$ and $\gamma<1/2$ we get $c_1-5>h_\sharp/\gamma>2h_\sharp>20$. Finally $2\gamma R\le r_0<2\gamma R+1$, so
+$r_0\ge1$.
+
+\emph{Step 1 (high rank).} For $r(s)\ge r_0$, (S2) gives $w(s)I(s)\le w(s)L^{C^\sharp(2R+1)}(C_{\mathrm{hi}}\Delta)^{r(s)}$. Grouping by rank and
+using (S1), $\Sigma_{\mathrm{hi}}\le L^{C^\sharp(2R+1)}\sum_{k\ge r_0}y^k$ with $y:=C_{\mathrm{hi}}Q^2\Delta$. The ranges of $Q$ and $\Delta$ give
+$y\le y_0:=\Upsilon L^{5-c_1}$, and $(c_1-5)\ell>20\ell>\Theta\ge\log(2\Upsilon)$ gives $y_0<1/2$. Hence
+$\sum_{k\ge r_0}y^k\le y_0^{r_0}/(1-y_0)\le2y_0^{r_0}\le2y_0^{2\gamma R}$, and
+\begin{align*}
+\log\Sigma_{\mathrm{hi}}&\le\log2+C^\sharp(2R+1)\ell+2\gamma R\log\Upsilon-2\gamma R(c_1-5)\ell\\
+&=-2R(E_0+4+\varpi_{\mathrm{hi}})\ell+\bigl[\log2+C^\sharp\ell+2\gamma R\log\Upsilon\bigr],
+\end{align*}
+because $C^\sharp-\gamma(c_1-5)=C^\sharp-h_\sharp-\varpi_{\mathrm{hi}}=-(E_0+4)-\varpi_{\mathrm{hi}}$. Each bracketed term is at most
+$2R\ell\varpi_{\mathrm{hi}}/6$: the third because $\gamma<1$ and $0<\log\Upsilon<\Theta\le\varpi\ell/6\le\varpi_{\mathrm{hi}}\ell/6$; the
+second because $2R\ge L^{1/2}\ge6C^\sharp/\varpi_{\mathrm{hi}}$; the first because $\log2<2\le2R\ell\varpi_{\mathrm{hi}}/6$, as
+$2R\ell\ge12/\varpi$. This gives (i).
+
+\emph{Step 2 (low rank).} If $r(s)<r_0$, then $r(s)\le r_0-1<2\gamma R<R$, so (S3) applies, and with (S1)
+\[
+\Sigma_{\mathrm{lo}}\le\sum_{k=0}^{r_0-1}Q^{2k}\,2C_{\mathrm{lo}}^{2R+1}L^{-G(2R-2k)+2C^\sharp k}=2C_{\mathrm{lo}}^{2R+1}L^{-2GR}\sum_{k=0}^{r_0-1}W^k,
+\qquad W:=Q^2L^{2G+2C^\sharp}.
+\]
+Since $Q\ge1$ and $L>2$, $W\ge L^{10}\ge2$, so $\sum_{k<r_0}W^k<W^{r_0}/(W-1)\le2W^{r_0-1}$. Also $W\le(13K)^2L^{b_\sharp}$ and
+$0\le r_0-1<2\gamma R$, so $W^{r_0-1}\le((13K)^2L^{b_\sharp})^{2\gamma R}$. As $G-\gamma b_\sharp=G-1+\varpi_{\mathrm{lo}}=E_0+4+\varpi_{\mathrm{lo}}$,
+\[
+\log\Sigma_{\mathrm{lo}}\le-2R(E_0+4+\varpi_{\mathrm{lo}})\ell+\bigl[\log4+(2R+1)\log C_{\mathrm{lo}}+4\gamma R\log(13K)\bigr].
+\]
+Each bracketed term is at most $2R\ell\varpi_{\mathrm{lo}}/6$: $(2R+1)\log C_{\mathrm{lo}}\le4R\log C_{\mathrm{lo}}\le2R\Theta$ and $4\gamma R\log(13K)<2R\log((13K)^2)\le2R\Theta$,
+with $\Theta\le\varpi\ell/6\le\varpi_{\mathrm{lo}}\ell/6$; and $\log4<2\le2R\ell\varpi_{\mathrm{lo}}/6$. This gives (ii).
+
+\emph{Step 3.} $\Sigma=\Sigma_{\mathrm{hi}}+\Sigma_{\mathrm{lo}}\le2L^{-2R(E_0+4+\varpi/2)}$, and $2L^{-R\varpi}\le1$ because
+$R\varpi\ell\ge6>\log2$.
+\end{proof}
+
+\begin{corollary}\label{cor:B-split}
+Let $c_1>5+h_\sharp b_\sharp$ and $\gamma_*:=(h_\sharp+1)/(c_1-5+b_\sharp)$. Then $0<\gamma_*<1/b_\sharp<1/2$, and
+$\varpi_{\mathrm{hi}}=\varpi_{\mathrm{lo}}=\varpi_*:=(c_1-5-h_\sharp b_\sharp)/(c_1-5+b_\sharp)\in(0,1)$ at $\gamma=\gamma_*$. Hence, under the
+other hypotheses of Lemma~\ref{lem:B-split}, $\Sigma\le2L^{-2R(E_0+4+\varpi_*/2)}\le L^{-2R(E_0+4)}$ for every
+$L\ge L_1:=\max\{\exp(6\Theta/\varpi_*),\,(6C^\sharp/\varpi_*)^2\}$ and every integer $R$ with $2R\ge L^{1/2}$.
+\end{corollary}
+
+\begin{proof}
+$\gamma_*(c_1-5)-h_\sharp=[(h_\sharp+1)(c_1-5)-h_\sharp(c_1-5+b_\sharp)]/(c_1-5+b_\sharp)=(c_1-5-h_\sharp b_\sharp)/(c_1-5+b_\sharp)$, and
+$1-\gamma_*b_\sharp=[c_1-5+b_\sharp-(h_\sharp+1)b_\sharp]/(c_1-5+b_\sharp)$ is the same number. It is positive by hypothesis, which
+is the inequality $\gamma_*<1/b_\sharp$, and it is less than $1$ because $-h_\sharp b_\sharp<b_\sharp$. Apply
+Lemma~\ref{lem:B-split}.
+\end{proof}
+
+\begin{proposition}\label{prop:B-limit}
+If $c_1\le5+h_\sharp b_\sharp$, then for every real $L\ge16b_\sharp^8$ and every integer $R$ with $2R\ge L^{1/2}$ there are $Q$,
+$\Delta$ in the ranges of Lemma~\ref{lem:B-split} and data $(\mathcal S,r,w,I)$ satisfying \textup{(S1)--(S3)} with
+$\Sigma>2L^{-2R(E_0+4)}$.
+\end{proposition}
+
+\begin{proof}
+Take $Q:=\lfloor13KL^{5/2}\rfloor$, $\Delta:=4L^{-c_1}$, $k_\flat:=\lfloor2R/b_\sharp\rfloor$, and one element $s$ with $r(s)=k_\flat$,
+$w(s)=Q^{2k_\flat}$ and $I(s):=\min\{L^{C^\sharp(2R+1)}(C_{\mathrm{hi}}\Delta)^{k_\flat},\ 2C_{\mathrm{lo}}^{2R+1}L^{-G(2R-2k_\flat)+2C^\sharp k_\flat}\}$. Since
+$b_\sharp>2$, $k_\flat<R$, so (S3) applies and holds; (S1) and (S2) hold by construction. As $KL^{5/2}\ge1$, $Q\ge12KL^{5/2}$ and
+$Q^2\ge144K^2L^5$. Now $\Sigma=\min\{T_1,T_2\}$ with $T_1:=L^{C^\sharp(2R+1)}(4C_{\mathrm{hi}}Q^2L^{-c_1})^{k_\flat}$ and
+$T_2:=2C_{\mathrm{lo}}^{2R+1}L^{-2GR}(Q^2L^{2G+2C^\sharp})^{k_\flat}$.
+
+$T_1\ge L^{C^\sharp(2R+1)}L^{(5-c_1)k_\flat}$. If $c_1\le5$ the last factor is at least $1$; otherwise $0<c_1-5\le h_\sharp b_\sharp$ and
+$k_\flat\le2R/b_\sharp$ give $(c_1-5)k_\flat\le2h_\sharp R$. Either way $T_1\ge L^{C^\sharp(2R+1)-2h_\sharp R}=L^{C^\sharp}L^{-2R(E_0+4)}>2L^{-2R(E_0+4)}$,
+since $C^\sharp\ge6$ and $L>2$.
+
+$T_2\ge2\cdot144^{k_\flat}L^{-2GR+b_\sharp k_\flat}$, and $k_\flat>2R/b_\sharp-1$ gives $b_\sharp k_\flat>2R-b_\sharp$, so
+$T_2>2L^{-2R(E_0+4)}\cdot144^{k_\flat}L^{-b_\sharp}$. Put $u:=L^{1/4}\ge2b_\sharp^2$. Then $k_\flat>u^2/b_\sharp-1\ge u^2/(2b_\sharp)$, so
+$k_\flat\log144>2.48\,u^2/b_\sharp$; and $u^2\ge2b_\sharp^2u\ge2e\,b_\sharp^2\log u$, so $2.48\,u^2/b_\sharp\ge13b_\sharp\log u>b_\sharp\log L$.
+Hence $144^{k_\flat}>L^{b_\sharp}$ and $T_2>2L^{-2R(E_0+4)}$.
+\end{proof}
+
+Proposition~\ref{prop:B-limit} is a limit of the bounds (S1)--(S3), obtained by saturating (S1) at one rank and taking $I$ to be the
+smaller of the two caps. It is not a lower bound for the sums to which the lemma is applied, and it says nothing about the operator
+method itself.
+
+\begin{remark}[Where the lemma enters]\label{rem:B-apply}
+In the proof of \cite[Proposition~4.5]{LWW} the distinct-prime matrix element is expanded by (4.55) into a sum over collections
+$\mathcal C_0$ of disjoint index sets $C\subseteq\mathcal B$ with $|C|\ge2$, with weight $w(\mathcal C_0)=\prod_C(|C|-1)!$, rank
+$r(\mathcal C_0)=\sum_C(|C|-1)$ and $I(\mathcal C_0)=|\mathcal I(\mathcal C_0)|$; this sum must be $\ll L^{-2R(E_0+4)}$. (4.56) is (S1)
+with $Q=|\mathcal B|$, and by (4.54) and (4.10), $|\mathcal B|\le K(J+1)+2KR+K(2R+1)\lceil L^2\rceil\le13KL^{5/2}$ for $L\ge1$. The
+display after (4.58) is (S2), and the display before (4.62) is (S3), using $\|b\|^2\le2$. Here $C^\sharp=2K+3A_0+4$ is taken for the exponent $C_*$ of (4.41), together with the fixed enlargement made before the first of
+these displays; this is admissible since $\lceil L^2\rceil^K(1+L^{3A_0})\le L^{2K+3A_0+1}$ for large $L$; the enlargement absorbs the bounds for the two occurrences of $b$ and for the $G_j$, which are $O_{K,\rho}(1)$ by (4.41) and $\|b\|^2\le2$, and so costs at most a factor $L^3$ per factor $L^{C^\sharp}$ for large $L$. And $C_{\mathrm{hi}}$,
+$C_{\mathrm{lo}}$ denote the constants written $C_{K,\rho}$ there, which are fixed before the band exponents. By (4.35),
+$b'_p\ge1-(2R+1)/(p+1)$, so $\nu_i(p)\le4/p$ when $p+1\ge2(2R+1)$ and $V_i\ge1/2$; at $\Bpoly$, $\Delta\le4L^{-c_1}$ for large $L$.
+
+\cite{LWW} split at the $r_0$ of (4.59), with $r_0/(2R)\to0$, using $C_{K,\rho}|\mathcal B|^2\Delta\le e^{-L^{0.1}/2}$, which rests on
+$p_{\min}\ge e^{L^{0.1}}$. At $\Bpoly$, $C_{\mathrm{hi}}|\mathcal B|^2\Delta\le\Upsilon L^{5-c_1}$ is only a fixed power of $L$: the high-rank sum is
+small only for $r_0\gtrsim2Rh_\sharp/(c_1-5)$, the low-rank sum only for $r_0\lesssim2R/b_\sharp$, and the two ranges meet exactly when
+$c_1>5+h_\sharp b_\sharp$; Proposition~\ref{prop:B-limit} shows that (S1)--(S3) give nothing at or below that threshold.
+Corollary~\ref{cor:B-split} with $r_0=\lceil2\gamma_*R\rceil$ replaces (4.59)--(4.62). It uses (S3) for $r<r_0$, where
+$r_0<2R/b_\sharp+1$, and not only for $r=o(R)$; the
+derivation of the display before (4.62) uses that at most $2r$ of the operators $E_j$ are modified and that the others satisfy
+(4.51), and we use it in this range (${}^\dagger$). The bounds $\Delta\le4L^{-c_1}$, $\|b\|^2\le2$, (4.41) and (4.51) at $\Bpoly$ are
+rows of Table~\ref{tab:B-census}. The order of choices is $E_0,G,A_0,K,C^\sharp,C_{\mathrm{hi}},C_{\mathrm{lo}}$; then $c_1>5+h_\sharp b_\sharp$; then $\gamma_*$
+and $L_1$, which depend only on these; then $L\to\infty$.
+\end{remark}
+
+\subsection{The second good-state test}\label{app:poly-test}
+
+In \cite[\S4.2]{LWW} the second good-state test fixes a nonempty $I\subseteq\{1,\dots,K\}$ and $i_*=\max I$; $D$ runs over the
+products omitting one entry from each list, $Z$ over the products $\prod_{i\in I\smallsetminus\{i_*\}}q_i$ with $q_i\in\mathcal P_i$, and
+each $T_f=\prod_{i\notin I}p_i$, $p_i\in\mathcal P_i$, has weight $\prod_{i\notin I}(p_iV_i)^{-1}$. Except for choices of $T_f$ of total
+weight at most $\exp(-L^{a_{i_*}}/4)$, every pair with $DZ\ne D'Z'$ must satisfy (4.15), $\|(DZ-D'Z')T_fr_P\|\ge100\exp(-L^{a_{i_*}})$;
+the measure estimate after (4.15) uses $\#\{DZ\}=\exp(o(L^{a_{i_*}}))$. At $\Bpoly$ both the number of products $DZ$ and the band
+primes are powers of $L$, and we use the same products and weights (bands punctured at $N$) with the thresholds
+\begin{equation}\label{eq:B-test}
+\|(DZ-D'Z')T_fr_P\|\ge100L^{-c_{i_*}},\qquad\text{exceptional weight at most }L^{-\tau},\qquad\tau:=2K+2G+\varepsilon_\sharp/2.
+\end{equation}
+
+\begin{lemma}\label{lem:B-test}
+Let $A'':=A+2+4C+3A_0$, so that $\varkappa=2.02K+2G+A''+\varepsilon_\sharp$, and let the bands be
+$\mathcal P_i=\{p:L^{c_i}<p\le L^{2c_i}\}$, punctured at $N$ or not, with exponents satisfying $c_i\ge4S_{i-1}+\varkappa$ for
+$1\le i\le K$. For each nonempty $I$ and each fixed choice of the lists, the set of $r\in\TT$ at which
+the test \eqref{eq:B-test} fails for $I$, with $r$ in place of $r_P$, has measure at most $200\cdot4^KL^{-A''-\varepsilon_\sharp/2}$
+for $L\ge1$.
+\end{lemma}
+
+\begin{proof}
+There are at most $(J+1)^K\le2^KL^{0.01K}$ products $D$, and $\#\mathcal P_i\le L^{2c_i}$, so the number of products $DZ$ is at most
+$N_I:=2^KL^{0.01K+2S_{i_*-1}}$. For a nonzero integer $m$, $\{r\in\TT:\|mr\|<100L^{-c_{i_*}}\}$ has measure at most $200L^{-c_{i_*}}$,
+and $m=(DZ-D'Z')T_f$ is nonzero for every pair with $DZ\ne D'Z'$. Let $F(r)$ be the total weight of the $T_f$ for which some pair
+fails at $r$. The weights sum to $1$, so $\int_\TT F\le200N_I^2L^{-c_{i_*}}$, and by Markov's inequality
+$\{F>L^{-\tau}\}$ has measure at most $200N_I^2L^{\tau-c_{i_*}}\le200\cdot4^KL^{0.02K+4S_{i_*-1}+\tau-c_{i_*}}$. The exponent is at most
+$-A''-\varepsilon_\sharp/2$ when $c_{i_*}\ge4S_{i_*-1}+\varkappa$.
+\end{proof}
+
+The test enters three estimates. In the bad-angle bound (4.70), applied at precision $A+2$ as in \cite[\S4.7]{LWW}, the measure is
+multiplied by $d_0YM\fN L^{4C+3A_0}$; this is why $A''$ appears. In the dirty raw edges (4.47)--(4.48), the exceptional term
+$\lceil L^2\rceil^Ke^{-cL^{0.1}}$ becomes $\lceil L^2\rceil^K\,O(L^{-\tau})$, whose square root is $\ll_KL^{K-\tau/2}=L^{-G-\varepsilon_\sharp/4}$,
+while the other term $L^{1-0.005K}$ is below $L^{-G-2}$ since $K>200(G+3)$. In the separation step after (4.47), the admissible
+interval has diameter at most $32/p_*\le32L^{-c_{i_*}}$ for $p_*\in\mathcal P_{i_*}$, which is less than the separation
+$100L^{-c_{i_*}}$, so it contains at most one product $DZ$, as in \cite{LWW}. Like the printed test, \eqref{eq:B-test} depends only on
+the lists and on $r_P$ and is invariant under list permutations, so the operator identities that use these properties are unchanged.
+For $\Bpoly$ the hierarchy holds because $c_i=5^{i-1}c_1=4S_{i-1}+c_1$ and $c_1>\cpoly\ge\varkappa$. It is sufficient for the union
+bound above; we do not know whether it is necessary for the test. Adjacent bands, and ratios $c_{i+1}/c_i\le4$, do not satisfy it,
+and the argument above says nothing about them.
+
+\subsection{The census}\label{app:poly-census}
+
+Table~\ref{tab:B-census} lists the places where the size of the band primes enters the arguments behind (RE1) and (RE2), with the condition each imposes at $\Bpoly$ at precision $A$ and coefficient exponent $C$. Rows 1--20
+follow \cite[\S\S4.2--4.7]{LWW} at the bands of $\Bpoly$. Rows 21--24 concern the
+reflected major arcs under $\QRH(\theta)$, modelled on \cite[\S5]{LWW}. There one band $\mathcal P_e$ is extracted from the marks as in
+(5.15), and the set $\mathcal E$ of characters and unit intervals on which the extracted Dirichlet polynomial exceeds $L^{-A_{\mathrm s}}$
+is counted as in \cite[Lemma~5.2]{LWW}; the exponent must satisfy $2A_{\mathrm s}\ge A+20A_0+2C+14$, and the off-diagonal terms of the
+following mean-value step save $\fN^{-(1-\theta)/2}$ (${}^\dagger$). ``None'' means that the band scale enters only through sizes that
+are smaller at $\Bpoly$ than at the bands of \cite{LWW}. Steps marked ${}^\dagger$ occur only in the reflected setting. The list is a
+census, not a proof: a use not phrased through the band scale can be missed.
+
+\begin{table}[ht]
+\footnotesize
+\caption{Uses of the band scale in the arguments behind $\RE(\Bpoly,7/8)$. Equation and section numbers are those of version~1 of \cite{LWW};
+${}^\dagger$: only in the reflected setting. $p_{\min}>L^{c_1}$ is the least band prime, $Y$ is as in \eqref{eq:B-Yrange}, and $C_1$,
+$C_3$, $C_4$ are $C_1^{\mathrm{LWW}}$, $C_3^{\mathrm{LWW}}$, $C_4^{\mathrm{LWW}}$ of Definition~\ref{def:bands}.}\label{tab:B-census}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}r@{\ \ }p{3.9cm}p{6.8cm}p{4.3cm}@{}}
+\toprule
+& Step & At $\Bpoly$ & Condition\\
+\midrule
+1 & (4.10)--(4.13): marks, $Y$ & $\log(d_0Y)\le2(J+1)S_K\log L=o(L)$ & none\\
+2 & (4.35)--(4.36); $\|b\|^2$ & $\Delta\le4L^{-c_1}$; $s_i=1+O_K(RL^{-c_1})$, so $\|b\|^2\le2$ & $c_1>0.51$\\
+3 & puncturing (G1)${}^\dagger$ & $\sum_{p\mid N,\,p\in\mathcal P_i}1/p\le\omega(N)L^{-c_1}\le2L^{1-c_1}$ & $c_1>2$\\
+4 & \S4.3: root averaging & path mass $\ll L^{0.51+o(1)}$; $\log S\ll c_KL^{0.76}\log L$ & none\\
+5 & (4.46): clean edges & $Y>L^{2A_0}$; $L^{0.2-A_0}$ becomes $(2S_K\log L+O(1))L^{-A_0}$; $Y^{-0.1}\log Y\le L^{-G-1}$ & $S_K\ge10G+11$\\
+6 & collisions, before (4.46) & $(1+L^{3A_0})\Delta\ll L^{3A_0-c_1}\le L^{-G-1}$ & $c_1\ge G+3A_0+2$\\
+7 & (4.47)--(4.48): dirty raw & separation by the second test (\S\ref{app:poly-test}) & $c_i\ge4S_{i-1}+\varkappa$\\
+8 & (4.50): dirty comparison &$L^{C_\dagger}\ll L^{2K+3A_0}$${}^\dagger$; $p_{\min}^{-1}+Y^{-0.1}\le2.2L^{-\min(c_1,0.1S_K)}$ & $\min(c_1,0.1S_K)\ge4K+6A_0+2G+2$\\
+9 & (4.51): edge bound & rows 5--8; $L^{1-0.005K}<L^{-G-2}$ & none beyond $K>200(G+3)$\\
+10 & (4.53): memory & $\log p\le2c_K\log L$ in the path mass & none\\
+11 & (4.54)--(4.62): rank sum & the rank split (\S\ref{app:poly-rank}) & $c_1>5+h_\sharp b_\sharp$\\
+12 & \S4.6: pairings & $|t|\ll Y=o(Z)$; $(d_0Y)^{1/(2R)}=1+o(1)$ & none\\
+13 & (4.16), (4.70): test (i) & $2(J+1)^KY^{-1/2}\le2^{K+2}L^{0.01K-S_K/2}$, at precision $A+2$ & $S_K\ge0.02K+2(A+4C+3A_0+2)$\\
+14 & (4.70): test (ii) & Lemma~\ref{lem:B-test} & as row 7\\
+15 & \S4.7: sum over $d_0$ & $O(S_KL^{0.01}\log L)$ intervals, not $O_K(L)$ & none\\
+16 & (4.73)--(4.76): pads & $1-w\ll L^{0.02-c_1}$, times $XYL^{C_3}$ and $XYL^{C_4+3A_0}$ & $c_1\ge A+\max(C_3,C_4+3A_0)+1$\\
+17 & Lemma~4.1, (4.7); $(a,b)>1$ & $\ll Y^2L^{-c_1}$ pairs share a prime; each $\ll(X/Y)L^{C_1}$, resp.\ $XL^{C_4+3A_0}/Y$ & $c_1\ge A+\max(C_1,C_4+3A_0)+1$\\
+18 & (4.6) at $\ell\asymp Y$ & needs $Y\ll X^{1/4}L$; here $Y\le L^{2S_K}$ & none\\
+19 & disjoint bands; lists & $J+2$ primes per band; unique factorisation & $c_{i+1}>2c_i$\\
+20 & band primes in $(2,Z)$ & $2<L^{c_1}<p\le L^{2c_K}<\exp(L^{0.24})$ & none\\
+\midrule
+21 & units mod $k\le L^{A_0}$${}^\dagger$ & band primes exceed $2L^{A_0}$ & $c_1>A_0+1$\\
+22 & disjoint major arcs${}^\dagger$ & $Y>4L^{3A_0}$ & $S_K>3A_0+1$\\
+23 & (5.15): extraction${}^\dagger$ & $O(c_e\log L)$ dyadic blocks of $\mathcal P_e$ & none\\
+24 & Lemma~5.2: large values${}^\dagger$ & $\#\mathcal E\le x^{(1+2A_{\mathrm s})/c_e+o(1)}$ against $\fN^{-(1-\theta)/2}$, $\fN\ge x^{1/5}/2$ & $c_e>10(1+2A_{\mathrm s})/(1-\theta)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{remark}[The entries of $\cpoly$]\label{rem:B-entries}
+Each entry of $\cpoly$ comes from one row: $5+h_\sharp b_\sharp$ from row~11 (Corollary~\ref{cor:B-split}); $\varkappa$ from rows 7
+and 14 (Lemma~\ref{lem:B-test}); $4K+6A_0+2G+2$ from row~8; $G+3A_0+2$ from row~6, which also gives row~21; $\Gamma^{\mathrm{LWW}}$ from
+rows 16--17; and $80(A+20A_0+2C+15)=80(1+2A_{\mathrm s})$ from row~24 at $\theta=7/8$, with the least admissible $A_{\mathrm s}$ and
+$e=1$. The other conditions are implied. The conditions on $S_K$ in rows 5, 8, 13 and~22 are $S_K\ge10G+11$,
+$S_K\ge20(2K+3A_0+G+1)$, $S_K\ge0.02K+2(A+4C+3A_0+2)$ and $S_K>3A_0+1$. Since $G<K/200$, $A_0\le G+5$ and $A+4C<G-7$
+(Definition~\ref{def:chain}), and $K>2000$, each right-hand side is less than $41K<48K^2<6h_\sharp b_\sharp<6c_1\le S_K$; here
+$h_\sharp b_\sharp>2(C^\sharp)^2>8K^2$ and $S_K=c_1(5^K-1)/4\ge6c_1$. Rows 2, 3 and~19 hold because $c_1>8K^2$ and $c_{i+1}=5c_i$. The entry
+$5+h_\sharp b_\sharp$ need not be the largest, since $\varkappa$ grows with $\varepsilon_\sharp$ and $C_1^{\mathrm{LWW}}$,
+$C_3^{\mathrm{LWW}}$, $C_4^{\mathrm{LWW}}$ have no printed values, so the full maximum is used. Lower bounds for $2S_K=c_1(5^K-1)/2$, the
+exponent in the size of the marks, use only $c_1>5+h_\sharp b_\sharp>8K^2$ and the lower bound for $K$.
+Row~24 is the only row whose condition involves $\theta$. With $\theta=1/2$ in that condition, which $\QRH(1/2)$ would allow (it would
+follow from the result announced in \cite{Alpoge}; \S\ref{ssec:qrh}), the entry would be $20(1+2A_{\mathrm s})$ in place of
+$80(1+2A_{\mathrm s})$; the lower bounds for $2S_K$ do not use this entry and would not change.
+\end{remark}
+
+

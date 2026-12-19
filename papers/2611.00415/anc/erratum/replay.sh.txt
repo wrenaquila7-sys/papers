@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Run from the correction directory under the v1 anc/ tree.
+set -euo pipefail
+pkg=$(cd -- "$(dirname -- "$0")" && pwd -P)
+anc=$(dirname -- "$pkg")
+out=$(mktemp -d "$pkg/replay-XXXXXXXX")
+printf 'Correction run in %s\n' "$out"
+cd "$out"
+mkdir -p source/t2/anc work results tmp
+export TMPDIR="$out/tmp"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 BLIS_NUM_THREADS=1
+export PYTHONDONTWRITEBYTECODE=1
+py=$(command -v "${T2_AUDIT_PYTHON:-python3}")
+ulimit -v 2700000
+for name in audit author second third expected; do cp -R "$anc/$name" source/t2/anc/; done
+cp -R source/t2/anc work/
+cp "$pkg"/src/*.py work/
+mkdir -p work/anc/audit/t2v6/resume1
+run() {
+    local dir=$1 label=$2
+    shift 2
+    (cd "$out/$dir" && nice -n 10 "$py" -B "$@") > "$out/results/$label.txt"
+    printf '  %s\n' "$label"
+}
+run . prepare_a work/prepare_a.py
+run . prepare_b work/prepare_b.py
+run . cn_upper work/check_cn.py
+run . constants_verified work/sieve_constants.py results/cn_upper.json
+run . c33_lower work/c33_lower.py
+run . dimension work/dimension.py
+run . corollary4 work/corollary4.py
+run work/anc/third/js_cert twin tp_bound.py
+# The version 1 certificate of (I4'), unchanged: cert_S3P_K18.py reads its js_cert.json (and tp_bound.out).
+run work/anc/third/js_cert js_cert_v1 js_cert.py
+run work/anc/third/t2_check A_S4_log cert_S3P_K18.py
+run work/anc/second A_S4_rat cert_S4.py 400 0.01 17 18
+run work/anc/audit/t2v6 A_S4_arb audit_s4.py
+run work/anc/second middle_A_low cert_C3.py 1800 4e18 0.2 18
+run work/anc/second middle_A_bridge cert_C4.py 2736.86 1800 0.02 0.02 18
+run work/anc/second middle_B_low cert_C3.py 350 4e18 0.2 14
+run work/anc/audit/t2v6 middle_A_arb audit_c4.py
+run work/anc/author middle_author cert_C3s_v7.py
+run work/anc/third/t2_check GRH_grid cert_grh_sieve.py
+run work/anc/audit/t2v6 GRH_arb audit_grh9.py
+for profile in budget actual; do
+    for piece in low top bridge; do
+        case "$piece" in
+            low) args=(cert_qrhB3.py 14 350 51046 1.01 0.05 200) ;;
+            top) args=(cert_qrhB3p.py 14 51046 159011874857757 1.05 0.05 200) ;;
+            bridge) args=(cert_qrhB3p.py 14 159011874857757 162224127810051 1.05 0.05 200) ;;
+        esac
+        run "work/B_$profile/second" "B_${profile}_$piece" "${args[@]}"
+    done
+    run . "B_${profile}_frozen" "work/B_$profile/audit_v6.py"
+done
+run . verification work/check_runs.py
+cat results/verification.txt

@@ -1,0 +1,2220 @@
+\documentclass[11pt,letterpaper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{\pdfmdfivesum file{\jobname.tex}}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.45in,textheight=8.85in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyvrb}
+\makeatletter
+\begingroup\catcode`\'=\active
+\g@addto@macro\@noligs{\let'\textquotesingle}
+\endgroup
+\makeatother
+\usepackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Chen's theorem with a prime below N to the power 0.915},
+  pdfauthor={Wren Aquila},pdfsubject={Prime and almost-prime representations of even integers}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\eqlink}[1]{\eqref{eq:#1}}
+\newcommand{\seclink}[1]{Section~\ref{sec:#1}}
+\newcommand{\appcert}{Appendix~\ref{app:cert}}
+\newcommand{\pcite}[2]{\href{#1}{#2}}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\title{Chen's theorem with a prime below \texorpdfstring{\(N^{0.915}\)}{N to the power 0.915}}
+\author{Wren Aquila}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every sufficiently large even integer \(N\) has
+\(\gg N^{0.915}/(\log N)^2\) representations as a prime below \(N^{0.915}\)
+plus a squarefree integer with at most two prime factors, each at least
+\(N^{0.093}\). The count is uniform in subintervals and prescribed residue
+classes. For primes of size \(Y\) we estimate a signed sieve remainder at
+level \(Y^{0.513}\). Switching to the reflected interval gives a second
+remainder over prime products. For triples its level depends on the size
+of the largest prime factor. A separate argument at the classical prime
+level gives the same type of representation with \(p<N^{15/16}\). It uses
+only direct completion on the switched products. The thresholds may be
+Siegel-ineffective.
+\end{abstract}
+
+\pdfbookmark[1]{Introduction}{intro}
+\section*{Introduction}
+Chen proved that every sufficiently large even integer is the sum of a prime
+and an integer with at most two prime factors \cite{chen}. For a representation
+\(N=p+P_2\), one can also restrict the size of the prime summand. Cai
+obtained \(p\le N^{0.95}\) in 2002 \cite{cai02}. Yingjie Li and Yingchun
+Cai reduced the exponent to \(0.945\) \cite[Theorem~1.1]{licai}, and Cai
+reached \(0.941\) in 2015 \cite{cai15}. Runbo Li obtained \(0.9409\)
+in a 2024 manuscript \cite[Theorem~1.4]{li24}. At this endpoint,
+Theorem~1.2 of arXiv:2309.03218v7 gives a squarefree complementary
+summand on taking coefficients \(1,1\). Theorem~1.6 gives the corresponding
+result in a prescribed residue class for polylogarithmic moduli \cite{li25}.
+A December 2026 preprint by Rivis proposes a proof of the exponent
+\(0.93935\) and presents it for specialist verification \cite{rivis}.
+
+\begin{theorem}\label{thm:small}
+Every sufficiently large even integer \(N\) has
+\(\gg N^{0.915}/(\log N)^2\) representations
+\[
+ N=p+P_2,\qquad p<N^{0.915},
+\]
+where \(p\) is prime and \(P_2\) is squarefree with at most two prime
+factors, each at least \(N^{0.093}\). The threshold may be ineffective.
+\end{theorem}
+
+Theorem~\ref{thm:small} lowers the exponent by \(0.026\) from Cai's
+journal bound and by \(0.0259\) from Li's preprint. In the
+centred problem one asks for \(\lvert p-N/2\rvert\le N^\kappa\), which
+places both summands in the same interval. Cai obtained \(\kappa=0.970\)
+in 2008 \cite{cai08}. Li also gives this exponent
+\cite[discussion of (12) and Theorem~1.3]{li25}.
+
+For the distribution estimates, Linnik's dispersion method \cite{linnik}
+and the work of Fouvry and Iwaniec \cite[pp.~198--199]{fi} and of
+Bombieri, Friedlander and Iwaniec \cite[Theorem~10]{bfi} give the relevant
+precedents. The latter two works attain, up to an arbitrarily small loss,
+the exponents \(9/17\) and \(4/7\) for primes up to \(x\) with well-factorable
+weights at a fixed nonzero residue. Lichtman obtains a spectral level beyond
+\(1/2\) with highly factorable weights, including a range uniform in a large
+residue, and applies it to upper bounds for Goldbach representations and
+twin primes \cite[Theorems~1.1, 1.2 and 1.7]{lichtman}.
+
+In arXiv:2602.20917 and arXiv:2611.29075v1, Runbo Li treats products of divisor-bounded weights
+\(\lambda_1(q_1)\lambda_2(q_2)\). For specified ranges of the two factor
+sizes their bilinear estimates reach \(9/17-\epsilon\) and
+\(8/15-\epsilon\), respectively
+\cite[Theorem~1.1]{li26a}, \cite[Theorem~1.1]{li26b}.
+They estimate the cumulative prime count at a fixed nonzero residue.
+Here the residue \(N\) grows, the physical interval can have relative
+length tending to zero, and the weight on the two modulus factors can
+depend jointly on both. The error required below is measured against the
+interval length divided by the prescribed stride.
+
+\paragraph{Method.}
+Write \(Y=N^u\) for the scale of the prime \(p\). Give \(N-p\) a weight determined by the number of its prime divisors in
+\([N^{0.093},N^{0.2835})\). Only two configurations with three factors and one with four
+require a further subtraction. Switching from \(p\) to the product
+\(y=N-p\) in those three sums changes the natural density from
+\(1/\log Y\) to \(1/\log N\). The resulting factor \(u\) enters each
+subtraction. On the prime sum the level \(Y^{0.513}\) must accommodate a
+prescribed prime divisor as large as \(N^{0.2835}\). On the switched sum the
+shorter interval relative to \(N\) requires a separate choice of level for
+each range of the largest factor. Propositions~\ref{prop:P}
+and~\ref{prop:S} state the two signed estimates. Sections~\ref{sec:3}
+through~\ref{sec:6} prove them, and \seclink{7} combines them. The
+appendix gives the finite verification in integer arithmetic.
+
+In the bilinear estimate we use a second Cauchy inequality and complete
+the resulting finite sums, following Zhang \cite[Theorem~2]{zhang} and
+Polymath8a \cite[Section~5]{polymath}. The direct estimate at full interval
+length recovers two terms of their (5.36). For a short interval the
+reciprocal phase from Poisson summation remains in each correlation.
+Differencing at a divisor of the modulus goes back to Heath-Brown and to
+Graham and Ringrose \cite{hbhybrid,gr}. We use the form of this argument
+developed by Irving \cite[Section~4]{irving}.
+
+\paragraph{The interval form.}
+Put \(a=0.093\), \(b=0.2835\) and \(L=\log N\).
+Write \(\Omega(n)\) for the number of prime factors with multiplicity
+and \(P^-(n)\) for the least prime factor. The radical \(\rad(q)\)
+is the product of the distinct prime divisors of \(q\), with \(\rad(1)=1\).
+For a residue class \(B\bmod q\) let \(G\) count the primes \(p\in I\) in
+that class for which
+\[
+ \mu^2(N-p)=1,\qquad \Omega(N-p)\le2,\qquad P^-(N-p)\ge N^a .
+\]
+
+\begin{theorem}\label{thm:uniform}
+Fix \(D\ge0\). Let \(N\) be an even integer, \(0.915\le u\le1\), and
+\(Y=N^u\). Let \(I\) be an open interval in \([Y/4,3Y/4]\) of length
+\(H\ge Y^{0.99999}\). Suppose that
+\[
+ 1\le q\le Y^{1/20000},\qquad \rad(q)\le L^D,\qquad (B(N-B),q)=1 .
+\]
+Define
+\[
+ V_{N,q}(z)=\prod_{\substack{2<\ell<z,\ \ell\ {\rm prime}\\ \ell\nmid Nq}}
+                 \left(1-\frac1{\ell-1}\right),\qquad
+ M_q=\frac{H V_{N,q}(N^a)}{\varphi(q)\log Y}.
+\]
+As \(N\to\infty\) through the even integers,
+\begin{equation}\label{eq:1}
+ G\ge (0.00012+o_D(1))M_q .
+\end{equation}
+The error is uniform in \(u,I,H,q,B\) over these ranges. The threshold may depend ineffectively on \(D\).
+\end{theorem}
+
+Taking \(q=1\), \(u=0.915\) and \(I=(Y/4,3Y/4)\) gives
+Theorem~\ref{thm:small}, since \(Y/2\ge Y^{0.99999}\) eventually and
+Mertens' theorem gives \(V_{N,1}(N^a)\gg1/L\).
+
+\begin{theorem}[Classical prime level]\label{thm:classical}
+Fix \(D\ge0\). For every sufficiently large even \(N\), put \(Y=N^{15/16}\).
+Let \(I\subset[Y/4,3Y/4]\) be an open interval of length
+\(H\ge Y^{0.99999}\). For every \(1\le q\le Y^{1/20000}\) with
+\(\rad(q)\le(\log N)^D\) and every \(B\bmod q\) with \((B(N-B),q)=1\),
+the count \(G\) satisfies
+\[
+ G\ge(0.000383+o_D(1))\,\frac{H V_{N,q}(N^{0.093})}{\varphi(q)\log Y}.
+\]
+The error is uniform in \(I,H,q,B\). The threshold may depend ineffectively
+on \(D\). In particular there are
+\(\gg N^{15/16}/(\log N)^2\) representations \(N=p+P_2\) with
+\(p<N^{15/16}=N^{0.9375}\) prime and \(P_2\) squarefree with at most
+two prime factors, each at least \(N^{0.093}\).
+\end{theorem}
+
+Theorem~\ref{thm:classical} has an independent proof. It uses the prime
+level \(Y^{0.499860}\) from \seclink{3} and a single frequency interval
+in the direct estimate for switched triples. We give the levels in
+Section~\ref{sec:short} and finish the count in \seclink{7}.
+
+\begin{remark}[Effectivity]
+All three theorems are unconditional. To treat varying \(q\) in the small
+conductors we apply Siegel's bound to real primitive characters whose
+conductors divide a modulus with polylogarithmic radical. This can make
+the thresholds ineffective. The coefficients in \eqlink{1} and
+Theorem~\ref{thm:classical} come from explicit integral bounds.
+\end{remark}
+
+\begin{remark}[Sensitivity of the sieve at \(u=0.915\)]
+With the switched levels fixed, the limiting lower coefficient changes
+sign between relative prime levels \(0.51289954\) and \(0.51289956\).
+Thus these weights need a prime level of about \(0.51290\), compared with
+the \(0.513\) in the proof. On the first smooth cell the tests allow
+\(0.513330\) and require \(d_p<0.513343\), as shown in \seclink{6}.
+With the prime level fixed at \(0.513\),
+lowering all 334 triple levels by \(0.000224\) leaves a positive
+coefficient. A loss of \(0.000225\) makes it negative. The same signs
+hold if the quartet level is lowered by the same amount. These tests
+concern positivity at the endpoint. The uniform coefficient \(0.00012\)
+in \eqlink{1} uses the unperturbed levels on all eleven bands.
+Section~\ref{sec:sensitivity} gives the calculation.
+\end{remark}
+
+\section{A lower counting inequality}\label{sec:1}
+
+Let \(k=[2,q]\), where brackets denote the least common multiple. Then
+\(\varphi(k)=\varphi(q)\). There is a unique odd lift \(C\bmod k\) of
+\(B\bmod q\). Both \(C\) and \(C_*=N-C\bmod k\) are units. We sieve with
+the odd primes \(\ell\nmid kN\), which we call eligible. Write \(S_z(v)\)
+for the indicator that \(v\) has no eligible prime divisor below \(z\).
+For a prime \(p\in I\) in the prescribed class, \(v=N-p\) is a unit
+modulo \(k\). If an odd prime divides both \(v\) and \(N\), it must
+equal \(p\gg N^{0.915}>N^b\). Thus on the primes being counted,
+\(S_{N^a}(v)\) detects ordinary roughness, and every prime divisor of
+\(v\) in \([N^a,N^b)\) is eligible.
+
+Call such a divisor a mark and write \(i(v)\) for the number of distinct
+marks. On the rough integers use the weight \(1-i(v)/2\). For this weight
+and its use in switching see
+Matomäki and Zuniga-Alterman \cite[Section~7]{mz}. Its absolute value is
+at most \(1+1/a\). Removing rough integers \(v\) divisible by a prime
+square costs
+\[
+ O_a\!\left(\sum_{N^a\le\ell\le\sqrt N}
+       \Big(\frac{H}{k\ell^2}+1\Big)\right)
+ \ll_a (H/k)N^{-a}+\sqrt N=o(M_q).
+\]
+Indeed, a prime \(\ell\mid k\) cannot divide \(v\), and for each
+remaining \(\ell\) the two congruences give one class modulo \(k\ell^2\).
+Uniformly in our parameters,
+\(H/k\gg N^{0.915(0.99999-0.00005)}=N^{0.9149451}\).
+Mertens' theorem applied to the full odd-prime product gives
+\(M_q\gg H/(\varphi(q)L^2)\) \cite[Chapter~2]{mvbook}.
+
+Let \(S\) count primes \(p\in I\), \(p\equiv C\pmod k\), with
+\(S_{N^a}(N-p)=1\). Write \(S_m\) for the part with the prime mark
+\(m\mid N-p\), and \(B_{j,i}\) for the squarefree part with
+\(\Omega(N-p)=j\) and \(i(N-p)=i\). When \(j\le2\) the weight is at
+most one. When \(j\ge3\) it is positive only if \(i=0\) or \(i=1\).
+Since \(4b=1.134>1\) and \(a+4b=1.227>1\), the only possible pairs
+\((j,i)\) of this kind are \((3,0),(3,1),(4,1)\). The last case must be
+kept, since \(a+3b=0.9435<1\). We obtain
+\begin{equation}\label{eq:2}
+ G\ge S-\tfrac12\sum_m S_m-B_{3,0}-\tfrac12 B_{3,1}
+               -\tfrac12 B_{4,1}-o(M_q).
+\end{equation}
+The last weight occurs, for example, in
+\(1\,336\,736=131\,071+5\cdot59\cdot61\cdot67\), where \(5\) is the only mark.
+Order the factors increasingly in each \(B_{j,i}\) and switch to their
+product \(y=\prod_{\nu=1}^j p_\nu\in N-I\), where
+\(N-I=\{N-x:x\in I\}\). Now \(y\equiv C_*\pmod k\) and we use an
+upper sieve for the primality of \(N-y\).
+This interchange of the prime and the product is Chen's switching principle \cite{chen}.
+
+\paragraph{The sieve weights.}
+Write \(\lambda_d^\pm(Z,z)\) for the dimension-one Rosser coefficients.
+Both have constant coefficient one. Otherwise \(d\) must be a product
+of distinct eligible primes \(z>p_1>\cdots>p_j\). Its coefficient
+is \(\mu(d)\) if
+\[
+ p_1\cdots p_{i-1}p_i^3<Z
+\]
+at every odd index \(i\) for the upper weight, or at every even index for
+the lower weight. All other coefficients vanish. In each application
+\(Z\ge z^2\), all divisors in the support satisfy \(d\le Z\), and
+the divisor sums bracket \(S_z\) on every integer. The multiplicative
+model has \(g(\ell)=1/(\ell-1)\) at eligible primes and zero elsewhere.
+It satisfies the dimension-one hypothesis uniformly, since
+\[
+ \frac{V_{N,q}(w)}{V_{N,q}(z)}
+ \le \frac{\log z}{\log w}\left(1+\frac{K_{\rm dim}}{\log w}\right)
+ \qquad(2\le w\le z)
+\]
+by the Mertens product with eligible factors retained in the ratio.
+
+Write \(s=\log Z/\log z\). Iwaniec's sieve with dimension one and
+parameter two gives a lower bound \(V_{N,q}(z)(f_1(s)-o(1))\) and an upper
+bound \(V_{N,q}(z)(F_1(s)+o(1))\) for the respective model sums
+\(\sum_d\lambda_d^\pm g(d)\), uniformly on the compact ranges used here.
+The cubic tests are his (3.6), and his (4.1)--(4.2) isolate the model sums
+before estimating the distribution remainder \cite[Theorem~1 and Sections~3, 4, 9]{iwaniec}.
+With \(E=2e^\gamma\), where \(\gamma\) is Euler's constant, the initial
+values are \(sF_1(s)=E\) for \(1\le s\le3\) and \(f_1(s)=0\) for
+\(1\le s\le2\). The continuation equations are
+\[
+ (sf_1(s))'=F_1(s-1)\quad(s>2),\qquad
+ (sF_1(s))'=f_1(s-1)\quad(s>3).
+\]
+We use the normalization of Cai and Lu \cite[Lemmas~1--2]{cailu}.
+
+\section{The two signed distribution estimates}\label{sec:2}
+
+For a sequence of integers \(y\equiv C_0\pmod k\) with the weights
+specified below, let \(A_d\) be its weighted count subject to
+\(y\equiv N\pmod d\). Its model for eligible squarefree \(d\) is
+\(J_0/(\varphi(q)\varphi(d))\). The sequence determines the integral
+\(J_0\). We retain the signs of the sieve coefficients when estimating
+the difference.
+
+\begin{proposition}[The primes in \(I\)]\label{prop:P}
+Under the hypotheses of Theorem~\ref{thm:uniform}, take \(y=p\in I\),
+\(C_0=C\), and \(J_0=\int_I dy/\log y\). Let \([l,r]\) be a band in
+Table~\ref{tab:bands} containing \(u\), and put \(Z=N^{0.513l}\).
+For either choice
+\[
+ \lambda_d=\lambda_d^-(Z,N^a),\qquad
+ \lambda_d=\sum_{\substack{m\mid d,\ N^a\le m<N^b\\m\ {\rm eligible\ prime}}}
+                \lambda^+_{d/m}(Z/m,z_m),\qquad
+ z_m=\min(N^a,\sqrt{Z/m}),
+\]
+and for every fixed \(A>0\), one has
+\begin{equation*}\tag{P}\label{eq:P}
+ \left|\sum_{d\le Z}\lambda_d
+       \left(A_d-\frac{J_0}{\varphi(q)\varphi(d)}\right)\right|
+       \ll_{A,D}\frac{H}{\varphi(q)L^A}.
+\end{equation*}
+When \(u=15/16\), the same estimates hold at \(Z=Y^{0.499860}\).
+\end{proposition}
+
+Here \(Z\le Y^{0.513}\). In the marked sum the upper polynomial sieves
+\((N-p)/m\) and majorizes \(S_{N^a}((N-p)/m)\). Its primes are smaller
+than \(m\), so its tests on \((N-p)/m\) agree with those on \(N-p\)
+whenever \(m\mid N-p\). Each \(d\le N^{0.513}\) permits at most
+\(\lfloor0.513/0.093\rfloor=5\) choices of the mark. These two coefficient
+sequences supply the first two terms of \eqlink{2}.
+
+\begin{proposition}[Prime products in \(N-I\)]\label{prop:S}
+Under the same hypotheses, take independent prime factors in a box meeting
+one of the ordered triple or quartet regions of \eqlink{2}, with the
+partition weights of \seclink{4}. Put \(C_0=C_*\) and let
+\[
+ J_0=\int_{\prod v_i\in N-I}\prod_i\frac{dv_i}{\log v_i}
+\]
+over this box with its weights. For a triple, let \(w\) be the largest
+factor exponent to base \(N\) and put \(v=\min(w,1-w)\). The cells
+are \([0.333+0.0005i,0.333+0.0005(i+1)]\), \(0\le i<334\). In a box
+whose full \(v\)-range stays more than \(8/L\) from their endpoints, use
+the exponent \(d_i\) of its cell. The complete list of \(10^6d_i\) in
+\appcert{} ranges from \(423337\) to \(456199\). Use \(d=0.414860\) on
+the remaining triple boxes and on all quartets, and \(d=d_i\) otherwise.
+With \(\lambda_{d'}=\lambda^+_{d'}(N^d,N^{d/2})\), for every fixed \(A>0\),
+\begin{equation*}\tag{S}\label{eq:S}
+ \left|\sum_{d'\le N^d}\lambda_{d'}
+       \left(A_{d'}-\frac{J_0}{\varphi(q)\varphi(d')}\right)\right|
+       \ll_{A,D}\frac{H}{\varphi(q)L^A}.
+\end{equation*}
+\end{proposition}
+
+The largest sifting exponent is \(0.2280995\), so each prime \(N-y\in I\)
+passes the sieve. The upper divisor polynomial is nonnegative. It
+therefore suffices to cover each ordered region from the outside.
+Increasing \(A\) absorbs any fixed power of \(L\) in the number of boxes.
+
+We prove the propositions together. In \eqlink{P} the ambient size is
+\(P=Y\) and we use the reference length \(P^h\) with \(h=0.999990\).
+In \eqlink{S} take \(P=N\) and \(h=0.914990\).
+In both cases the centre \(X\asymp P\), since \(N-I\subset[N/4,N]\)
+even at \(u=1\). Subdivide \(I\) or \(N-I\) into
+\(\lceil H/P^h\rceil\) equal pieces of length \(W\asymp P^h\), assigning
+internal endpoints once and preserving the open ends. On the switched
+sum this is possible since \(H\ge N^{0.91499085}\). Bounds with numerator
+\(W\) on each piece sum to the asserted bounds with numerator \(H\).
+
+\section{The small and intermediate conductors}\label{sec:3}
+
+Set \(\theta=h-0.500130\) and \(f=0.000050\), so \(k\le 2P^f\).
+We use \(Q\le e<2Q\) for a dyadic interval of conductors. Write \(\tau\)
+for the divisor function, an overbar on a residue for its multiplicative
+inverse, and \(\xi,\chi\) for Dirichlet characters. For a unit target \(A\)
+and an eligible prime define
+\[
+ G_\ell^A(y)=1_{y=A\bmod\ell}-1_{(y,\ell)=1}/(\ell-1),\qquad G_e^A=\prod_{\ell\mid e}G_\ell^A .
+\]
+Take \(G_1^A=1\). Expanding the congruence by choosing the centred or
+the unit term at each prime of an eligible squarefree \(d\) gives
+\begin{equation}
+ 1_{y\equiv N\bmod d}
+    =\sum_{ce=d}\frac{1_{(y,c)=1}}{\varphi(c)}G_e^N(y). \label{eq:3}
+\end{equation}
+Retain the signed \(\lambda_{ce}\) and the prescribed \(k\)-class. For fixed \(j\),
+\(\sum_{c\le N}\mu^2(c)\tau(c)^j/\varphi(c)\ll_j L^{O_j(1)}\) by the Euler product. The
+original coefficients remain bounded after summation over the possible mark. In the
+small-conductor calculation we count the original primes and prime products before expanding
+any prime indicator.
+
+\subsection{The main term and the small conductors}
+
+Choose \(J_1\) a fixed large number, specified by the required logarithmic saving. For \(e\le
+L^{J_1}\) remove \(1_{(y,c)=1}\) at a cost
+\[
+ \ll L^{O(J_1+1)}\{(W/k)N^{-a+o(1)}+1\}
+\]
+for fixed \(c\), after summing these \(e\). Indeed an offending prime of \(c\) dividing \(y\)
+is \(\gg N^{a-o(1)}\). Counting its multiples in the \(k\)-class costs \(W/(k\ell)+1\), since
+a product of a fixed number of primes has bounded ordered multiplicity. The original prime
+satisfies the same bound. Every prime factor of \(y\) exceeds \(e\). Expand \(G_e^N\) over
+\(t\mid e\) as the sum of \(1_{y=N\bmod t}\mu(e/t)/\varphi(e/t)\).
+
+Fix all but a largest prime in a switched box, and write \(A_0'\) for their product. The
+variable prime has height \(V_0\asymp P/A_0'\) and reference length \(w=W/A_0'\). Here
+\(V_0\ge N^{1/4-o(1)}\). For the prime sum \(A_0'=1\). The fixed primes exceed \(kt\) for
+large \(N\), so all imposed classes are reduced. Endpoints and factor cutoffs can make the
+resulting intersection short. For any intersection \((v_0,v_1]\) of length \(O(w)\) subtract
+the two counts with common left endpoint \(v_0-w\). Each length is between \(w\) and \(O(w)\).
+
+We enlarge the working modulus by a power of two so that its logarithm
+has order \(L\), while primitive real conductors dividing it still have
+polylogarithmic size. Lift \(kt\) to \(Q'=m_0kt\), where \(m_0\) is a power of two in \([N^{0.001},2N^{0.001})\).
+There are exactly \(m_0\) reduced lifts because \(2\mid k\). We have \(\log Q'\asymp L,\ Q'\le
+N^{0.0011}\) eventually and \(\operatorname{rad}(Q')\le 2L^{D+J_1}\). The conductor of a
+primitive real character inducing a character modulo \(Q'\) has squarefree
+odd part and 2-part at most 8, by the unit groups at prime powers. Its
+conductor is therefore at most \(8\rad(qt)\).
+Apply Siegel's bound with exponent \(1/(2(D+J_1+1))\)
+\cite[(1.2)]{tz}. Any candidate real exceptional zero is at distance
+\(\gg_{D,J_1}L^{-1/2}\) from 1. Since \(\log Q'\asymp L\), this exceeds
+\(1/(13\log(3Q'))\) for all sufficiently large \(N\). The threshold in
+this comparison may be ineffective. The candidate zero is therefore
+outside the McCurley exceptional strip \cite[Introduction and proof of Lemma~4.1]{tz}, giving
+the nonexceptional parameters in the next estimate.
+
+Apply the short-interval theorem of Thorner and Zaman \cite[Theorem~2.3]{tz} at \(Q'\) with
+\(\lambda=1,\ \vartheta=7/12,\ \varepsilon=0.05\). For the product of all the Dirichlet
+\(L\)-functions modulo \(Q'\), (3.1) there gives zero-free width
+\[
+ \delta(T')\ \ge\ \frac{1}{40000\{\log\operatorname{rad}(Q')+
+             (\log(Q'T'))^{3/4}(\log^+\!\log(Q'T'))^{3/4}\}}
+ \gg_{D,J_1} L^{-3/4}(\log L)^{-3/4}
+\]
+through \(T'=N^2\), with \(\log^+v=\max(0,\log v)\) in this bound. The bound for any real zero
+just given suffices on the same range. For a height \(x_0\asymp V_0\) and one of the
+comparison lengths \(h'\asymp w\), the theorem requires \(4\le h'\le x_0\) and
+\(h'/\varphi(Q')\ge x_0^{\vartheta+\varepsilon}\). The first inequalities hold eventually. On
+products the exponent surplus in units of \(\log N\) is at least
+\[
+ (5/12-0.05)/4-(1-0.914990)-0.0011-o(1)=1667/300000-o(1).
+\]
+On primes \(w\asymp Y^{0.999990}\) and \(V_0\asymp Y\), giving more surplus. The relative
+error in the weighted prime count is bounded by a constant times
+\[
+ \sqrt{x_0/h'}\,\frac{\log x_0}{\log Q'}
+ \sup_{{\rm e}x_0/h'\le t'\le x_0^{(1-\vartheta)(1-\varepsilon)}/Q'}
+      x_0^{-\varepsilon^2\delta(t')}/\sqrt{t'}+x_0^{-\varepsilon\vartheta/2}.
+\]
+Thus it is \(O_{A,D,J_1}(L^{-A})\) for every fixed \(A\). The supremum ordinates are below
+\(N^2\), and its lower endpoint controls the square-root factor. This invokes the zero-free
+region for every primitive conductor dividing the lift, including conductor one.
+Since \(\varphi(Q')=m_0\varphi(q)\varphi(t)\), summing the \(m_0\) lifts
+gives the density \(1/(\varphi(q)\varphi(t))\). Subtraction and partial
+summation give the prime measure \(dv/(\varphi(q)\varphi(t)\log v)\)
+on the intersection with absolute error
+\(O_A(w/(\varphi(q)\varphi(t)L^A))\), also with bounded weights of polylogarithmic variation
+by increasing the accuracy.
+
+Summing \(1/A_0'\) over the frozen tuple costs at most a log power. For the remaining main
+term put \(y=A_0'v\). The last density becomes \(dy/(A_0'\log(y/A_0'))\). At fixed \(y\) and
+the other coordinates, each frozen prime on a dyad \([U,2U]\) now carries a reciprocal weight
+whose supremum plus total variation is \(O(L^C/U)\), times the reciprocal factors of the other
+primes. The ordinary prime theorem, for example Thorner and Zaman \cite[Theorem~1.1]{tz} at
+modulus 2, has cumulative error on a dyad \(O_E(U/L^E)\) for every fixed \(E\), uniformly to
+any endpoint. Partial summation replaces each frozen prime by its continuous measure. Summing
+reciprocal factors and integrating \(y\) over \(O(W)\) gives \(J_0/(\varphi(q)\varphi(t))\) to
+the required precision. After multiplication by the coefficients of \(G_e\), the principal
+parts for \(e>1\) cancel because \(\varphi(t)\varphi(e/t)=\varphi(e)\) and \(\sum_{t\mid
+e}\mu(e/t)=0\). At \(e=1\), \(c=d\), the cofactor weight in \eqlink{3} produces precisely
+\(J_0/(\varphi(q)\varphi(d))\).
+
+\subsection{A hybrid large sieve on a fixed progression}
+
+For \(L^{J_1}<e\le P^\theta\) group \(e\) into dyadic intervals
+\(e\asymp Q\). The primitive character expansion
+\[
+ G_e^N(y)=\frac{1}{\varphi(e)}\sum_{\chi\bmod e}^{*}\overline{\chi(N)}\chi(y)
+\]
+follows from orthogonality with the principal character removed at each prime.
+The star restricts the sum to primitive characters. The identity holds on
+nonunits as well. Expand the unit class at \(k\) by all characters \(\xi\bmod k\), with
+coefficient \(1/\varphi(q)\). For coefficients \(b_n\) on an interval of \(U\) consecutive
+integers we claim
+\begin{equation}
+ \sum_{\substack{e\asymp Q\\(e,k)=1}}\ \sum_{\chi\bmod e}^{*}\sum_{\xi\bmod k}
+ \left|\sum_n b_n\chi(n)\xi(n)\right|^2
+ \ll (U+kQ^2)\sum_n|b_n|^2. \label{eq:4}
+\end{equation}
+Orthogonality at \(k\) gives \(\varphi(k)\) times the sum over reduced \(b_0\bmod k\) of
+separate squares on \(n=b_0+kj\). At \(e\), expand each primitive character by its Gauss sum
+of absolute value \(\sqrt e\), then extend the resulting character square to all characters
+for an upper bound. This gives at most \(\varphi(e)/e\) times the sum over reduced \(v\bmod
+e\) of squared additive transforms at \(kv/e\) on the \(j\)-interval. The factor from \(b_0\)
+has unit absolute value. Modulo one these fractions are distinct, separated by \(1/(4Q^2)\).
+Apply the additive large sieve \cite[Theorem~1]{mv} to the \(j\)-interval of length
+\(O(1+U/k)\), sum its coefficient norms over \(b_0\), and use \(\varphi(k)\le k\). This proves
+\eqlink{4}.
+
+For a dyad \(n\asymp U\), inserting \(n^{-it'}\) and integrating over \(|t'|\le Z'\),
+\(Z'\ge1\), replaces the right-hand factor in \eqlink{4} by \(O(U+kQ^2Z')\). Indeed an
+indicator of log-width \(c/Z'\) has transform \(\gg1/Z'\) on these heights with \(c\) small.
+Plancherel bounds the moment by \(O((Z')^2)\) times the integral of the corresponding short
+squares in log position. Their lengths on the original integer axis are \(O(1+U/Z')\), and
+each coefficient occurs for log-length \(O(1/Z')\). This proves the hybrid form for every
+allowed \(k\).
+
+For two physical groups of sizes \(U_1U_2\asymp P\), restrictions at the omitted \(c\) split
+on their coefficients. On the line of real part one each group has squared coefficient norm
+\(\ll L^C/U_i\). For example \(\tau_r^2\le\tau_{r^2}\) and \(\sum_{n\le y}\tau_j(n)\le
+y(1+\log y)^{j-1}\) for fixed \(r,j\). The difference of the Perron kernels for an interval of
+length \(O(W)\) is \(O(W\min(1,T/Z'))\) on a dyadic height \(Z'\), \(T=P/W\). One can use
+half-integer endpoints and truncate at \(P^{10}\). The nearest integer is at least a half-unit
+away, so the truncated Perron error for terms of size \(P^{o(1)}\) on a product dyad is
+\(O(P^{-7+o(1)})\) per character before summation, sufficient throughout these ranges. Smooth
+windows follow by partial summation. After \(1/\varphi(e)\ll L/Q\) and Cauchy on the two
+groups, division by \(W/\varphi(q)\) bounds a band by
+\[
+ \frac{L^C}{Q}\min(1,T/Z')\prod_{i=1}^2(1+kQ^2Z'/U_i)^{1/2}.
+\]
+Summing the height bands gives, up to a fixed log power,
+\begin{equation}
+ Q^{-1}+\sqrt{kT/\min(U_1,U_2)}+kQT/\sqrt P. \label{eq:5}
+\end{equation}
+The absolute values used in this mean absorb \(\lambda_{ce}\) at fixed \(c\). We have
+\(f+\theta+1-h=0.499920<1/2\) for both sequences.
+
+\paragraph{Application to the two sequences.}
+
+For a switched triple or quartet group a largest prime against the remaining factors. The largest exponent
+is at least \(0.25-o(1)\) by the number of factors. The complement contains an unmarked prime
+of exponent at least \(b-o(1)\). This exceeds \(f+1-h=0.085060\), so \eqlink{5} suffices. For
+the initial prime sum use Vaughan's identity \cite[Chapter~3]{vaughan} with
+\(U_0=V_1=P^{0.14}\), in the form
+\[
+ \Lambda=\Lambda_{\le U_0}+\mu_{\le V_1}*\log
+ -\Lambda_{\le U_0}*\mu_{\le V_1}*{\bf1}
+ +\Lambda_{>U_0}*\mu_{>V_1}*{\bf1}.
+\]
+The first term misses the dyad. Group the two short factors together, of size at most
+\(P^{0.28}\). If this grouped variable exceeds \(P^{0.14}\), it and its complement satisfy
+\eqlink{5}. Each group in the last convolution, with one long factor on each side, has size at
+least \(P^{0.14-o(1)}\). For the remaining short sums fix the small variable and retain its
+required class on the free or logarithmic variable modulo \(k\). On that class \(n=b_0+kj\)
+the primitive \(\chi(n)\) is a unit multiple of \(\chi(j+b_0\overline k)\bmod e\). Its
+interval sum is \(O(\sqrt e\log(2e))\) by Gauss expansion, zero at frequency zero and a
+geometric-sum bound at the other frequencies. Partial summation allows the logarithm. Expand
+the cofactor unit on this variable by Möbius divisors of \(c\). These divisors are coprime to
+\(ke\), and their cost \(\tau(c)\) is summable with \(1/\varphi(c)\). The total short-sum cost
+before normalization is \(\ll P^{0.14}Q^{3/2}L^C\tau(c)\). Indeed the \(\varphi(e)\) character
+count cancels its inverse and \(\sum_{e\asymp Q}\sqrt e\ll Q^{3/2}\). Here
+\(0.14+3(0.499860)/2+0.000050=0.889840<0.999990\). Divide \(\Lambda\) by \(\log y\) and remove
+proper powers as justified in \seclink{4}.
+
+The remaining log powers arise from a fixed number of dyadic variables, individual box weights and
+cofactor divisor moments. Choose \(J_1\) large enough to absorb these powers and the requested
+savings in \eqlink{5}. Then request sufficiently high accuracy in the small-conductor argument
+to absorb its fixed \(L^{O(J_1+1)}\) costs. This proves the low-conductor portions of
+\eqlink{P} and \eqlink{S}, including every term on the quartet and boundary rows at level
+\(P^{0.414860}\).
+
+\section{Factorization of the moduli and the sequence}\label{sec:4}
+
+On a switched sector use a nonnegative smooth partition of unity in each \(\log p_i\), with
+bounded overlap and widths \(O(L^{-2})\), for instance translates of a fixed smooth bump
+divided by their positive sum. Keep every box whose support meets the ordered sector. The
+weights of all boxes covering a selected tuple sum to one. Inside a box the
+labelled prime variables range independently. This may include tuples
+with a different ordering or repeated factors. The upper sieve polynomial
+is nonnegative, so these extra tuples preserve the upper bound. The
+number of boxes is a fixed power of \(L\). On a triple box take the full range of
+\(\min(w,1-w)\) over its support, with \(w\) the log-base-\(N\) exponent of the largest
+factor. Give the box the ordinary level if this range comes within \(8/L\) of any of the 335
+endpoints \(0.333+0.0005i,\ 0\le i\le334\). In the other boxes the cell is unambiguous. The
+true complementary exponent differs from \(1-w\) by at most \((\log4+o(1))/L\), since \(N/4\le
+y\le N\) before smoothing. Moving the second group to a representative dyadic length adds at
+most \((\log2+o(1))/L\). Both changes fit within the assigned boundary layer. The enlarged
+boundaries for ordering, marks and the finitely many changes of split have vanishing measure
+on the limiting exponent simplex. All prime exponents there are bounded away from zero, so the
+total added model cost tends to zero in the normalization of \eqlink{1}.
+
+Smooth the total window within \(W/L^{C_2}\) of each endpoint. At an eligible
+modulus \(d\) there are \(O(W/(kdL^{C_2})+1)\) integers in these strips
+satisfying both congruences, and any product of the given primes has bounded
+multiplicity. Up to level \(P^{d_0}\), summing the absolute divisor
+coefficients costs \(O((W/k)L^{C-C_2}+P^{d_0+o(1)})\). This estimate
+applies before expanding \eqlink{3}. Choose \(C_2\) for the required
+logarithmic saving. One can take an inner cutoff for \(S\) and outer
+cutoffs for all terms subtracted in \eqlink{2}. Derivatives of the dyadic
+factor cutoffs on their logarithmic scales are bounded by fixed powers of
+\(L\). The window cutoff has \(j\)-th derivative \(O_j((L^{C_2}/W)^j)\).
+
+At \(e>P^\theta\), keep \(G_e^N\) intact until the physical split is chosen. On the switched
+triple take the largest original prime against the product of the other two, designating the
+shorter group as the second variable. A change from \(\log_N y\) to 1 costs \(O(1/L)\)
+uniformly. For zero marks the largest exponent is at most \(1-2b=0.433\). For one mark it is
+at most \(1-a-b=0.6235\). In both cases \(v=\min(w,1-w)\in[1/3,1/2]\) in the limit. Factor
+weights on each group are arbitrary divisor-bounded coefficients. The quartets and all
+boundary boxes have already been treated in \seclink{3}.
+
+\subsection{The large-conductor terms on primes}
+
+In the prime sum replace the prime indicator by \(\Lambda(y)/\log y\). Proper powers
+contribute \(O(P^{1/2+o(1)})\) over the signed error sum even after absolute values in
+\eqlink{3}. For each \(y\) in the window, \(0<N-y\le N\le P^{200/183}\). Expanding \(|G_e^N|\) confines the
+retained divisors to \(N-y\) with divisor multiplicity and gives reciprocal totients on the
+other factors. Their sum for fixed \(y\) is \(P^{o(1)}\), and there are \(O(P^{1/2}\log P)\) prime
+powers of higher degree. The same argument applies to the Vaughan decomposition in
+\seclink{3}.
+
+Heath-Brown's finite identity \cite[Lemma~1]{hb} of order 10 at \(X_0=(3P)^{1/10}\) writes the
+relevant coefficients of \(\Lambda\) as
+\[
+ \sum_{j=1}^{10}(-1)^{j-1}\binom{10}{j}
+      \mu_{\le X_0}^{*j}*{\bf1}^{*(j-1)}*\log .
+\]
+Indeed \(({\bf1}_{\{1\}}-\mu_{\le X_0}*{\bf1})^{*10}\) is supported above \(X_0^{10}\). Each
+Möbius slot has exponent at most \(0.1+o(1)\), and the others are free or logarithmic. Keep
+the physical piece cutoff on \(mn\) throughout the two-group estimate. On a smooth dyad
+separate any dyadic parent cutoff and \(1/\log y\) by Mellin inversion in the product of its
+slots. These dyadic factors have bounded or polylogarithmic derivatives in the scaled
+variable, and their Mellin \(L^1\) cost is a log power. Integrating by parts to a fixed
+sufficiently high order truncates at \(|t|\le P^\eta\) to any required power for each fixed
+\(\eta>0\). A free slot with twist \(n^{it}\) has order-\(j\) derivative in its scaled
+variable \(O_j(P^{O_j(\eta)})\). An arbitrary grouped coefficient remains divisor bounded. The
+dyads of a product of at most 20 slots fit a bounded number of group dyads.
+
+Normalize the slot exponents to sum to one, changing each dyadic exponent by \(O(1/L)\). Among
+all partitions choose one maximizing the smaller sum \(v\). When \(v\ge 0.379\) take the
+corresponding arbitrary split. Otherwise each positive slot on the heavier side is at least
+\(1-2v\), since moving a smaller slot would increase the minimum. That side has at most two
+such slots because \(3(1-2v)>1-v\). One has exponent at least \((1-0.379)/2=0.3105\) and is
+free. For its exponent between 0.3105 and 0.379, use a smooth second variable. Between 0.379
+and 0.5 use it as an arbitrary second variable. Between 0.5 and 0.54 take its complement, of
+exponent at least 0.46. If the free slot exceeds 0.54 sum over it directly. For a fixed
+complementary tuple and original modulus, keep the single prescribed class at \(k\). At every
+retained prime use the target class minus its omitted-unit term. Expand each remaining unit
+exclusion by \(1_{(v,c)=1}=\sum_{d\mid(v,c)}\mu(d)\). CRT gives a sum of individual residue
+conditions on the free variable of total absolute coefficient at most a fixed divisor
+function, hence \(P^{o(1)}\). The complete mean is zero at a retained prime of \(e\), unless a
+nonunit complementary factor already makes the summand zero. The piece cutoff on the free
+variable has polylogarithmic total variation, even on the short physical interval. Its Mellin
+twist increases that variation by \(P^{O(\eta)}\). Counting a single residue class to
+discrepancy \(O(1)\) and applying partial summation therefore costs \(P^{O(\eta)+o(1)}\) after
+its length term. Summation over the \(P^{1-0.54+o(1)}\) complementary tuples and the moduli
+costs \(O_\epsilon(P^{1-0.54+0.513+\epsilon})\). Here \(0.973 < h-f=0.999940\). This finishes
+the long free-slot case. The other prime splits are covered with six millionths of padding on
+either side of the 0.379 transition and below 0.3105.
+
+\subsection{Factorizing the full modulus}
+
+Iwaniec's well-factorability theorem for the linear-sieve remainder
+\cite[Theorem~1]{iwerror} motivates the following use of the Rosser
+support. We prove the factorization needed here from the cubic tests,
+including the prescribed mark. After assigning each modulus to two
+factors we keep its coefficient as a joint function of that pair.
+
+For each split of the sequence, \seclink{6} gives capacities \(P^\rho,P^\sigma\)
+with \(\rho+\sigma=d_0\). Here \(d_0=0.513\) in the prime sum and \(d_0=d_i\)
+on an interior triple in its \(i\)-th cell. For the decreasing sieve primes the upper
+cubic conditions in \seclink{1} imply \(p_1\cdots p_{i-1}p_i^2\le P^{d_0}\) at all indices, by
+the current odd cubic test or its immediate predecessor and \(p_i\le p_{i-1}\). The lower
+cubic tests work from the second index, and at the first \(p_1^2<N^{2a}\le Z\). Place each
+prime into a factor whose capacity permits it, choosing the first if both
+do. If the current factors are \(D_1,D_2\), failure would imply
+\((D_1p_i)(D_2p_i)>P^{\rho+\sigma}\), contradicting the square test
+for the current prefix. For a marked term first place its
+prescribed mark into a cap of exponent at least 0.310 in units of \(Y\). This fits since
+\(b/0.915<0.310\). The residual product capacity is at least \(Z/m\), the residual upper
+level. The same square test packs all its divisors. If \(Z<Y^{0.513}\) keep the full certified
+caps. The smaller polynomial's support obeys the same packing tests.
+
+Restrict the assignment of prime factors of \(d\) to the conductor \(e=e_1s\).
+Since \(e>P^\theta\), it gives \(e_1\le P^\rho\) and
+\(P^{\theta-\rho}<s\le P^\sigma\). Next expand \(G_{e_1}^N\). A choice
+of \(c'\mid e_1\) leaves the target class at \(r=e_1/c'\) and the unit
+condition at \(c'\), with coefficient \(\mu(c')/\varphi(c')\).
+For fixed \(c,c'\) the full modulus is \(cc'rs\). Its choices of mark
+give a bounded joint weight \(\lambda_{r,s}\). Even at \(r=1\), the
+lower bound on \(s\) still follows from \(e\).
+
+Write \(m,n\) for the two grouped variables. From this point the mark is
+part of the modulus weight. The congruences are \(mn\equiv C_0\pmod{k}\)
+and \(mn\equiv N\pmod r\), with \(G_s^N(mn)\) still present. The unit
+condition at \(cc'\) splits between the two coefficients.
+
+For a smooth slot \(n\), insert \(\sum_{d_1\mid(n,cc')}\mu(d_1)\). Every \(d_1\) is coprime to
+\(krs\). For \(d_1>P^{10^{-9}}\), expand \(|G_s^N|\) into divisors \(s'\mid s\). Multiples of
+\(d_1\) in the class modulo \(krs'\), including product multiplicity, cost
+\[
+ \ll_\epsilon \frac{P^\epsilon}{\varphi(s/s')}
+                    \left(\frac{W}{krs'd_1}+1\right).
+\]
+The length terms have harmonic sums in \(r,s',s/s'\) and reciprocal cofactors in \(c,c'\),
+leaving the saving \(P^{-10^{-9}}\) up to \(P^\epsilon\). For the endpoint, \(cc'rs\le
+P^{d_0}\) gives \(O_\epsilon(P^{d_0+\epsilon})\) tuples including divisor choices. This is
+negligible for both sequences.
+
+For \(d_1\le P^{10^{-9}}\) write \(n=d_1n'\). With the original \(C_0=C\) on primes and
+\(C_0=C_*\) on products, set
+\begin{equation}
+ C_1=C_0\overline{d_1}\pmod k,\qquad
+ A_1=N\overline{d_1}\pmod{rs},\qquad
+ G_s^N(d_1mn')=G_s^{A_1}(mn'). \label{eq:6}
+\end{equation}
+These equalities follow by multiplication by \(d_1^{-1}\) in the two
+residue rings. The centre, window length and size of the second group
+become \((X,W,V)/d_1\). Thus the unsquared sum is normalized by
+\(W/(kd_1)\). The unit condition on the first group remains in its
+coefficient. As an example of the change of class, take \(N=1000\),
+\(k=18\), \(C=11\), \(r=13\), \(s=11\), and \(d_1=7\). The classes
+\(11,17\bmod18\) for the prime and product sequences become
+\(17,5\bmod18\), while \(A_1=102\bmod143\) in both cases.
+At \(d_1=1\) we recover \(C_1=C_0,\ A_1=N\). The number of small divisors
+\(d_1\mid cc'\), summed with \((\varphi(c)\varphi(c'))^{-1}\), costs a log power by the Euler
+product in \seclink{3}. We choose the ensuing exponent losses below \(10^{-10}\) after fixing
+the cutoff and the margins of \seclink{6}.
+
+\section{A dispersion estimate for signed bilinear sums}\label{sec:5}
+
+Write \(X,W',V\) for the actual centre, length and second group size after \eqlink{6}. Before
+any division \(W'=W\). Let \(UV\asymp X\), \(r\asymp R,\ s\asymp S_0\) on dyads, with \(S_0\)
+denoting the terminal modulus size. Write \(b_r\) for the simultaneous class \(C_1\bmod k,\
+A_1\bmod r\). With \(G_s=G_s^{A_1}\) set
+\begin{equation}
+ \begin{split}
+ {\cal E}&=\sum_{r,s}\lambda_{r,s}\sum_{m,n}\alpha_m\beta_n w(mn)
+                 1_{mn=b_r\bmod kr}G_s(mn),\\
+ K&=\frac{W'V}{XkR},\qquad Z_1=\frac{kRS_0^2 V}{W'},\qquad
+ J=\frac Vk,\qquad T=\frac{X}{W'} .
+ \end{split} \label{eq:7}
+\end{equation}
+Here \(r,s\) are odd and squarefree with \((r,s)=(rs,kN)=1\). The target
+at their primes is the common rational number \(N/d_1\), reduced in the
+corresponding unit groups. Take \(d_1=1\) when no variable was divided.
+The coefficients are bounded by fixed divisor functions and logarithmic
+powers. The weight \(w\) localizes the product to \(|mn-X|\ll W'\), with
+derivatives on the window scale as in \seclink{4}. In the smooth case
+\(\beta_n\) has the derivative bounds there, including the possible
+Mellin twist. Dividing by \(d_1\) divides \(K\) and \(J\) by \(d_1\)
+and preserves \(Z_1\) and \(T\), as follows directly from \eqlink{7}.
+
+\begin{proposition}[Dispersion on one dyadic piece]\label{prop:disp}
+Suppose \(K,S_0,J/S_0,W'/(kRS_0^2)\) each exceed a fixed positive power
+of \(P\). Fix \(\epsilon>0\) and choose the auxiliary truncation exponents
+in the smooth weights sufficiently small in terms of \(\epsilon\).
+For direct completion let \(m_1=1\) or 2, the number of
+terminal factors that vary together. For the translated estimates take
+\(m_1=1\). Let \(\mathcal B\ge1\) be the number parameter for frequency
+intervals and \(A\ge2\) the translate length. Put
+\[
+ B_m=(Z_1\mathcal B/S_0^m)^{1/2},\qquad
+ U_\nu(D,x)=D^{-\nu/2}
+       +\left(\frac{\sqrt D}{J}\right)^\nu (1+x)^{\nu/2}.
+\]
+For each of the following choices,
+\begin{equation}\label{eq:8}
+ \frac{|\mathcal E|^2}{(W'/k)^2}
+ \ll_\epsilon P^\epsilon \bigl(K^{-1}+S_0^{-1}+E_{\rm off}\bigr).
+\end{equation}
+For direct completion take \(D_b=RS_0^{2+m_1}\) and
+\[
+ E_{\rm off}=B_{m_1}+Z_1 U_{1/2}(D_b,T/\mathcal B).
+\]
+For arbitrary coefficients one may translate the outer factor or the
+moving factors. The pairs \((P_0,D_b)\) are respectively
+\((R,S_0^3)\) and \((S_0^2,RS_0)\), and in both cases take
+\[
+ E_{\rm off}=B_1+Z_1\bigl(A^{-1/4}
+             +U_{1/4}(D_b,TP_0A/(\mathcal B J))\bigr).
+\]
+For a smooth second coefficient take \((P_0,D_b)=(S_0,RS_0)\) and
+\[
+ E_{\rm off}=Z_1\bigl(A^{-1/2}+U_{1/2}(D_b,TP_0A/J)\bigr).
+\]
+Each translated estimate requires \(P_0A\ll J\). All constants may
+depend on the fixed divisor and smoothness bounds. The joint coefficient
+\(\lambda_{r,s}\) may depend on both moduli.
+\end{proposition}
+
+\subsection{The first square and its two diagonals}\label{disp:diagonals}
+
+We prove Proposition~\ref{prop:disp}. In this proof write
+\[
+ H_*=W',\quad S=S_0,\quad Z=Z_1,\quad B=\mathcal B,\quad
+ \nu=m_1,\quad \xi=A_1,\quad W_0=kr .
+\]
+Thus \(B\) counts frequency intervals up to a constant factor and \(\nu\)
+counts the moving terminals. Write \(e(t)=\exp(2\pi i t)\) and
+\(e_d(t)=e(t/d)\). The rational number \(\xi\) is a unit at every
+odd sieve prime in the moduli. At a prime \(p\) the local factor is
+\[
+ G_p(y)=1_{y=\xi\bmod p}-1_{p\nmid y}/(p-1),\qquad G_s=\prod_{p\mid s}G_p .
+\]
+We use \(\ll_\epsilon P^\epsilon\) for fixed divisor powers, log powers and smooth truncation
+losses. Only finitely many such factors occur. Given the final \(\epsilon\), choose the individual
+divisor exponents and the Fourier and Mellin cutoffs small enough for their sum. All scales in a
+nonempty sum are \(P^{O(1)}\).
+
+For fixed \(r\) let \(D_m=\sum_{s,n}\lambda_{r,s}\beta_n w(mn)1_{mn=b_r\bmod W_0}G_s(mn)\). Cauchy
+first in \(r\) and then in \(m\) gives
+\[
+ |{\cal E}|^2\ll_\epsilon RU P^\epsilon
+             \sum_{r\asymp R}\sum_m \psi(m/U)|D_m|^2 .
+\]
+Here \(\psi\ge0\) is a smooth compact dyadic majorant equal to one on the original \(m\)-support.
+This uses \(\sum_{m\asymp U}|\alpha_m|^2\ll_\epsilon U P^\epsilon\). There is just one \(r\) in each
+square. In its expansion the two coefficients are \(\lambda_{r,s_1}\overline{\lambda_{r,s_2}}\).
+Their arguments in \(s\) need no factorization.
+
+Since \(b_r\) is a unit, both congruences imply \((n,W_0)=1\), \(n'=n+W_0 l\), \(m=b_r\bar n\bmod
+W_0\). Conversely these conditions give both congruences. From \(|m(n'-n)|\ll H_*\) and \(m\asymp
+U\asymp X/V\) we get \(|l|\ll K\). Insert smooth functions of \(n/V,n'/V\) equal to one on the
+supports, so both variables stay on positive dyads in later integrations.
+
+\emph{At \(l=0\)} the two \(\beta\)'s yield \(|\beta_n|^2\). At each \(y=mn\) the square of the sum
+over \(s\) is nonnegative. Bound its outside weight, summed over the factorizations of \(y\), by
+\(O_\epsilon(P^\epsilon)\). The remaining upper bound is a constant times
+\[
+ P^\epsilon\!\!\!\sum_{\substack{|y-X|\ll H_*\\y=b_r\bmod W_0}}
+                  \left|\sum_s\lambda_{r,s}G_s(y)\right|^2 .
+\]
+For each pair \(s_1,s_2\), expand the point masses and \(1_{p\nmid y}=1-1_{p\mid y}\) prime by
+prime. Each resulting progression is coprime in modulus to \(W_0\), or empty by incompatibility. Its
+count differs from length times its density by \(O(1)\), and the sum of absolute coefficients is
+\(O(1)^{\omega(s_1s_2)}\). The mean at a prime unique to one terminal is zero. On an equal pair the
+local mean of \(G_p^2\) is \((p-2)/(p(p-1))\le1/p\). Thus the means cost \(\ll_\epsilon P^\epsilon
+H_*/W_0\), since \(\sum_{s\asymp S}1/s\ll1\). All endpoint errors cost \(\ll_\epsilon P^\epsilon
+S^2\), absorbed by \(H_*/W_0\) by the fourth domain assumption.
+
+\emph{At \(s_1=s_2=s,\ l\ne0\)} majorize each factor by \(\sum_{d\mid s}1_{y=\xi\bmod
+d}/\varphi(s/d)\). For a fixed \(m\) contributing to the original sum we have \((m,W_0s)=1\). The
+absolute single \(n\)-sum in its \(W_0\)-class and physical window is
+\[
+ \ll \sum_{d\mid s}\frac{1+H_*/(m W_0d)}{\varphi(s/d)}
+ \ll_\epsilon P^\epsilon(1+K/S).
+\]
+Summing that same single sum over \(m\) by \(y=mn\) costs
+\(\ll_\epsilon P^\epsilon(1+H_*/(W_0s))\) for this \(s\). These two bounds control the double
+\(n,n'\)-sum by the supremum of one factor times the total mass of the other. Summation over \(s\)
+gives \(\ll_\epsilon P^\epsilon(H_*/W_0)(1+K/S)\), since \(H_*/W_0\gg S^2\). Including \(l=0\) in
+this positive majorant only enlarges it. Multiplying the diagonal bounds by \(RU\), summing \(O(R)\)
+outer moduli, and dividing by \((H_*/k)^2\) costs \(\ll_\epsilon P^\epsilon(K^{-1}+S^{-1})\), since
+\(kRU/H_*\asymp K^{-1}\).
+
+\subsection{Poisson summation at two different terminals}\label{disp:poisson}
+
+Fix \(r\) and \(l\ne0\), and write \(c=(s_1,s_2),\ s_1=ca_1,\ s_2=ca_2,\ W=S/c\). Squarefreeness
+gives pairwise coprimality of \(c,a_1,a_2\), also coprime to \(kr\). The unequal terminals ensure
+\(a_1a_2>1\). Each \(a_i\asymp W\). Put \(D'=W_0 c a_1a_2\), and write \(w(y)=\omega((y-X)/H_*)\).
+For fixed \(n,n'=n+W_0l\) use Poisson on each residue modulo \(D'\). The finite Fourier transform
+has the positive character \(e_{D'}(jt)\). Its continuous partner is \(D'^{-1}\int
+f(m)e(-jm/D')\,dm\). Substituting \(m=(X+H_*t)/n\) gives exactly
+\[
+ \frac{H_*}{nD'}\, e\!\left(-\frac{jX}{nD'}\right)
+ \int\psi\!\left(\frac{X+H_*t}{nU}\right)\omega(t)
+ \overline{\omega\!\left(t+(X/H_*+t)W_0l/n\right)}
+                 e\!\left(-\frac{jH_*t}{nD'}\right)\,dt .
+\]
+The prefactor \(H_*/(nD')\asymp c/Z\). Divide it by \(c/Z\) and include the resulting bounded smooth
+ratio and both dyadic cutoffs in an amplitude \(A_\gamma(n)\), where the record is
+\(\gamma=(a_1,a_2,j)\). Thus the continuous factor is
+\begin{equation}\label{eq:9}
+ (c/Z)e(-jX/(nD')) A_\gamma(n),\qquad
+       0<|j|\le B_0=(Z/c)P^\eta .
+\end{equation}
+Here the zero frequency will vanish. On the support \((X/H_*)|W_0l|/V\ll1\), so differentiating
+either window in \(n/V\) has only log-power cost. Integration by parts \(d\) times in \(t\) bounds
+the untruncated integral by \(\ll_d(\log P)^{O_d(1)}(1+|j|c/Z)^{-d}\). Summing its tail and the
+polynomially many original records and sites gives \(O(P^{-C})\) for any prescribed \(C\) by
+choosing \(d\) after \(\eta\). On retained records, \(i\) derivatives in \(n/V\) cost
+\(P^{O_i(\eta)}(\log P)^{O_i(1)}\), from \(|j|H_*/(nD')\ll P^\eta\). If \(B_0<1\) the retained sum
+is empty.
+
+For example, for two Gaussian windows
+\(\omega(t)=\exp(-\pi t^2)\) and \(\psi=1\), write
+\(C=n^2+n'^2\) and \(m_*=X(n+n')/C\).
+Completing the square in \(m\) gives the integral divided by \(D'\) as
+\[
+ \frac{H_*}{D'\sqrt C}
+ \exp\!\left(-\frac{\pi X^2(n-n')^2}{C H_*^2}
+             -\frac{\pi H_*^2j^2}{C D'^2}\right)e(-j m_*/D').
+\]
+Extracting the phase in \eqlink{9} leaves \(e(-j(m_*-X/n)/D')\) in the amplitude.
+
+Here is the finite factor before normalization. On a complete \(m\)-period write it as
+\[
+ \sum_{z\bmod D'}1_{z=b_r\bar n\bmod W_0}\,
+ G_{s_1}(zn)G_{s_2}(zn')e_{D'}(jz),\qquad(n,W_0)=1.
+\]
+The Chinese remainder theorem splits its additive character at each prime \(p\mid ca_1a_2\) with
+multiplier \(j\overline{D'/p}\bmod p\). At \(W_0\) the prescribed class contributes
+\(e_{W_0}(jb_r\overline{nc a_1a_2})\). At \(p\) unique to \(a_i\), write \(n_i=n,n'\) respectively.
+A nonunit \(n_i\) makes \(G_p(zn_i)\) identically zero. For a unit, summing
+\(1_{z=\xi/n_i}-1_{z\ne0}/(p-1)\) gives zero for \(p\mid j\). For \(p\nmid j\) it gives
+\[
+ e_p(j\xi\,\overline{n_i(D'/p)})+1/(p-1).
+\]
+In particular \(j=0\) vanishes for unequal terminals. At \(p\mid c\) a nonunit in either slot again
+gives zero. On two units let \(u_i=\xi/n_i\bmod p\) and \(t_p=j\overline{D'/p}\). Expansion gives
+the exact sum
+\[
+ 1_{u_1=u_2}e_p(t_pu_1)
+ -\frac{e_p(t_pu_1)+e_p(t_pu_2)}{p-1}
+ +\frac{\sum_{z\ne0}e_p(t_pz)}{(p-1)^2}.
+\]
+Since \(p\nmid W_0\), the equality of roots is equivalent to \(p\mid l\). This costs \(O(1)\) in
+that case and \(O(1/p)\) otherwise, including \(p\mid j\). The product at \(c\) has modulus
+\(\ll_\epsilon P^\epsilon(c,l)/c\).
+
+Write \(n=n_0+kc\,t\) on each class modulo \(kc\). Its length is \(O(J_c)\), \(J_c=V/(kc)=J/c\gg1\),
+since \(c\ll S\) and \(J/S\) has a fixed power surplus. Classes containing a nonunit at \(k\)
+vanish. The \(k\)-part of the \(W_0\) factor and all factors at \(c\) are constant in \(t\) at fixed
+record. Extract \((c,l)/c\), leaving these complex factors and
+\(\lambda_{r,ca_1}\overline{\lambda_{r,ca_2}}\) as a scalar of modulus \(\ll_\epsilon P^\epsilon\).
+Let \(F_\gamma(t)\) be the remaining periodic product over \(ra_1a_2\), with its unit indicators. It
+has supremum \(\ll_\epsilon P^\epsilon\). At every one of its primes the map \(t\mapsto n_0+kc\,t\)
+is invertible. The amplitude and the unnormalized exponential in the physical variable still depend
+on the record.
+
+\subsection{The second Cauchy inequality and its determinant count}\label{disp:determinant}
+
+Fix \(r,l,c,n_0\). Choose \(\nu=1\) or \(2\). For \(\nu=1\), also fix \(a_2=b_f\) and let
+\(\Pi=a_1\) move. For \(\nu=2\) put \(b_f=1,\ \Pi=a_1a_2\), allowing both ordered factors to move.
+Then \(D'=W_0c b_f\Pi\). Put \(D_*=B_0 W^\nu\). The family has at most \(O_\epsilon(P^\epsilon
+D_*)\) records. This is an upper reference mass and applies to arbitrary subsets with zero
+coefficients. Let \(B\ge1\) denote the bin parameter in this proof. All signed \(j/\Pi\) lie in an
+interval of length \(O(B_0/W^\nu)\). Subdivide it into \(O(B)\) intervals of width at most \(C
+B_0/(BW^\nu)\), assigning endpoints once.
+
+Write \(h_\gamma\) for the bounded scalar above and
+\[
+ z_\gamma(t)=h_\gamma F_\gamma(t) A_\gamma(n)
+                 e\!\left(-\frac{Xj}{W_0c b_f\Pi n}\right),\qquad
+ S_h(t)=\sum_{\gamma:\, j/\Pi\ \mathrm{in\ bin}\ h}z_\gamma(t).
+\]
+Let \(w_0\) be a smooth majorant of the dyad in \(n\). For the arbitrary physical coefficient, the
+square of the normalized sum is at most
+\[
+ \begin{split}
+ \left|\frac{\sum_t\beta_n\overline{\beta_{n'}}\sum_h S_h(t)}
+                  {J_cD_*}\right|^2
+ &\ll_\epsilon P^\epsilon\frac{B}{J_cD_*^2}\sum_t w_0(n)\sum_h |S_h(t)|^2\\
+ &\ll_\epsilon P^\epsilon\frac{B}{D_*^2}
+       \sum_{\gamma,\gamma'\ \mathrm{in\ same\ bin}} |I_{\gamma,\gamma'}|.
+ \end{split}
+\]
+The first inequality uses \(\sum_{t:\,n\asymp V}|\beta_n\overline{\beta_{n'}}|^2\ll_\epsilon
+J_cP^\epsilon\) and \(|\sum_h S_h|^2\le O(B)\sum_h|S_h|^2\). In the second, expand the square,
+remove the scalar factors, and set
+\[
+ I_{\gamma,\gamma'}=\frac1{J_c}\sum_t F_\gamma(t)\overline{F_{\gamma'}(t)}
+              W_{\gamma,\gamma'}(t)e(\alpha/n),\qquad
+ \alpha=-\frac{X}{W_0c b_f}\left(\frac j\Pi-\frac{i}{\Pi'}\right).
+\]
+The new weight is \(w_0 A_\gamma\overline{A_{\gamma'}}\), with the same scaled derivative bounds. In
+particular all translates taken below act on smooth archimedean factors and finite periodic
+functions. The same-bin restriction gives
+\[
+ |\alpha|/V\ll \frac{XB_0}{BW_0c\,b_f W^\nu V}
+       \ll TP^\eta/B,
+\]
+since \(b_f W^\nu\asymp W^2,\ W_0c W^2\asymp kRS^2/c\). A single record without binning has
+\(|Xj/(D'V)|\ll TP^\eta\). This distinction accounts for the physical length \(H_*\) in the curved
+phase.
+
+Write \(g=(\Pi,\Pi'),\ \Delta=j\Pi'-i\Pi\). The two signed integers \(j\Pi',i\Pi\) are nonzero, of
+size \(O(D_*)\). At \(\Delta=0\), choose their common signed value, then factor it in both ways.
+Each factorization, including splitting either \(\Pi\) into two labeled terminals, has
+\(O_\epsilon(P^\epsilon)\) choices, so there are \(O_\epsilon(P^\epsilon D_*)\) ordered pairs. The
+bound \(|I|\ll_\epsilon P^\epsilon\) gives a cost \(O_\epsilon(P^\epsilon B/D_*)\) in the normalized
+square.
+
+For unequal ratios the bin condition implies \(0<|\Delta|\ll D_*/B\). Take \(e_1\mid g\), and a
+divisor \(d_1'\mid d_*\) of a fixed squarefree modulus coprime to every moving product. Impose
+\(d_1'\mid\Delta\). Then the integers \(j\Pi'/e_1,i\Pi/e_1\) each have size \(O(D_*/e_1)\) and their
+nonzero difference is a multiple of \(d_1'\) of size \(O(D_*/(Be_1))\), because \((e_1,d_1')=1\).
+There are \(O(D_*/e_1)\) possibilities for the first nonzero signed integer and
+\(O(D_*/(Be_1d_1'))\) for the nonzero difference. Either range smaller than its first permitted
+nonzero absolute value contributes zero. Factoring the two chosen integers recovers
+\(j,\Pi'/e_1,i,\Pi/e_1\) and then all the terminal assignments with divisor multiplicity. Hence
+\begin{equation}\label{eq:10}
+ \#\{\text{unequal same-bin pairs with } e_1\mid g,\ d_1'\mid\Delta\}
+       \ll_\epsilon P^\epsilon D_*^2/(B e_1^2 d_1').
+\end{equation}
+Estimate \eqlink{10} counts the union of all bins. Summing \(\varphi(e_1)\sqrt{d_1'}\) times the
+estimate bounds the sum of \(g\sqrt{(d_*,\Delta)}\) over unequal pairs, because \(g=\sum_{e_1\mid
+g}\varphi(e_1)\) and \(\sqrt{(d_*,\Delta)}\le\sum_{d_1'\mid(d_*,\Delta)}\sqrt{d_1'}\). The two
+resulting sums are \(\sum_{e_1\ll P^C}\varphi(e_1)/e_1^2\ll\log P\) and \(\sum_{d_1'\mid
+d_*}1/\sqrt{d_1'}\le\tau(d_*)\). The normalized counting measure \(\mu=(B/D_*^2)\sum_{\rm
+unequal}\delta_{(\gamma,\gamma')}\) therefore satisfies
+\[
+ \int 1\,d\mu\ll_\epsilon P^\epsilon,\qquad
+ \int g\sqrt{(d_*,\Delta)}\,d\mu\ll_\epsilon P^\epsilon .
+\]
+
+\subsection{Complete sums at the surviving primes}\label{disp:local}
+
+Fix two records. In the direct sum the period of the product divides \(rb_f[\Pi,\Pi']\), with
+brackets denoting lcm. We use this common multiple even if a local function has smaller period. At a
+prime unique to one moving product, the leading exponential in the product has the form
+\(e_p(C/(n+t_0))\), where \(t_0=0\) or \(W_0l\), \(C\ne0\bmod p\). Indeed a contributing mode is
+prime to that unique terminal prime in the individual record. Conjugation only changes the sign of
+\(C\). At \(p\mid b_f\) (one frozen terminal) both records give the pole at \(n+W_0l=0\), with
+combined numerator
+\[
+ \xi\,\overline{W_0c(b_f/p)}(j\bar\Pi-i\bar\Pi')\pmod p.
+\]
+At \(p\mid r\) both give the pole at \(n=0\), with numerator
+\(\xi\,\overline{(W_0/p)c b_f}(j\bar\Pi-i\bar\Pi')\bmod p\). In both cases the numerator is a unit
+times \(\Delta\), since \(\Pi\Pi'\) is invertible. This calculation also holds at a frozen prime
+dividing \(l\). A constant term in any individual unique-prime transform has size \(1/(p-1)\). In a
+complete sum of an expanded product, possibly translated, each monomial containing such a constant
+contributes \(O(1)\) by absolute values. At \(p\mid g\) we allow the full \(O(p)\) without testing
+its poles.
+
+At each other prime with nonzero leading numerator, summing against an arbitrary linear twist is
+\(O(\sqrt p)\). A single finite simple pole persists after adding the linear term. In the
+correlation of a factor with its conjugate shifted by a nonzero class, there are two distinct finite
+simple poles, both with nonzero coefficients. A function \(H^p-H+\mathrm{constant}\) with a finite
+pole has order divisible by \(p\) there, which rules out degeneracy in both cases. The
+rational-function Weil estimate gives the asserted bound, including the zero linear twist
+\cite[(1.1), (1.12) and Theorem~1.1]{cp}. Deleting the unit exceptions changes the local complete
+sum by \(O(1)\), since only a bounded number of residue classes occur per prime. At a prime dividing
+a translate difference or a vanishing numerator we use \(O(p)\). Products of the absolute local
+constants are \(O_\epsilon(P^\epsilon)\). The coordinate \(n=n_0+kc\,t\) preserves all these
+conclusions, including pole separation. CRT factors a complete transform modulo the remaining
+squarefree \(q_0\) into local transforms at appropriate linear twists. For \(q_0=1\) the complete
+transform is just its single value.
+
+\subsection{Completion with the physical phase}\label{disp:phase}
+
+Suppose a periodic function \(F(t)\) of modulus \(q_0\) satisfies
+\[
+ \left|\sum_{t\bmod q_0}F(t)e_{q_0}(ht)\right|\ll_\epsilon P^\epsilon G\sqrt{q_0}
+ \qquad(h\bmod q_0).
+\]
+Let \(J_c^{-1}\sum_t F(t)w_1(t)e(\phi(t))\) have \(w_1\) smooth on length \(O(J_c)\), as above. We
+use \(\phi=\alpha/n\) or \(\phi=\alpha/(n+kc d)-\alpha/n\) for a nonzero integer spacing
+\(d=O(J_c)\), on the support where both denominators are positive and comparable to \(V\). Write
+\(u=t/J_c\) and \(\Phi(u)=\phi(J_cu)\), so \(n/V=n_0/V+u\). Set
+\[
+ Y_b=|\alpha|/V\quad\hbox{or}\quad Y_b=(|\alpha|/V)|d|/J_c,
+\]
+respectively. On the common positive dyad, differentiating \(1/v\) twice gives a quantity of order
+one. For the difference, \(2(v+d/J_c)^{-3}-2v^{-3}\) has absolute size comparable to \(|d|/J_c\) by
+the mean-value theorem along this positive segment. Thus \(|\Phi''(u)|\asymp Y_b\), and
+\(|\Phi^{(i)}(u)|\ll_i Y_b\) for \(i\ge1\). These bounds also cover \(\alpha=0\) in the
+nonoscillatory case.
+
+Poisson in \(t\bmod q_0\) gives the sum of the normalized integrals
+\[
+ {\cal I}_h=\int w_1(J_c u)e(\Phi(u)-hJ_c u/q_0)\,du
+\]
+times their complete transforms divided by \(q_0\). For \(Y_b>1\), there are \(O(1+q_0Y_b/J_c)\)
+modes with \(|h|J_c/q_0\le C(1+Y_b)\). Each costs \(O_\epsilon(P^\epsilon/\sqrt{Y_b})\). Indeed the
+derivative of the rescaled phase minus its linear twist is monotone with slope of absolute size
+\(\gg Y_b\). The part on which it is at most \(\sqrt{Y_b}\) in absolute value has length
+\(O(Y_b^{-1/2})\), and integration by parts on each complementary interval costs the same with the
+first-derivative norm of \(w_1\). Apply this on an enclosing interval where both denominators stay
+on positive dyads. For \(Y_b\le1\) these modes cost \(O_\epsilon(P^\epsilon(1+q_0/J_c))\) in total.
+For the remaining nonzero modes, with \(\lambda_h=|h|J_c/q_0>C(1+Y_b)\), the phase derivative has
+size \(\gg\lambda_h\) everywhere. Two integrations by parts give
+\(O_\epsilon(P^\epsilon\lambda_h^{-2})\), since the second and third derivatives cost
+\(O(Y_b)\ll\lambda_h\) and the amplitude has two scaled derivatives. The sum of these bounds is
+\(O_\epsilon(P^\epsilon(1+q_0/J_c))\), by summing \(h^{-2}\) above the cutoff. Combining and
+multiplying by \(G/\sqrt{q_0}\) proves the normalized estimate
+\begin{equation}\label{eq:11}
+ \ll_\epsilon P^\epsilon G\left(q_0^{-1/2}
+                 +\frac{\sqrt{q_0(1+Y_b)}}{J_c}\right).
+\end{equation}
+Estimate \eqlink{11} uses the curvature of the actual difference, including nearly equal
+frequencies. The bin-width upper bound for \(Y_b\) can now be inserted on the right.
+
+\subsection{Translation by a divisor of the period}\label{disp:shift}
+
+For this step write a normalized sum as \(I=J_c^{-1}\sum_t D(t)f(t)\), with \(D\) of period \(p_0\)
+and bounded by \(P^\epsilon\), and \(f\) containing the remaining periodic part, phase and compact
+amplitude. For \(c\le A/2\) take \(a_c=\lfloor A/c\rfloor\ge2\). The prescribed scales give \(p_0
+a_c\ll J_c\). Translating the entire sum by \(jp_0\), using the periodicity of \(D\), and averaging
+yields the identity
+\[
+ J_c I=\sum_t D(t)\frac1{a_c}\sum_{j=1}^{a_c} f(t+jp_0).
+\]
+The union of the shifted supports is contained in an interval of length \(O(J_c)\). Cauchy there,
+extension of the squared inner sum by zero to all integers, and a change of the summation variable
+give
+\[
+ |I|^2\ll_\epsilon P^\epsilon\left\{\frac1{a_c}
+  +\frac2{a_c^2}\sum_{h=1}^{a_c-1}(a_c-h)
+       \left|\frac1{J_c}\sum_t f(t+p_0h)\overline{f(t)}\right|\right\}.
+\]
+The diagonal uses \(\sum_t|f(t)|^2\ll_\epsilon J_cP^\epsilon\). Both translated amplitudes keep
+their derivative bounds, with support on the common positive dyad. For \((p_0,q_0)=1\), the spacing
+\(p_0 h\) gives a bad-prime multiplier at most \(\sqrt{(q_0,h)}\) in the complete bound, beyond the
+already allowed bad primes. At each fixed record or record pair its average is
+\(O_\epsilon(P^\epsilon)\), using
+\[
+ \frac1{a_c}\sum_{h=1}^{a_c}(q_0,h)
+ =\frac1{a_c}\sum_{d\mid q_0}\varphi(d)\lfloor a_c/d\rfloor
+ \le\tau(q_0).
+\]
+We apply this divisor bound to the shifts at fixed records before averaging over the records. See
+also \cite[Section~4]{irving} and \cite[Proposition~4.12]{polymath}.
+
+\subsection{Four choices of the remaining modulus}\label{disp:rows}
+
+For a scale \({\cal Q}\) put \(\mathcal U_c({\cal Q},Y)={\cal Q}^{-1/2}+\sqrt{{\cal Q}(1+Y)}/J_c\).
+We keep the arithmetic weight explicit until the appropriate average. Factors \(P^{O(\eta)}\) in
+\(1+Y\) can be absorbed into the final \(P^\epsilon\).
+
+\paragraph{Direct completion.} For an unequal pair retain the entire period \(q_0=r b_f[\Pi,\Pi']\).
+Then \(q_0g\asymp{\cal Q}=R W^{2+\nu}\), and the local argument gives \(G\ll_\epsilon
+P^\epsilon\sqrt{g\,(r b_f,\Delta)}\). The two terms of \eqlink{11} are bounded, up to constants and
+\(P^\epsilon\),
+\[
+ \frac{g\sqrt{(r b_f,\Delta)}}{\sqrt{\cal Q}},\qquad
+ \sqrt{(r b_f,\Delta)}\,\frac{\sqrt{{\cal Q}(1+TP^\eta/B)}}{J_c}.
+\]
+Taking \(d_*=r b_f\) in the determinant count bounds both weights in the \(\mu\)-integral. Adding
+the coincident contribution and taking the square root from the bin inequality bounds the absolute
+normalized sum by
+\[
+ \ll_\epsilon P^\epsilon
+       \left[(B/D_*)^{1/2}+\mathcal U_c({\cal Q},TP^\eta/B)^{1/2}\right].
+\]
+
+\paragraph{Translate by the outer divisor.} On an unequal pair put the local factor at \(r\),
+including its unit mask, into \(D(t)\) of period \(p_0=r\). Then \(q_0=b_f[\Pi,\Pi']\),
+\(q_0g\asymp{\cal Q}=W^{2+\nu}\), and \(r\) is a unit at every prime of \(q_0\). In a translate
+difference the shared moving primes cost \(g^{1/2}\), the frozen primes cost \((b_f,\Delta)^{1/2}\),
+and coincidences of the translates cost \((q_0,h)^{1/2}\) beyond these factors. Their product
+multiplies the square-root bound for the complete transform. The real phase has size
+\[
+ Y_b\ll (TP^\eta/B)\,r h/J_c
+       \le Y_{\rm out}:=(CTP^\eta/B)\,r a_c/J_c .
+\]
+Average \((q_0,h)^{1/2}\) at fixed records by the shift average. Substituting \(q_0\asymp{\cal
+Q}/g\) gives
+\[
+ |I_{\gamma,\gamma'}|^2\ll_\epsilon P^\epsilon
+ [a_c^{-1}+g\sqrt{(b_f,\Delta)}\,\mathcal U_c({\cal Q},Y_{\rm out})].
+\]
+Integrate \(|I|\) against \(\mu\) using \(\int |I|\,d\mu\le(\int1\,d\mu\int |I|^2\,d\mu)^{1/2}\),
+with \(d_*=b_f\) in the count. After the bin square root the unequal part is
+\(\ll_\epsilon P^\epsilon[a_c^{-1}+\mathcal U_c({\cal Q},Y_{\rm out})]^{1/4}\).
+The coincident cost is again \(\ll_\epsilon P^\epsilon(B/D_*)^{1/2}\). These calculations allow both
+\(\nu=1,2\) whenever the corresponding outer-period row is used.
+
+\paragraph{Translate by the moving pair.} Freeze \(a_2=b_f\), take \(\nu=1\), and write the two
+moving terminals as \(a_1,\widetilde a_1\). For the actual pair use
+\[
+ p_0=[a_1,\widetilde a_1]=a_1\widetilde a_1/g,\qquad
+ q_0=r b_f\asymp{\cal Q}=RW .
+\]
+All moving-prime factors, even those at \(g\), divide the period of \(D(t)\). Choose \(D\) as their
+product, of period dividing \(p_0\) and supremum \(O_\epsilon(P^\epsilon)\). Both \(a_1\) and
+\(\widetilde a_1\) are prime to \(rb_f\), hence so is their lcm. Its size is at most \(C W^2\). The
+shift uses the integer \(p_0\) for this pair. The only remaining poles have base \(n\) at \(r\) and
+\(n+W_0l\) at \(b_f\). At \(p\mid q_0\) with \(p\nmid h\Delta\), the two pole locations in the
+leading correlation differ by \(kc\,p_0h\ne0\bmod p\). Both residues are nonzero, by the two
+explicit numerators above. The local bound is \(O(\sqrt p)\) at every linear twist by the pole
+criterion in Section~\ref{disp:local}. With \(p\mid\Delta\) or \(p\mid h\), \(O(p)\) suffices. Thus
+\[
+ G\ll_\epsilon P^\epsilon\sqrt{(r b_f,\Delta)(q_0,h)},\qquad
+ Y_b\ll (TP^\eta/B)\,p_0 h/J_c
+       \le Y_{\rm mov}:=(CTP^\eta/B)\,W^2a_c/J_c .
+\]
+There is no shared-prime multiplier from the removed period. Applying completion and summing the
+shifts at this pair gives
+\[
+ |I_{\gamma,\gamma'}|^2\ll_\epsilon P^\epsilon
+      [a_c^{-1}+\sqrt{(rb_f,\Delta)}\,\mathcal U_c({\cal Q},Y_{\rm mov})].
+\]
+The upper bound on \(Y_{\rm mov}\) is independent of the moving pair. The weighted determinant count
+with \(d_*=rb_f\) bounds the integral of its gcd multiplier. Cauchy in \(\mu\) and then the bin
+square root give exactly
+\[
+ \ll_\epsilon P^\epsilon
+ \left[(B/D_*)^{1/2}+
+                  \{a_c^{-1}+\mathcal U_c(RW,Y_{\rm mov})\}^{1/4}\right].
+\]
+This order of the two squares permits arbitrary \(\beta_n\) and joint signed modulus weights. The
+determinant diagonal was removed before choosing the pair's period. For instance \(k=4,\ r=5,\ c=3,\
+b_f=11,\ (a_1,\widetilde a_1)=(13,17),\ (j,i)=(1,3)\) give \(p_0=221,\ \Delta=-22\). For a common
+target prime to \(3\cdot5\cdot11\cdot13\cdot17\), the frozen leading numerator vanishes at 11 even
+when \(11\mid l\). At 5 it is nonzero. A shift with \(5\nmid h\) leaves two distinct poles there.
+
+\paragraph{A single record with a smooth second variable.} Return to the Poisson expression before
+the bin square and fix \(a_1,a_2,j\). The function \(\beta_n\overline{\beta_{n'}}A_\gamma(n)\) is
+smooth on the progression by hypothesis, also after division of the original smooth slot. Its scaled
+derivatives obey the same bounds. Keep it inside \(f\). Remove only the factor at \(a_1\), with
+period \(p_0=a_1\). The remaining period is \(q_0=r a_2\asymp{\cal Q}=RW\). Each factor of \(a_1\)
+is coprime to \(q_0\). At \(p\mid r\) the single numerator is \(j\) times a unit. At \(p\mid a_2\),
+a record with \(p\mid j\) contributes zero in the original transform. For every surviving \(p\mid
+a_2\) the leading pole at \(n+W_0l=0\) has nonzero coefficient. The shift by the integer \(a_1h\)
+now gives
+\[
+ G\ll_\epsilon P^\epsilon\sqrt{(r,j)(q_0,h)},\qquad
+ Y_b\ll TP^\eta a_1 h/J_c
+       \le Y_{\rm sm}:=CTP^\eta W a_c/J_c .
+\]
+Let \(I_\gamma\) denote the single-record sum divided by \(J_c\), with its scalar omitted. The
+translation and completion estimates, followed by the shift average at this record, give
+\[
+ |I_\gamma|^2\ll_\epsilon P^\epsilon
+       [a_c^{-1}+\sqrt{(r,j)}\,\mathcal U_c(RW,Y_{\rm sm})].
+\]
+Sum with reference mass \(B_0W^2\) over the two terminals and all nonzero signed modes. At fixed
+terminals,
+\(\sum_{1\le |j|\le B_0}(r,j)\le 2\sum_{d\mid r}\varphi(d)\lfloor B_0/d\rfloor\le2B_0\tau(r)\).
+Thus the squared bound averages to \(O_\epsilon(P^\epsilon[a_c^{-1}+\mathcal U_c(RW,Y_{\rm sm})])\).
+Cauchy for the mean absolute value takes one square root. Averaging one record at a time removes the
+frequency-pair diagonal and the bin factor.
+
+\subsection{Restoring the shared divisor, shifts and outer square}\label{disp:assembly}
+
+The preceding normalized bounds apply separately for each \(r,l,c,n_0\) and each frozen terminal.
+Denote the bound at \(c\), without its harmless \(P^\epsilon\), by \(E_c\). In the one-moving case
+sum \(O(W)\) choices of \(b_f\) times \(D_*\asymp B_0W\). The two-moving case has \(D_*\asymp
+B_0W^2\), and the smooth case uses that same reference mass directly. Sum at most \(kc\) classes,
+each with normalization \(J_c\), so that \(kcJ_c=V\). Restore \(c/Z\) from Poisson and \((c,l)/c\)
+from the shared primes. At a fixed \(r\), the absolute resulting contribution at \(c\) to the first
+square is at most
+\[
+ \begin{split}
+ &\ll_\epsilon P^\epsilon\frac cZ\,V\, B_0W^2
+                   \sum_{0<|l|\ll K}\frac{(c,l)}c\, E_c\\
+ &\ll_\epsilon P^\epsilon\,\frac{KVS^2}{c^3} E_c .
+ \end{split}
+\]
+Indeed \(\sum_{0<|l|\ll K}(c,l)\ll K\tau(c)\) by the divisor sum, \(W=S/c\), and \(cB_0/Z=P^\eta\).
+This extraction is made with the *absolute value of the fixed-class scalar*. No averaging under a
+complex sign or independence of terminal weights is required. With every inner sum estimated
+trivially the same formula holds with \(E_c=1\). Hence in all translated cases the part \(c>A/2\),
+where \(a_c\) could be too short, costs \(O_\epsilon(P^\epsilon KVS^2 A^{-2})\) per \(r\).
+
+For the remaining range let \(\mathcal D={\cal Q}|_{c=1}\) denote the dyadic scale, and write
+\({\cal Q}=\mathcal D/c^\lambda\). In the direct and outer cases \(\lambda=2+\nu\). In the moving
+and smooth cases \(\lambda=1\). The three translating periods are bounded by constants times
+\(P_0=R,S^2,S\), respectively. Since \(a_c\asymp A/c,\ J_c=J/c\), the phase bounds above are
+respectively at most \(C TP^\eta P_0 A/(BJ)\) in the arbitrary cases and \(C TP^\eta P_0 A/J\) on
+the smooth row. For moving and smooth periods the sharper bounds include \(c^{-2}\) and \(c^{-1}\),
+respectively. In particular the shift support requirement follows from \(P_0A\ll J\) for every
+\(c\le A/2\).
+
+For an explicit check of the \(c\)-sum, if the power of \(\mathcal U_c\) in the unsquared normalized
+record bound is \(\gamma\), its two terms grow relative to \(c=1\) by at most
+\(c^{\lambda\gamma/2}\) and \(c^{(1-\lambda/2)\gamma}\). This follows by substituting \({\cal
+Q}=\mathcal D/c^\lambda,\ J_c=J/c\) separately in the two summands. Here \(\gamma=1/2\) for direct
+and smooth, and \(1/4\) for the two arbitrary translates. The shift diagonal grows by \(c^\gamma\)
+on a translated row. The separate bin diagonal has
+\[
+  (B/D_*)^{1/2}
+   =(B/(Z S^\nu P^\eta))^{1/2}\,c^{(1+\nu)/2}.
+\]
+All exponents of \(c\) are at most \(3/2\), so \(\sum_{c\ge1}c^{-3}c^{3/2}<\infty\). The tail cost
+after the outer normalization is \(O_\epsilon(P^\epsilon ZA^{-2})\), bounded by its row's
+shift-diagonal allowance.
+
+Finally multiply the variance at each \(r\) by \(RU\), sum \(O(R)\) moduli \(r\), and divide by
+\((H_*/k)^2\). The common off-diagonal prefactor is
+\[
+ \frac{R^2U KVS^2}{(H_*/k)^2}=Z\,\frac{UV}{X}\asymp Z .
+\]
+The bin term becomes \((ZB/S^\nu)^{1/2}\) after absorbing \(P^{-\eta/2}\). Direct completion
+contributes \(Z[\mathcal D^{-1/4}+\mathcal D^{1/4}J^{-1/2}(1+T/B)^{1/4}]\) with \(\mathcal
+D=RS^{2+\nu}\). The arbitrary translations give \(Z[A^{-1/4}+\mathcal D^{-1/8}+\mathcal
+D^{1/8}J^{-1/4}(1+TP_0A/(BJ))^{1/8}]\), with \((P_0,\mathcal D)=(R,S^{2+\nu})\) or \((S^2,RS)\). The
+smooth translation gives \(Z[A^{-1/2}+(RS)^{-1/4}+(RS)^{1/4}J^{-1/2}(1+TSA/J)^{1/4}]\). Adding the
+two first-square diagonals proves \eqlink{8}. The argument permits \(r=1\) and composite or unit
+moving factors, with empty products equal to one.
+
+\paragraph{The full-interval specialization.} In the notation of Polymath8a
+\cite[Section~5]{polymath}, set \(k=1,\ H_*=X=UV,\ T=B=1,\ \nu=2\). Their variables are \(M=U,\
+N_{\rm PM}=V,\ Q=S\). Then \(Z=RQ^2/M,\ J=N_{\rm PM}\). The square of the bin term is \(R/M\), and
+the square of the incomplete direct term, up to the constant from \(1+T\), is
+\(Q^6R^{5/2}/(M^2N_{\rm PM})\). These are the corresponding two terms of \cite[(5.36) and
+Remark~5.11]{polymath}. The short physical window here introduces the factor \(T\), the signed bin
+width, and the derivative at the actual reciprocal phase.
+
+\section{Verification of the levels}\label{sec:6}
+
+Measure exponents in the ambient \(P\). Let \(v\) be the exponent of the second physical group
+\emph{before} \eqlink{6}, and let \(r',s'\) be the dyadic exponents of \(R,S_0\). Write
+\(\delta=\log_P(k/2)\in[0,0.000050]\) for the stride exponent. Then \(k=2P^\delta\). The factor 2,
+fixed dyadic factors, and the discrepancy between physical and normalized exponents cost
+\(O(1/\log P)\). In the following closed tests put
+\[
+ j=v-\delta-0.000001,\qquad z=\delta+r'+2s'+v-h,\qquad \tau=1-h .
+\]
+Here \(j\) is a conservative exponent for \(J\), and \(z,\tau\) give \(Z_1,T\) up to bounded
+factors. The four domain margins, in the order \(K,S_0,J/S_0,W'/(kRS_0^2)\), are
+\[
+ h+v-1-\delta-r'-0.000001,\quad s',\quad j-s',\quad h-\delta-r'-2s'-0.000001 .
+\]
+The millionth also covers the \(10^{-9}\) exponent loss on the divided smooth slot. Define
+\(\beta=\log_P{\cal B}\), \(t=\log_P A\), and \(x_+=\max(x,0)\). Taking exponents in
+\eqlink{8} gives these additional positive margins for the \emph{squared} error. The quantity
+\(c_0\) is the exponent of \(D_b\), and \(p_0\) in these tests is the exponent of \(P_0\).
+
+For direct completion with \(m=1,2\), put \(c_0=r'+(2+m)s'\). The
+three margins are
+\[
+ (ms'-z-\beta)/2,\qquad c_0/4-z,\qquad
+ j/2-c_0/4-z-(\tau-\beta)_+/4 .
+\]
+For a translate with arbitrary coefficients put \((p_0,c_0)=(r',3s')\)
+or \((2s',r'+s')\), according to the period removed. The margins are
+\[
+ \begin{gathered}
+ (s'-z-\beta)/2,\quad j-p_0-t,\quad t/4-z,\quad c_0/8-z,\\
+ \bigl[2j-c_0-8z-(\tau+p_0+t-j-\beta)_+\bigr]/8 .
+ \end{gathered}
+\]
+For a smooth translate put \((p_0,c_0)=(s',r'+s')\) and use
+\[
+ j-p_0-t,\quad t/2-z,\quad c_0/4-z,\quad
+ \bigl[2j-c_0-4z-(\tau+p_0+t-j)_+\bigr]/4 .
+\]
+
+For a physical cell \([v_0,v_1]\) of level \(d\) choose a terminal cap \(\sigma\), put
+\(\rho=d-\sigma\), and impose
+\[
+ 0\le r'\le\rho,\qquad \theta-\rho\le s'\le\sigma,\qquad \theta=h-0.500130 .
+\]
+The small dyadic endpoint shifts cost \(O(1/\log P)\) and are absorbed by the strict surplus.
+We require \(0<\theta-\rho\le\sigma<d\), and \(\max(\sigma,\rho)\ge 0.310\) on primes. In
+\appcert{} the list of trial caps is finite and explicit. For a cap set
+\(z_{\max}=0.000050+d+\sigma+v_1-h\). Allow \(\beta=m\sigma-z_{\max}-0.000100\) when
+nonnegative, and also \(\beta=0\) for a direct completion. On a smooth slot take \(\beta=0\).
+A translate has \(t=4(z_{\max})_++ 0.000100\) for an arbitrary slot and \(t=2(z_{\max})_++
+0.000100\) for a smooth slot. Rounding \(P^\beta,P^t\) to integers changes constants only.
+Each tested function is affine or affine minus a positive multiple of a positive part of an
+affine function. It is therefore concave on the rectangle in \(v,\delta,r',s'\). Every point
+is a convex combination of the 16 corners. A single choice of cap, method, \(\beta,t\) passing
+all 16 corners proves the whole cell.
+
+\begin{table}[htbp]
+\centering
+\caption{Levels and numbers of cells certified by each completion. The last
+row gives the least margin among the domain and squared-error tests.}
+\label{tab:cells}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Primes at \(Y\) & Triples at \(N\)\\
+\midrule
+Length exponent \(h\) & 0.999990 & 0.914990\\
+Low-conductor exponent \(\theta\) & 0.499860 & 0.414860\\
+High level \(d\) & 0.513000 & 0.423337 to 0.456199\\
+\addlinespace
+Smooth translate & 429 & 0\\
+Outer translate & 0 & 72\\
+Moving translate & 203 & 150\\
+Direct, one moving factor & 339 & 27\\
+Direct, two moving factors & 215 & 85\\
+\midrule
+Total & 1,186 & 334\\
+Least margin & \(200/(8\cdot10^6)\) & \(155/(8\cdot10^6)\)\\
+ & \(=0.000025\) & \(=0.000019375\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For primes the cells have width \(0.000160\), with the last cell in
+each range shortened at the endpoint. The smooth range is
+\([0.310494,0.379006]\). The range for arbitrary coefficients is
+\([0.378994,0.500000]\). At \(v=1/2\) the groups may be taken in either
+order. The 334 triple cells cover \([0.333000,0.500000]\) in steps of
+\(0.000500\), each at its listed level. For instance, on
+\([0.443500,0.444000]\) one can take
+\[
+ d=0.442283,\qquad \sigma=0.083923,\qquad \rho=0.358360 .
+\]
+Then
+\(z_{\max}=0.055266\), and moving-pair translation gives
+\(c_0/8-z=0.442283/8-0.055266=0.000019375\) at the upper corner. \appcert{} checks all
+\(16(1186+334)=24320\) corners with exact integers. The padding at the ends, the smaller
+member of the actual split, and ordinary treatment of boxes crossing a level boundary in
+\seclink{4} cover the change from log-exponent coordinates to actual dyads.
+
+The first smooth cell puts a limit on the available prime level even
+before subtracting the switched costs. Take
+\([v_0,v_1]=[0.310494,0.310654]\), \(h=0.999990\) and
+\(\delta=0.000050\). At \(v_0\) the first domain test gives
+\(\rho<0.310433\). At \(v_1,\ r'=\rho,\ s'=\sigma\), the last smooth
+test requires \(2j>d+4z\). Substituting
+\(\sigma=d-\rho,\ j=v_1-\delta-0.000001\) and
+\(z=\delta+d+\sigma+v_1-h\) gives \(9d<4.620082\).
+Conversely \(d=0.513330,\ \rho=0.310423,\ \sigma=0.202907\) and
+\(t=0.054002\) pass all 16 corners of this cell with least margin
+\(0.000010\). This calculation concerns the particular smooth
+estimate and the stated cell.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:P}]
+
+For \(e\le Y^{0.499860}\), \seclink{3} gives the model and every fixed log saving on each
+actual piece. For \(e>Y^{0.499860}\), the prime identity, its free-slot cases, and the packed
+lower and marked upper supports of \seclink{4} produce exactly \eqlink{7}. Take the square
+root of \eqlink{8} with the prime column of Table~\ref{tab:cells}. Sum over the fixed number
+of convolution types, polylogarithmically many dyads, and the two reciprocal cofactors. The
+divided term has normalization \(W/(kd_1)\), at most \(W/k\). Choose the Fourier truncation
+and divisor-bound exponents sufficiently small after the displayed margins and \(10^{-9}\)
+cutoff. The error from genuinely large \(d_1\) then also has a power saving. The total high
+part is \(O_A(W/(kL^A))\) for every fixed \(A\). Since \(\varphi(q)\le k\), summation over the
+window partition gives \eqlink{P}.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:S}]
+
+Take \(P=N\). For the low part of every box use the true prime factors and the reflected
+interval length in \seclink{3}. Each interior triple above the ordinary range has its actual
+largest-prime split and the corresponding bound in \eqlink{8}, giving \(O_A(W/(kL^A))\) on the
+signed upper polynomial. Quartets and boundary boxes use only the low-conductor part. Summing
+the pieces and increasing the initial accuracy by the fixed power needed for the box count
+gives \eqlink{S} in the normalization stated in \seclink{2}. Both derivations are
+unconditional. Their main terms use the possibly ineffective small-conductor estimate.
+\end{proof}
+
+\subsection{Direct completion at \texorpdfstring{\(u=15/16\)}{u = 15/16}}\label{sec:short}
+
+At this value take \(Z=Y^{0.499860}=N^{D_0}\), with \(D_0=0.46861875\).
+For both prime polynomials in Proposition~\ref{prop:P} every inducing
+conductor now satisfies \(e\le Z\). The proof in \seclink{3} therefore
+applies to these weights directly. The reflected length permits
+\(h=0.937490,\ \theta=0.437360\), since \(0.9375(0.99999)=0.937490625\). The argument in
+\seclink{3} applies with at least its previous length surplus. Every quartet uses the ordinary
+level \(\theta\). For a triple cell with left endpoint \(v_0\), set
+\[
+ t(v_0)=10^{-6}\left\lfloor 10^6(h-2/3+5v_0/12)\right\rfloor-0.000400,\qquad
+ d=\begin{cases}
+       \theta,&t(v_0)\le\theta,\\
+       t(v_0)+0.000040,&t(v_0)>\theta .
+   \end{cases}
+\]
+On the 198 cells with \(d>\theta\) put
+\(\rho=v_0-(1-h)-0.000050-0.000300,\ \sigma=d-\rho\).
+Use direct completion with two moving terminals and one frequency interval
+(\(m=2,\ \beta=0\) in the exponent tests). The three additional
+inequalities are
+\[
+  2s'>z,\qquad r'+4s'>4z,\qquad
+  2j>r'+4s'+4z+1-h .
+\]
+For the last one take \(r'=\rho,\ s'=\sigma,\ \delta=0.000050\) and
+\(v=v_0+0.000500\). Each substitution decreases the difference between
+the two sides. At this corner a lower bound for the difference is
+\[
+ 12(0.000360)-13(0.000050)-7(0.000300)-2(0.000001)-2(0.000500)
+ =0.000568 .
+\]
+Over all 3,168 corners, the minima in millionths for the four domain
+tests and the three direct tests are respectively
+\[
+ (299,\ 720,\ 301543,\ 400487),\qquad (800,\ 272048,\ 568).
+\]
+After the divisions appropriate to the squared bound the least margin
+is \(568/(4\cdot10^6)=0.000142\). The other 136 cells, all quartets
+and boxes crossing a level boundary use only \seclink{3}. This proves
+the required product estimate at levels from \(0.437360\) to \(0.478588\).
+The calculation in \appcert{} tests all 16 corners of every direct cell.
+
+\section{Evaluation of the sieve lower bound}\label{sec:7}
+
+Uniformly for \(\alpha\) in any fixed compact subinterval of \((0,\infty)\), Mertens gives
+\[
+ \frac{V_{N,q}(N^\alpha)}{V_{N,q}(N^a)}=\frac{a}{\alpha}(1+o(1)).
+\]
+Indeed \((1-1/(\ell-1))/(1-1/\ell)=1-(\ell-1)^{-2}\) at an odd prime.
+For \(\eta=\min(a,\alpha)\) at most \(\log(Nq)/(\eta L)\) prime divisors
+of \(Nq\) are at least \(N^\eta\). Their total reciprocal mass thus tends
+uniformly to zero. The full product gives \(V_{N,q}(N^a)\gg1/L\). The error bounds \eqlink{P}, \eqlink{S}
+with sufficiently large fixed \(A\) are therefore \(o(M_q)\) after the partitions used above.
+
+On the physical prime side \(\int_I dy/\log y=(1+O(1/L))H/\log Y\). On a product of \(j\)
+primes change the last coordinate to \(y/\prod_{\nu<j}p_\nu\) at fixed \(y\in N-I\), and write
+\(t_\nu=\log_N p_\nu\). The Jacobian and last logarithm give \(dy/L\) times
+\[
+ d\mu_j=\frac{dt_1\cdots dt_{j-1}}{t_1\cdots t_j},\qquad
+ t_j=\log_N y-\sum_{\nu<j}t_\nu .
+\]
+Since \(N/4\le y\le N\) we can replace \(\log_N y\) by 1 in the limiting domain. All factors
+in the denominator are bounded away from zero. The added collars for ordering, marks, and the
+finitely many changes of level have \(o(1)\) measure uniformly, including at \(u=1\). Thus the
+factor on \(d\mu_j\) is \(H/\log N\). Dividing by the prime normalization in \eqlink{1}
+multiplies \emph{each} switched contribution by \(u=\log Y/\log N\).
+
+In one band \(l\le u\le r\) set \(D_0=0.513l\), so the original level \(N^{D_0}\) is allowed
+throughout. The probability of the prescribed mark \(m\mid N-p\) in \eqlink{P} is \(1/(m-1)\).
+On \(m=N^t,\ a\le t\le b\), partial summation gives \(dt/t\) after summing the primes.
+Omitting the finitely many factors of \(Nq\) in this range changes the integral by \(o(1)\).
+The lower coefficient for the two original terms of \eqlink{2}, in units of \(M_q\), is
+\begin{equation}
+ f_1(D_0/a)-\tfrac12\int_a^b F_1((D_0-t)/a)\frac{dt}{t}+o(1). \label{eq:12}
+\end{equation}
+For \(D_0-t<2a\), use the upper sieve at \(N^{(D_0-t)/2}\). Its ratio to \(V_{N,q}(N^a)\)
+times \(F_1(2)\) is \(Ea/(D_0-t)+o(1)\), giving the very same integrand, since \(1<(D_0-b)/a\)
+and \(sF_1(s)=E\) there. For other marks use \(N^a\).
+
+\subsection{The three switched integrals}
+
+For a switched box of level exponent \(d\) in \eqlink{S},
+\(V_{N,q}(N^{d/2})F_1(2)/V_{N,q}(N^a)=(1+o(1))Ea/d\). This multiplies \(d\mu_j\) on the ordered
+simplex. Write \(C_{3,0},C_{3,1},C_{4,1}\) for the resulting integrals,
+including their weights in \eqlink{2} and before multiplication by \(u\).
+Let \(w\) be the largest triple exponent, \(R_0=1-w\), \(b_0=b\) and \(b_1=a\).
+The least exponent ranges from \(t_0\) to \(t_1\), where
+\[
+ t_0=\max(b_i,1-2w),\qquad
+ t_1=
+ \begin{cases}
+ \min(R_0/2,R_0-b)&(i=0),\\
+ \min(R_0/2,R_0-b,b)&(i=1).
+ \end{cases}
+\]
+The interval for the least exponent \(t\) comes from \(t\le R_0-t\le w,\ R_0-t\ge b\), with
+the prescribed mark condition for \(t\). Integrating \(dt/[t(R_0-t)]\) gives
+\begin{equation}
+ C_{3,i}=\frac{Ea}{1+i}\int_{1/3}^{1-b-b_i}
+   \frac{1_{t_1>t_0}}{wR_0\,d(\min(w,1-w))}
+   \log\!\frac{t_1(R_0-t_0)}{t_0(R_0-t_1)}\,dw,\qquad i=0,1. \label{eq:13}
+\end{equation}
+The integrand is taken to be zero on an empty least-factor interval. The notation \(d(\cdot)\)
+gives the level from \seclink{6}. The ordinary choice at cell boundaries changes the limiting
+integral by zero.
+
+For the one-mark quartet, the other three exponents are at least \(b\) with sum \(1-t\).
+Rescale them to sum 1 and write \(G_3(T_0)\) for their ordered simplex mass with minimum
+\(1/T_0\), in the measure \(dx_1dx_2/(x_1x_2x_3)\). At \(T_0=3\) the mass vanishes.
+Differentiating the lower endpoint \(x_1=1/T_0\) gives \(G_3'(T_0)=\log(T_0-2)/(T_0-1)\).
+Indeed, with \(R=1-1/T_0\), the remaining integral is \(\int_{1/T_0}^{R/2}
+dv/[v(R-v)]=\log(T_0-2)/R\), and the moving endpoint contributes \(1/T_0\). The scaling of the
+two coordinates and the three denominators contributes \(1/(1-t)\). Hence
+\begin{equation}
+ C_{4,1}=\frac{Ea}{2d_4}\int_a^{1-3b}\frac{G_3((1-t)/b)}{t(1-t)}\,dt,\qquad
+ G_3(3+z)=\int_0^z\frac{\log(1+y)}{2+y}\,dy,\qquad d_4=0.414860 . \label{eq:14}
+\end{equation}
+We have \(0\le z<0.21\). The absolute coefficient of degree \(i\ge1\) in the integrand power
+series is \(c_i=\sum_{j=1}^i1/(j2^{i-j+1})\) with sign \((-1)^{i-1}\). Since
+\(c_{i+1}=c_i/2+1/(2(i+1))\le3c_i/2\), its alternating series through degree 9 gives an upper
+bound throughout this interval. Integrate this upper polynomial term by term to enclose
+\(G_3(3+z)\).
+
+\subsection{The two prime-sum integrals and the subtraction}
+
+For the lower term of \eqlink{12}, \(5<s=D_0/a<6\). Integrate the delay equations of
+\seclink{1}, first for \(F_1\), then for \(f_1\), interchanging the two finite integrals. This
+gives
+\begin{equation}
+ \begin{split}
+ sf_1(s)/E
+   &=\log(s-1)+\int_3^{s-1}
+          \frac{\log(v-2)\log((s-1)/v)}{v-1}\,dv,\\
+ xF_1(x)/E
+   &=1+\int_3^x\frac{\log(v-2)}{v-1}\,dv\quad (3\le x\le5).
+ \end{split} \label{eq:15}
+\end{equation}
+For \(1\le x\le3\) the last integral is replaced by zero. In the mark term of \eqlink{12}
+integrate \(dt/[t(D_0-t)]\) first. With \(L_1(t)=\log[t(D_0-a)/(a(D_0-t))]\) and
+\(u_1=(D_0-a)/a\), its positive contribution to be subtracted is
+\begin{equation}
+ \frac{Ea}{2D_0}\left(L_1(b)+
+       \int_3^{u_1}\frac{\log(v-2)L_1(\min(b,D_0-av))}{v-1}\,dv\right). \label{eq:16}
+\end{equation}
+
+\appcert{} uses outward rectangles in \eqlink{13}--\eqlink{16}. In the lower integral of
+\eqlink{15} take \(\log(v-2)\) at the left end, and \(\log((s-1)/v)\) and \(1/(v-1)\) at the
+right. For the upper integral in \eqlink{16} take the increasing log at the right, and the
+other two positive factors at the left. In \eqlink{13} enlarge the least-factor interval over
+the \(w\)-cell, use the least possible \(d,w,R_0\), and evaluate the log with the smallest
+\(R_0\), since at fixed \(t_0<t_1\) this logarithm decreases with \(R_0\). The certificate
+verifies that the enlarged endpoints stay below that smallest \(R_0\). In \eqlink{14} use
+\(t\) from the left end and \(1-t\) from the right in the denominator. The upper polynomial is
+evaluated at the left end's \(z\), since the true \(G_3\) is increasing in \(z\). The
+resulting inequalities bound each exact integral from the stated side.
+
+Denote the lower term of \eqlink{12} by \(F_{\rm low}=f_1(D_0/a)\)
+and its positive mark integral by \(F_{\rm mark}\), including the factor
+\(1/2\). For \(l\le u\le r\) the level \(D_0=0.513l\) is available
+on the entire band. Since all three switched integrals are positive,
+\eqlink{2} gives
+\[
+ \frac{G}{M_q}\ge F_{\rm low}-F_{\rm mark}
+             -r(C_{3,0}+C_{3,1}+C_{4,1})+o_D(1).
+\]
+Table~\ref{tab:terms} shows the subtraction on the first band.
+For the next ten bands the three switched integrals have the same
+upper bounds, while \(F_{\rm low},F_{\rm mark}\) are evaluated at the
+new \(D_0\). Table~\ref{tab:bands} gives all eleven results.
+
+\begin{table}[htbp]
+\centering
+\caption{Directed bounds for the subtraction. The last column uses the
+levels of Section~\ref{sec:short}.}
+\label{tab:terms}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & \(0.915\le u\le0.9151\) & \(u=15/16\)\\
+\midrule
+\(F_{\rm low}\), lower       & 0.998449157134350941 & 0.998413639688187841\\
+\(F_{\rm mark}\), upper      & 0.665810621423057696 & 0.667204767962722972\\
+\(C_{3,0}\), upper           & 0.039504437352400155 & 0.038664373471630222\\
+\(C_{3,1}\), upper           & 0.323141867248518141 & 0.313520510607384062\\
+\(C_{4,1}\), upper           & 0.000714961584285773 & 0.000678271934291897\\
+\(r\sum C_{j,i}\), upper     & 0.332511894686080244 & 0.330809208762474545\\
+\midrule
+Difference, lower           & 0.000126641025213001 & 0.000399662962990324\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Lower bounds for \(G/M_q\) before the uniform \(o_D(1)\) term.
+The bounds in the second and fourth columns are in units of \(10^{-18}\).}
+\label{tab:bands}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+Range of \(u\) & Lower bound & \hspace{1em}Range of \(u\) & Lower bound\\
+\midrule
+\([0.915,0.9151]\) & 126641025213001 & \hspace{1em}\([0.921,0.927]\) & 1322016818344361\\
+\([0.9151,0.9153]\) & 147834258528978 & \hspace{1em}\([0.927,0.936]\) & 3347485651595699\\
+\([0.9153,0.9157]\) & 190027807147246 & \hspace{1em}\([0.936,0.950]\) & 5801455543522528\\
+\([0.9157,0.9165]\) & 273644297605036 & \hspace{1em}\([0.950,0.970]\) & 9356597066559066\\
+\([0.9165,0.918]\) & 474139477083042 & \hspace{1em}\([0.970,1]\) & 12148371369014755\\
+\([0.918,0.921]\) & 770949369108093 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The smallest entry is \(0.000126641025213001\). It exceeds \(0.00012\),
+which proves \eqlink{1} uniformly and gives Theorem~\ref{thm:small}.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:classical}]
+Use \(D_0=0.46861875\), the direct triple levels from Section~\ref{sec:short}
+and \(d_4=0.437360\). With \(r=u=15/16\), Table~\ref{tab:terms} gives
+\[
+ \begin{aligned}
+ &0.998413639688187841-0.667204767962722972-0.330809208762474545\\
+ &\hspace{3em}=0.000399662962990324>0.000383 .
+ \end{aligned}
+\]
+All rounding is outward. The uniform \(o_D(1)\) comes from the counting and
+distribution estimates above. Taking \(q=1\) and \(I=(Y/4,3Y/4)\) gives
+the asserted count with \(p<N^{15/16}\).
+\end{proof}
+
+\subsection{The endpoint coefficient}\label{sec:sensitivity}
+
+Fix \(u=0.915\). Denote by \(\mathcal C(d_p,\delta_3,\delta_4)\) the
+right side of \eqlink{12} without its \(o(1)\), with \(D_0=u d_p\), less
+\(u(C_{3,0}+C_{3,1}+C_{4,1})\). In \eqlink{13} replace each of the
+334 levels \(d\) by \(d-\delta_3\), and in \eqlink{14} replace \(d_4\)
+by \(d_4-\delta_4\). Thus \(\mathcal C(0.513,0,0)\) is about
+\(0.0001683474592\). Using \(0.9151\) for the multiplier of the switched
+terms on the first band gives about \(0.0001320115958\) before rounding
+the integrals outwards.
+
+\begin{table}[htbp]
+\centering
+\caption{Signs of the limiting endpoint coefficient under losses in the
+prime, triple and quartet levels.}\label{tab:sensitivity}
+\begin{tabular}{@{}rrrc@{}}
+\toprule
+\(d_p\) & \(10^6\delta_3\) & \(10^6\delta_4\) &
+Interval containing \(10^8\mathcal C\)\\
+\midrule
+0.51289954 & 0   & 0   & \((-1.10,-1.09)\)\\
+0.51289956 & 0   & 0   & \((2.26,2.27)\)\\
+0.513      & 224 & 0   & \((42.75,42.76)\)\\
+0.513      & 225 & 0   & \((-32.25,-32.24)\)\\
+0.513      & 224 & 224 & \((7.42,7.44)\)\\
+0.513      & 225 & 225 & \((-67.74,-67.72)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+The delay equations and \(f_1\le1\le F_1\) give \(f_1\) increasing and
+\(F_1\) decreasing in these ranges. Every switched cost increases as its
+level decreases. Continuity and the signs in Table~\ref{tab:sensitivity} give the thresholds
+in the sensitivity remark.
+
+For a way to reproduce the enclosures, split \eqlink{13} at the level
+boundaries, their reflections in \(1/2\), and the intersections of the
+affine functions defining \(t_0,t_1\). Skip empty intervals and write
+the logarithm as the sum and difference of four logarithms of positive
+affine functions. In \eqlink{16} split where \(D_0-av=b\). In
+\eqlink{14} integrate the power series of \(G_3'\) through degree 32.
+Its alternating remainder after integration is at most \(0.21^{34}/34\),
+since \(c_i\le1\).
+
+Subdivide each resulting interval into equal pieces of length at most
+\(2^{-10}\). For a piece of half-length \(h\), integrate the degree-16
+Taylor polynomial at its midpoint. A coefficient of even degree \(j\)
+contributes \(2h^{j+1}/(j+1)\) times that coefficient. To bound the
+tail, use the complex circle of radius \(R=1/64\) about the midpoint.
+In the triple integrand all four logarithm arguments have real part
+greater than \(0.06\) on this disk, since their real values are at
+least \(a\) and their slopes have modulus at most two. In the other
+integrands the same bound holds for the affine logarithm arguments
+after splitting the logarithms in \eqlink{15} and \eqlink{16}.
+The polynomial for \(G_3\) has argument of modulus below \(0.27\).
+The displayed denominators and \(d-\delta_3,d_4-\delta_4>0.4\) then
+bound the absolute value of each scaled integrand by \(10^6\) on its
+circle. Cauchy's estimate bounds the error on a piece by
+\[
+ 2h\,10^6\frac{(h/R)^{17}}{1-h/R},\qquad h/R\le1/32 .
+\]
+The total error from these tails and the polynomial for \(G_3\) is less
+than \(10^{-16}\) in each coefficient. The displayed intervals include
+this error and outward rounding of the finite arithmetic.
+
+\appendix
+\section{An integer certificate for the levels and the final integrals}\label{app:cert}
+
+The first listing gives the 334 triple levels and verifies the inequalities
+in \seclink{6} at every vertex of each rectangle. It uses integers in
+millionths of the exponent. The second listing applies outward rounding
+to the integrals of \seclink{7}. Both listings use the Python 3 standard
+library, in one interpreter session. They can be extracted from this TeX
+file and run in its directory with the following command.
+\begin{Verbatim}[fontsize=\small]
+sed -n '/^# BEGIN CERTIFICATE$/,/^# END CERTIFICATE$/p' main.tex |
+  nice -n 10 python3 -I -B -
+\end{Verbatim}
+
+\subsection{Bounds for logarithms and Euler's constant}
+
+For logarithms set \(Q_0=10^{46}\) fixed-point units. Reduce \(p/q\ge1\) to \(2^s(i/256)y\)
+with \(256\le i<512,\ 1\le y<1+1/i\). For each remaining log use \(2\operatorname{atanh}x\),
+\(x=(y-1)/(y+1)\), with \(0\le x\le1/3\), also for \(\log 2\) and the anchors. Initialize the
+scaled power by flooring \(Q_0x\) and form successive odd powers by multiplying by \(\lfloor
+Q_0x^2\rfloor/Q_0\) and flooring. If the preceding power error, in units of \(Q_0^{-1}\), is
+below 2, the new error is at most \(2/9+1/3+1<2\). Flooring its division by the odd degree
+adds less than one further unit. The program checks there are at most 64 positive terms. Once
+the stored power is zero, the sum of all remaining odd powers, even before division by their
+degrees, is at most \(2/(1-1/9)\) units. The error after doubling is
+at most \(2(64\cdot3+2/(1-1/9))<512\) units. Raising the lower
+logarithm by 512 units therefore gives an upper bound. Combining the shift and two
+logarithms costs at most \(512(s+2)\) units. Equality \(p=q\) is handled exactly.
+
+For \(E=2\exp\gamma\), let \(n=4096,\ m=16\). Compute rational coefficients of
+\(P_m(x)=\sum_{j=1}^m b_j x^j\) by matching
+\[
+ P_m(x)-P_m(x/(1+x))=\log(1+x)-x/(1+x)+O(x^{m+2}).
+\]
+At degree \(h=2,\ldots,m+1\), the target is \((-1)^{h-1}(1/h-1)\). The coefficient from
+\(b_j\) for \(j<h\) is \((-1)^{h-j+1}\binom{h-1}{j-1}\). In particular the next unknown
+\(b_{h-1}\) has coefficient \(h-1\). On \(|x|=1/2\) the residual is bounded by
+\(C_\gamma=2+2\sum_j|b_j|\), since \(|x/(1+x)|\le1\) and \(|\log(1+x)|\le\log2\). Cauchy's
+estimate bounds its power coefficients by \(C_\gamma2^h\). They vanish through degree \(m+1\).
+At \(x=1/t,\ t\ge n\), bound the geometric tail by \(2^{m+3}C_\gamma/t^{m+2}\). Summing and
+telescoping both the polynomial and the exact identity for \(H_n-\log n-\gamma\) gives
+\[
+ |H_n-\log n-\gamma-P_m(1/n)|\le
+ \frac{2^{m+3} C_\gamma}{(m+1)(n-1)^{m+1}} .
+\]
+Use the resulting lower and upper \(\gamma\) and the exponential series through degree 64,
+rounded in the corresponding directions. The positive tail is at most \(2/65!\) for
+\(0<\gamma<1\). Finally multiply by 2. All remaining arithmetic uses exact fractions or
+directed integer division. Output ticks are \(10^{-18}\). There are 36,000 rectangles for each
+original integral, an outer triple mesh of \(1/(2\cdot10^6)\) and 3,600 quartet rectangles.
+The check at \(15/16\) uses 24,000 and 2,800 for the original and quartet counts and the same
+triple mesh.
+
+\subsection{Levels and tests at the vertices}
+
+\begin{Verbatim}[fontsize=\footnotesize]
+# BEGIN CERTIFICATE
+from itertools import product
+
+M = 10**6
+# Exact switched levels in increasing order of the shorter split.
+levels = list(map(int, """
+423337 423484 423581 423728 423875 423972 424119 424266 424412 424510 424656
+424802 424900 425047 425193 425242 425242 425242 425242 425242 425242 425242
+425242 425242 425242 425242 425242 425242 425242 425242 425242 425242 425242
+425242 425242 425242 425242 425242 425242 425242 425242 425242 425242 425242
+425242 425242 425242 425242 425242 425242 425242 425242 425242 425242 425242
+425242 425242 425242 425242 425242 425242 425242 425242 425242 425242 425242
+425242 425242 425242 425242 425242 425242 425339 425486 425632 425779 425974
+426120 426267 426413 426560 426706 426853 427000 427146 427293 427440 427586
+427732 427878 428074 428221 428367 428513 428659 428806 428953 429099 429245
+429392 429538 429685 429831 429978 430174 430320 430467 430613 430760 430906
+431052 431199 431346 431492 431638 431784 431931 432078 432273 432419 432565
+432712 432859 433005 433152 433299 433445 433592 433738 433885 434031 434177
+434373 434519 434666 434812 434958 435105 435252 435398 435544 435690 435837
+435984 436130 436277 436472 436619 436766 436912 437058 437205 437351 437400
+437498 437547 437644 437693 437791 437839 437937 437986 438083 438132 438181
+438279 438328 438425 438474 438572 438620 438718 438767 438864 438913 439011
+439060 439109 439206 439255 439353 439402 439500 439549 439646 439695 439793
+439842 439940 439988 440037 440135 440183 440281 440330 440427 440476 440574
+440623 440721 440769 440867 440916 441013 441062 441111 441208 441257 441355
+441404 441502 441550 441648 441697 441794 441843 441940 441989 442038 442136
+442185 442283 442331 442429 442576 442674 442820 442967 443065 443211 443308
+443455 443552 443699 443797 443943 444089 444187 444333 444431 444578 444675
+444822 444968 445065 445212 445310 445456 445554 445701 445799 445945 446092
+446190 446336 446433 446580 446677 446824 446922 447068 447214 447312 447458
+447556 447703 447800 447947 448093 448190 448337 448435 448581 448679 448826
+448924 449070 449217 449315 449461 449558 449705 449802 449949 450047 450193
+450339 450437 450583 450681 450828 450925 451072 451218 451315 451462 451560
+451706 451804 451951 452049 452195 452342 452440 452586 452683 452830 452927
+453074 453172 453318 453464 453562 453708 453806 453953 454050 454197 454343
+454440 454587 454685 454831 454929 455076 455174 455320 455467 455613 455711
+455808 455955 456052 456199
+""".split()))
+assert len(levels) == 334 and (min(levels),max(levels)) == (423337,456199)
+
+def squared_margin(h, lo, hi, d, cap, mode, minimum):
+    """Accept a fixed method and cap only if one bin width works on the whole cell."""
+    outer=d-cap
+    theta=h-500130
+    if not (0 < theta-outer <= cap < d):
+        return None
+    zmax=50+d+cap+hi-h
+    m=2 if mode=='direct2' else 1
+    direct=mode.startswith('direct')
+    smooth=(mode=='smooth')
+    if smooth:
+        bins=[0]
+    else:
+        bins=[m*cap-zmax-100]
+        if direct:
+            bins.append(0)
+    shift=(2 if smooth else 4)*max(0,zmax)+100
+    for beta in bins:
+        if beta<0:
+            continue
+        # Each exponent margin is multiplied by eight, including curvature eighths.
+        worst=M*8
+        for v,f,r,s in product((lo,hi),(0,50),(0,outer),(theta-outer,cap)):
+            j=v-f-1
+            z=f+r+2*s+v-h
+            tau=M-h
+            terms=[8*(h+v-M-f-r-1),8*s,8*(j-s),8*(h-f-r-2*s-1)]
+            if direct:
+                c=r+(2+m)*s
+                terms += [4*(m*s-z-beta),2*c-8*z,4*j-2*c-8*z-2*max(0,tau-beta)]
+            elif smooth:
+                c=r+s
+                terms += [8*(j-s-shift),4*shift-8*z,2*c-8*z,
+                          4*j-2*c-8*z-2*max(0,tau+s+shift-j)]
+            else:
+                p,c=(2*s,r+s) if mode=='moving' else (r,3*s)
+                terms += [4*(s-z-beta),8*(j-p-shift),2*shift-8*z,c-8*z,
+                          2*j-c-8*z-max(0,tau+p+shift-j-beta)]
+            worst=min(worst,*terms)
+            if worst<minimum:
+                break
+        if worst>=minimum:
+            return worst
+    return None
+
+def witness(h, lo, hi, d, mark, mode, minimum):
+    """Check the finite list of trial terminal-cap exponents in millionths."""
+    pivot=d-lo+M-h+50
+    caps=[pivot+i for i in (80,160,300,650,1200,2400,4300,7600,12500,20500,32500)]
+    caps += [(4*M-7*lo-50)//12+i for i in (160,300,650,1200)]
+    caps += [d-mark-120,d-mark-900]
+    for cap in caps:
+        if max(cap,d-cap)<mark:
+            continue
+        gain=squared_margin(h,lo,hi,d,cap,mode,minimum)
+        if gain is not None:
+            return gain
+    raise ValueError((h,lo,hi,d,mode))
+
+def cells(start, end, step):
+    for lo in range(start,end,step):
+        yield lo,min(end,lo+step)
+
+prime=[]
+for lo,hi in cells(310494,379006,160):
+    prime.append(witness(999990,lo,hi,513000,310000,'smooth',200))
+for i,(lo,hi) in enumerate(cells(378994,500000,160)):
+    if i<203:
+        mode='moving'
+    elif i<534 or 538<=i<546:
+        mode='direct1'
+    else:
+        mode='direct2'
+    prime.append(witness(999990,lo,hi,513000,310000,mode,200))
+# Switched level indices and mode cut points are zero-based.
+switched=[]
+for i,(lo,hi) in enumerate(cells(333000,500000,500)):
+    mode='outer' if i<72 else 'moving' if i<222 else 'direct1' if i<249 else 'direct2'
+    switched.append(witness(914990,lo,hi,levels[i],0,mode,155))
+assert len(prime)==1186 and len(switched)==334
+print('prime and triple cells, corners, certified least margins in eighth-millionths')
+print(len(prime),len(switched),16*(len(prime)+len(switched)),min(prime),min(switched))
+
+# The shorter 15/16 calculation uses a single direct completion without binning.
+g=937490
+short_levels=[]
+short_margins=[]
+for lo,hi in cells(333000,500000,500):
+    d=max(437360,(12*g-8*M+5*lo)//12-400)
+    if d>437360:
+        d+=40  # Increase only the terminal cap on the direct cells.
+    short_levels.append(d)
+    if d==437360:
+        continue
+    rho=lo-(M-g)-50-300
+    cap=d-rho
+    assert 0<437360-rho<=cap
+    for v,f,r,s in product((lo,hi),(0,50),(0,rho),(437360-rho,cap)):
+        j=v-f-1
+        z=f+r+2*s+v-g
+        c=r+4*s
+        short_margins.append(min(4*(g+v-M-f-r-1),4*s,4*(j-s),4*(g-f-r-2*s-1),
+                                 2*(2*s-z),c-4*z,2*j-c-4*z-(M-g)))
+assert len(short_margins)==3168 and min(short_margins)==568
+print('15/16 direct corners and least margin in fourth-millionths',
+      len(short_margins),min(short_margins))
+# END CERTIFICATE
+\end{Verbatim}
+
+\subsection{Directed bounds for the integrals}
+
+\begin{Verbatim}[fontsize=\footnotesize]
+# BEGIN CERTIFICATE
+from fractions import Fraction as Q
+from math import comb, factorial
+
+precision=10**46
+ticks=10**18
+a,b=93000,283500
+
+def ceiling(p, q):
+    return -((-p)//q)
+
+def exact_log_part(p, q):
+    # Lower fixed-point bound for 2 atanh(p/q), 0 <= p/q <= 1/3.
+    assert 0<=3*p<=q
+    power=precision*p//q
+    square=precision*p*p//(q*q)
+    total,degree=0,1
+    while power:
+        total+=power//degree
+        power=power*square//precision
+        degree+=2
+    assert degree<=129
+    return 2*total
+
+logtwo=exact_log_part(1,3)
+anchors=[exact_log_part(i-256,i+256) for i in range(256,512)]
+
+def log_bound(p, q, upper):
+    # Decompose p/q into a power of 2, a table anchor and a short residual.
+    assert p>=q>0
+    if p==q:
+        return 0
+    shift=p.bit_length()-q.bit_length()
+    if p<q<<shift:
+        shift-=1
+    q<<=shift
+    i=256*p//q
+    value=shift*logtwo+anchors[i-256]+exact_log_part(256*p-i*q,256*p+i*q)
+    return value+(512*(shift+2) if upper else 0)
+
+def logq(x, upper):
+    return log_bound(x.numerator,x.denominator,upper)
+
+def floor_scaled(x, scale):
+    return x.numerator*scale//x.denominator
+
+def ceil_scaled(x, scale):
+    return ceiling(x.numerator*scale,x.denominator)
+
+def euler_factor():
+    # Polynomial p(x)-p(x/(1+x)) matches log(1+x)-x/(1+x) through degree 17.
+    n,m=4096,16
+    coeff=[Q(0)]
+    for h in range(2,m+2):
+        target=(-1)**(h-1)*(Q(1,h)-1)
+        matched=sum(coeff[j]*(-1)**(h-j+1)*comb(h-1,j-1) for j in range(1,h-1))
+        coeff.append((target-matched)/(h-1))
+    size=2+2*sum(map(abs,coeff))
+    tail=2**(m+3)*size/((m+1)*(n-1)**(m+1))
+    corrected=(sum(Q(1,i) for i in range(1,n+1))
+               -sum(c*Q(1,n)**j for j,c in enumerate(coeff)))
+    low=floor_scaled(corrected-Q(log_bound(n,1,True),precision)-tail,precision)
+    high=ceil_scaled(corrected-Q(log_bound(n,1,False),precision)+tail,precision)
+    assert 0<low<high<precision
+    lo=hi=term_lo=term_hi=precision
+    for i in range(1,65):
+        term_lo=term_lo*low//(precision*i)
+        term_hi=ceiling(term_hi*high,precision*i)
+        lo+=term_lo
+        hi+=term_hi
+    hi+=ceiling(2*precision,factorial(65))
+    assert hi-lo<10**9
+    return 2*lo,2*hi
+
+Elo,Ehi=euler_factor()
+
+def original(D, n):
+    # Equation (15). D is the prime-side absolute level, in N-millionths.
+    s=D/a
+    assert 5<s<6
+    den=n*s.denominator
+    step=s.numerator-4*s.denominator
+    lower=0
+    for left in range(3*den,3*den+n*step,step):
+        right=left+step
+        first=log_bound(left-2*den,den,False)
+        second=log_bound((s.numerator-s.denominator)*n,right,False)
+        lower+=first*second*den*ticks//(precision**2*(right-den))
+    base=Q(logq(s-1,False),precision)+Q(step*lower,den*ticks)
+    return floor_scaled(Q(Elo,precision)*base/s,ticks)
+
+def marks(D, n):
+    # Equation (16), including its one-half coefficient.
+    top=(D-a)/a
+    assert 3<top<5 and (D-b)/a>1
+    den=n*top.denominator
+    step=top.numerator-3*top.denominator
+    def ratio(t):
+        return logq(t*(D-a)/(a*(D-t)),True)
+    extra=0
+    for left in range(3*den,3*den+n*step,step):
+        right=left+step
+        end=min(b,D-a*Q(left,den))
+        x=log_bound(right-2*den,den,True)
+        extra+=ceiling(x*ratio(end)*den*ticks,precision**2*(left-den))
+    base=Q(ratio(b),precision)+Q(step*extra,den*ticks)
+    return ceil_scaled(Q(Ehi,precision)*a*base/(2*D),ticks)
+
+def triples(one_mark, table):
+    # Equation (13). l,r are the endpoints in units of 1/U for the largest exponent.
+    mesh=2
+    U=mesh*M
+    aa,bb=mesh*a,mesh*b
+    stop=U-bb-(aa if one_mark else bb)
+    total=0
+    for l in range(U//3,stop):
+        r=l+1
+        # The least-factor endpoints and R are stored in twice the outer mesh units.
+        t0=2*max(aa if one_mark else bb,U-2*r)
+        t1=min(U-l,2*(U-l-bb),2*bb if one_mark else 2*U)
+        if t1<=t0:
+            continue
+        R=2*(U-r)
+        # Both sides of the shorter split may meet this interval of table indices.
+        j=(min(l,U-r)-333000*mesh)//(500*mesh)
+        k=min(333,(min(r,U-l,U//2)-333000*mesh)//(500*mesh))
+        assert 0<=j<=k and 0<t0<t1<R
+        d=min(table[j:k+1])
+        logarithm=log_bound(t1*(R-t0),t0*(R-t1),True)
+        total+=ceiling(Ehi*a*U*logarithm*ticks,(1+one_mark)*d*l*(U-r)*precision**2)
+    return total
+
+def quartets(d, n):
+    # Equation (14). Each coefficient already includes integration of its monomial.
+    coeff=[(-1)**(i-1)*sum(Q(1,j*2**(i-j+1)) for j in range(1,i+1))/(i+1)
+           for i in range(1,10)]
+    step=Q(M-3*b-a,n)
+    total=0
+    for i in range(n):
+        t=a+i*step
+        z=(M-t)/b-3
+        assert 0<=z<Q(21,100)
+        polynomial=Q(0)
+        for c in reversed(coeff):
+            polynomial=c+z*polynomial
+        mass=step*a*M*z*z*polynomial/(2*t*(M-t-step)*d)
+        total+=ceil_scaled(Q(Ehi,precision)*mass,ticks)
+    return total
+
+bands=[915000,915100,915300,915700,916500,918000,921000,927000,936000,
+       950000,970000,1000000]
+def subtract(intervals, relative_level, table, d4, n, n4):
+    # Charge every reflected price at the right endpoint of the u-band.
+    costs=(triples(0,table),triples(1,table),quartets(d4,n4))
+    print('upper zero-mark triple, one-mark triple and one-mark quartet',*costs)
+    outcomes=[]
+    for l,r in intervals:
+        D=relative_level*Q(l,M)
+        lower=original(D,n)
+        debit=marks(D,n)
+        net=lower-debit-ceiling(r*sum(costs),M)
+        outcomes.append(net)
+        print(l,r,lower,debit,net)
+    return min(outcomes)
+
+main=subtract(zip(bands,bands[1:]),513000,levels,414860,36000,3600)
+short=subtract([(937500,937500)],499860,short_levels,437360,24000,2800)
+print('least net in units of 1e-18, full range and 15/16',main,short)
+assert main>120_000_000_000_000 and short==399_662_962_990_324
+# END CERTIFICATE
+\end{Verbatim}
+
+\pdfbookmark[1]{References}{biblio}
+\begin{thebibliography}{99}
+
+\bibitem{bfi}
+E. Bombieri, J. B. Friedlander and H. Iwaniec,
+\pcite{https://doi.org/10.1007/BF02399204}{Primes in arithmetic progressions to large moduli},
+\emph{Acta Math.} \textbf{156} (1986), 203--251.
+
+\bibitem{cai02}
+Y. Cai, \pcite{https://doi.org/10.1007/s101140200168}{Chen's theorem with small primes},
+\emph{Acta Math. Sin. (Engl. Ser.)} \textbf{18} (2002), 597--604.
+
+\bibitem{cai08}
+Y. Cai, \pcite{https://doi.org/10.1016/j.jnt.2007.04.010}{On Chen's theorem (II)},
+\emph{J. Number Theory} \textbf{128} (2008), 1336--1357.
+
+\bibitem{cai15}
+Y. Cai, \pcite{https://doi.org/10.11650/tjm.19.2015.4973}{A remark on Chen's theorem with small primes},
+\emph{Taiwanese J. Math.} \textbf{19} (2015), 1183--1202.
+
+\bibitem{cailu}
+Y. Cai and M. Lu, \pcite{https://doi.org/10.4064/aa-91-4-311-323}{Chen's theorem in short intervals},
+\emph{Acta Arith.} \textbf{91} (1999), 311--323.
+
+\bibitem{chen}
+J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes,
+\emph{Scientia Sinica} \textbf{16} (1973), 157--176.
+
+\bibitem{cp}
+T. Cochrane and C. Pinner,
+\pcite{https://doi.org/10.1016/j.jnt.2005.04.001}{Using Stepanov's method for exponential sums involving rational functions},
+\emph{J. Number Theory} \textbf{116} (2006), 270--292.
+
+\bibitem{fi}
+É. Fouvry and H. Iwaniec,
+\pcite{https://doi.org/10.4064/aa-42-2-197-218}{Primes in arithmetic progressions},
+\emph{Acta Arith.} \textbf{42} (1983), 197--218.
+
+\bibitem{gr}
+S. W. Graham and C. J. Ringrose,
+\pcite{https://doi.org/10.1007/978-1-4612-3464-7_18}{Lower bounds for least quadratic non-residues},
+in \emph{Analytic Number Theory}, Progr. Math. \textbf{85}, Birkhäuser, 1990, 269--309.
+
+\bibitem{hbhybrid}
+D. R. Heath-Brown, \pcite{https://doi.org/10.1007/BF01578069}{Hybrid bounds for Dirichlet \(L\)-functions},
+\emph{Invent. Math.} \textbf{47} (1978), 149--170.
+
+\bibitem{hb}
+D. R. Heath-Brown, \pcite{https://www.numdam.org/item/AST_1982__94__61_0/}{Sieve identities and gaps between primes},
+in \emph{Journées arithmétiques, Metz 1981}, Astérisque \textbf{94} (1982), 61--65.
+
+\bibitem{irving}
+A. J. Irving,
+\pcite{https://doi.org/10.1093/imrn/rnu149}{The divisor function in arithmetic progressions to smooth moduli},
+\emph{Int. Math. Res. Not. IMRN} (2015), 6675--6698.
+
+\bibitem{iwaniec}
+H. Iwaniec, \pcite{https://doi.org/10.4064/aa-36-2-171-202}{Rosser's sieve},
+\emph{Acta Arith.} \textbf{36} (1980), 171--202.
+
+\bibitem{iwerror}
+H. Iwaniec,
+\pcite{https://doi.org/10.4064/aa-37-1-307-320}{A new form of the error term in the linear sieve},
+\emph{Acta Arith.} \textbf{37} (1980), 307--320.
+
+\bibitem{li24}
+R. Li, \pcite{https://www.yau-awards.com/uploads/file/20241106/20241106151351_93986.pdf}{On Chen's theorem, Goldbach's conjecture and applications of sieve methods}, preprint (2024).
+
+\bibitem{li25}
+R. Li, \pcite{https://arxiv.org/abs/2309.03218v7}{Remarks on additive representations of natural numbers},
+arXiv:2309.03218v7 (2025).
+
+\bibitem{li26a}
+R. Li,
+\pcite{https://arxiv.org/abs/2602.20917v6}{Primes in arithmetic progressions to large moduli and refinements of Harman's sieve},
+arXiv:2602.20917v6 (2026).
+
+\bibitem{li26b}
+R. Li,
+\pcite{https://arxiv.org/abs/2611.29075v1}{Primes in arithmetic progressions to large moduli with multilinear weights},
+Preprint, arXiv:2611.29075v1 (2026).
+
+\bibitem{licai}
+Y. Li and Y. Cai, \pcite{https://doi.org/10.1007/s11401-011-0645-4}{Chen's theorem with small primes},
+\emph{Chinese Ann. Math. Ser. B} \textbf{32} (2011), 387--396.
+
+\bibitem{lichtman}
+J. D. Lichtman,
+\pcite{https://arxiv.org/abs/2309.08522}{Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier},
+arXiv:2309.08522 (2023).
+
+\bibitem{linnik}
+Yu. V. Linnik, \emph{\pcite{https://doi.org/10.1090/mmono/004}{The Dispersion Method in Binary Additive Problems}},
+Translations of Mathematical Monographs \textbf{4}, American Mathematical Society, 1963.
+
+\bibitem{mz}
+K. Matomäki and S. Zuniga-Alterman,
+\pcite{https://doi.org/10.1017/S0305004125000258}{Weighted sieves with switching},
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{179} (2025), 351--372.
+
+\bibitem{mv}
+H. L. Montgomery and R. C. Vaughan,
+\pcite{https://doi.org/10.1112/S0025579300004708}{The large sieve},
+\emph{Mathematika} \textbf{20} (1973), 119--134.
+
+\bibitem{mvbook}
+H. L. Montgomery and R. C. Vaughan,
+\emph{\pcite{https://doi.org/10.1017/CBO9780511618314}{Multiplicative Number Theory I. Classical Theory}},
+Cambridge Studies in Advanced Mathematics \textbf{97}, Cambridge University Press, 2007.
+
+\bibitem{polymath}
+D. H. J. Polymath,
+\pcite{https://doi.org/10.2140/ant.2014.8.2067}{New equidistribution estimates of Zhang type},
+\emph{Algebra Number Theory} \textbf{8} (2014), 2067--2199.
+Equation numbers follow \pcite{https://arxiv.org/abs/1402.0811}{arXiv:1402.0811}.
+
+\bibitem{rivis}
+S. Rivis,
+\pcite{https://doi.org/10.5281/zenodo.24728067}{Chen in Protected Arithmetic Corridors},
+Zenodo, doi:10.5281/zenodo.24728067 (2026).
+
+\bibitem{tz}
+J. Thorner and A. Zaman,
+\pcite{https://doi.org/10.1007/s00209-023-03414-3}{Refinements to the prime number theorem for arithmetic progressions},
+\emph{Math. Z.} \textbf{306} (2024), article 54.
+
+\bibitem{vaughan}
+R. C. Vaughan, \emph{\pcite{https://doi.org/10.1017/CBO9780511470929}{The Hardy--Littlewood Method}},
+2nd ed., Cambridge Tracts in Mathematics \textbf{125}, Cambridge University Press, 1997.
+
+\bibitem{zhang}
+Y. Zhang,
+\pcite{https://doi.org/10.4007/annals.2014.179.3.7}{Bounded gaps between primes},
+\emph{Ann. of Math.} (2) \textbf{179} (2014), 1121--1174.
+\end{thebibliography}
+\end{document}
