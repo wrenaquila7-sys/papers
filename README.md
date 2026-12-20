@@ -6,6 +6,8 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 |---|---|---|---|
 | The Aldous–Fill stationary cover-time bound at small and large orders | deposit pending | 2026-12-19 | [papers/new-aldous-fill-cover-time](papers/new-aldous-fill-cover-time) |
 | Sharp entropy bounds for fermionic reduced density matrices | deposit pending | 2026-12-19 | [papers/new-fermionic-entropy](papers/new-fermionic-entropy) |
+| Coverings by equal spherical caps and the simplex bound | deposit pending | 2026-12-20 | [papers/new-sphere-cap-covering](papers/new-sphere-cap-covering) |
+| A deterministic second-order bound for spherical discrepancy | deposit pending | 2026-12-20 | [papers/new-spherical-discrepancy](papers/new-spherical-discrepancy) |
 | Hadwiger's conjecture on the Wills functional | deposit pending | 2026-12-20 | [papers/new-hadwiger-wills](papers/new-hadwiger-wills) |
 | An improved lower bound for the density of ball coverings in three dimensions | deposit pending | 2026-12-20 | [papers/new-ball-covering-density](papers/new-ball-covering-density) |
 | The simplex bound for coverings of the three-sphere | deposit pending | 2026-12-20 | [papers/new-three-sphere-covering](papers/new-three-sphere-covering) |

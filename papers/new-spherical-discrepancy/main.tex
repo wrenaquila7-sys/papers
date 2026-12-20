@@ -1,0 +1,643 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.05in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\author{Wren Aquila}
+\date{December 2026}
+\hypersetup{pdftitle={A deterministic second-order bound for spherical discrepancy},
+ pdfauthor={Wren Aquila},pdfsubject={Discrepancy minimisation},
+ pdfkeywords={Spherical discrepancy, deterministic algorithm, heat equation}}
+\title[A second-order bound for spherical discrepancy]
+ {A deterministic second-order bound\\ for spherical discrepancy}
+\subjclass[2020]{Primary 68W25. Secondary 11K38, 52C17, 68Q25}
+\keywords{Spherical discrepancy, deterministic algorithm, heat equation, spherical covering}
+\begin{document}
+\begin{abstract}
+Given $m\ge16n$ vectors of norm at most one in $\RR^n$, put
+$L=\log(m/n)$.
+We give a deterministic polynomial-time algorithm which finds a unit
+vector whose inner product with each input is at most
+$\sqrt{2L/n}\,(1-(\log L)/(4L)+5/L)$. This proves Conjecture~4
+of Jones and McPartlon. We smooth the squared positive part by the
+heat equation. When a constraint reaches its threshold, the decrease
+of its penalty offsets the loss of one available direction. A covering
+construction shows that the coefficient $1/4$ is best possible for
+$L\to\infty$ with $L\le\sqrt n$. For $m$ equal caps of area fraction
+$\exp(-\sqrt n)\le\delta<1/2$ with $m\delta<e^{-32}n$, we also
+give a deterministic search for an uncovered point.
+\end{abstract}
+\maketitle
+
+\section{The second term}
+For $v_1,\ldots,v_m\in\Sph^{n-1}\subset\RR^n$, the spherical
+discrepancy problem of Jones and McPartlon \cite{jm} is to minimise
+\[
+                 \max_{1\le i\le m}v_i\cdot u
+                         \quad\text{over }u\in\Sph^{n-1}.
+\]
+This is a one-sided objective. An absolute value bound follows by
+including both signs of each input and using the doubled count.
+Write $|\,\cdot\,|$ for Euclidean norm and use natural logarithms.
+
+\begin{theorem}\label{th:main}
+Let $n\ge1$, $m\ge16n$ and $|v_i|\le1$ for $1\le i\le m$. Put
+$L=\log(m/n)$. A deterministic polynomial-time algorithm finds a unit
+vector $u$ satisfying
+\begin{equation}\label{e:main}
+       \max_i v_i\cdot u\le
+       \sqrt{\frac{2L}{n}}\left(1-\frac{\log L}{4L}+\frac{5}{L}\right).
+\end{equation}
+For rational input the running time is polynomial in the binary input
+length. The output is a nonzero rational vector $x$, representing
+$u=x/|x|$. For real input, comparisons of each coordinate with dyadic
+rationals to $O(\log m)$ places suffice.
+\end{theorem}
+
+Jones and McPartlon \cite[Theorem~5]{jm} obtained the leading term
+with relative error $O(1/L)$. The algorithm in Theorem~\ref{th:main}
+achieves the correction $-(\log L)/(4L)$ predicted in their
+Conjecture~4 \cite[p.~27]{jm}. There are two routes to existence
+with relative remainder $O(1/L)$. One adapts the Gaussian walk
+estimates of Li, Schramm and Zhou \cite{lsz}. The other uses the
+companion covering theorem \cite[Theorem~1]{caps}. We give both in
+Section~\ref{s:sharp}. The contribution here is a deterministic
+construction with an explicit error bound and polynomial bit cost.
+We also show that the coefficient $1/4$ cannot be increased uniformly
+when $L\to\infty$ and $L\le\sqrt n$.
+
+The scale of the correction comes from the normal tail. Write $\phi$
+for the standard normal density. At $b^2=2L-\log L+O(1)$ the upper
+tail is of order $e^{-L}=n/m$. The walk uses a squared excess above
+$b$ whose expectation is smaller by a factor of order $L$. Indeed, for
+$j=0,2$ the integral $\int_0^\infty v^j\phi(b+v)\dd v$ is of order
+$\phi(b)b^{-j-1}$ as $b\to\infty$, by substituting $v=y/b$ and
+using dominated convergence. This permits a loss of order $n/L$ in
+squared length before normalisation.
+
+The edge walk of Lovett and Meka \cite{lm} takes Gaussian steps in
+the space left by nearly tight constraints. In a spherical version
+Jones \cite[\S2.2, Algorithm~1]{jones} makes the updates orthogonal
+both to the current point and to the tight rows. His proof of
+Theorem~6 uses the partial colouring lemma directly.
+Li, Schramm and Zhou \cite[Lemma~3.10 and Appendix~A]{lsz} use Gaussian
+hitting probabilities to bound the expected number of tight rows
+and hence the loss in squared length. We use the integrated cost of
+one row at its current slack to choose a step deterministically.
+
+The multiplicative weights algorithm of Jones and McPartlon draws on
+Levy, Ramadas and Rothvoss \cite{lrr}. Jones and McPartlon also
+suggest a continuous-time walk in \cite[\S6]{jm}. For related uses
+of potentials and deterministic walks see Bansal, Laddha and
+Vempala \cite{blv}, Pesenti and Vladu \cite{pv}, and Lau, Wang
+and Zhou \cite{lwz}. For the spherical relaxation of the Koml\'os
+problem in \cite[Theorem~10]{jm}, Pesenti and Vladu
+\cite[Remark~4.4]{pv} assume each column has norm at most one.
+Lonke \cite[Theorem~3]{lonke} allows mean column norm at most one
+for a square matrix. Here each row $v_i$ has norm at most one.
+
+\section{A walk with a prescribed threshold}\label{s:walk}
+Let $Z$ be standard normal with density $\phi$ and distribution
+function $\Phi$. For $s>0$ put
+\begin{equation}\label{e:formula}
+ F(s,z)=2\EE(z+\sqrt s\,Z)_+^2
+     =2\big[(z^2+s)\Phi(a)+z\sqrt{s}\,\phi(a)\big],
+                    \qquad a=z/\sqrt s .
+\end{equation}
+Here $y_+=\max(y,0)$. The formula follows by integrating the first
+two Gaussian moments above $-a$ by parts. Differentiation gives
+\begin{equation}\label{e:heat}
+ F_z=4(z\Phi(a)+\sqrt s\,\phi(a)),\qquad
+ F_s=2\Phi(a)=\tfrac12F_{zz}.
+\end{equation}
+Since $F(s,0)=s$ and $F$ is nondecreasing in $z$,
+\begin{equation}\label{e:stop}
+                 F(s,z)\ge s,\qquad F_s(s,z)\ge1
+                               \quad\text{when }z\ge0 .
+\end{equation}
+
+To relate this potential to the walk estimates, let $\tau_b$ be
+the first time standard Brownian motion from zero reaches $b>0$.
+Then
+\[
+ F(s,-b)=\int_0^s 2\Phi(-b/\sqrt t)\dd t
+        =\EE(s-\tau_b)_+ .
+\]
+The first identity follows from \eqref{e:heat} and $F(0,-b)=0$ by
+continuity. The second follows by reflection, since the integrand
+is $\PP(\tau_b\le t)$. This is precisely the integral of the
+one-row bound in Li, Schramm and Zhou
+\cite[Lemma~3.10 and Appendix~A, (185)--(188)]{lsz}, with $b$
+the gap to the threshold and $t$ an upper bound on the variance.
+In the deterministic walk below the argument $-b$ is replaced by
+the current signed excess and $s$ is the remaining time.
+
+\begin{lemma}\label{l:walk}
+Given $m\ge\max(16,n)$ rational vectors of norm at most one and
+a positive rational $b$, one can find in deterministic polynomial
+time a rational vector $x$ with
+\begin{equation}\label{e:output}
+         \max_i v_i\cdot x\le b+2/m,\qquad
+              |x|^2\ge n-2-mF(1,-b).
+\end{equation}
+\end{lemma}
+
+\subsection{The rule}
+Start at $(s,x)=(1,0)$ with fixed step size $h=m^{-3}$. At each
+state let
+\[
+ z_i=v_i\cdot x-b,\qquad I=\{i:z_i\ge0\},\qquad k=|I|,\qquad
+ P(s,x)=|x|^2+(n-1)s-\sum_{i=1}^m F(s,z_i).
+\]
+Here $|I|$ denotes cardinality. Recompute $I$ from the current
+rational point each time. Stop and return $x$ if $s=m^{-2}$ or
+$k\ge n-1$. Otherwise put $D=n-1-k$ and perform the following step.
+
+\begin{enumerate}
+ \item Choose $D$ orthonormal vectors $u_1,\ldots,u_D$ perpendicular
+ to $x$ and to all $v_i$ with $i\in I$. The orthogonal complement has
+ dimension at least $D$ even if some of these vectors coincide.
+ \item For each sign and each $j$, form the trial point
+ $x'=x\pm\sqrt{Dh}\,u_j$. Round it to a rational point $\widehat x'$
+ within Euclidean distance $\epsilon=m^{-9}$ and evaluate
+ $P(s-h,\widehat x')$ to absolute error at most $m^{-7}$.
+ \item Set $x$ to a rounded point with largest computed score and
+ replace $s$ by $s-h$. Use fixed orders for the directions and ties.
+\end{enumerate}
+There are at most $m^3-m$ steps. At either stopping rule
+\begin{equation}\label{e:terminal}
+                          P(s,x)\le |x|^2+1/m .
+\end{equation}
+At the time cutoff $(n-1)s\le1/m$. At the other stop at least
+$n-1$ terms in the sum are at least $s$ by \eqref{e:stop}.
+
+\subsection{Expected progress over the list of trials}
+First ignore the rounding within one step. Use $\EE$ for the uniform
+average over the $2D$ trials from the current state. Every trial
+increases $|x|^2$ by exactly $Dh$. For $i\in I$ the value $z_i$
+does not change, so \eqref{e:stop} gives
+\[
+                 F(s-h,z_i)-F(s,z_i)\le-h.
+\]
+For $i\notin I$ let $w=v_i\cdot(x'-x)$. Sign symmetry and Bessel's
+inequality give
+\[
+ \EE w=0,\qquad \EE w^2=h\sum_{j=1}^D(v_i\cdot u_j)^2\le h,\qquad
+                            |w|\le\sqrt{mh}.
+\]
+Put $\sigma=s-h$ and expand in space at the \emph{new} time
+$\sigma$. Odd powers average to zero, including the cubic term.
+Also $\EE w^4\le mh\,\EE w^2\le mh^2$. At any spatial argument $z$
+we have
+\[
+ F_{zzzz}(\sigma,z)=-\frac{4a\phi(a)}{\sigma},\qquad
+ a=z/\sqrt{\sigma},\qquad |4a\phi(a)|\le4\phi(1)<1 .
+\]
+Taylor's theorem through degree three therefore gives
+\begin{equation}\label{e:step}
+ \EE F(\sigma,z_i+w)\le F(\sigma,z_i)
+      +\tfrac h2 F_{zz}(\sigma,z_i)+\frac{mh^2}{24\sigma}.
+\end{equation}
+Here $F_{zz}\ge0$ permits the variance upper bound. For the moving
+index $z_i<0$ the function of time is convex, since
+\[
+        F_{ss}(s,z_i)=-\frac{(z_i/\sqrt s)\phi(z_i/\sqrt s)}s>0.
+\]
+Thus the first two terms in \eqref{e:step} sum to
+$F(\sigma,z_i)+hF_s(\sigma,z_i)\le F(s,z_i)$ by \eqref{e:heat}.
+Combining the moving and fixed indices gives
+\begin{equation}\label{e:progress}
+ \EE P(s-h,x')-P(s,x)\ge
+     (D-(n-1)+k)h-\frac{m^2h^2}{24(s-h)}
+     =-\frac{m^2h^2}{24(s-h)} .
+\end{equation}
+Each index in $I$ reduces $D$ by one and contributes at least $h$
+through its penalty, even for linearly dependent constraints.
+
+The factor $1/(s-h)$ is largest at the last step. Summing it at
+the actual times $\sigma=jh$ bounds the total loss in
+\eqref{e:progress} over all steps by
+\begin{equation}\label{e:sumloss}
+          \frac{m^2h}{24}\sum_{j=m}^{m^3-1}\frac1j
+               \le\frac{1/m+2\log m}{24m}.
+\end{equation}
+This is where the choice $h=m^{-3}$ enters.
+
+\subsection{Rounding and stopping}
+All states and trial points, including the rounding segments, satisfy
+$|x|\le\sqrt{2m}$. Indeed the intended increases of squared length
+sum to at most $m$, since $D\le m$ and the total time is at most one.
+From an ideal trial point of norm at most $\sqrt{2m}$ a rounding
+displacement changes squared length by at most
+$2\sqrt{2m}\epsilon+\epsilon^2\le5\sqrt m\,\epsilon$. Induction gives
+the claimed bound since $m+5\sqrt m\,m^3\epsilon<2m$.
+
+For $s\le1$ we have $0\le F_z(s,z)\le4(z_++1)$ by \eqref{e:heat}.
+As $b>0$, throughout those segments
+\[
+       |\nabla_x P|\le 2\sqrt{2m}+4m(\sqrt{2m}+1)\le20m^{3/2}.
+\]
+Round the ideal trial of highest potential and compare its computed
+score to that of the chosen point. One rounding loss and two score
+errors give a potential at least the best ideal value minus
+$20m^{3/2}\epsilon+2m^{-7}$. This also bounds the loss relative to
+the average. With \eqref{e:sumloss}, the total loss over the walk is
+at most
+\[
+     \frac{1/m+2\log m}{24m}+20m^{-9/2}+2m^{-4}<1/2
+                           \qquad(m\ge16).
+\]
+Together with $P(1,0)=n-1-mF(1,-b)$ and \eqref{e:terminal},
+this gives the squared length in \eqref{e:output}.
+
+Rounding can move an index out of $I$. If $z_i\ge0$, its next
+value is at most $z_i+\epsilon$. If $z_i<0$, the next value is at
+most $\sqrt{mh}+\epsilon$. Starting at $-b$, induction gives
+$z_i\le\sqrt{mh}+m^3\epsilon=m^{-1}+m^{-6}\le2/m$ even after
+repeated crossings.
+This proves the first bound in \eqref{e:output}.
+
+\subsection{Bit complexity}\label{s:bits}
+For $b\ge n$ simply return $ne_1$, which satisfies both inequalities
+in \eqref{e:output}. Assume $b<n$. Store the points on a dyadic grid
+with $\lceil11\log_2m\rceil$ fractional bits. The sets $I$ and the
+stopping tests then use only rational arithmetic.
+
+Compute a rational nullspace basis by elimination. To orthogonalise,
+subtract from each basis vector its projection onto the span of its
+predecessors. For a matrix $U$ of those original columns the projection
+matrix is $U(U^\top U)^{-1}U^\top$. After clearing denominators,
+bounds on minors give polynomial bit lengths for the basis and for
+the orthogonal vectors. Using the original columns in this formula
+avoids iterating a bit length bound. Each nonzero squared norm is
+rational and bounded below by $2^{-\ell}$ for some $\ell$ polynomial in
+the input length. Thus bisection with polynomially many bits suffices
+to normalise and scale each direction. Approximate each coordinate
+of a trial point within half a mesh and round to the nearest grid
+point. The resulting Euclidean error is at most
+$\sqrt n\,m^{-11}\le\epsilon$.
+
+For the scores $|z_i|\le n+\sqrt{2m}$ and $|a|\le 3m^2$.
+We give details because the two terms in \eqref{e:formula} can nearly
+cancel. Absolute precision suffices. First approximate each argument
+$a$ and each $\sqrt s$ within $m^{-40}$ by rationals. Both $\phi$
+and $\Phi$ have derivatives bounded in magnitude by one. Evaluate
+them at the rational arguments with absolute errors at most $m^{-40}$.
+As $|z_i|\le 2m$, the error in each penalty in
+\eqref{e:formula} is at most $40m^2 m^{-40}$, so the total score
+error is less than $m^{-7}$.
+
+For instance, on $|u|\le 4m^2$, the first $N$ terms of the series
+for $\exp(-u^2/2)$ have error at most $(8m^4)^N/N!$ by Taylor's
+theorem. Termwise integration from zero adds a factor at most $4m^2$
+to this bound and gives the integral needed for $\Phi$. Taking
+$N=64m^4$ suffices since $N!\ge(N/e)^N$. Exact rational sums have
+polynomial bit cost, including the intermediate values. The factor
+$1/\sqrt{2\pi}$ can be obtained within $m^{-45}$ by bisection and,
+for example, $\pi/4=\arctan(1/2)+\arctan(1/3)$ with the alternating
+series. There are polynomially many trials and steps. This completes
+the proof of Lemma~\ref{l:walk}.
+
+\section{Choice of threshold}\label{s:threshold}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+First use rational input. Choose a rational $b$ with
+\[
+       B\le b\le B+m^{-2},\qquad B=\sqrt{2L-\log L+3}.
+\]
+To enclose a logarithm, scale the argument by a power of two into
+$[1,2]$ and use the series
+$\log y=2\sum_{j\ge0}q^{2j+1}/(2j+1)$ with $q=(y-1)/(y+1)$,
+also for $\log 2$. Here $|q|\le1/3$. As $L\ge\log16$, the second
+logarithm and square root stay away from zero in their arguments.
+Rational interval estimates and bisection give the required upper
+endpoint in polynomial time.
+
+The choice of $b$ gives
+\begin{align}
+ F(1,-b)&=2\int_0^\infty v^2\phi(b+v)\dd v
+         \le 2\phi(b)\int_0^\infty v^2 e^{-bv}\dd v
+         =\frac{4\phi(b)}{b^3},\notag\\
+ mF(1,-b)&\le \frac{4e^{-3/2}}{\sqrt{2\pi}}\,\frac nL
+                                      <\frac{n}{2L}.\label{e:tail}
+\end{align}
+Indeed $B^2\ge L$ and $m e^{-B^2/2}=n\sqrt L\,e^{-3/2}$.
+
+Run Lemma~\ref{l:walk}. Return the better of $e_1$ and the normalised
+output when the latter exists. For each candidate one first takes
+the largest dot product before normalising. The two resulting scores
+can be compared by signs and rational squaring, reversing the squared
+comparison if both are negative. There is no need to compare $L$
+exactly to $n$.
+
+Suppose $n\ge6$ and $L\le n$. By \eqref{e:tail} the output $x$
+of the lemma satisfies
+\[
+     |x|^2\ge n(1-\eta),\qquad
+     \eta=\frac2n+\frac1{2L}<0.52 .
+\]
+In this range $(1-\eta)^{-1/2}\le1+\eta\le1+5/(2L)$, the first
+inequality by squaring. The tangent bound for the square root gives
+\[
+ \frac{b+2/m}{\sqrt{2L}}
+ \le 1-\frac{\log L}{4L}+\frac{3}{4L}
+                  +\frac{2+1/m}{m\sqrt{2L}}
+ \le 1-\frac{\log L}{4L}+\frac1L .
+\]
+For the last step use $m\ge e^L$ and
+$(2+1/m)\sqrt{L/2}/m\le1/4$ for $L\ge\log16$.
+Multiplication shows that the relative factor in \eqref{e:main}
+is at most $1-(\log L)/(4L)+9/(2L)$, since
+$1+5/2+5/(2L)<9/2$. When $L>n$ the bound with this smaller
+constant already exceeds one, by $\log L/L\le1/e$. For $n<6$
+and $L\le n$, we have $2L>n$ and $9/2>(\log L)/4$, so again
+the coordinate vector suffices.
+
+Finally, truncate real coordinates towards zero on a dyadic grid of
+mesh at most $m^{-4}$, retaining norms at most one. On a unit output
+the additional error per original inner product is at most
+$\sqrt n\,m^{-4}$. This is at most $\sqrt{2L/n}/(2L)$ since
+$n\sqrt{2L}\le m^4$. The spare $1/(2L)$ proves \eqref{e:main}.
+\end{proof}
+
+\section{Finding a point outside equal caps}\label{s:cover}
+Jones and McPartlon \cite[Theorem~7 and p.~7]{jm} already give a
+polynomial-time search for an uncovered point in the large-cap
+regime. Their sufficient upper threshold for $m\delta$ is of order
+$n/\sqrt{\log(1+m/n)}$. As anticipated in \cite[pp.~26--27]{jm},
+the second term raises the threshold to order $n$. We give an
+explicit constant and include the corresponding improvement to
+their Theorem~8 for Gaussian halfspaces.
+
+\begin{corollary}\label{c:cover}
+Let $n\ge2$, let $v_1,\ldots,v_m$ be unit vectors, and suppose
+$0<\delta<1/2$ and $m\delta<e^{-32}n$.
+\begin{enumerate}
+ \item For halfspaces $\{x:v_i\cdot x\ge a\}$ of standard Gaussian
+ measure $\delta$ in $\RR^n$, there is a point of $\sqrt n\,\Sph^{n-1}$
+ outside all the halfspaces.
+ \item For caps $\{u\in\Sph^{n-1}:v_i\cdot u\ge a/\sqrt n\}$ of area
+ fraction $\delta$, there is a point of $\Sph^{n-1}$ outside all
+ the caps if $\delta\ge\exp(-\sqrt n)$.
+\end{enumerate}
+For rational unit normals the missed direction in each case can be
+found deterministically in polynomial time from the normals alone.
+\end{corollary}
+\begin{proof}
+When $m\le n$, take a unit direction orthogonal to all inputs if
+they do not span. If they span, solve $v_i\cdot x=-1$ for every $i$
+and normalise. These directions suffice since $a>0$ in each case.
+
+For $m>n$, repeat inputs to reach $M=\max(m,16n)$. Put
+$L=\log(M/n)$ and
+\[
+            t=\sqrt{2L}\left(1-\frac{\log L}{4L}+\frac5L\right).
+\]
+Theorem~\ref{th:main} gives $u$ with $\sqrt n\,v_i\cdot u\le t$.
+In both assertions we will show that the relevant upper tail at
+$t$ exceeds $\delta$, so that $a>t$. We use
+\begin{equation}\label{e:interval}
+ 1<t\le 5\sqrt L,\qquad
+ (t+1/t)^2\le t^2+3\le 2L-\log L+43 .
+\end{equation}
+Indeed the last term in the expansion of $t^2$ is
+$2(5-(\log L)/4)^2/L\le 50/L+(\log L)^2/(8L)<20$,
+using $L\ge\log16$ and $(\log L)^2/L\le4/e^2$.
+The bounds on $t$ follow from $L\ge\log16$ and $\log L/L\le1/e$.
+
+For a standard normal, the density on $[t,t+1/t]$ is at least
+$\tfrac14 e^{-24}\sqrt L\,e^{-L}$ by \eqref{e:interval}.
+For the cap assertion we prove the same estimate for the density of
+$\sqrt n$ times the first coordinate of a uniform point on the sphere.
+Here $m>n$ and $\exp(-\sqrt n)\le\delta<e^{-32}n/m$ imply
+$\sqrt n>32$ and $\log(m/n)<\sqrt n-32$. Thus
+$2L+43<2\sqrt n$, also when $L=\log16$. By spherical coordinates
+the density is
+\[
+             c_n(1-y^2/n)^{(n-3)/2},\qquad |y|<\sqrt n .
+\]
+The normalising constant $c_n$ is at least $1/4$ since the integral
+before normalisation is at most
+$\int_{\RR}\exp(-y^2/4)\dd y=2\sqrt\pi$ for $n\ge6$.
+On our interval $y^2<2\sqrt n$, so $y^2/n<1/2$. Using
+$\log(1-v)\ge-v-v^2$ for $0\le v\le1/2$ gives
+\[
+ c_n(1-y^2/n)^{(n-3)/2}
+  \ge \tfrac14\exp\left(-y^2/2-y^4/(2n)\right)
+  \ge \tfrac14 e^{-24}\sqrt L\,e^{-L}.
+\]
+In either case the upper tail at $t$ is therefore at least
+\[
+       \frac{e^{-24}}{20}\,e^{-L}
+        =\frac{e^{-24}}{20}\frac nM
+        \ge\frac{e^{-24}}{320}\frac nm>\delta.
+\]
+Use $\sqrt n\,u$ for the halfspaces and $u$ for the caps.
+\end{proof}
+
+The cap assertion applies in particular to the range
+$\delta\ge2^{-o(\sqrt n)}$ of \cite[Theorem~7]{jm} for large $n$.
+For the geometric lower bound alone, the companion paper \cite{caps}
+proves $m\delta\ge n/e^2$ at every cap fraction below $1/2$.
+Corollary~\ref{c:cover} additionally constructs a missed direction
+deterministically in the indicated range.
+
+\section{Existence and the coefficient of the second term}\label{s:sharp}
+\subsection{Two existence arguments}
+The hitting estimate in \cite{lsz} has a direct spherical
+application. We give the adaptation without the coordinate
+constraints of the partial colouring problem. Start $X_0=0$ and
+run Brownian motion in $\RR^n$ until time one, projecting subsequent
+increments orthogonally off every $v_i$ as soon as $v_i\cdot X_t$
+hits $b>0$. Thus $v_i\cdot X_t$ stays at $b$ after the first hit.
+Write $\Pi_t$ for the projection onto the orthogonal complement of
+all rows hit by time $t$. It is constant between hits and each new
+hit reduces its rank, so at most $n$ changes are needed.
+Simultaneous hits are included together.
+
+Each $v_i\cdot X_t$ is a continuous martingale with quadratic
+variation $\int_0^t|\Pi_u v_i|^2\dd u\le t$. By the Brownian
+time-change theorem and reflection, the probability that row $i$
+has been hit by time $t$ is at most $2\Phi(-b/\sqrt t)$.
+The rank lost is at most the number of rows hit. Thus by the
+It\^o isometry and the identity in Section~\ref{s:walk},
+\[
+ \max_i v_i\cdot X_1\le b,\qquad
+ \EE |X_1|^2=\int_0^1\EE\operatorname{rank}\Pi_t\dd t
+        \ge n-mF(1,-b).
+\]
+Some outcome attains at least this squared length. With
+$b=\sqrt{2L-\log L+3}$, \eqref{e:tail} bounds the loss by $n/(2L)$.
+Normalising that outcome gives the second term with relative
+remainder $O(1/L)$.
+
+For the geometric argument and the lower examples write
+\[
+ D(n,m)=\max_{v_1,\ldots,v_m\in\Sph^{n-1}}
+             \min_{u\in\Sph^{n-1}}\max_i v_i\cdot u .
+\]
+Every positive upper bound for $D(n,m)$ also applies to rows of
+norm at most one, by extending nonzero rows to unit length and
+replacing zero rows by arbitrary unit vectors. We apply the
+companion covering theorem \cite[Theorem~1]{caps}. For $n\ge3$ the density of the scaled
+coordinate in Section~\ref{s:cover} is at most $e^{3/2}e^{-y^2/2}$.
+Indeed $c_n\le1$, by integrating on $[-1,1]$ and using
+$(1-1/n)^{(n-3)/2}\ge e^{-1/2}$, and
+$\log(1-y^2/n)\le-y^2/n$. Take $t^2=2L-\log L+8$ with $t>0$.
+If $t<\sqrt n$, the cap at height $t/\sqrt n$ has area fraction at
+most
+\[
+             \frac{e^{3/2}}t e^{-t^2/2}
+                  \le e^{-5/2}e^{-L}<\frac{n}{e^2m}.
+\]
+Here we integrated the Gaussian majorant using $1\le y/t$ in the
+tail. By the geometric theorem these caps cannot cover. Thus
+$D(n,m)\le t/\sqrt n$, trivially also for $t\ge\sqrt n$, including
+$n=1,2$. The square root gives the correction in \eqref{e:main}
+with remainder $O(1/L)$. This argument supplies no deterministic
+rule for choosing a missed point.
+
+\subsection{Sharpness of the predicted coefficient}
+\begin{proposition}\label{p:lower}
+Uniformly as $L=\log(m/n)\to\infty$ with $L\le\sqrt n$,
+\[
+ \sqrt{\frac{n}{2L}}\,D(n,m)
+ \ge 1-\frac{\log L}{4L}-\frac{\log\log L}{2L}
+                          -O\left(\frac1L\right).
+\]
+Consequently $1/4$ is the best possible coefficient of the
+subtracted $(\log L)/L$ in a uniform upper bound with relative
+remainder $O(1/L)$ in this range.
+\end{proposition}
+\begin{proof}
+Jones and McPartlon \cite[Theorem~6 and its proof]{jm} obtain lower
+examples from spherical coverings. We keep the radius dependence in
+the estimate of B\"or\"oczky Jr.\ and Wintsche
+\cite[Corollary~1.2]{bw}, also used for cap dispersion in
+\cite[Theorem~1.7]{lss}. B\"or\"oczky Jr.\ and Wintsche credit the
+improvement of the logarithmic factor to an idea of Kochol
+\cite{kochol}. For $1\le t<\sqrt n$ their result covers
+$\Sph^{n-1}$ by caps of height $t/\sqrt n$ with at most
+\begin{equation}\label{e:bw}
+             C n t\,\log(1+t^2)(1-t^2/n)^{-(n-1)/2}
+\end{equation}
+centres, for an absolute $C$. Indeed in their notation take
+$d=n-1$ and $\cos\varphi=t/\sqrt n$.
+
+Fix a sufficiently large absolute $A>0$ and set
+\[
+                 t^2=2L-\log L-2\log\log L-A .
+\]
+For all sufficiently large $L$ the positive root exceeds one and
+$t^2\le2\sqrt n$. Since $-\log(1-v)\le v+v^2$ on $[0,1/2]$,
+\[
+         (1-t^2/n)^{-(n-1)/2}
+            \le \exp(t^2/2+t^4/(2n))\le e^2 e^{t^2/2}.
+\]
+Now $t\log(1+t^2)\le 3\sqrt{2L}\log L$, whereas
+$e^{t^2/2}=e^{L-A/2}/(\sqrt L\log L)$. Hence \eqref{e:bw} is
+at most $m=ne^L$ once $3\sqrt2\,C e^{2-A/2}\le1$. Repeat centres
+as needed to obtain exactly $m$ inputs. For every unit $u$ some
+input then has inner product at least $t/\sqrt n$. Expanding
+$t/\sqrt{2L}$ proves the bound since $(\log L)^2/L^2=O(1/L)$.
+As $\log\log L=o(\log L)$, comparison with Theorem~\ref{th:main}
+proves the last assertion.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{caps}
+W.~Aquila, \emph{Coverings by equal spherical caps and the simplex bound},
+companion paper, December 2026.
+
+\bibitem{blv}
+N.~Bansal, A.~Laddha and S.~S.~Vempala,
+\emph{A unified approach to discrepancy minimization}, in
+\emph{APPROX/RANDOM 2022}, LIPIcs \textbf{245} (2022), 1:1--1:22.
+\doi{10.4230/LIPIcs.APPROX/RANDOM.2022.1}.
+
+\bibitem{bw}
+K.~B\"or\"oczky Jr.\ and G.~Wintsche,
+\emph{Covering the sphere by equal spherical balls},
+in \emph{Discrete and Computational Geometry}, Algorithms and
+Combinatorics, vol.~25, Springer, Berlin, 2003, 235--251.
+\doi{10.1007/978-3-642-55566-4_10}.
+
+\bibitem{jones}
+C.~Jones, \emph{Spherical discrepancy},
+MS thesis, University of Chicago, 29 October 2019.
+
+\bibitem{jm}
+C.~Jones and M.~McPartlon,
+\emph{Spherical discrepancy minimization and algorithmic lower bounds
+for covering the sphere}, in \emph{Proceedings of the 2020 ACM--SIAM
+Symposium on Discrete Algorithms (SODA)}, SIAM, Philadelphia, 2020,
+874--891. \doi{10.1137/1.9781611975994.53}. Numbering follows
+\arx{1907.05515v2}.
+
+\bibitem{kochol}
+M.~Kochol, \href{https://dml.cz/handle/10338.dmlcz/136602}{\emph{Constructive approximation of a ball by polytopes}},
+Math. Slovaca \textbf{44} (1994), 99--105.
+
+\bibitem{lwz}
+L.~C.~Lau, R.~Wang and H.~Zhou,
+\emph{Spectral sparsification by deterministic discrepancy walk},
+in \emph{2025 Symposium on Simplicity in Algorithms (SOSA)},
+SIAM, Philadelphia, 2025, 315--340.
+\doi{10.1137/1.9781611978315.24}.
+
+\bibitem{lrr}
+A.~Levy, H.~Ramadas and T.~Rothvoss,
+\emph{Deterministic discrepancy minimization via the multiplicative
+weight update method}, in \emph{Integer Programming and Combinatorial
+Optimization}, Springer, 2017, 380--391. \arx{1611.08752}.
+
+\bibitem{lsz}
+S.~Li, T.~Schramm and K.~Zhou,
+\emph{Discrepancy algorithms for the binary perceptron},
+2024, revised 2025. \arx{2408.00796v2}.
+
+\bibitem{lss}
+A.~E.~Litvak, M.~Sonnleitner and T.~Szczepanski,
+\emph{Minimal dispersion on the sphere},
+Discrete Comput. Geom. \textbf{76} (2026), 1293--1321.
+\doi{10.1007/s00454-025-00812-8}.
+
+\bibitem{lonke}
+Y.~Lonke, \emph{A note on spherical discrepancy}, 2021.
+\arx{2112.00624}.
+
+\bibitem{lm}
+S.~Lovett and R.~Meka,
+\emph{Constructive discrepancy minimization by walking on the edges},
+SIAM J. Comput. \textbf{44} (2015), 1573--1582.
+\doi{10.1137/130929400}.
+
+\bibitem{pv}
+L.~Pesenti and A.~Vladu,
+\emph{Discrepancy minimization via regularization},
+in \emph{Proceedings of the 2023 Annual ACM--SIAM Symposium on
+Discrete Algorithms (SODA)}, SIAM, Philadelphia, 2023, 1734--1758.
+\doi{10.1137/1.9781611977554.ch66}. The remark number refers to
+\arx{2211.05509v2}.
+\end{thebibliography}
+\end{document}
