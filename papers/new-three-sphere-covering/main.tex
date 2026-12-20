@@ -1,0 +1,1478 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.1in,textheight=9.05in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={The simplex bound for coverings of the three-sphere},
+  pdfauthor={Wren Aquila},pdfsubject={Discrete geometry},
+  pdfkeywords={Spherical covering, tetrahedron, 600-cell, rotation group}}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\raggedbottom
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Bnd}{\mathcal N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\FT}{Fejes T\'oth}
+\newcommand{\Bor}{B\"or\"oczky}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title[The simplex bound for coverings of the three-sphere]
+  {The simplex bound for coverings of the three-sphere}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 52C17, Secondary 52C15, 52A55}
+\keywords{Spherical covering, simplex bound, solid angle, regular 600-cell}
+
+\begin{document}
+\begin{abstract}
+We prove L.~\FT's simplex bound for coverings of the unit three-sphere
+by congruent caps of radius $0<r<\pi/2$. Among tetrahedra contained
+in such a cap, the regular inscribed tetrahedron uniquely minimises
+the sum of the vertex solid angles divided by volume. We give a second
+proof for $\sin^2 r\le3/20$. Equality in the covering bound occurs
+precisely for the vertex sets of the regular 5-cell, 16-cell and 600-cell.
+We prove that the regular covering density increases strictly with the
+radius. Consequently the vertices of the 600-cell give the unique
+thinnest covering among all counts from 3 to 120. For the rotation
+angle metric on $\SO(3)$, the icosahedral group uniquely minimises the
+covering radius for 60 rotations and the covering density among all
+counts from 2 to 60, up to isometry.
+\end{abstract}
+\maketitle
+
+\section{The simplex bound}\label{sec:intro}
+
+On the unit sphere $S^3\subset\R^4$ write $d(p,q)=\arccos(p\cdot q)$.
+For $0\le r\le\pi$ the closed cap $B(p,r)$ consists of the points at distance at most $r$
+from $p$. Its volume and the density of a covering by $N$ such caps are
+\[
+ C(r)=4\pi\int_0^r\sin^2 v\,\dd v=\pi(2r-\sin 2r),
+ \qquad \Delta(N,r)=\frac{N C(r)}{2\pi^2}.
+\]
+Density counts overlaps with multiplicity. Our comparison figure for
+$0<r<\pi/2$ is the regular spherical tetrahedron $T_r$ with vertices
+\[
+ p_i=\cos r\, n+\sin r\,u_i,\qquad
+ u_i\in S^3\cap n^\perp,\qquad u_i\cdot u_j=-1/3\quad(i\ne j),
+\]
+where $n$ is a unit vector. Its edge length $L_*$ satisfies
+$1-\cos L_*=\frac43\sin^2 r$. The mean of the four vertices is
+$\cos r\,n$, so no smaller cap contains them.
+
+A spherical tetrahedron $T$ is the intersection of $S^3$ with the
+nonnegative cone on four linearly independent unit vectors. Write
+$V(T)$ for its volume and $\Omega(T)$ for the sum of its four solid
+angles. Each angle is the area of the vertex link on the unit tangent
+two-sphere, measured in steradians. Use $V_*,\Omega_*$ for these
+quantities on $T_r$. Define
+\[
+ D_3(r)=\frac{C(r)\Omega_*}{4\pi V_*},
+ \qquad \Bnd(r)=\frac{\pi\Omega_*}{2V_*}.
+\]
+We show below that $D_3(r)$ is the density inside $T_r$ of the four
+radius-$r$ caps centred at its vertices.
+
+\begin{theorem}[Covering bound]\label{thm:cover}
+If $N$ closed caps of radius $0<r<\pi/2$ cover $S^3$, then
+\[
+ \Delta(N,r)\ge D_3(r),\qquad\text{equivalently}\qquad N\ge\Bnd(r).
+\]
+Equality holds precisely when the centres are distinct and form the
+vertex set of a face-to-face tiling of $S^3$ by copies of $T_r$.
+\end{theorem}
+
+In the local theorem the least enclosing cap may be supported by two or three vertices.
+
+\begin{theorem}[Tetrahedral comparison]\label{thm:local}
+If a spherical tetrahedron $T$ is contained in a cap of radius
+$0<r<\pi/2$, then
+\[
+             \frac{\Omega(T)}{V(T)}\ge\frac{\Omega_*}{V_*}.
+\]
+Equality holds if and only if $T$ is isometric to $T_r$.
+\end{theorem}
+
+The covering radius of a finite nonempty set $X\subset S^3$ is
+$\max_{p\in S^3}\min_{x\in X}d(p,x)$. The equality configuration in
+Theorem~\ref{thm:cover} with the most vertices has covering radius
+\[
+ r_{600}=\arcsin\sqrt{\frac{9-3\sqrt5}{16}}=0.3881395153\ldots .
+\]
+
+\begin{corollary}\label{cor:main}
+The least covering radius of 120 points on $S^3$ is $r_{600}$.
+The vertices of the regular 600-cell are the unique minimiser up to
+orthogonal transformations. The corresponding density
+\[
+       \frac{60}{\pi}(2r_{600}-\sin 2r_{600})=1.4448040187\ldots
+\]
+is the minimum among all coverings by $4\le N\le120$ congruent
+caps. Only isometric copies of this covering attain it.
+\end{corollary}
+
+\subsection*{Earlier work}
+L.~\FT\ \cite{FT59,FT60} proposed the covering simplex bound in spaces
+of constant curvature. The covering bound on $S^2$ is classical
+\cite{FT64,LS}. Coxeter, Few and Rogers \cite{CFR} proved the
+Euclidean covering theorem. K.~\Bor\ \cite{Bor78} proved the simplex
+upper bound for packing density in Dirichlet cells in spaces of
+constant curvature. G.~\FT's 2022 survey \cite[Section 2.2]{survey}
+records the spherical and hyperbolic covering conjecture in higher
+dimensions as open.
+
+L.~\FT\ also conjectured that the 120 circumballs of the dodecahedral
+cells of the regular 120-cell $\{5,3,3\}$ give the thinnest covering of
+$S^3$ by congruent balls. Their centres are the vertices of the dual
+600-cell. The survey \cite[Section 2.2]{survey} attributes the version
+with at least four balls to his 1959 paper \cite{FT59}. In \emph{Regular Figures}
+\cite{FT64}, L.~\FT\ poses the conjecture with at least
+three balls. Corollary~\ref{cor:main} and the remark on $N=3$ in
+Section~\ref{sec:density} settle both versions for at most 120 caps.
+The comparison with $N>120$ remains open here. The optimal radii for
+$N=5$ and $N=8$ were already known
+\cite[Sections 6.5 and 6.7]{book}.
+
+Jones and McPartlon \cite[preprint, pp.~4--5]{JM} state the spherical
+simplex bound as Conjecture~2 and refer to Conjecture~6.7.3 of
+K.~\Bor\ Jr.\ \cite{book}. They report that the sharp bound on
+$S^{n-1}$ has been confirmed for $r\le1/\sqrt n$, citing a remark
+of Coxeter, Few and Rogers \cite{CFR} and Lemma~6.8.4 of \cite{book}.
+This range includes $r_{600}<1/2$ for $n=4$.
+
+For the linear bound in the small-cap regime, Jones and McPartlon
+\cite[preprint, Section 6]{JM} cite \Bor\ Jr.\ and Wintsche
+\cite[Example 6.3]{BW}. That example uses radial projection and the
+Euclidean simplex bound. On $S^d$ it gives a density lower bound $c d$
+with an absolute constant $c>0$ for $r\le\arcsin(1/\sqrt{d+1})$.
+For $d=n-1$ this includes $r\le1/\sqrt n$. The estimate does
+not yield the 120-cap result. Even the full
+Euclidean simplex constant would force only 119 caps at $r_{600}$,
+as we show in Section~\ref{sec:density}. We use the radial projection
+of \cite{BW} but compare the spherical tetrahedra directly.
+Our contribution is the comparison for the full interval of radii
+and the rigidity of equality, including uniqueness for 120 centres.
+We make no priority claim for the small-cap bound or the optimal
+120-point radius alone.
+
+Larsen and Schmidt \cite[Section 2.5 and Table 4]{LS} used the regular
+tetrahedron formula as a conjectural benchmark for sampling orientations.
+Boyvalenkov et al.\ \cite[Theorem 5.1]{pol} solved a different extremal
+problem for 120 points, the min-max polarisation problem. For covering
+one maximises $\min_{p\in S^3}\max_{x\in X}p\cdot x$ over $X$.
+
+\subsection*{Plan of the proof}
+Section~\ref{sec:reduction} sums the local inequality over a triangulation.
+Sections~\ref{sec:variation}--\ref{sec:disphenoid} prove it by varying
+the six dihedral angles. We differentiate the cap constraint
+even when the supporting set changes. With all four weights positive,
+the stationarity equations first force opposite edges to agree.
+Two second variations then exclude unequal lengths.
+Section~\ref{sec:small} gives a separate integral proof when
+$\sin^2r\le3/20$. Together with Sections~\ref{sec:reduction}
+and~\ref{sec:equality} it suffices for the 120-point radius and
+uniqueness. Section~\ref{sec:rotations} treats rotations.
+Section~\ref{sec:density} proves strict monotonicity of $D_3$ and
+completes the comparison across counts.
+
+\section{From tetrahedra to coverings}\label{sec:reduction}
+
+\subsection{The regular simplex density}
+Let $P$ have columns $p_i$ and let $\lambda$ range over the coordinate
+simplex $\lambda_i\ge0$, $\sum_i\lambda_i=1$. The points of $T$ are
+$x=P\lambda/|P\lambda|$. If $n\cdot p_i\ge\cos r$ for all $i$, then
+\[
+       n\cdot x\ge\cos r,\qquad
+       \sum_i\lambda_i\,x\cdot p_i=|P\lambda|\ge\cos r .
+\]
+Thus the whole tetrahedron is in the enclosing cap, and the caps of
+radius $r$ at its vertices cover it.
+
+For $T_r$ the entire sector of radius $r$ at each vertex lies in $T_r$.
+To see this, put $a=\cos L_*=1-\frac43\sin^2r$.
+The dot product of a vertex with a point of the opposite face is
+$a/|w|$, where $w$ is a convex combination of the other three vertices.
+For $a\le0$ this is less than $\cos r$. For $a>0$ we have
+$|w|^2\ge(1+2a)/3$ by the sum of squares of the three coefficients, and
+\[
+ \frac{3a^2}{1+2a}<\frac{1+3a}{4}=\cos^2r,\qquad
+ (1+3a)(1+2a)-12a^2=(1-a)(1+6a)>0 .
+\]
+A geodesic starting in a link direction remains in the three incident
+face hemispheres up to length $\pi$. It cannot leave through the opposite
+face by length $r$. Polar integration now gives the sum of the four
+intersection volumes as $C(r)\Omega_* /(4\pi)$. This establishes the
+claimed interpretation of $D_3$. We will need no sector formula on
+irregular tetrahedra.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cover} from Theorem~\ref{thm:local}]
+Discard repetitions and let $X$ be the remaining $M$ centres.
+For every unit $v$ the support function of $Q=\operatorname{conv}X$
+satisfies
+\[
+             h_Q(v)=\max_{p\in X}v\cdot p\ge\cos r .
+\]
+By separation $Q$ contains the closed Euclidean ball of radius $\cos r$
+about zero. In particular it is four-dimensional, $M\ge5$, and zero
+is interior. Each $p\in X$ is exposed by $p\cdot x$, since $p\cdot q<1$
+for $q\ne p$ in $X$.
+
+Triangulate the boundary by pulling the vertices in a fixed total order.
+On each nonsimplex face, cone from its first vertex to the recursively
+triangulated facets of that face which miss the vertex. Every ray in
+the face from that vertex ends in such a facet, and the induced
+triangulations agree on intersections by induction on dimension.
+This deals with nonsimplicial facets and polygonal ridges without
+introducing any new vertex. In a facet plane $n\cdot x=d$ with outward
+unit normal $n$, we have $d\ge\cos r>0$. Each affine tetrahedron in it
+has linearly independent vertices, since taking the dot product with
+$n$ makes any linear dependence an affine one.
+
+Every ray from zero meets $\partial Q$ once. Radial projection therefore
+gives a face-to-face spherical triangulation, each tetrahedron lying
+in a cap $B(n,r)$. The links at a centre partition its unit tangent
+two-sphere up to boundaries. Summing gives
+\[
+ 4\pi N\ge 4\pi M=\sum_T\Omega(T)
+ \ge\frac{\Omega_*}{V_*}\sum_T V(T)
+ =2\pi^2\frac{\Omega_*}{V_*}.
+\]
+Equality requires $M=N$ and every tetrahedron to be a copy of $T_r$.
+In particular, two pieces of the same flat facet cannot share a triangle
+in an equality configuration. Their fourth vertices would have the
+same projection on the span of that triangle and opposite nonzero
+normal components. The supporting plane would then have its normal
+in the span of the triangle, whereas the equidistant supporting normal
+of a regular tetrahedron is parallel to its four-vertex sum.
+Conversely, in any tiling by copies of $T_r$ the vertex caps cover,
+and summing their links gives equality.
+\end{proof}
+
+The restriction $r<\pi/2$ is essential. At $r=\pi/2$ the support condition
+allows the origin on the boundary and even a segment as the hull.
+Two antipodal closed hemispheres cover $S^3$. At $r=0$ no finite
+covering exists.
+
+\section{The variational problem}\label{sec:variation}
+
+Fix $r$ and write
+\[
+ s=\sin^2r,\qquad g=1-s,\qquad x_* = 1-\cos L_* = 4s/3 .
+\]
+For Theorem~\ref{thm:local} we maximise the difference
+\[
+ F=2V-\tfrac K2\Omega,\qquad K=\frac{4V_*}{\Omega_*},
+\]
+over full-dimensional tetrahedra in a cap of radius $r$. The constant
+$K$ stays fixed in every variation. We have $F(T_r)=0$.
+
+\subsection{Degenerating tetrahedra}
+Write $G=P^\top P$ and $J=|\det P|$. For uniform $\lambda$ in the
+coordinate simplex,
+\[
+ V=\frac J6\,\E |P\lambda|^{-4}\le\frac{J}{6g^2}.
+\]
+Indeed, the part of the cone in the unit ball has four-volume $V/4$.
+In coordinates $tP\lambda$ the Jacobian is $Jt^3$ with respect to
+$\dd t\,\dd\lambda_1\,\dd\lambda_2\,\dd\lambda_3$. Integrate up to
+$t=1/|P\lambda|$ and use $|P\lambda|\ge\sqrt g$.
+Rotate all competitors into one fixed closed cap. A sequence approaching
+a positive supremum of $F$ stays away from $J=0$, since $F\le2V$.
+Compactness of the fourfold product of the cap and continuity at
+independent tuples then give a maximum with $J>0$. This covers collisions
+and all other losses of rank, without assigning solid angles to singular
+tuples. It suffices to show that every full-dimensional maximum with
+$F\ge0$ is a copy of $T_r$. This will exclude positive values, and
+then any equality case will itself be a maximum.
+
+\subsection{The angle differential}
+Let $\ell_{ij}$ and $\theta_{ij}$ be the length and the interior
+dihedral angle \emph{at the edge} $ij$. The four links are spherical
+triangles. Spherical excess and the Schl\"afli formula give
+\begin{equation}\label{eq:schlafli}
+\begin{aligned}
+ \Omega&=2\sum_{i<j}\theta_{ij}-4\pi, &
+ 2\,\dd V&=\sum_{i<j}\ell_{ij}\,\dd\theta_{ij},\\
+ \dd F&=\sum_{i<j}(\ell_{ij}-K)\,\dd\theta_{ij}.
+\end{aligned}
+\end{equation}
+For completeness, let $n_i$ be the inward unit normal to the face
+$S_i$ opposite $p_i$. Differentiating $n_i\cdot p=0$ on that face
+gives the outward velocity $\dot n_i\cdot p$. Its integral over the
+faces gives $\dot V$ by first variation. On each great two-sphere
+the position vector satisfies $\Delta p=-2p$. Integrating and applying
+the divergence theorem on $S_i$ expresses $2\int_{S_i}p\,\dd A$ as
+the sum of the edge lengths times their inward unit conormals.
+At $S_i\cap S_j$ the conormal in $S_i$ is
+$(n_j+\cos\theta\,n_i)/\sin\theta$. Pairing the two faces uses
+\[
+  \dot n_i\cdot n_j+n_i\cdot\dot n_j
+       =\frac{\dd}{\dd t}(-\cos\theta)=\sin\theta\,\dot\theta .
+\]
+This gives the second identity in \eqref{eq:schlafli}, with the stated
+sign and normalisation.
+
+Along the regular family with edge length $L$ and angle $\theta$,
+inversion of the Gram matrix $(1-a)I+a\one\one^\top$, $a=\cos L$,
+gives
+\[
+ \cos\theta=\frac{a}{1+2a}.
+\]
+Indeed the inward normals are the normalised columns of $P^{-\top}$,
+so their mutual dot products are the off-diagonal entries of the
+inverse Gram matrix divided by its common diagonal entry.
+As $L$ increases from zero to $\arccos(-1/3)$, $\theta$ increases
+from $\theta_0=\arccos(1/3)$ to $\pi$. Since $V\to0$ at the small
+end and $\theta_0>\pi/3$, \eqref{eq:schlafli} yields
+\[
+ 0<K=\frac{\int_{\theta_0}^{\theta_*}L(\theta)\,\dd\theta}
+              {\theta_*-\pi/3}<L_*<\pi .
+\]
+
+\subsection{Two functions of one edge}
+For $0<x<2$ put
+\[
+ \ell(x)=\arccos(1-x),\qquad
+ f(x)=\frac{\ell(x)-K}{\sin\ell(x)},\qquad h(x)=xf(x).
+\]
+We will use that $f$ is strictly increasing, $h$ is strictly convex, and
+\begin{equation}\label{eq:derivatives}
+ f'(x)=\frac{1-(1-x)f(x)}{x(2-x)},\qquad h'(x)=\frac{1+f(x)}{2-x}.
+\end{equation}
+The identities follow by differentiation. For the inequalities,
+interpolate linearly in $K$ between $0$ and $\pi$. At these endpoints
+$f$ is respectively
+\[
+ \int_0^\infty\frac{\dd t}{(1+t)^2-2xt},\qquad
+ -\int_0^\infty\frac{\dd t}{(1-t)^2+2xt},
+\]
+as is seen by completing the square. Both integrands increase strictly
+with $x$ for $t>0$. After multiplication by $x$ their second derivatives
+are $4t(1\pm t)^2$ divided by the respective cubed denominators.
+These are positive for almost every $t>0$.
+
+\section{The enclosing cap in Gram coordinates}\label{sec:gram}
+
+\subsection{The feasible set}
+Work on the open set of positive definite $4$ by $4$ matrices $G$ with
+diagonal entries one, in the six real coordinates $G_{ij}$, $i<j$.
+Every such $G$ gives four unit vectors uniquely up to an orthogonal
+map. Define
+\[
+ m(G)=\min_{\lambda_i\ge0,\ \sum_i\lambda_i=1}\lambda^\top G\lambda,
+ \qquad b=\operatorname*{argmin}_{\lambda_i\ge0,\ \sum_i\lambda_i=1}
+               \lambda^\top G\lambda,\qquad u=Gb .
+\]
+Positive definiteness gives uniqueness of $b$. Testing the directions
+$e_i-b$ gives $u_i\ge m$, with equality for every $i$ such that $b_i>0$
+since $b^\top u=m$. The axis $Pb/\sqrt m$ therefore has dot product at
+least $\sqrt m$ with every vertex. On the other hand, for any unit $v$,
+\[
+         \min_i v\cdot p_i\le v\cdot Pb\le\sqrt m .
+\]
+Thus the smallest enclosing radius is $\arccos\sqrt m$, and the single
+constraint on the six variables is $m(G)\ge g$.
+
+The minimiser is continuous in $G$ by compactness and uniqueness.
+Writing $\widetilde b$ for the minimiser at $G+E$, we have
+\[
+ \widetilde b^\top E\widetilde b\le m(G+E)-m(G)\le b^\top E b .
+\]
+The two bounds differ by $o(\|E\|)$. Hence $m$ is continuously
+differentiable with $\dd m=b^\top(\dd G)b$, even when the set of
+positive entries of $b$ changes. A contact with zero weight needs
+no additional constraint.
+
+\subsection{Independent angles}
+Define
+\[
+ D=\operatorname{diag}\bigl(\sqrt{(G^{-1})_{ii}}\bigr),
+ \qquad H=D^{-1}G^{-1}D^{-1}.
+\]
+The Gram matrix $H$ of the inward unit normals satisfies
+$H_{kl}=-\cos\theta_{ij}$ for \emph{complementary} pairs
+$\{i,j\}\cup\{k,l\}=\{1,2,3,4\}$. Since $H^{-1}=DGD$, normalising
+the inverse twice returns $G$. This smooth involution, followed by
+the complementary permutation of the six entries and inversion of
+$-\cos$ on $(0,\pi)$, makes the angles smooth independent coordinates.
+Taking the $kl$ principal minor of $G^{-1}$ gives
+$D_{kk}^2D_{ll}^2\sin^2\theta_{ij}=(1-G_{ij}^2)/\det G$ by the
+complementary minor identity. Thus
+\begin{equation}\label{eq:minor}
+         D_{kk}D_{ll}\sin\theta_{ij}=\frac{\sin\ell_{ij}}J .
+\end{equation}
+
+\subsection{The multiplier}
+At a free stationary point \eqref{eq:schlafli} forces all six lengths
+to equal $K$. This regular tetrahedron has $F<0$. Indeed, along the
+regular family $\dd F/\dd\theta=6(L-K)$ is positive for $K<L\le L_*$
+and $F(T_r)=0$.
+
+Thus $m=g<1$ at every nonnegative maximum. A single positive
+weight would give $m=1$. For any two positive weights
+$\partial m/\partial G_{ij}=2b_i b_j>0$. The constraint is regular,
+so the Karush--Kuhn--Tucker condition for maximising $F$ subject to
+$m-g\ge0$ gives $\dd F=-\mu\,\dd m$ with $\mu\ge0$.
+Indeed $\dd F$ vanishes on the tangent space of the level set, and
+it is nonpositive in any direction strictly increasing $m$.
+The multiplier is strictly positive because the free case was excluded.
+
+\subsection{Differentiating the minimum}
+Put $x_{ij}=1-G_{ij}$, including $x_{ii}=0$. For complementary $ij,kl$
+define, on $m=g$,
+\[
+ W_{ij}=s-\sum_n b_n x_{nk}x_{nl}+\frac{(u_k-g)(u_l-g)}{g}.
+\]
+The differential of $m$ at a point of this level set and the
+stationarity equations at a nonnegative maximum are respectively
+\begin{equation}\label{eq:stationary}
+\begin{aligned}
+ \dd m&=-\frac{2g}{J}\sum_{i<j}\sin\ell_{ij}\,W_{ij}\,\dd\theta_{ij},\\
+ f(x_{ij})&=t W_{ij},\qquad t=\frac{2g\mu}{J}>0 .
+\end{aligned}
+\end{equation}
+To prove the first line put $M=GD(\dd H)DG$ and
+$E=\operatorname{diag}(M_{ii})$. Since $\dd(H^{-1})=-DMD$ and the
+diagonal of $H^{-1}$ is $D^2$, differentiation of the normalisation
+of $H^{-1}$ gives
+\[
+ \dd G=-M+\tfrac12(EG+GE),\qquad
+ \dd m=-b^\top M b+g\sum_n b_n M_{nn}.
+\]
+Here $b_nu_n=gb_n$ even at an index of zero weight. The coefficient
+of $\dd H_{kl}=\dd H_{lk}$, viewed as one variable, is
+\[
+ -2D_{kk}D_{ll}\left(u_k u_l-g\sum_n b_nG_{nk}G_{nl}\right)
+   =-2D_{kk}D_{ll}\,g W_{ij}.
+\]
+For the equality use
+$\sum_n b_nG_{nk}G_{nl}=u_k+u_l-1+\sum_n b_n x_{nk}x_{nl}$.
+Now $\dd H_{kl}=\sin\theta_{ij}\,\dd\theta_{ij}$ and
+\eqref{eq:minor} give the differential, and the multiplier condition
+with \eqref{eq:schlafli} gives the second line of \eqref{eq:stationary}.
+
+On any path in $m=g$ we can therefore write, for \emph{any fixed} $t$,
+\begin{equation}\label{eq:residual}
+ \frac{\dd F}{\dd v}
+  =\sum_{i<j}\sin\ell_{ij}\bigl(f(x_{ij})-t W_{ij}\bigr)
+                         \frac{\dd\theta_{ij}}{\dd v}.
+\end{equation}
+This follows by subtracting a multiple of $\dd m/\dd v=0$. The identity
+holds along the entire path even if the brackets vanish only at one
+point.
+
+\section{Two or three positive weights}\label{sec:support}
+
+\subsection{A supporting diameter}
+If only $b_1,b_2$ are positive, the closest point of the chord to the
+origin is its midpoint. Thus $b_1=b_2=1/2$ and
+\[
+       p_{1,2}=\sqrt g\,n\pm\sqrt s\,e
+\]
+for orthonormal $n,e$. We have $x_{12}=2s>x_{34}$. Indeed the midpoint
+of $p_3,p_4$ has squared norm $1-x_{34}/2$ and axial projection at
+least $\sqrt g$. Equality in the diameter bound would make the two
+midpoints coincide, contrary to independence.
+
+For $i=3,4$ write $c_i=n\cdot p_i$, $v_i=e\cdot p_i$. Then
+$u_i=\sqrt g\,c_i$ and
+$\sum_n b_nG_{n3}G_{n4}=g c_3c_4+s v_3v_4$.
+Substituting in $gW_{12}=u_3u_4-g\sum_n b_nG_{n3}G_{n4}$ gives
+\[
+ W_{12}=s(c_3c_4-v_3v_4)\le s=W_{34},
+\]
+by Cauchy--Schwarz and the definition of $W_{34}$. This contradicts
+\eqref{eq:stationary} and strict increase of $f$.
+
+\subsection{A supporting triangle}
+Suppose $b_1,b_2,b_3$ are positive and $b_4=0$. For the three triples
+$(i,j,k)=(1,2,3),(2,3,1),(3,1,2)$ put
+\[
+    x_i=x_{jk},\qquad y_i=x_{i4},\qquad A_i=(x_j+x_k-x_i)/2 .
+\]
+Solving $\sum_n b_n x_{ni}=s$ for $i=1,2,3$ gives
+\[
+       b_i=\frac{s A_i}{x_jx_k},\qquad A_i>0,\qquad x_i=A_j+A_k .
+\]
+Indeed the coefficient determinant is $2x_1x_2x_3$, and the displayed
+solution satisfies $b_jx_k+b_kx_j=s$.
+Every complementary pair has a supported index. The last term of
+$W$ vanishes, while the product sum is $b_i x_jx_k=sA_i$ for $i4$
+and $b_jx_k y_j+b_kx_j y_k=s(A_j y_j+A_k y_k)/x_i$ for $jk$.
+With $\tau=ts>0$, \eqref{eq:stationary} becomes
+\begin{equation}\label{eq:three}
+ \begin{aligned}
+  f(y_i)&=\tau(1-A_i),\\
+  x_i f(x_i)&=\tau\bigl[A_j(1-y_j)+A_k(1-y_k)\bigr].
+ \end{aligned}
+\end{equation}
+Order $x_1\ge x_2\ge x_3$. Then $A_1\le A_2\le A_3$, whence
+$y_1\ge y_2\ge y_3$ by the first equation.
+
+We will use the triangle with vertices $2,3,4$ and base $23$. Write
+\[
+ x=x_1,\quad y=y_2,\quad z=y_3,\qquad
+ L=\ell(x),\quad Y=\ell(y),\quad Z=\ell(z).
+\]
+First $L>L_*>K$, since
+\[
+ s=\sum_{i,j\le3}b_i b_j x_{ij}\le x\Big(1-\sum_{i\le3}b_i^2\Big)
+ \le 2x/3 .
+\]
+Next $z\le y<x$ and $z\le s$. In fact $\sum_{i\le3}b_i y_i\le s$
+by $u_4\ge g$. Write $(a,d,c)=(A_1,A_2,A_3)$ and
+$D_0=ad+dc+ca$. Summing the weights gives $s=x_1x_2x_3/(2D_0)$.
+Since $2D_0-(a+d)(a+2c)=a(d-a)$, we have
+\[
+ x(1-b_3)-s=x-s(1+c/x_2)=\frac{x a(d-a)}{2D_0}\ge0 .
+\]
+But $(1-b_3)y\le s-b_3 z<s$, proving the strict comparison.
+
+Let $\phi,\psi$ be the base angles at $2,3$ respectively.
+Both are acute. In the cosine-law numerator at $3$ we have
+\[
+ (G_{24}-G_{23}G_{34})-(G_{14}-G_{13}G_{34})
+       =y_1-y+(x-x_2)(1-z)\ge0 ,
+\]
+since $z\le s<1$. The $b$-weighted mean of $G_{i4}-G_{i3}G_{34}$
+over $i=1,2,3$ is $u_4-gG_{34}\ge gz>0$, and the third term is
+zero. Thus $G_{24}-G_{23}G_{34}>0$. The numerator at $2$ exceeds
+this by $(1+G_{23})(G_{34}-G_{24})\ge0$.
+
+We now derive an identity that these angles cannot satisfy. Multiply
+the second equation in \eqref{eq:three} for $i=1$ by $2-x$. Then
+\[
+ x(2-x)f(x)=(G_{34}-G_{23}G_{24})f(y)
+                     +(G_{24}-G_{23}G_{34})f(z).
+\]
+Indeed after substitution for $f(y),f(z)$ the coefficient of $G_{24}$
+on the right, divided by $\tau$, is
+$(1-c)-(1-x)(1-d)=(2-x)d$ because $x=d+c$. The coefficient of
+$G_{34}$ is $(1-d)-(1-x)(1-c)=(2-x)c$. Now divide by $\sin L$
+and apply the spherical cosine law to obtain
+\begin{equation}\label{eq:base}
+            L-K=(Y-K)\cos\phi+(Z-K)\cos\psi .
+\end{equation}
+
+Along the unit speed geodesic $w(v)$ from $p_2$ to $p_3$ let
+$\rho(v)=d(w(v),p_4)$. Since $p_4$ has a component outside
+$\operatorname{span}(p_2,p_3)$, we have $0<\rho<\pi$ and
+$\cos^2\rho+\sin^2\rho\,(\rho')^2<1$ by projection onto $w,w'$.
+Twice differentiating $\cos\rho=w\cdot p_4$ gives
+\[
+ (\rho^2/2)''=(\rho')^2+\rho\cot\rho\,\big(1-(\rho')^2\big)<1 .
+\]
+Here $\sin\rho-\rho\cos\rho>0$ by differentiation. The endpoint
+derivatives of $\rho^2/2$ are $-Y\cos\phi$ and $Z\cos\psi$.
+Integration gives $Y\cos\phi+Z\cos\psi<L$. If
+$\cos\phi+\cos\psi\ge1$, subtracting $K(\cos\phi+\cos\psi)$ contradicts
+\eqref{eq:base}. If the sum is less than one, positivity of both cosines
+and $Y,Z\le L$ bound the right side of \eqref{eq:base} by
+$(L-K)(\cos\phi+\cos\psi)<L-K$. This excludes the last case with a
+zero weight.
+
+\section{Four positive weights and opposite edges}\label{sec:opposite}
+
+Now $Gb=g\one$. For complementary pairs $ij,kl$ put
+\[
+ d_{ij}=x_{ij}/s,\qquad M_{ij}=\sum_n b_n d_{nk}d_{nl}.
+\]
+Since $W_{ij}=s-s^2M_{ij}$, the differences $d_{ij}-d_{kl}$ and
+$M_{ij}-M_{kl}$ have strictly opposite signs or are both zero, by
+\eqref{eq:stationary}. We will show this forces all opposite edges
+to agree.
+
+Give edge $ij$ the weight $b_i b_jd_{ij}$. Label the six positive
+weights in opposite pairs as follows.
+\[
+\begin{array}{c|ccc|ccc}
+ ij &12&13&14&34&24&23\\ \hline
+ b_i b_j d_{ij}&A&B&C&A'&B'&C'
+\end{array}
+\]
+Since $\sum_j b_j d_{ij}=1$, the incident sums are
+\[
+ \begin{array}{ll}
+ b_1=A+B+C, & b_2=A+B'+C',\\
+ b_3=A'+B+C', & b_4=A'+B'+C .
+ \end{array}
+\]
+Put $P_0=\prod_i b_i$, $N_A=P_0(M_{12}-M_{34})$ and
+$D_A=P_0(d_{12}-d_{34})$. We have
+\begin{equation}\label{eq:weights}
+ \begin{aligned}
+ N_A&=b_2 BC+b_1 B'C'-b_4 BC'-b_3 B'C\\
+    &=A(BC+B'C')-A'(BC'+B'C),\\
+ D_A&=A b_3 b_4-A' b_1 b_2\\
+    &=N_A+(A-A')(BB'+CC'-AA').
+ \end{aligned}
+\end{equation}
+Here $M_{12}=b_1d_{13}d_{14}+b_2d_{23}d_{24}$ and
+$M_{34}=b_3d_{13}d_{23}+b_4d_{14}d_{24}$. Multiplying by $P_0$
+gives the first line. Upon substituting the incident sums the terms
+free of $A,A'$ cancel by
+\[
+ (B'+C')BC+(B+C)B'C'=(B'+C)BC'+(B+C')B'C .
+\]
+For the last line put $S=B+B'+C+C'$ and expand
+\[
+ \begin{aligned}
+ b_3b_4&=(A')^2+A'S+BB'+CC'+BC+B'C',\\
+ b_1b_2&=A^2+AS+BB'+CC'+BC'+B'C .
+ \end{aligned}
+\]
+The terms $AA'S$ cancel and $A(A')^2-A'A^2=-(A-A')AA'$.
+
+Let $\alpha=(A-A')/(A+A')$, $\beta=(B-B')/(B+B')$,
+$\gamma=(C-C')/(C+C')$ and $\Pi=(A+A')(B+B')(C+C')$.
+Twice $N_A$ is
+\[
+ (A-A')(B+B')(C+C')+(A+A')(B-B')(C-C').
+\]
+The permutation $(2\,3\,4)$ fixes $1$ and sends $12,13,14$ to
+$13,14,12$ and $34,24,23$ to $24,23,34$. Applying it once and twice
+defines the $B$ and $C$ differences in the same order as in the table.
+Thus all three identities are
+\[
+\begin{array}{ll}
+ 2N_A=\Pi(\alpha+\beta\gamma), &
+ D_A=N_A+(A-A')(BB'+CC'-AA'),\\
+ 2N_B=\Pi(\beta+\gamma\alpha), &
+ D_B=N_B+(B-B')(CC'+AA'-BB'),\\
+ 2N_C=\Pi(\gamma+\alpha\beta), &
+ D_C=N_C+(C-C')(AA'+BB'-CC').
+\end{array}
+\]
+
+If at least two normalised differences are nonzero, select the two
+largest absolute values $a_1\ge a_2>0$, and call the third $a_3$.
+All three are less than one. Thus $a_2a_3<a_1$ and $a_1a_3<a_2$.
+For each selected pair the $N$ difference has the strict sign of the
+corresponding weight difference. At most one of $AA',BB',CC'$ exceeds
+the sum of the other two, so for at least one selected pair the $D$
+difference retains that same strict sign. This contradicts the sign
+requirement.
+
+If only one is nonzero we may take it to be $\alpha$. Then $B=B'$ and
+$C=C'$, so
+\[
+ N_A=2BC(A-A'),\qquad D_A=(A-A')\big((B+C)^2-AA'\big).
+\]
+Strict Ptolemy gives $\sqrt{AA'}<\sqrt{BB'}+\sqrt{CC'}=B+C$.
+Indeed, for $c_{ij}=|p_i-p_j|$, the three square roots are
+$\sqrt{P_0}/(2s)$ times $c_{12}c_{34},c_{13}c_{24},c_{14}c_{23}$
+respectively. Invert the three vectors $p_j-p_1$ by $v\mapsto v/|v|^2$.
+Their mutual distances become $c_{jk}/(c_{1j}c_{1k})$. The images
+remain linearly independent, so their triangle inequalities are
+strict. Clearing denominators proves the assertion. Again $N_A$ and
+$D_A$ have the same strict sign, a contradiction.
+
+It follows that $A=A'$, $B=B'$ and $C=C'$. All incident sums now
+coincide, so $b_i=1/4$ for every $i$. Cancelling the common factors
+in the edge weights gives equal opposite lengths.
+
+\section{Two variations with equal opposite edges}\label{sec:disphenoid}
+
+Write $x,y,z$ for $x_{ij}$ on the pairs $(12,34),(13,24),(14,23)$,
+respectively. We have $x+y+z=4s$ by $Gb=g\one$.
+In addition to the constant vector use the three sign vectors
+\[
+ v_x=(1,1,-1,-1)^\top,\quad v_y=(1,-1,1,-1)^\top,\quad
+ v_z=(1,-1,-1,1)^\top .
+\]
+The four eigenvalues of $G$ in this orthogonal basis are
+$4g,4s-2x,4s-2y,4s-2z$. In particular $0<x,y,z<2s$, and all small
+changes preserving the sum are feasible. The eigenvalues stay positive
+and $b=\one/4$ still minimises with $m=g$.
+
+For an edge of type $x$, two terms of weight $1/4$ contribute $yz$
+to the product sum in $W_{ij}$. Thus \eqref{eq:stationary} gives
+\begin{equation}\label{eq:pairs}
+ \begin{gathered}
+ f(x)=t(s-yz/2),\quad f(y)=t(s-zx/2),\quad f(z)=t(s-xy/2),\\
+ h(w)=tsw-txyz/2\qquad(w=x,y,z).
+ \end{gathered}
+\end{equation}
+Strict convexity of $h$ excludes three distinct points of its graph
+on this line. If there are two values, permute the pairs to write them
+as $x,y,y$, $x\ne y$. The secant slope between $x$ and $y$ is $ts$.
+
+\subsection{The angles on the three pairs}
+For the moment allow all three variables to vary. Set
+\[
+ m_0=(4g)^{-1},\qquad m_w=(4s-2w)^{-1}\quad(w=x,y,z),\qquad
+ S_m=m_0+m_x+m_y+m_z .
+\]
+Since all four eigenvectors have norm two,
+\[
+       4G^{-1}=m_0\one\one^\top+m_xv_xv_x^\top+
+                      m_yv_yv_y^\top+m_zv_zv_z^\top .
+\]
+Every diagonal entry on the right is $S_m$. In positions $34$ and
+$12$, the two signs agree in $v_x$ and disagree in $v_y,v_z$.
+In positions $24,13$ they agree only in $v_y$, and in $23,14$ only
+in $v_z$. Normalising and taking the entry complementary to each edge
+gives the three angles
+\begin{equation}\label{eq:angles}
+ \begin{aligned}
+ -\cos\theta_x&=(m_0+m_x-m_y-m_z)/S_m,\\
+ -\cos\theta_y&=(m_0-m_x+m_y-m_z)/S_m,\\
+ -\cos\theta_z&=(m_0-m_x-m_y+m_z)/S_m .
+ \end{aligned}
+\end{equation}
+
+\subsection{Splitting a repeated longer pair}
+Suppose $y>x$ and vary the three variables as $(x,y+v,y-v)$.
+At $v=0$ the derivative of $S_m$ is zero, while the three numerator
+derivatives in \eqref{eq:angles} are $0,4m_y^2,-4m_y^2$.
+Thus the angle derivatives are zero, strictly positive and strictly
+negative, respectively. In \eqref{eq:residual} fix $t$ at its value
+at the stationary point. All brackets vanish at zero. Their derivatives
+on the two split pairs are
+\[
+   \pm\bigl(f'(y)-tx/2\bigr)=\pm\frac{h'(y)-ts}{y},
+\]
+using $f(y)=t(s-xy/2)$. Since $h'(y)>ts$ by strict convexity,
+each split pair contributes positively to $F''(0)$, and the unchanged
+pair contributes zero. This excludes a maximum.
+
+\subsection{Varying a single longer pair}
+Now $x>y$. Use $x$ as the variable, with $y=2s-x/2$ twice repeated.
+Write
+\[
+ U=s-y^2/2,\qquad W=s-xy/2,\qquad R=Wf(x)-Uf(y).
+\]
+Here $U>0$ since $y<4s/3$, and $W\ge s(1-s)>0$ since
+$xy=2sx-x^2/2\le2s^2$. In \eqref{eq:angles}, $m_0+m_x$ increases
+with positive derivative and $m_y+m_z=2/x$ decreases with negative
+derivative, so $\theta_x'>0$.
+
+Put $L=\ell(x)$, $Y=\ell(y)$, $p=\sin L$, $q=\sin Y$. Counting
+the two edges of type $x$ and the four of type $y$, the first line of
+\eqref{eq:stationary} along $m=g$ gives
+$2pU\theta_x'+4qW\theta_y'=0$. Eliminate $\theta_y'$ in
+$F'=2p f(x)\theta_x'+4q f(y)\theta_y'$ to get
+\begin{equation}\label{eq:path}
+                   F'=\frac{2p}{W}\,\theta_x' R .
+\end{equation}
+We will prove $R'>0$ at the stationary point $R=0$.
+
+First differentiate along the path, using $y'=-1/2$, $U'=y/2$,
+$W'=x/4-y/2$. This gives
+\[
+      R'=W'f(x)+W f'(x)-U'f(y)+\tfrac U2 f'(y).
+\]
+Only now substitute $f(x)=tU$, $f(y)=tW$ at the point and use
+\eqref{eq:derivatives}. We obtain
+\begin{equation}\label{eq:Rprime}
+ \begin{aligned}
+ R'&=W\bigl(f'(x)-ty/2\bigr)
+      +\tfrac U2\bigl(f'(y)+t(x/2-y)\bigr)\\
+   &=\frac W{p^2}(1-tP)+\frac U{2q^2}(1-tQ),\\
+ P&=(1-x)U+yp^2/2,\qquad Q=(1-y)W+(y-x/2)q^2 .
+ \end{aligned}
+\end{equation}
+We estimate the sum in \eqref{eq:Rprime} without requiring either
+term separately to be positive.
+
+Set $\delta=(L-Y)/2\in(0,\pi/2)$. Subtracting $Y-K=tqW$ from
+$L-K=tpU$ gives
+\[
+ \frac1t=\frac{pU-qW}{L-Y}
+     =\frac{\tan\delta}{\delta}\,B,\qquad
+ B=\frac12\left[W(2-x-y)+\frac y2 p(p+q)\right] .
+\]
+Indeed $U-W=y(x-y)/2$, $(x-y)/(p+q)=\tan\delta$ and
+$(p-q)(p+q)=(x-y)(2-x-y)$. Hence $1/t>B>0$.
+Put $D_P=8(B-P)/(x-y)$ and $D_Q=8(B-Q)/(x-y)$. On replacing
+$1/t$ by $B$ in \eqref{eq:Rprime} after factoring out $t$, we get
+\[
+ R'>\frac{tU(x-y)}{16q^2}
+            \left(\frac{2Wq^2}{Up^2}D_P+D_Q\right).
+\]
+It remains to prove
+\begin{equation}\label{eq:combined}
+                     \frac{2Wq^2}{Up^2}D_P+D_Q\ge0 .
+\end{equation}
+
+We have $y<x<2y$ and $x+2y=4s<4$, since $x<2s$. Rationalising
+with $(pq)^2-y^2(2-x)^2=2y(2-x)(x-y)$ yields
+\[
+ H_0=\frac{pq-y(2-x)}{x-y}
+     =\frac{2}{1+\sqrt{x(2-y)/(y(2-x))}} .
+\]
+Substitute $4s=x+2y$, $p^2=x(2-x)$, $q^2=y(2-y)$ and
+$pq=y(2-x)+(x-y)H_0$ into $8(B-P)$ and $8(B-Q)$. Dividing by
+$x-y$ gives
+\[
+ D_P=4xy+x-6y+2yH_0,\qquad D_Q=10y-8y^2-x+2yH_0 .
+\]
+
+\emph{Case $x+y\le2$.}
+Here $x\le4/3$ and $y\le1$. The radicand in $H_0$ is at most $6$
+since $x/y<2$ and $2-x\ge2/3$. In particular $H_0\ge1/2$, and
+\[
+ \begin{aligned}
+ D_Q&\ge11y-8y^2-x\ge3y-x>0,\\
+ 2D_P+D_Q&\ge8y(x-y)+x+y>0 .
+ \end{aligned}
+\]
+Since $q^2\le p^2$ and $W\le U$, the left side of \eqref{eq:combined}
+is a convex combination of these two positive quantities.
+
+\emph{Case $x+y\ge2$.}
+We have $x\ge1$ and $q\ge p$. Using $pq\ge p^2$ gives
+$H_0\ge2-x$, so $D_P\ge x+2y(x-1)>0$.
+For $y\le1$ we have $D_Q\ge10y-8y^2-x\ge2y-x>0$.
+For $y>1$ use
+\[
+ pq=p^2+(x-y)(x+y-2)\frac{p}{p+q}
+\]
+to rewrite the other difference as
+\[
+ D_Q=14y-8y^2-(2y+1)x+2y(x+y-2)\frac{p}{p+q}.
+\]
+The first three terms sum to at least $-4(y-1)^2$ by $x\le4-2y$.
+Also $p\ge2-x$, $p+q\le2$ and $(2-x)/2\ge y-1$.
+Since $x+y-2\ge2(y-1)$, the last term is at least $4y(y-1)^2$.
+Thus $D_Q\ge4(y-1)^3>0$, proving \eqref{eq:combined} in this case too.
+
+We conclude that $R'>0$. By \eqref{eq:path} this gives a strict local
+minimum on the path, again excluding a maximum. The only remaining
+possibility is $x=y=z=4s/3$, which gives the regular Gram matrix.
+By the compactness argument in Section~\ref{sec:variation}, this proves
+Theorem~\ref{thm:local} including its equality assertion.\qed
+
+\subsection{Why the second variations are needed}
+The stationary equations admit both orderings. For example,
+take $s=3/4$. The regular tetrahedron is an orthant of $S^3$ with
+$V_*=\pi^2/8$ and $\Omega_*=2\pi$, so $K=\pi/4$. Consider $R$ on
+the entire interval $0<x<3/2$ with $y=(3-x)/2$. We have $R(1)=0$
+and
+\[
+ R'(1)=3/8-3\pi/16<0,\qquad
+ \lim_{x\downarrow0}R(x)=-\infty .
+\]
+At the other endpoint the limit of $R/U$ is
+$\pi/(3\sqrt3)-f(3/4)>0$. Indeed $\arcsin(1/4)>1/4$ gives
+$f(3/4)<(\pi-1)/\sqrt{15}<\pi/(3\sqrt3)$, where the last
+inequality follows from $\pi<7/2$ and $15/7<\sqrt5$.
+Thus $R$ has a zero on each side of $1$. At either zero $W>0$ and
+$y>3/4$ imply $t=f(y)/W>0$, so that all of \eqref{eq:pairs} holds.
+In each case the eigenvalues are positive and $m=g$. The differential
+in \eqref{eq:stationary} then gives $\dd F=-\mu\,\dd m$ with
+$\mu=tJ/(2g)>0$. First-order stationarity alone cannot force regularity.
+
+\section{A second proof for small caps}\label{sec:small}
+
+We give a proof of Theorem~\ref{thm:local} for $0<s=\sin^2r\le3/20$
+that uses only integration on ordinary simplices. This suffices at
+$r_{600}$, since $(9-3\sqrt5)/16<3/20$ by $\sqrt5>11/5$.
+The determinant of the vertices cancels, so the argument is uniform
+even for tetrahedra arbitrarily close to degeneracy.
+
+\subsection{Two integrals}
+Let $P$ have the unit vertices as columns, $J=|\det P|$ and
+\[
+ d_{ij}=(1-p_i\cdot p_j)/s,\qquad a=4/3,\qquad
+ D(\lambda)=\sum_{i,j}d_{ij}\lambda_i\lambda_j .
+\]
+In this section $m$ denotes the mean of the six off-diagonal edge
+values $d_{ij}$, $i<j$. In the regular case these are all $a$.
+For nonnegative coordinates summing to one we have
+\[
+ 1-s\le|P\lambda|^2=1-sD(\lambda)\le1 .
+\]
+In particular $0\le D\le1$. At $\lambda_i=1/4$ we get $3m/4\le1$,
+so $m\le a$.
+
+Use uniform probability on each coordinate simplex. Choose
+$\lambda$ on the full simplex, and independently choose $i$ uniformly
+in $\{1,2,3,4\}$ and $\beta$ uniformly on the face $\beta_i=0$.
+Set
+\[
+ \begin{aligned}
+ z&=\sum_j d_{ij}\beta_j,\qquad T_i=2z-D(\beta)-sz^2,\\
+ A&=\E_{i,\beta}T_i^{-3/2},\qquad
+ B=\E_\lambda(1-sD(\lambda))^{-2}.
+ \end{aligned}
+\]
+The squared length of the projection of $P\beta$ on $p_i^\perp$ is
+$1-sD(\beta)-(1-sz)^2=sT_i>0$ by independence. The tangent cone at
+$p_i$ is generated by the projections of the other three vertices.
+Their absolute three-dimensional determinant is $J$, as follows by
+adjoining $p_i$ and adding back the components along it.
+Integration in the unit ball over a cone on $k$ independent generators
+with matrix $Q$ gives spherical measure
+$|\det Q|\E |Q\lambda|^{-k}/(k-1)!$. Indeed the Jacobian in
+$tQ\lambda$ is $|\det Q|t^{k-1}$, the upper limit is $1/|Q\lambda|$,
+and the coordinate simplex has volume $1/(k-1)!$ in its first $k-1$
+coordinates. Apply this for $k=4$ and $3$ to obtain
+\begin{equation}\label{eq:integrals}
+ V=\frac{JB}{6},\qquad
+ \Omega_i=\frac J2\,\E_{\beta\mid i}(sT_i)^{-3/2},\qquad
+ \frac{\Omega}{V}=\frac{12}{s^{3/2}}\frac AB .
+\end{equation}
+
+\subsection{A lower bound for the angle integral}
+Write $b=\sum_j\beta_j^2$. The regular value of $T_i$ is
+$T_*=a(1+b-sa)$, so $3/2\le T_*\le8/3$ by $1/3\le b\le1$ and
+$s\le3/20$. Fix the three face coordinates and average over all
+assignments of the distinguished index and the remaining three
+labels. Denote this average by a bar. Then $\overline z=m$,
+$\overline{D(\beta)}=m(1-b)$ and
+\[
+ T_*-\overline{T_i}
+   =(a-m)(1+b-2sa)+s\,\overline{(z-a)^2}
+   \ge s\,\overline{(z-a)^2}.
+\]
+Use the tangent line to $t^{-3/2}$ at $T_*$ before averaging.
+With $E=\E_{i,\beta}(z-a)^2$ we get
+$A-A_*\ge\frac32(8/3)^{-5/2}sE$. Since $A_*\le(3/2)^{-3/2}$,
+\begin{equation}\label{eq:angleinc}
+ \frac A{A_*}-1\ge\frac32(8/3)^{-5/2}(3/2)^{3/2}sE
+                        =\frac{243}{1024}sE .
+\end{equation}
+
+\subsection{An upper bound for the volume integral}
+Write $e_{ij}=d_{ij}-m$ off the diagonal, $e_{ii}=0$, and
+$X=\sum_{i,j}e_{ij}\lambda_i\lambda_j$. Then
+\[
+ D(\lambda)=m\Big(1-\sum_j\lambda_j^2\Big)+X .
+\]
+The first term is the average over permutations of $\lambda$ and
+is bounded above by its regular counterpart. On $[0,1]$ the increasing
+function $(1-st)^{-2}$ has second derivative at most
+$6s^2/(1-s)^4$. Expand at the permutation average. The linear
+term averages to zero, so $B_*\ge1$ gives
+\[
+             \frac B{B_*}-1\le\frac{3s^2}{(1-s)^4}\E X^2 .
+\]
+
+Put $U=\sum_{i<j}e_{ij}^2$ and $W=\sum_i(\sum_j e_{ij})^2$. We claim
+\begin{equation}\label{eq:moments}
+       \E X^2=\frac{U+W}{210},\qquad
+       E=(a-m)^2+\frac{2U+W}{48}.
+\end{equation}
+For uniform coordinates in $k$ parts the monomial moment is
+$(k-1)!\prod_j n_j!/(k-1+\sum_j n_j)!$ by successive beta integrals.
+In $X^2$ sum over ordered pairs of unordered edges, with the common
+factor $4$ from $X=2\sum_{i<j}e_{ij}\lambda_i\lambda_j$.
+Equal, incident distinct and disjoint edges have moment numerators
+$4,2,1$ over $840$. Subtract one from every numerator using
+$\sum_{i<j}e_{ij}=0$. Equal pairs now contribute $3U$, and the
+incident distinct sum is $W-2U$. This proves the first identity.
+On the face opposite $i$ the moments of $\beta_j^2$ and
+$\beta_j\beta_k$ for distinct remaining indices are $1/6$ and
+$1/12$. Thus
+\[
+ \E_{\beta\mid i}(z-m)^2=
+ \frac1{12}\left(\sum_j e_{ij}^2+\Big(\sum_j e_{ij}\Big)^2\right).
+\]
+Average over $i$ and use $\E z=m$ to obtain the second identity.
+
+Consequently $\E X^2\le(8/35)E$ and, for $E>0$,
+\[
+ \frac B{B_*}-1\le
+ \frac{24}{35}\frac{s}{(1-s)^4}\,sE
+ \le\frac{24}{35}\frac{3/20}{(17/20)^4}\,sE
+ <\frac{243}{1024}sE\le\frac A{A_*}-1 .
+\]
+Thus \eqref{eq:integrals} gives strict inequality for $E>0$. If $E=0$,
+\eqref{eq:moments} forces $m=a$ and $U=0$, so the Gram matrix is
+the regular one. This proves equality only for $T_r$ up to isometry.\qed
+
+\section{Equality and optimal radii}\label{sec:equality}
+
+\subsection{Forced continuation}
+Suppose $S^3$ is tiled face to face by copies of $T_r$.
+The dihedral angle is $\theta_*=2\pi/k$ for an integer $k$, since
+the angles at any edge sum to $2\pi$. Inverting the regular Gram
+matrix gives $\cos\theta_*=a/(1+2a)$ with $a=1-4\sin^2r/3$,
+as in Section~\ref{sec:variation}. Thus $\pi/3<\theta_0<\theta_*<\pi$,
+so $k=3,4,5$. Each value determines at most one $r$.
+
+For a given edge length, two such tilings are congruent. An isometry
+matching one ordered tetrahedron to another exists by equality of their
+Gram matrices. Across a triangle, the three dot products of the fourth
+vertex with the shared vertices determine its orthogonal projection
+onto their span. Unit length leaves two choices, one on each side.
+Only the opposite choice can give the neighbour. The adjacency graph
+through triangles is connected, since a path joining two cell interiors
+can be perturbed to cross triangles transversally and miss the edges
+and vertices. The matching therefore extends to every cell. In
+particular any correspondence between ordered cells of one such tiling
+extends to a symmetry.
+
+\subsection{The three tilings}
+Here are the regular polytopes whose radially projected facets realise
+the three possibilities. The parameter $a$ is the dot product on
+a facet edge.
+\[
+ \begin{array}{lccccc}
+ \toprule
+ \text{Polytope}& k & \text{Vertices}&\text{Facets}&a&r\\
+ \midrule
+ \text{5-cell}   &3&5&5&-1/4&\arccos(1/4)\\
+ \text{16-cell}  &4&8&16&0&\pi/3\\
+ \text{600-cell} &5&120&600&(1+\sqrt5)/4&r_{600}\\
+ \bottomrule
+ \end{array}
+\]
+For the first row take the five vertices of a regular $4$-simplex,
+obtained by normalising $e_i-\one/5$ in $\one^\perp\subset\R^5$.
+For the second take $\{\pm e_i:1\le i\le4\}\subset\R^4$, whose hull
+has one facet for each choice of four signs. The formula for the radius
+in every row is $\cos^2r=(1+3a)/4$, the squared norm of a facet mean.
+
+For use with rotations we give a construction of the third row.
+Identify $S^3$ with the unit quaternions. Conjugation on imaginary
+quaternions gives the homomorphism $\rho:S^3\longrightarrow\SO(3)$.
+For a unit imaginary $u$, conjugation by $\cos t+u\sin t$ fixes $u$
+and acts on $u^\perp$ in the imaginary space by
+$v\mapsto v\cos 2t+(u\times v)\sin 2t$, by quaternion multiplication.
+Thus $\rho$ is onto with kernel $\{1,-1\}$.
+
+Let $I$ be the rotation group of a regular icosahedron and
+$\Gamma=\rho^{-1}(I)$. The identification of the binary icosahedral
+group $\Gamma$ with the vertex set of the 600-cell is well known
+\cite{CL,EKZ}. We give the details that determine all the facets. The axes of nonidentity rotations of
+the icosahedron run through opposite vertices, face centres or edge
+midpoints. Indeed, the intersection of the axis with the boundary
+must be fixed, so the face, edge or vertex containing it in its relative
+interior is preserved. The respective cyclic stabilisers have orders
+$5,3,2$ by regularity and the incident polygons. This gives
+$1+6\cdot4+10\cdot2+15=60$ rotations, hence $120$ lifts.
+The least positive rotation angle is $2\pi/5$, so the largest real
+part of an element of $\Gamma$ other than $1$ is
+\[
+             a=\cos(\pi/5)=(1+\sqrt5)/4 .
+\]
+It is attained at the twelve quaternions
+$a+\sqrt{1-a^2}\,u$, where $u$ ranges over the unit icosahedral
+vertices. Since $p\cdot q=\operatorname{Re}(\bar p q)$, left
+multiplication transports this description of the nearest neighbours
+to every vertex of $\Gamma$. These points span $\R^4$ and are
+antipodally paired, so zero is interior to their hull.
+
+Two of the twelve neighbours of $1$ have dot product $a$ exactly
+when their directions have dot product
+$(a-a^2)/(1-a^2)=1/\sqrt5$. These are the adjacent vertices of the
+icosahedron. For instance, its coordinates before normalisation are
+the cyclic permutations of $(0,\pm1,\pm\varphi)$ with
+$\varphi=(1+\sqrt5)/2$. Distinct nonopposite vertices have dot product
+$\pm\varphi/(1+\varphi^2)=\pm1/\sqrt5$ after normalisation.
+The five neighbours of each vertex form a pentagon, so the mutually
+adjacent triples are the twenty triangular faces.
+
+Join two elements of $\Gamma$ when their dot product is $a$. Each
+vertex belongs to twenty complete subgraphs on four vertices, one for
+each such triangle in its neighbour graph. Thus there are
+$120\cdot20/4=600$ of these quadruples. Each spans a facet.
+Its Gram matrix is positive definite, and its vertex sum has dot
+product $1+3a$ with each member, at most $4a<1+3a$ with every
+outsider. Every triangular ridge in this list belongs to exactly two
+listed facets, since the corresponding edge in the neighbour
+icosahedron belongs to two faces. The list is therefore closed under
+facet adjacency. Radial projection and the same path argument as above
+show that it exhausts the boundary. We obtain a tiling by congruent
+regular tetrahedra with five around each edge. Forced continuation
+gives transitivity on ordered facets, so this is the regular 600-cell.
+
+\subsection{The count bound and its inverse}
+In any row, with $N$ vertices and $F_0$ facets, summing volumes and
+links gives
+\[
+      V_*=\frac{2\pi^2}{F_0},\qquad
+      \Omega_*=\frac{4\pi N}{F_0},\qquad \Bnd(r)=N .
+\]
+The four vertex caps cover each facet by Section~\ref{sec:reduction}.
+Moreover the unit outward normal to the facet has dot product
+$\cos r$ with those four centres and at most $\cos r$ with all others.
+Thus the covering radius is attained.
+
+If $N$ caps of smaller radius covered, apply the hull construction to
+that covering and compare its tetrahedra at the displayed radius $r$
+of the row. The total count forces equality, although every piece fits
+in a smaller cap and $T_r$ does not. This is impossible. At $r$ itself
+Theorem~\ref{thm:cover} and forced continuation give uniqueness.
+This recovers the five-point theorem \cite[Theorem 6.5.1]{book}
+and the eight-point theorem of Dalla, Larman, Mani-Levitska and
+Zong \cite{DLMZ}, in each case with uniqueness of the extremal
+configuration. For the 600-cell we obtain
+\[
+ L_*=\pi/5,\qquad \sin^2 r_{600}=\tfrac34(1-\cos(\pi/5))
+   =\frac{9-3\sqrt5}{16},\qquad
+ V_*=\frac{\pi^2}{300},\qquad \Omega_*=\frac{4\pi}{5}.
+\]
+This proves the fixed-count part of Corollary~\ref{cor:main}, since
+$C(r)$ is strictly increasing. The proof of that part uses only
+the local comparison at $r_{600}$, so Section~\ref{sec:small}
+gives an independent route to it.
+
+\begin{corollary}\label{cor:count}
+For $N\ge5$ every $N$-point set on $S^3$ has covering radius at
+least $\Bnd^{-1}(N)$, with equality only in the three rows above.
+For $1\le N\le4$ the radius is at least $\pi/2$.
+\end{corollary}
+
+\begin{proof}
+The last assertion follows from the interior ball condition.
+The count function is continuous and strictly decreasing. Indeed
+\eqref{eq:schlafli} and $K<L_*$ give
+\[
+ \frac{\dd}{\dd\theta_*}\frac{\Omega_*}{V_*}
+   =\frac{12V_*-3L_*\Omega_*}{V_*^2}
+   =\frac{3\Omega_*}{V_*^2}(K-L_*)<0,
+\]
+and $\theta_*$ increases with $r$. At zero the count tends to infinity because
+$V_*\to0$ and $\Omega_*\to12\theta_0-4\pi>0$.
+As $r\uparrow\pi/2$ we have $\theta_*\to\pi$ and $\Omega_*\to8\pi$.
+Under the central projection $p\mapsto p/(n\cdot p)-n$ of the open
+hemisphere to $n^\perp$, the images of $T_r$ are dilates by $\tan r$
+of the convex hull of the $u_i$. They exhaust $n^\perp$
+since zero is interior to this hull. Hence $V_*\to\pi^2$ and
+$\Bnd(r)\to4$. The inverse exists on $(4,\infty)$ and the result
+follows from Theorem~\ref{thm:cover}. For evaluation one can use
+\eqref{eq:schlafli} in the form
+\[
+ \Bnd(r)=\frac{2\pi(\theta_*-\pi/3)}
+ {\displaystyle\int_{\theta_0}^{\theta_*}
+       \arccos\!\left(\frac{\cos t}{1-2\cos t}\right)\dd t}.
+ \qedhere
+\]
+\end{proof}
+
+\section{Covering the rotation group}\label{sec:rotations}
+
+On $\SO(3)$ use the distance $d_{\rm rot}(A,B)$ equal to the rotation
+angle of $A^{-1}B$ in $[0,\pi]$. This fixes the normalisation of the
+metric. In terms of the quaternion map above,
+\[
+ d_{\rm rot}(\rho(p),\rho(q))
+   =2\arccos|p\cdot q|
+   =2\min\{d(p,q),d(p,-q)\}.
+\]
+Thus the maximum misorientation, or covering radius, of a set of $M$
+rotations is twice the covering radius of its full antipodal lift of
+$2M$ points \cite[eq.~(12)]{LS}. For $M\ge3$ this gives the lower
+bound $2\Bnd^{-1}(2M)$.
+
+\begin{corollary}\label{cor:so}
+The least covering radius of $60$ rotations is $2r_{600}$. The
+minimisers are exactly $A I B$ with $A,B\in\SO(3)$, where $I$ is the
+icosahedral rotation group. For four rotations the least radius is
+$2\pi/3$ and the same description holds with $I$ replaced by the
+Klein four-group of the identity and the half-turns about three
+mutually perpendicular axes.
+\end{corollary}
+
+\begin{proof}
+The full lift of $I$ is the vertex set $\Gamma$ of the 600-cell, so
+the 60-rotation case attains the bound from Corollary~\ref{cor:main}.
+The four-rotation case follows by the same lift from the case $N=8$ of
+Corollary~\ref{cor:count} (the eight-point theorem \cite{DLMZ}), since the
+Klein four-group lifts to the vertices
+$\{\pm1,\pm\mathbf i,\pm\mathbf j,\pm\mathbf k\}$ of the 16-cell.
+In either equality case Corollary~\ref{cor:main} or
+Corollary~\ref{cor:count} determines the lifted set up to $O(4)$.
+If $U\in O(4)$, compose with left multiplication by
+$\overline{U(1)}$ to fix $1$. The restriction to imaginary quaternions
+is in $O(3)$. It is either a rotation or the negative of a rotation.
+Rotations act by quaternion conjugation, and $q\mapsto\bar q$ negates
+the imaginary subspace. It follows that $U$ has one of the forms
+$q\mapsto a q b$ and $q\mapsto a\bar q b$ with $|a|=|b|=1$.
+Each lifted group is closed under inversion $q\mapsto\bar q$.
+Projecting therefore gives precisely the asserted two-sided translates,
+which are isometric for $d_{\rm rot}$.
+\end{proof}
+
+\subsection*{Density under the lift}
+Let $\nu$ be Haar probability on $\SO(3)$. This is the image under
+$\rho$ of normalised spherical volume, since left and right
+multiplication by unit quaternions are orthogonal maps. The inverse
+image of a closed ball of radius $\alpha\in[0,\pi]$ is a pair of
+antipodal caps of radius $\alpha/2$. The two caps are disjoint for
+$\alpha<\pi$ and meet in a set of volume zero for $\alpha=\pi$.
+Thus the density of a covering by $M$ such balls, defined as the sum
+of their $\nu$-measures, is exactly that of the lifted covering,
+\[
+  \Delta_{\rm rot}(M,\alpha)=\frac{2M C(\alpha/2)}{2\pi^2}
+       =\Delta(2M,\alpha/2).
+\]
+This identity also counts repeated balls with multiplicity.
+
+\section{Density as the radius varies}\label{sec:density}
+
+A comparison of densities at different counts requires more than the
+decrease of $\Bnd(r)$. We must also account for the increasing cap
+volume $C(r)$ in $D_3(r)=\Bnd(r)C(r)/(2\pi^2)$. Jones and McPartlon
+\cite[preprint, Section 6, Conjecture 6]{JM} conjecture monotonicity
+of the regular covering density in the dihedral angle. Since $\theta_*$
+increases strictly with $r$, the next proposition gives this monotonicity
+on $S^3$.
+
+Proposition~\ref{prop:density} and Corollary~\ref{cor:main} have packing
+counterparts due to Florian \cite[pp.~92--93]{Florian}. He proved that
+the regular packing density $d_3(r)$ decreases strictly for
+$0<r\le\arctan\sqrt2$ and that the inscribed balls of the cells of
+$\{5,3,3\}$ give a densest packing among all counts from 4 to 120.
+
+\begin{proposition}\label{prop:density}
+The regular covering density $D_3(r)$ is strictly increasing on
+$0<r<\pi/2$.
+\end{proposition}
+
+\begin{proof}
+Use $s=\sin^2r$ as independent variable and let primes denote
+$\dd/\dd s$. Write $g=1-s$, $u=1+2g$ and $v=1+8g$. Along the
+regular family set
+\[
+  A=3\theta_*-\pi,\qquad c=2r-\sin 2r,\qquad L=L_*,\qquad V=V_* .
+\]
+Then $D_3=cA/V$ and $V'=LA'$ by \eqref{eq:schlafli}.
+From $\cos\theta_*=(4g-1)/v$ and $\cos L=1-4s/3$ we obtain
+\begin{equation}\label{eq:regular}
+ A'=\frac{3\sqrt6}{v\sqrt{ug}},\qquad
+ L'=\frac{\sqrt2}{\sqrt{su}},\qquad
+ c'=2\sqrt{s/g},\qquad H=\frac{c'}{A'}=\frac{2v\sqrt{su}}{3\sqrt6}.
+\end{equation}
+
+We use an elementary observation twice. Suppose $\Phi,\Psi$ are
+smooth for $s>0$ and vanish continuously at zero, with $\Psi'>0$.
+If $\Phi'/\Psi'$ increases strictly, so does $\Phi/\Psi$.
+Indeed $\Phi(s)/\Psi(s)$ is the average of $\Phi'/\Psi'$ on $(0,s)$
+with weight $\Psi'$, using improper integrals at zero. It is strictly
+less than $\Phi'(s)/\Psi'(s)$, so $(\Phi/\Psi)'(s)>0$.
+First
+\[
+       \frac{(cA)'}{V'}=\frac{c+HA}{L}.
+\]
+Both $c+HA$ and $L$ also vanish at zero. It therefore suffices to
+show strict increase of
+\[
+   J_1=\frac{(c+HA)'}{L'}
+       =2\sqrt2\,s\sqrt{u/g}+\frac{P}{6\sqrt3}A,\qquad
+   P=vu-16su-2sv=64g^2-20g-17 .
+\]
+Here $HA'=c'$ and $H'/L'=P/(6\sqrt3)$.
+
+Put $D=128g-20$ and $Z=2+g+4g^2+128g^3$. Differentiating yields
+\begin{equation}\label{eq:mono}
+    6\sqrt3\,J_1'=A'\frac{Z}{g}-DA .
+\end{equation}
+In fact $P'=-D$ and the coefficient of $A'$ on the right is
+\[
+ P+4vu\left(1-\frac{s}{u}+\frac{s}{2g}\right)
+    =P+12vg+\frac{2svu}{g}=\frac{Z}{g}.
+\]
+If $D\le0$, \eqref{eq:mono} is positive. For $D>0$ it suffices to
+show $B>A$, where $B=A'Z/(gD)$. At $s=0$ the limits satisfy
+\[
+   A(0)=3\int_{1/3}^{1/2}\frac{\dd t}{\sqrt{1-t^2}}
+         <\frac1{\sqrt3}<\frac{5\sqrt2}{12}=B(0).
+\]
+The difference $B-A$ increases with $s$ while $g>5/32$. To see this,
+logarithmically differentiate $A'$ in \eqref{eq:regular}, obtaining
+$A''/A'=8/v+1/u+1/(2g)$. Hence
+\begin{align*}
+ \frac{B'-A'}{A'} &=
+ \frac{Z\big(8/v+1/u+3/(2g)+128/D\big)
+                -(1+8g+384g^2)-gD}{gD}\\
+ &=\frac{95232g^4+47424g^3+12672g^2-660g-120}
+              {2g^2uvD^2}.
+\end{align*}
+The numerator is positive, since $g>5/32>1/7$ implies
+$660g+120<(660\cdot7+120\cdot49)g^2<12672g^2$.
+This proves $J_1'>0$ in the remaining range as well.
+The two applications of the observation give the proposition.
+\end{proof}
+
+\begin{proof}[Completion of Corollary~\ref{cor:main}]
+If $4\le N\le120$ and $r<\pi/2$, then
+$\Bnd(r)\le N\le120=\Bnd(r_{600})$ forces $r\ge r_{600}$.
+Consequently
+\[
+ \Delta(N,r)\ge D_3(r)\ge D_3(r_{600})=\Delta(120,r_{600}).
+\]
+Equality requires $r=r_{600}$ and then $N=120$ and the 600-cell
+by Section~\ref{sec:equality}. For $r\ge\pi/2$ the density is at
+least $N/2\ge2$. This is strictly greater than $D_3(r_{600})$,
+since $\lim_{r\uparrow\pi/2}D_3(r)=2$ by the limits in the proof
+of Corollary~\ref{cor:count} and $C(\pi/2)=\pi^2$.
+\end{proof}
+
+\noindent\textit{Remark on three caps.}
+The same minimum holds if we include $N=3$. Such a covering has
+density at least $3/2$ by Corollary~\ref{cor:count}. Since $1+4\sqrt2<3\sqrt5$,
+we have $r_{600}<\pi/8$ and hence
+\[
+ \Delta(120,r_{600})<\Delta(120,\pi/8)
+             =15-\frac{30\sqrt2}{\pi}<\frac32 .
+\]
+For the last inequality use $\pi<3.142<20\sqrt2/9$. The first bound
+follows, for example, by truncating the two alternating series in
+$\pi/4=\arctan(1/2)+\arctan(1/3)$ after degree nine.
+Two antipodal hemispheres have density one.
+
+\begin{corollary}\label{cor:rotdensity}
+Among coverings of $\SO(3)$ by $2\le M\le60$ congruent balls in
+the rotation angle metric, the least density is $\Delta(120,r_{600})$.
+It is attained exactly for $M=60$, radius $2r_{600}$ and centres
+$A I B$ with $A,B\in\SO(3)$.
+\end{corollary}
+
+\begin{proof}
+A covering with common radius $\alpha$ lifts to $4\le 2M\le120$ caps
+of radius $\alpha/2$ with the same density by Section~\ref{sec:rotations}.
+Corollary~\ref{cor:main} gives the
+bound and forces $2M=120$ and $\alpha/2=r_{600}$ in case of equality.
+Corollary~\ref{cor:so} then gives precisely the sets $A I B$.
+Conversely each such set covers at $2r_{600}$ and its lift attains
+the minimum.
+\end{proof}
+
+\subsection*{The Euclidean constant}
+The first derivative quotient in the proof of
+Proposition~\ref{prop:density} gives
+\[
+ \lim_{r\downarrow0}D_3(r)=D_{\rm E}
+ =\frac{3\sqrt3}{2}\bigl(3\arccos(1/3)-\pi\bigr),
+\]
+since $c/L\to0$ and $H/L\to3\sqrt3/2$. This is the Euclidean
+simplex density \cite{CFR}. To see why the distinction between this
+constant and the spherical comparison matters, put $w=2r_{600}$.
+The inequality $\Delta(N,r_{600})\ge D_{\rm E}$ would imply only
+$N\ge119$ by integrality, since
+\[
+ 118.9599 < \frac{2\pi D_{\rm E}}{w-\sin w} < 118.9600 .
+\]
+For the rational bounds, recall $\theta_0=\arccos(1/3)$. Each entry
+of $(w,\theta_0,\pi)$ lies between the corresponding entry of
+\[
+       (0.776279030,\ 1.230959417,\ 3.141592653)
+\]
+and that entry plus $10^{-9}$. To obtain these intervals, bound cosine
+between its Taylor polynomials at zero of degrees 14 and 16, using
+$\cos w=(3\sqrt5-1)/8$, $\cos\theta_0=1/3$ and
+$\cos(\pi/3)=1/2$. Bound $\sin w$ between the degree 15 polynomial
+at the lower endpoint and the degree 13 polynomial at the upper endpoint.
+The alternating series bounds apply throughout. Substitution with
+$1.7320508075<\sqrt3<1.7320508076$ and
+$2.2360679774<\sqrt5<2.2360679775$ gives the displayed inequalities.
+
+For $N>120$ the bound evaluated at $\Bnd^{-1}(N)$ is strictly below
+$D_3(r_{600})$. The simplex comparison alone therefore leaves
+L.~\FT's thinnest-covering conjecture undecided for those counts.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bor78}
+K.~\Bor,
+\emph{Packing of spheres in spaces of constant curvature},
+Acta Math. Acad. Sci. Hungar. \textbf{32} (1978), 243--261.
+\doi{10.1007/BF01902361}.
+
+\bibitem{book}
+K.~\Bor\ Jr.,
+\emph{Finite Packing and Covering},
+Cambridge Tracts in Mathematics, vol.~154, Cambridge University Press,
+Cambridge, 2004. \doi{10.1017/CBO9780511546587}.
+
+\bibitem{BW}
+K.~\Bor\ Jr.\ and G.~Wintsche,
+\emph{Covering the sphere by equal spherical balls},
+in \emph{Discrete and Computational Geometry}, Algorithms and
+Combinatorics, vol.~25, Springer, Berlin, 2003, 235--251.
+\doi{10.1007/978-3-642-55566-4_10}.
+
+\bibitem{pol}
+P.~G.~Boyvalenkov, P.~D.~Dragnev, D.~P.~Hardin, E.~B.~Saff and
+M.~M.~Stoyanova,
+\emph{On polarization of spherical codes and designs},
+J. Math. Anal. Appl. \textbf{524} (2023), Paper No.~127065.
+\doi{10.1016/j.jmaa.2023.127065}.
+
+\bibitem{CL}
+J.~Choi and J.-H.~Lee,
+\emph{Binary icosahedral group and 600-cell},
+Symmetry \textbf{10} (2018), Paper No.~326.
+\doi{10.3390/sym10080326}.
+
+\bibitem{CFR}
+H.~S.~M.~Coxeter, L.~Few and C.~A.~Rogers,
+\emph{Covering space with equal spheres},
+Mathematika \textbf{6} (1959), 147--157.
+\doi{10.1112/S0025579300002059}.
+
+\bibitem{DLMZ}
+L.~Dalla, D.~G.~Larman, P.~Mani-Levitska and C.~Zong,
+\emph{The blocking numbers of convex bodies},
+Discrete Comput. Geom. \textbf{24} (2000), 267--278.
+\doi{10.1007/s004540010032}.
+
+\bibitem{EKZ}
+D.~Eppstein, G.~Kuperberg and G.~M.~Ziegler,
+\emph{Fat 4-polytopes and fatter 3-spheres},
+in \emph{Discrete Geometry}, A.~Bezdek (ed.), Pure and Applied
+Mathematics, vol.~253, Marcel Dekker, New York, 2003, 239--265.
+\arx{math/0204007}.
+
+\bibitem{survey}
+G.~\FT,
+\emph{Packing and covering in higher dimensions},
+2022. \arx{2202.11358}.
+
+\bibitem{FT59}
+L.~\FT,
+\emph{Kugelunterdeckungen und Kugel\"uberdeckungen in R\"aumen
+konstanter Kr\"ummung},
+Arch. Math. (Basel) \textbf{10} (1959), 307--313.
+\doi{10.1007/BF01240803}.
+
+\bibitem{FT60}
+L.~\FT,
+\emph{Neuere Ergebnisse in der diskreten Geometrie},
+Elem. Math. \textbf{15} (1960), 25--36.
+
+\bibitem{FT64}
+L.~\FT,
+\emph{Regular Figures},
+International Series of Monographs in Pure and Applied Mathematics,
+vol.~48, Pergamon Press, Oxford, 1964.
+
+\bibitem{Florian}
+A.~Florian,
+\emph{On the density of packings of spheres in spherical 3-space},
+Sitzungsber. Abt. II \textbf{214} (2005), 89--100.
+
+\bibitem{JM}
+C.~Jones and M.~McPartlon,
+\emph{Spherical discrepancy minimization and algorithmic lower
+bounds for covering the sphere},
+in \emph{Proceedings of the 2020 ACM--SIAM Symposium on Discrete
+Algorithms (SODA)}, SIAM, Philadelphia, 2020, 874--891.
+\doi{10.1137/1.9781611975994.53}. Preprint \arx{1907.05515v2}.
+
+\bibitem{LS}
+P.~M.~Larsen and S.~Schmidt,
+\emph{Improved orientation sampling for indexing diffraction patterns
+of polycrystalline materials},
+J. Appl. Cryst. \textbf{50} (2017), 1571--1582.
+\doi{10.1107/S1600576717012882}.
+
+\end{thebibliography}
+\end{document}
