@@ -1,0 +1,1014 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,array,booktabs}
+\usepackage[letterpaper,textwidth=6.24in,textheight=9.1in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\emergencystretch}{1.25em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\ptq}{p\to q}
+\author{Wren Aquila}
+\date{December 2026}
+\hypersetup{pdftitle={Identity amplification of completely positive maps in Schatten norms},
+ pdfauthor={Wren Aquila},pdfsubject={Operator theory and quantum information},
+ pdfkeywords={Schatten norms, identity amplification, complete positivity, entanglement breaking}}
+\title[Identity amplification in Schatten norms]
+ {Identity amplification of\\ completely positive maps in Schatten norms}
+\subjclass[2020]{Primary 47B10, 81P47. Secondary 15A60, 47A63}
+\keywords{Schatten norm, completely positive map, amplification, potential output purity}
+\begin{document}
+\begin{abstract}
+Suppose the Kraus operators of a completely positive map are block
+diagonal. For $1\le p\le q\le\infty$ its induced Schatten $p\to q$
+norm is the largest norm of its diagonal restrictions, even when
+the off-diagonal blocks survive. This answers
+Watrous's question on identity amplification and gives the product
+formula for positive Schur multipliers. For $1<p<q<\infty$, if the
+original map has a positive definite Choi matrix, every maximizer after
+identity amplification factors with a rank-one matrix on the identity
+system. The proof uses a strict form of a variational comparison of
+Yonglong Li. We also answer a question of King by proving
+multiplicativity of entanglement-breaking maps at all Schatten orders
+with arbitrary linear partners.
+\end{abstract}
+\maketitle
+
+\section{A norm formula for block diagonal Kraus operators}
+
+For a linear map $\Phi$ between full matrix algebras put
+\[
+ \norm{\Phi}_{\ptq}=\sup_{Z\ne0}\frac{\norm{\Phi(Z)}_q}{\norm Z_p},
+ \qquad \norm Z_p=(\Tr |Z|^p)^{1/p}.
+\]
+We use the unnormalized trace and the operator norm at infinity.
+Positive means positive semidefinite. The input order comes first and
+$p'$ denotes the conjugate order.
+Write $M_n=\mathcal L(\C^n)$. Hilbert spaces
+are complex and finite dimensional except in Corollary~\ref{co:sep}.
+
+\begin{theorem}\label{th:blocks}
+Let $H=\bigoplus_i H_i$ and $K=\bigoplus_i K_i$ be orthogonal
+sums of nonzero spaces. Suppose
+$\Phi:\mathcal L(H)\to\mathcal L(K)$ has the form
+\[
+ \Phi(Z)=\sum_\ell A_\ell ZA_\ell^*,\qquad
+ A_\ell=\bigoplus_i A_{\ell i},\qquad A_{\ell i}:H_i\to K_i .
+\]
+Write $\Phi_{ij}(Z)=\sum_\ell A_{\ell i} ZA_{\ell j}^*$ on the
+$ij$ block. Then
+\begin{equation}\label{eq:blocks}
+            \norm\Phi_{\ptq}=\max_i\norm{\Phi_{ii}}_{\ptq}
+               \qquad (1\le p\le q\le\infty).
+\end{equation}
+\end{theorem}
+
+The map sends $[Z_{ij}]$ to $[\Phi_{ij}(Z_{ij})]$. When all
+off-diagonal maps vanish, pinching the input gives the upper bound
+immediately. For channels of this kind, see Fukuda and Wolf
+\cite[Proposition 1]{FW} on minimum output R\'enyi entropy.
+Theorem~\ref{th:blocks} allows nonzero off-diagonal maps.
+For two blocks these are the subspace preserving maps of \AA berg
+\cite[Propositions 1 and 2]{Aberg}. For channels on one space see
+also the partially coherent direct sums of Chessa and Giovannetti
+\cite[Theorem 2.1]{CG}.
+
+\begin{corollary}\label{th:id}
+For every completely positive $\Phi:M_n\to M_m$, $1\le p\le q\le\infty$
+and $d\ge1$,
+\begin{equation}\label{eq:id}
+           \norm{\Phi\otimes\id_d}_{\ptq}=\norm\Phi_{\ptq}.
+\end{equation}
+More generally, if $C\in M_d$ is positive semidefinite and
+$H_C$ is Schur multiplication by $C$, then
+\begin{equation}\label{eq:schur}
+       \norm{\Phi\otimes H_C}_{\ptq}
+                  =(\max_i C_{ii})\norm\Phi_{\ptq}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Take Kraus operators $A_\ell$ for $\Phi$ and write $C=\sum_k g_k g_k^*$.
+Then $A_\ell\otimes\diag(g_k)$ are Kraus operators for $\Phi\otimes H_C$,
+block diagonal in the coordinates of the second system. The block
+maps are $C_{ij}\Phi$, so Theorem~\ref{th:blocks} gives \eqref{eq:schur}.
+For \eqref{eq:id} take $C_{ij}=1$ for all $i,j$.
+\end{proof}
+
+Watrous asked for \eqref{eq:id} in \cite[\S5, Question 3]{W}, with
+the letters $p,q$ interchanged. For $p>q$ even a product with $I_d$
+gains a factor $d^{1/q-1/p}$. His Theorem~4 gives $p\le2\le q$
+even for arbitrary linear maps. Input order one for completely
+positive maps is also in \cite{W}, and duality covers output order
+infinity. Equal orders follow from Devetak, Junge, King and Ruskai
+\cite[Theorem 13]{DJKR}. To our knowledge the two remaining ranges
+$1<p<q<2$ and $2<p<q<\infty$ were open. Yu lists both in
+\cite[p.~88]{Yu}.
+
+The distinction between two norms matters here. The vector-valued
+estimates in \cite[Lemma 5]{DJKR} and \cite[Theorem 4.3]{KFR2}
+keep the inner exponent fixed. The multi-index versions also keep
+the same inner space \cite[Theorem 4.1]{FKRV}, \cite[Theorem 3.2]{Koch}.
+In \eqref{eq:id} the identity factor carries order $p$ at the input
+and $q$ at the output. Thus the stabilized norm of Kochanowski,
+Fawzi and Rouz\'e \cite[(4)]{KFR} equals the ordinary norm for
+completely positive maps when $p\le q$.
+
+For example, fixing the inner index at $p<q$ would give the mixed
+output norm $(q,p)$. Put $1/r=1/p-1/q$ and let $P$ project onto
+$d^{-1/2}\sum_j e_j\otimes e_j$. By the variational formula for
+the mixed norm \cite[(3)]{KFR},
+\[
+ \norm P_{(q,p)}
+   =\sup_{\norm A_{2r},\norm B_{2r}\le1}
+        \norm{(A\otimes I)P(B\otimes I)}_p
+   =\sup_{\norm A_{2r},\norm B_{2r}\le1}
+        \frac{\norm A_2\norm B_2}{d}=d^{-1/r}.
+\]
+Here we used rank one and H\"older, with scalar $A,B$ optimal.
+The ordinary norm is $\norm P_q=1$.
+
+Positivity alone does not suffice in \eqref{eq:id}. For $d=2$,
+transposition on $M_2$ has $1\to q$ norm one, but transposing just
+the first factor of $P$ gives half the flip, of $q$-norm
+$2^{2/q-1}>1$ for $1\le q<2$.
+
+\begin{theorem}[Equality under identity amplification]\label{th:rigid}
+Let $1<p<q<\infty$ and suppose the Choi matrix of $\Phi:M_n\to M_m$
+is positive definite. Every nonzero maximizer for $\Phi\otimes\id_d$
+has the form
+\[
+                    Z_0\otimes fe^*,
+\]
+where $e,f\in\C^d$ are unit vectors and $Z_0$ maximizes for $\Phi$.
+Every local maximizer among positive inputs has the form
+$Z_0\otimes ee^*$ with $Z_0$ a positive local maximizer for $\Phi$.
+Here local maxima are taken on the positive Schatten $p$-unit sphere.
+\end{theorem}
+
+The hypothesis concerns $\Phi$ itself. For the identity map all
+rank-one projections are optimal, including projections onto entangled
+vectors. At $p=q$ even $\Phi(Z)=\Tr(Z)I_m$ admits every
+$I_n\otimes B$ with $0\ne B\ge0$ as a maximizer.
+
+For products of one-mode phase-insensitive Gaussian channels of positive gain, Yu
+\cite[Theorem 1]{YuM} includes identity modes and Fei
+\cite[Part II, Theorem 2]{Fei} describes all extremizers, including
+the rank-one factor on a separable identity system. For general
+completely positive matrix maps, \eqref{eq:id} also follows from the channel norm theorem
+of the companion paper \cite{Gauss}. Take the one-mode identity
+channel, of norm one, and compress to $d$ number states. The proof here is
+independent and gives Theorem~\ref{th:rigid}, which that norm
+argument does not supply.
+
+\subsection*{Method and credits}
+We follow Yonglong Li's variational argument for bosonic convolution
+\cite[\S\S5, 8, 10, 11]{Li}. His Lemma~5.1 supplies the pattern for
+three bounds on one pairing, from second variation and the two orders
+of multiplication in Cauchy--Schwarz. Our two-slot comparison uses
+the zero thermal ratio limit of his averaging argument (Lemma~8.1
+and Proposition~8.2) and square completion (8.5)--(8.6), with the
+reciprocal parameter from (8.3). The nonstrict form of
+\eqref{eq:R} is the corresponding limit of his Theorem~7. Subtraction
+of the minima below plays the role of his Lemma~11.1.
+
+In Section~\ref{sec:variations} we multiply the two tests on opposite
+sides by centered block projections. Two blocks of positive mass
+would force equality in a strict bound. Section~\ref{sec:compare}
+proves \eqref{eq:R} with one operator monotone function.
+Strictness comes from $p<q$ without added noise.
+
+\section{How a maximizing pair selects a block}\label{sec:variations}
+
+\subsection{Positive tests and their responses}\label{sec:responses}
+For a completely positive map $T$ let $J=\sum_{i,j}E_{ij}\otimes
+T(E_{ij})$ be its Choi matrix in a fixed input basis. Put
+\[
+ \Lambda(X,Y)=\Tr J(X\otimes Y)=\Tr Y T(X^{\mathsf T}),
+ \qquad s=p,\quad t=q'.
+\]
+The maximum of $|\Lambda|$ on $\norm X_s=\norm Y_t=1$ is
+$\norm T_{\ptq}$. Positive tests suffice, as in
+\cite[Theorem 1]{W}. See also \cite{Aud,Sza}. Indeed for $\omega(W)=\Tr JW$, polar
+decomposition and Cauchy--Schwarz give
+\begin{equation}\label{eq:polar}
+          |\omega(W)|^2\le\omega(|W|)\omega(|W^*|).
+\end{equation}
+Both absolute values of a tensor are tensors with the same local norms.
+
+Assume $1<p<q<\infty$. Let $X,Y$ be a local maximizing pair on the
+two positive unit spheres, of value $M>0$. Such a pair arises from
+any positive local maximizing input $Z$ of unit norm and positive
+output norm $M$ by taking
+\[
+                X=Z^{\mathsf T},\qquad Y=(T(Z)/M)^{q-1}.
+\]
+Indeed every nearby input gives a pairing at most $M$ with every
+unit test. With either slot fixed, the linear functional in the
+other attains its global maximum on the positive unit ball here.
+A better point would give better nearby points by taking a segment
+and normalizing. Uniqueness of the positive H\"older norming matrix
+therefore gives, also for singular $X,Y$,
+\begin{equation}\label{eq:response}
+ \Lambda(U,Y)=M\Tr X^{s-1}U,\qquad
+ \Lambda(X,V)=M\Tr Y^{t-1}V
+\end{equation}
+for arbitrary $U,V$. In particular
+$T(X^{\mathsf T})=M Y^{t-1}$ and $T^*(Y)=M(X^{\mathsf T})^{s-1}$.
+
+\begin{lemma}[Strict bound at a local maximum]\label{lem:mixed}
+Suppose $X,Y$ above are invertible. For nonzero matrices $U,V$
+satisfying $\Tr X^{s-1}U=\Tr Y^{t-1}V=0$,
+\begin{equation}\label{eq:sat}
+ \left|\frac{\Lambda(U^*,V)}{M}\right|^2<
+       (\Tr U^*U X^{s-2})(\Tr VV^* Y^{t-2}).
+\end{equation}
+\end{lemma}
+
+\subsection{A direction that forces equality}
+We prove Lemma~\ref{lem:mixed} in Section~\ref{sec:compare}.
+Write $\Pi_i,\Gamma_i$ for the block projections in
+Theorem~\ref{th:blocks}. In these terms the Kraus condition on a
+completely positive map is equivalent to
+\begin{equation}\label{eq:blocksides}
+          \Phi(\Pi_i Z\Pi_j)=\Gamma_i\Phi(Z)\Gamma_j .
+\end{equation}
+For two blocks this equivalence is due to \AA berg
+\cite[Propositions 1 and 2]{Aberg}. Block diagonal Kraus operators
+give \eqref{eq:blocksides} directly. Conversely, in any Kraus
+representation put $B_{\ell i}=(I-\Gamma_i)A_\ell\Pi_i$. Taking
+$j=i$ and $Z=\Pi_i$ in \eqref{eq:blocksides} gives
+$\sum_\ell B_{\ell i}B_{\ell i}^*=0$. Thus each $A_\ell$ sends
+$H_i$ into $K_i$.
+
+Without complete positivity, \eqref{eq:blocksides} alone does not
+imply \eqref{eq:blocks}. The Schur multiplier in
+Proposition~\ref{prop:symbol} satisfies \eqref{eq:blocksides} with
+both scalar diagonal blocks of norm one, yet
+$\norm\Phi_{1\to r}^2=2^{2/r-1}>1$ for $1\le r<2$.
+
+Summing \eqref{eq:blocksides} over either index gives the two
+identities we need. Consider any input and output projections
+$P,R$, with $P$ real in the chosen basis, such that
+\[
+            T(PZ)=R T(Z),\qquad T(ZP)=T(Z)R .
+\]
+Then $\Lambda(PX,Y)=\Lambda(X,RY)$ and
+$\Lambda(XP,Y)=\Lambda(X,YR)$. By \eqref{eq:response},
+\begin{equation}\label{eq:marg}
+                   \Tr P X^s=\Tr R Y^t=:\mu .
+\end{equation}
+If $0<\mu<1$, center the projections by setting
+$A=P-\mu I$, $B=R-\mu I$. Take $U=AX$ and $V=YB$.
+These matrices are centered as required by the lemma, and
+\[
+   \frac{\Lambda(XA,YB)}M
+     =\frac{\Lambda(X,YB^2)}M
+     =\Tr B^2Y^t=\mu(1-\mu)=\Tr A^2X^s .
+\]
+Each factor on the right of \eqref{eq:sat} is the same positive
+number $\mu(1-\mu)$. Thus \emph{at an invertible pair each such
+projection has mass zero or one}.
+
+\begin{proof}[Proof of Theorem~\ref{th:blocks}]
+Use a basis adapted to the input blocks. The lower bound follows
+by testing one block. For the upper bound first take $1<p<q<\infty$
+and $\epsilon>0$. Apply the preceding argument to
+\[
+                T(Z)=\Phi(Z)+\epsilon\sum_i\Tr(\Pi_i Z)\Gamma_i .
+\]
+The added map is completely positive and respects
+\eqref{eq:blocksides}. Take a global positive maximizing pair.
+The projections $\Pi_i,\Gamma_i$ satisfy \eqref{eq:marg}, so the two
+lists of block masses agree. Keep just the indices of positive mass.
+Indeed $\Tr \Pi_i X^s=0$ exactly when $X\Pi_i=0$, and likewise for $Y$.
+The restricted pair still maximizes, since every competitor on the
+remaining blocks extends by zero.
+
+On these blocks the two responses are invertible. For example,
+\[
+       M Y^{t-1}\ge\epsilon\sum_i\Tr(\Pi_i X)\Gamma_i>0,
+       \qquad
+       M(X^{\mathsf T})^{s-1}\ge\epsilon\sum_i\Tr(\Gamma_iY)\Pi_i>0.
+\]
+Hence only one block has positive mass, and $\norm T_{\ptq}\le\max_i\norm{T_{ii}}_{\ptq}$.
+Let $\epsilon\downarrow0$. Continuity in reciprocal orders
+on finite matrix spaces then gives the boundary, including $p=q$.
+Indeed the norm ratios converge uniformly on a fixed Euclidean
+unit sphere.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:rigid}]
+Put $T=\Phi\otimes\id_d$. Positive definiteness of the Choi matrix
+of $\Phi$ gives $c>0$ such that $\Phi-c\Tr(\cdot) I_m$ is completely
+positive. The adjoint has the corresponding property. Take a positive
+local maximizing input $Z$ of unit norm. Its value is positive by
+this domination. Choose a basis of the identity system adapted to
+the support of $\Tr_{\C^n}Z^s$. In the resulting product basis put
+$X=Z^{\mathsf T}$ and take $Y$ as in Section~\ref{sec:responses}. For every projection
+$F$ on the identity system the two response equations give
+\[
+  \Tr (I_n\otimes F) Z^s
+  =M^{-1}\Tr Y T((I_n\otimes F)Z)
+  =\Tr (I_m\otimes F)Y^t ,
+\]
+since $I\otimes F$ passes through $T$. Thus the partial traces of
+$Z^s$ and $Y^t$ over the first systems agree.
+
+The marginal support of a positive matrix $W$ is unchanged by taking
+any positive power before tracing. A vector $w$ belongs to the
+marginal kernel exactly when $W(e_i\otimes w)=0$ for every basis
+vector $e_i$. Restrict the identity system to the common support.
+The local maximum persists by extension by zero. Now
+\[
+  M Y^{t-1}\ge c I_m\otimes\Tr_{\C^n} Z>0,\qquad
+  M Z^{s-1}\ge c I_n\otimes\Tr_{\C^m} Y>0 .
+\]
+If the support had dimension greater than one, a single coordinate
+projection on it would have mass strictly between zero and one,
+contrary to \eqref{eq:sat} and the argument following it.
+Thus $Z=Z_0\otimes ee^*$, and restriction to product inputs gives
+the local assertion for $Z_0$.
+
+For any global maximizer $Z$, pair $Z^{\mathsf T}$ with a
+norming output test. Apply \eqref{eq:polar} to their tensor. Both
+factors on the right must attain the norm after normalization.
+Since $|Z^{\mathsf T}|=|Z^*|^{\mathsf T}$ and
+$|(Z^{\mathsf T})^*|=|Z|^{\mathsf T}$, both $|Z|$ and $|Z^*|$
+are positive global maximizers. Their supports
+are contained in $\C^n\otimes\C e$ and $\C^n\otimes\C f$,
+respectively, for unit vectors $e,f$. Hence $Z=Z_0\otimes fe^*$,
+and \eqref{eq:id} gives the assertion for $Z_0$.
+\end{proof}
+
+\begin{corollary}\label{co:sep}
+Let $H,K$ be separable, $1\le p\le q\le\infty$, $p<\infty$,
+and set $S_\infty(K)=\mathcal L(K)$. Let $\Phi:S_p(H)\to S_q(K)$
+be bounded and completely positive. If \eqref{eq:blocksides} holds
+for countable orthogonal decompositions, then \eqref{eq:blocks}
+holds with a supremum. For every nonzero separable $E$, even
+without a block assumption on $\Phi$, the amplification
+$\Phi\otimes\id_E:S_p(H\otimes E)\to S_q(K\otimes E)$
+extends from finite corners with norm $\norm\Phi_{\ptq}$.
+\end{corollary}
+
+\begin{proof}
+Exhaust $H,K$ by finite corners, using matching finite sets of
+blocks and increasing finite-rank subprojections in them. Each
+compression of $\Phi$ has norm at most $\sup_i\norm{\Phi_{ii}}_{\ptq}$
+by Theorem~\ref{th:blocks}. For inputs in a fixed corner the compressed
+output norms converge to the full norm, also for $q=\infty$ by testing
+on vectors. Such inputs are dense since $p<\infty$. One block at a
+time gives the reverse bound.
+
+For amplification, apply $\Phi$ entrywise in finite corners of $E$.
+Compress $H,K$ as above and use \eqref{eq:id}. The bound
+$\norm\Phi_{\ptq}$ on a dense union of corners gives the unique
+extension. A rank-one projection on $E$ gives the lower bound.
+\end{proof}
+
+\section{The strict bound}\label{sec:compare}
+
+\subsection{A comparison of diagonal weights}
+For $x,\theta>0$ write
+\begin{equation}\label{eq:weights}
+ d_\theta(x)=\frac{x^\theta-1}{x-1},\qquad
+ (A_\theta(x),B_\theta(x))=\frac{x^\theta-1}{x^{1+\theta}-1}(x,1),
+ \qquad g(a)=a^{-1}-1.
+\end{equation}
+Values at one are by continuity. All entries $A,B$ lie in $(0,1)$.
+Inverting $x$ exchanges them, and
+\begin{equation}\label{eq:g}
+ g(A_\theta(x))=\frac{1}{x d_\theta(x)},\qquad
+ g(B_\theta(x))=\frac{x^\theta}{d_\theta(x)}.
+\end{equation}
+
+\begin{lemma}[Strict comparison]\label{lem:strict}
+Let $\alpha,\beta>0$, $\alpha\le1$ and $\alpha\beta<1$.
+Let $u,v$ be positive definite diagonal operators on two finite-dimensional Hilbert spaces and $L$ a contraction from the second
+space to the first. Suppose
+\begin{equation}\label{eq:block}
+ \begin{pmatrix}g(D_1)&L\\L^*&g(D_2)\end{pmatrix}\ge0
+ \quad\text{for }\ (D_1,D_2)=
+ \begin{cases}
+ (A_\alpha(u),A_\beta(v)),\\
+ (B_\alpha(u),B_\beta(v)).
+ \end{cases}
+\end{equation}
+Then for $Q_1=u^{1-\alpha}d_\alpha(u)$ and $Q_2=d_\beta(v)$,
+\begin{equation}\label{eq:strict}
+                 \norm{Q_1^{1/2} L Q_2^{1/2}}_\infty<1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:mixed}]
+Set $\alpha=s-1$, $\beta=t-1$. Since
+$\alpha\beta=(p-1)/(q-1)<1$, at least one of $s,t$ is below two.
+We may take $s\le2$. Indeed, interchange the slots of $\Lambda$
+and the tensor factors of $J$ if necessary, taking
+$(Y,X,V^*,U^*)$ in place of $(X,Y,U,V)$. This leaves
+\eqref{eq:sat} unchanged. This swap keeps the transpose on the original input.
+
+We derive the three bounds as in \cite[Lemma 5.1]{Li}.
+On the complex subspaces $\Tr X^{s-1}U=\Tr Y^{t-1}V=0$ consider
+$b(U,V)=\Lambda(U^*,V)/M$. In an eigenbasis of $X$, denote a row
+and a column eigenvalue by $x,y$, put $u=y/x$, and use the
+squared Hilbert norm
+\[
+ H_1[U]=\sum_{x,y} x^{\alpha-1}d_\alpha(u)|U_{xy}|^2 .
+\]
+The sum counts ordered indices with multiplicities. Use $Y,\beta,v$
+in the same way to define $H_2$. A multiplier depending only on the
+ratio preserves the centered subspace since every diagonal ratio is
+one. Such multipliers are diagonal in a common orthonormal basis on
+that subspace.
+
+For a centered Hermitian $D$, differentiation gives
+\[
+ \left.\frac{d^2}{dh^2}\right|_{h=0}\norm{X+hD}_s
+  =\Tr D\,{\rm d}(X^\alpha)[D]=H_1[D].
+\]
+Centering makes the first derivative of the trace power vanish.
+The factor $s$ cancels with $1/s$ in the second derivative. The matrix derivative multiplies
+the $xy$ entry by $(x^\alpha-y^\alpha)/(x-y)$, with the derivative
+at equality, as follows by differentiating the resolvent formula
+for the power on a contour about the spectrum. For centered
+Hermitian $D,E$ and small real $h$, invertibility and local
+maximality give
+\[
+  \Lambda(X+hD,Y+hE)\le M\norm{X+hD}_s\norm{Y+hE}_t .
+\]
+Comparing second derivatives gives $2\Lambda(D,E)/M\le H_1[D]+H_2[E]$.
+Write $U=U_{\rm r}+iU_{\rm i}$ and $V=V_{\rm r}+iV_{\rm i}$ with
+Hermitian parts. Add the bounds for $(U_{\rm r},V_{\rm r})$ and
+$(U_{\rm i},V_{\rm i})$. Symmetry of the weights under transpose gives
+$2\Re b(U,V)\le H_1[U]+H_2[V]$. A phase and reciprocal rescaling
+give $|b|^2\le H_1[U]H_2[V]$. Thus $b(U,V)=\ip U{LV}$ for a
+contraction in these Hilbert norms.
+
+The state
+\[
+ \rho=(X^{1/2}\otimes Y^{1/2})\, (J/M)\,
+             (X^{1/2}\otimes Y^{1/2})
+\]
+has marginals $X^s,Y^t$ by \eqref{eq:response}. Set
+$C=X^{-1/2}UX^{-1/2}$ and $G=Y^{-1/2}VY^{-1/2}$. Then
+$b=\Tr\rho(C^*\otimes G)$. Cauchy--Schwarz applied to the local
+operators, and then to their adjoints, gives
+\begin{align*}
+ |b|^2&\le (\Tr X^s C^*C)(\Tr Y^t G^*G),\\
+ |b|^2&\le (\Tr X^s CC^*)(\Tr Y^t GG^*).
+\end{align*}
+In the first slot the two weights on $|U_{xy}|^2$ are $y^s/(xy)$
+and $x^s/(xy)$, respectively. Dividing by the weight of $H_1$
+gives $g(B_\alpha(u))$ and $g(A_\alpha(u))$ by \eqref{eq:g}.
+The order is the same in the second slot. These are exactly the
+two block inequalities \eqref{eq:block}, by rescaling or the Schur
+complement.
+
+Finally \eqref{eq:strict} gives
+\[
+ |b(U,V)|<H_1[Q_1^{-1/2}U]^{1/2}H_2[Q_2^{-1/2}V]^{1/2}
+\]
+for nonzero centered $U,V$. Dividing the two Hilbert weights by
+$Q_1,Q_2$ leaves the column eigenvalue to power $s-2$ and the row
+eigenvalue to power $t-2$, respectively. This is \eqref{eq:sat}.
+\end{proof}
+
+\subsection{A row of isometries}
+We now prove Lemma~\ref{lem:strict}. Realize $L=V_1^*V_2$ with isometries into a common space, taking
+$V_1h=(h,0)$ and $V_2h=(Lh,(I-L^*L)^{1/2}h)$. Write $P_i=V_iV_i^*$.
+For positive definite $D_i<I$, the block bound in \eqref{eq:block}
+is equivalent to
+\begin{equation}\label{eq:row}
+           V_1 D_1 V_1^*+V_2 D_2 V_2^*\le I.
+\end{equation}
+Indeed congruence by $\diag(\sqrt{D_1},-\sqrt{D_2})$ gives $I-N^*N\ge0$
+for $N=[V_1\sqrt{D_1},V_2\sqrt{D_2}]$, and \eqref{eq:row} says
+$NN^*\le I$. This equivalence preserves strictness. With
+$k_i=Q_i/(1+Q_i)$ we have $g(k_i)=1/Q_i$, so
+\eqref{eq:strict} asks for strict inequality in \eqref{eq:row}
+at $(k_1,k_2)$.
+
+\subsection{A square completion}
+For $0<\theta<1$ suppress the argument $x$ of $A_\theta,B_\theta$
+and set
+\[
+ S=A+B,\quad h_0=A-B,\quad
+ K_\theta=\frac{x^{1-\theta}d_\theta(x)}{1+x^{1-\theta}d_\theta(x)},
+ \quad R_\theta=\frac{8AB}{1-S}.
+\]
+Here $1-S=(x-x^\theta)/(x^{1+\theta}-1)>0$, including by continuity
+at one. We have $x^{1-\theta}d_\theta(x)=A/(1-B)$, so
+$K_\theta=A/(1+h_0)$. Since $2(1+S)+R_\theta=2(1-h_0^2)/(1-S)$,
+\begin{equation}\label{eq:square}
+       2K_\theta=\frac{1+S}{2}
+             -\frac{(h_0-1)^2}{2(1+S)+R_\theta}.
+\end{equation}
+In Li's square completion \cite[(8.5)--(8.6)]{Li} the reference
+pair is $(A_\theta(1/z),B_\theta(1/z))$. Sending the thermal ratio
+$z$ to zero sends this pair to $(1,0)$ and gives \eqref{eq:square}.
+For diagonal arguments and
+$\norm h_D^2=\ip h{Dh}$ it reads
+\begin{align}
+ 2\ip h{K_\theta h}
+  =\min_y\big\{&\tfrac12\norm{h+2y}_A^2+\tfrac12\norm{h-2y}_B^2
+          \notag\\[-2pt]
+     &+\tfrac12\norm{h-2y}^2+\norm y_{R_\theta}^2\big\}.
+ \label{eq:min}
+\end{align}
+The minimizer is $[2(1+S)+R_\theta]^{-1}(1-h_0)h$, nonzero for $h\ne0$.
+
+For $\beta\le1$ we use the two-slot limit of Li's averaging
+argument \cite[Lemma 8.1 and Proposition 8.2]{Li}. Here
+$k_1=K_\alpha(u)$ and $k_2=K_\beta(1/v)$.
+Equation \eqref{eq:square} gives $K_\theta<(1+S)/4$ for $\theta<1$.
+At $\theta=1$ we have $K_1=1/2$ and $S=1$. Adding and using
+\eqref{eq:row} twice gives
+\[
+                \sum_i V_i k_i V_i^*\le(2I+P_1+P_2)/4.
+\]
+Equality at one on a unit vector would require that both projections
+fix it and both scalar bounds be equalities. Since at least one
+parameter is less than one, this is impossible.
+
+\subsection{Complementation and an operator monotone function}
+Now $\beta>1$. Put $\kappa=1/\beta$ and $w=v^{-\beta}$.
+We have $\alpha<\kappa<1$. Li's complement \cite[(8.3)]{Li}
+with inversion of the ratio reads, by substitution,
+\[
+ A_\beta(v)=I-A_\kappa(w),\qquad B_\beta(v)=I-B_\kappa(w),
+ \qquad k_2=I-K_\kappa(w).
+\]
+Compressing \eqref{eq:row} by $V_2$ therefore gives
+\begin{equation}\label{eq:ab}
+ L^* A_\alpha(u)L\le A_\kappa(w),\qquad
+ L^* B_\alpha(u)L\le B_\kappa(w).
+\end{equation}
+We claim that
+\begin{equation}\label{eq:R}
+                   L^*R_\alpha(u)L<R_\kappa(w).
+\end{equation}
+
+For positive scalars define
+\[
+ F(x)=\frac{x^\kappa-1}{1-x^{\kappa-1}},\qquad
+ E(A,B)=8B F(A/B).
+\]
+At the $\kappa$ pair, $F(x)=A/(1-A-B)$, so $E=R_\kappa$.
+The $\alpha$ pair at the same argument is a multiple of the
+$\kappa$ pair by a scalar in $(0,1)$, since
+\[
+ \partial_\theta B_\theta(x)=
+   \frac{x^\theta(x-1)\log x}{(x^{1+\theta}-1)^2}>0
+\]
+with limit $1/(1+\theta)^2$ at one. Under this reduction $E$ scales
+linearly and $8AB/(1-A-B)$ decreases strictly faster. Thus
+$R_\alpha(x)<E(A_\alpha(x),B_\alpha(x))$.
+
+For the nonstrict form of \eqref{eq:R}, Li's Theorem~7
+\cite[\S10]{Li} applies with one summand. Append to \eqref{eq:ab}
+the reference pairs $(A_\theta(a),B_\theta(a))$, $\theta=\alpha,\kappa$.
+His (10.1) holds by the monotonicity above and $L^*L\le I$.
+As $a\to\infty$ the pairs tend to $(1,0)$ and his (10.2) to $R_\theta$.
+
+To compare the two $E$'s we use L\"owner's theorem and operator
+Jensen \cite{Hansen,HP}. For $z$ in the upper half-plane with
+argument $\phi$, the principal branch gives
+\[
+       D_a(z)=\frac{z^a-1}{z-1}
+             =a\int_0^1(1-t+tz)^{a-1}\dd t
+             \quad(0<a<1).
+\]
+The integrand lies in the sector $[-(1-a)\phi,0]$ of width less
+than $\pi$. The integral is nonzero and stays in it. Hence
+$F(z)=z^{1-\kappa}D_\kappa(z)/D_{1-\kappa}(z)$ has argument between
+zero and $\phi$. Thus $F$ is positive operator monotone on the positive
+half-line, hence operator concave, with $F(0+)=0$. Thus $F/F(1)$ represents a Kubo--Ando mean \cite{KA}.
+
+Write $(A_i,B_i)$ for the pairs on the left and right of
+\eqref{eq:ab} before compression. Then $W=B_1^{1/2}LB_2^{-1/2}$
+is a contraction, and the matrices $Z_i=B_i^{-1/2}A_i B_i^{-1/2}$ satisfy
+$W^*Z_1W\le Z_2$. Jensen applied to the isometry with components
+$W,(I-W^*W)^{1/2}$ and the operator $Z_1\oplus0$ gives
+\[
+              W^*F(Z_1)W\le F(W^*Z_1W)\le F(Z_2).
+\]
+Congruence by $B_2^{1/2}$ proves $L^*E(A_1,B_1)L\le E(A_2,B_2)$.
+This proves \eqref{eq:R}, strictly off $\ker L$ by the comparison
+at $\alpha$ and on $\ker L$ by positivity of $R_\kappa$.
+
+\subsection{Subtracting the minima}
+This step corresponds to Li's Lemma~11.1 \cite[\S11]{Li}.
+For $h$ in the common space take the minimizing $y_2$ in \eqref{eq:min}
+for $V_2^*h$ at $(\kappa,w)$. Set $y=V_2y_2$. Test the minimum for
+$V_1^*h$ at $(\alpha,u)$ with $V_1^*y=Ly_2$, and subtract the exact
+second minimum. By \eqref{eq:row} and complementation the embedded differences
+for $A,B$ are at most $I-P_2$, as is $P_1-P_2$. Since $(I-P_2)y=0$, the three
+half-squares each cost at most $\norm{(I-P_2)h}^2/2$.
+The last term is nonpositive by \eqref{eq:R} and is strictly negative
+if $V_2^*h\ne0$. Consequently
+\[
+ 2\ip h{(V_1K_\alpha V_1^*-V_2K_\kappa V_2^*)h}
+    \le \tfrac32\norm{(I-P_2)h}^2
+\]
+with strict inequality if $V_2^*h\ne0$. Adding $2\norm{P_2h}^2$
+gives a strict bound by $2\norm h^2$ for $h\ne0$.
+This proves Lemma~\ref{lem:strict}. \hfill$\square$
+
+\section{Potential output purity}\label{sec:king}
+
+For a completely positive map $\Phi$, King \cite{King} defines
+\[
+ \norm\Phi_{\ptq}^{\rm pot}
+   =\sup_{\Psi\ne0}
+         \frac{\norm{\Phi\otimes\Psi}_{\ptq}}{\norm\Psi_{\ptq}},
+\]
+where $\Psi$ ranges over completely positive maps of arbitrary finite
+sizes. Product tests give $\norm\Phi_{\ptq}$ as a lower bound. For
+$p\ge q$ equality follows from \cite[Theorem 13(b)]{DJKR}.
+We give two cases of equality for $p\le q$.
+
+\subsection{The block formula for potential purity}
+For $\Phi$ as in Theorem~\ref{th:blocks}, we have
+\begin{equation}\label{eq:blockpot}
+     \norm\Phi_{\ptq}^{\rm pot}
+         =\max_i\norm{\Phi_{ii}}_{\ptq}^{\rm pot}
+                     \qquad (p\le q).
+\end{equation}
+Indeed apply \eqref{eq:blocks} to $\Phi\otimes\Psi$ with blocks
+$H_i\otimes H_\Psi$ on the input and $K_i\otimes K_\Psi$ on the
+output, then interchange the finite maximum and the supremum.
+In particular equality of potential and ordinary norms passes from
+all the diagonal restrictions to $\Phi$.
+
+For $C\ge0$, equation \eqref{eq:schur} gives
+\[
+           \norm{H_C}^{\rm pot}_{\ptq}
+              =\norm{H_C}_{\ptq}=\max_i C_{ii}
+                    \qquad(p\le q).
+\]
+King proved the crossing range $p\le2\le q$ in
+\cite[Theorem 4]{King}. For $p>q$, potential and ordinary norms
+still agree by \cite[Theorem 13(b)]{DJKR}. The maximum-diagonal
+formula need no longer hold, as the identity shows.
+
+\subsection{Two bounds by composition}
+We use King's composition argument \cite[proof of Theorem~2,
+(40)--(44)]{King}, with \eqref{eq:id} in place of Watrous's crossing
+case and of the equal-order identity of \cite{DJKR}. For completely positive $\Phi,\Psi$ and $p\le r\le q$, apply
+\eqref{eq:id} to the two factors in
+$(\Phi\otimes\id)(\id\otimes\Psi)$ to get
+\[
+ \norm{\Phi\otimes\Psi}_{\ptq}
+     \le\norm\Phi_{r\to q}\norm\Psi_{p\to r}.
+\]
+Take $r=q$ or reverse the factors and take $r=p$. This gives
+\begin{equation}\label{eq:pot}
+ \norm{\Phi}_{\ptq}^{\rm pot}
+    \le\min\{\norm\Phi_{p\to p},\norm\Phi_{q\to q}\}.
+\end{equation}
+For $p\le2\le q$, King's Theorem~2 \cite{King} gives the $q\to q$
+bound and a separate Hilbert--Schmidt bound by the Choi matrix.
+Duality gives the $p\to p$ bound there. The same composition argument
+already gives \eqref{eq:pot} and the Schur formula at $p=1$ or
+$q=\infty$ from the known identity cases. Indeed
+$\norm{H_C}_{1\to1}=\norm{H_C}_{\infty\to\infty}=\max_i C_{ii}$
+by evaluation at the identity for $H_C$ and its adjoint, and a
+coordinate projection gives the lower bound.
+
+For $p\le r\le q$ and $n\ge2$ the same iteration gives
+\[
+ \norm{\Phi^{\otimes n}}_{\ptq}
+ \le \norm\Phi_{p\to r}\,\norm\Phi_{r\to r}^{\,n-2}
+                         \norm\Phi_{r\to q}.
+\]
+Apply $\Phi$ on one factor at a time, changing order only on the
+first and last steps. Taking $n$th roots bounds the asymptotic
+growth rate by $\min_{p\le r\le q}\norm\Phi_{r\to r}$.
+
+\subsection{Entanglement-breaking maps}
+A completely positive map is entanglement breaking if its Choi
+matrix is separable. Equivalently, resolving the positive factors
+into rank-one matrices and absorbing a conjugation into the input
+vectors, it has a representation
+\begin{equation}\label{eq:eb}
+            \Phi(Z)=\sum_j (a_j^*Za_j)b_j b_j^*.
+\end{equation}
+
+\begin{theorem}\label{th:eb}
+For an entanglement-breaking map $\Phi$ and any linear map $\Psi$
+between matrix algebras,
+\[
+       \norm{\Phi\otimes\Psi}_{\ptq}
+               =\norm\Phi_{\ptq}\norm\Psi_{\ptq}
+               \qquad(1\le p,q\le\infty).
+\]
+\end{theorem}
+
+King proved the input-one result for channels \cite[Theorem 1]{KingOne}.
+With completely positive partners he proved the $2\to q$ case, $q>2$,
+for maps admitting entrywise nonnegative input measurements or
+diagonal output states \cite[Theorem 1]{KingEB}, and all orders for
+classical--quantum and quantum--classical maps \cite[Theorem 3]{King}.
+Theorem~\ref{th:eb} proves his conjecture in \cite[Remark 1]{KingEB}
+and answers the question in \cite[\S7]{King}. Its proof is independent
+of Theorem~\ref{th:blocks}. A single positive matrix controls all the
+compressions in \eqref{eq:eb}.
+
+\begin{lemma}\label{lem:dom}
+For a matrix $X$ on $A\otimes B$ and $1\le s\le\infty$, there is
+$D_X\ge0$ on $A$ with $\norm{D_X}_s\le\norm X_s$ such that
+\begin{equation}\label{eq:dom}
+      \norm{(a^*\otimes I)X(a\otimes I)}_s\le a^*D_Xa
+                   \quad\text{for every }a\in A.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $X\ge0$ and $1<s<\infty$ take $D_X=(\Tr_B X^s)^{1/s}$.
+Given a unit vector $a$, diagonalize the compression on $B$. Use this
+basis of $B$ to denote the diagonal blocks on $A$ by $X_{jj}$.
+For $y_j\ge0$ with $\sum_j y_j^{s'}=1$, operator concavity of the
+$1/s$ power gives
+\[
+ \sum_j y_j X_{jj}\le\sum_j y_j[(X^s)_{jj}]^{1/s}
+                 \le \left(\sum_j(X^s)_{jj}\right)^{1/s}.
+\]
+First apply Jensen to each compression of $X^s$. Then use weights
+$y_j^{s'}$ on the matrices $(X^s)_{jj}/y_j^{s'}$, omitting zero
+weights and using monotonicity. Test on $a$ and take the supremum
+over $y$ to obtain \eqref{eq:dom}. The right side is independent of
+the chosen basis. For $s=1$ use $\Tr_B X$, and for $s=\infty$ use
+$\norm X_\infty I$.
+
+For general $X$, polar decomposition gives
+$\left(\begin{smallmatrix}|X^*|&X\\X^*&|X|\end{smallmatrix}\right)\ge0$.
+Compress each slot by $a\otimes I$. The off-diagonal block factors
+as the square roots of the two diagonal blocks with a contraction
+between them, by the Schur complement and a limit. H\"older bounds
+its $s$-norm by the geometric mean of their $s$-norms. Thus
+$D_X=(D_{|X^*|}+D_{|X|})/2$ works by the arithmetic-geometric mean
+and the triangle inequality.
+\end{proof}
+
+For $X\ge0$, summing \eqref{eq:dom} over an orthonormal basis of
+$A$ and applying the triangle inequality gives the Minkowski trace
+inequality of Carlen and Lieb \cite[Theorem 2]{CL},
+\[
+             \norm{\Tr_A X}_s\le\Tr(\Tr_B X^s)^{1/s}
+                       \qquad (1\le s<\infty).
+\]
+The existence assertion of the lemma also follows from Pisier's factorization
+in \cite[(3.2)--(3.3), Theorem 7]{DJKR}. Indeed, factor
+$X=(F\otimes I)Z(G\otimes I)$ with mixed $(\infty,s)$ norm of $Z$
+at most one. By (3.2) the left side of \eqref{eq:dom} is at most
+$\norm{F^*a}\norm{Ga}$, using rank-one multipliers. Balance
+$\norm F_{2s}=\norm G_{2s}$ and use $(FF^*+G^*G)/2$. Taking a limit
+along minimizing factorizations gives the claimed norm bound.
+
+\begin{proof}[Proof of Theorem~\ref{th:eb}]
+Product tests give the lower bound.
+Write $X[a]=(a^*\otimes I)X(a\otimes I)$. By
+\eqref{eq:eb} and Lemma~\ref{lem:dom} at $p,q'$, any input $X$
+and output test $Y$ satisfy
+\begin{align*}
+ |\Tr Y^*(\Phi\otimes\Psi)(X)|
+   &\le \norm\Psi_{\ptq}\sum_j \norm{X[a_j]}_p\norm{Y[b_j]}_{q'}\\
+   &\le \norm\Psi_{\ptq}\Tr D_Y\Phi(D_X)\\
+   &\le \norm\Psi_{\ptq}\norm\Phi_{\ptq}\norm X_p\norm Y_{q'} .\qedhere
+\end{align*}
+\end{proof}
+
+\begin{corollary}\label{co:multi}
+Let $S=\sum_j\bigotimes_i a_{ij}a_{ij}^*$ be fully separable and let
+$F(X_1,\ldots,X_k)=\Tr S(\bigotimes_i X_i)$. Give multilinear forms
+the supremum norm on products of Schatten unit balls of arbitrary
+orders $s_i\in[1,\infty]$. For any $k$-linear form $G$ on matrix
+algebras, grouping corresponding systems gives
+$\norm{F\otimes G}=\norm F\,\norm G$.
+\end{corollary}
+
+\begin{proof}
+The lower bound follows from product tests. For joint tests $X_i$
+of norm at most one, each summand is bounded in modulus by
+$\norm G\prod_i\norm{X_i[a_{ij}]}_{s_i}$. Apply
+Lemma~\ref{lem:dom} in each slot and sum to get
+$\norm G F(D_{X_1},\ldots,D_{X_k})\le\norm G\,\norm F$.
+\end{proof}
+
+\section{Two questions for general linear maps}\label{sec:others}
+
+\subsection{The infimum over paired representations}
+Question~1 in \cite[\S5]{W} concerns input order one. Given a
+representation $\Phi(X)=\sum_j A_j X B_j^*$, put
+$\Phi_L(X)=\sum_j A_j X A_j^*$ and $\Phi_R(X)=\sum_j B_j X B_j^*$.
+For $d$ at least the input dimension, the question is whether
+$\norm{\Phi\otimes\id_d}_{1\to r}^2$ equals the infimum of
+$\norm{\Phi_L}_{1\to r}\norm{\Phi_R}_{1\to r}$ over representations,
+as it does at $r=1$ by Kitaev's diamond norm formula
+\cite[\S5]{W}. We use the row norms from the classical
+$\gamma_2$ factorization of Schur symbols
+\cite[Theorem 1.1]{DD}.
+
+\begin{proposition}\label{prop:symbol}
+For $H=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$
+and $\Phi(X)=H\circ X$, the infimum is $2$ for every $r\ge1$, whereas
+\[
+       \norm{\Phi\otimes\id_d}_{1\to r}^2
+                     =2^{\max(2/r-1,0)}
+\]
+for every $d$. Thus the answer is negative for all $1<r\le\infty$.
+\end{proposition}
+
+\begin{proof}
+It suffices by singular value decomposition to test $vw^*$ with unit
+vectors $v,w$. The output has Hilbert--Schmidt norm one since the map
+changes only signs. It has rank at most two since its range lies in
+the span of the two components of $v$ embedded in their respective
+blocks. This gives the claimed upper bound. The all-ones matrix
+divided by two gives both singular values $1/\sqrt2$, and a coordinate
+projection gives one singular value one. Tensor either test with a
+rank-one projection.
+
+For any representation let $a_{ij}=(A_j)_{ii}$, $b_{ij}=(B_j)_{ii}$.
+The $ik$ entry of $\Phi(E_{ik})$ gives $H=ab^*$. Each squared row
+norm of $a$ is at most $L=\norm{\Phi_L}_{1\to r}$ by testing at
+$E_{ii}$, and likewise for $b$ and $R=\norm{\Phi_R}_{1\to r}$. Thus
+\[
+        2\sqrt2=\norm H_1\le\norm a_2\norm b_2\le2\sqrt{LR}.
+\]
+Use $a=H$, $b=I$ with diagonal Kraus matrices formed from their columns.
+The two maps are twice the diagonal projection and the diagonal
+projection. Their $1\to r$ norms are two and one.
+\end{proof}
+
+\subsection{Stabilization at the input dimension}
+Question~2 in \cite[\S5]{W} asks whether, for an arbitrary linear
+map $\Phi$ and $p\le q$, $\norm{\Phi\otimes\id_d}_{\ptq}$ stops
+increasing once $d$ reaches the input dimension. Watrous proved
+this for $p=1$ \cite[Theorem 5]{W}. A negative answer in general
+follows from the preprint of Arhancet
+and Gonz\'alez-P\'erez \cite[Theorem 1.1 and Corollary 1.2]{AG}.
+For $1<r<\infty$, $r\ne2$, they give a Schur multiplier on $M_{924}$
+whose ordinary $r\to r$ norm at amplification $1024$ exceeds that at
+$1023$, hence that at $924$ by zero padding. With that multiplier
+fixed, continuity preserves the gap for input order slightly below
+$r$ and output order $r$.
+
+At $r=4$ and $r=4/3$ Esteban \cite[Theorem 1]{Est} reports a
+stronger failure for a single symbol on $M_{12}$. For Schur
+multiplication by $[1-2\delta_{ij}]$, no finite amplification
+attains the supremum over all levels. Neither preprint
+is used in the proofs above.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Aberg}
+J.~\AA berg, Subspace preserving completely positive maps,
+preprint, 2003. \arx{quant-ph/0302180v2}.
+
+\bibitem{Gauss}
+W.~Aquila, Schatten norms of bosonic Gaussian channels with an arbitrary
+completely positive partner, companion paper, December 2026.
+
+\bibitem{AG}
+C.~Arhancet and A.~M. Gonz\'alez-P\'erez,
+Large amplification levels for Schur multipliers and Clifford
+dimension obstructions, preprint, December 2026.
+\href{https://hexagonmath.org/pdf/2612.00960v3}{Hexagon 2612.00960v3}.
+
+\bibitem{Aud}
+K.~M.~R. Audenaert, A note on the $p\to q$ norms of completely
+positive maps, 2005. \arx{math-ph/0505085}.
+
+\bibitem{CL}
+E.~A. Carlen and E.~H. Lieb, A Minkowski type trace inequality and
+strong subadditivity of quantum entropy, \emph{Amer. Math. Soc.
+Transl. Ser. 2} \textbf{189} (1999), 59--68.
+\doi{10.1090/trans2/189/05}. \arx{math/0701352}.
+
+\bibitem{CG}
+S.~Chessa and V.~Giovannetti, Partially coherent direct sum channels,
+\emph{Quantum} \textbf{5} (2021), 504. \arx{2008.00494}.
+
+\bibitem{DD}
+K.~R. Davidson and A.~P. Donsig, Norms of Schur multipliers, 2005.
+\arx{math/0506073}.
+
+\bibitem{DJKR}
+I.~Devetak, M.~Junge, C.~King and M.~B. Ruskai,
+Multiplicativity of completely bounded $p$-norms implies a new
+additivity result, \emph{Comm. Math. Phys.} \textbf{266} (2006),
+37--63. \arx{quant-ph/0506196}.
+
+\bibitem{Est}
+C.~Esteban, The eleven--twelve transition in Schur multiplier
+amplifications, second edition, 19 December 2026.
+\doi{10.5281/zenodo.25420073}.
+
+\bibitem{FKRV}
+O.~Fawzi, J.~Kochanowski, C.~Rouz\'e and T.~Van Himbeeck,
+Additivity and chain rules for quantum entropies via multi-index
+Schatten norms, 2026. \arx{2502.01611v3}.
+
+\bibitem{Fei}
+F.~D. Fei, Sharp Schatten norms and extremizers for products of
+phase-insensitive bosonic Gaussian channels, 17 December 2026.
+\href{https://github.com/felixfei-research/Research/tree/main/physics/quantum-information/thermal-gaussian-schatten-norms}{Manuscript}.
+
+\bibitem{FW}
+M.~Fukuda and M.~M. Wolf, Simplifying additivity problems using direct
+sum constructions, 2007. \arx{0704.1092}.
+
+\bibitem{Hansen}
+F.~Hansen, The fast track to L\"owner's theorem,
+\emph{Linear Algebra Appl.} \textbf{438} (2013), 4557--4571.
+\arx{1112.0098}.
+
+\bibitem{HP}
+F.~Hansen and G.~K. Pedersen, Jensen's operator inequality,
+\emph{Bull. London Math. Soc.} \textbf{35} (2003), 553--564.
+\arx{math/0204049}.
+
+\bibitem{KingOne}
+C.~King, Maximal $p$-norms of entanglement breaking channels,
+\emph{Quantum Inf. Comput.} \textbf{3} (2003), 186--190.
+\arx{quant-ph/0212057}.
+
+\bibitem{KingEB}
+C.~King, Multiplicativity of superoperator norms for some
+entanglement breaking channels, \emph{Quantum Inf. Comput.}
+\textbf{14} (2014), 1203--1212. \arx{1310.5990}.
+
+\bibitem{King}
+C.~King, Potential output purity of completely positive maps,
+\emph{J. Math. Phys.} \textbf{59} (2018), 012206.
+\doi{10.1063/1.5006165}. \arx{1709.07426}.
+
+\bibitem{Koch}
+J.~Kochanowski, Multi-indexed Schatten quasi- and anti-norms and
+additivity of conditional R\'enyi entropies, preprint, 2026.
+\arx{2610.04023v1}.
+
+\bibitem{KFR}
+J.~Kochanowski, O.~Fawzi and C.~Rouz\'e, Complexity of mixed
+Schatten norms of quantum maps, preprint, 2026. \arx{2507.08358v2}.
+
+\bibitem{KFR2}
+J.~Kochanowski, O.~Fawzi and C.~Rouz\'e, Two-indexed Schatten
+quasi-norms with applications to quantum information theory,
+preprint, 2026. \arx{2604.14055v2}.
+
+\bibitem{KA}
+F.~Kubo and T.~Ando, Means of positive linear operators,
+\emph{Math. Ann.} \textbf{246} (1980), 205--224.
+\doi{10.1007/BF01371042}.
+
+\bibitem{Li}
+Y.~Li, The sharp quantum Young inequality for bosonic convolution,
+preprint, 17 December 2026. \arx{2612.28990v1}.
+
+\bibitem{Sza}
+S.~J. Szarek, Still more on norms of completely positive maps, 2006.
+\arx{quant-ph/0603110}.
+
+\bibitem{W}
+J.~Watrous, Notes on super-operator norms induced by Schatten norms,
+\emph{Quantum Inf. Comput.} \textbf{5} (2005), 58--68.
+\arx{quant-ph/0411077}.
+
+\bibitem{Yu}
+Y.~Yu, Sharp Schatten $p\to q$ norms of Gaussian pure-loss channels
+and quantum-limited amplifiers for $3<p<q$, a computer-assisted proof,
+version 7, 13 December 2026. \doi{10.5281/zenodo.25163864}.
+
+\bibitem{YuM}
+Y.~Yu, Sharp $p\to q$ norms of products of thermal attenuators and
+thermal amplifiers, version 4, 13 December 2026.
+\doi{10.5281/zenodo.25165560}.
+
+\end{thebibliography}
+\end{document}

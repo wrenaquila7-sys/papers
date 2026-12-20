@@ -6,6 +6,8 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 |---|---|---|---|
 | The Aldous–Fill stationary cover-time bound at small and large orders | deposit pending | 2026-12-19 | [papers/new-aldous-fill-cover-time](papers/new-aldous-fill-cover-time) |
 | Sharp entropy bounds for fermionic reduced density matrices | deposit pending | 2026-12-19 | [papers/new-fermionic-entropy](papers/new-fermionic-entropy) |
+| Schatten norms of bosonic Gaussian channels with an arbitrary completely positive partner | deposit pending | 2026-12-20 | [papers/new-gaussian-channel-norms](papers/new-gaussian-channel-norms) |
+| Identity amplification of completely positive maps in Schatten norms | deposit pending | 2026-12-20 | [papers/new-identity-amplification](papers/new-identity-amplification) |
 | Coverings by equal spherical caps and the simplex bound | deposit pending | 2026-12-20 | [papers/new-sphere-cap-covering](papers/new-sphere-cap-covering) |
 | A deterministic second-order bound for spherical discrepancy | deposit pending | 2026-12-20 | [papers/new-spherical-discrepancy](papers/new-spherical-discrepancy) |
 | Hadwiger's conjecture on the Wills functional | deposit pending | 2026-12-20 | [papers/new-hadwiger-wills](papers/new-hadwiger-wills) |
