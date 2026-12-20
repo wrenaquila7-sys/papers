@@ -1,0 +1,2584 @@
+\documentclass[11pt]{article}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.72in,centering]{geometry}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\newcommand{\AncURL}{\url{https://github.com/wrenaquila7-sys/24-cell-ancillary}}
+\hypersetup{pdftitle={The 24-cell conjecture for Voronoi cells of unit-ball packings},
+ pdfauthor={Wren Aquila},pdfsubject={Voronoi volume in four dimensions}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\vol}{\operatorname{vol}_4}
+\newcommand{\E}{\mathbb E}
+\newcommand{\id}[1]{\texttt{#1}}
+\newcommand{\proofref}[1]{\S\ref{#1}}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\title{The 24-cell conjecture for Voronoi cells\\of unit-ball packings}
+\author{Wren Aquila}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+We give a computer-assisted proof of the 24-cell conjecture.
+Every Voronoi cell of a packing of unit balls in \(\R^4\) has
+volume at least \(8\), with equality precisely for the regular
+24-cell of inradius \(1\), up to congruence.
+We estimate the volume left in a ball after the nearest bisectors
+cut off caps. Positive kernels on triples of directions account
+for the overlaps. To control the remaining cuts we use Li's cubic
+count and retain a triple remainder in his second marked row
+(Hexagon 2612.02146v2, Proposition~2.1 and \S7.6).
+We use Jaswal's contraction and stability estimates and the
+single-pole exclusions at \(2.332\) and \(2.35194\)
+(Hexagon 2612.02584v1, Lemma~5.9, Propositions~5.2 and 5.3,
+Lemma~6.5 and Table~2).
+Near equality we match the directions to the roots of \(D_4\)
+and let the truncation radius tend to \(\sqrt2\).
+We supply the volume certificates and checkers, and Lean proofs
+of the local inequalities we derive from Li's formalization.
+\end{abstract}
+
+\section{Introduction}\label{intro}
+Let \(\Lambda\subset\R^4\) have mutual distances at least \(2\).
+For \(o\in\Lambda\) put
+\[
+ \cV_o=\{v\in\R^4: |v-o|\le |v-y|\text{ for all }y\in\Lambda\}.
+\]
+Musin \cite[\S1]{Musin} states the 24-cell conjecture as a
+minimum-volume problem. We also characterize equality.
+
+\begin{theorem}\label{main}
+For every such packing and every \(o\in\Lambda\),
+\(\vol(\cV_o)\ge8\). Equality holds if and only if the cell is
+congruent to the regular 24-cell of inradius \(1\).
+\end{theorem}
+
+\begin{remark}[Local inputs and checks]\label{inputs}
+From Li's version~2 \cite{Li} we use the inequality of
+Proposition~2.1 and the positivity, identities and sign bounds
+for row~II in \S7.6 and \cite{LiCode}. From Jaswal's version~1
+\cite{Jas} we use Lemma~5.9, Propositions~5.2 and 5.3 and
+Lemma~6.5 with two rows of Table~2 \cite{JasData}. Here \(h\)
+is the upper bound on the distance to the pole and \(d\) is the
+strict lower bound on the sum of the first 24 excesses. The pairs are
+\((h,d)=(2.332,.084640)\) and \((2.35194,.073628)\).
+Lemmas~\ref{mass} and \ref{Q}--\ref{windows}
+specify the inputs and their use.
+
+We compiled Li's development and ran its axiom audit. The
+Lean files in the archive \cite{Anc} derive the finite count and inequalities
+\eqref{qrow} and \eqref{prow} from that development.
+For the two exclusions, the programs in the same archive check
+the identity of the deposited files and the parameter substitutions.
+We use Jaswal's results as cited. Section~\ref{replay} gives
+the scope of these checks and of the volume replay.
+\end{remark}
+
+The bound concerns an individual centre, even in a finite packing.
+For example, take the origin and twice each of the 24 unit roots
+\[
+ \cU=\{\pm e_i:1\le i\le4\}\ \cup\
+       \{(\pm1,\pm1,\pm1,\pm1)/2\}
+\]
+with all signs independent. The cell at the origin is
+\begin{equation}\label{regular}
+ Q=\{v:\|v\|_\infty\le1,\ \|v\|_1\le2\}.
+\end{equation}
+Its vertices are the permutations of \((\pm1,\pm1,0,0)\), the usual
+regular 24-cell. Indeed in each orthant the vertices of the clipped
+unit cube have integral coordinates, and points with fewer than two
+nonzero coordinates are not extreme in \(Q\). Each defining plane is
+at distance one. Reflection in the centre of each orthant's unit cube
+halves the cube by the sum constraint, giving volume \(8\).
+Also \(Q\subset B_{\sqrt2}\) since \(|v|^2\le\|v\|_\infty\|v\|_1\).
+
+\subsection{Background}
+The local approach to packing goes back to L.~Fejes T\'oth \cite{FT}.
+For comparison see Hales's work on the Kepler conjecture \cite{Hal}
+and the dodecahedral theorem of Hales and McLaughlin \cite{HM}.
+In dimension four lattice optimality goes back to Korkine and
+Zolotareff \cite{KZ}. Musin \cite{Kiss} proved the kissing number \(24\).
+The configuration of 24 contacts is unique up to isometry by
+de Laat, Leijenhorst and de Muinck Keizer \cite[Theorem~5.3]{DLL}.
+Li uses their kernel on pairs and identities from their exact
+uniqueness certificate \cite[\S1.2]{Li}. The preprints of Li
+\cite{Li} and Jaswal \cite{Jas} each report the density upper bound
+\(\pi^2/16\). A density bound alone would allow one small cell to be
+compensated by larger ones. Our use of these papers is entirely local.
+
+Bhattacharjee, Bhattacharya, Mandal and Bhattacharya (BBMB) have
+studied the cell problem in detail. For clarity about versions, the
+abstract of \cite{BBearly} says \textquotedblleft We prove that every
+Voronoi cell of a unit-ball packing of \(\R^4\) has volume at least
+8\textquotedblright. The description of the change merged on
+5 October 2026 \cite{BBchange} says \textquotedblleft The
+conjecture itself stays open\textquotedblright. The description of
+the November deposit \cite{BB} says \textquotedblleft the twenty-four-cell conjecture
+and the optimality of \(D_4\) are not proved\textquotedblright, and
+the abstract of \cite{BBlate} says \textquotedblleft Some configurations
+with twenty-four to twenty-seven near neighbours remain open.\textquotedblright\
+We use the numbering of \cite{BB}.
+
+We follow BBMB in truncating at \(\sqrt{3/2}\) for the
+\(\sqrt6\) shell and in measuring distance to the roots
+\cite[Lemma~7.6 and Theorem~5.51]{BB}. Compare also their
+third-order bound at unit heights \cite[Lemma~5.32]{BB}.
+We give our own reduction on the number of sites. For their
+arguments for at most 23 and at least 28 sites see
+\cite[Theorem~7.8 and \S7.5]{BB}. Their Remark~7.32 discusses
+the intermediate counts from 25 to 27.
+
+Tomar \cite[Theorem~1.1]{Tom} treats cells for which every other
+centre at distance strictly less than \(2\sqrt2\) is a contact.
+His Theorem~1.2 treats 24 chosen neighbours with matching distance
+at most \(2/5\) and total excess at most \(.03\), allowing further
+centres. In his octahedral setting Tomar observes that only a
+chordless four-cycle can cause contact-graph inclusion--exclusion
+to undercount the union \cite[Lemma~7.8]{Tom}. He bounds the
+overlap on such squares. For the radius in \proofref{tilting}
+at most four caps are active at any point and we rule out such
+squares. We use no numerical certificate from \cite{Tom}.
+
+Musin \cite[\S3.3]{Musin} proposed semidefinite bounds for
+the neighbours of a centre. We use Schoenberg's positivity of
+Gegenbauer kernels on \(S^3\) \cite{Sch} and the spherical code
+method of Delsarte, Goethals and Seidel \cite{DGS}. For three-point bounds we use
+the matrices of Bachoc and Vallentin \cite{BV}. In
+arXiv:math/0608426v2, Theorem~3.1(d) gives matrix positivity,
+Theorem~3.2 the explicit formula and Corollary~3.4 the positive
+sums, including the symmetrized sum over triples.
+For blocks indexed by types see BBMB \cite[Lemma~4.4]{BB}.
+
+Jaswal's matching argument \cite[\S5 and Appendix~D]{Jas} uses
+level two of the hierarchy of de Laat and Vallentin \cite{DLV}.
+The Gram construction in \cite[\S2.4]{DLL} gives positivity of
+the zonal kernels. Proposition~2.3 there shows that the matrix
+entries are polynomials in the inner products.
+Jaswal credits BBMB for the set of 490 zonal polynomials and
+reports checking them from the definition.
+Our use of marked triples follows Jaswal \cite[\S4]{Jas} and
+Li \cite[\S7]{Li}. Our marks record radial displacements so
+we can include the cap volumes in the inequalities on triples.
+
+\subsection{Plan of proof}
+Sections~\ref{setup}--\ref{external} give the reduction and the exact
+external inputs. Section~\ref{rowoutputs} states the three forms of
+the volume certificates. We first use them as lemmas in
+\S\S\ref{screen}--\ref{finish}, so that the case argument can be read
+without the details of the subdivision. We start by bounding the
+number of sites near the origin. Next we treat small total displacement
+of the first 24 sites. Farther from equality we distinguish whether
+the 25th distance is at least \(\sqrt6\). In the other case we use
+two of Jaswal's exclusions and then settle the large displacements
+by keeping just the angular information from the 25th site.
+Sections~\ref{forms}--\ref{verify} prove the certificate lemmas,
+including the continuous checks. Section~\ref{replay} describes the
+archive \cite{Anc}. All terminating decimals used as bounds are exact.
+
+\section{Distances, cuts and weights}\label{setup}
+Translate \(o\) to \(0\). Write the other centres as \(d_iw_i\)
+with \(w_i\in S^3\), in nondecreasing order of \(d_i\), breaking
+ties arbitrarily. Disjoint open unit balls give at most \((L+1)^4\)
+centres in \(B_L=B_L(0)\). Thus the ordering exists. Missing distances
+are \(+\infty\), with zero cap volume and zero weight. We only take
+directions and displacements of present sites. Put
+\[
+ \delta_i=d_i-2,\quad S_k=\sum_{i\le k}\delta_i,\quad S=S_{24},
+ \qquad (p,q,r)=(d_{25},d_{26},d_{27}),\quad V=\vol(\cV_0).
+\]
+We use \(S\) only after ensuring that the first 24 centres exist.
+An unbounded cell has infinite volume, by taking cones from points
+of arbitrarily large norm over central unit three-disks.
+For distinct sites, separation gives
+\begin{equation}\label{kappa}
+ \begin{split}
+ x_{ij}=w_i\cdot w_j&\le \kappa(d_i,d_j)
+       =\frac{d_i^2+d_j^2-4}{2d_i d_j}\\
+ &=\frac12+\frac{\delta_i+\delta_j}{4}
+   -\frac{(6+\delta_i+\delta_j)\delta_i\delta_j}{4d_i d_j}.
+ \end{split}
+\end{equation}
+On \([2,\sqrt8]^2\), \(\kappa\) is nondecreasing and convex in each
+variable separately, by differentiation.
+
+For a truncation radius \(R\), put \(U=R^2\) and write
+\[
+ C_R(h)=\frac{4\pi}3\int_h^R (U-t^2)^{3/2}\dd t\quad(0\le h<R),
+ \qquad C_R(h)=0\quad(h\ge R).
+\]
+Site \(i\) removes the cap \(v\cdot w_i>d_i/2\) in \(B_R\).
+Only finitely many sites matter at any one radius. A site at
+\(\sqrt6\) may remove positive volume when \(R>\sqrt{3/2}\).
+Denote the volumes of intersections of two and three caps by
+\(\cP_{ij}\) and \(\cT_{ijk}\). Write
+\[
+ B_N(R)=\pi^2 U^2/2-8-NC_R(1),\qquad
+ L_0(t)=C_R(1)-C_R(1+t/2).
+\]
+With pair and triple sums over unordered subsets of the first \(N\)
+sites define
+\[
+ I_N(L)=\sum_{i\le N}L(\delta_i)+\sum\cP_{ij}-\sum\cT_{ijk}.
+\]
+Bonferroni's inequality through order three on these sites, followed
+by the union bound, gives
+\begin{equation}\label{basic}
+ V-8\ \ge\ B_N(R)+I_N(L_0)-\sum_{i>N}C_R(d_i/2).
+\end{equation}
+This bounds the volume already inside \(B_R\).
+
+\begin{lemma}[Li {\cite[Proposition~2.1]{Li}}]\label{mass}
+For \(M=\sqrt8,\ g=M-2\) and \(W(d)=((M-d)_+/g)^3\),
+\(\sum_{i\ge1}W(d_i)\le24\).
+\end{lemma}
+We use only the inequality at unit-ball scaling. In
+\id{lean/Prop21Gate.lean}, the theorem \id{prop21\_finite}
+establishes finite support and passes from Li's sum over the
+ambient space to a sum over any finite set of other centres.
+Taking all sites within \(\sqrt8\) gives the assertion.
+A second proof, \id{prop21\_via\_local}, applies the local count
+directly to the finite set together with the origin.
+
+For any \(c\ge0\) put \(F_c(d)=C_R(d/2)-cW(d)\) and
+\(L_c(t)=L_0(t)-c(1-W(2+t))\). Then
+\begin{equation}\label{signed}
+ V-8\ge B_N(R)+(N-24)c+I_N(L_c)-\sum_{i>N}F_c(d_i).
+\end{equation}
+Indeed the weight charged beyond \(N\) is at most
+\(24-\sum_{i\le N}W(d_i)\). In particular the sign of the constant
+correction changes at \(24\).
+
+\begin{lemma}\label{convexweight}
+Suppose \(2R<M\), \(2\le l<M\) and \(3Ml-l^2\ge8U\).
+For \(d\ge l\), the cap is increasing and convex as a function of
+\(W(d)\), in the weak sense. Thus \(F_c(d)\le\max(0,F_c(l))\).
+On \(l\le d\le h<\infty\) one may instead use
+\(\max(F_c(l),F_c(h))\).
+\end{lemma}
+\begin{proof}
+Where the cap is positive its derivative in the weight is a positive
+constant times \((4U-d^2)^{3/2}/(M-d)^2\). This decreases with \(d\)
+by the stated test, which improves up to \(M\). The derivative
+joins zero at cap onset. Subtracting the linear function \(cW\)
+preserves convexity, so the maximum is at a weight endpoint.
+\end{proof}
+
+\section{The marked and stability inputs}\label{external}
+We use the versions specified in the bibliography. The first lemma
+below records an intermediate consequence of the proof of Li's
+angular inequality. Keeping the functions in that proof is important
+for the volume estimates.
+
+\subsection{The second marked row of Li}
+Write \(T_j,U_j\) for Chebyshev polynomials of the first and second
+kinds and \(Z_j(x)=U_j(x)/(j+1)\). Put
+\[
+ c_0=.514846,\qquad b_0=.70741,\qquad b_1=.59407,\qquad
+ \gamma=b_0-b_1=.11334 .
+\]
+Use the two degree-16 edge polynomials \(R_e,V_e\) of
+\cite[\S7.6]{Li}, in \(T_j(2(x+1)/(1+c_0)-1)\).
+Precisely, use \id{EdgeII.price} and \id{Short.PriceII.V}
+in \cite{LiCode}. On the 276 inner pairs put
+\[
+ P=\sum R_e(x_{ij}),\qquad Y=\sum V_e(x_{ij}),\qquad
+ E=\sum(x_{ij}-1/2)_+ .
+\]
+For a triple \(T\) write \(\cW(T)\) for the polynomial in its
+three cosines given by
+\begin{equation}\label{pure}
+ \cW(x,y,z)=\sum_{\rm cyclic} L(x,y,z)
+           +77\sum_{\pi\in\mathfrak S_3}D(\pi(x,y,z)),
+\end{equation}
+where \(L,D\) are \id{lineTab}, \id{faceTab} of
+\id{CountPurePieceII}, \id{CountPureFaceII}, respectively.
+Put \(e_3=1.79764665\cdot10^{-6}\) and
+\(G_*=\sum_{|T|=3}(e_3-\cW(T))/22\).
+
+\begin{lemma}[Consequence of {\cite[\S7.6]{Li}} and {\cite{LiCode}}]\label{Q}
+Let 24 unit vectors in \(\R^4\) have mutual cosines at most \(c_0\).
+Take at most 54 further unit vectors of mutual cosines at most
+\(3/4\), with marks \(a_e\in[0,1]\), \(n=\sum a_e^2\le1\).
+Suppose each inner cosine with vector \(e\) is at most
+\(b_0-\gamma a_e\). Then
+\begin{equation*}\tag{Q}\label{qrow}
+                   P-nY+G_*\le .000359 .
+\end{equation*}
+Also \(G_*\ge0\), so
+\begin{equation*}\tag{P}\label{prow}
+                   P-nY\le .000359 .
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Both bounds are our consequences of the steps leading to
+(7.3) in \cite{Li}. Write \(A_0\) for the pure sum and \(\cA,\cB\) for the mixed
+sums on two inner and one further vector, and one inner and two
+further vectors, respectively. They include the factors \(a_e\)
+and \(a_ea_f\) in the allocation of \cite[\S7.6]{Li}. We use the
+positivity \(0\le A_0+\cA+\cB\) of the combined pair kernel
+enlarged by singleton features and the pivot and global forms.
+We also use Li's quartet and two mixed signs. In his notation with
+\(f\) the averaged face, these give
+\[
+ \begin{split}
+ K_4(J)-\sum_{T\subset J,\ |T|=3} f(T)&\le e_4
+                                      \quad (|J|=4),\\
+ A(a_e)&\le\eta+e_A+a_eV_e(x_{ij}),\qquad
+ B_*\le\zeta+e_B .
+ \end{split}
+\]
+Here \(A(a_e)\) is the summand before multiplication by
+\(a_e\) for each inner pair and outer singleton, and \(B_*\) is
+the summand before multiplication by \(a_ea_f\) for each inner
+singleton and outer pair. For these signs use \id{MixedII.left}
+and \id{MixedII.right} with the bank of \id{second} and spin
+table \id{table14}. The mixed signs use the nonnegative slacks
+at the actual marks.
+In particular the endpoint checks for \(A\) are interpolated on
+the larger fixed domain before using the moving cap.
+For \(m_0=7.34847\), Cauchy's inequality gives
+\(\sum a_e\le\sqrt{54}<m_0\) and
+\(2\sum_{e<f}a_ea_f\le53n\le m_0^2-1\). Thus
+\[
+ \cA\le276m_0(\eta+e_A)+nY,\qquad
+ \cB\le12(m_0^2-1)(\zeta+e_B).
+\]
+The factor of \(V_e\) in \(A\) supplies the second copy of \(a_e\).
+
+The pure triple before auxiliary sign slacks is
+\[
+ \cW(T)=22K_3(T)+\sum_{I\subset T,\ |I|=2}(K_2(I)+R_e(x_I))
+                  +462 f(T)+F_*(T).
+\]
+Here \(F_*\) is the pure part of the allocation, distinct from \(f\).
+To identify this expression with \eqref{pure}, use the witness
+constructed in \id{Row.Check.cert} in \id{CountRows} of
+\cite{LiCode} with row \id{second}. For the cosine array \(t\)
+the kernel is \id{Kernel.canonical second.bank table14 t}.
+Apply \id{second.u.instantiate} to this kernel, the further indices,
+\(t\) and the marks. In \id{Forms.marked} take prices
+\id{second.prices (face faceII) t}. Here \id{face faceII}
+is the function on ordered arguments, and \(f\) its average
+over the six orders.
+As in \id{CountPureFinishII}, \id{PureII.lineValid} applied to
+\id{Kernel.SpinII.poly\_eq} identifies \(L\) with
+\id{Tab.piece second.profile}, namely 22 times the centre term
+plus the line term. Thus the three cyclic pieces in
+\id{CountPureSigns} sum to \(\cW(T)-462f(T)\).
+The identity \id{PureII.faceValid} gives \(D\) for the ordered
+function, so \(462f\) gives the factor
+\(462/6=77\) in \eqref{pure}. The quartet bound
+\id{Quartet.CertII.fourth} in \id{CountFourthII} uses the same
+bank, spin table and face. Thus \(\cW\) omits the auxiliary
+slack \(S_3\) in Li's \(R_3\).
+
+Each edge lies in 22 triples and each triple in 21 quartets. Since
+\(462/22=21\), the identity in \id{CountAngular} before applying
+the pure bounds is
+\[
+ A_0+P=\frac1{22}\sum_T\cW(T)
+           +\sum_{|J|=4}\left(K_4(J)-\sum_{T\subset J,\ |T|=3} f(T)\right).
+\]
+Using the preceding inequalities (see also \id{CountMarked} and
+\id{CountMarkedII}) gives
+\[
+ P-nY+G_*\le \varepsilon_{\rm II}
+ :=92e_3+10626e_4+276m_0(\eta+e_A)+12(m_0^2-1)(\zeta+e_B).
+\]
+Here \(e_4=\id{Costs.feeII}<3.82118\cdot10^{-11}\),
+\(e_A=8.71133285\cdot10^{-8}\), \(e_B=2.44577281\cdot10^{-8}\),
+and the two entries of \id{CountEdgeII} are
+\[
+ \eta=2660087006773577/2^{84},\qquad
+ \zeta=404746875406705/2^{80}.
+\]
+Exact rational comparison gives
+\[
+ .000358517814388<\varepsilon_{\rm II}<.000358517814389<.000358518 .
+\]
+This proves \eqref{qrow} without using a sign for the pure triple.
+Li's triple sign \id{IIPure.purePass} gives \(\cW\le e_3\)
+and hence \(G_*\ge0\), proving \eqref{prow}. We also check this
+polynomial sign directly on the Gram domain in \proofref{verify}.
+The scalar conclusion (7.3) alone would lose the remainder needed
+in \eqref{qrow}.
+\end{proof}
+
+In \id{lean/QPNamedA.lean}, \id{secondData} fixes the witness
+and \id{rhs} is the expression for \(\varepsilon_{\rm II}\).
+In \id{lean/QPNamed.lean}, \id{secondCheck} supplies the four
+sign checks for this face. The theorems \id{Q\_named} and
+\id{P\_named} have right side \id{rhs}, and
+\id{W\_named\_tables} gives \eqref{pure} on each inner triple.
+The hypotheses in \id{Hyp} concern only the two disjoint index sets, their
+sizes, realization by unit vectors, cosine bounds and marks.
+Thus the further directions can be chosen as in \proofref{rotate}.
+
+\subsection{Stability and two exclusions}
+A labelling assigns \(u_{\sigma(i)}\) to \(w_i\), where
+\(\sigma\) is a bijection of the 24 indices and
+\(\cU=\{u_1,\ldots,u_{24}\}\). Put
+\[
+ t_\sigma=\min_{A\in O(4)}\sum_i|w_i-Au_{\sigma(i)}|^2,\qquad
+ D_{\min}=\min_\sigma\sqrt{t_\sigma}.
+\]
+Here and below adjacency means inner product \(1/2\) at the roots.
+
+\begin{lemma}[Jaswal {\cite[Lemma~5.9]{Jas}}]\label{contraction}
+For distinct \(y_1,\ldots,y_n\in S^{k-1}\), \(k\ge3\), let
+\(\ell(y_i,y_j)=\arccos(y_i\cdot y_j)\). Given \(\eta_i\ge0\),
+\(\eta=\sum_i\eta_i\), there are \(y_i'\) on this sphere with
+\[
+ \ell(y_i,y_i')\le\eta,\qquad
+ \ell(y_i',y_j')\ge\frac{\ell(y_i,y_j)+\eta_i+\eta_j}{1+\eta/\pi}
+ \quad (i\ne j).
+\]
+\end{lemma}
+
+\begin{lemma}[Jaswal {\cite[Propositions~5.2 and 5.3]{Jas}}]\label{capture}
+For 24 unit vectors in \(\R^4\) of mutual cosines at most \(1003/2000\),
+one has \(D_{\min}\le3/5\). For any 24 unit vectors with a labelling
+\(\sigma\) such that \(x_{ij}\le318/625\) on adjacent labels and
+\(t_\sigma\le3/4\), one has \(t_\sigma<.0598\).
+\end{lemma}
+The second assertion is the capture estimate. It enters also in the
+proof of the first, in the passage from an energy bound to a labelling
+\cite[Proposition~5.5 and Appendix~D]{Jas}.\footnote{In the
+notation of that appendix, if a transversal row is
+\(v_i=\eta_i w_i\) with \(\eta_i=\pm1\), use
+\(-\eta_i w_{i'}\) for its partner row in \(W'\) in (D.4).
+Then \(\|W'-\tilde V\|_F^2=2\Sigma\), and undoing the signs
+assigns opposite roots to the partners. In the proof of Lemma~D.4
+the estimate \(\sum_i a_i^2\le A^2\) follows from
+\(\|(a_i)_i\|_2\le E+\|(S_{ii})_i\|_2\le E+r=A\),
+since \(S=R^\top R\succeq0\) and \(r=\operatorname{tr}S\).}
+
+\begin{lemma}[Jaswal {\cite[Lemma~6.5 and Table~2]{Jas}}]\label{windows}
+Let \(I=2.11525\). For 24 sites of norms in \([2,I]\) and one
+further site of norm in \([2,h]\), all mutually separated by at least
+\(2\), the sum of the first 24 excesses exceeds \(d\) in either row
+of the following table.
+\[
+\begin{array}{cccc}
+ h&d&a&b\\ \midrule
+ 2.332&.084640&.021160&.011888\\
+ 2.35194&.073628&.018407&.009872
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+The imported data \cite{JasData} exclude unit directions and marks
+\(0\le u_i'\le1,\ \sum u_i'=1\) with
+\[
+ x_{ij}\le1/2+a(u_i'+u_j'),\qquad x_{i*}\le h/4+bu_i'.
+\]
+The pole \(*\) has mark zero. These two rows have no count condition.
+For Lemma~6.5 take \(N=24,\ \bar u=1\). Both have \(d<I-2\),
+\(a=d/4\) and \(d(1+(4-h^2)/(4+2d))\le2hb\).
+Indeed, if \(S\le d\), increase the marks \(\delta_i/d\) within
+\([0,1]\) to have sum one. Equation~\eqref{kappa} gives the first
+cosine test and the second follows from
+\begin{equation}\label{secant}
+ \kappa(2+t,h)=h/4+\frac{t}{2h}
+              \left(1+\frac{4-h^2}{4+2t}\right)
+\end{equation}
+by monotonicity, with \(0\le t\le d\). This contradicts the excluded
+system. The lower endpoint in a data filename places no lower
+restriction on the pole beyond \(2\).
+\end{proof}
+
+\section{What the volume certificates give}\label{rowoutputs}
+Each row is specified by a JSON file, referred to by its stem.
+A row consists of two parts. A pointwise inequality on three directions
+contains the geometry of cuts. A summation using positive semidefinite
+matrices turns it into a bound on \(I_N\) or its analogue with an
+extra site. The following three lemmas state the bounds we will use.
+Their proofs are given together in \S\S\ref{forms}--\ref{verify}.
+Here \(J\) in a data file denotes \id{scale}.
+
+\begin{lemma}[Independent displacement intervals]\label{boxrow}
+For a row in \id{wide} take its \(N\), \(\Delta=\id{limit}/1000\),
+\(c=\id{c}\), \(R=\id{R}\) (default \(1.26\)),
+\(\eta=\id{pen}\), \(\lambda=\id{lam}\) (both default to zero).
+Suppose \(0\le\delta_i\le\Delta\) for \(i\le N\).
+The rows beginning with \id{x} or \id{t} require also that a
+25th site be present with \(p\le\id{hi}\). Then
+\begin{equation}\label{boxres}
+ I_N(L_c)\ \ge\ \frac{N(N-1)}{20}\ell+
+                 \eta\sum_{i\le N}\delta_i(1-\lambda\delta_i).
+\end{equation}
+Here \(\ell=\id{L0}\) except in the \id{x} and \id{t} rows, where
+\(N=24\) and \(\ell\) is the sum of the first two \id{free} entries
+divided by \(J\). The four rows in \id{prefix} satisfy the same formula
+with \(R=1.26,\ c=\lambda=0,\ \ell=\id{L0}\) and
+\(\eta=\id{pen}\), with \(N\) and \(\Delta\) read as above.
+These four rows need only the individual interval conditions.
+\end{lemma}
+In particular the 25th site in an \id{x} or \id{t} row still costs
+\(F_c(p)\) in \eqref{signed}. There is no upper bound on the sum
+of displacements in this lemma.
+
+\begin{lemma}[An optional 25th cut]\label{polerow}
+For a file in \id{pole} let \(a=\id{delta}, R=\id{R}\), \(S\le a\)
+and \(s=S/a\). Except in \id{j90}, \id{i103}, \id{i123}, require a
+25th site with \(p\le h=\id{hi}\). Write \(\ell_0,\ell_1\) for
+the first two \id{free} entries divided by \(J\). With \(v,z\) the
+univariate bounds in \eqref{supports} below, put
+\[
+ A(S)=B_{24}(R)+27.6\big[\ell_0+\ell_1+
+             (s-1)(v+z\widehat s)\big],\qquad
+ \widehat s=\begin{cases}s&z\le0,\\1&z>0.\end{cases}
+\]
+Then
+\begin{equation}\label{poleres}
+ V-8\ge A(S)-\sum_{i\ge25}C_R(d_i/2).
+\end{equation}
+\end{lemma}
+The cut at \(p\) contributes lens and triple terms to the mixed
+rows. Its full single cap at the actual height is charged once, as
+part of the sum in \eqref{poleres}. A file's \id{lo} is used only in
+a bound for a triple at \(h\). It need not be a lower bound on \(p\).
+
+\begin{lemma}[Inner cuts with edge polynomials]\label{distrow}
+For a volume row in \id{distant} use \(R=\id{radius}/1000\),
+\(a=\id{limit}/1000\), \(S\le a,\ s=S/a\).
+Write \(\alpha,t,\sigma,\lambda\) for \id{price}, \id{n},
+\id{bonus}, \id{lam}, respectively, with missing terms zero.
+For \id{tight16} take \(R=1.30,\ a=.059,\ \lambda=.0195\).
+Use the integers \(L,V',m_0,m_1\) from \id{L}, \id{V}, \id{m0},
+\id{m1}. Write \(V_{24}(R)\) for the volume in \(B_R\) after
+just the first 24 cuts. Then
+\begin{align}
+ A(S)&=B_{24}(R)+\frac{27.6}J
+    \left[L+\frac{V's}{8}+
+        \frac{(s-1)(m_0+m_1s/12)}{22}\right],\label{da}\\
+ V_{24}(R)-8&\ge A(S)+\lambda E-\alpha(P-tY+\sigma G_*).
+ \label{dres}
+\end{align}
+\end{lemma}
+Here \(\sigma\in\{0,1\}\) and \(\alpha\ge0\). Both functions
+denoted by \(A\) are concave on their stated intervals, since
+\(m_1\le0\) in \eqref{da}. These lemmas use only the geometry and
+coefficient data. We use Lemmas~\ref{mass} and \ref{Q} when
+deducing bounds for the whole cell.
+
+\subsection{Charging the remaining caps in Lemma~\ref{polerow}}\label{slots}
+On a rectangle \(l\le p\le h',\ x\le S\le y\le a\), suppose also
+\(q\ge q_0\), using \(q_0=2\) if no further bound is known.
+For the three ordinary-only rows \(h'\) can be infinity. Set
+\[
+ w_1=W(l),\quad w_2=W(\max(l,q_0)),\qquad
+ H_R(w)= C_R\big((M-gw^{1/3})/2\big).
+\]
+In our applications \(0<w_2\le w_1<1\), and
+Lemma~\ref{convexweight} applies from \(l\). By convexity of \(W\)
+and Lemma~\ref{mass},
+\begin{equation}\label{budget}
+ \sum_{i\ge25}W(d_i)\le24\left[1-\left(1-\frac{S}{24g}\right)^3\right].
+\end{equation}
+Use an upper tangent \(b(S)\) to this concave function, at zero
+(giving \(3S/g\)) or at \((x+y)/2\), as specified below.
+If \(b\le w_1\) subtract \(H_R(b)\) from \(A(S)\). Otherwise write
+\(b-w_1=jw_2+u\), \(j=\lfloor(b-w_1)/w_2\rfloor\), and subtract
+\begin{equation}\label{bill}
+            H_R(w_1)+jH_R(w_2)+H_R(u).
+\end{equation}
+Indeed filling the first slot and then as many of the equal smaller
+slots as possible majorizes any allowed list of weights. One can
+append zeros and fill unused budget since the cost is nondecreasing.
+Convexity and \(H_R(0)=0\) give the asserted upper bound on the cost.
+Between consecutive changes in the number of full slots the resulting
+volume bound is concave in \(S\). We test both endpoints and
+\emph{every} interior solution of \(b(S)=w_1+jw_2\), \(j\ge0\).
+For instance the row \id{p90} below changes at \(S\) near \(.07929\).
+
+\section{The number of close centres}\label{screen}
+In this section we derive necessary conditions for \(V\le8\).
+We give the exclusions in the order used. All lower bounds on surplus in the
+tables are strict lower bounds on \(V-8\). All tested intervals
+include both endpoints. The arithmetic for this section is in
+\id{scalar/screens.py}.
+
+\begin{proposition}\label{remaining}
+If \(V\le8\), then
+\[
+ d_{28}>2.45,\qquad p>2.31,\qquad q>2.406,\qquad d_{24}<2.33 .
+\]
+\end{proposition}
+\begin{proof}
+Start with \(d_{28}\le2.45\). Use the following \id{wide} rows of
+Lemma~\ref{boxrow} in \eqref{signed}, with \(N=28,\ R=1.26\)
+and \(\eta=0\).
+\[
+\begin{array}{ccccc}
+ d_{28}&\text{row}& c&\ell&\text{surplus}\\ \midrule
+ {}[2,2.10]&\id{e28}&.207&.013632159917&.01284189\\
+ {}[2.10,2.22]&\id{d28}&.182&.016184972491&.00933820\\
+ {}[2.22,2.30]&\id{b28}&.140&.020660548074&.01051496\\
+ {}[2.30,2.45]&\id{c28p}&.100&.024682933555&.00256113
+\end{array}
+\]
+The upper endpoint supplies \(2+\Delta\), the lower endpoint a floor
+for \emph{all} later sites. At these floors from \(2.10\) onwards,
+\(F_c\le0\) by Lemma~\ref{convexweight} and the endpoint test.
+For \id{e28}, \(C_R(1)<c\) and \(L_c(t)\ge0\) through \(t=.10\)
+by the single-site check in \proofref{widegeom}. This covers the
+initial interval as well. The bound is \(B_{28}(R)+4c+37.8\ell\).
+Thus \(d_{28}>2.45\).
+
+Next take the first applicable line of the table below. The first
+five use the same lemma with \(N=27,26,26,25,23\), respectively,
+and \(\eta=0\).
+\[
+\begin{array}{lcccc}
+ \text{condition}&\text{row}&R&c&\text{surplus}\\ \midrule
+ r\le2.36&\id{a27p}&1.26&.06485&.00707627\\
+ q\le2.375&\id{c26p}&1.26&.05609&.00097143\\
+ q\le2.406&\id{h26pp}&1.278&.07707&.00037456\\
+ p\le2.31&\id{h31pp}&1.28&.10474&.00102881\\
+ d_{24}\ge2.33,\ d_{23}\le2.23&\id{h23}&1.242&.02710&.00136539\\
+ d_{24}\ge2.33,\ d_{23}\ge2.23&\text{caps}&1.215&.0048&.00825965
+\end{array}
+\]
+The selected distances are bounded by the indicated threshold on
+\(d_N\). We give the later costs explicitly. Use
+\(F^+(l)=\max(0,F_c(l))\) only at floors satisfying
+Lemma~\ref{convexweight}. In the first line every later site is
+beyond \(2.45\), and \(F^+(2.36)=0\). In the next two lines
+\(F^+(2.375)=0\) and \(F^+(2.406)=0\), respectively. Only site 27
+can cost extra. In \id{c26p} charge \(F^+(2.36)<.001582790\).
+In \id{h26pp} the preceding test failed, so \(r\ge q>2.375\)
+and we charge \(F^+(2.375)<.003597281\).
+The 28th-distance test is essential to this reasoning. A lower
+bound on \(r\) alone does not bound the number of sites in the
+interval being charged.
+
+For the last three lines the respective prices give
+\(F^+(2.375)=0\) and \(q>2.406\). Thus \id{h31pp} needs no extra
+charge and \id{h23} pays at most \(2F^+(2.33)\) for sites 24 and 25.
+The last line follows from the union bound and Lemma~\ref{mass},
+with lower bound
+\[
+ \pi^2 R^4/2-8-24c-22F^+(2)-F^+(2.23)-2F^+(2.33).
+\]
+This includes fewer than 24 sites, even an empty list. Each line
+contradicts \(V\le8\), proving the proposition.
+\end{proof}
+
+For a concrete illustration of the order of the tests, there can be
+28 sites all at \(2.376\). Use the following unit directions, with
+\(a=5/8,\ b=\sqrt7/8,\ i=1,2,\ j=3,4\), and independent signs,
+\[
+ (\pm a,\pm a,b,b),\qquad
+ \pm(3/5)e_i\pm(4/5)e_j,\qquad
+ (0,0,\pm1,\pm1)/\sqrt2,\qquad \pm e_i .
+\]
+The largest cosine is \(16/25\) by inspection
+(\(3/8+\sqrt7/10<16/25\) between the first two groups).
+Thus squared separation is at least \(18(2.376)^2/25>4\).
+The \id{h26pp} constant before later debits is below \(.003972\),
+whereas each of two later sites would cost more than \(.00346\).
+The first table handles this configuration directly.
+
+When \(V\le8\), Proposition~\ref{remaining} guarantees that the
+first 24 sites exist and have norms below \(\sqrt6\). In this case
+exactly 24 distances are strictly below \(\sqrt6\) if
+\(p\ge\sqrt6\), including \(p=\infty\). The next two sections cover
+\(0\le S\le.059\) on both sides of this threshold.
+
+\section{Small displacement and equality}\label{small}
+\begin{proposition}\label{near}
+If \(0<S\le.018\), then \(V>8+.003S\). At \(S=0\) the cell
+is congruent to \(Q\).
+\end{proposition}
+We give details because the margin here goes to zero. The finite
+linear algebra and the one-variable comparisons in the proof are
+checked by \id{scalar/small.py}.
+
+\subsection{Matching the directions}
+We first show that \(D_{\min}\le2S\). By \eqref{kappa},
+\(x_{ij}\le .5+(\delta_i+\delta_j)/4\le.5045<1\) for \(i\ne j\),
+so the 24 directions are distinct. As in the proof
+of \cite[Lemma~5.8]{Jas}, apply Lemma~\ref{contraction} with
+\(\eta_i=1.1565\delta_i/4\). Indeed the derivative of arcsine is
+increasing and convex on \([.5,.5045]\), with endpoint bounds
+\(1.1548,1.1582\). The mean of the bounds controls every secant
+slope from \(.5\). Thus the original angles are at least
+\(\pi/3-\eta_i-\eta_j\), and after the motion they are at least
+\((\pi/3)/(1+\eta/\pi)\), with \(\eta\le.00520425\).
+The increase of cosine from \(1/2\) at this lower bound is at most
+\(\sqrt3\,\eta/(6(1+\eta/\pi))<.0015\).
+
+By Lemma~\ref{capture} the moved points have a labelling within
+\(.6\). Undoing the motion leaves a labelling within
+\(.6+\sqrt{24}\eta<.626\) in the original code. Its squared error
+is less than \(.75\) and the original adjacent cosines are at most
+\(.5045<318/625\). The second assertion of Lemma~\ref{capture}
+gives \(D=D_{\min}<\sqrt{.0598}<.245\).
+
+We now use the contact argument of \cite[Lemma~5.4]{Jas},
+following the stress and hexagon calculations of
+\cite[Lemmas~5.50, 7.55 and proof of Theorem~7.56]{BB}.
+Cohn, Jiao, Kumar and Torquato \cite[Proposition~3.3]{CJKT}
+show that the \(D_4\) root system is infinitesimally jammed.
+Take the optimal labelling and
+frame and absorb both into \(u_i\). Put
+\(e_i=w_i-u_i,\ \alpha_i=|e_i|^2,\ A=\sum_i\alpha_i^2\).
+On the 96 edges \(\mathcal E\) of adjacency put
+\[
+ (Me)_{ij}=(u_j-u_i/2)\cdot e_i+(u_i-u_j/2)\cdot e_j ,
+\]
+where \(M\) here denotes a linear map. For the orthogonal projection
+\(\Pi\) onto the radial fields and infinitesimal rotations the exact
+matrix test is
+\begin{equation}\label{contact}
+             48(M\tr M-I+\Pi)\succeq0.
+\end{equation}
+To reproduce it, form \(4M\) from the doubled roots. Use one vector
+\(2u_i\) in each separate coordinate block and the six fields obtained
+by applying the elementary skew matrices to all \(2u_i\). These
+vectors are mutually orthogonal, of squared norms \(4\) and \(48\),
+respectively, and \(M\) kills each of them. Thus the matrix in
+\eqref{contact} is integral. Symmetric elimination with exact
+division gives 37 positive pivots and zero remaining rows. The code
+also groups each edge \(ij\) by
+\(\{\pm u_i,\pm u_j,\pm(u_i-u_j)\}\). There are 16 groups of six,
+and the six rows in each group sum to zero.
+
+By first variation of the optimal frame \(e\) is orthogonal to
+rotations. Since \(u_i\cdot e_i=-\alpha_i/2\), its radial component
+has squared norm \(A/4\). In each nonzero group there are at most
+five positive entries of \(Me\). Their sum equals the sum of the
+absolute negative entries. Hence by Cauchy's inequality
+\[
+ D\sqrt{1-D^2/4}\le\|Me\|_2\le\sqrt6\,\|(Me)_+\|_2.
+\]
+On edges \(Me=x-1/2+\rho\), with
+\(\rho_{ij}=(\alpha_i+\alpha_j)/4-e_i\cdot e_j\).
+Using degree eight and \(2\sum_{\mathcal E}\alpha_i\alpha_j\le D^4-A\)
+gives
+\[
+ \|\rho\|_2\le\tfrac14\sqrt{7A+D^4}+\sqrt{(D^4-A)/2}
+ \le\sqrt{15/14}\,D^2.
+\]
+The last inequality is Cauchy's inequality with squared lengths
+\((7A+D^4)/8\) and \(7(D^4-A)/8\).
+By \eqref{kappa} the positive part of \(x-1/2\) on edges has norm
+at most \(\sqrt8\,S/4\), summing the norms contributed by individual
+vertices. Consequently
+\[
+ D\left(\sqrt{1-D^2/4}-2.536D\right)\le\sqrt3 S .
+\]
+The left side is concave and exceeds \(\sqrt3(.018)\) at both
+\(.04\) and \(.245\). Thus \(D<.04\), where the parenthesis exceeds
+\(\sqrt3/2\). This proves \(D\le2S\).
+
+\subsection{The zero case and the truncation}
+If \(S=0\), the directions are the roots. For every unit \(z\),
+\[
+ \max_{u\in\cU}z\cdot u=\max(\|z\|_\infty,\|z\|_1/2)\ge1/\sqrt2 .
+\]
+Separation from \(2\cU\) forces every further norm to be at least
+\(2\sqrt2\), since \(\kappa(2,d)=d/4\). None of these sites cuts
+\eqref{regular}, even at equality of the norm.
+
+Suppose \(0<S\le.018\). For the rest of this section set
+\[
+ b=\sqrt S<.135,\qquad U=R^2=2-b,\qquad c=.5+S/4 .
+\]
+No further site has norm at most \(2R\). We adapt the quartic
+minorant in the proof of \cite[Corollary~7.30(ii)]{BB} to the
+present radius. Take \(t=R/2,\ a=1/\sqrt2-t\) and a unit vector \(z\).
+The twelve absolute projections \(p'\) on the root lines satisfy
+\(\sum(p')^2=3,\ \sum(p')^4=3/2\) by expansion. With
+\(\gamma'=2\sqrt2 a-4a^2,\ \beta=\sqrt2 a-\gamma'\), we have
+\[
+ (p'-t)_+^2\ge\beta(p')^2+\gamma'(p')^4 .
+\]
+Indeed \(\beta+\gamma't^2=-2a^2(1-3\sqrt2 a+2a^2)<0\).
+On \([t,1]\) the difference has a double root at \(1/\sqrt2\).
+After division by its square factor the quadratic is concave and
+positive at the endpoints, using \((1-t)^2>\sqrt2 a\) at \(1\).
+Summing gives \(\|((z\cdot u_i-t)_+)_i\|_2\ge\sqrt6\,a\).
+If a further centre in direction \(z\) had norm at most \(2R\),
+\eqref{kappa} would imply \(z\cdot w_i\le t+.1\delta_i\) by
+\(\partial_1\kappa(d,2R)<.1\) on \([2,2.018]\). This gives
+\[
+ \sqrt3\,b/4\le\sqrt6\,a\le D+.1S\le2.1S ,
+\]
+which is impossible.
+
+The loss from cutting \(Q\) down to \(B_R\) is less than \(1.14S^2\).
+Outside \(B_R\) the two largest absolute coordinates must sum to more
+than \(3/2\). Otherwise, with maximum \(x\le3/4\), the squared norm
+is at most \(2x\), and for \(3/4\le x\le1\) it is at most
+\(x^2+(3/2-x)(2-x)\le3/2\).
+At each of the 24 signed corners write the deficits of these two
+coordinates from one as \(s z,s(1-z)\), and the other absolute
+coordinates as \(s u,s v\), where \(u+v\le1,\ s<1/2\).
+The squared norm is at most \(2-2s+2s^2\), so
+\(s<b/(1+\sqrt{1-2b})\). The Jacobian is \(s^3\).
+Counting four signs for the remaining coordinates and integrating
+over the unit interval and the triangle gives loss at most
+\(12[b/(1+\sqrt{1-2b})]^4<1.14S^2\).
+
+\subsection{Tilting the planes}\label{tilting}
+First use all 24 planes at height one. Subtract the single caps,
+add the lenses on \(\mathcal E\), and subtract just the triples on
+triangles of this graph. This gives a lower bound for the remaining
+volume, exact at the roots. Indeed, at any point of \(B_R\) the
+active normals have projection at least \(1/R\) along its direction.
+Their projections to the perpendicular three-space have pairwise
+negative inner products since \(cU<1\). There are at most four,
+since an affine dependence would give equal convex combinations
+of disjoint sets with negative mutual inner product. A zero projection
+allows no other active normal. For one to four vertices the number
+of vertices minus edges plus triangles is at least one except for a
+four-cycle without chords, as is seen by counting by number of
+edges. This is the square in \cite[Lemma~7.8]{Tom}.
+The two missing pairs in such a cycle have root cosines at most zero,
+so their new cosines sum to at most \(2D\). The sum of the four
+normals would have squared norm at most
+\[
+ 4+8c+4D\le8+10S<8+4b\le16/U,
+\]
+contradicting its projection. At the roots nonedges cannot overlap
+and there is no four-clique.
+
+For unit heights the lens \(\cP(x)\) is convex up to \(c\), with
+\[
+ \cP'(x)=\frac{\pi}{4\sqrt{1-x^2}}(U-2/(1+x))_+^2
+\]
+on the active range, by \eqref{lensder} below. The neighbours of
+\(u_i\) sum to \(4u_i\), so
+\(\sum_{\mathcal E}(x_{ij}-.5)=-2D^2+\sum_{\mathcal E}e_i\cdot e_j
+\ge-6D^2\).
+By the tangent at \(.5\) the lens loss is at most
+\[
+ 6\cP'(.5)D^2\le24\frac{\pi}{2\sqrt3}(2/3-b)^2 S^2
+                  <9.68(1-1.5b)^2 S^2 .
+\]
+
+For a triangle, increasing any cosine increases the volume weakly
+by \eqref{trider} below. Throughout the coordinate paths the
+cosines lie in \([.5-\sqrt2 D,c]\), with Gram determinant at least
+\(1-3c^2>0\). We may therefore discard negative changes. For
+\(x,y,z\in[.5,c]\) put
+\[
+ H=\frac{1-4c/3}{\sqrt{1-4c^2/3}},\qquad A_0=U-2/(1+c).
+\]
+The lower integration endpoint in \eqref{trider} at unit heights is
+\[
+ \frac{1-(y+z)/(1+x)}
+ {\sqrt{1-(y+z)^2/(2(1+x))-(y-z)^2/(2(1-x))}}\ge H .
+\]
+Drop the squared difference and use that the resulting quotient
+increases in \(1+x\) and decreases in \((y+z)/2\) here.
+The squared radius there is at most \(A_0\), so substitution
+\(u=A_0-v^2\) gives an upper bound on each partial derivative of
+\[
+ \frac{2(A_0-H^2)^{5/2}}{15\sqrt{1-c^2}\,H}.
+\]
+Every edge lies in three triangles and
+\(\sum_{\mathcal E}(x_{ij}-.5)_+\le2S\) by degree eight. Multiply
+this derivative bound by \(6S\). To simplify, use
+\[
+ H^2\ge1/6-5S/16,\quad
+ (1-c^2)H^2\ge(1-2.3S)/8,\quad A_0-H^2\le.5-.90b .
+\]
+The first two follow by clearing denominators, the third by
+\(A_0\le2/3-b+2S/9\). Since \((1-2.3S)^{-1/2}\le1+1.5S\)
+and \((1-1.8b)^2\le1-3b\), the triple loss is at most
+\[
+ .4(1-1.8b)^{5/2}(1+1.5S)S\le(.4-1.2b+.6S)S .
+\]
+
+\subsection{Raising the planes}
+For each \(i\) take the slab at axial height
+\(1<t\le1+\delta_i/2\) along \(w_i\), of transverse radius
+\(r(t)=(1-ct)/\sqrt{1-c^2}\).
+It respects all other planes even at height one since
+\((1-xt)/\sqrt{1-x^2}\) decreases in \(x\le c\) for \(-1<x\),
+and an antipodal plane is harmless. The slabs have disjoint
+interiors and lie in the ball by
+\(t^2+r(t)^2\le(1+S/2)^2+1/3<U\).
+Integrating three-disk volumes and using Jensen's inequality at
+each midpoint gives a gain at least
+\[
+ \frac{2\pi}3 S\, r(1+S/4)^3\ge
+ \frac{2\pi}{9\sqrt3}(1-.76S)^3 S\ge(.403-.92S)S .
+\]
+Here \(1-c(1+S/4)\ge(1-.76S)/2\).
+Subtracting all losses gives
+\[
+ \frac{V-8}{S}>
+ .003+b\left[1.2-b\{2.66+9.68(1-1.5b)^2\}\right]>.003 .
+\]
+The subtracted expression in the bracket increases up to \(.135\),
+where it is \(1.1902329675\). This proves Proposition~\ref{near}.
+
+\section{From .018 to .059}\label{price}
+\begin{proposition}\label{transition}
+For \(.018\le S\le.059\) the full cell satisfies \(V>8.000030\).
+\end{proposition}
+Here the small differences between cap volumes make it useful to
+measure exterior sites by the squared marks in Lemma~\ref{Q}.
+The price assigned to an exterior direction will depend on an upper
+bound for \(S\). All calculations in this section use the first 24
+directions without moving them.
+
+\subsection{Two edge bounds}
+Let \(S\le y\le.059\). The inner cosines are at most
+\(.5+y/4\le.51475<c_0\). We have
+\begin{equation}\label{eb}
+ E\le9S/4,\qquad P-Y\ge .135949-kE,\qquad Y\ge-.155143 ,
+\end{equation}
+where \(k=1\) suffices, and we use smaller \(k\)'s on the intervals
+indicated below. For the first bound we give Li's argument
+\cite[\S2.3(iii)]{Li}. Fix an inner vector. Project
+the neighbours of cosine greater than \(.5\) onto the perpendicular
+two-sphere, normalizing the projections. Their mutual cosines are
+at most
+\[
+ \frac{c_0-u v}{\sqrt{(1-u^2)(1-v^2)}}\le t_0=(4c_0-1)/3
+\]
+by monotonicity in \(u,v\in[.5,c_0]\). The polynomial
+\((z-t_0)(1+z)(z+.6)^2\) has positive Legendre coefficients
+and its value at one is less than ten times its constant Legendre
+coefficient. Sum over ordered pairs including repetitions. Positivity
+by the addition formula and the off-diagonal sign give at most nine
+such neighbours. Now sum \eqref{kappa}.
+
+For the other two bounds we use the edge comparison and zonal
+minorant of \cite[\S7.6]{Li}, strengthening the comparison on
+shorter intervals. The program \id{scalar/price.py} checks
+\[
+ \begin{aligned}
+ R_e(x)-V_e(x)+k(x-.5)_+&\ge .135949/276
+                       &&(-1\le x\le .5+y/4),\\
+ V_e(x)+.155143/276&\ge\sum_j\theta_j(Z_j(x)+1/23)
+                       &&(-1\le x\le c_0).
+ \end{aligned}
+\]
+Here \(\theta_j\) are the nonnegative coefficients in \id{PriceII}
+at \(j=1,2,3,4,5,11,15,21\). The diagonal correction \(1/23\)
+makes the sum on unordered pairs nonnegative. The checks use rational
+Bernstein coefficients, splitting at \(.5\) for the first inequality.
+
+For any auxiliary system satisfying Lemma~\ref{Q} it follows that
+\[
+ (1-n)(-Y)\ge .13559-kE\ge C_y:=.13559-9ky/4>0 .
+\]
+In particular, with \(v_0=.155143\),
+\begin{equation}\label{allow}
+ n\le N_y=1-C_y/v_0<1,\qquad
+ \frac{C_y}{1-n}\le-Y\le v_0,\qquad
+ E\ge\frac{(.13559-v_0(1-n))_+}{k}.
+\end{equation}
+This includes the empty auxiliary system.
+
+\subsection{Moving auxiliary directions}\label{rotate}
+In a simultaneous test choose \(R_*\) to be the largest radius of
+the rows under consideration. Use every exterior site of norm
+\(d\le2R_*\), where \(2R_*\le2.66\).
+Write \(d'=\max(d,2.4)\). For \(m=2+y\) we can give this site
+squared mark
+\begin{equation}\label{priceeq}
+ n_{d'}=\left(\frac{b_0-\kappa(m,d')}{\gamma}\right)^2
+\end{equation}
+by separation. Indeed \(b_1<\kappa(m,2.4)\le\kappa(m,2R_*)<b_0\)
+in these tests. For some intervals with \(y\le.050\) we can use
+\(m=2+.55y\) in the same formula, by changing only the auxiliary
+directions.
+
+To prove this, put
+\[
+ s=d'/4,\quad r'=\kappa(2+y,d'),\quad b=\kappa(2+.55y,d').
+\]
+Every inner projection on the physical direction is at most \(r'\).
+Any two sum to at most \(r'+s\) since their displacements share
+the bound \(y\) and \(\kappa\) is increasing and convex.
+We claim
+\begin{equation}\label{asin}
+             2\arcsin b\ge\arcsin r'+\arcsin s .
+\end{equation}
+In fact \(r'<.68,\ r'-s\le g_0=.05/4.8\), and \eqref{secant} gives
+\[
+ \frac{b-s}{r'-s}\ge
+ \rho=.55\,\frac{1-(2.66^2-4)/4}{1-(2.66^2-4)/4.1}.
+\]
+Use the lower numerator factor at zero displacement and the upper
+denominator factor at \(.05\), then monotonicity of their quotient
+in \(d'\). The squared ratio of the extreme arcsine derivatives
+is at most \(1+2(.68)g_0/(1-.68^2)<4\rho^2\).
+In particular \(\rho>1/2\). The mean value bounds now give
+\eqref{asin}.
+
+If the largest projection \(X\) exceeds \(b\), turn the direction
+away from its maximizer by \(\arcsin X-\arcsin b\). For any other
+projection \(Z\), first replace it by \(r'+s-X\in[s,r']\).
+Convexity of arcsine there gives
+\[
+ \arcsin X+\arcsin Z\le \arcsin r'+\arcsin s .
+\]
+This also treats \(Z<0\). Arcsine of a projection is \(\pi/2\)
+minus spherical distance, so it increases by at most the turning
+angle. All projections now satisfy the cap \(b\). The chord
+displacement is at most \(g_0/\sqrt{1-.68^2}\). By separation the
+mutual cosines after all turns are bounded by
+\[
+       1-2/2.66^2+2g_0/\sqrt{1-.68^2}<3/4.
+\]
+
+For either choice of \(m\) the checker verifies \(54n_{2R_*}>1\).
+If the total squared mark reached one, at most 54 sites would
+suffice to reach one. Scaling their marks down to squared sum one
+weakens the mixed restrictions and contradicts \eqref{allow}.
+Consequently there are fewer than 54 sites in this test and
+\eqref{allow} applies to the whole sum \(n\). When we start without
+a lower bound on \(p\), the check also gives \(N_y<n_{2.4}\).
+There are then no sites at or below the clamping threshold.
+
+\subsection{From price to volume}
+For a radius \(R\le R_*\) the cap cost at price \(z\) is zero up to
+\(n_{2R}\). Above this value it is
+\[
+ H(z)=C_R(d/2),\qquad
+ b=b_0-\gamma\sqrt z,\quad d=mb+\sqrt{m^2b^2-m^2+4}.
+\]
+The formula inverts \eqref{priceeq} on the relevant interval.
+This cost is increasing and convex. In fact its derivative in \(z\)
+is a positive constant times
+\[
+ \frac{(4U-d^2)^{3/2}}{(b_0-K(d))K'(d)},\qquad K(d)=\kappa(m,d).
+\]
+The logarithmic derivative in \(d\) is nonpositive, by \(K''\ge0\),
+\(b_0-K(d)\ge(2R-d)K'(d)\) and \(2R+d\le3d\). The derivative in
+\(z\) vanishes at onset. With distance floor \(p_0\) put
+\(u=n_{p_0}\), taking \(p_0=2.4\) in the clamped test. As in
+\eqref{bill} an upper bound on all exterior costs is
+\[
+ J_R(n)=j C_R(p_0/2)+H(n-ju),\qquad j=\lfloor n/u\rfloor.
+\]
+The price sum is common to all the radii used together, including
+the prices of sites beyond onset for a smaller ball.
+
+On \(x\le S\le y\) and \(l\le n\le h\le N_y\),
+Lemma~\ref{distrow}, \eqref{qrow} and \eqref{allow} give
+\begin{equation}\label{sweep}
+\begin{split}
+ V-8\ge{}&\min(A(x),A(y))-.000359\alpha-J_R(n)
+        +\frac{\lambda}{k}(.13559-v_0(1-n))_+\\
+ &+\alpha(n-t)
+ \begin{cases}v_0& n\le t,\\
+               C_y/(1-l)& n\ge t .
+ \end{cases}
+\end{split}
+\end{equation}
+Indeed \(P-tY=P-nY+(n-t)Y\). The coefficient of \(-Y\)
+is negative below the fitted \(t\), so that side uses its upper
+bound. The other side uses a lower bound fixed at \(l\).
+On splitting at multiples of \(u\), at \(t\) and at
+\(1-.13559/v_0\), the right side is concave on each piece.
+
+\subsection{An overlap on the physical pole}\label{twolens}
+For \(.043\le S\le.050,\ 2.45\le p\le2.455,\ R=1.30\)
+we may add \(.00019\) to \eqref{sweep}. This is volume in the
+25th cap already removed by the first 24. Use \(y=.050,k=.953\).
+Every unit vector has inner projection at least \(t=.604\) on
+some \(w_i\), since \(b_0-\gamma\sqrt{N_y}>.604\).
+Otherwise this one vector with mark \((b_0-t)/\gamma\) would
+contradict \eqref{allow}.
+
+At the actual pole let \(X\) be the largest projection,
+\(X\le r'=\kappa(2+y,2.455)<.621\). Move away from its maximizer
+through slightly more than \(\arccos t-\arccos X\).
+At the new point a different site supplies a projection at least
+\(t\). Taking a limit with this index fixed and using the spherical
+triangle inequality gives a second original projection at least
+\(\cos(2\arccos t-\arccos X)\). Thus the sum is at least
+\[
+ J_*=2t\big(r't+\sqrt{(1-(r')^2)(1-t^2)}\big)
+\]
+by the cosine addition formula. Each exceeds \(.56\).
+
+For a lower bound on the two lenses raise the pole height to
+\(b=2.455/2\) and put \(H=1+y/2\),
+\[
+ a_\pm(v)=\big(vb\pm\sqrt{(U-v^2)(U-b^2)}\big)/U .
+\]
+These are the roots at onset in \eqref{lensder}. On \([1,H]\)
+the upper root increases since \(H<b\), and the lower root is
+increasing and convex. Hence the sum of the two lower roots is at
+most \(a_-(1)+a_-(H)\). In the derivative formula the factor
+\((a_+(v)-z)^2/(1-z^2)^{5/2}\) decreases from the lower root
+through \(r'\) when the interval is active, since \(a_+(v)\le1\)
+and \(z<2/3\). Integrate the remaining squared positive part and
+use \(a^3+b'^3\ge(a+b')^3/4\) for nonnegative \(a,b'\).
+The two lenses together have volume at least
+\[
+ \frac{\pi U^2(a_+(1)-r')^2}{48(1-(r')^2)^{5/2}}
+       (J_*-a_-(1)-a_-(H))_+^3 .
+\]
+For their common triple use the actual heights. In \eqref{normbound}
+below retain the pole height term and set
+\(D=U-3/2-(2.45^2-4)/16\). A positive triple requires inner
+cosine greater than \(.5-2D>.36\). On
+\([.56,.621]^2\times[.36,c_0]\) the Gram determinant exceeds
+\(.33\) by separate concavity and the eight corner tests. Thus
+\eqref{fiberbound} bounds the triple by
+\(32D^{7/2}/(105\cdot2.45\sqrt{.33})\).
+The difference exceeds \(.00019772\) by \id{scalar/distant.py}.
+We take the smaller credit once, irrespective of all later sites.
+
+\subsection{The strips for the price calculation}
+Here are all calls to \eqref{sweep}. In the first nine lines use
+the clamped test. From \(.043\) require \(p\ge2.45\).
+The column headed \(m-2\) specifies the multiplier of the current
+upper endpoint \(y\) of \(S\).
+\[
+\begin{array}{cccl}
+ S&k&m-2&\text{available rows}\\ \midrule
+ {}[.018,.021]&1&y&\id{l17, rt08, rtlow, row32}\\
+ {}[.021,.022]&1&y&\id{l17, rt08, row20, row32}\\
+ {}[.022,.023]&1&y&\id{rinner, rt08, row20, row32}\\
+ {}[.023,.026]&1&y&\id{rinner, row20, row32}\\
+ {}[.026,.031]&1&y&\id{rinner, rowmid, rowhigh}\\
+ {}[.031,.036]&.885&.55y&\id{tight16, bm, rowhigh}\\
+ {}[.036,.039]&.899&.55y&\id{tight16, bm, bh}\\
+ {}[.039,.041]&.909&.55y&\id{tight16, bh}\\
+ {}[.041,.043]&.918&.55y&\id{tight16, bh}\\
+ {}[.043,.049]&.948&.55y&\id{tight16, bx2}\\
+ {}[.049,.050]&.953&.55y&\id{tight16}\\
+ {}[.050,.059]&1&y&\id{tight16}
+\end{array}
+\]
+Use steps of \(.0005\) in \(S\) through \(.049\), then \(.001\)
+and \(.0045\), respectively. For the two lines from \(.043\)
+through \(.050\) use \(p_0=2.45\) with the credit of
+\proofref{twolens} through \(2.455\), then \(p_0=2.455\) with no
+credit. On the last line use \(p_0=2.45\) without credit.
+The program checks \(y\le a\) for each row, splits the price
+interval at slot changes and bisects further until a single row
+proves the bound on each subinterval, testing the breaks of
+\eqref{sweep}. The minimum bounds exceed \(.00004976\) through
+\(.031\), \(.00013494\) from \(.031\) through \(.043\), and
+\(.00003268\) thereafter on the stated distance ranges.
+
+\subsection{The side with a closer pole}
+For \(.043\le S\le.059,\ p\le2.45\) we first exclude \(p\le p_0\)
+using the following table.
+\[
+\begin{array}{ccc@{\qquad}ccc}
+ S& k&p_0&S& k&p_0\\ \midrule
+ {}[.043,.049]&.948&2.41188&[.053,.055]&.979&2.382\\
+ {}[.049,.050]&.953&2.407&[.055,.057]&.989&2.373\\
+ {}[.050,.051]&.959&2.402&[.057,.059]&1&2.363\\
+ {}[.051,.053]&.969&2.392&&&
+\end{array}
+\]
+Here \(y\) is the upper endpoint and we use just one auxiliary
+direction. In the proof of \eqref{asin} use \(d'=p_0\) even when
+\(p_0<2.4\), and check directly
+\[
+ b-s\ge (r'-s)/2,\qquad
+ 4(b-s)^2(1-(r')^2)>(r'-s)^2(1-s^2).
+\]
+Indeed \(0<s<b<r'<1\), so the first test gives
+\(r'-b\le(r'-s)/2\). The second then gives
+\[
+ \arcsin b-\arcsin s\ \ge\ \frac{b-s}{\sqrt{1-s^2}}
+ >\frac{r'-b}{\sqrt{1-(r')^2}}\ \ge\ \arcsin r'-\arcsin b .
+\]
+This proves \eqref{asin} on each of the seven lines. If \(p\le p_0\)
+we can thus use mark \(\min(1,(b_0-b)/\gamma)\), whose square
+exceeds \(N_y\) on each line. This contradicts \eqref{allow}.
+There is no simultaneous rotation assumption for \(y>.050\).
+
+On the remaining \([p_0,2.45]\) in each line use Lemma~\ref{polerow}
+with the seven rows
+\[
+ \id{uhigh, s410, t450, n393, br418, s450, m370}.
+\]
+Split the \(p\) interval at every interior ceiling \id{hi} and the
+\(S\) interval at every interior scale \id{delta} in this list.
+On each of the resulting 41 closed rectangles take the largest
+lower bound among the rows whose ceilings and scales cover the
+upper endpoints. Use \proofref{slots} with \(q_0=2\) and tangent
+at zero. The least lower bound exceeds \(.00017971\).
+The tests are in \id{scalar/price.py}, \id{scalar/distant.py}
+and \id{scalar/poles.py}.
+This finishes Proposition~\ref{transition}.
+
+\section{Exactly 24 sites below the shell}\label{shell}
+Return to \(V\le8\). The case \(S=0\) is settled, and
+Propositions~\ref{near} and \ref{transition} exclude
+\(0<S\le.059\). We include the endpoint \(.059\) again in the
+remaining estimates. Suppose \(S\ge.059\) and \(p\ge\sqrt6\).
+First let \(.059\le S\le.123\), and put \(l=2.4494897<\sqrt6\).
+Use Lemma~\ref{polerow} and \proofref{slots} with the tangent at
+zero and the lower \(p\) endpoint in each line, with \(q_0=2\).
+\[
+\begin{array}{ccccc}
+ \text{row}&R&S&p&\text{surplus}\\ \midrule
+ \id{q66}&1.290&[.059,.066]&[l,2.478]&.00055280\\
+ \id{p90}&1.280&[.066,.090]&[l,2.480]&.00114185\\
+ \id{q73}&1.290&[.059,.073]&[2.478,2.500]&.00184448\\
+ \id{j90}&1.281&[.059,.090]&[2.500,\infty]&.00035199\\
+ \id{j90}&1.281&[.073,.090]&[2.480,\infty]&.00335607\\
+ \id{i103}&1.274&[.090,.103]&[l,\infty]&.00276881\\
+ \id{i123}&1.276&[.103,.123]&[l,\infty]&.00122045
+\end{array}
+\]
+All upper \(S\) endpoints are the respective scales \(a\). The
+first three lines use a pole at the upper \(p\) endpoint. The last
+four require only the ordinary triples. Thus the unbounded ranges
+really include the absence of a 25th site.
+
+For \(S\ge.123\), count the first 24 distances through \(2.23\).
+If the count is at most 21, take \(R=\sqrt6/2\) and subtract
+21 caps at height one and three at \(2.23/2\). The surplus exceeds
+\(.11184\) even at the slightly smaller radius used in the check,
+\(\lfloor10^{24}\sqrt6\rfloor/(2\cdot10^{24})\).
+Otherwise take \(R=1.26\) and choose \(c\) to be an upper bound on
+\(C_R(\sqrt6/2)/W(\sqrt6)\) as in \id{scalar/screens.py}. The
+checker uses the cap upper and weight lower bounds at the lower
+bracket of \(\sqrt6\), giving \(c<.016099955\) and \(F_c\le0\)
+beyond that bracket. Applying the \id{prefix} bound to \(L_0\)
+and using \(1-W(2+t)\le3t/g\) in \eqref{signed} gives
+\begin{equation}\label{pre}
+ B_N(R)+\frac{N(N-1)}{20}\ell+(N-24)c+
+     (\eta-3c/g)S_N-(24-N)\max(0,F_c(2.23))
+\end{equation}
+as a lower bound on surplus. Here the omitted inner sites, if any,
+are beyond \(2.23\), and the other sites have already been covered
+by the weight price. The coefficient of \(S_N\) is positive.
+\[
+\begin{array}{lccccc}
+ \text{condition}&\text{row}&N&\Delta& S_N\text{ floor}&\text{surplus}\\ \midrule
+ \text{count }22&\id{w22}&22&.23&0&.04673425\\
+ \text{count }23&\id{w23}&23&.23&0&.00202620\\
+ \text{count }24,\ d_{24}>2.16&\id{w24p}&24&.23&.16&.00146165\\
+ d_{24}\le2.16&\id{u24p}&24&.16&.123&.00018711
+\end{array}
+\]
+There is no further restriction on the three largest displacements.
+This disposes of \(p\ge\sqrt6\).
+
+\section{Two single-pole exclusions}\label{middle}
+We are left with \(2.31<p<\sqrt6,\ q>2.406\).
+Let \(.059\le S\le.1105\). Then
+\(d_{24}\le2+S\le2.1105<2.11525\), so Lemma~\ref{windows}
+applies to the first 25 sites whenever \(p\) is at most the
+corresponding ceiling. It remains to cover the closed rectangles
+\[
+ \begin{array}{cc}
+ p&S\\ \midrule
+ {}[2.31,2.332]&[.084640,.1105]\\
+ {}[2.332,2.35194]&[.073628,.1105]\\
+ {}[2.35194,2.45]&[.059,.1105]
+ \end{array}
+\]
+where we have enlarged the boundaries. Table~\ref{cuts} gives a
+cover by 36 rectangles with 18 rows. In each use
+Lemma~\ref{polerow} with \proofref{slots}, \(q_0=2.406\) and the
+upper tangent to \eqref{budget} at the midpoint of the displayed
+\(S\) interval. Every upper \(S\) endpoint is at most \(a\), and
+every upper \(p\) endpoint is at most \(h\).
+
+The rational tests in \id{scalar/poles.py} give a surplus above
+\(.00001282\) on every line. For example \id{m370} has
+\(a=.083,\ h=2.37,\ R=1.285\). On
+\([2.35194,2.37]\times[.059,.065]\) the least computed bound
+occurs at the lower endpoints. The corner itself is already
+excluded by Lemma~\ref{windows}. The bound covers nearby points as
+well. There are seven interior slot changes over the table.
+For \id{v436} on \([2.418,2.436]\times[.064,.073]\), the critical
+\(S\) lies between \(.06738770\) and \(.06738772\), and using only
+the endpoints would overstate the lower bound by more than \(.00032\).
+
+\begin{table}[htbp]
+\centering\small
+\caption{The middle range. Each line of each half is one closed
+rectangle in \((p,S)\).}\label{cuts}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc@{\qquad}lcc@{}}
+\toprule
+Row&\(p\)&\(S\)&Row&\(p\)&\(S\)\\ \midrule
+\id{r325}&\([2.31,2.325]\)&\([.08464,.1105]\)&\id{b409}&\([2.396,2.409]\)&\([.073628,.081]\)\\
+\id{b342}&\([2.325,2.342]\)&\([.093,.1105]\)&\id{v414}&\([2.396,2.414]\)&\([.081,.091]\)\\
+\id{a35}&\([2.325,2.35]\)&\([.08464,.093]\)&\id{br418}&\([2.4,2.418]\)&\([.059,.064]\)\\
+\id{a35}&\([2.332,2.35]\)&\([.083,.08464]\)&\id{x425}&\([2.4,2.425]\)&\([.093,.1]\)\\
+\id{m370}&\([2.332,2.37]\)&\([.073628,.083]\)&\id{tfar}&\([2.4,2.45]\)&\([.1,.1105]\)\\
+\id{a35}&\([2.342,2.35]\)&\([.093,.1]\)&\id{br418}&\([2.409,2.418]\)&\([.065,.073]\)\\
+\id{c375}&\([2.342,2.375]\)&\([.1,.1105]\)&\id{br418}&\([2.409,2.418]\)&\([.074,.079]\)\\
+\id{x375}&\([2.35,2.375]\)&\([.083,.1]\)&\id{v436}&\([2.409,2.436]\)&\([.073,.074]\)\\
+\id{m370}&\([2.35194,2.37]\)&\([.059,.065]\)&\id{n450}&\([2.409,2.45]\)&\([.079,.081]\)\\
+\id{n393}&\([2.35194,2.393]\)&\([.065,.073628]\)&\id{x425}&\([2.414,2.425]\)&\([.081,.091]\)\\
+\id{n393}&\([2.37,2.393]\)&\([.059,.065]\)&\id{tfar}&\([2.414,2.45]\)&\([.091,.093]\)\\
+\id{v396}&\([2.37,2.396]\)&\([.073628,.083]\)&\id{v436}&\([2.418,2.436]\)&\([.064,.073]\)\\
+\id{v396}&\([2.375,2.396]\)&\([.083,.091]\)&\id{s450}&\([2.418,2.45]\)&\([.059,.064]\)\\
+\id{a40}&\([2.375,2.4]\)&\([.093,.1105]\)&\id{n450}&\([2.418,2.45]\)&\([.074,.079]\)\\
+\id{v414}&\([2.375,2.414]\)&\([.091,.093]\)&\id{tfar}&\([2.425,2.45]\)&\([.081,.091]\)\\
+\id{a40}&\([2.393,2.4]\)&\([.059,.064]\)&\id{tfar}&\([2.425,2.45]\)&\([.093,.1]\)\\
+\id{b409}&\([2.393,2.409]\)&\([.065,.073628]\)&\id{s45}&\([2.436,2.45]\)&\([.064,.073]\)\\
+\id{br418}&\([2.393,2.418]\)&\([.064,.065]\)&\id{n450}&\([2.436,2.45]\)&\([.073,.074]\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To check the union, \id{scalar/rectangles.py} takes all endpoints
+on each axis and one representative of each intervening open interval.
+Membership in each rectangle is constant on the resulting products.
+Including the two closed exclusions gives 891 products over
+\([2.31,2.45]\times[.059,.1105]\). All are covered.
+
+\section{The remaining large displacements}\label{finish}
+Finally suppose \(S\ge.1105,\ 2.31\le p\le2.45,\ q\ge2.406\)
+and \(d_{24}\le2.33\). Use the last ten \id{wide} rows in
+Lemma~\ref{boxrow}. All use \(N=24,\ R=1.275,\ c=.06952\).
+Read one row per adjacent pair of endpoints, taking the right
+endpoint as the pole ceiling \(h\).
+\[
+\begin{array}{ccc}
+ d_{24}&p\text{ endpoints}&\text{rows in order}\\ \midrule
+ {}[2,2.16]&2.31,2.33,2.35,2.38,2.41,2.45&
+      \id{x33a,x35b,x38a,x41a,x45a}\\
+ {}[2.16,2.33]&2.31,2.3235,2.34,2.3615,2.40,2.45&
+      \id{t32a,t34a,t36a,t40b,t45a}
+\end{array}
+\]
+In the first line \(\Delta=.16,\ \eta=.16,\ \lambda=0\), so
+the last term in \eqref{boxres} is at least \(.16(.1105)\).
+In the second line \(\Delta=.33,\ \eta=.167,\ \lambda=1.6\).
+Every credit is nonnegative, so keep just the one at site 24
+and use concavity on \([.16,.33]\).
+All \(F_c\) beyond \(2.406\) are nonpositive. For each interval
+\([l,h]\) the lower bound in \eqref{signed} is therefore at least
+\[
+ B_{24}(R)+27.6\ell+
+ \eta\min\{z(1-\lambda z),\Delta(1-\lambda\Delta)\}
+ -\max\{F_c(l),F_c(h)\},
+\]
+with \(z=.1105,.16\) in the two lines, respectively.
+The results exceed \(.00037017\) and \(.00026146\).
+In particular in \id{x45a} the maximum signed charge is less than
+\(-.00037153428\). The pole is present in a bounded interval, so
+Lemma~\ref{convexweight} allows this negative value. Replacing it by
+zero here would leave a negative bound.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+Assuming the certificate lemmas, Proposition~\ref{remaining} reduces
+\(V\le8\) to the case with a finite \(S\). Proposition~\ref{transition}
+and \S\S\ref{shell}--\ref{finish} exclude \(S\ge.018\).
+Proposition~\ref{near} now forces \(S=0\) and a cell congruent
+to \eqref{regular}. Conversely every cell congruent to that regular
+24-cell of inradius one has volume \(8\).
+\end{proof}
+
+\section{Positive forms and their averages}\label{forms}
+We prove Lemmas~\ref{boxrow}--\ref{distrow}. We first give the
+pointwise tests and show how their averages imply the lemmas.
+In \S\S\ref{capgeom}--\ref{simplexgeom} we give the substitutions
+for the volumes. In \proofref{verify} we describe how the programs
+prove the resulting signs over the entire domains.
+
+\subsection{Normalizations}
+For an ordinary triple \(T\) of \(N\) sites, a single-site function
+\(L\), and an edge function \(A\), write
+\begin{equation}\label{target}
+ D_0(T)=\frac{10}3\left\{\frac{2}{N-1}\sum_{i\in T}L(\delta_i)
+   +\sum_{\{i,j\}\subset T}(\cP_{ij}+A(x_{ij}))-(N-2)\cT_T\right\}.
+\end{equation}
+A bar on a triple function denotes the mean over unordered triples
+of its type. Multiplication of \(\overline D_0\) by \(N(N-1)/20\)
+gives \(I_N(L)+\sum A(x_{ij})\), since a given vertex and edge
+occur with frequencies \(3/N\) and \(6/(N(N-1))\), respectively.
+
+With \(N=24\), call an extra site the pole \(*\). Temporarily
+move it out to its row ceiling \(h\) with direction unchanged.
+Separation from the selected inner sites is preserved by
+\eqref{kappa}. No comparison with later sites is used for this
+move. With displacement scale \(a\), write \(u_i=\delta_i/a\)
+for the marks in this section and give the pole mark zero. Then
+\begin{equation}\label{polecap}
+ x_{i*}\le h/4+e u_i,\qquad
+ e=\id{e}\ge\frac{a}{2h}\left(1+\frac{4-h^2}{4+2a}\right)
+\end{equation}
+by \eqref{secant}. For a mixed triple \(j,k,*\) in a \id{pole}
+row use
+\begin{equation}\label{mixed}
+ D_1(j,k,*)=10\left\{\frac{\cP_{j*}+\cP_{k*}}{23}
+                         -\cT_{jk*}\right\}
+\end{equation}
+at this moved position. In a \id{wide} row with pole use \(D_1=0\).
+The two means are over 2024 and 276 triples separately.
+Since \(27.6(10/3)=92\) and \(27.6\cdot10=276\), each pole lens
+in \eqref{mixed} is recovered once from its 23 occurrences, and
+each mixed triple once. The pole cap at \(h/2\) is combined with
+a loss at most \(C_R(p/2)-C_R(h/2)\) on restoring the original
+position. This explains the start at index 25 in \eqref{poleres}.
+When \(D_1=0\) the pole serves only to constrain angles.
+
+\subsection{Kernels}
+At pivot \(i\) with legs to \(j,k\), put \(X=x_{ij},Y'=x_{ik},Z=x_{jk}\).
+Let \(H_0=1,\ H_1=Z-XY'\), and set
+\[
+ (n+1)H_{n+1}=(2n+1)(Z-XY')H_n
+                   -n(1-X^2)(1-(Y')^2)H_{n-1}.
+\]
+This is the Legendre polynomial of degree \(n\) at the cosine
+between the normalized perpendicular projections, times the product
+of the projection lengths to power \(n\). It is a positive
+semidefinite kernel by the spherical harmonic addition formula in
+three dimensions. The polynomial recurrence covers zero projections.
+Take
+\[
+ K_i(j,k)=\sum_n H_n\,v_{ij,n}\tr F_n v_{ik,n},
+\]
+using \(A_n\) in place of \(F_n\) at a pole pivot. The integer
+matrices in \id{F}, \id{A} are divided by \(J\), starting at
+\(n=0\). Positive semidefiniteness of each matrix gives positivity
+of this kernel by the Schur product theorem. For \(j=k\) use
+\(H_n=(1-X^2)^n\). In the ordinary test put
+\[
+ \Phi_0=\sum_{i\in T}
+ \left\{\frac{N-2}3K_i(j,k)+
+         \frac{K_i(j,j)+K_i(k,k)}6\right\}.
+\]
+Here \(j,k\) are the other two vertices. The sum over triples is
+\((N-2)/6\) times the sum over pivots and ordered pairs of legs,
+including repetitions. For mixed triples put
+\[
+ \Phi_1=\sum_{i\in T} K_i(j,k)
+       +\frac1{46}\sum_{i\to j\ \mathrm{mixed}}K_i(j,j).
+\]
+The second sum includes both directions of the two mixed edges.
+The two means together now restore the ordered sum on 25 sites
+divided by 552. Each off-diagonal term accounting for both orders
+has coefficient \(22/(3\cdot2024)=1/276\) or \(1/276\) directly.
+A directed diagonal has coefficient \(22/(6\cdot2024)\) or
+\(23/(46\cdot276)\), both \(1/552\).
+
+In rows with \id{Q}, the matrices \(Q_n\) start at \(n=1\) and
+are divided by \(J\). Use labels \(b_i=(1,u_i,0)\tr,\ b_*=(0,0,1)\tr\)
+or \(b_i=(1,u_i)\tr\) for a two-column matrix. For each \(n\) let
+\(G_{ij}=Z_n(x_{ij})b_i\tr Q_n b_j,\ D_i=b_i\tr Q_n b_i\).
+Sum the following over all \(n\),
+\[
+ \Psi_0=\frac13\sum_{\{i,j\}\subset T}
+      (G_{ij}+(D_i+D_j)/46),\qquad
+ \Psi_1=\sum_{\{j,*\}\subset T}\left(G_{j*}/23+D_*/552\right).
+\]
+In the ordinary-only case the mean is the full ordered sum on 24
+sites divided by 552. With a pole the two means give
+\((\sum_{i,j}G_{ij}+D_*)/552\) per degree, since the pole diagonal
+is included twice. The extra diagonal is nonnegative, and positivity
+of the ordered sum follows from the addition formula on \(S^3\).
+
+All leg blocks are lists of
+\[
+             C_r^b(x)=T_r\big((2x+1-b)/(1+b)\big)
+\]
+times a specified mark factor. At degree \(n\) a block of maximum
+degree \(d\) uses \(0\le r\le d-n\), with exceptions for \(r=0\)
+specified below. Negative upper limits give empty lists.
+
+\subsection{Rows with independent intervals}
+In the single-type \id{wide} and \id{prefix} rows the three
+degrees are \id{degree}, the factors \(1,10\delta_j,10\delta_i\)
+on leg \(ij\), and \(b=\id{basis\_cap}\).
+There are no omissions. Take \(A=0\) in \eqref{target}. In
+\id{wide} take \(L(t)=\id{v0}\,t-\id{v1}\,t^2\).
+In \id{prefix} use
+\[
+ L(t)=.943368(t-.75t^2/.5876)-\eta t.
+\]
+The pointwise test is \(\ell+\Phi_0\le D_0\).
+By \proofref{widegeom} the actual \(L_c(t)\) exceeds or equals
+\(L(t)+\eta t(1-\lambda t)\). Averaging proves \eqref{boxres}
+for these rows.
+
+\subsection{The two types of triple}\label{transfers}
+Use the following convention for all \id{pole} rows and for
+\id{wide} rows with a pole. The latter use \(a=\Delta\).
+Read the six entries of \id{degrees} as blocks numbered 0 to 5.
+For \(n=0\) omit \(r=0\) in blocks 1, 3 and 5. Take \(b=\id{s}\)
+on ordinary edges and \(b=\id{sp}\) on mixed edges. At an ordinary
+pivot use blocks 0 through 3, with factors \((1,u_j,u_i,0)\)
+to an ordinary neighbour and \((0,0,0,1)\) to the pole. At a pole
+pivot use blocks 4 and 5 with factors \((1,u_j)\).
+
+For both families let \(\ell_0,\ell_1\) be the first and second
+entries of \id{free}, respectively, divided by \(J\). Read the
+remaining entries divided by \(J\) in eight lists for
+\(P_0,\ldots,P_7\) of degrees \id{marginals}, in the
+basis \(C_r^b\). Use the ordinary coordinate for the first six
+and the mixed coordinate for the last two. Start at \(r=1\)
+in the first two lists and at \(r=0\) otherwise.
+For \(b'=u_j+u_k,\ x=x_{jk}\), write
+\[
+ \begin{split}
+ M_{jk}&=P_0(x)+b'P_1(x)+(u_j^2+u_k^2)P_2(x)+u_ju_kP_3(x),\\
+ V_{jk}&=P_4(x)+b'P_5(x),\qquad
+ W_j'=P_6(x_{j*})+u_jP_7(x_{j*}).
+ \end{split}
+\]
+The pointwise tests for types \(f=0,1\) are
+\begin{equation}\label{tworows}
+ \ell_f+\Phi_f+\Psi_f+M_f'\le D_f ,
+\end{equation}
+where
+\[
+ \begin{split}
+ M_0'&=\av_{i\in T}
+  \left[-M_{jk}+\left(u_i-\frac{1-u_j-u_k}{22}\right)V_{jk}\right],\\
+ M_1'&=M_{jk}+\left(u_k-\frac{1-u_j}{23}\right)W_j'
+              +\left(u_j-\frac{1-u_k}{23}\right)W_k'.
+ \end{split}
+\]
+The transfers \(M_{jk}\) cancel on taking the two means.
+For \id{wide} the last four lists are empty. With the same \(L\)
+and \(A=0\) as in the single-type \id{wide} test, and \(D_1=0\),
+this proves the remaining assertion of Lemma~\ref{boxrow}.
+In particular it uses no constraint on the sum of the marks.
+
+In \id{pole} take \(L=L_0,\ A(x)=-\id{lam}\,(x-.5)_+\)
+in \eqref{target}. The nonnegative term \(\id{lam}\,E\) recovered
+in the volume bound may be dropped. For \id{j90}, \id{i103},
+\id{i123}, \(\ell_1,M_{jk},W'_j\) vanish identically. Use just
+the ordinary inequality and the inner restrictions of the matrices.
+For the other rows use \eqref{mixed}.
+Given an ordinary edge, the average mark of the third vertex in
+an ordinary triple is \((s-u_j-u_k)/22\). Given a pole edge,
+the other mark averages \((s-u_j)/23\). Thus
+\[
+ \overline D_0+\overline D_1\ge
+ \ell_0+\ell_1+(s-1)\left(\overline V/22+2\overline W'/23\right),
+\]
+where the last means are over the 276 ordinary edges and 24 pole
+edges, respectively, and absent terms are zero.
+
+Since \(s\le1\), we need an upper bound for the parenthesis.
+For \(i=0,1\) find \(d_i',f_i'\) such that
+\[
+ \begin{array}{ll}
+ P_4+iP_5+\sum_{r\ge1}c_r(Z_r+1/23)\le d_i'
+                      &\text{on }[-1,.5+a/4],\\
+ P_6+iP_7\le f_i'&\text{on }[-1,h/4+e].
+ \end{array}
+\]
+Use the first list in the matching \id{.sph} file divided by
+\(10^{10}\) for the nonnegative \(c_r\), the same at both
+endpoints. Take \(f_i'=0\) for an absent pole.
+Interpolate in \(u_j+u_k\) and \(u_j\) respectively, both in
+\([0,1]\). Their means are \(s/12,s/24\), and the added zonal
+sum has nonnegative mean. This gives the required bound
+\begin{equation}\label{supports}
+ v+zs=\frac{d_0'+(d_1'-d_0')s/12}{22}
+        +\frac{2(f_0'+(f_1'-f_0')s/24)}{23}.
+\end{equation}
+For \(z>0\) replace the convex quadratic \((s-1)(v+zs)\) by its
+lower tangent at one. Together with \eqref{basic} applied at the
+moved position and the restoration of the pole this gives
+Lemma~\ref{polerow}.
+
+\subsection{Rows with the two edge polynomials}
+The \id{distant} files have \(N=24\) and just ordinary triples,
+with \(u_i=\delta_i/a\). Use the three blocks from \id{degree}
+with factors \(1,u_j,u_i\), \(b=\id{basis\_cap}=.52\), omitting
+\(r=0\) in the second block at \(n=0\).
+In \eqref{target} use \(L=L_0\) and
+\[
+ A(x)=\alpha(R_e(x)-tV_e(x))-\lambda(x-.5)_+.
+\]
+The test on a triple of mark sum \(w\) is
+\begin{equation}\label{dtest}
+\begin{split}
+ \frac{L+V'w}J+\Phi_0+\Psi_0
+ &+\av_{i\in T}\left(u_i-\frac{1-u_j-u_k}{22}\right)
+           \frac{m_0+m_1(u_j+u_k)}J\\
+ &\le D_0(T)+\frac{10}3\sigma\alpha(e_3-\cW(T)).
+\end{split}
+\end{equation}
+Here the average applies to the whole product, and \(L\) in the
+numerator is the integer in Lemma~\ref{distrow}. The mean of \(w\)
+is \(s/8\). The last term on the left has mean
+\((s-1)(m_0+m_1s/12)/(22J)\) as in \proofref{transfers}.
+The coefficient of the sum of pure remainders after averaging and
+multiplying by \(27.6\) is \(27.6(10/3)/2024=1/22\), apart from
+\(\sigma\alpha\). Bonferroni on these 24 cuts gives \eqref{dres}.
+
+\section{Geometry of caps}\label{capgeom}
+We derive bounds for the volumes in the pointwise tests. The
+elementary formulas here also justify the derivatives used in
+\proofref{small}. For these formulas write \(h_i=d_i/2\), including
+a pole at its moved height if one is used.
+
+\subsection{Singles and pairs}
+Differentiation of \(L_0\) at \(t\), \(h=1+t/2<R\), gives
+\(L_0'(t)=(2\pi/3)(U-h^2)^{3/2}\). In the certificate ranges
+\(U<2\). For \(0\le t\le\Delta\) or \(0\le t\le a\), as appropriate,
+\begin{equation}\label{singles}
+ L_0(t)\ge l_0 t\left(1-\frac{3t}{4(U-1)}\right),\qquad
+                  0<l_0\le(2\pi/3)(U-1)^{3/2}.
+\end{equation}
+Apply \((1-z)^{3/2}\ge1-3z/2+3z^2/8\) with
+\(z=(t+t^2/4)/(U-1)<1\) to the derivative. The terms of degree
+at least two in \(t\) have nonnegative sum since \(U-1<1\).
+Integrating proves \eqref{singles} (the parenthesis is positive
+in use).
+
+For two caps of heights \(h,k\) and cosine \(x\) write
+\(\cP(x,h,k)\) for their lens volume. On the ranges used below
+\(h>xk,\ k>xh\), so both planes bind at the nearest point of
+the intersection of their outer halfspaces. We have
+\begin{equation}\label{lensder}
+ \cP_x=\frac{\pi(U-\rho^2)_+^2}{4\sqrt{1-x^2}},\qquad
+ \rho^2=\frac{(h+k)^2}{2(1+x)}+\frac{(h-k)^2}{2(1-x)}.
+\end{equation}
+Indeed in the plane of the normals integrate along a ray, including
+the perpendicular disk area. A threshold \(h\sec\theta\) gives
+\(\pi(U-h^2\sec^2\theta)_+^2/4\) per unit angle. At the ray where
+the two thresholds agree the two angles sum to \(\arccos x\)
+and the common squared radius is \(\rho^2\).
+Differentiating the two angular integrals at this boundary gives
+\eqref{lensder}. For an active ray a primitive with \(v=\tan\theta\)
+is
+\[
+ \frac{\pi}4\left(U^2\arctan v+(h^4-2Uh^2)v+h^4v^3/3\right).
+\]
+The lens vanishes for \(x\le2/U-1\) since \(h,k\ge1\).
+Thereafter \(\rho^2\) decreases as long as both planes bind, giving
+convexity of the lens in \(x\). Limits at antipodal directions
+are taken from the zero region.
+
+\subsection{Triple volumes}
+For three unit normals let \(G\) be their Gram matrix,
+\(x=x_{12},y=x_{13},z=x_{23},\ g_T=\det G\), and let
+\(\mathbf h=(h_1,h_2,h_3)\tr\). A point \(v\) of the triple has
+projections \(\mathbf h+\mathbf t\), \(\mathbf t\ge0\).
+For separated sites the inequality
+\(|v-\sum_i h_i w_i/2|^2\ge0\) expands to
+\begin{equation}\label{normbound}
+ |v|^2\ge\frac32+\frac14\sum_i(h_i^2-1)
+   +\frac12\sum_{i<j} h_i h_j(\kappa(2h_i,2h_j)-x_{ij})
+   +\mathbf h\tr\mathbf t .
+\end{equation}
+In particular, putting \(s_0=\sum_{i<j}|x_{ij}-.5|\), we have
+\(|v|^2\ge3/2+s_0/2+\sum_i t_i\) on our ranges.
+Indeed the first sum before its factor is at least
+\(\sum\delta_i\ge2\sum(x_{ij}-.5)_+\). The second uses
+\(\kappa(2h_i,2h_j)\ge.5\).
+
+For \(g_T>0\), projections \(\mathbf p\) in the three directions
+have volume density
+\[
+ \frac2{\sqrt{g_T}}\big(U-\mathbf p\tr G^{-1}\mathbf p\big)_+^{1/2},
+\]
+by integration along the remaining line. In particular if
+the expression inside the positive part at
+\(\mathbf p=\mathbf h+\mathbf t\) is at most
+\(D-\mathbf h\tr\mathbf t\), then
+\begin{equation}\label{fiberbound}
+ \cT\le \frac{16 D_+^{7/2}}{105\sqrt{g_T}\prod h_i}.
+\end{equation}
+Use \(r=\mathbf h\tr\mathbf t\) with slice factor
+\(r^2/(2\prod h_i)\) and
+\(\int_0^1r^2\sqrt{1-r}\dd r=16/105\).
+In using \eqref{normbound} for this purpose take the minimum-norm
+point with the prescribed projections.
+
+For the derivative in \(x\) at fixed heights put
+\[
+ \begin{aligned}
+ m&=1-x^2,&
+ (\mu_1,\mu_2)&=\frac1m(h_1-xh_2,h_2-xh_1),\\
+ r^2&=U-h_1\mu_1-h_2\mu_2,&
+ l&=\frac{h_3-y\mu_1-z\mu_2}{\sqrt{g_T/m}} .
+ \end{aligned}
+\]
+Then
+\begin{equation}\label{trider}
+          \cT_x=\frac{2}{3\sqrt m}
+                 \int_l^\infty (r^2-v^2)_+^{3/2}\dd v.
+\end{equation}
+In fact with \(D=U-\mathbf p\tr G^{-1}\mathbf p\) differentiation
+gives
+\[
+ \partial_x\left(2D_+^{1/2}/\sqrt{g_T}\right)
+ =\partial_{p_1}\partial_{p_2}
+                  \left(2D_+^{3/2}/(3\sqrt{g_T})\right).
+\]
+This holds also weakly across the boundary, since the first
+derivatives on the right vanish there and the remaining inverse
+square root is locally integrable. Integrating on the three
+half-lines and completing the square in \(p_3\) proves the formula,
+with a continuous right side for positive definite \(G\).
+
+\section{Independent displacement intervals}\label{widegeom}
+We specify the geometric substitutes for Lemma~\ref{boxrow}.
+The \id{prefix} single-site estimate is \eqref{singles} with
+\(l_0=.943368\). For \id{wide} we require
+\begin{equation}\label{gain}
+ L_c(t)\ge v_0t-v_1t^2+\eta t(1-\lambda t)
+                 \quad(0\le t\le\Delta),
+\end{equation}
+using \id{v0}, \id{v1}. Put \(f(t)=L_c(t)/t\), extended by
+\(L_c'(0)\). With \(h=1+t/2\),
+\[
+ L_c'(t)=\frac{2\pi}3(U-h^2)^{3/2}-\frac{3c}g(1-t/g)^2,\qquad
+ L_c'''(t)=\frac{\pi(2h^2-U)}{2\sqrt{U-h^2}}-\frac{6c}{g^3}.
+\]
+Here \(g=\sqrt8-2\). In the four 28-site rows both terms in
+the last difference are between zero and nine.
+Since \(f''(t)=\int_0^1 u^2 L_c'''(ut)\dd u\), we have
+\(|f''|\le3\). On dyadic subintervals of length \(l\),
+\id{count28.py} checks that \(f(t)-v_0+v_1t\) at both ends
+exceeds \(3l^2/8\), the linear interpolation error bound.
+It also checks \(v_0>v_1\Delta>0\).
+
+For the remaining 15 rows \(L_c'''\) is increasing, so \(f''\)
+is increasing. With \(t_0=\id{t0}>0\), the difference of \(f\)
+from its tangent at \(t_0\), divided by \((t-t_0)^2\), is
+\[
+ \int_0^1(1-u)f''(t_0+u(t-t_0))\dd u .
+\]
+It is smallest at zero. In \id{higher.py} the checks are
+\[
+ f(0)\ge A=2f(t_0)-L_c'(t_0),\quad
+ v_0+\eta\le A,\qquad
+ v_1+\eta\lambda\ge(f(t_0)-L_c'(t_0))/t_0 .
+\]
+Thus the tangent yields \eqref{gain} even when \(f''\) changes sign.
+
+\subsection{Lens supports}
+For excesses \(a',b'\in[0,\Delta]\) use
+\(\beta=\id{rate}/1000\). The checker verifies
+\(\beta\le(6+2\Delta)/(4(2+\Delta)^2)\) and
+\(\beta\Delta<1/4\). The product coefficient in \eqref{kappa}
+decreases in both arguments, so
+\[
+ x\le .5+(a'+b')/4-\beta a'b'\le x_*:=.5+\Delta/2-\beta\Delta^2 .
+\]
+Take \(H=\id{H}\) in \id{wide} and \(H=4\) in \id{prefix}.
+In all cases \(H\ge(1+x_*)/(1-x_*)\) and
+\(x_*(1+\Delta/2)<1\). Put
+\[
+ \begin{split}
+ B&=2/U-1+(a'+b')/U+
+          \big((a'+b')^2+H(a'-b')^2\big)/(8U),\\
+ w&=x-B,\qquad J'=A_0+A_1(x-w/4).
+ \end{split}
+\]
+For the \id{wide} rows containing the field \id{R}, use
+\(k=\id{k},\ A_0=\id{a},\ A_1=\id{b},\ \nu=.03375\).
+For all other rows here use
+\((k,A_0,A_1,\nu)=(.659858,1.1115,.5754,0)\).
+For \(x\ge0\) we claim
+\begin{equation}\label{widelens}
+ \cP\ge k\left(w_+^3/(J')^2+\nu w_+^5\right).
+\end{equation}
+If \(w>0\), integrate \eqref{lensder} from \(B\) to \(x\).
+For \(B\le y\le x\), \(U-\rho^2(y)\ge U(y-B)/(1+y)\).
+The resulting lower integral is \(\pi U^2w^3/12\) times the
+expectation of
+\(f(y)=(1+y)^{-5/2}(1-y)^{-1/2}\) with density
+\(3(y-B)^2/w^3\). Its argument has mean \(x-w/4\) and variance
+\(3w^2/80\). For \(0\le y\le.7\),
+\[
+ f''(y)=\frac{12y^2-16y+7}{(1-y^2)^{5/2}(1+y)^2}\ge1.8 .
+\]
+For the strengthened rows this is checked by squaring and testing
+Bernstein coefficients on tenths. Thus the expectation exceeds or
+equals the value at the mean plus \(.9\) times the variance.
+For \(\nu=0\) Jensen alone suffices. The function \(1/\sqrt f\)
+is concave on the interval. Its tangent at \id{anchor} (default
+\(.44\)) is bounded above by \(A_0+A_1 y\) by separate comparisons
+of intercept and slope. Using \(k\le\pi U^2/12\) proves
+\eqref{widelens}. For \(w\le0\) use \(J'>0\).
+Supporting the two positive-part powers at \(t,z\ge0\) gives
+\[
+ \cP\ge k\{3t^2 w-2t^3J'+\nu(5z^4w-4z^5)\}.
+\]
+The table uses \(t=j/2048,\ 0\le j\le512,\ z=1.36t\).
+The zero lower bound is used for any interval reaching negative
+cosines.
+
+\subsection{Triple costs}
+Let \(\tau=U-3/2\). In \id{prefix}, \eqref{normbound} and
+\eqref{fiberbound} give the upper bound
+\[
+ .261\left[.0876-\tfrac12\sum(.5-x_{ij})_+\right]_+^{7/2}.
+\]
+Positive volume forces all cosines into \([.3248,x_*]\).
+Separate concavity of \(g_T\) permits checking the determinant and
+the coefficient at the eight corners. For \id{wide} instead use
+\(s_0=\sum|x_{ij}-.5|\). We may assume \(s_0<2\tau\le.34\).
+On this octahedron
+\[
+              g_T\ge g(s_0)=.5-s_0/2-s_0^2>0 .
+\]
+Indeed its six vertices with one entry \(.5\pm s_0\) and the
+others \(.5\) are positive definite and obey this bound.
+Use convexity of the positive definite cone and concavity of
+\(\log\det\). Thus possible singularities have zero volume.
+For \id{wide} files without \id{R} the bound is
+\(\id{tc}\,[\tau-s_0/2]_+^{7/2}\), with
+\(\id{tc}\ge16/(105\sqrt{g(2\tau)})\) checked directly.
+
+For the remaining rows we improve the integral in \eqref{fiberbound}.
+Let \(G_0\) have all three cosines \(.5\),
+\(r=\sum t_i,\ \mathbf p_0=\mathbf1+\mathbf t\) and
+\(\ell=G_0^{-1}\mathbf p_0=(1-r)\mathbf1/2+2\mathbf t\).
+Restrict first to \(r\le\tau-s_0/2\), by \eqref{normbound}.
+The quadratic inequality with comparison vector \(\ell\) gives
+\[
+ \begin{split}
+ \mathbf p\tr G^{-1}\mathbf p
+ &\ge 2\ell\tr\mathbf p-\ell\tr G\ell\\
+ &=\mathbf p_0\tr G_0^{-1}\mathbf p_0
+       +\sum_i\delta_i\ell_i-2\sum_{i<j}\ell_i\ell_j(x_{ij}-.5).
+ \end{split}
+\]
+By \eqref{kappa} the last two terms have sum at least
+\[
+ \begin{split}
+ &\sum_i\delta_i\ell_i(1-(\ell_j+\ell_k)/2)
+                  +2\sum_{i<j}\ell_i\ell_j(.5-x_{ij})_+\\
+ &\quad\ge(1-r)^2\left(\tfrac14\sum_i\delta_i+
+                             \tfrac12\sum_{i<j}(.5-x_{ij})_+\right)
+ \ge (1-\tau+s_0/2)^2s_0/2 ,
+ \end{split}
+\]
+since \(\ell_j+\ell_k\le1+r\) for the complementary indices.
+Put \(D=\tau-(1-\tau+s_0/2)^2s_0/2\).
+Writing \(\mathbf t=r v\), with \(v\) uniform on the simplex
+\(\sum v_i=1,\ v_i\ge0\), gives
+\(\mathbf p_0\tr G_0^{-1}\mathbf p_0=3/2+r+qr^2\),
+\(q=2\sum v_i^2-.5\). Extending the radial integral,
+\[
+ \cT\le\frac1{\sqrt{g(s_0)}}\,\E_v
+                   \int_0^\infty r^2\sqrt{(D-r-qr^2)_+}\dd r .
+\]
+The coordinate area \(1/2\) of the simplex cancels the factor two
+in the density. Under \(Dz=r+qr^2\) the integral becomes
+\[
+ D^{7/2}\int_0^1 z^2\sqrt{1-z}\,
+    \frac4{\sqrt{1+y}(1+\sqrt{1+y})^2}\dd z,\qquad y=4qDz .
+\]
+The fraction is at most \(1-y+15y^2/16\). With
+\(b=\sqrt{1+y}-1\), multiplying the difference by
+\(16(1+b)(2+b)^2\) gives
+\(b^3(448+728b+464b^2+135b^3+15b^4)\ge0\).
+The simplex formula
+\(\E\prod v_i^{j_i}=2\prod j_i!/(2+\sum j_i)!\) gives
+\(\E q=1/2,\ \E q^2=19/60\).
+The normalized \(z\)-weight has moments \(2/3,16/33\).
+Since \(15(19/60)(16/33)<2.304\), the upper bound used is
+\begin{equation}\label{triplehigher}
+ \cT\le\frac{16D^{7/2}}{105\sqrt{g(s_0)}}
+                    (1-4D/3+2.304D^2).
+\end{equation}
+It decreases in \(s_0\). The logarithmic derivative of the
+numerator including the parenthesis in \(D\) is at least \(3/D\)
+for \(0<D\le.17\), \(D'\le-(1-.17)^2/2\), and
+\((.5+2s_0)/(2g(s_0))<2.8\).
+The table rounds a lower bound on \(s_0\) down in units of
+\(1/50000\) and decreases the determinant bound to its value at
+the next grid point capped at \(2\tau\). At and beyond \(2\tau\)
+the cost is zero.
+
+\section{Displacements on a simplex}\label{simplexgeom}
+For Lemmas~\ref{polerow} and \ref{distrow} we have \(S\le a\).
+Thus the local marks are nonnegative with sum at most one.
+Use the larger angular domain consisting of the Gram condition,
+\(x_{jk}\le.5+a(u_j+u_k)/4\) on ordinary pairs, and
+\eqref{polecap} on pole edges. For the single gains use
+\eqref{singles}. The constant \(l_0\) is the field \id{l0} in
+\id{pole}, \(1.20026\) for \id{tight16}, and
+\((2\pi/3)(U-1)^{3/2}\) rounded down to \(10^{-6}\) otherwise.
+
+\subsection{Interpolation in the heights}
+Put \(H=1+a/2\). For an ordinary lens take \(k=1\) and let \(b\)
+be the sum of the two marks. At a fixed sum of heights the lens is
+smallest when all the excess is on one side. Indeed this maximizes
+\(\rho^2\) in \eqref{lensder} and we may integrate from the zero
+region. For a mixed lens take \(k=h/2\) with \(h\) the pole ceiling,
+and \(b\) the ordinary mark. In both cases a lower bound is
+\begin{equation}\label{chord}
+ (1-b)\cP(x,1,k)+b\cP(x,H,k)-\frac{a^2}8 b(1-b)D(x).
+\end{equation}
+Here \(D\) dominates the second height derivative on \([1,H]\).
+For a variable first height \(v\), put
+\(r=\sqrt{U-v^2},\ z=(k-xv)/\sqrt{1-x^2}\).
+The derivative is minus the section volume
+\(\pi(r-z)_+^2(2r+z)/3\), so
+\[
+ \cP_{vv}=\pi(r-z)_+
+                \left(2v-\frac{x(r+z)}{\sqrt{1-x^2}}\right).
+\]
+Subtracting \(D(x)v^2/2\) before taking the chord gives
+\eqref{chord}. The following choices are verified by interval
+subdivision in \id{geometry.py} or the respective \id{scalar.py}.
+\[
+\begin{array}{ll}
+ \text{lens}&D(x)\\ \midrule
+ \id{pole},\ \text{ordinary}&\min(1.2,5(x-\id{cut})_+)\\
+ \id{pole},\ \text{mixed}&\id{cm}\\
+ \id{tight16}&\min(1,4.02(x-.18)_+)\\
+ \text{other }\id{distant}&\min(1.35,5(x-D_0)_+)
+\end{array}
+\]
+Here \(D_0\) is \(2/U-1\) rounded down to \(.001\).
+On the active range \(r-z\) decreases with \(v\) and increases
+with \(x\), while \(r+z\) decreases with both. The checks use
+\(1/\sqrt{U-1}>x/\sqrt{1-x^2}\) and \(v>xk,\ k>xv\).
+For a box \(l\le x\le u,\ v_0\le v\le v_1\) in the check,
+with \(l\ge0\), an upper bound to compare with \(D(l)\) is
+\[
+ \pi\big((r-z)(u,v_0)\big)_+
+ \left(2v_1-\frac{l}{\sqrt{1-l^2}}(r+z)(u,v_1)\right)_+ .
+\]
+
+For an ordinary triple let \(\cT_0\) use unit heights and
+\(\cT_i\) raise just height \(i\) to \(H\). With \(w=\sum u_i\)
+on the triple, use
+\begin{equation}\label{tripchord}
+ \cT\le(1-w)\cT_0+\sum_i u_i\cT_i+\mu\sum_{i<j}u_i u_j .
+\end{equation}
+Here \(\mu\) is \id{mix} for \id{pole}, \(.00018\) for
+\id{tight16}, and \(10^{-7}\id{mix}\) for the other
+\id{distant} rows. Varying one height gives a convex function.
+Indeed the section radius decreases, and the normalized cutoffs
+on the section increase since \(h_i h_j>Ux_{ij}\).
+Thus the derivative, minus the section volume, increases.
+Telescope the height increments. The increment in coordinate \(i\)
+starting at unit heights is at most \(u_i(\cT_i-\cT_0)\).
+To compare to the increment after previous coordinates have been
+raised, integrate the mixed derivatives once for each pair.
+
+For these derivative estimates take \(c=.5+a/4\) in \id{pole}
+and round this ceiling up to a multiple of \(.001\) in \id{distant}.
+Thus \id{tight16} uses \(c=.515\) here, while its angular
+subdivision keeps the ceiling \(.51475\).
+When \(U(3+2(x+y+z))\le9\), all the triple volumes vanish by
+Cauchy's inequality on the sum of the normals. Otherwise the
+cosines are positive, as verified below. Fix the first two
+projections as in \eqref{trider}. The mixed height derivative is
+the area of a disk segment in radius \(r\) at offset \(l\), divided
+by \(\sqrt{1-x^2}\), or zero for an empty slice. In particular
+\(r^2\le U-2/(1+x)\), and
+\[
+ l\ge f(x)=\frac{1-2cH/(1+x)}{\sqrt{1-2c^2/(1+x)}} .
+\]
+For if \(y<xz\) or \(z<xy\), then \(y\mu_1+z\mu_2\le cH\),
+and \(1-cH>f(c)\ge f(x)\). Otherwise the coefficients of
+\(h_1,h_2\) in this expression are nonnegative. Raise both to
+\(H\), drop the term \(-(y-z)^2/(2(1-x))\) from the squared
+denominator of \(l\), and increase \((y+z)/2\) to \(c\), which
+decreases the quotient. The numerator stays positive by
+\(1+(2/U-1)>2cH\). These scalar comparisons hold also for
+\(c=.515,\ H=1.0295\) in \id{tight16}.
+
+The chord length at offset \(v\ge f(x)\) is at most
+\(2\sqrt{2r(r-v)}\). Thus for \(x>2/U-1\) it suffices to check
+\[
+ \frac{(a/2)^2}{\sqrt{1-x^2}}\,\frac43\sqrt{2r}\,
+                          (r-f(x))_+^{3/2}\le\mu .
+\]
+The programs use intervals of width \(.001\), taking upper
+bounds on \(r\) and \(1/\sqrt{1-x^2}\) at the right endpoint and
+bounding the numerator of \(f\) below at the left and its
+denominator above at the right. This proves \eqref{tripchord}.
+
+\subsection{Separate convexity in the cosines}
+We must evaluate \(\cT_0,\cT_i\) only at box corners. To justify
+this, set each of these functions to zero when
+\[
+              U(3+2(x+y+z))\le(\textstyle\sum h_i)^2 .
+\]
+This also defines the extension at non-Gram corners. The complementary
+region lies inside
+\[
+ (c-x)+(c-y)+(c-z)\le\sigma,\qquad
+             \sigma=3c-(9/U-3)/2
+\]
+using the exact value of \(\sigma\) in \id{pole}. In
+\id{distant} round \(\sigma\) up to the next multiple of \(.001\),
+except that \id{tight16} uses the larger bound \(.386\) with
+\(c=.515\). In the checks \(0<\sigma<c\) and
+\(g_T\ge1-3c^2>0\) throughout this simplex.
+
+Put \(A=G^{-1},\ B=\operatorname{adj}(G)\mathbf h,\ 
+\nu=B/g_T,\ d=U-\mathbf h\tr\nu\).
+The files \id{convex.py} check \(B_i>0\) and
+\begin{equation}\label{convexsign}
+ 5B_1B_2 B_3^2(1-x^2)
+       -(g_T d)(h_1-xh_2)(h_2-xh_1)g_T^2>0
+\end{equation}
+for \((1,1,1),(H,1,1),(1,1,H)\), sufficient by symmetry.
+They substitute \((x,y,z)=c\mathbf1-\sigma v\), homogenize in
+\(v_1,v_2,v_3,1-\sum v_i\) and verify positive coefficients.
+Since \(\nu>0\), the nearest point has projections \(\mathbf h\).
+The volume is zero for \(d\le0\). Otherwise in \eqref{trider}
+\[
+ l=B_3/\sqrt{(1-x^2)g_T}>0,\quad d=r^2-l^2,\quad
+ d_x=2\nu_1\nu_2,\quad (r^2)_x=2\mu_1\mu_2.
+\]
+Substitute \(v^2=r^2-dt\) in that integral. The integrand after
+substitution is proportional to
+\(d^{5/2}t^{3/2}/\sqrt{r^2-dt}\). Thus the logarithmic derivative
+of \(\cT_x\) is at least
+\((5d_x/d-(r^2)_x/l^2)/2\), positive by \eqref{convexsign}.
+The derivative starts at zero at onset. At the Cauchy cutoff
+\(d\le0\), by applying Cauchy's inequality at the prescribed
+projections. This proves separate convexity of the extension,
+hence the upper bound by trilinear interpolation from eight corners.
+
+\subsection{Integrating at a corner}
+At an active corner set \(p_i=h_i+t v_i/\nu_i\), \(v_i\ge0\),
+\(\sum v_i=1\), and \(q(v)=\sum A_{ij}v_i v_j/(\nu_i\nu_j)\).
+Set \(d\,z'=2t+q(v)t^2\) and
+\(f(y)=1/(\sqrt{1+y}(1+\sqrt{1+y})^2)\). The projection integral gives
+\begin{equation}\label{intcost}
+ \cT=\frac{d^{7/2}}{\sqrt{g_T}\prod\nu_i}
+ \int_{\triangle}\int_0^1 (z')^2\sqrt{1-z'}\,
+          f(dq(v)z')\dd z'\dd v_1\dd v_2 .
+\end{equation}
+Indeed the Jacobian in \(t,v_1,v_2\) is \(t^2/\prod\nu_i\)
+and the remaining squared radius is \(d-2t-q(v)t^2\).
+
+For \id{pole} and \id{tight16} take \((B_0,N)=(16/9,21)\),
+and for the other \id{distant} files take \((33/16,25)\).
+At each call the verifier checks
+\[
+           0\le b_{ij}=1-\frac{d A_{ij}}{B_0\nu_i\nu_j}\le2 .
+\]
+Therefore \(0\le v\tr b v\le1\) since \(q(v)\ge0\).
+Expand \(f(B_0(1-u))\) about zero through order \(N\), with
+\(u=1-z'+z'v\tr b v\). The coefficients are nonnegative.
+Indeed the radical is \(\sqrt{1+B_0}\sqrt{1-B_0 u/(1+B_0)}\),
+with rational first factor \(5/3\) or \(7/4\). Its reciprocal and
+the reciprocal of one plus this radical have nonnegative series
+converging through \(u=1\), by the binomial and geometric series.
+Add the tail at one, \(1/4\) minus the partial sum, to the
+constant. This bounds the series above on the whole interval.
+
+For each resulting coefficient \(f_i\) the weight on the uniform
+simplex mean of \((v\tr b v)^k,\ 0\le k\le i\), is
+\[
+          \tfrac12 f_i\binom ik
+                   \operatorname{Beta}(k+3,i-k+3/2).
+\]
+The factor \(1/2\) is the coordinate area. In \id{integrate}
+the degree \(m=2k\) Bernstein coefficient at \(\alpha\) is obtained
+by summing over ordered \(i,j\) the preceding coefficient at
+\(\alpha-e_i-e_j\) times
+\(b_{ij}\alpha_i(\alpha_j-\mathbf1_{i=j})/(m(m-1))\).
+Omit invalid indices. This follows by multiplying Bernstein
+monomials. Their integrals at a given degree are equal, so
+the mean of the coefficients gives the uniform mean.
+All entries are nonnegative and rounded up.
+
+\subsection{Mixed triples}
+In \id{pole} let \(l=\id{lo}\le h\), with \(x,y\) the two mixed
+cosines and \(z\) the ordinary cosine. Put
+\[
+ D_0=U-3/2-(l^2-4)/16,\quad
+ D=D_0-\tfrac12\big((l/4-x)_++(l/4-y)_++(.5-z)_+\big).
+\]
+Apply \eqref{normbound} at the moved pole height \(h/2\).
+Monotonicity of \(\kappa\) justifies the weaker parameter \(l\)
+in both deductions. If \(D>0\) the cosines belong to
+\[
+ {}[l/4-2D_0,h/4+e]^2\times[.5-2D_0,.5+a/4].
+\]
+The eight corners give a positive determinant lower bound \(g_0\)
+by separate concavity. Equation~\eqref{fiberbound} now gives
+\[
+ \cT_{jk*}\le\frac{16}{105\sqrt{g_0}}\frac2l D_+^{7/2}
+             \le\id{tc}\,D_+^{7/2}.
+\]
+In the relaxed test the expression on the right is simply a
+function of the angles. Its geometric validity is needed only at
+realized triples. In particular no step has required \(p\ge l\).
+The table takes upper endpoints of the cosines and rounds \(D_+\)
+up to a multiple of \(10^{-5}\).
+
+\section{Verification of the inequalities}\label{verify}
+Each of the 62 volume files specifies rational coefficients. We
+describe the checks on these numbers. A file with two triple types
+requires two separate domain checks, making 96 in all. In the table
+\(K\) is the denominator for rounding up coefficients, distinct
+from the input scale \(J\).
+\[
+\begin{array}{lrrc}
+ \text{directory or group}&\text{files}&\text{domains}&K\\ \midrule
+ \id{wide}&19&29&2^{32}\\
+ \id{prefix}&4&4&2^{32}\\
+ \id{pole}&27&51&2^{33}\\
+ \id{distant},\ \id{tight16}&1&1&2^{36}\\
+ \id{distant},\ \text{other}&11&11&2^{32}\ (2^{29}\text{ at degree }17)
+\end{array}
+\]
+The 27 files of zonal coefficients in \id{pole} enter only the
+one-variable bounds \eqref{supports}.
+
+\subsection{Polynomial arithmetic}
+Python constructs the forms over the rationals. Positive definiteness
+of each required matrix follows by eliminating successive positive
+diagonal pivots, subtracting the outer product of the pivot column
+divided by the pivot from the remaining block. Move the right side
+of each pointwise inequality to the left. For each of the ten
+monomials
+\[
+              1,\quad u_i,\quad u_i^2,\quad u_j u_k\quad(j<k)
+\]
+collect the angular polynomials in the difference, retaining separate
+arrays when useful. Here the variables are \(10\delta_i\) in the
+independent-interval calculation, with the corresponding rescaling
+of any normalized marks in the forms. It suffices to bound each
+coefficient above since all marks are nonnegative. The volume
+terms that need local estimates are dealt with below.
+
+For example on \(x=-1+Lz,\ 0\le z\le1\), the degree \(n\)
+Bernstein coefficient of \(x^p\), \(p\le n\), at index \(r\) is
+\[
+       \sum_{i=0}^{\min(p,r)}
+       \binom pi(-1)^{p-i}L^i\binom ri\big/\binom ni .
+\]
+Apply this in the three coordinates and round each result up
+in units of \(1/K\). Bisect by the midpoint de Casteljau algorithm,
+rounding averages up. This preserves upper bounds since the basis
+functions and the subdivision weights are nonnegative.
+
+For an array \(p_\alpha\) of degrees \(n_i\) on a subbox, choose
+any slopes \(q_i\). An affine upper bound in local coordinates
+\(z_i\in[0,1]\) is
+\[
+             \max_\alpha(p_\alpha-\alpha\cdot q)
+                        +\sum_i n_i q_i z_i .
+\]
+Indeed the mean Bernstein index in coordinate \(i\) is \(n_i z_i\).
+The equivalent formula with centred coordinates uses the same
+identity. When rounding a slope on \([-1,1]\) we allow a unit in
+the constant for its error.
+
+Write \(G\) for the Gram matrix of the three directions. The
+constraint \(v\tr Gv\ge0\) for any fixed integer vector \(v\)
+is affine in the cosines. In particular a strictly negative upper
+bound at all eight corners discards the box. A nonnegative
+multiple of this affine function may also be added to a proposed
+upper bound. We can permute the ordinary vertices, carrying each
+opposite mark with its cosine. For a mixed triple only the two
+ordinary vertices can be exchanged. Thus after full levels of
+angular bisection we can restrict to boxes with ordered indices
+in the interchangeable coordinates. Equal indices are retained.
+The symmetry used here is that of the exact inequality before
+rounding.
+
+\subsection{The independent intervals}
+For \id{wide} and \id{prefix} start at \(-1\) in each cosine
+and take width \(13/8\) through \(\Delta=.300\), \(53/32\)
+through \(.400\), \(27/16\) above that or for mixed triples.
+These cover the bounds in \proofref{widegeom} and
+\eqref{polecap}. The mark box is \([0,10\Delta]^3\), with one
+coordinate fixed to zero for a pole.
+
+Add the upper triple cost of \proofref{widegeom} for an ordinary
+triple. Add the negatives of the chosen lens supports where used.
+Each is affine in the cosine, with mark terms in
+\(1,u_j+u_k,u_j^2+u_k^2,u_ju_k\). For the triple table
+use the minimum distance of each angular interval from \(.5\)
+in \(s_0\), or the minimum shortfall from \(.5\) in \id{prefix}.
+Round the resulting argument of the power up.
+Allow nonnegative multiples of the Gram constraint and of the
+separation slacks. For the latter the ordinary formula is
+\[
+        .5+.025(u_j+u_k)-(\id{rate}/10^5)u_j u_k-x_{jk}.
+\]
+For a pole edge use \(h/4+e u_j/(10\Delta)-x_{j*}\), with
+constant and mark coefficient rounded up to multiples of \(10^{-8}\).
+Discard a mark box if even its largest allowed cosine is below
+the angular lower endpoint. The separation bounds increase in
+each mark on these intervals.
+
+At each angular corner take the tensor quadratic Bernstein
+coefficients on the mark box. For instance, on \([l,h']\) the
+coefficients of \(u^2\) are \(l^2,lh',(h')^2\), and those of
+\(u\) are \(l,(l+h')/2,h'\). Nonpositivity of all coefficients
+suffices by interpolation. Otherwise subdivide the marks or
+bisect the angular box. A trial at a mark vertex can prompt
+further subdivision. Passing the vertex trials alone never
+certifies a box.
+
+\subsection{The simplices}
+For \id{pole} and \id{distant} use cosine intervals starting at
+\(-1\) and ending at \(.5+a/4\), enlarged to \(h/4+e\) for
+the mixed check. Work on the mark simplex with vertices
+\(0,e_1,e_2,e_3\), replacing \(e_3\) by zero for a pole.
+Write the barycentric vector as \(\xi\). Each quadratic in the
+marks is \(\xi\tr B\xi\) for a symmetric matrix \(B\).
+A linear function contributes the mean of its two vertex values
+to entry \(ij\), and the product of two linear functions
+contributes the mean of the two cross products. In particular
+the penalty \(b(1-b)\) in \eqref{chord} has coefficient \(1/2\)
+between a zero and a one.
+
+For the negative endpoint lenses use tangents from
+\eqref{lensder} on a grid of step \(1/4096\), rounding the line
+coefficients up for nonnegative cosines. On negative cosines the
+upper line is nonnegative by its signs. Take upper bounds for
+curvature on the box, the chord for a positive part charged as
+a cost and the corner bounds from \proofref{simplexgeom} for
+ordinary triples. If the largest sum of the three cosines in
+the box is at most \((9/U-3)/2\), the triple vanishes for
+all heights. In this case \id{pole} removes the mixed derivative
+allowance in \eqref{tripchord} before forming \(B\). Subtract
+\(\lfloor K(220/3)\mu\rfloor\) units from the coefficient of
+each monomial \(u_i u_j\), \(i<j\). Here \(220/3=(10/3)(24-2)\).
+A cross monomial contributes half its coefficient to each of
+the two symmetric off-diagonal entries before upward rounding.
+These bounds give an upper matrix at each of the eight corners,
+interpolated trilinearly. For the mixed triple use the uniform
+cost already described.
+
+The separation slacks with cosines set to their lower endpoints
+are affine upper bounds on the slacks. If the maximum over the
+mark vertices is negative, discard. If zero, it suffices to
+keep the zero face. An edge with opposite signs can be split
+at the rational crossing. The two resulting simplices cover
+the parent. Transform matrices by the barycentric substitution
+\(B\mapsto H\tr BH\), where each column of \(H\) gives a new
+vertex in old coordinates. All weights are nonnegative, so
+rounding up in this transformation and for the slack bounds
+is valid.
+
+We can add a separation slack times a nonnegative affine
+function of the marks, specified by nonnegative vertex values.
+Also each matrix entry may use its own nonnegative multiple
+of the Gram constraint, constant across the angular box.
+In the latter test solve the eight inequalities \(p_i+t q_i\le0\)
+for one \(t\ge0\) by comparing all lower and upper bounds by
+integer cross multiplication, checking \(p_i\le0\) when \(q_i=0\).
+If every corrected entry is nonpositive then so is the quadratic
+on the feasible set by interpolation and \(\xi_i\xi_j\ge0\).
+Failure to certify the simplex leads to further mark subdivision
+or a return to angular bisection.
+
+\subsection{Arithmetic and termination}
+Geometric tables use rational intervals. Radicals are enclosed
+by integer square roots. The lens primitive uses the alternating
+arctangent series after half-angle reduction. The subdivision
+routines use signed 64-bit integers with 128-bit intermediate
+products. For example the sum of the initial absolute maxima
+of the coefficient arrays is checked below \(2^{57}\) for
+independent intervals and \(2^{56}\) for simplices. For the
+latter, each \(n_i|q_i|\) is bounded by twice the maximum of its
+array, so the affine bound costs at most 13 times that maximum
+in absolute value. In the simplex integration the coefficients
+at power \(j\le25\) are bounded by \(2^j K\), and the numerators
+before division are at most \(2^j K^2(2j)^2\). The replay enables assertions
+and compiler checks for signed overflow, shifts and conversions
+from floating point to integers.
+
+Floating point can suggest a vector, a multiplier, a support
+or a subdivision. Acceptance uses integer comparisons or
+enclosing intervals. Exhausting an angular depth or node limit
+without a certificate is a failure. All 96 domain tests on the
+62 files succeeded. Together with the bounds above this proves
+the pointwise inequalities used in \proofref{forms}.
+
+\subsection{The pure sign and the scalar calculations}
+The two packed tables in \eqref{pure} encode integers in
+base \(2^{512}\), highest limb first. Read successive digits
+from the low end in base \(2^{a+1}\), subtract \(2^a\) and
+divide by \(b+1\), with \(a,b\) the width parameter and final
+field of the table. Enumerate triples of exponents of total
+degree at most the indicated degree with the first exponent
+varying fastest, then the second. The two tables have 936
+and 327 nonzero coefficients. The latter also agrees exactly
+with the expansion of the 305 terms of \id{faceIIRaw} after
+substituting \((1000000x+242577)/757423\) in each variable.
+The combined \(\cW\) has 969 terms.
+
+For \(\cW-e_3\) use degree 16 in each variable on \([-1,c_0]^3\)
+and round up in units of \(2^{-45}\). At each box test the
+Bernstein coefficients, allowing one common nonnegative multiple
+of \(v\tr Gv\). The Bernstein coefficients of this affine function
+are its values at the tensor nodes. The same ratio comparison
+as above applies, this time over all nodes. This proves the
+pure sign in Lemma~\ref{Q} in 1313 boxes with 1128 leaves.
+
+For the scalar case checks use rational arithmetic with outward
+rounding when limiting denominators. In particular, for \(d<2R\)
+write \(z=1-d^2/(4R^2)\). Integration of the cross sections gives
+\[
+ C_R(d/2)=\frac{4\pi R^4}{3}z^{5/2}
+      \sum_{j\ge0}\frac{\binom{2j}j}{4^j(2j+5)}z^j .
+\]
+For \(0<z\le1/2\) the tail from \(j=66\) is at most \(2z^{66}\).
+Use Machin's identity for \(\pi\) and a mesh of \(10^{-24}\)
+for the radical and cap bounds. In the slot calculation use an
+upper endpoint for \(\sqrt8\) in the capacities and a lower one
+in the distance inversion, with an upper cube root. Indeed both
+\(W(d)\) at fixed \(d\) and \(M-(M-2)w^{1/3}\) at fixed \(w\)
+increase weakly with \(M\). Use the lower endpoint for \(g\)
+in \eqref{budget} before taking the tangent. Test convexity down
+to the distance obtained by inverting the enlarged first capacity.
+The one-variable supports in \eqref{supports} use exact dyadic
+Bernstein subdivision to depth 13. The smallest bound on the
+36 rectangles in Table~\ref{cuts}, rounded down, is
+\(.00001296830234\) for \id{m370}. For the cover checks, split
+each coordinate at every boundary, testing singleton endpoints
+and open intervals separately. The ordering check also includes
+absent sites. It checks 906,192 ordered patterns of
+\(d_{23},\ldots,d_{28}\), then 2800 patterns of
+\(d_{22},\ldots,d_{25}\) for the upper part of \proofref{shell}.
+
+These calculations supply the scalar comparisons in
+\S\S\ref{screen}--\ref{finish} and the remaining support bounds
+in the certificate lemmas. This completes the proof of
+Theorem~\ref{main}.
+
+\section{Reproducibility}\label{replay}
+\subsection{Volume certificates}
+The archive \cite{Anc} contains the data, programs, Lean files and
+instructions. The SHA-256 digest of \id{MANIFEST} is
+\begin{verbatim}
+b3ea40260abf58639b9f4a8244658a1b28a04c444fc38ecc4cf38657ae2c75ed
+\end{verbatim}
+Unpack the archive into a clean writable location. In the folder
+containing \id{MANIFEST}, compare the first output below with this
+digest, then check the files and run the verification.
+\begin{verbatim}
+sha256sum MANIFEST
+sha256sum --quiet -c MANIFEST
+nice -n 10 bash replay.sh all
+\end{verbatim}
+The script checks the file list and digests before loading local
+modules and after removing its binaries. Keep output logs outside
+the copy. It uses Bash on 64-bit Linux, Python 3.10 or later,
+GNU g++ with C++20 and signed 128-bit integers, and the libraries
+and tools listed in the \id{README}. All C++ builds disable
+floating-point contraction. No optimization solver or Lean installation is
+needed for this replay.
+
+The mode \id{scalar} checks the pure sign, the small-displacement
+calculation, the one-variable supports, the prices and the case
+joins. It inventories the volume files and assumes their inequalities.
+The mode \id{angles} verifies those inequalities. For example,
+\id{pole/forms.py} constructs the two forms, \id{geometry.py} and
+\id{verify\_vol.py} supply geometric bounds, and \id{verify.py}
+calls \id{cube.cpp} for the domain tests. The mode \id{sample}
+runs the scalar checks and nine volume files. The mode \id{all}
+runs both complete parts.
+
+The original runs on these 62 files recorded 61,918,208 angular
+nodes and 1,141,649,709 mark tests over the 96 domains. The
+per-file counts in \id{counts.tsv} were reproduced with the
+supplied build flags. These counts describe the work and can
+vary with the heuristics. The scalar programs check the case
+cover, including the two-lens credit of \proofref{twolens}, and
+repeat the test with individual rows removed.
+
+\subsection{Li's inputs}
+The volume replay reads six unmodified source files from
+\cite{LiCode} as coefficient data. It checks the expansions, the
+rational bound on \(\varepsilon_{\rm II}\), the pure sign and
+the edge comparisons. There is a separate Lean check of the
+local count and the marked inequalities.
+
+We built all 1,752 modules of \cite{LiCode} with Lean 4.33.1 and
+the locked external libraries. The driver's declaration audit
+covered 49,290 entries including 35,245 theorems. It reported
+no added axioms, nonstandard axiom dependencies or unsafe
+declarations. The axiom report for
+\id{SpherePacking.proposition\_2\_1} lists \id{propext},
+\id{Classical.choice} and \id{Quot.sound}. The driver's
+second pass, resubmitting the declarations to the Lean kernel
+at trust level zero, is a further check.
+This pass completed for all 1,752 modules. The kernel rejected a
+deliberately invalid proof and accepted all 49,290 entries. Each of
+the driver's 19 named axiom reports, including the one above, lists
+exactly these three axioms. The supplementary comparisons of
+statements and the traversal of dependencies also passed.
+
+The six modules in \cite{Anc} compile against that build.
+For the marked row in \proofref{external}, the theorem
+\id{rhs\_bounds} gives the strict enclosure of \(\varepsilon_{\rm II}\)
+and \id{Gstar\_named\_nonneg} gives \(G_*\ge0\).
+The theorems \id{PY\_lower} and \id{Y\_lower} give
+\(P-Y\ge.135949-E\) and \(Y\ge-.155143\), respectively.
+The theorem \id{scalarRow} gives Li's scalar inequality (7.3) for row~II.
+See \id{lean/README} for the build. The program \id{lean/check.py}
+compares the six data files with the originals, compiles the modules
+and requests axiom reports for a fixed list of declarations.
+Each report lists exactly the same three axioms.
+Before compiling, it screens the source text. Afterwards it
+resubmits every compiled declaration to the Lean kernel without
+loading the modules and compares the audited statements with
+recorded digests.
+The choice of marks from distances, the rotations, the bound
+\(E\le9S/4\), the stronger slopes in \eqref{eb} and the volume proof
+are outside these Lean modules.
+
+\subsection{Jaswal's inputs}
+We use the results of \cite{Jas} as specified in
+\proofref{external}. The supplied programs do not recheck their proofs.
+
+The scalar replay uses the headers in \id{scalar/windows.txt}
+to check both Table~2 substitutions. To verify the identity of
+the data, run \id{check\_windows.py} on the data ZIP from
+\cite{JasData} as described in the \id{README}. It checks the
+digest of that ZIP, then compares the SHA-256 digest and selected
+header fields of each certificate with the recorded values.
+This comparison does not verify the certificate inequalities.
+
+\begin{thebibliography}{Anc}
+\small
+\setlength{\itemsep}{4pt plus 1pt}
+
+\bibitem[Anc]{Anc}
+Wren Aquila,
+\emph{Ancillary files for: The 24-cell conjecture for Voronoi cells of unit-ball packings},
+2026. \AncURL.
+
+\bibitem{BV}
+C.~Bachoc and F.~Vallentin,
+\href{https://doi.org/10.1090/S0894-0347-07-00589-9}{New upper bounds for kissing numbers from semidefinite programming},
+J. Amer. Math. Soc. \textbf{21} (2008), 909--924.
+For the numbering see
+\href{https://arxiv.org/abs/math/0608426v2}{arXiv:math/0608426v2}.
+
+\bibitem{BBearly}
+D.~Bhattacharjee, U.~Bhattacharya, P.~Mandal and S.~Bhattacharya,
+\emph{The sphere packing problem in dimension 4 and the twenty-four-cell conjecture},
+\href{https://arxiv.org/abs/2609.25120v2}{arXiv:2609.25120v2},
+24 September 2026.
+
+\bibitem{BBchange}
+\href{https://github.com/anaxia-research/d4-voronoi-cells/pull/26}{Pull request 26}
+in the repository \id{anaxia-research/d4-voronoi-cells} accompanying
+\cite{BBearly}, merged 5 October 2026.
+
+\bibitem{BB}
+D.~Bhattacharjee, U.~Bhattacharya, P.~Mandal and S.~Bhattacharya,
+\emph{The sphere packing problem in dimension 4 and the twenty-four-cell conjecture},
+\href{https://doi.org/10.5281/zenodo.24153568}{Zenodo 24153568, v4.0.0},
+12 November 2026.
+
+\bibitem{BBlate}
+D.~Bhattacharjee, U.~Bhattacharya, P.~Mandal and S.~Bhattacharya,
+\emph{The sphere packing problem in dimension 4 and the twenty-four-cell conjecture},
+\href{https://doi.org/10.20944/preprints202606.0856.v12}{Preprints.org 202606.0856, v12},
+19 November 2026.
+
+\bibitem{CJKT}
+H.~Cohn, Y.~Jiao, A.~Kumar and S.~Torquato,
+\href{https://doi.org/10.2140/gt.2011.15.2235}{Rigidity of spherical codes},
+Geom. Topol. \textbf{15} (2011), 2235--2273.
+
+\bibitem{DLL}
+D.~de Laat, N.~M.~Leijenhorst and W.~H.~H.~de Muinck Keizer,
+\href{https://arxiv.org/abs/2404.18794v2}{Optimality and uniqueness of the \(D_4\) root system},
+arXiv:2404.18794v2.
+
+\bibitem{DLV}
+D.~de Laat and F.~Vallentin,
+\href{https://doi.org/10.1007/s10107-014-0843-4}{A semidefinite programming hierarchy for packing problems in discrete geometry},
+Math. Program. \textbf{151} (2015), 529--553.
+
+\bibitem{DGS}
+P.~Delsarte, J.~M.~Goethals and J.~J.~Seidel,
+\href{https://doi.org/10.1007/BF03187604}{Spherical codes and designs},
+Geom. Dedicata \textbf{6} (1977), 363--388.
+
+\bibitem{FT}
+L.~Fejes,
+\href{https://doi.org/10.1007/BF01180035}{\"Uber die dichteste Kugellagerung},
+Math. Z. \textbf{48} (1942), 676--684.
+
+\bibitem{Hal}
+T.~C.~Hales,
+\href{https://doi.org/10.4007/annals.2005.162.1065}{A proof of the Kepler conjecture},
+Ann. of Math. (2) \textbf{162} (2005), 1065--1185.
+
+\bibitem{HM}
+T.~C.~Hales and S.~McLaughlin,
+The dodecahedral conjecture,
+\href{https://www.ams.org/journals/jams/2010-23-02/}{J. Amer. Math. Soc. \textbf{23} (2010)}, 299--344.
+
+\bibitem{Jas}
+M.~Jaswal,
+\emph{The sphere packing problem in dimension 4},
+\href{https://hexagonmath.org/2612.02584v1}{Hexagon 2612.02584v1},
+16 December 2026.
+
+\bibitem{JasData}
+M.~Jaswal, programs and certificates for \cite{Jas},
+\href{https://doi.org/10.5281/zenodo.25255651}{Zenodo 25255651},
+in particular the files for the intervals \(2.322\)--\(2.332\) and
+\(2.342\)--\(2.35194\) in \id{certificates/pairs/25-24}.
+
+\bibitem{KZ}
+A.~Korkine and E.~Zolotareff,
+\href{https://doi.org/10.1007/BF01442912}{Sur les formes quadratiques positives quaternaires},
+Math. Ann. \textbf{5} (1872), 581--583.
+
+\bibitem{Li}
+K.~Li,
+\emph{The sphere packing problem in dimension 4},
+\href{https://hexagonmath.org/2612.02146v2}{Hexagon 2612.02146v2},
+16 December 2026.
+
+\bibitem{LiCode}
+{\raggedright K.~Li, \href{https://github.com/Felpix-Studios/sphere-packing/tree/7c17998e895690854512d486e44a824a00c4ee59/preprints/D4}{Lean development} for \cite{Li},
+\id{Felpix-Studios/sphere-packing},
+\id{preprints/D4} at commit
+\id{7c17998e895690854512d486e44a824a00c4ee59}.\par}
+
+\bibitem{Kiss}
+O.~R.~Musin,
+\href{https://doi.org/10.4007/annals.2008.168.1}{The kissing number in four dimensions},
+Ann. of Math. (2) \textbf{168} (2008), 1--32.
+
+\bibitem{Musin}
+O.~R.~Musin,
+\href{https://doi.org/10.1007/s10474-018-0828-5}{Towards a proof of the 24-cell conjecture},
+Acta Math. Hungar. \textbf{155} (2018), 184--199.
+See also \href{https://arxiv.org/abs/1712.04099v3}{arXiv:1712.04099v3}.
+
+\bibitem{Sch}
+I.~J.~Schoenberg,
+\href{https://doi.org/10.1215/S0012-7094-42-00908-6}{Positive definite functions on spheres},
+Duke Math. J. \textbf{9} (1942), 96--108.
+
+\bibitem{Tom}
+T.~S.~Tomar,
+\emph{The 24-cell conjecture in the all-contact case and near \(D_4\)},
+\href{https://hexagonmath.org/2611.00390v2}{Hexagon 2611.00390v2}.
+See also \href{https://doi.org/10.5281/zenodo.24645841}{Zenodo 24645841, v4}.
+
+\end{thebibliography}
+\end{document}

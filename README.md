@@ -6,6 +6,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 |---|---|---|---|
 | The Aldous–Fill stationary cover-time bound at small and large orders | deposit pending | 2026-12-19 | [papers/new-aldous-fill-cover-time](papers/new-aldous-fill-cover-time) |
 | Sharp entropy bounds for fermionic reduced density matrices | deposit pending | 2026-12-19 | [papers/new-fermionic-entropy](papers/new-fermionic-entropy) |
+| The 24-cell conjecture for Voronoi cells of unit-ball packings | [2612.04522v1](https://hexagonmath.org/abs/2612.04522v1) | 2026-12-20 | [papers/2612.04522](papers/2612.04522) (ancillary files: [24-cell-ancillary](https://github.com/wrenaquila7-sys/24-cell-ancillary)) |
 | Four intervals without semiprimes beside reflected blocks of consecutive primes | [2612.03655v1](https://hexagonmath.org/abs/2612.03655v1) | 2026-12-18 | [papers/2612.03655](papers/2612.03655) |
 | Practical shifted primes under the Elliott–Halberstam conjecture | [2612.03161v1](https://hexagonmath.org/abs/2612.03161v1) | 2026-12-17 | [papers/2612.03161](papers/2612.03161) |
 | Even integers of the form p + P_3 with a small prime | [2612.02590v1](https://hexagonmath.org/abs/2612.02590v1) | 2026-12-16 | [papers/2612.02590](papers/2612.02590) |
