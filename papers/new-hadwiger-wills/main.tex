@@ -1,0 +1,1663 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[width=153mm,height=238mm,hcentering,headheight=14pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{RGB}{25,65,98}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true,hyperfootnotes=false]{hyperref}
+\hypersetup{
+  pdftitle={Hadwiger's conjecture on the Wills functional},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Lattice points, successive cuts and totally separable packings},
+  pdfkeywords={Wills conjecture, Hadwiger, Ehrhart, intrinsic volumes, lattice points, separable packings}
+}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Wren Aquila}
+\fancyhead[CO]{\small\scshape Hadwiger's conjecture on the Wills functional}
+\renewcommand{\headrulewidth}{0pt}
+\raggedbottom
+\setlength{\skip\footins}{18pt plus 2pt minus 1pt}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=8000
+\clubpenalty=8000
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\W}{\mathcal W}
+\newcommand{\dt}{\,dt}
+\newcommand{\du}{\,du}
+\newcommand{\ds}{\,d\sigma}
+\newcommand{\half}{\tfrac12}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\proj}{proj}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Hadwiger's conjecture on the Wills functional\par}
+  \vspace{5pt}
+  {\large Lattice points, successive cuts and totally separable packings\par}
+  \vspace{15pt}
+  {\large\scshape Wren Aquila\par}
+  \vspace{4pt}
+  December 2026
+\end{center}
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext{\textit{2020 Mathematics Subject Classification.}
+Primary 52C07, 52A40. Secondary 11H06, 52A39, 52C17.}
+\endgroup
+
+\begin{abstract}
+Hadwiger conjectured in 1975 that the Wills functional is superadditive
+under taking the convex hull of two compact convex sets at distance
+at least one. We prove that this holds exactly for $d\le23$. Thin
+versions of Betke's cone give counterexamples for $d\ge24$.
+We deduce Wills's 1973 lattice
+point bound for $4\le d\le23$, with equality precisely for integral
+coordinate boxes. In every dimension we prove Ehrhart's box conjecture
+with a sharper projection remainder. For $4\le d\le23$ we also answer
+Problem~7 of Bezdek and L\'angi on successive cuts and prove Bezdek's
+cube conjecture for totally separable ball packings, giving the sharp
+density $\kappa_d/2^d$. Ehrhart's bound and all results through
+dimension four have computer-free proofs. A finite calculation extends
+the argument through dimension 23 and gives 23 leading intrinsic
+volumes with coefficient one in arbitrary dimension.
+\end{abstract}
+
+\section{Main results}\label{sec:results}
+
+Write $G(K)=\#(K\cap\Z^d)$ and $\W(K)=\sum_{j=0}^d V_j(K)$, where the
+$V_j$ are the intrinsic volumes, $V_0=1$ and $V_d=\vol_d$. Throughout,
+a body is a nonempty compact convex set, possibly of lower dimension.
+A point has Wills functional one. We join the lattice points in stages,
+retaining at least the sum of the two functionals at each step.
+
+Hadwiger \cite[p.~219, (2.7)]{H75} proposed this route to Wills's
+bound and called the following inequality the key relation he could
+not prove. Betke \cite[p.~208]{B77} disproved it in all sufficiently
+large dimensions using a unit ball in a hyperplane and a point one
+unit above its centre. He gave no numerical threshold.
+
+\begin{theorem}[Hadwiger's conjecture]\label{thm:h}
+The inequality
+\begin{equation}\label{eq:h}
+   \W\big(\conv(E\cup F)\big)\ge \W(E)+\W(F)
+\end{equation}
+holds for every pair of bodies $E,F\subset\R^d$ with
+$\dist(E,F)\ge1$ if and only if $d\le23$. In this range choose any orthonormal
+coordinates and origin for which $E$ lies at heights $t\le0$ and $F$
+at heights $t\ge1$. Equality holds exactly when the parts of the hull
+at $t\le0$ and $t\ge1$ are $E$ and $F$, respectively, and its part
+in $0\le t\le1$ is a right prism $A\times[0,1]$. In particular the
+distance is then one.
+\end{theorem}
+
+We vary the base radius $s$ of Betke's cone, keeping height one.
+For $m=d-1\ge1$ the difference in \eqref{eq:h} is
+$c_m s^2+O_m(s^3)$ as $s\downarrow0$, where
+\begin{equation}\label{eq:cutoff}
+ c_m=\frac m2-\frac{\pi(m-1)}6,\qquad
+ c_m>0\ \Longleftrightarrow\ m<\frac{\pi}{\pi-3}=22.1875399\ldots .
+\end{equation}
+The last admissible dimension is $1+\lfloor\pi/(\pi-3)\rfloor=23$.
+The margins on either side are
+\[
+ c_{22}=11-\frac{7\pi}{2}=0.0044257124\ldots,\qquad
+ c_{23}=\frac{23}2-\frac{11\pi}3=-0.0191730631\ldots .
+\]
+
+\subsection{Lattice points}
+An \emph{integral box} is a product of closed coordinate intervals with
+integer endpoints. We allow zero lengths.
+
+\begin{corollary}[Wills's lattice point bound]\label{cor:w}
+For every body $K\subset\R^d$ with $1\le d\le23$,
+\begin{equation}\label{eq:w}
+                  G(K)\le \W(K).
+\end{equation}
+Equality holds exactly for integral boxes.
+\end{corollary}
+
+This is the upper inequality in Wills's 1973 paper
+\cite[p.~60, (6)]{W73}. Wills later dated the conjecture to 1971
+\cite[p.~509]{W78}. Overhagen \cite[pp.~217--218]{O} records the
+equality clause as part of the conjecture and credits Nosarzewska
+\cite{N} with the planar estimate. Ehrhart \cite[pp.~138--140,
+Theorem~2]{E} distinguishes the interior count from the count
+including the boundary and proves the latter bound with equality
+only for integral rectangles parallel to the axes. Overhagen proves
+the three-dimensional result with equality. Hadwiger credits Betke
+and Overhagen jointly \cite[p.~220, note~3]{H75}.
+
+Betke \cite[p.~208]{B77} credits Hadwiger and Wills \cite{HW} with
+low-dimensional special cases of \eqref{eq:h}. For \eqref{eq:w},
+Wills \cite[p.~509]{W78} reports earlier three-dimensional special
+cases \cite{HW73} and a class of bodies of revolution \cite{HW}
+through dimension six, numerically through dimension 20. Kampf
+\cite[p.~32]{Kampf} also records products of such bodies. Both
+$G$ and $\W$ multiply on products in disjoint coordinate blocks.
+For lattice zonotopes in every dimension see Hadwiger \cite[p.~272]{H79} and
+Betke and Gritzmann \cite{BG}. Gritzmann and Wills \cite{GW} give a
+general upper estimate with other coefficients.
+
+Hadwiger \cite[pp.~271--272]{H79} gives simplex counterexamples
+to \eqref{eq:w} for $d\ge441$. Betke and Henk \cite[\S\S1, 3]{BH}
+give counterexamples for every $d\ge207$, starting with $14$ times
+the coordinate crosspolytope in dimension 207. Henk had announced
+this example in \cite[p.~7]{H91}. To our knowledge the exact range in
+Theorem~\ref{thm:h} and the general proof of \eqref{eq:w} for
+$4\le d\le23$ are new. The obstruction to \eqref{eq:h} leaves
+\eqref{eq:w} undecided for $24\le d\le206$. Wills's 1981 conjecture
+concerns individual Ehrhart coefficients of origin-symmetric lattice
+polytopes with just one interior lattice point \cite{Goel}.
+
+\subsection{The projection bound and Ehrhart's box conjecture}
+Let $P_I$ denote orthogonal projection onto the coordinates indexed by
+$I\subseteq\{1,\ldots,d\}$. Put
+\[
+ A_j(K)=\sum_{|I|=j}\vol_j(P_I K),\qquad
+ T_r^d(K)=\sum_{k=0}^{\min(r,d)} V_{d-k}(K).
+\]
+We take $A_0=1$, empty sums to be zero and out-of-range intrinsic
+volumes to be zero.
+
+\begin{theorem}[Projection bound]\label{thm:p}
+For every body $K\subset\R^d$ and every integer $0\le r\le22$,
+\begin{equation}\label{eq:p}
+           G(K)\le T_r^d(K)+\sum_{j=0}^{d-r-1} A_j(K).
+\end{equation}
+For each $r$, equality holds exactly for integral boxes.
+The cases $r=0,1,2$ have computer-free proofs in all dimensions.
+\end{theorem}
+
+At $r=0$ this is the upper half of Davenport's projection estimate
+\cite[Theorem]{D}, with one interval per nonempty fibre, also in
+every coordinate projection. Henze's more general parallelepiped
+inequality \cite[Lemmas~1.1 and~2.1]{Henze} gives the equality
+case for full-dimensional bodies. Each further step replaces a
+projection sum by an intrinsic volume. We will show that
+\begin{equation}\label{eq:compare}
+          V_j(K)\le A_j(K)\le\binom dj V_j(K).
+\end{equation}
+Henk \cite[p.~7]{H91} asked which weights in an upper bound
+$G(K)\le\sum_j \rho_j V_j(K)$, $\rho_j\ge1$, can be set equal to
+one. Taking $r=22$ allows all 23 leading weights to be one whenever
+$d\ge22$, with $\rho_j=\binom dj$ for $j\le d-23$.
+The case $r=1$ alone proves Ehrhart's box conjecture. To our
+knowledge this is the first proof in all dimensions.
+
+\begin{corollary}[Ehrhart's box bound]\label{cor:e}
+Let $K\subset\R^d$ be a body, $d\ge2$, and let $Q$ be any coordinate
+box containing $K$. Then
+\begin{equation}\label{eq:box}
+ G(K)\le V_d(K)+V_{d-1}(K)+\sum_{j=0}^{d-2} V_j(Q).
+\end{equation}
+For either the smallest coordinate box or the smallest integral box,
+equality holds exactly when $K$ is itself an integral box.
+\end{corollary}
+\begin{proof}
+The volumes of the coordinate projections of a box are the products
+of the corresponding side lengths. Their sum in degree $j$ is $V_j(Q)$,
+as follows also from \eqref{eq:product} below. Thus
+$A_j(K)\le A_j(Q)=V_j(Q)$. Use Theorem~\ref{thm:p} with $r=1$,
+including its equality statement.
+\end{proof}
+
+In 1964 Ehrhart conjectured in dimension three that
+$G(K)\le V_3(K)+V_2(K)+a+b+c+1$, where $a,b,c$ are the actual
+coordinate widths, with equality only for integral boxes
+\cite[p.~145, (6)]{E}. This is exactly \eqref{eq:p} at $d=3$, $r=1$.
+Henk's dissertation \cite[p.~7]{H91} states \eqref{eq:box} for the
+smallest axis-parallel box, citing Ehrhart's 1977 book \cite{E77}.
+In his 2004 report Henk \cite[p.~2089]{Henk} uses the smallest lattice
+box and credits Ehrhart with the proof through dimension three and
+the conjecture in all dimensions.
+
+As universal inequalities the two box formulations are equivalent.
+Indeed, if $G(K)>0$, apply the lattice-box version to
+$L=\conv(K\cap\Z^d)$. Then $G(L)=G(K)$, the tight box of $L$ is
+integral and lies in the tight box of $K$, and the two leading
+volumes are monotone. The gain from actual projections in
+\eqref{eq:p} at $r=1$ first occurs in dimension four.
+
+Henk also asks whether the first two intrinsic volumes can be kept
+with coefficient one, allowing a dimension-dependent constant on
+the rest. Equivalently, for $d\ge2$ is the following supremum finite?
+\[
+ C_d^*=\sup_K\frac{G(K)-V_d(K)-V_{d-1}(K)}{\sum_{j=0}^{d-2} V_j(K)} .
+\]
+Henk \cite[p.~7]{H91} reports an unpublished result with Betke for
+coefficient $1+\varepsilon$ on $V_{d-1}$ and a constant depending on
+$d,\varepsilon$. Henriksson \cite[Theorem~1.1, \S\S5.4, 6.4]{Hen}
+proves finiteness with explicit recursive constants and asks about
+the optimum and its maximizers in low dimensions. Both proofs slice
+at integer heights. Corollary~\ref{cor:w} gives $C_d^*=1$ for
+$2\le d\le23$, with precisely the integral boxes as maximizers.
+For higher dimensions, use \eqref{eq:p} at $r=22$ and
+\eqref{eq:compare} to obtain
+\[
+ C_d^*\le\max_{0\le j\le d-23}\binom dj\qquad(d\ge24).
+\]
+This improves the bound $\max_{0\le j\le d-2}\binom dj$ from $r=1$
+for $24\le d\le44$. In particular $C_{24}^*\le24$.
+
+\subsection{Successive cuts and packings}
+A successive hyperplane cut divides one current cell into two. A packing
+is \emph{totally separable} if each pair of balls admits a separating
+hyperplane missing the interiors of all the balls.
+
+\begin{theorem}[Successive cuts]\label{thm:cuts}
+Let $1\le d\le23$. Suppose $N-1$ successive cuts of a body $Q$
+produce $N$ cells, each containing a closed ball of radius $R>0$.
+In units of $2R$, the convex hull $K$ of the chosen centres
+satisfies $N\le\W(K)$. If $Q$ is a rectangular box, then
+\begin{equation}\label{eq:cuts}
+                  \vol_d(Q)\ge N(2R)^d.
+\end{equation}
+At equality in \eqref{eq:cuts} the side lengths $L_i$ in units of
+$2R$ are integers and the centres, measured from a corner along
+the edges in the same units, form the grid
+$\prod_{i=1}^d\{1/2,3/2,\ldots,L_i-1/2\}$. This grid realizes equality.
+\end{theorem}
+
+\begin{corollary}[Totally separable packings]\label{cor:density}
+Let $1\le d\le23$. For a totally separable packing of $N$ balls
+of diameter one, let $K$ be the convex hull of their centres. Then
+$N\le\W(K)$. If such a packing, scaled to radius $R>0$, lies in a
+rectangular box $Q$, then \eqref{eq:cuts} holds with the same equality
+case. The maximum upper
+density of a totally separable packing of congruent balls is
+$\kappa_d/2^d$, where $\kappa_d$ is the volume of the unit ball.
+The cubic packing attains it.
+\end{corollary}
+
+For cubes in $4\le d\le23$, Theorem~\ref{thm:cuts} answers Problem~7
+of Bezdek and L\'angi \cite[pp.~19--20]{BL}, and
+Corollary~\ref{cor:density} proves Bezdek's Conjecture~1 \cite{B21}.
+In the plane G.~Fejes T\'oth and L.~Fejes T\'oth proved the finite
+packing bound for every convex quadrilateral and the density bound
+\cite[Theorem~3.1 and Corollary~3.2]{BL}. In dimension three, Bezdek and L\'angi
+\cite[p.~19]{BL} credit Kert\'esz \cite{K} with the cube packing
+bound and deduce the successive-cut bound from his method. Their
+Theorem~3.13 also bounds the sum of the surface areas of the cells.
+In dimension 24 the sharp cut and density questions remain undecided
+here. Section~\ref{sec:near} gives bounds within a factor $1.00007$
+for both problems and for Wills's lattice point bound.
+
+\subsection{Where the computation enters}
+Sections~\ref{sec:split}--\ref{sec:scalar} reduce \eqref{eq:h} to a
+slab of height one. An exact section formula measures the cost of
+moving its supporting planes. Integrating by parts on the sphere
+leaves one scalar differential inequality at a time, in order of
+decreasing intrinsic degree.
+
+Section~\ref{sec:hand} solves these inequalities by hand through
+dimension four. The cone obstruction in Section~\ref{sec:cone} is
+analytic. Section~\ref{sec:projection} stops after $r$ steps and
+recovers the last term by projection. Ehrhart's bound needs just
+the first scalar inequality.
+
+For Theorems~\ref{thm:h} and~\ref{thm:cuts} and
+Corollaries~\ref{cor:w} and~\ref{cor:density}, the proof uses
+Appendix~\ref{sec:cert} exactly in dimensions $5\le d\le23$.
+For Theorem~\ref{thm:p} the construction uses that appendix for
+$r\ge3$, with the cases $d\le4$ already covered by hand.
+The dimension-24 estimates and the numerical comparison of fixed
+cone radii also use the appendix.
+
+\section{A unit slab and two splitting arguments}\label{sec:split}
+\subsection{The functional}
+Write $B^d$ for the Euclidean unit ball, with $\kappa_0=1$. We use
+Steiner's normalization
+\[
+ \vol_d(K+tB^d)=\sum_{j=0}^d\kappa_{d-j} t^{d-j}V_j(K),\qquad t\ge0.
+\]
+In particular $2V_{d-1}$ is surface area for full-dimensional bodies.
+Hadwiger's integral representation \cite[p.~214, (1.2)]{H75} is
+\begin{equation}\label{eq:gaussian}
+ \W(K)=\int_{\R^d}e^{-\pi\dist(x,K)^2}\,dx .
+\end{equation}
+Indeed integrate the Steiner polynomial against $2\pi t e^{-\pi t^2}\dt$
+as in \cite[p.~214, (1.4)]{H75}.
+See also Alonso-Guti\'errez, Hern\'andez Cifre and Yepes Nicol\'as
+\cite[(1.4) and Theorem~A]{AHY}.
+
+Formula \eqref{eq:gaussian} gives continuity under Hausdorff convergence
+by domination using a common enclosing ball. It gives strict monotonicity
+under proper inclusion, since the integrands differ strictly in a
+neighbourhood of any point of the larger body outside the smaller.
+Squared distances add on orthogonal products, so $\W$ multiplies. A
+point factor leaves it unchanged, and for a box of side lengths $l_i$,
+\begin{equation}\label{eq:product}
+             \W(\rho Q)=\prod_i(1+\rho l_i)
+                       =\sum_{j=0}^d\rho^j V_j(Q).
+\end{equation}
+We use the standard monotonicity and continuity of the $V_j$ under
+inclusion and Hausdorff limits, for instance by the Kubota projection
+formula \cite{Sch}.
+
+If $E\cup F$ is convex then
+\begin{equation}\label{eq:valuation}
+  \W(E\cup F)+\W(E\cap F)=\W(E)+\W(F).
+\end{equation}
+In fact the segment joining nearest points of $E$ and $F$ to $x$ is
+covered by the two closed sets, so meets their intersection. Every
+point on it is at distance at most the larger of the two distances
+from $x$. Thus the intersection gives the maximum distance and the
+union gives the minimum. Comparing powers after dilation in
+\eqref{eq:valuation} gives the valuation identity for each $V_j$ as well.
+
+\subsection{Reduction to a slab}
+For horizontal bodies $A,B\subset\R^m$ write
+\[
+ H(A,B)=\conv\big((A\times\{0\})\cup(B\times\{1\})\big),\qquad
+ \Delta(A,B)=\W(H(A,B))-\W(A)-\W(B).
+\]
+The next lemma is the main step. We prove it in
+Sections~\ref{sec:identity}--\ref{sec:hand} and Appendix~\ref{sec:cert}.
+
+\begin{lemma}[Unit slab]\label{lem:slab}
+For $0\le m\le22$ one has $\Delta(A,B)\ge0$, with equality exactly
+when $A=B$.
+\end{lemma}
+
+\begin{proof}[Proof of the positive part of Theorem~\ref{thm:h} from the lemma]
+If $a\in E$ and $b\in F$ realize the distance, first variation along
+segments in $E$ and $F$ gives
+\[
+  (x-a)\cdot(b-a)\le0\le(y-b)\cdot(b-a)
+                   \qquad(x\in E,\ y\in F).
+\]
+Thus the required height coordinate exists. Use any such coordinate
+and any body $K$ containing $E\cup F$. Denote its parts at heights
+$t\le0$, $0\le t\le1$, $t\ge1$ by $K_-,K_*,K_+$, respectively, and
+its sections at $0,1$ by $A,B$, identified with horizontal bodies.
+Valuation gives
+\begin{align}
+ \W(K)-\W(E)-\W(F)
+  &=\big(\W(K_-)-\W(E)\big)+\big(\W(K_+)-\W(F)\big)\notag\\
+  &\quad+\big(\W(K_*)-\W(H(A,B))\big)+\Delta(A,B).
+ \label{eq:decompose}
+\end{align}
+All four terms are nonnegative. They vanish together exactly under
+the three geometric conditions of the theorem, by strict monotonicity
+and Lemma~\ref{lem:slab}. Take $K=\conv(E\cup F)$.
+\end{proof}
+
+\subsection{Splitting the lattice points}
+\begin{proof}[Proof of Corollary~\ref{cor:w}]
+If $G(K)=0$ the inequality is strict since $\W(K)\ge1$. Otherwise,
+take the hull of the lattice points. Whenever it contains two distinct
+lattice points, split the points at a half-integer in a coordinate
+in which they differ, with a point on each side. Take the two new
+hulls. They have a projection gap of at least one, so by
+Theorem~\ref{thm:h} the sum of their functionals is at most the
+parent's functional. The process ends in singletons, giving
+\[
+ G(K)\le \W\big(\conv(K\cap\Z^d)\big)\le\W(K).
+\]
+
+At equality $K$ is its lattice hull and every coordinate has integral
+extrema. Every choice of first split gives the same two outer bounds,
+so equality is necessary for \emph{every} such split. Fix a coordinate
+of positive width. Each half-integer between its extrema may be
+chosen first. Theorem~\ref{thm:h} forces a right prism between the
+two adjacent integer levels, even if the original split had a wider
+gap. Consecutive prisms have the same common section. Hence changing
+this coordinate to any value in its range preserves membership in $K$.
+Doing this one coordinate at a time gives the entire integral box.
+The converse follows from \eqref{eq:product}.
+\end{proof}
+
+Wills allowed bounded convex sets \cite[p.~57]{W73}. Passing to the
+closure can only increase the count. Equality requires every vertex
+of the resulting integral box to belong to the original set, which
+then contains their convex hull.
+
+We record the consequences for radii, mean width and diameter
+considered by Wills \cite[p.~59, after Satz~2]{W73},
+\cite[p.~510]{W78}. Bokowski \cite[pp.~93--95]{Bok} proved the
+parallel body bound and its consequences below for $2\le d\le5$.
+Corollary~\ref{cor:w} extends this family to $6\le d\le23$.
+Set $\rho_d=\kappa_d^{-1/d}$. For $d\le23$,
+\[
+      G(K)\le\vol_d(K+\rho_d B^d)
+             \le\kappa_d(R+\rho_d)^d,\qquad
+      G(K)\le\vol_d(K)(1+\rho_d/r)^d\quad(r>0),
+\]
+where $R,r$ are the circumradius and inradius. As Hadwiger observed
+\cite[p.~220, (3.2)]{H75}, $\W(K)\le\vol_d(K+\rho_d B^d)$ in every
+dimension. Indeed log convexity of $\Gamma$ gives
+$\kappa_i\ge\kappa_d^{i/d}$ for $0\le i\le d$, so the Steiner
+coefficients at radius $\rho_d$ are all at least one. For the
+last two estimates enclose $K$ in a ball, or put its inball at the
+origin and use $K+\rho_d B^d\subseteq(1+\rho_d/r)K$.
+
+For the mean width $\bar w$ and diameter $D$ this gives
+\[
+ G(K)\le \left(1+\kappa_d^{1/d}\bar w/2\right)^d
+       \le \left(1+\kappa_d^{1/d}D/2\right)^d .
+\]
+Indeed Urysohn's inequality bounds the volume of the parallel body
+by that of a ball of the same mean width $\bar w+2\rho_d$.
+
+\subsection{Splitting the centres}
+\begin{proof}[Proof of Theorem~\ref{thm:cuts}]
+Scale lengths to make the diameter one. Choose a ball in each cell.
+At each node of the binary tree of cuts take the hull of all descendant
+centres. They lie at least $1/2$ inside every ancestral cutting
+half-space, so the two child hulls have a unit projection gap.
+Induction from the leaves gives $N\le\W(K)$ for the root hull $K$,
+whatever the initial convex container. Now take $Q$ to be a box.
+Then $K$ lies in the inner box $\prod_i[1/2,L_i-1/2]$, whose
+functional is $\prod_i L_i$ by \eqref{eq:product}.
+
+At equality the root hull fills the inner box, and equality holds at
+every node. Whenever a node hull is a box, apply Theorem~\ref{thm:h}
+with the two planes at distance $1/2$ from the cut. The slab of the
+box is a right prism along the unit normal $e$ of the cut. In particular
+$e$ vanishes in the coordinates of zero width. If $e_i e_j\ne0$ for
+two distinct indices, intersect the middle section with a line through
+one of its points in direction $e_j\mathbf e_i-e_i\mathbf e_j$, where
+$\mathbf e_i$ are coordinate unit vectors. At an endpoint of this
+intersection the point is still in the box and one of those two
+coordinates is at its bound. It cannot move both ways along $e$,
+contrary to the prism property.
+
+Thus each cut is axial. The child hulls are boxes, keeping all but one
+interval and replacing that interval $[a,b]$ by $[a,c]$ and $[c+1,b]$.
+Starting at singleton leaves, induction shows that every node hull
+has integral side lengths and that its centres fill the step-one grid
+from its lower corner. This gives the stated grid at the root, including
+zero lengths of the inner box. Successive coordinate cuts into unit
+cubes realize the grid.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:density}]
+Use unit diameter. In a finite totally separable family, separate
+any two balls by a hyperplane missing all interiors and recurse in
+both subfamilies until each contains one ball. The same induction on
+centre hulls gives $N\le\W(K)$. If there is an enclosing box, cutting
+the current cell at each separation gives the successive cuts required
+by Theorem~\ref{thm:cuts}, including at equality.
+
+For disks with a two-dimensional hull the bound on $N$ is the
+convex polygon case of the Oler inequality of Bezdek and L\'angi
+\cite[Theorem~1]{BL20}, since $\W(K)$ is area plus half the
+perimeter plus one.
+
+For the $N_R$ balls meeting the observation ball $RB^d$, the
+centres lie in $(R+1/2)B^d$. Consequently
+\[
+        N_R\le\W((R+1/2)B^d)=\kappa_d R^d+O_d(R^{d-1}).
+\]
+The volume covered inside the observation ball is at most
+$N_R\kappa_d/2^d$. Divide this volume by $\kappa_d R^d$ and take
+the upper limit as $R\to\infty$. Balls centred on $\Z^d$ have density
+$\kappa_d/2^d$ and are totally separable by half-integer coordinate
+planes.
+\end{proof}
+
+\subsection{The convex hull of the balls}
+For $3\le d\le23$ we recover the sausage inequality in Conjecture~3
+of Bezdek and L\'angi \cite[p.~21]{BL}. Stolzenberg's preprint
+\cite[Theorem~1.1]{St} gives this inequality and its equality case
+for arbitrary packings in $d\ge5$. For totally separable
+packings in $3\le d\le41$, the Lean project of wispiANt \cite{Lean}
+gives the inequality. Its argument also splits the centres along a
+separating hyperplane and takes the two child hulls. It estimates the
+volume gained after adding a ball.
+
+For a totally separable packing of $N>1$ balls of diameter one,
+write $K$ for the hull of their centres. The hull of the balls is
+$K+\half B^d$. Put $q_i=\kappa_i/2^i$. Then $q_0=q_1=1$ and
+$q_i<q_{i-1}$ for $i\ge2$, by slicing a ball of diameter one.
+Steiner's formula and Corollary~\ref{cor:density} give
+\[
+ \vol_d(K+\half B^d)
+   =q_d+\sum_{j=1}^d q_{d-j}V_j(K)
+   \ge q_d+q_{d-1}\big(\W(K)-1\big)
+   \ge q_d+(N-1)q_{d-1}.
+\]
+For $d\ge3$, $q_{d-2}>q_{d-1}$, so equality forces $V_2(K)=0$
+and hence collinear centres.
+Their span has length at least $N-1$, with equality exactly when
+consecutive centres are one unit apart. So equality holds exactly when
+the centres are collinear and consecutive centres are one unit apart.
+In dimensions three and four the proof is computer-free.
+
+\section{An exact section formula and the obstruction}\label{sec:identity}
+The sections of $H(A,B)$ are the Minkowski interpolants
+$C_t=(1-t)A+tB$. Hadwiger's section inequality
+\cite[p.~218, (2.4)]{H75}, also \cite[Theorem~A(ii)]{AHY}, gives
+\[
+ \W(H(A,B))\ge\half\big(\W(A)+\W(B)\big)+\int_0^1\W(C_t)\dt .
+\]
+For unequal sections the integral can be too small to supply the
+other half of the endpoint sum. We calculate exactly what the
+inequality discards. It depends on the speed of each supporting plane.
+
+\subsection{Horizontal normal coordinates}
+Take $m\ge2$ and first assume that the support functions of $A,B$
+are smooth with positive curvature radii. For $\theta\in S^{m-1}$ write
+\[
+ h_t(\theta)=\max_{x\in C_t} x\cdot\theta=h_A(\theta)+tp(\theta),
+ \qquad p=h_B-h_A,\qquad R_t=\nabla^2 h_t+h_t I.
+\]
+Derivatives on the sphere are covariant. The eigenvalues of $R_t$ are
+the principal radii, and $e_j(R)$ denotes their $j$th elementary
+symmetric function, with $e_0=1$. Let $d\sigma$ be spherical area and put
+\[
+ I_k=\int_0^\infty r^{k-1}e^{-\pi r^2}\,dr=\frac1{k\kappa_k},
+ \qquad \alpha_k=\frac{k\kappa_k}{\kappa_{k-1}}\quad(k\ge1).
+\]
+Set $\mu_0(t)=\vol_m(C_t)$ and define measures on the sphere by
+\begin{equation}\label{eq:measures}
+ d\mu_k(t,\theta)= I_k e_{m-k}(R_t(\theta))\,d\sigma(\theta)
+                      \qquad(1\le k\le m).
+\end{equation}
+In particular $\mu_m$ is uniform probability and is independent of $t$.
+When a sum of integrals includes $k=0$ we use scalar multiplication
+by $\mu_0(t)$.
+
+The boundary point of normal $\theta$ is $X_t=h_t\theta+\nabla h_t$.
+Its tangential differential is $R_t$, so $x=X_t+r\theta$, $r>0$,
+parametrizes the exterior with Jacobian
+$\det(R_t+rI)=\sum_{k=1}^m r^{k-1} e_{m-k}(R_t)$.
+Integration in \eqref{eq:gaussian} gives
+\[
+ \W(C_t)=\mu_0(t)+\sum_{k=1}^m\int d\mu_k(t),\qquad
+ \int d\mu_k(t)=V_{m-k}(C_t).
+\]
+The second identity follows by dilation and comparison of degrees.
+When $m=1$, use the two endpoints of an interval with the two normals
+in $S^0$, each of weight $I_1=1/2$. The same formulas hold.
+
+\subsection{The cost of moving a supporting plane}
+Put $H_0=1$. For $k\ge1$ and $s\ge0$ set
+\begin{align}
+ H_k(s)&=(1+s^2)^{-k/2}
+          +ks\int_0^s (1+x^2)^{-1-k/2}\,dx, \label{eq:H}\\
+ \lambda_k(s)&=H_k(s)-\alpha_k s/2
+          =k\int_s^\infty(x-s)(1+x^2)^{-1-k/2}\,dx .\label{eq:lambda}
+\end{align}
+Indeed $H_k(0)=1$, $H'_k(0)=0$ and
+\[
+ H_k''(s)=k(1+s^2)^{-1-k/2},\qquad H'_k(\infty)=\alpha_k/2
+\]
+by the beta integral. In particular $0<\lambda_k\le1$.
+
+\begin{lemma}\label{lem:identity}
+For the hull of the two sections we have
+\begin{equation}\label{eq:half}
+ \W(H(A,B))-\half\big(\W(A)+\W(B)\big)
+    = \int_0^1\sum_{k=0}^m\int H_k(|p|)\,d\mu_k(t)\dt .
+\end{equation}
+On an interval $[a,b]$ of arbitrary positive height, the same formula
+uses integration from $a$ to $b$ and $p=(h_B-h_A)/(b-a)$.
+\end{lemma}
+\begin{proof}
+Fix $x\in\R^m$, $y\in\R$ and consider
+\[
+   g(t)=\exp\big(-\pi(\dist(x,C_t)^2+(y-t)^2)\big).
+\]
+Its maximum is the integrand for the hull. Interpolating nearest
+points at two heights and using convexity of the squared norm proves
+that $\log g$ is concave. Also $g$ is Lipschitz, since
+$d_H(C_t,C_v)\le |t-v|\|p\|_\infty$, where $d_H$ is Hausdorff
+distance. A unimodal absolutely continuous function has total
+variation equal to twice its maximum minus its two end values. Thus
+\[
+   \max g=\half\left(g(0)+g(1)+\int_0^1 |g'(t)|\dt\right).
+\]
+
+Extend support functions and $p$ by positive homogeneity. We have
+\[
+ \half\dist(x,C_t)^2
+   =\max_{v\in\R^m}\big(x\cdot v-h_t(v)-\half |v|^2\big).
+\]
+For $q=\proj_{C_t}x$, replacing $h_t(v)$ by $q\cdot v$ gives the upper
+bound $\half|x-q|^2$, attained uniquely at $v=x-q$ by the projection
+inequality. This maximizer depends continuously on $t$. Evaluating
+the difference quotients at the old and new maximizers therefore
+gives derivative $-p(x-q)$ for half the squared distance. Writing
+$x-q=r\theta$, with the slope term taken as zero at $r=0$, yields
+\[
+             g'(t)=2\pi g(t)\big(y-t+rp(\theta)\big).
+\]
+Integrating $|g'|/2$ in $y$ gives $e^{-\pi r^2}J(rp)$, where
+\[
+  J(b)=\pi\int_\R |z+b|e^{-\pi z^2}\,dz,\qquad
+  J(0)=1,\quad J'(0)=0,\quad J''(b)=2\pi e^{-\pi b^2}.
+\]
+The average of $J(rs)$ against $r^{k-1}e^{-\pi r^2}\,dr/I_k$ is
+$H_k(|s|)$. Indeed its second derivative is
+\[
+ \frac{2\pi}{I_k}\int_0^\infty r^{k+1} e^{-\pi(1+s^2)r^2}\,dr
+    = k(1+s^2)^{-1-k/2}
+\]
+since $2\pi I_{k+2}=kI_k$, and the initial data agree. Gaussian
+moments justify differentiation. Interior points contribute $\mu_0(t)$.
+Tonelli's theorem and the normal coordinates give \eqref{eq:half}.
+The argument uses actual height throughout, so applies on $[a,b]$.
+\end{proof}
+
+\subsection{A cone in dimension 24}\label{sec:cone}
+\begin{proof}[Proof of the negative part of Theorem~\ref{thm:h}]
+Take $A=\{0\}$ and $B=sB^m$, giving a cone with $p=s$. At $s=1$
+this is Betke's example \cite[p.~208]{B77} with the ends interchanged.
+The two ends at heights zero and one are at distance one. Expanding
+$\kappa_m(ts+r)^m$ in $r$ gives
+$V_j(C_t)=a_j(ts)^j$, where $a_j=\binom mj\kappa_m/\kappa_{m-j}$.
+Add a small ball to both ends and pass to the limit to apply
+\eqref{eq:half}. Integration of $t^j$ gives
+\begin{equation}\label{eq:cone}
+ \Delta(A,B)=\sum_{j=0}^m a_j s^j
+ \left(\frac{H_{m-j}(s)}{j+1}-\frac{1+\mathbf1_{\{j=0\}}}{2}\right).
+\end{equation}
+The constant and linear terms vanish. The $j=0$ summand contributes
+$m s^2/2$ at second order, and the $j=2$ summand contributes
+$-a_2s^2/6=-\pi(m-1)s^2/6$. Thus the coefficient is exactly
+\eqref{eq:cutoff}. It is negative for $m=23$, giving failure in
+dimension 24 for small positive $s$. Embedding gives failure in all
+higher dimensions. One can even increase the gap by $3\varepsilon$
+and thicken both ends by $\varepsilon$ to get full-dimensional
+examples at distance greater than one, by continuity.
+\end{proof}
+
+For an explicit example take $m=23$ and $s=1/10$. Twice integrating
+the quadratic Taylor upper bound for $(1+x)^{-1-k/2}$ at $x=0$,
+with $x$ the squared integration variable, gives
+\[
+ H_k(s)\le 1+\frac k2 s^2-\frac{k(k+2)}{24}s^4
+                       +\frac{k(k+2)(k+4)}{240}s^6 .
+\]
+All summands of \eqref{eq:cone} from $j=2$ on are negative since
+$H_k(s)\le1+ks^2/2\le1.115$. Use $a_0=1$, $a_1=1048576/88179$ and
+$a_{j+2}/a_j=2\pi(22-j)/((j+1)(j+2))$, replacing $\pi$ by its lower
+bound $3.14159$ in this recurrence. For $j=0,\ldots,7$ the resulting
+upper bounds on the summands, rounded up in units of $10^{-6}$, are
+\[
+ 112669,\quad 64129,\quad -91453,\quad -58955,\quad
+ -20361,\quad -4972,\quad -941,\quad -144 .
+\]
+Their sum is $-28$ in these units, already enough for strict failure.
+
+For comparison, the first dimensions in which \eqref{eq:cone} is
+negative for the fixed radii $1$, $1/2$ and $1/10$ are respectively
+$42$, $29$ and $24$ (Appendix~\ref{sec:radii}). Thus shrinking the
+base brings the failure down to dimension 24. The sign argument at
+$s=0$ and the explicit example above use no numerical search.
+
+\section{From sections to scalar inequalities}\label{sec:scalar}
+To obtain the second half of the endpoint sum in \eqref{eq:half},
+we integrate one intrinsic volume at a time. Differentiating its
+measure introduces the measure of the next lower degree. A monotonicity
+condition on the multiplier gives a sign to the extra term containing
+spherical derivatives.
+
+\subsection{Variation of the measures}
+On a linear interval the normal velocity of $X_t$ is $p$, so
+\begin{equation}\label{eq:volume}
+ \mu'_0(t)=\int p\det R_t\ds=\alpha_1\int p\,d\mu_1(t).
+\end{equation}
+For $m=1$ this just differentiates the length of an interval.
+
+\begin{lemma}\label{lem:var}
+For $1\le k<m$ and any locally Lipschitz nondecreasing
+$\phi\colon\R\to\R$,
+\begin{equation}\label{eq:var}
+ \int \phi(p)\,\partial_t d\mu_k(t)
+       \le \alpha_{k+1}\int p\phi(p)\,d\mu_{k+1}(t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $j=m-k$ and $T=D e_j(R_t)$ with respect to the trace pairing.
+Diagonalization shows that $T$ is positive semidefinite and
+$\tr T=k e_{j-1}(R_t)$. Indeed each diagonal entry in a principal
+frame is the elementary symmetric function of degree $j-1$ in the
+other radii, so each monomial occurs $k$ times in the trace.
+
+Also $T$ is divergence free. The tensor $R_t$ is Codazzi, that is,
+$\nabla_a(R_t)_{cb}=\nabla_b(R_t)_{ca}$. This follows by taking
+tangential parts of the commuting ambient derivatives of $X_t$.
+Starting from $D e_1=I$, apply the recurrence
+\[
+              D e_j=e_{j-1}I-(D e_{j-1})R_t .
+\]
+In the divergence of the product the term differentiating $D e_{j-1}$
+vanishes by induction. The other contracts to $\nabla e_{j-1}$ by
+the Codazzi identity, proving the assertion.
+
+Differentiate \eqref{eq:measures} and first take smooth $\phi$.
+Integration by parts on the sphere gives
+\begin{align*}
+ \int\phi(p)\,\partial_t d\mu_k(t)
+  &= I_k\int\phi(p)\big(\tr(T\nabla^2p)+p\tr T\big)\ds\\
+  &= \alpha_{k+1}\int p\phi(p)\,d\mu_{k+1}(t)
+        -I_k\int\phi'(p)\langle T\nabla p,\nabla p\rangle\ds ,
+\end{align*}
+where $kI_k/I_{k+1}=\alpha_{k+1}$. The subtracted integral is
+nonnegative. Approximate $\phi$ on the bounded slope range by
+smooth nondecreasing functions to obtain \eqref{eq:var}.
+\end{proof}
+
+\subsection{Multipliers for the endpoint sums}
+Start with $f_0(u,s)=u$ on $[0,1]\times[0,\infty)$. We use locally
+Lipschitz functions $f_k$ with values in $[0,1]$, nonincreasing in $s$
+and independent of $s$ for all sufficiently large $s$. Require
+\begin{equation}\label{eq:boundary}
+ f_k(0,s)=0,\qquad f_k(1,s)=1,\qquad f_k(u,0)=u
+\end{equation}
+and, for each $s$ and almost every $u$,
+\begin{equation}\label{eq:step}
+   \partial_u f_k(u,s)\le \lambda_k(s)+\alpha_k s f_{k-1}(u,s)
+                        \qquad (k\ge1).
+\end{equation}
+The height variable will run in opposite directions according to
+the sign of the support slope. For $0\le t\le1$ set
+\begin{equation}\label{eq:b}
+ b_k(t,z)=
+ \begin{cases}
+      1/2-f_k(1-t,z),&z\ge0,\\
+      f_k(t,-z)-1/2,&z<0 .
+ \end{cases}
+\end{equation}
+The two branches agree at zero by \eqref{eq:boundary}, and $b_k$
+is nondecreasing in $z$. It goes from $-1/2$ at $t=0$ to $1/2$
+at $t=1$, with $b_0=t-1/2$. For either sign, \eqref{eq:step}
+amounts to
+\begin{equation}\label{eq:bder}
+ \partial_t b_k(t,z)+\alpha_k z b_{k-1}(t,z)\le H_k(|z|).
+\end{equation}
+
+\begin{lemma}[Endpoint estimate]\label{lem:end}
+Suppose \eqref{eq:boundary}--\eqref{eq:step} hold through index
+$r<m$. For smooth sections as above,
+\begin{align}
+ \frac{T_r^m(A)+T_r^m(B)}2
+ &\le \int_0^1\sum_{k=0}^r\int H_k(|p|)\,d\mu_k(t)\dt \notag\\
+ &\qquad+\alpha_{r+1}\int_0^1\int p b_r(t,p)\,d\mu_{r+1}(t)\dt .
+ \label{eq:end}
+\end{align}
+\end{lemma}
+\begin{proof}
+Differentiate $\sum_{k=0}^r\int b_k(t,p)\,d\mu_k(t)$, using the
+scalar convention for $k=0$. The slope $p$ is fixed in $t$.
+Apply \eqref{eq:volume} and \eqref{eq:var} to the measure derivatives.
+At each index $1\le k\le r$ the term coming from the preceding
+measure combines with $\partial_t b_k$ as in \eqref{eq:bder}.
+The derivative of $b_0$ is one. Only the term involving
+$d\mu_{r+1}$ remains unpaired. The multipliers have uniform
+Lipschitz bounds on the compact slope range, so Fubini's theorem
+justifies the almost everywhere differentiation and integration.
+The two end values give the left side of \eqref{eq:end}.
+\end{proof}
+
+\subsection{The last index and equality}
+For $m\ge1$ define
+\begin{equation}\label{eq:M}
+ M_m(s)=\lambda_m(s)+\alpha_m s\int_0^1 f_{m-1}(u,s)\du-1 .
+\end{equation}
+
+\begin{proposition}\label{prop:criterion}
+Given the functions through index $m-1$, all horizontal bodies satisfy
+\begin{equation}\label{eq:margin}
+   \Delta(A,B)\ge\int_{S^{m-1}} M_m(|h_B-h_A|)\,d\mu_m.
+\end{equation}
+In particular the unit slab lemma follows in horizontal dimension
+$m$ if $M_m(s)>0$ for $s>0$.
+\end{proposition}
+\begin{proof}
+For smooth bodies take $r=m-1$ in \eqref{eq:end}. Its left side is
+$(\W(A)+\W(B))/2-1$ because the omitted measure has mass one.
+The measure $\mu_m$ is fixed, and at each direction, with $s=|p|$,
+\[
+       \int_0^1 p b_{m-1}(t,p)\dt
+              =s\left(\half-\int_0^1 f_{m-1}(u,s)\du\right).
+\]
+Subtracting the estimate from \eqref{eq:half} proves \eqref{eq:margin}.
+
+For arbitrary $A,B$, average their support functions with smooth
+probability kernels on the rotation group supported near the identity,
+then add small positive constants. These are support functions of
+Minkowski averages enlarged by balls. They are smooth with positive
+radii and converge uniformly to the original supports. In one
+dimension just add small intervals. The hulls converge in Hausdorff
+distance, and the right side of \eqref{eq:margin} converges by
+continuity of $M_m$ and independence of $\mu_m$ from the bodies.
+Now $M_m(0)=0$. Distinct support functions differ on a nonempty
+open set of positive $\mu_m$-measure. For $A=B$, the product
+$A\times[0,1]$ gives equality.
+\end{proof}
+
+The lower bound survives repeated splitting. For any tree of
+half-integer splits used in Corollary~\ref{cor:w}, let $A_v,B_v$
+be the sections of the parent hull at the two integer levels adjacent
+to the split at an internal node $v$. Whenever the criterion holds
+for $m=d-1$, summing \eqref{eq:decompose} and \eqref{eq:margin} gives
+\[
+  \W(K)-G(K)\ge
+      \sum_v\int M_m(|h_{B_v}-h_{A_v}|)\,d\mu_m .
+\]
+The parent and child functionals telescope and each leaf has
+functional one. This records a contribution to the deficit from
+every pair of unequal sections in the range of the unit slab lemma.
+
+\subsection{An estimate in dimension 24}\label{sec:near}
+The first dimension of failure still admits a small additive error.
+Set $\varepsilon=7/100007$. The functions through index 22 constructed
+in Appendix~\ref{sec:cert} give $M_{23}(s)\ge-\varepsilon$ for all
+$s\ge0$ by Appendix~\ref{sec:m23}. Since $\mu_{23}$ is a probability
+measure, \eqref{eq:margin} and \eqref{eq:decompose} give
+\[
+ \W\big(\conv(E\cup F)\big)\ge\W(E)+\W(F)-\varepsilon
+       \qquad(\dist(E,F)\ge1,\ E,F\subset\R^{24}).
+\]
+The cone with $s=423/5000$ has difference less than
+$-6.77\cdot10^{-5}$ by Appendix~\ref{sec:radii}, so any uniform
+additive error must exceed $6.77\cdot10^{-5}$.
+
+A splitting tree with $n\ge1$ leaves has exactly $n-1$ joins. For a
+lattice hull or a hull of centres as in Section~\ref{sec:split}, this
+gives $\W(K)\ge n-(n-1)\varepsilon$. Since
+$(1-\varepsilon)^{-1}=1.00007$ exactly, we obtain
+\[
+  G(K)-1\le 1.00007\big(\W(K)-1\big),\qquad
+  N-1\le 1.00007\big(\W(K_{\rm c})-1\big),
+\]
+where $K$ is any body in $\R^{24}$ and $K_{\rm c}$ is the hull of
+centres in diameter-one units. The first bound uses monotonicity
+and also holds if $G(K)=0$. For either successive cuts or totally
+separable packings in a box the second gives
+\[
+       N-1\le 1.00007\left(\frac{\vol_{24}(Q)}{(2R)^{24}}-1\right).
+\]
+Applying the centre bound in expanding observation balls as in
+Corollary~\ref{cor:density} bounds the upper density of a totally
+separable packing by $1.00007\,\kappa_{24}/2^{24}$.
+
+\section{The computer-free range}\label{sec:hand}
+For the first three indices \eqref{eq:H} gives
+\[
+ H_1(s)=\sqrt{1+s^2},\qquad H_2(s)=1+s\arctan s,\qquad
+ H_3(s)=\frac{1+2s^2}{\sqrt{1+s^2}},
+\]
+and $\alpha_1=2$, $\alpha_2=\pi$, $\alpha_3=4$. Put $q=\min(s,1)$,
+$w=u(1-u)$ and take
+\begin{equation}\label{eq:manual}
+      f_1=u-qw,\qquad
+      f_2=\max\{0,u-(\pi/2)qw\}.
+\end{equation}
+They have the prescribed boundary values, range and monotonicity.
+The first inequality \eqref{eq:step} follows from
+$1+|s-q|\le H_1(s)$. For the second, where the maximum in
+\eqref{eq:manual} is zero, the derivative is zero almost everywhere
+and the right side is nonnegative. For the other branch the required
+bound, with $v=1-2u$, is
+\[
+   \frac\pi2(s-q)v+\frac\pi4 sq(1-v^2)\le s\arctan s .
+\]
+When $s\le1$ use $\arctan s\ge\pi s/4$ by concavity. When $s\ge1$
+the maximum over $-1\le v\le1$ occurs at $v=1-1/s$. With $z=1/s$
+the inequality becomes
+\[
+          \arctan z\le(\pi/4)(2z-z^2)\qquad(0\le z\le1).
+\]
+The difference of right and left sides vanishes at both ends.
+Its derivative changes sign once, from positive to negative, since
+$(1-z)(1+z^2)$ decreases from one to zero.
+
+For $s>0$ we have $M_1=H_1-1>0$ and
+$M_2=s\arctan s-(\pi/6)sq>0$. Integrating the unclipped expression
+for $f_2$ gives
+\[
+            M_3(s)\ge H_3(s)-1-(\pi/3)sq .
+\]
+The ratio $(H_3(s)-1)/s$ increases by convexity, whereas
+$(H_3(s)-1)/s^2=\int_0^1(1-t)H_3''(ts)\dt$ decreases. At $s=1$
+both equal $3/\sqrt2-1>\pi/3$. This proves strict positivity on
+both sides of one.
+
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:slab}]
+The preceding computation and Proposition~\ref{prop:criterion}
+give the lemma for $m=1,2,3$, and $m=0$ is immediate.
+Appendix~\ref{sec:cert} constructs $f_1,\ldots,f_{22}$ satisfying
+\eqref{eq:boundary}--\eqref{eq:step} and proves $M_{22}(s)>0$ for
+$s>0$. Apply the proposition for $m=22$. Isometric embedding of the
+horizontal space in $\R^{22}$ preserves $\Delta$ and the condition
+$A=B$, giving all intermediate dimensions.
+\end{proof}
+
+\section{Keeping the leading terms in every dimension}\label{sec:projection}
+The coefficient $c_m$ precludes using the last-index argument in
+arbitrary dimension. We stop instead at $r<m$ in \eqref{eq:end}.
+The remaining term can be bounded by an intrinsic volume of a single
+projection, even when there are many integer sections.
+
+\subsection{Section identities by degree}
+Let $m=d-1\ge1$ and let $P$ project off the last coordinate.
+Write $C_t=\{x\in\R^m:(x,t)\in K\}$, with nonempty sections for
+$a\le t\le b$. First take $a<b$ and assume that $K$ is a convex
+stack, meaning that the sections interpolate Minkowski linearly
+between successive heights of a finite partition of $[a,b]$.
+Suppose the knot sections have smooth support functions and positive
+radii. On each open interval write $p=\partial_t h_t$, which can
+change from interval to interval.
+
+\begin{proposition}\label{prop:graded}
+For such a stack and $0\le k\le m$,
+\begin{equation}\label{eq:stack}
+ V_{d-k}(K)=\frac{V_{d-k}(C_a)+V_{d-k}(C_b)}2
+         +\int_a^b\int H_k(|p|)\,d\mu_k(t)\dt .
+\end{equation}
+For $1\le k\le m$ the corresponding projection identity is
+\begin{equation}\label{eq:flat}
+ V_{d-k}(PK)=\frac{V_{d-k}(C_a)+V_{d-k}(C_b)}2
+          +\frac{\alpha_k}2\int_a^b\int |p|\,d\mu_k(t)\dt .
+\end{equation}
+For an arbitrary body $K$ and $1\le j\le d$ we have
+\begin{equation}\label{eq:simple}
+  0\le V_j(K)-V_j(PK)\le\int_a^b V_{j-1}(C_t)\dt .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Sum \eqref{eq:half} over the intervals at their actual heights.
+The two halves at an internal knot cancel the whole section
+subtracted in \eqref{eq:valuation}. Under dilation by $\rho>0$ the
+support slopes stay fixed, the measures scale by $\rho^{m-k}$ and
+the height element by $\rho$. Comparing powers gives \eqref{eq:stack}.
+The constant term is already accounted for by the end sections.
+
+Compress the height by a factor $\varepsilon>0$. The stack tends
+to $PK$ in a horizontal plane. In the integral for $k\ge1$,
+\[
+ \varepsilon H_k(|p|/\varepsilon)=
+       \alpha_k|p|/2+\varepsilon\lambda_k(|p|/\varepsilon),
+\]
+and the last term lies between zero and $\varepsilon$. This proves
+\eqref{eq:flat}. Subtracting the two formulas leaves the integral
+of $\lambda_k$ against a measure of mass $V_{m-k}(C_t)$ at each
+height, proving \eqref{eq:simple}. For $j=d$ use Cavalieri's formula.
+
+For general knot sections use the same horizontal rotation average
+and the same added ball at every knot, as in
+Proposition~\ref{prop:criterion}. A section family is convex as a
+stack exactly when its supports are concave in height in every
+direction. Common smoothing preserves this condition, including
+at the knots. The inequalities thus pass to arbitrary convex stacks
+by continuity and bounded convergence.
+
+For a general body, interpolate its sections on nested partitions
+of mesh tending to zero, always including the two ends. These
+inscribed convex stacks converge to $K$. Indeed, the supports of the
+sections are concave in height, hence continuous at each interior
+height, and uniformly Lipschitz in direction by boundedness of $K$.
+The interpolated sections therefore converge in Hausdorff distance
+at each interior height and agree at the endpoints. This also proves
+convergence of the stacks by compactness. A common enclosing ball
+bounds the integrands in \eqref{eq:simple}, giving the limit.
+For a body of zero height the projection is an isometry.
+\end{proof}
+
+For the right inequality of \eqref{eq:compare}, iterate the lower
+bound of \eqref{eq:simple} to get $\vol_j(P_I K)\le V_j(K)$ for
+$|I|=j$. For the left inequality use induction on dimension in
+\[
+        V_j(K)\le V_j(PK)+\int_a^b V_{j-1}(C_t)\dt .
+\]
+The projection sums bounding the first term count the coordinate
+sets omitting the last axis. The integrals of the projection sums
+for the sections count those containing it by Fubini, since projecting
+while keeping height commutes with sectioning. The cases $j=0$,
+$j=d$ and $d=1$ are immediate.
+
+\subsection{Summing over integer sections}
+Ehrhart \cite[Theorems~3--5 and p.~144, remark~2]{E} already used
+integer sections in dimensions two and three and discussed iteration
+in higher dimensions. For polytopes with integer vertex heights,
+Henriksson \cite[Lemmas~4.2--4.3]{Hen} uses Minkowski interpolation
+and the lateral facet factor $H_1(|p|)=\sqrt{1+p^2}$. For a
+full-dimensional lattice polytope $K$ in $d\ge3$, adding his
+estimates \cite[(5.2)--(5.3)]{Hen} gives the $r=1$ section bound
+below with remainder $(\Lambda_d+2)V_{d-2}(K)$, where $\Lambda_d$
+is the constant in his Theorem~4.5. Our remainder at $r=1$ is
+$V_{d-2}(PK)$.
+
+Fix $0\le r\le22$, using \eqref{eq:manual} for $r\le2$ and the
+appendix for larger $r$. Only $f_0$ is needed at $r=0$. We assume
+$d\ge r+2$ and write $j=m-r\ge1$. The following estimate retains
+enough of the difference between its two sides to settle equality
+after passage to nonsmooth bodies.
+
+\begin{lemma}\label{lem:sweep}
+For every body $K\subset\R^d$,
+\begin{equation}\label{eq:sweep}
+ \sum_{i\in\Z,\ C_i\ne\varnothing} T_r^m(C_i)
+            \le T_r^d(K)+V_j(PK).
+\end{equation}
+If $X$ is the stack interpolating the nonempty integer sections
+from the first to the last, at heights $a_0<b_0$, then
+\begin{align}
+ T_r^d(X)+V_j(PX)-\sum_{i=a_0}^{b_0} T_r^m(C_i)
+ \ \ge\ \eta^j\left(V_j(PX)-
+               \frac{V_j(C_{a_0})+V_j(C_{b_0})}2\right)
+ \label{eq:strict}
+\end{align}
+for some $\eta>0$ depending only on the chosen $f_r$.
+\end{lemma}
+
+\begin{proof}
+Without integer sections \eqref{eq:sweep} is immediate. For a
+single section $C$, monotonicity bounds its terms of degrees
+$m,\ldots,j+1$ by the same degrees in $T_r^d(K)$, and its last
+term $V_j(C)$ by $V_j(PK)$. Otherwise convexity gives an integer
+section at every intermediate integer. The interpolant $X$ is
+convex by concavity of the section supports and lies in $K$. It
+suffices to prove \eqref{eq:strict}, first for a horizontally
+smoothed stack and then by continuity.
+
+On each $[i,i+1]$ apply \eqref{eq:end} with local height $v=t-i$.
+The last integrand satisfies
+\[
+  p b_r(v,p)=\half |p|-|p|f_r(u,|p|),\qquad
+  u=\begin{cases}1-v,&p\ge0,\\ v,&p<0.\end{cases}
+\]
+For the moment drop the subtracted term. Add over the intervals,
+then restore the missing halves of the first and last sections
+on both sides. On the right, \eqref{eq:stack} for $k=0,\ldots,r$
+uses the endpoint terms of degrees $m,\ldots,j+1$ since the
+sections have $V_d=0$. Formula \eqref{eq:flat} for $k=r+1$ uses
+exactly the remaining endpoint degree $j$. Thus we obtain
+\eqref{eq:sweep} for $X$. The resetting of the multipliers at a knot
+presents no difficulty because their endpoint values are independent
+of the slope.
+
+To recover the dropped term choose $0<\eta\le1/2$ such that
+$f_r(u,s)\ge1/2$ for $1-\eta\le u\le1$ and every $s$. This follows
+by compactness from continuity, the endpoint value and constancy for
+large $s$. In each direction on a unit interval the density of
+$\mu_{r+1}$ is proportional to $e_{j-1}(R_v)$ in local coordinates.
+Since
+\[
+ R_{\eta v}=(1-\eta)R_0+\eta R_v\succeq\eta R_v ,
+\]
+monotonicity of the eigenvalues gives
+\[
+ \int_0^\eta e_{j-1}(R_v)\,dv
+       \ge\eta^j\int_0^1 e_{j-1}(R_v)\,dv .
+\]
+This includes $e_0=1$. The same bound holds on the last fraction
+$\eta$ by reversal. Use the first fraction for $p\ge0$ and the last
+for $p<0$. The dropped contribution is therefore at least
+$\eta^j(\alpha_{r+1}/2)\int_{a_0}^{b_0}\int |p|\,d\mu_{r+1}(t)\dt$.
+By \eqref{eq:flat} this is the right side of \eqref{eq:strict}.
+Both sides now involve only intrinsic volumes, so common smoothing
+can be removed.
+\end{proof}
+
+\subsection{Induction and the equality cases}
+\begin{proof}[Proof of Theorem~\ref{thm:p}]
+Fix $r$ and induct on $d$. In dimensions $d\le r+1$ the result is
+Corollary~\ref{cor:w}, since $A_0=V_0$. For $r\le2$ these starting
+dimensions are covered by the hand proof. For $d\ge r+2$ keep
+$j=m-r$ as above. For any $I\subseteq\{1,\ldots,m\}$,
+\begin{equation}\label{eq:fub}
+ \sum_{i\in\Z,\ C_i\ne\varnothing}\vol_{|I|}(P_I C_i)
+ \le \vol_{|I|+1}(P_{I\cup\{d\}}K)+\vol_{|I|}(P_I K).
+\end{equation}
+Indeed, over each point of $P_I K$ the vertical fibre of
+$P_{I\cup\{d\}}K$ is an interval. It contains at most one plus its
+length in integers. Integration proves the claim. The empty set of
+coordinates simply counts the integer heights.
+
+Sum the induction bounds for the sections. Bound their leading terms
+by \eqref{eq:sweep} and their remaining terms by \eqref{eq:fub} for
+$|I|\le j-1$. This counts every coordinate set of size at most $j$
+containing the last coordinate and every set of size at most $j-1$
+omitting it. The missing sets are the horizontal sets of size $j$.
+Their contribution $A_j(PK)$ dominates $V_j(PK)$ by
+\eqref{eq:compare}, proving \eqref{eq:p}.
+
+It remains to show that equality forces an integral box. We use
+Henze's cell argument \cite[Lemmas~1.1 and~2.1]{Henze} also for
+lower-dimensional bodies. Henze credits Betke and Wills for the
+fundamental cell bound. Suppose first that $r=0$ or $\dim K\le j$.
+In the first case $V_d=A_d$. In the second all terms of degrees
+above $j$ vanish. In either case the right side of \eqref{eq:p} is
+\begin{equation}\label{eq:cubes}
+       \sum_{i=0}^d A_i(K)=\vol_d(K+[0,1]^d).
+\end{equation}
+Adding a unit coordinate segment increases volume by the volume of
+the perpendicular projection, by integration along fibres. Iterating
+in distinct coordinates gives \eqref{eq:cubes}. The enlarged body
+contains the unit cubes based at $K\cap\Z^d$, with disjoint interiors.
+Equality forces their finite closed union to fill it, since any missed
+point would have a neighbourhood meeting this full-dimensional body
+in positive volume. A convex union of finitely many such cubes is a
+polytope. Each facet is covered by finitely many cube faces, so its
+supporting hyperplane must coincide with one of their coordinate
+planes at an integer offset. The union is therefore an integral box.
+Subtracting the support function of $[0,1]^d$ shows that $K$ itself
+is an integral box.
+
+Now suppose $\dim K>j$, so $\dim PK\ge j$. Equality must hold for
+every nonempty integer section in the induction hypothesis. Moreover
+\eqref{eq:fub} for $I=\varnothing$ forces the two extreme heights
+$a,b$ of $K$ to be integers. If $a=b$ apply induction to this sole
+section. Otherwise equality throughout \eqref{eq:sweep} forces
+$V_j(PX)=V_j(PK)$ and equality in the estimate for the interpolant
+$X$. By \eqref{eq:strict},
+\[
+            V_j(C_a)=V_j(C_b)=V_j(PK)>0.
+\]
+
+For clarity, $V_j$ decreases strictly on passage to a proper compact
+convex subset of a body of dimension at least $j$. Choose a direction
+strictly separating a missed point from the smaller body. Its
+component in the direction space of the larger body is nonzero.
+Complete it to a $j$-plane on which the larger body projects with
+full rank, for example by using $j-1$ directions in that space
+perpendicular to the chosen direction. The projected volumes
+differ strictly there and on a neighbourhood of that plane. The
+Kubota formula gives strictness. Consequently $C_a=C_b=PK$.
+Convexity now gives $K=PK\times[a,b]$, with $PK=C_a$ an integral box
+by induction. Conversely \eqref{eq:product} and $A_i(Q)=V_i(Q)$
+give equality for every integral box $Q$.
+\end{proof}
+
+The induction uses the inequalities \eqref{eq:step} only through
+index $r$. In particular at $r=22$ and $d=24$ the last term in
+\eqref{eq:sweep} is $V_1(PK)$. This needs no $f_{23}$.
+
+\appendix
+\section{The scalar construction through index 22}\label{sec:cert}
+We construct functions with the properties of
+Section~\ref{sec:scalar} through $k=22$, and prove $M_{22}(s)>0$
+for $s>0$. The slab estimate uses $f_0,\ldots,f_{21}$ and the strict
+integral test. The projection estimate uses $f_{22}$ as well.
+One further integral of $f_{22}$ gives the dimension-24 estimate.
+All computer calculations are confined to this appendix.
+The accompanying script requires Python 3.8 or later and its
+standard library. From the source directory run
+\begin{center}
+\texttt{python3 -I -B anc/verify.py}
+\end{center}
+The construction is polynomial near $s=0$. Elsewhere we use
+piecewise quadratics in $u$, with coefficients linear between
+successive slope values. The derivative of a quadratic is affine,
+so two inequalities per interval in $u$ suffice.
+
+\subsection{The origin}
+Put $\delta=1/80$, $w=u(1-u)$ and $v=1-2u$. For $0\le s\le\delta$
+and $1\le k\le22$ set
+\begin{equation}\label{eq:small}
+ f_k=u+w\left[-\frac{\alpha_k}{2}s+
+       \frac{\pi(k-1)}6 s^2 v+
+       \frac{\alpha_k\pi(k-2)_+}{12}s^3 w\right],
+\end{equation}
+where $x_+=\max(x,0)$. The identities
+\[
+ \alpha_1=2,\quad \alpha_2=\pi,\quad
+ \alpha_k=\frac{k-1}{k-2}\alpha_{k-2}\ (k\ge3),\qquad
+ \alpha_k\alpha_{k-1}=2\pi(k-1)\ (k\ge2)
+\]
+give $2\le\alpha_k<12$ for $1\le k\le22$. The bracket in
+\eqref{eq:small} has absolute value at most
+$6\delta+(7\pi/2)\delta^2+5\pi\delta^3<1$, so $0\le f_k\le1$.
+Its $s$-derivative is negative since the positive contributions
+are at most $7\pi\delta+15\pi\delta^2<1$. The boundary values follow
+directly.
+
+Twice integrating $H_k''(s)\ge k(1-(1+k/2)s^2)$ gives
+\[
+ \lambda_k(s)\ge
+     1-\frac{\alpha_k s}2+\frac k2s^2-\frac{k(k+2)}{24}s^4 .
+\]
+The identities $w'=v$, $(wv)'=1-6w$ and $(w^2)'=2wv$ give
+\begin{equation}\label{eq:smallgap}
+ \lambda_k+\alpha_k s f_{k-1}-\partial_u f_k
+ \ \ge\ s^2\left(c_k-\frac{k(k+2)}{24}s^2\right),
+\end{equation}
+with precisely the coefficient $c_k$ of \eqref{eq:cutoff}. Indeed the
+linear terms cancel. For $k\ge2$ the product identity for the
+$\alpha_k$ cancels the term in $s^2w$ and the cubic coefficients
+cancel the term in $s^3wv$. The fourth-order contribution from
+$f_{k-1}$ is nonnegative. For $k=1$ substitute $f_0=u$ directly.
+The bracket in \eqref{eq:smallgap} is at least
+\begin{equation}\label{eq:reserve}
+  11-\frac{7\pi}2-22\delta^2
+      >\frac1{1200}>\frac{22}{8\cdot80^2}.
+\end{equation}
+Integrating the $k=22$ inequality proves strict positivity of
+$M_{22}$ for $0<s\le\delta$. At $\delta$ both tests still hold
+if each $\lambda_k$ is reduced by $k(\delta/80)^2/8$.
+
+\subsection{Slope knots and lower bounds}
+Use the integers
+\[
+      J=80,\qquad N=512,\qquad D=2^{42},\qquad Q=2ND=2^{52}.
+\]
+For $0\le i\le8J$ take
+\[
+       h_i=\delta\,2^{\lfloor i/J\rfloor}/J,\qquad
+       s_i=h_i\big(J+(i\bmod J)\big).
+\]
+Thus $s_0=\delta$, $s_{8J}=16/5$ and $s_{i+1}-s_i=h_i$, including
+the change from one group of $J$ intervals to the next. In particular
+$h_{i-1}\le h_i$. At each $i\ge1$ and $1\le k\le23$ use integers
+$L,A$ depending on $(i,k)$ with
+\begin{equation}\label{eq:data}
+ 0\le\frac LD\le\lambda_k(s_i)-
+ \frac{k h_i^2}{8(1+s_{i-1}^2)^{1+\lfloor k/2\rfloor}},
+ \qquad 0<\frac AD\le\alpha_k s_i .
+\end{equation}
+In the last column use $L=0$ after verifying that the upper bound
+is nonnegative. The deduction in \eqref{eq:data} is for interpolation
+in $s$.
+
+\subsection{A quadratic on each height interval}
+In one column, an integer row $F=(F_0,\ldots,F_{2N})$ represents
+$f_k(u,s_i)$ as follows. On $j/N\le u\le(j+1)/N$ set $t=Nu-j$
+and $\ell=2j$. In the quadratic Bernstein basis the value is
+\begin{equation}\label{eq:quad}
+ \frac{(1-t)^2 F_\ell+2t(1-t)F_{\ell+1}+t^2 F_{\ell+2}}Q .
+\end{equation}
+Neighbouring intervals share an endpoint. The odd entries are the
+middle Bernstein coefficients. At index $k=0$
+take $F_\ell=\ell D$ for every $\ell$, representing $u$.
+
+Within column $i$ process $k=1,\ldots,22$ in order. Write $G$ for
+the completed row at $k-1$ in this column and $U$ for the row at
+$k$ in column $i-1$, with the convention below when $i=1$.
+Start at $F_0=0$. For $j=0,\ldots,N-1$ put $\ell=2j$ and set
+\begin{align}
+ x&=G_\ell,\qquad y=\min\{G_{\ell+2},\,2G_{\ell+1}-G_\ell\},
+                                                        \notag\\
+ F_{\ell+1}&=\min\{U_{\ell+1},\,F_\ell+L+\lfloor Ax/Q\rfloor\},
+                                                        \label{eq:update}\\
+ F_{\ell+2}&=\min\{U_{\ell+2},\,F_{\ell+1}+L+\lfloor Ay/Q\rfloor\}.
+                                                        \notag
+\end{align}
+The finite tests require $0=F_0\le F_1\le\cdots\le F_{2N}=Q$.
+Hence each quadratic is nondecreasing and takes values in $[0,1]$.
+
+Here is why \eqref{eq:update} suffices on the whole interval. The
+line with endpoint values $x/Q,y/Q$ lies below the preceding
+quadratic $f_{k-1}$. Its three coefficients in the same basis are
+$x,(x+y)/2,y$ in units of $1/Q$, each bounded above by the matching
+entry of $G$. Meanwhile the derivative of \eqref{eq:quad} in $u$ is
+\[
+ \frac{(1-t)(F_{\ell+1}-F_\ell)+t(F_{\ell+2}-F_{\ell+1})}{D}.
+\]
+Thus it is bounded by $L/D+(A/D)f_{k-1}(u,s_i)$ as required.
+Coefficientwise comparison with $U$ also bounds the whole quadratic
+from above by the one represented by $U$.
+
+For $k=22$ calculate
+\[
+ S=\sum_{j=0}^{N-1}(G_{2j}+G_{2j+1}+G_{2j+2}).
+\]
+The integral of $f_{21}$ is $S/(3NQ)$ since the three Bernstein
+basis functions each have integral $1/3$ on $[0,1]$. Require
+\begin{equation}\label{eq:top}
+                 A S-(D-L)3NQ>0.
+\end{equation}
+This proves the strict test \eqref{eq:M} at $s_i$, even with the
+deduction in \eqref{eq:data}.
+
+\subsection{The first column}
+At $i=1$ we need a cap below the polynomial \eqref{eq:small} at
+$s=\delta$. Write its bracket as $a+bu+cw$ and let $\bar a,\bar b,
+\bar c$ be integer lower bounds for $Qa,Qb,Qc$. For $j=0,\ldots,N$
+put $z=j(N-j)$ and take
+\[
+ U_{2j}=2jD+\left\lfloor
+        \frac{z(\bar a N^2+\bar b jN+\bar c z)}{N^4}
+                  \right\rfloor .
+\]
+This rounds down at the endpoints of each interval since all basis
+multipliers are nonnegative. In between take
+\[
+ U_{2j+1}=\left\lfloor\frac{U_{2j}+U_{2j+2}}2\right\rfloor
+                  -\left\lceil\frac{4Q\delta}{N^2}\right\rceil
+             \qquad(0\le j<N).
+\]
+Indeed
+\[
+ \big|\partial_{uu} f_k(u,\delta)\big|
+       \le 12\delta+21\pi\delta^2+40\pi\delta^3<16\delta
+\]
+by differentiating \eqref{eq:small}. At fractional position $t$ the
+chord can exceed the polynomial by at most
+$8\delta t(1-t)/N^2$. The middle coefficient has weight $2t(1-t)$,
+so the displayed deduction covers this error even on the two
+intervals touching $0$ and $1$.
+
+\subsection{Interpolation and extension in the slope}
+Interpolate the functions linearly in $s$ at fixed $u$, starting with
+\eqref{eq:small} at $s_0$. The caps enforce monotonicity in $s$.
+Consequently $s f_{k-1}(u,s)$ is concave on each interpolation
+interval, as its second derivative is twice a nonpositive slope.
+The chord of $\lambda_k$ on $[s_i,s_{i+1}]$ exceeds that function
+by at most
+\[
+ B_i=\frac{k h_i^2}{8(1+s_i^2)^{1+k/2}}
+\]
+by the bound on $\lambda_k''=H_k''$. Both endpoint deductions
+dominate $B_i$. At the left this follows from
+$(1+s_i^2)^{-1-k/2}\le(1+s_{i-1}^2)^{-1-\lfloor k/2\rfloor}$
+for $i\ge1$, and from \eqref{eq:reserve} for $i=0$. At the right
+use $h_{i+1}\ge h_i$ and the smaller exponent in \eqref{eq:data}.
+Linear interpolation of the inequalities now proves
+\eqref{eq:step} and strict positivity in \eqref{eq:M} for $m=22$
+between knots. Beyond $16/5$ keep the functions fixed. The last
+column already uses $L=0$, while $\lambda_k>0$ and the products
+$s f_{k-1}$ can only increase there. The resulting functions are
+locally Lipschitz, including at the joins.
+
+\subsection{Exact arithmetic and margins}
+For completeness the following specifies all rounding in the script.
+Integration by parts in \eqref{eq:lambda} gives
+\begin{align*}
+ \lambda_1(s)&=\sqrt{1+s^2}-s,\qquad
+ \lambda_2(s)=1-s\arctan(1/s),\\
+ (k-2)\lambda_k(s)&=(k-1)\lambda_{k-2}(s)
+                       -(1+s^2)^{-(k-2)/2}\qquad(k\ge3).
+\end{align*}
+For $|x|\le1/2$ the alternating partial sums of $\arctan x$ with
+50 and 51 terms enclose its value. Use
+$\pi/4=\arctan(1/2)+\arctan(1/3)$ and the three expressions
+\[
+ \arctan(1/s)=
+ \begin{cases}
+  \pi/2-\arctan s,& 0<s\le1/2,\\
+  \pi/4+\arctan((1-s)/(1+s)),&1/2<s\le2,\\
+  \arctan(1/s),&s>2
+ \end{cases}
+\]
+to obtain rational bounds. For $R=1+s^2$ use the consecutive
+multiples of $2^{-100}$ bracketing $\sqrt R$, obtained by integer
+square root. Use the lower root in $\lambda_1$ and the upper angle
+in $\lambda_2$. Propagate lower bounds by the recurrence, using
+the upper root divided by $R^{(k-1)/2}$ for the subtracted power
+at odd $k$, and the exact power at even $k$.
+
+The recurrence for $\alpha_k$ propagates both bounds on $\pi$.
+Put $P_k=1+ks^2/2-k(k+2)s^4/24$. The Taylor estimates at the
+origin and in Section~\ref{sec:cone} give lower and upper bounds on
+$\lambda_k$. At every positive grid column the script tests the
+computed lower approximation $\widehat\lambda_k$ against both,
+allowing $2^{-80}$ for downward rounding on the lower side,
+\[
+ P_k-\alpha_k^+s/2-2^{-80}\le\widehat\lambda_k
+ \le P_k-\alpha_k^-s/2+\frac{k(k+2)(k+4)}{240}s^6 ,
+\]
+where $\alpha_k^-,\alpha_k^+$ enclose $\alpha_k$. The one-sided
+recurrence supplies the certified lower bound independently of this
+test. In \eqref{eq:data} scale the lower bounds by $D$ and round
+down, including the exact deduction before rounding. The script
+also checks both defining floor inequalities. For the first cap,
+with $b_*=\pi(k-1)\delta^2/6$, the bracket coefficients are
+\[
+ a=-\alpha_k\delta/2+b_*,\qquad b=-2b_*,\qquad
+ c=\alpha_k\pi(k-2)_+\delta^3/12 .
+\]
+Use upper bounds in negative terms and lower bounds in positive
+terms, then scale by $Q$ and round down. All subsequent floors,
+including those of negative numbers, are literal integer floors.
+
+The $640$ columns give $14\,080$ rows and $640$ strict tests
+\eqref{eq:top}. The smallest excess of the second candidate in the
+last line of \eqref{eq:update} over $Q$ at the final endpoint,
+divided by $Q$, is $287788970/2^{52}$ at $(i,k)=(1,1)$.
+The smallest value of the left side of \eqref{eq:top} divided by
+$3NQD$ is
+\[
+    \frac{30147612124156721822230358}{3\cdot2^{103}}
+           >9.90\cdot10^{-7},
+\]
+at $i=1$. This is a margin at the positive grid columns. At the
+origin $M_{22}(0)=0$, and \eqref{eq:smallgap} supplies strictness
+for arbitrarily small positive slopes.
+
+\subsection{The integral at index 23}\label{sec:m23}
+To bound $M_{23}$ use $f_{22}$ in \eqref{eq:M}. On $[0,\delta]$,
+integrate \eqref{eq:small} using $\int_0^1 w\du=1/6$ and
+$\int_0^1 wv\du=0$. Dropping the nonnegative cubic term and using
+the lower Taylor bound for $\lambda_{23}$ gives
+\[
+ M_{23}(s)\ge s^2\left(c_{23}-\frac{23\cdot25}{24}s^2\right).
+\]
+This decreasing lower bound at $\delta$, even after subtracting
+$23(\delta/J)^2/8$ for the first interpolation interval, exceeds
+$-4\cdot10^{-6}$.
+
+In each of the 640 columns take $L,A$ from \eqref{eq:data} at
+$k=23$ and $S$ from the row for $f_{22}$ as in \eqref{eq:top}.
+The minimum over these columns is
+\[
+ \min_i\frac{AS-(D-L)3NQ}{3NQD}
+   =-\frac{2127809245956587635267490204}{3\cdot2^{103}}
+   >-\frac7{100007},
+\]
+attained at $i=216$, $s_i=17/200$. These are lower bounds on
+$M_{23}(s_i)$ with the interpolation deduction already made.
+The concavity of $s f_{22}$ on each interval and the same chord
+estimate for $\lambda_{23}$ carry the lower bound to all intermediate
+slopes. The last column uses $L=0$, so the bound persists beyond
+$16/5$. This proves the estimate in Section~\ref{sec:near} without
+constructing a row at index 23.
+
+\subsection{Fixed cone radii}\label{sec:radii}
+For the comparisons in Sections~\ref{sec:cone} and~\ref{sec:near}
+we evaluate \eqref{eq:cone} by rational intervals. Put
+$b_k=(1+s^2)^{-k/2}$ and $U_k=\int_0^s(1+x^2)^{-1-k/2}\,dx$.
+Then $U_0=\arctan s$, $U_1=s b_1$ and, by integrating the
+derivative of $x(1+x^2)^{-k/2}$,
+\[
+ kU_k=s b_k+(k-1)U_{k-2}\quad(k\ge2),\qquad H_k=b_k+ksU_k .
+\]
+Use $a_0=1$, $a_1=\alpha_m$ and
+$a_{j+2}/a_j=2\pi(m-j-1)/((j+1)(j+2))$.
+Enclose $\pi$ and $b_1$ between consecutive multiples of $2^{-80}$
+using the preceding arctangent bounds and integer square root.
+For $U_0$ use $\pi/4$ at $s=1$ and the alternating sums otherwise.
+Compute the two nonnegative sums in \eqref{eq:cone} separately,
+with all inputs at their lower endpoints and then at their upper
+endpoints. Subtract opposite endpoints to enclose the difference.
+
+For $s=1,1/2,1/10$ the script tests every dimension from two to
+$42,29,24$, respectively. Only the last difference in each list
+is negative and all preceding ones are positive. At $d=24$ and
+$s=423/5000$ it also gives
+$-7/100007<\Delta<-677/10^7$.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{3pt}
+
+\bibitem{AHY}
+D. Alonso-Guti\'errez, M. A. Hern\'andez Cifre and J. Yepes Nicol\'as,
+\href{https://doi.org/10.1142/S021919972050011X}{Further inequalities
+for the (generalized) Wills functional}, \emph{Commun. Contemp. Math.}
+\textbf{23} (2021), 2050011.
+\href{https://arxiv.org/abs/1912.07993v3}{arXiv:1912.07993v3}.
+
+\bibitem{B77}
+U. Betke, \href{https://doi.org/10.1007/BF01220396}{Zu einem
+Abstandsintegral von Hadwiger}, \emph{Arch. Math. (Basel)}
+\textbf{29} (1977), 208--209.
+
+\bibitem{BG}
+U. Betke and P. Gritzmann,
+\href{https://doi.org/10.1016/0012-365X(86)90188-3}{An application
+of valuation theory to two problems in discrete geometry},
+\emph{Discrete Math.} \textbf{58} (1986), 81--85.
+
+\bibitem{BH}
+U. Betke and M. Henk,
+\href{https://doi.org/10.1007/BF01311208}{Intrinsic volumes and
+lattice points of crosspolytopes},
+\emph{Monatsh. Math.} \textbf{115} (1993), 27--33.
+
+\bibitem{B21}
+K. Bezdek, \href{https://doi.org/10.1112/mtk.12102}{On contact numbers
+of locally separable unit sphere packings}, \emph{Mathematika}
+\textbf{67} (2021), 714--729. See
+\href{https://arxiv.org/pdf/2010.05091v5\#page=2}{arXiv:2010.05091v5, p.~2}.
+
+\bibitem{BL20}
+K. Bezdek and Z. L\'angi,
+\href{https://arxiv.org/pdf/1710.06886v1\#page=3}{Bounds for totally
+separable translative packings in the plane}, \emph{Discrete Comput.
+Geom.} \textbf{63} (2020), 49--72.
+
+\bibitem{BL}
+K. Bezdek and Z. L\'angi,
+\emph{On separability in discrete geometry},
+\href{https://arxiv.org/abs/2407.20169v2}{arXiv:2407.20169v2} (2025),
+especially pp.~10--11 and \href{https://arxiv.org/pdf/2407.20169v2\#page=19}{19--21}.
+
+\bibitem{Bok}
+J. Bokowski, \href{https://doi.org/10.1007/BF01585665}{Gitterpunktsanzahl
+und Parallelk\"orpervolumen von Eik\"orpern}, \emph{Monatsh. Math.}
+\textbf{79} (1975), 93--101.
+
+\bibitem{D}
+H. Davenport,
+\href{https://doi.org/10.1112/jlms/s1-26.3.179}{On a principle of Lipschitz},
+\emph{J. London Math. Soc.} \textbf{26} (1951), 179--183.
+\href{https://doi.org/10.1112/jlms/s1-39.1.580-t}{Corrigendum},
+\emph{ibid.} \textbf{39} (1964), 580.
+
+\bibitem{E}
+E. Ehrhart, Sur le nombre de points \`a coordonn\'ees enti\`eres
+d'une r\'egion convexe plane ou spatiale, \emph{Enseign. Math.}
+(2) \textbf{10} (1964), 138--146, especially
+\href{https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Ehrhart/Erhart2.pdf\#page=3}{p.~140}
+and \href{https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Ehrhart/Erhart2.pdf\#page=8}{p.~145}.
+
+\bibitem{E77}
+E. Ehrhart, \emph{Polyn\^omes arithm\'etiques et m\'ethode des
+poly\`edres en combinatoire}, Internat. Ser. Numer. Math.
+\textbf{35}, Birkh\"auser, Basel, 1977. Cited via \cite[p.~7]{H91}.
+
+\bibitem{Goel}
+D. Goel, \emph{Wills' (1981) conjecture holds if and only if the
+dimension is at most 4},
+\href{https://hexagonmath.org/pdf/2611.00540v1}{Hexagon 2611.00540v1} (2026).
+
+\bibitem{GW}
+P. Gritzmann and J. M. Wills,
+\href{https://doi.org/10.1112/S0025579300011190}{An upper estimate
+for the lattice point enumerator}, \emph{Mathematika} \textbf{33}
+(1986), 197--203.
+
+\bibitem{H75}
+H. Hadwiger, \href{https://doi.org/10.1007/BF01304074}{Das Wills'sche
+Funktional}, \emph{Monatsh. Math.} \textbf{79} (1975), 213--221,
+especially \href{https://images.sub.uni-goettingen.de/iiif/image/gdz:PPN362162050_0079:00000223/full/1200,/0/default.jpg}{p.~219}.
+
+\bibitem{H79}
+H. Hadwiger, \href{https://doi.org/10.1007/BF01351491}{Gitterpunktanzahl
+im Simplex und Wills'sche Vermutung}, \emph{Math. Ann.}
+\textbf{239} (1979), 271--288.
+
+\bibitem{HW73}
+H. Hadwiger and J. M. Wills,
+\href{https://doi.org/10.1007/BF00147863}{\"Uber Eik\"orper und
+Gitterpunkte im gew\"ohnlichen Raum}, \emph{Geom. Dedicata}
+\textbf{2} (1973), 255--260. See \cite[p.~509]{W78}.
+
+\bibitem{HW}
+H. Hadwiger and J. M. Wills,
+\href{https://doi.org/10.1007/BF01419583}{Gitterpunktanzahl konvexer
+Rotationsk\"orper}, \emph{Math. Ann.} \textbf{208} (1974), 221--232.
+
+\bibitem{H91}
+M. Henk, \href{https://page.math.tu-berlin.de/~henk/preprints/henk\%26dissertation.pdf\#page=9}{\emph{Ungleichungen f\"ur sukzessive Minima
+und verallgemeinerte In- und Umkugelradien}}, Dissertation,
+Universit\"at Siegen, 1991.
+
+\bibitem{Henk}
+M. Henk, Bounds on the lattice point enumerator of convex bodies,
+in \emph{Mini-Workshop on Ehrhart Quasipolynomials}, Oberwolfach
+Report 39/2004, \emph{Oberwolfach Rep.} \textbf{1} (2004),
+\href{https://ems.press/content/serial-article-files/45962\#page=23}{2089--2091}.
+
+\bibitem{Henze}
+M. Henze, \href{https://doi.org/10.1007/s00605-012-0461-2}{A
+Blichfeldt-type inequality for centrally symmetric convex bodies},
+\emph{Monatsh. Math.} \textbf{170} (2013), 371--379.
+\href{https://arxiv.org/pdf/1203.4075\#page=2}{arXiv:1203.4075, pp.~2--4}.
+
+\bibitem{Hen}
+A. Henriksson, \emph{The first two coefficients in Wills' lattice
+point inequality}, \href{https://doi.org/10.5281/zenodo.23821140}{Zenodo
+23821140} (30 October 2026).
+
+\bibitem{Kampf}
+J. Kampf, \href{https://publikationen.bibliothek.kit.edu/1000013156/1016455\#page=33}{\emph{Das Parallelvolumen und abgeleitete Funktionale}},
+Dissertation, Universit\"at Karlsruhe, 2009.
+
+\bibitem{K}
+G. Kert\'esz, \href{https://doi.org/10.1007/BF01903343}{On totally
+separable packings of equal balls}, \emph{Acta Math. Hungar.}
+\textbf{51} (1988), 363--364. Cited via \cite[p.~19]{BL}.
+
+\bibitem{N}
+M. Nosarzewska, \'Evaluation de la diff\'erence entre l'aire d'une
+r\'egion plane convexe et le nombre des points aux coordonn\'ees
+enti\`eres couverts par elle, \emph{Colloq. Math.} \textbf{1}
+(1948), 305--311. See \cite[pp.~217--218]{O}.
+
+\bibitem{O}
+T. Overhagen, \href{https://doi.org/10.1007/BF01430961}{Zur
+Gitterpunktanzahl konvexer K\"orper im 3-dimensionalen euklidischen
+Raum}, \emph{Math. Ann.} \textbf{216} (1975), 217--224.
+
+\bibitem{Sch}
+R. Schneider, \emph{Convex Bodies. The Brunn--Minkowski Theory},
+2nd expanded ed., Encyclopedia of Mathematics and its Applications
+\textbf{151}, Cambridge University Press, Cambridge, 2014.
+
+\bibitem{St}
+R. Stolzenberg, \emph{The sausage conjecture in dimensions five and
+higher}, \href{https://arxiv.org/pdf/2612.12173v1\#page=2}{arXiv:2612.12173v1}
+(7 December 2026).
+
+\bibitem{W73}
+J. M. Wills, Zur Gitterpunktanzahl konvexer Mengen, \emph{Elem. Math.}
+\textbf{28} (1973), 57--63, especially
+\href{https://images.sub.uni-goettingen.de/iiif/image/gdz:PPN378850199_0028:00000064/full/1200,/0/default.jpg}{p.~60}.
+
+\bibitem{W78}
+J. M. Wills, \href{https://doi.org/10.5169/seals-40782}{Gitterzahlen
+und innere Volumina}, \emph{Comment. Math. Helv.} \textbf{53}
+(1978), 508--524.
+
+\bibitem{Lean}
+wispiANt, \href{https://github.com/wispiANt/lean-proofs/tree/5cf087e1a7dff3800da211a635ed27c62721481d/separableballs}{\emph{Totally separable unit balls}},
+Lean project, 17 December 2026.
+See the \href{https://github.com/wispiANt/lean-proofs/blob/5cf087e1a7dff3800da211a635ed27c62721481d/separableballs/informal-proof.md}{geometric argument}
+and \href{https://github.com/wispiANt/lean-proofs/blob/5cf087e1a7dff3800da211a635ed27c62721481d/separableballs/Solution.lean}{\texttt{SeparableBalls.conjectureThree}}.
+\end{thebibliography}
+\end{document}
