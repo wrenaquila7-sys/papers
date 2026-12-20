@@ -1,0 +1,439 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=28mm,top=25mm,bottom=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle,
+  pdfsubject={The two-distance case of Swanepoel's conjecture},
+  pdfkeywords={two-distance sets, normed spaces, parallelotopes, Brunn-Minkowski}]{hyperref}
+
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\diam}{diam}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\grid}{\{0,1,2\}^d}
+\newcommand{\cube}{[-1,1]^d}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\title{Two distances in a finite-dimensional normed space}
+\author{Wren Aquila}
+\date{December 2026}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vspace{10pt}
+    {\large \@author\par}
+    \vspace{3pt}
+    \@date
+  \end{center}}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A set determining at most two positive distances in a real normed space
+of dimension $d\ge 1$ has at most $3^d$ points. Equality holds precisely for
+ternary grids in the maximum norm, up to linear isometry, translation
+and scaling. This proves the two-distance case of Swanepoel's conjecture.
+When one distance exceeds twice the other, we expand each equilateral
+class about all its points. Brunn--Minkowski bounds the volume even
+when the resulting balls overlap.
+\end{abstract}
+
+\begin{center}
+\small\textit{MSC 2020}\quad 52C10 (primary), 46B20, 52A21, 52A40 (secondary)
+\end{center}
+
+\section{The two-distance bound}
+
+In the maximum norm on $\R^d$ the $3^d$ points of $\grid$ determine
+only the distances $1$ and $2$ between distinct points. Swanepoel's conjecture
+\cite[Conjecture~1]{swanepoel} predicts that a set determining exactly
+$k$ positive distances in a real normed space of dimension $d$ has at
+most $(k+1)^d$ points, with equality attainable precisely when the unit
+ball is a parallelotope. Swanepoel proved this for normed planes and
+for parallelotope unit balls \cite[Theorems~1 and~3]{swanepoel}.
+For general bounds see Polyanskii \cite[Theorem~2]{polyanskii}
+and Swanepoel's survey \cite[\S8]{survey}, where the conjecture is
+Conjecture~15.
+
+We prove the case $k=2$. Write $B$ for the closed unit ball.
+A parallelotope is an invertible affine image of $\cube$.
+
+\begin{theorem}
+Let $X$ be a real normed space of dimension $d\ge 1$, and let $0<r\le 1$.
+Suppose $S\subseteq X$ and $\norm{x-y}\in\{r,1\}$ for all distinct
+$x,y\in S$. Then $S$ is finite and
+\[
+ \card{S}\le
+ \begin{cases}
+ (3-r)^d       & \text{if }0<r<1/2,\\
+ (1+1/r)^d     & \text{if }1/2\le r\le 1.
+ \end{cases}
+\]
+In particular $\card{S}\le 3^d$. Equality $\card{S}=3^d$ holds if and
+only if $r=1/2$ and there are $a\in X$ and a linear isomorphism
+$T\colon\R^d\to X$ such that
+\[
+ B=T\cube \qquad\text{and}\qquad S=a+\tfrac12 T\grid .
+\]
+\end{theorem}
+
+For allowed distances $0<s\le L$, apply the theorem to $L^{-1}S$ with
+$r=s/L$. Taking $s=L$ gives the bound $2^d$ for one distance, due to
+Petty and Soltan \cite[\S3]{survey}.
+The condition $T\cube=B$ makes $T$ a linear isometry from
+$(\R^d,\norm{\cdot}_\infty)$ to $X$.
+
+Two recent preprints treat dimension three. Correia \cite[Theorem~1 and Corollary~3]{correia}
+obtained the bound $37$ in general and $27$ for $L/s\le 3$.
+Tanaka \cite[Corollary~1.3]{tanaka} obtained $27$ for all ratios.
+With the equality case of \cite[Corollary~3]{correia}, this settles
+dimension three. The argument below treats all dimensions at once and
+also identifies the extremal sets.
+For $L/s>2$, Correia \cite[\S2]{correia} expands each equilateral
+class about one point of its convex hull. We use every point of
+the class as a centre of expansion.
+
+\section{Proof of the theorem}
+
+It suffices to prove the bounds for nonempty finite sets, since an
+infinite set has arbitrarily large finite subsets. Write $\vol$ for
+Lebesgue volume in linear coordinates. Set sums and differences use
+independent choices of points, so $P-Q=\{p-q:p\in P,\ q\in Q\}$.
+
+By Brunn--Minkowski (Lemma~\ref{lem:volume}), for compact $V$
+and $\alpha,\beta>0$ we have
+\begin{equation}\label{eq:volume}
+ \vol(\alpha V-\beta V)\ge(\alpha+\beta)^d\vol V .
+\end{equation}
+If $\diam V\le D$, then $V-V\subseteq DB$, so
+\begin{equation}\label{eq:diameter}
+ 2^d\vol V\le \vol(V-V)\le D^d\vol B .
+\end{equation}
+Ball boundaries have volume zero, since $(1-\varepsilon)B$ lies inside
+the open unit ball and its volume tends to $\vol B$ as
+$\varepsilon\downarrow 0$.
+
+\newpage
+\paragraph{Packing for $1/2\le r\le 1$.}
+Following Swanepoel \cite[proof of Lemma~3]{swanepoel}, take
+$V=S+\tfrac r2 B$. Its balls have disjoint interiors, since the centres
+are at least $r$ apart. Thus $\vol V=\card{S}(r/2)^d\vol B$ and
+$\diam V\le 1+r$. By \eqref{eq:diameter}, $\card{S}\le(1+1/r)^d$.
+
+\paragraph{Expansion for $0<r<1/2$.}
+The relation $\norm{x-y}\le r$ on $S$ is transitive, since two such
+steps give a distance at most $2r<1$ \cite[Lemma~2]{swanepoel}.
+It therefore partitions $S$ into classes. Distinct points within a class
+are at distance $r$, and all distances between classes are $1$.
+
+Fix a class $A$. We want to expand $A$ about each of its points
+and place balls of radius $1/2$ at the resulting centres. Put
+\[
+ \lambda=\frac{1-r}{2r},\qquad
+ K_A=A+\tfrac r2 B,\qquad
+ U_A=(1+\lambda)K_A-\lambda K_A .
+\]
+Since $B$ is convex and centrally symmetric and $(1+2\lambda)r=1$,
+we have
+\[
+ U_A=(1+\lambda)A-\lambda A+\tfrac12 B
+    =\bigcup_{x,z\in A}\bigl(x+\lambda(x-z)+\tfrac12 B\bigr).
+\]
+The union runs over all ordered pairs, including $x=z$. The balls of
+radius $1/2$ in $U_A$ may overlap. The balls of radius $r/2$ in $K_A$
+have disjoint interiors, so applying \eqref{eq:volume} to the compact
+set $K_A$ gives
+\begin{equation}\label{eq:class}
+ \vol U_A\ge (1+2\lambda)^d\vol K_A
+ =r^{-d}\card{A}(r/2)^d\vol B=2^{-d}\card{A}\vol B .
+\end{equation}
+
+Thus $U_A$ has at least the volume of $\card{A}$ disjoint balls
+of radius $1/2$, even for a singleton class.
+
+For $x,z\in A$ and $y,w\in A'$ with $A\ne A'$, the reverse triangle
+inequality gives
+\[
+ \norm{(1+\lambda)(x-y)-\lambda(z-w)}
+ \ge (1+\lambda)\norm{x-y}-\lambda\norm{z-w}=1 .
+\]
+Balls from different classes therefore have disjoint interiors.
+Their boundaries have volume zero, so the volumes add in
+$U=\bigcup_A U_A$. Each point of the ball indexed by $x,z$
+lies within $\lambda\norm{x-z}+1/2\le\lambda r+1/2=1-r/2$ of $x$.
+Thus $\diam U\le 1+2(1-r/2)=3-r$. Combining \eqref{eq:class}
+and \eqref{eq:diameter} gives
+\[
+ \card{S}\vol B\le 2^d\sum_A\vol U_A=2^d\vol U\le (3-r)^d\vol B .
+\]
+
+\paragraph{Equality.}
+The two estimates force $r=1/2$ if $\card{S}=3^d$. We follow the
+equality argument of Correia \cite[Corollary~3]{correia}, given there for
+$d=3$. It goes back to Swanepoel's proof for the plane
+\cite[proof of Theorem~3]{swanepoel}, which also ends with Groemer's lemma \cite[Hilfssatz~2]{groemer}.
+Put $V=S+\tfrac14 B$ and take its convex hull
+$C=\conv(S)+\tfrac14 B$.
+The balls in $V$ have disjoint interiors. Since
+$C-C=\conv(V-V)\subseteq\tfrac32 B$, we obtain
+\[
+ (3/2)^d\vol B=2^d\vol V\le 2^d\vol C\le\vol(C-C)\le(3/2)^d\vol B .
+\]
+Thus $V=C$ and $C-C=\tfrac32 B$. Indeed, a compact proper subset of a
+convex body misses an open ball in the body, since the interior is
+dense in it.
+Equality in \eqref{eq:volume} for $C$ with $\alpha=\beta=1$ makes $C$
+centrally symmetric about some $c$. Hence
+$2(C-c)=C-C=\tfrac32 B$.
+
+Put $K=\tfrac14 B$. Translating $V=C$ by $-c$ gives a tiling of $3K$
+by the translates $x-c+K$ for $x\in S$. By Lemma~\ref{lem:tiling},
+$K$ and hence $B$ are parallelotopes. Since $B$ is centred at the origin,
+write $B=T\cube$ with $T$ linear and invertible. Applying $2T^{-1}$
+and a translation gives a tiling of $[0,3]^d$ by translates of $[0,1]^d$.
+
+Swanepoel \cite[proof of Theorem~1]{swanepoel} already noted the
+uniqueness of the grid in the maximum norm, and Draisma, McAllister and
+Nill prove it in their proof of the equality case of \cite[Theorem~1.2]{dmn}. Here it
+follows by slicing.
+Fix a tile and a coordinate direction. Choose a line in this direction
+through the tile's interior, with each other coordinate avoiding all
+tile endpoints in that coordinate. The line cuts the tiling into unit
+intervals covering $[0,3]$. Their interiors are disjoint, since any
+overlap there would be interior to both tiles. Their left endpoints
+are $0,1,2$. Thus every lower corner belongs to $\grid$. The $3^d$
+distinct corners exhaust the grid, and the centres are a common
+translate of the corners. Undoing the change of coordinates gives
+$S=a+\tfrac12 T\grid$. Conversely, this set has $3^d$ points and its
+positive distances are $1/2$ and $1$.\hfill$\square$
+
+\medskip
+\noindent{\small The cardinality bound has been formalised in Lean~4, using
+Mathlib and Gorodzha's ConvexGeom library, at
+\url{https://github.com/wrenaquila7-sys/two-distances-lean}.}
+
+\newpage
+\section{The tiling lemma}
+
+We call a finite covering of a body by subsets with pairwise disjoint
+interiors a \emph{tiling}, taking interiors in the affine hull of the
+body. We prove the special case of Groemer's Hilfssatz~2
+\cite[p.~76]{groemer} used by Draisma, McAllister and Nill
+\cite[Theorem~3.2 and its application]{dmn}.
+
+\begin{lemma}\label{lem:tiling}
+Let $K$ be a compact convex body with nonempty interior in $\R^d$.
+If finitely many translates of $K$ tile $3K$, then $K$ is a parallelotope.
+\end{lemma}
+
+\begin{proof}
+For $d=1$ the body is an interval. Suppose $d\ge 2$ and write $D$ for
+the set of translation vectors. Taking convex hulls gives
+$3K=K+\conv D$. Maximising any linear functional on both sides shows
+that it has the same maximum on $2K$ and $\conv D$. By separation,
+$2K=\conv D$, so $K$ is a polytope.
+
+\smallskip\noindent
+\emph{Faces inherit tilings.}
+Let $F$ be the face exposed on $K$ by a linear functional.
+The tiles meeting $3F$ attain the same maximum as $3K$, so they meet
+$3F$ in translates of $F$. If two such translates overlapped in their
+relative interiors, the difference $u$ of the translation vectors
+would be a difference of relative interior points of $F$. Extending
+that segment slightly in $F$ gives $u=(1-\varepsilon)(x-y)$
+with $x,y\in F$ and $0<\varepsilon<1$. Moving $x,y$ a fraction
+$\varepsilon$ towards a common interior point of $K$ expresses $u$
+as a difference of interior points of $K$, contradicting the tiling.
+
+\smallskip\noindent
+\emph{Edges and polygons.}
+Let $[v,v+e]$ be an edge. The edge $[3v,3v+3e]$ is tiled by three
+translates of it, so consecutive tiles have translation vectors
+differing by $e$.
+Since their interiors are disjoint, $e$ lies on the boundary of $K-K$.
+Otherwise we could extend $e$ slightly in $K-K$ along its ray and
+apply the same contraction argument. A supporting functional
+$f_e$ at $e$ therefore satisfies
+\[
+ f_e(v+e)-f_e(v)=f_e(e)=\max_K f_e-\min_K f_e>0 .
+\]
+In particular it attains its minimum at $v$ and maximum at $v+e$.
+
+Let $P$ be a two-dimensional face, possibly $K$ itself. In the tiling
+of $3P$ take a subdivision point inside a boundary edge. Each tile
+touching the supporting line meets it in a full translate of the
+corresponding edge of $P$. Exactly two such intervals meet at the
+point. By finiteness only those two polygons occur near it, so the
+angles at the two ends of the edge of $P$ sum to $\pi$. Summing over
+the $m$ edges gives $2(m-2)\pi=m\pi$. Thus $m=4$, and the angle
+condition makes opposite edges parallel.
+
+\smallskip\noindent
+\emph{Edges at a vertex.}
+Fix a vertex $v$ and direct all incident edges away from it. For each
+outgoing vector $e$ we have $f_e(g)\ge 0$ for every outgoing vector $g$.
+If $g\ne e$ shares a two-dimensional face with $e$, its fourth vertex
+$v+e+g$ gives $f_e(g)=0$ by maximality at $v+e$.
+
+Separate $v$ from the convex hull of the other vertices by a
+linear functional $h$ with $h(w-v)>0$ for each such vertex $w$.
+The section of the cone of directions at $v$ by $h=1$ is the vertex figure
+\[
+ Q=\conv\{(w-v)/h(w-v):w\text{ a vertex of }K,\ w\ne v\}.
+\]
+Its vertices correspond to edges at $v$, and its edges to
+two-dimensional faces through $v$. Indeed, if $\ell$ has maximum $b$
+on $Q$, then $(\ell-bh)(x-v)\le 0$ supports $K$. Conversely, a
+supporting inequality tight along an edge at $v$ restricts to one
+on $Q$. Passing from a face of $Q$ to its cone raises the dimension
+by one. Since $Q$ is the convex hull of its vertices, the edge
+directions at any vertex of a polytope generate its cone of directions.
+
+Apply this fact at $p=e/h(e)$ in $Q$. Writing $p_i$ for its neighbours,
+we have for each $y\in Q$
+\[
+ y=p+\sum_i t_i(p_i-p),\qquad t_i\ge 0 .
+\]
+Since $f_e(p)>0$, $f_e(p_i)=0$ and $f_e(y)\ge 0$, we get $\sum_i t_i\le 1$.
+Thus $Q$ is the convex hull of $p$ and its neighbours, with no other
+vertices. Hence $f_e$ vanishes on all outgoing vectors except $e$.
+This proves independence. They span $\R^d$ since $K$ has interior,
+so every vertex has exactly $d$ edges.
+
+Write the vectors at $v$ as $e_1,\ldots,e_d$. For $x=v+\sum_i s_i e_i$ in $K$,
+\[
+ 0\le f_{e_i}(x)-f_{e_i}(v)=s_i f_{e_i}(e_i)\le f_{e_i}(e_i) .
+\]
+Thus $K$ lies in the box $v+\sum_i[0,1]e_i$. At $v+e_i$ the
+outgoing vectors are $-e_i$ and the $e_j$ for $j\ne i$, by the
+parallelograms and the edge count. Repeating this step along any
+sequence of distinct indices reaches every corner of the box.
+Convexity gives equality with the box.
+\end{proof}
+
+\newpage
+\section{The volume inequality}
+
+For completeness we give the needed form of Brunn--Minkowski
+\cite[pp.~362--364]{gardner}.
+
+\begin{lemma}\label{lem:volume}
+Inequality \eqref{eq:volume} holds for every compact $V\subseteq\R^d$.
+If $V$ is a convex body with nonempty interior and
+$\vol(V-V)=2^d\vol V$, then $V$ is centrally symmetric.
+\end{lemma}
+
+\begin{proof}
+For compact $P,Q$ and $0<t<1$ we first show
+\begin{equation}\label{eq:bm}
+ \vol((1-t)P+tQ)\ge(\vol P)^{1-t}(\vol Q)^t .
+\end{equation}
+The claim is trivial if either volume is zero. For axis-parallel
+boxes, apply the weighted arithmetic-geometric mean inequality to
+corresponding side lengths and multiply. For finite unions of such
+boxes with disjoint interiors in each family, discard zero-volume
+boxes and induct on the total number of boxes.
+
+For the induction step use the Hadwiger--Ohmann cut. By symmetry
+we may choose two boxes of $P$. Separate their interiors by $x_i=a$.
+By continuity some $x_i=b$ divides $Q$ in the same volume proportions.
+Each pair of corresponding parts has fewer boxes in total, since one
+separated box drops out on each side. Their weighted sums lie on opposite sides of $x_i=(1-t)a+tb$,
+so their volumes add. For parts of relative volume $\theta$, induction
+gives the bound $\theta(\vol P)^{1-t}(\vol Q)^t$. Adding the bounds
+for the two sides gives \eqref{eq:bm}.
+
+Approximate each compact set from outside by the union of closed
+dyadic cubes of side $2^{-n}$ meeting it. By compactness the weighted
+sums decrease to the desired sum, so continuity from above proves
+\eqref{eq:bm}. Taking $P=V$, $Q=-V$, $t=\beta/(\alpha+\beta)$ and
+dilating by $\alpha+\beta$ proves \eqref{eq:volume}.
+
+For the equality case translate $V$ to have centroid zero. Then $P=V$,
+$Q=-V$ and $M=(P+Q)/2$ have equal positive volume. For a nonzero
+linear functional $f$, let $F(s),G(s),H(s)$ be their respective
+volume fractions in $\{f\le s\}$. Between the extreme levels the
+derivatives are positive and continuous. In coordinates with $f(x)=x_1$
+they are proportional to section volumes. Each such section meets the
+interior, so membership is locally constant off its relative boundary,
+a null set by contraction towards an interior point. Continuity follows
+by dominated convergence. For $d=1$ the assertion is immediate.
+
+For $0<u<1$ cut $P,Q$ at $a=F^{-1}(u)$ and $b=G^{-1}(u)$.
+By \eqref{eq:bm} the midpoints of the closed lower parts occupy at
+least a fraction $u$ of $M$ at or below level $(a+b)/2$. The upper
+parts give at least $1-u$ at or above that level. Hence
+$H((a+b)/2)=u$. Shifting the cuts gives
+\[
+ \sqrt{F(a+h)G(b-h)}\le H((a+b)/2)=u .
+\]
+The left side is maximal at $h=0$, so $F'(a)=G'(b)$. Thus $a$ and
+$b$ have equal derivatives as functions of $u$ and differ by a
+constant. Both means vanish, since
+$\int_0^1 a(u)\,du=\int s\,dF(s)$ is $f$ at the centroid of $P$,
+and likewise for $b$. Hence $a=b$. Letting $u$ tend to one shows
+that $f$ has the same maximum on $P$ and $Q$. Separation now gives
+$P=Q$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{correia}
+T.~Correia,
+\href{https://doi.org/10.5281/zenodo.24998762}{\emph{An upper bound of 37 for two-distance sets in three-dimensional normed spaces}},
+Zenodo, version 1.0, 9 December 2026.
+
+\bibitem{dmn}
+J.~Draisma, T.~B.~McAllister and B.~Nill,
+\href{https://doi.org/10.1137/120877635}{\emph{Lattice-width directions and Minkowski's $3^d$-theorem}},
+SIAM J. Discrete Math. \textbf{26} (2012), 1104--1107.
+
+\bibitem{gardner}
+R.~J.~Gardner,
+\href{https://doi.org/10.1090/S0273-0979-02-00941-2}{\emph{The Brunn--Minkowski inequality}},
+Bull. Amer. Math. Soc. (N.S.) \textbf{39} (2002), 355--405.
+
+\bibitem{groemer}
+H.~Groemer,
+\href{https://doi.org/10.1007/BF01322659}{\emph{Absch\"atzungen f\"ur die Anzahl der konvexen K\"orper, die einen konvexen K\"orper ber\"uhren}},
+Monatsh. Math. \textbf{65} (1961), 74--81.
+
+\bibitem{polyanskii}
+A.~Polyanskii,
+\href{https://doi.org/10.1016/j.disc.2017.04.002}{\emph{Pairwise intersecting homothets of a convex body}},
+Discrete Math. \textbf{340} (2017), 1950--1956.
+
+\bibitem{swanepoel}
+K.~J.~Swanepoel,
+\href{https://doi.org/10.1016/S0012-365X(98)00276-3}{\emph{Cardinalities of $k$-distance sets in Minkowski spaces}},
+Discrete Math. \textbf{197--198} (1999), 759--767.
+\href{https://arxiv.org/abs/0712.0953}{arXiv:0712.0953}.
+
+\bibitem{survey}
+K.~J.~Swanepoel,
+\href{https://doi.org/10.1007/978-3-662-57413-3_17}{\emph{Combinatorial distance geometry in normed spaces}},
+in \emph{New Trends in Intuitive Geometry}, Bolyai Soc. Math. Stud. \textbf{27},
+Springer, 2018, 407--458.
+\href{https://arxiv.org/abs/1702.00066}{arXiv:1702.00066}.
+
+\bibitem{tanaka}
+T.~Tanaka,
+\emph{Sharp cardinality bounds for two-distance sets in three-dimensional normed spaces},
+\href{https://hexagonmath.org/abs/2612.04233v1}{hexagon:2612.04233v1},
+19 December 2026.
+\end{thebibliography}
+
+\end{document}
