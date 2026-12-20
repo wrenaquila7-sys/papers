@@ -1,0 +1,557 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={An improved lower bound for the density of ball coverings in three dimensions},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Discrete geometry, December 2026},
+  pdfkeywords={sphere covering, Delaunay tetrahedron, simplex bound, 52C17, 52C07}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm{d}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\vol}{vol}
+\renewcommand{\datename}{\textit{Dated}}
+\title[Ball coverings in three dimensions]{An improved lower bound for the density\\
+  of ball coverings in three dimensions}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{52C17, 52C07}
+
+\begin{document}
+\begin{abstract}
+Every covering of Euclidean three-space by unit balls has lower density
+greater than \(1.43271779978\). This improves the simplex bound of Coxeter,
+Few and Rogers, which is \(1.432282\) to six decimal places.
+The ratio of \(4\pi\) to the solid angle at a vertex of a regular
+tetrahedron is about \(22.794665\). We turn this nonintegral count
+into a density gap by rounding the relative volumes of the Delaunay
+tetrahedra at each site to zero or one. A convexity estimate summed over the
+four corners controls the rounding error even for arbitrarily thin
+tetrahedra.
+\end{abstract}
+\maketitle
+
+\section{The covering problem}
+
+Write \(B^3\) for the closed Euclidean unit ball, of volume
+\(\kappa=4\pi/3\). For a covering by translates with centres \(P\), put
+\[
+ \underline\rho(P)=\liminf_{R\to\infty}
+    \frac{\kappa\,\#(P\cap R B^3)}{\vol(R B^3)}, \qquad
+ \vartheta(B^3)=\inf_{P+B^3=\R^3}\underline\rho(P).
+\]
+We count centres with multiplicity. Infinitely many in a bounded set
+give infinite lower density. Equivalently one can average the covering
+multiplicity over \(RB^3\), since its integral lies between the two
+centre counts at radii \(R-1\) and \(R+1\), each multiplied by \(\kappa\).
+The theorem also holds with cubes as observation windows.
+
+\begin{theorem}\label{thm}
+Every covering of \(\R^3\) by unit balls satisfies
+\[
+  \underline\rho(P)\ \ge\ \vartheta(B^3)\ >\ 1.43271779978 .
+\]
+\end{theorem}
+
+Kershner \cite{K} proved in 1939 that the triangular lattice gives
+the least covering density in the plane, \(2\pi/(3\sqrt3)\). In 1954
+Bambah \cite{B} proved that the body-centred cubic lattice minimises
+covering density among lattices in three dimensions. Its density is
+\(5\sqrt5\,\pi/24\approx1.463503\). Optimality among all coverings
+remains conjectural
+\cite[p.~51, Conjecture~5]{BMP}.
+
+In 1959 Coxeter, Few and Rogers \cite{CFR} proved the simplex bound for
+general coverings. In dimension three it gives the lower bound
+\[
+ d_*=\frac{3\sqrt3}{2}\bigl(3\arccos(1/3)-\pi\bigr)
+      \approx 1.432281998949 .
+\]
+See the surveys of G.~Fejes T\'oth \cite{F1,F2} and, for periodic
+arrangements of balls, B\"or\"oczky \cite[\S8.2]{Bo}.
+To our knowledge, Theorem~\ref{thm} gives the first improvement of this
+bound for unrestricted coverings in three dimensions. It closes about
+\(1.4\%\) of the gap to the body-centred cubic covering.
+
+The regular tetrahedron of circumradius one gives equality in the
+local simplex bound. Yet no whole number of its corners can fill
+the space around a vertex. Counting all incident tetrahedra would give as much weight to
+a sliver as to a regular tetrahedron. Instead we count only those of
+at least half the maximum volume. The cost of this rounding is controlled
+by a local inequality in which each corner can use a different parameter.
+No uniform bound on the number of neighbours is needed.
+
+In improving Rogers' simplex bound for sphere packings in three
+dimensions, Muder \cite{M} showed that the sum of his cone volume
+bounds over the faces of a Voronoi cell is minimised at thirteen faces.
+
+\section{Periodic coverings and vertex stars}\label{sec:stars}
+
+\subsection*{Reduction to a period}
+Suppose that every periodic covering with finitely many sites per period
+has density at least \(D\). The balls meeting a closed cube of side \(l\)
+cover it. Repeat their centres with period \(l\) along each axis and
+discard repetitions modulo the period. This gives a periodic covering,
+and the original centres used lie in the concentric cube of side \(l+2\).
+Consequently every such larger cube contains at least \(Dl^3/\kappa\)
+centres. Tile space by half-open cubes of side \(l+3\), each containing
+one of these closed cubes. For fixed \(l\) the tiles wholly inside a
+growing ball or cube occupy a fraction tending to one. Thus the lower
+density is at least \(D(l/(l+3))^3\). Let \(l\) tend to infinity.
+
+\subsection*{Delaunay cells}
+Take a periodic covering with distinct sites, \(N\) per period of volume
+\(W\). Its full-dimensional Delaunay cells are the convex hulls of the
+sites on empty spheres, meaning that the open balls contain no sites.
+The sphere centres are the Voronoi vertices. Since each such
+centre is covered, the corresponding radius is at most one.
+
+Here is a short proof that these cells tile space. Lifting \(p\) to
+\((p,|p|^2)\) makes the cells projections of lower facets of the convex
+hull, since expanding an empty sphere's equation gives a lower supporting
+plane. Thus interiors are disjoint. To see coverage, fix \(x\) and maximise
+\(\operatorname{dist}(c,P)^2-|c-x|^2\) over \(c\). This function tends
+to \(-\infty\) at infinity and locally is the minimum of finitely many
+affine functions with gradients \(2(x-p)\). At a maximum the convex
+hull of the active gradients contains zero, since otherwise a separating
+direction increases them all. Hence \(x\) lies in the hull of the nearest
+sites. The hulls are locally finite by the radius bound, so the
+full-dimensional ones alone cover by closure.
+
+Triangulate each cell without new vertices, for instance by coning
+from a vertex to the triangulated facets not containing it. Repeat by
+translation. Every resulting tetrahedron is inscribed in the empty
+sphere of its cell. No site lies in a cell except as a vertex, by strict
+convexity of the ball. Thus the tetrahedra incident to a site, its
+\emph{star}, have solid angles there summing to \(4\pi\), even if the
+triangulations on a shared face differ. We count incidences modulo the
+period with multiplicity.
+
+\subsection*{Normalisation}
+For the regular tetrahedron of circumradius one the volume and the
+solid angle at one vertex are
+\[
+ V_*=\frac{8}{9\sqrt3},\qquad
+ w=3\arccos(1/3)-\pi=2\arctan(\sqrt2/5).
+\]
+These follow from the edge length \(\sqrt{8/3}\) and spherical excess
+with dihedral angle \(\theta=\arccos(1/3)\).
+Here \(\tan(\theta/2)=1/\sqrt2\) gives \(\tan(3\theta/2)=-5/\sqrt2\),
+so \(\tan(w/2)=\sqrt2/5\) with \(0<w<\pi\). Set
+\[
+ L=\frac{4\pi}{w}=22.794665\ldots,\qquad
+ v=v(T)=\frac{\vol T}{V_*},\qquad y_i=y_i(T)=\frac{\Omega_i(T)}w ,
+\]
+where \(\Omega_i(T)\) is the solid angle at vertex \(i\) of \(T\).
+Then \(\sum_{T\ni i}y_i=L\), and \(0<v\le1\) as shown below.
+
+Any periodic division of tetrahedron volumes among the four vertices
+gives star totals \(S_i\) with \(\sum_i S_i=W\). Thus
+\(\rho=\kappa N/W\ge\kappa/\max_i S_i\).
+Here we bound the average directly. Give each vertex a quarter of each
+incident volume. Then \(S_i=LV_*z_i/4\), where
+\[
+ z_i=\frac1L\sum_{T\ni i}v,\qquad
+ \bar z=\frac1N\sum_i z_i=\frac{4W}{NLV_*}.
+\]
+As \(d_*=4w/(3V_*)\), the normalised deficit and the density satisfy
+\begin{equation}\label{eq:density}
+ \delta=1-\bar z=\frac1{NL}\sum_T\sum_{i\in T}(y_i-v),
+ \qquad \rho=\frac{d_*}{1-\delta}.
+\end{equation}
+
+\section{Rounding and the two counts}\label{sec:round}
+Round \(v\) to the nearer of zero and one, rounding ties up.
+Write \(e(v)=\min(v,1-v)\) for the error. The two integers bracketing
+\(L\) determine the parameters
+\[
+ a=22/L,\qquad b=23/L,\qquad q=a^{2/3},\qquad r=b^{2/3} .
+\]
+Put \(C=1/25\). For \(t>0\) and \(\gamma\in\{0,1/4\}\) define
+\[
+ F_t(z)=1-t^{5/2}+\sigma_t z,\qquad
+ \sigma_t=\tfrac52(t-1)+\gamma(t-1)^2 .
+\]
+For \(\gamma=0\) and fixed \(z>0\), the maximiser is \(t=z^{2/3}\),
+giving \(q,r\) at \(a,b\). We keep these parameters in the sharpening
+with \(\gamma=1/4\).
+
+\begin{lemma}\label{lem:local}
+Let \(T\) be a nondegenerate tetrahedron of circumradius at most one.
+For arbitrary \(t_i\in[q,r]\) at its four corners and either value of
+\(\gamma\),
+\begin{equation}\label{eq:local}
+ \sum_{i\in T}(y_i-v)\ \ge\
+ \sum_{i\in T}\bigl(y_i F_{t_i}(v/y_i)+C e(v)\bigr).
+\end{equation}
+\end{lemma}
+
+Taking all \(t_i=1\) strengthens the simplex inequality to
+\(\sum_i y_i\ge4v+4C e(v)\). For a uniform improvement we let each
+site choose its own parameter.
+
+\begin{proof}[Proof of Theorem~\ref{thm} assuming the lemma]
+At site \(i\) put
+\[
+ k_i=\#\{T\ni i:v(T)\ge1/2\},\qquad
+ e_i=\frac1L\sum_{T\ni i}e(v).
+\]
+Then \(|z_i-k_i/L|\le e_i\). Use \(t_i=q\) throughout the star if
+\(k_i\le22\), and \(t_i=r\) if \(k_i\ge23\).
+As \(F_{t_i}\) is affine and \(\sum_{T\ni i}y_i=L\), summing
+\eqref{eq:local} and regrouping by sites gives
+\begin{equation}\label{eq:sum}
+ \delta\ \ge\ \frac1N\sum_i \bigl(F_{t_i}(z_i)+C e_i\bigr).
+\end{equation}
+Let \(G(z)=\beta+\alpha(z-1)\) be the line through
+\((a,F_q(a))\) and \((b,F_r(b))\). For each \(\gamma\) the scalar
+estimates in Section~\ref{sec:arithmetic} give
+\begin{equation}\label{eq:gaps}
+ 0<\alpha-\sigma_q<C,\qquad 0<\sigma_r-\alpha<C,\qquad
+ 0<\beta<1+\alpha .
+\end{equation}
+Thus \(F_q\ge G\) to the left of \(a\), and \(F_r\ge G\) to the right
+of \(b\). No integer multiple of \(1/L\) lies strictly between \(a\)
+and \(b\). Hence \(F_{t_i}-G\) is nonnegative at \(k_i/L\) and decreases
+by at most \(C e_i\) on moving to \(z_i\). By \eqref{eq:sum},
+\(\delta\ge G(\bar z)=\beta-\alpha\delta\). It follows that
+\begin{equation}\label{eq:bound}
+ \rho\ \ge\ D_\gamma:=\frac{d_*}{1-\beta/(1+\alpha)} .
+\end{equation}
+We get \(D_0>1.43266633043\) and \(D_{1/4}>1.43271779978\).
+The periodic reduction preserves the full constant \(D_{1/4}\), so
+the strict inequality survives the limit.
+\end{proof}
+
+\section{The local estimate}\label{sec:local}
+
+Let \(\av{\cdot}\) denote the mean over the four corners.
+Lemma~\ref{lem:local} is equivalent to
+\begin{equation}\label{eq:goal}
+ \av{t_i^{5/2}y_i}/v-\tfrac52\bar t+\tfrac32
+ \ \ge\ C e(v)/v+\gamma\av{(t_i-1)^2},\qquad
+ \bar t=\av{t_i}.
+\end{equation}
+
+\subsection*{Shape and volume}
+Let \(\eps_i\) be the four sign vectors in three coordinates with product
+of signs \(+1\). The \(p_i=\eps_i/\sqrt3\) form a regular tetrahedron.
+With the circumcentre of \(T\) at zero, write its vertices as
+\(g+A p_i\). Set
+\[
+ M=A^{\mathsf T}A,\quad s=\tr(M)/3,\quad
+ c=(M_{23},M_{31},M_{12})^{\mathsf T},\quad
+ d_j=M_{jj}-s,\quad \Delta=\sum_j d_j^2 .
+\]
+The squared radii are
+\(|g|^2+s+\tfrac23\eps_i^{\mathsf T}(c+\sqrt3 A^{\mathsf T}g)\).
+Since they are equal and at most one,
+\begin{equation}\label{eq:sign}
+ s+|g|^2\le1,\qquad c=-\sqrt3 A^{\mathsf T}g,\qquad
+ |c|^2\le3\tr(M)|g|^2\le9(1-s).
+\end{equation}
+The arithmetic-geometric mean inequality gives
+\(v=|\det A|=\sqrt{\det M}\le s^{3/2}\le1\).
+
+Put \(B=M-sI\). Then \(-\det B\le s\tr(B^2)/6\). Indeed, if
+\(\det B<0\), its eigenvalues are \(-\mu,\nu,\mu-\nu\) with \(0\le\nu\le\mu\le s\).
+Thus \(-\det B\le\mu^3/4\) and \(\tr(B^2)\ge3\mu^2/2\).
+Expanding \(v^2=s^3-s\tr(B^2)/2+\det B\) gives
+\[
+ 1-v^2\le3(1-s)+\tfrac23(\Delta+2|c|^2).
+\]
+Splitting at \(v=1/2\) gives \(e(v)\le\tfrac43 v(1-v^2)\), whence
+\begin{equation}\label{eq:rounding}
+ \frac{e(v)}v\le 4(1-s)+\tfrac89\Delta+\tfrac{16}9|c|^2
+ \le 20(1-s)+\tfrac89\Delta .
+\end{equation}
+The factor \(v\) in the estimate for \(e(v)\) is essential for small
+tetrahedra.
+
+\subsection*{Solid angles}
+Take \(\lambda\) uniform on the triangle
+\(\lambda_j\ge0,\ \sum_{j=1}^3\lambda_j=1\) and denote expectation
+by \(\E_0\). Put \(u_j=1-\lambda_j\), \(U=\sum_j u_j^2\). At \(p_i\)
+index the three other vertices by the coordinate in which their sign
+agrees with \(\eps_i\). The vector from \(p_i\) to their barycentric
+combination is \(-2 f_i/\sqrt3\), where \(f_{ij}=\eps_{ij}u_j\). Define
+\[
+ Q_i=\frac{f_i^{\mathsf T}M f_i}{U},\qquad
+ X=\av{Q_i}=\sum_j M_{jj}\frac{u_j^2}{U}.
+\]
+
+For incident edge vectors \(e_1,e_2,e_3\), radial projection of the
+opposite face onto the unit sphere has area element
+\[
+ \frac{|\det(e_1,e_2,e_3)|}{|\sum_j\lambda_j e_j|^3}
+      \,\dd\lambda_1\,\dd\lambda_2 .
+\]
+Indeed, for \(f=\sum_j\lambda_j e_j\) take the absolute triple product
+of \(f/|f|\) and its two derivatives. Terms parallel to \(f\) drop out,
+leaving \(|\det(f,e_1-e_3,e_2-e_3)|/|f|^3\).
+Uniform probability has density two in these coordinates. Since
+\(3V_*(2/\sqrt3)^{-3}=1\), the regular case gives
+\(\E_0 U^{-3/2}=w\). The map \(A\) multiplies the numerator by \(v\)
+and the denominator by \(Q_i^{3/2}\). Thus, with
+\(\E Z=\E_0(ZU^{-3/2})/w\),
+\begin{equation}\label{eq:angle}
+ y_i=v\,\E Q_i^{-3/2},\qquad \E X=s,\qquad 0<X\le2 .
+\end{equation}
+Here the mean follows by symmetry. Since \(u_j\le1\) and
+\(\sum_j u_j=2\), we have \(U\ge u_j^2+(2-u_j)^2/2\ge3u_j^2/2\).
+Now \(\tr M\le3\) gives the upper bound on \(X\).
+
+\subsection*{Variation of the diagonal part}
+Set \(H=(u_1^2-u_2^2)^2/2\). Expanding the square using
+\(\sum_j d_j=0\) and permutation symmetry gives
+\[
+ \E(X-s)^2=\Delta\,\E(H/U^2)
+           =\frac{\Delta}{w}\E_0(HU^{-7/2}).
+\]
+The formula \(\E_0\prod_j\lambda_j^{k_j}
+=2\prod_j k_j!/(2+\sum_j k_j)!\) gives
+\[
+ P_0=\E_0 H=\E_0(u_1^4-u_1^2u_2^2)=\frac{11}{90},\qquad
+ P_1=\E_0(HU)=\E_0(u_1^6-u_1^2u_2^2u_3^2)=\frac{97}{504}.
+\]
+Applying Jensen's inequality with weight \(H/P_0\) yields
+\begin{equation}\label{eq:spread}
+ \E(X-s)^2\ge\frac{P_0}{w}(P_1/P_0)^{-7/2}\Delta
+       \ge K\Delta,\qquad K=\frac9{200}.
+\end{equation}
+
+\subsection*{The basic estimate}
+For \(t,x>0\) write
+\[
+ D(t,x)=t^{5/2}x^{-3/2}-\tfrac52t+\tfrac32x .
+\]
+It is jointly convex since the nonlinear term is the perspective
+\(x(t/x)^{5/2}\) of a convex function. We use
+\begin{equation}\label{eq:J}
+ D(t,x)\ge J(x-t)^2\qquad(q\le t\le r,\ 0<x\le2),\qquad
+ J=\frac{21}{25}.
+\end{equation}
+Indeed \(D\) and \(D_x\) vanish at \(x=t\), and
+\(D_{xx}=(15/4)t^{5/2}x^{-7/2}\) decreases with \(x\).
+By Taylor's formula the quotient \(D(t,x)/(x-t)^2\) equals
+\(\int_0^1(1-z)D_{xx}(t,t+z(x-t))\,\dd z\). It is smallest at
+\(x=2\), where Section~\ref{sec:arithmetic} bounds it.
+
+By \eqref{eq:angle}, the left side of \eqref{eq:goal} equals
+\(\E\av{D(t_i,Q_i)}+\tfrac32(1-s)\).
+Apply Jensen's inequality over the signs at fixed \(u\), then
+\eqref{eq:J} and \eqref{eq:spread}, to obtain
+\begin{equation}\label{eq:basic}
+ \E\av{D(t_i,Q_i)}\ge\E D(\bar t,X)
+ \ge J\E(X-\bar t)^2\ge JK\Delta+J(s-\bar t)^2 .
+\end{equation}
+Only \(X\) needs to be at most two. By \eqref{eq:rounding}, subtracting
+\(C e(v)/v\) from the left side of \eqref{eq:goal} leaves at least
+\begin{equation}\label{eq:slack}
+ (JK-8C/9)\Delta+(3/2-20C)(1-s) .
+\end{equation}
+Both coefficients are positive. This proves the lemma for \(\gamma=0\).
+
+\subsection*{The sharpening}
+Let \(\gamma=1/4\). If \(\Delta\ge1/16\) or \(1-s\ge1/5000\),
+\eqref{eq:slack} is at least \(0.00014\), whereas
+\(\gamma\max\{(1-q)^2,(r-1)^2\}<0.000137\). This proves
+\eqref{eq:goal} in that case. Otherwise, by \eqref{eq:sign},
+\[
+ \|M-I\|_{\rm op}\le 1-s+\sqrt{\Delta+2|c|^2}
+ <\frac1{5000}+\sqrt{\frac1{16}+\frac{18}{5000}}<0.26.
+\]
+Thus \(Q_i,X\in[\ell,h]=[0.74,1.26]\), and
+\(|c|^2=3|A^{\mathsf T}g|^2\le3h(1-s)\).
+
+We retain the difference in the first step of \eqref{eq:basic}.
+The linear part of \(D\) contributes nothing to this difference.
+At fixed \(u\), the numbers \(t_i/Q_i\) with weights \(Q_i/(4X)\)
+have mean \(\bar t/X\). On their convex hull the second derivative
+of \(z^{5/2}\) is at least \((15/4)\sqrt{q/h}\). Taylor's inequality
+at the mean, multiplied by \(X\), gives
+\begin{align}
+ \av{D(t_i,Q_i)}-D(\bar t,X)
+ &\ge \tfrac{15}8\sqrt{q/h}
+       \av{\frac{(t_i-\bar t Q_i/X)^2}{Q_i}} \notag\\
+ &\ge \tfrac54\av{(t_i-\bar t Q_i/X)^2} .\label{eq:jensen}
+\end{align}
+Here \(\frac{15}{8h}\sqrt{q/h}>5/4\). The three signs in \(Q_i-X\)
+are pairwise orthogonal under corner averaging, so by symmetry
+\[
+ \E\av{(Q_i-X)^2}=4|c|^2\E\frac{u_1^2u_2^2}{U^2}
+ \le\tfrac49|c|^2 .
+\]
+Indeed, the pair products of the three numbers \(u_j^2/U\) have equal
+means and sum to at most \(1/3\).
+
+Split \(t_i-\bar t=(t_i-\bar t Q_i/X)+\bar t(Q_i-X)/X\).
+Using \((\xi+\eta)^2\le5\xi^2+5\eta^2/4\) and taking expectations, we obtain
+\[
+ \gamma\av{(t_i-\bar t)^2}\le
+ \tfrac54 \E\av{(t_i-\bar t Q_i/X)^2}
+ +\frac5{16}\frac{r^2}{\ell^2}\frac49(3h)(1-s).
+\]
+For the mean, subtract \((\bar t-s)^2\) from \((\bar t-1)^2\).
+The difference is \((1-s)(1+s-2\bar t)\le2(1-q)(1-s)\). Hence
+\[
+ \gamma(\bar t-1)^2\le J(s-\bar t)^2+\tfrac12(1-q)(1-s).
+\]
+The two left sides sum to \(\gamma\av{(t_i-1)^2}\).
+Combine \eqref{eq:basic} with the extra term from \eqref{eq:jensen}
+and use the first inequality in \eqref{eq:rounding}. The required
+coefficient of \(\Delta\) is \(8C/9<JK\). That of \(1-s\) is
+\[
+ \frac5{16}\frac{r^2}{\ell^2}\frac49(3h)+\frac{1-q}{2}
+       +C\left(4+\frac{16}9(3h)\right)<1.411<\frac32 .
+\]
+This proves \eqref{eq:goal} and completes the proof of the lemma.
+\hfill\(\square\)
+
+\section{Scalar bounds}\label{sec:arithmetic}
+
+Use rational intervals and Machin's formula
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\).
+For arctangents on \([0,1)\) take 32 terms of the alternating series
+at the lower endpoint and 33 at the upper. For square and cube roots,
+128 bisections give rational bounds whose powers bracket each endpoint.
+In particular,
+\[
+ 0.976621<q<0.976622,\qquad 1.005996<r<1.005997,\qquad
+ P_0(P_1/P_0)^{-7/2}/w>0.04524 .
+\]
+For \eqref{eq:J} substitute each interval
+\(t=[j/1000,(j+1)/1000]\), \(976\le j\le1005\), into
+\[
+ \frac{D(t,2)}{(2-t)^2}
+   =\frac{3+t^2\sqrt t/(2\sqrt2)-5t/2}{(2-t)^2}.
+\]
+The least lower endpoint exceeds \(0.8489\). For the secant use
+\(\alpha=(F_r(b)-F_q(a))/(b-a)\), \(\beta=F_q(a)+\alpha(1-a)\).
+The entries below are rounded down, each with error less than one
+unit in its last place.
+\begin{center}
+\small
+\begin{tabular}{@{}crrccc@{}}
+\toprule
+\(\gamma\)&\(\alpha\)&\(\beta\)&\(\alpha-\sigma_q\)&
+ \(\sigma_r-\alpha\)&\(D_\gamma\)\\
+\midrule
+\(0\)&\(-0.021637\)&\(0.000262\)&\(0.036809\)&\(0.036627\)&\(1.432666330431612\)\\
+\(1/4\)&\(-0.024437\)&\(0.000296\)&\(0.033873\)&\(0.039436\)&\(1.432717799787235\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Run \mbox{\texttt{python3 -I -B anc/verify.py}} in the source directory
+to reproduce \texttt{anc/bounds.csv}. The script uses only the standard
+library. It includes the moments, the sharpening and the example below.
+
+\section{A limit of the counting argument}\label{sec:limit}
+
+Keep \(a=22/L\) and \(b=23/L\). Choose any \(C>0\) and two lines
+\(F_q,F_r\) of slopes \(\sigma_q,\sigma_r\). For every tetrahedron as in Lemma~\ref{lem:local},
+suppose \eqref{eq:local} holds for all choices \(t_i\in\{q,r\}\)
+with \(F_{t_i}\) replaced by the corresponding one of these lines.
+If the secant through \((a,F_q(a))\) and \((b,F_r(b))\) satisfies
+\eqref{eq:gaps} with the same \(C\), the bound in \eqref{eq:bound}
+is below \(1.4331\). We prove this using a weighted list.
+
+Use only tetrahedra with \(v>1/2\). Label each corner by \(k=22\) or
+\(23\), with \(t_{22}=q,\ t_{23}=r\). Write
+\(N_k,Y_k,V_k\) for the weighted sums of \(1,y_i,v\) over corners of
+label \(k\). Suppose \(N_k/Y_k=k/L\) for both labels. The contribution
+of label \(k\) to the right side of the summed local inequality is
+\[
+ Y_k F_{t_k}(V_k/Y_k)+C(N_k-V_k)\ \ge\ Y_k G(V_k/Y_k),
+\]
+since \(F_{t_k}=G\) at \(N_k/Y_k\) and their slopes differ by at most
+\(C\). With \(Y=\sum_k Y_k\) and
+\(V=\sum_k V_k\) we get \(Y-V\ge YG(V/Y)\), so the lower bound
+in \eqref{eq:bound} is at most \(d_*Y/V\).
+
+Set \(u=0.3147\). Give weight one to the tetrahedron with apex at the
+north pole and equilateral base inscribed in the circle of the unit
+sphere at height \(-u\). Label the apex \(22\) and the base vertices \(23\).
+The volume ratio is \(v=27(1-u)(1+u)^2/32\). For the interior dihedral
+angles \(\phi\) at a lateral edge and \(\psi\) at a base edge, taking dot
+products of the face normals gives
+\[
+ \cot\phi=\frac{1+3u}{\sqrt{24(1+u)}},\qquad
+ \cot\psi=\sqrt{\frac{1-u}{4(1+u)}} .
+\]
+The normalised solid angles are \(x=(3\phi-\pi)/w\) at the apex and
+\(y=(\phi+2\psi-\pi)/w\) at each base vertex. Add regular tetrahedra of
+circumradius one with all labels \(22\) or all labels \(23\), of
+respective weights \(m/4,n/4\), where
+\[
+ m=\frac{x-1}{L/22-1}-1,\qquad
+ n=3\left(\frac{1-y}{1-L/23}-1\right).
+\]
+These weights give exactly the required ratios. Using
+\(\phi=\pi/2-\arctan(\cot\phi)\) and likewise for \(\psi\), the intervals
+give \(v>0.999\), \(m>0\), \(n>0\) and
+\[
+ d_*\,\frac{Y}{V}=d_*\,\frac{x+3y+m+n}{4v+m+n}
+ =1.4330916282\ldots<1.4331 .
+\]
+The list need not arise from a covering. It limits only the deduction
+from the local inequality and these two counts.
+
+\begin{thebibliography}{9}
+
+\bibitem{B}
+R.~P. Bambah, \emph{On lattice coverings by spheres},
+Proc. Nat. Inst. Sci. India \textbf{20} (1954), 25--52.
+
+\bibitem{Bo}
+K.~B\"or\"oczky, Jr.,
+\href{https://doi.org/10.1017/CBO9780511546587.010}{\emph{Packings and
+coverings by unit balls}}, Chap.~8 of \emph{Finite Packing and Covering},
+Cambridge University Press, Cambridge, 2004, 220--242.
+
+\bibitem{BMP}
+P.~Brass, W.~O.~J. Moser and J.~Pach,
+\href{https://doi.org/10.1007/0-387-29929-7}{\emph{Research Problems in
+Discrete Geometry}}, Springer, New York, 2005.
+
+\bibitem{CFR}
+H.~S.~M. Coxeter, L.~Few and C.~A. Rogers,
+\href{https://doi.org/10.1112/S0025579300002059}{\emph{Covering space with
+equal spheres}}, Mathematika \textbf{6} (1959), 147--157.
+
+\bibitem{F1}
+G.~Fejes T\'oth,
+\emph{Packing and covering}, in \emph{Handbook of Discrete and
+Computational Geometry}, 3rd ed., CRC Press, Boca Raton, 2017,
+Chap.~2, 27--66.
+\href{https://www.csun.edu/~ctoth/Handbook/chap2.pdf}{Preliminary
+version of 10 August 2017}.
+
+\bibitem{F2}
+G.~Fejes T\'oth, \emph{Packing and covering in higher dimensions},
+\href{https://arxiv.org/abs/2202.11358}{arXiv:2202.11358} (2022).
+
+\bibitem{K}
+R.~Kershner,
+\href{https://doi.org/10.2307/2371320}{\emph{The number of circles
+covering a set}}, Amer. J. Math. \textbf{61} (1939), 665--671.
+
+\bibitem{M}
+D.~J. Muder,
+\href{https://doi.org/10.1007/BF02573984}{\emph{A new bound on the local
+density of sphere packings}}, Discrete Comput. Geom. \textbf{10}
+(1993), 351--375.
+
+\end{thebibliography}
+\end{document}
