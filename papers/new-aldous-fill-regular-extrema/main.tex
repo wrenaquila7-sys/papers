@@ -1,0 +1,2994 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1.08in,top=1in,bottom=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,67,103}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{
+  pdftitle={Extremal cover times, hitting times and Kemeny's constant on regular graphs},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Open Problem 6.14 of Aldous and Fill},
+  pdfkeywords={random walk, regular graph, cover time, effective resistance, Kemeny's constant}}
+\pdfgentounicode=1
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H^1}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\rn}{\rho_n}
+\newcommand{\dn}{D_n}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\En}{\mathcal E_n}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\bookpage}{\href{https://www.stat.berkeley.edu/~aldous/RWG/book.pdf\#page=217}{p.~217}}
+\title{\vspace{-2.4em}\bfseries Extremal cover times, hitting times and\\
+Kemeny's constant on regular graphs}
+\author{Wren Aquila}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For simple random walk on connected regular graphs of order $n$, we
+settle lines 3--5 of Aldous and Fill's Open Problem 6.14. Divided by
+$n^2$, the maxima for cover and return, worst-start cover and best-start
+cover tend to $3/2,15/16,3/4$ for even $n$ and $1,5/8,1/2$ for odd $n$.
+For Kemeny's constant on line 6 we prove sharp upper bounds with leading
+coefficients $1/4$ and $1/6$, respectively. Zixuan He had already disproved
+line 6 at odd orders and obtained the lower bound $1/6$ from odd cycles.
+We give an independent second proof of He's odd-order hitting-time
+constant $1/2$. The argument combines a bound for inserting targets into
+a resistance tour with local times to control the omitted vertices.
+Cut parity determines which parts of the tour need only one traversal.
+\end{abstract}
+\begin{center}\small
+\textbf{2020 Mathematics Subject Classification.} 60J10, 05C81, 60G50.
+\end{center}
+
+\section{The problem and the results}\label{intro}
+
+For $n\ge3$ let $\mathcal G_n$ be the class of connected simple undirected regular
+graphs on $n$ vertices. The degree $d$ may depend on the graph. At each
+step the walk chooses a neighbor uniformly. Write $T_y=\inf\{j\ge0:X_j=y\}$,
+$C=\max_y T_y$ and $C^+=\inf\{j\ge C:X_j=X_0\}$. Thus the initial vertex
+counts as visited and the return in $C^+$ is to that vertex. Put
+\[
+ \tau^*=\max_{x,y}(\E_x T_y+\E_y T_x),\qquad
+ \tau_0=\frac1{n^2}\sum_{x,y}\E_xT_y,\qquad
+ \tau_2=\frac1{1-\lambda_2(P)},
+\]
+where $\lambda_2(P)$ is the second largest eigenvalue of the transition
+matrix in algebraic order. Here $\tau_0$ equals Kemeny's constant
+$K=n^{-1}\sum_y\E_xT_y$ for every $x$.
+
+Aldous and Fill \cite[Open Problem 6.14, \bookpage]{AF} ask the following
+question. We reproduce the seven lines in their original order.
+\begin{quote}
+\raggedright
+\textbf{Open Problem 6.14}\quad \emph{Prove the conjectures that, over
+the class of regular \mbox{$n$-vertex graphs}}
+\[
+\begin{aligned}
+ \max\max_{i,j} E_iT_j &\sim \tfrac34 n^2\\
+ \max \tau^* &\sim \tfrac32 n^2\\
+ \max\max_v E_v C^+ &\sim \tfrac32 n^2\\
+ \max\max_v E_v C &\sim \tfrac{15}{16}n^2\\
+ \max\min_v E_v C &\sim \tfrac34 n^2\\
+ \max\tau_0 &\sim \tfrac14 n^2\\
+ \max\tau_2 &\sim \tfrac{3}{2\pi^2}n^2
+\end{aligned}
+\]
+\end{quote}
+
+\newpage
+The outer maximum on each line ranges over $\mathcal G_n$. In particular
+the fifth line asks how large the expected cover time can be when one
+chooses the best start \emph{within} each graph. The conjectured values
+come from the cubic necklace of \cite[Example 5.13]{AF}. Since $nd$ is
+even, no graph of odd order can be cubic.
+
+The new results for Open Problem 6.14 are the sharp cover-time
+asymptotics on lines 3--5 at both parities and the sharp upper bounds
+on line 6, with coefficients $1/4$ for even orders and $1/6$ for odd
+orders. We include the known hitting-time coordinate because it follows
+from the same estimates.
+
+For a graph $G$ put
+\[
+ Q(G)=\left(\max_x\E_x C^+,\ \max_x\E_x C,\ \min_x\E_x C,\ K,\
+             \max_{x,y}\E_x T_y\right),\qquad
+ v_*=\left(1,\tfrac58,\tfrac12,\tfrac16,\tfrac12\right).
+\]
+All vector inequalities and maxima below are coordinatewise.
+
+\begin{thm}\label{main}
+Uniformly for $G\in\mathcal G_n$ as $n\to\infty$,
+\begin{equation}\label{upper}
+ \frac{Q(G)}{n^2}\le c_d v_*+o(1),\qquad
+ c_d=\begin{cases}
+        d/(d-1)&d\text{ odd},\\
+        1&d\text{ even}.
+     \end{cases}
+\end{equation}
+The maxima satisfy
+\begin{equation}\label{orders}
+ \frac{1}{n^2}\max_{G\in\mathcal G_n}Q(G)=c_*(n)v_*+o(1),\qquad
+ c_*(n)=\begin{cases}3/2&n\text{ even},\\1&n\text{ odd}.\end{cases}
+\end{equation}
+On each parity there is a family attaining all five leading terms
+simultaneously. For each fixed odd $d\ge3$ the bound in \eqref{upper}
+is also sharp simultaneously through even orders at that degree.
+\end{thm}
+
+The table gives the leading coefficients of $n^2$ in the book's order.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}clccl@{}}
+\toprule
+Line & Quantity on $G$ & Even $n$ & Odd $n$ & Results and sources\\
+\midrule
+1 & $\max_{x,y}\E_xT_y$ & $3/4$ & $1/2$ & Zhu (even), He (both)\\
+2 & $\tau^*$ & $3/2$ & $1$ & Zhu (even), Huang, Liao and Tang (both)\\
+3 & $\max_x\E_x C^+$ & $3/2$ & $1$ & Theorem~\ref{main}\\
+4 & $\max_x\E_x C$ & $15/16$ & $5/8$ & Theorem~\ref{main}\\
+5 & $\min_x\E_x C$ & $3/4$ & $1/2$ & Theorem~\ref{main}\\
+6 & $\tau_0=K$ & $1/4$ & $1/6$ & Theorem~\ref{main} (upper bounds), Breen et al.\ and He (necklace)\\
+  & & & & He (odd-order gap and cycle lower bound)\\
+7 & $\tau_2$ & $3/(2\pi^2)$ & $1/\pi^2$ & Zhu, Abdi and Ghorbani\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus lines 3--6 hold along even orders. Along odd orders their constants
+are $1,5/8,1/2,1/6$, respectively, each two thirds of the proposed
+constant. Zixuan He \cite[Theorem 2]{He} had already shown the
+failure of line 6 at odd orders. The last coordinate of
+Theorem~\ref{main} gives an independent second proof of the odd-order
+hitting result of He \cite[Theorem 1]{He}.
+
+\subsection{Earlier results}
+
+For line 1, Zhu \cite[Theorem 6.3]{Zhu} proved the all-orders upper bound
+$3(n-1)(n+3)/4$ and the even-order maximum $3n^2/4+O(n)$.
+Zixuan He \cite[Theorem 1]{He} obtained both leading terms, $3n^2/4$ for even
+$n$ and $n^2/2$ for odd $n$, allowing the degree to vary. For the
+upper bound at smaller degrees, He completes the subgraph between
+two voltage levels to a regular graph and applies the commute-time
+bound of Huang, Liao and Tang \cite[Theorem 1.2]{HLT}. Our proof
+controls the distribution of the voltage on a limiting network,
+as in \eqref{asym} and \eqref{directed}.
+
+For line 2, Zhu \cite[Theorem 6.3]{Zhu} gave the even-order maximum
+$3n^2/2+O(n)$.
+Huang, Liao and Tang \cite[Theorem 1.2]{HLT} determined the exact
+maximum on line 2 and all its maximizers for even $n\ge10$ and odd
+$n\ge15$. For line 7, Zhu \cite[Theorem 1.4]{Zhu} gave both constants,
+lower-order terms and uniqueness for sufficiently large orders. Abdi and
+Ghorbani proved the sharp bound with equality to leading order on even
+orders \cite[Corollary 1.7]{AG} and the sharp bound over even degrees
+at least four \cite[Theorem 1.4]{AGII}. The latter gives the odd-order
+answer together with the elementary cycle calculation.
+
+The finite tour estimate below draws on cyclic cover time as studied by
+Coppersmith, Feige and Shearer \cite{CFS} and on Feige's use of spanning
+trees weighted by commute times \cite{Feige}. See also
+\cite[Theorem 6.15]{AF} for the bound $2n^2$ on worst-start cover time.
+
+For line 6, put $K_n^*=\max_{G\in\mathcal G_n}K(G)$.
+Zixuan He \cite[Theorem 2]{He} proved
+\[
+       \frac16\le\limsup_{\substack{n\to\infty\\n\ {\rm odd}}}
+                 \frac{K_n^*}{n^2}\le\frac7{30}<\frac14 .
+\]
+The lower bound uses $K(C_n)=(n^2-1)/6$ for the cycle. The upper
+bound already separates the odd-order maximum from the conjectured
+value. We lower the upper bound on the limsup to $1/6$. The cycles
+supply the matching liminf.
+
+For $n=4k+2$, Breen et al.\ \cite[Example 2]{Breen} computed the exact
+value on the cubic necklace,
+\[
+                 K=\frac{4n^3+3n^2-122n+216}{16n}.
+\]
+Zixuan He \cite[Theorem 2]{He} gave necklace examples with $K=n^2/4+O(n)$
+for every sufficiently large even $n$. Our even-order upper bound
+matches this leading term. Palacios, G\'omez and Del R\'io
+\cite[Theorem 2]{PGR} used voltages to compute hitting
+times on the necklace.
+Kim et al.\ \cite[Section 5.1]{Kim} discuss the relation with the Kirchhoff
+index and more general chains of regular graphs. We use the same convention
+for $K$ as in the question, with zero time to hit the initial vertex.
+
+\subsection{How the constants arise}
+
+We measure times in units of $n^2$ and write $\rn$ for commute time in
+these units. Its row mean $p_n$ accounts for the difference between
+opposite hitting times. If $V_A$ is the last point discovered in a
+target set $A$, subtracting the expected increase in $p_n$ from twice
+the mean time to cover $A$ gives a cost $F_x(A)$ with a useful insertion
+rule. In Section~\ref{insert} we bound this cost by half the length of
+any closed $\rn$-tour through $x$ and $A$.
+
+For example, on the complete graph a prescribed cyclic order of all
+vertices costs $n(n-1)$ steps in expectation, since each specified
+next vertex takes a geometric waiting time of mean $n-1$. The mean
+cover time is only $(n-1)\sum_{j=1}^{n-1}1/j$, since with $j$ unseen
+vertices the next discovery has probability $j/(n-1)$ per step.
+Thus even a region of vanishing scaled resistance diameter can add
+order one to the cost of a prescribed tour in scaled units.
+Sections~\ref{localtimes}--\ref{transfersec}
+show that one can choose finitely many targets so that their cost
+approximates the full cost. The key fact is that on an almost additive
+resistance segment a crossing usually supplies enough local time at all
+interior marks to cover their small neighborhoods.
+
+For $d=o(n)$ we decompose a compact limit into small balls with two
+boundary points and a remainder of small length. Sections~\ref{tubesec}
+and~\ref{networksec} produce a finite electrical network. Where we can
+complete a ball to an even-regular graph we get a stronger resistance
+bound. The other edges form an even subgraph and can be used just once
+in a closed tour. The two finite resistance bounds used here are proved
+in Appendix~\ref{cuts}.
+
+On subsequences with $c_d\to c$, the three estimates in
+Section~\ref{consequences} bound the full cost by $c$, the largest
+increase of $p_n$ by $c/4$, and the mean pair commute time by $c/3$,
+up to errors tending to zero. The first two give $(c+c/4)/2=5c/8$
+for worst-start cover. Starting at a maximum of $p_n$ removes the
+second term. The third bound gives $c/6$ for $K/n^2$.
+Section~\ref{dense} treats degrees comparable to $n$ and
+Section~\ref{finish} proves sharpness.
+
+Appendix~\ref{spectral} recovers the known leading terms on lines 2
+and 7. Appendix~\ref{degree} gives sharp constants at all degrees
+$3\le d=o(n)$. Only the improvement for even degrees at least six uses
+an external fixed-degree spectral theorem. Appendices~\ref{continuitysec}
+and~\ref{rigidsec} prove continuity of the joint law of the two cover
+times and describe the measured resistance spaces of near maximizers.
+
+\section{Resistance and the cost of inserting a target}\label{insert}
+
+\subsection{Time and energy}
+
+We keep $T_y,C,C^+$ for the step counts in the statement. In the proof
+write $H_y=T_y/n^2$, $h(x,y)=\E_x H_y$ and use $C_A,C_A^+$ for
+the cover and cover-and-return times of $A$ \emph{divided by} $n^2$.
+Explicitly $C_A=\max_{y\in A}H_y$ for nonempty $A$, and $C_A^+$
+includes the first return to $x$ at or after $C_A$. Thus $C_V=C/n^2$
+for $V=V(G)$. We also use $H_B=\min_{y\in B}H_y$
+for first entry into a nonempty set. When the argument of $X$ is a
+scaled time $t$ we mean the state after $\lfloor n^2t\rfloor$ steps,
+or at original time $n^2t$ for the continuous-time version.
+
+Let $R_G$ be effective resistance with unit resistors, $d_G$ graph
+distance and $\mu_n$ the uniform probability on $V$. Set
+\[
+ \dn=\frac dn d_G,\qquad \rn=\frac dn R_G,\qquad
+ p_n(x)=\int\rn(x,z)\,d\mu_n(z).
+\]
+For $\rn$ the edge conductances are $n/d$ and the energy is
+\[
+               \En(g)=\frac nd\sum_{uv\in E(G)}(g(u)-g(v))^2 .
+\]
+Each undirected edge occurs once. We recall the electrical formulas we
+will need, with their normalizations. See also \cite[Chapter 3]{AF}. Let $L$ be the unit graph Laplacian
+and $L^+$ its inverse on the orthogonal complement of the constants,
+extended by zero on constants. For unit current from $a$ to $b$ a
+potential solves $(n/d)Lv=e_a-e_b$. Hence
+\[
+ \rn(a,b)=\frac dn(e_a-e_b)^T L^+(e_a-e_b),\qquad
+ v(z)=\frac{\rn(a,b)+\rn(b,z)-\rn(a,z)}2
+ \quad (v(b)=0).
+\]
+The second formula follows by polarization. The maximum principle gives
+$0\le v\le\rn(a,b)$, proving the triangle inequalities for $\rn$.
+The formula then gives $|v(z)-v(w)|\le\rn(z,w)$. For $a\ne b$ harmonicity
+and the two boundary values give
+\begin{equation}\label{volt}
+ \Prob_z(H_a<H_b)\rn(a,b)
+     =\tfrac12\big(\rn(a,b)+\rn(b,z)-\rn(a,z)\big).
+\end{equation}
+The voltage has energy $\rn(a,b)$. Pairing it with $g$ in the energy
+inner product gives $g(a)-g(b)$, so
+\begin{equation}\label{dir}
+                  (g(a)-g(b))^2\le \rn(a,b)\En(g).
+\end{equation}
+Equality holds for the voltage. This proves the Dirichlet principle
+used below and implies that adding edges or identifying vertices can
+only decrease resistances. Equivalently, the current minimizes flow
+energy among unit flows between the two poles. Indeed the difference of
+two such flows is divergence free and is orthogonal to a voltage current
+in the inner product weighted by edge resistances, by summation by parts.
+A unit flow along a shortest path gives $\rn\le\dn$.
+
+The unscaled mean hitting vector $w(z)=\E_z T_y$ satisfies
+$Lw=d\one-dn e_y$. First-step analysis gives the entries off $y$ and
+the column sums fix the last entry. Applying $L^+$ and using $w(y)=0$
+gives $h(x,y)=(d/n)(L^+_{yy}-L^+_{xy})$. Since $L^+\one=0$,
+$p_n(y)-p_n(x)=(d/n)(L^+_{yy}-L^+_{xx})$. Consequently
+\begin{equation}\label{hit}
+ \begin{aligned}
+ h(x,y)+h(y,x)&=\rn(x,y),\\
+ 2h(x,y)&=\rn(x,y)+p_n(y)-p_n(x),\\
+ \frac{K}{n^2}&=\tfrac12\iint\rn(x,y)\,d\mu_n(x)d\mu_n(y).
+ \end{aligned}
+\end{equation}
+For the last identity average the second over $y$ for fixed $x$. The
+two terms involving $p_n(x)$ cancel. This proves independence of $x$,
+and also gives $K=d\,\mathrm{Kf}(G)/n$ if $\mathrm{Kf}$ denotes the
+sum of $R_G$ over unordered pairs.
+
+\subsection{Marginal costs}
+
+Fix a start $x$ and put $V_A=X_{C_A}$. For the empty set take
+$C_\varnothing=C_\varnothing^+=0$ and $V_\varnothing=x$. We can adjoin
+$x$ to any target set without changing either time or the last point.
+Define
+\begin{equation}\label{F}
+ \begin{aligned}
+ F_x(A)&=2\E_x C_A-\E_x[p_n(V_A)-p_n(x)]\\
+       &=2\E_x C_A^+-\E_x\rn(x,V_A).
+ \end{aligned}
+\end{equation}
+Indeed the mean remaining time at $C_A$ is $h(V_A,x)$, so the second
+line follows from \eqref{hit}. We have $F_x(\{y\})=\rn(x,y)$.
+Write $\Delta_x(S\mid A)=F_x(A\cup S)-F_x(A)$.
+
+\begin{lem}\label{marg}
+The function $F_x$ is increasing and submodular. For nonempty
+$B\subseteq A\cup\{x\}$ and arbitrary $S$,
+\begin{equation}\label{joint}
+ \Delta_x(S\mid A)\le \max_{u\in B}\Delta_u(S\mid B).
+\end{equation}
+In particular, for $a,b\in A\cup\{x\}$, possibly equal,
+\begin{equation}\label{ins}
+ \Delta_x(\{y\}\mid A)
+  \le\tfrac12\big(\rn(a,y)+\rn(b,y)-\rn(a,b)\big).
+\end{equation}
+\end{lem}
+\begin{proof}
+If $y$ has been visited by $C_A$, adjoining it changes nothing.
+Otherwise the last vertex changes from $V_A$ to $y$. Conditional on
+the history up to $C_A$ the added mean cost is
+$2h(V_A,y)-p_n(y)+p_n(V_A)=\rn(V_A,y)$. Thus
+\begin{equation}\label{margid}
+ \Delta_x(\{y\}\mid A)=
+          \E_x\big[\one_{\{C_A<H_y\}}\rn(V_A,y)\big]\ge0.
+\end{equation}
+
+For diminishing returns compare this expression with the one after
+adjoining $z$ to $A$. Histories where $y$ has been seen still contribute
+zero. When $z$ has been seen at $C_A$ the contribution stays the same.
+If both are unseen and $z\ne y$, apply the strong Markov property at
+$C_A$. From $v=V_A$ we now receive
+\[
+ \Prob_v(H_z<H_y)\rn(z,y)
+   =\tfrac12\big(\rn(v,y)+\rn(z,y)-\rn(v,z)\big)\le\rn(v,y)
+\]
+by \eqref{volt} and the triangle inequality. If $z=y$ the new contribution
+is zero. Iteration proves submodularity.
+
+Add the elements of $S$ in a fixed order, first with initial set
+$A\cup\{x\}$ and then with initial set $B$. Comparison at each insertion
+bounds $\Delta_x(S\mid A)$ by $\Delta_x(S\mid B)$. Stop at $H_B$,
+write $u=X_{H_B}$ and let $S_0$ be the elements of $S$ unseen by that
+time. The two covers in the latter difference both include this prefix.
+In the first expression of \eqref{F}, split each potential difference at
+$p_n(u)$. The prefix contributes $2H_B-p_n(u)+p_n(x)$ in both terms.
+The only member of $B$ seen so far is $u$, which already counts at the
+new start. The conditional remaining difference is thus
+$\Delta_u(S_0\mid B)$. Monotonicity bounds it by $\Delta_u(S\mid B)$,
+proving \eqref{joint}.
+
+For $B=\{a,b\}$, start at $a$. When $a\ne b$ and $y\notin B$,
+\eqref{margid} gives $\Prob_a(H_b<H_y)\rn(b,y)$, exactly the right side
+of \eqref{ins} by \eqref{volt}. The answer is the same from $b$.
+If $y\in B$ both sides vanish, and for $a=b$ the singleton formula
+applies. This proves \eqref{ins}.
+\end{proof}
+
+\begin{cor}\label{tour}
+If a closed list of vertices visits $x$ and all of $A$, then $F_x(A)$
+is at most half the sum of the $\rn$-distances between successive
+vertices, including the closing step.
+\end{cor}
+\begin{proof}
+Rotate the list to start at $x$ and shortcut repetitions and unneeded
+vertices by the triangle inequality. Starting with just $x$, insert the
+other vertices in any order, keeping the cyclic order they have in the
+list. The increase of half the length on inserting $y$ between $a$ and
+$b$ is exactly the right side of \eqref{ins}. For the first insertion
+$a=b=x$. Sum from $F_x(\{x\})=0$.
+\end{proof}
+
+The half length is the expected time to enforce the prescribed cyclic
+order, since the successive hitting means in \eqref{hit} telescope.
+In particular a doubled tree of total commute weight $W$ before doubling
+gives
+\[
+ F_x(A)\le W,\qquad
+ 2\E_x C_A^+\le W+\max_{y\in A\cup\{x\}}\rn(x,y).
+\]
+On the $n$-cycle all adjacent commute distances are equal and minimal,
+so the cyclic order costs a fraction $n/(2(n-1))$ of the doubled
+spanning tree bound. The insertion argument also works for any finite
+irreducible reversible chain. Indeed take the conductances
+$\pi_i P_{ij}$ for $i\ne j$, with $\pi$ stationary. The Laplacian
+equation for unscaled hitting times is then $Lw=\pi-e_y$.
+Solving with $w(y)=0$ gives
+$w(x)=L^+_{yy}-L^+_{xy}+(L^+\pi)_x-(L^+\pi)_y$.
+The resistance row mean against $\pi$ at $x$ is
+$L^+_{xx}-2(L^+\pi)_x+\sum_z\pi_zL^+_{zz}$, giving the first two
+identities of \eqref{hit} in these units.
+
+We record a consequence for both clocks. Pathwise they are nondecreasing
+when targets are added. For either $D_A=C_A$ or $D_A=C_A^+$,
+\begin{equation}\label{times}
+             0\le\E_x(D_{A\cup S}-D_A)\le\Delta_x(S\mid A).
+\end{equation}
+For a singleton the added conditional mean on $\{C_A<H_y\}$ at
+$v=V_A$ is $h(v,y)\le\rn(v,y)$ for the first clock. For the second
+it is
+\[
+ h(v,y)+h(y,x)-h(v,x)
+ =\tfrac12\big(\rn(v,y)+\rn(y,x)-\rn(v,x)\big)\le\rn(v,y).
+\]
+Now use \eqref{margid} and telescope.
+
+\section{Local times on small sets and along a crossing}\label{localtimes}
+
+Run the walk in continuous time, inserting independent mean-one
+exponential holding times before dividing elapsed time by $n^2$. This
+preserves the order of discoveries and the expected values of the two
+clocks and hitting times, by conditioning on the jump chain. The same
+notation will be used for the scaled clocks. Define
+\[
+ L_v(t)=n\int_0^t\one_{\{X_s=v\}}\,ds,\qquad
+ \sigma_v(a)=\inf\{t:L_v(t)\ge a\}\quad(a>0).
+\]
+Thus $L_v$ is the original occupation time divided by $n$. We use
+$\sigma_v(0)=0$ when starting at $v$. The next estimate uses chaining in
+the resistance metric, as in the cover time bounds of
+\cite{BDNP,DLP}. We need a bound for a selectable subcollection of cells.
+
+\subsection{Packing and inverse local times}
+
+\begin{lem}\label{packing}
+There is an absolute $B$ such that for $0<r\le1$ any set of vertices
+at pairwise $\rn$-distance at least $r$ has size at most $B/r$.
+Also $\diam(V,\dn)\le3$. If $12d/n\le r\le1$, every closed $\dn$-ball
+of radius $r/3$ contains at least $rn/12$ vertices.
+\end{lem}
+\begin{proof}
+On a shortest path of $j$ steps, take vertices at steps $0,3,6,\ldots$.
+Their closed one-neighborhoods are disjoint, so
+$(\lfloor j/3\rfloor+1)(d+1)\le n$, proving the diameter bound.
+Put $a=rn/(3d)\ge4$ for the ball assertion. If the ball is proper,
+take a shortest path from its center to the outside. The same
+neighborhoods at steps $0,3,\ldots$ up to $\lfloor a\rfloor-1$
+lie in the ball. There are at least $\lfloor a\rfloor/3\ge a/4$
+of them. This gives the claim, also immediate for a full ball.
+Since $\rn\le\dn$, these balls about $r$-separated centers are disjoint.
+
+For $r<12d/n$, centers with at least $d/2$ neighbors at $\rn$-distance
+less than $r/3$ number at most $2n/d<24/r$, by disjointness. Each other
+center contributes at least $dr/6$ to the sum of $\rn$ over oriented
+edges. The total is $2(d/n)(n-1)$ by Foster's identity. Indeed
+$L=\sum_{uv\in E}(e_u-e_v)(e_u-e_v)^T$, so the sum of $R_G$ over
+unoriented edges is $\operatorname{tr}(LL^+)=n-1$. Hence there are
+at most $12/r$ centers of the second kind. We can take $B=36$.
+\end{proof}
+
+\begin{lem}\label{inverse}
+For distinct $v,w$ let $R=\rn(v,w)$. If $0\le u\le\sqrt t$ then
+\begin{equation}\label{lt}
+ \E_v\sigma_v(t)=t,\qquad
+ \Prob_v\{L_w(\sigma_v(t))\le(\sqrt t-u)^2\}\le e^{-u^2/R}.
+\end{equation}
+\end{lem}
+\begin{proof}
+On the local clock at $v$ departures form a Poisson process of rate
+$n$, with independent excursions as marks. The mean duration away in
+original units is $n-1$, since the mean return step count is
+$1/\mu_n(v)=n$ and the first holding time has mean one. Thus the mean
+original time to level $t$ is $nt+nt(n-1)=n^2t$.
+
+The probability an excursion reaches $w$ is $1/(dR_G(v,w))=1/(nR)$.
+In fact the potential equal to one at $v$ and zero at $w$ is the
+probability of hitting $v$ first. The sum over neighbors of $v$ of
+one minus this potential is the unit-voltage current $1/R_G(v,w)$.
+Divide by $d$ to obtain the probability. Interchanging the poles gives
+the same value. After a successful hit of $w$, the number of holds at
+$w$ before reaching $v$ is consequently geometric on the positive
+integers with parameter $1/(nR)$. Each hold in local units is
+exponential of rate $n$. The sum is exponential of mean $R$, by
+summing the geometric series of Laplace transforms.
+
+Thinning the departure process leaves rate $1/R$. The total local
+time at $w$ therefore has transform
+\[
+ \E_v e^{-\lambda L_w(\sigma_v(t))}
+ =\exp\left(\frac tR\left(\frac1{1+\lambda R}-1\right)\right)
+ =\exp\left(-\frac{t\lambda}{1+\lambda R}\right).
+\]
+Exponential Markov inequality with $\lambda=u/(R(\sqrt t-u))$ gives
+\eqref{lt}. For $u=\sqrt t>0$ let $\lambda\to\infty$, and for $t=0$
+the assertion is immediate.
+\end{proof}
+
+\subsection{A partition with two simultaneous estimates}
+
+A list of roots is an $a$-net of $W$ if every member of $W$ has
+$\rn$-distance at most $a$ from some root. Repeated roots are allowed.
+
+\begin{lem}\label{cells}
+Suppose $0<r\le1$ and at most $B'/r$ roots $z_i$ in $W\subseteq V$
+form a $3r$-net of $W$. There is a partition into cells $W_i$, possibly
+empty, one for each index. The walk always runs on the full graph.
+Write $b_i=\E_{z_i} C_{W_i}^+$.
+There is a constant $A$ depending only on $B'$ such that for any set $I$
+of $m\ge1$ indices,
+\begin{equation}\label{small}
+                 \sum_{i\in I} b_i\le A mr\log\frac A{mr}.
+\end{equation}
+For the same cells and every $0<\xi<1$ there are levels $t_i>0$ with
+\begin{equation}\label{high}
+ \sum_i t_i\le A(1+\log(1/\xi)),\qquad
+ \Prob_{z_i}\{C_{W_i}>\sigma_{z_i}(t_i)\}\le\xi .
+\end{equation}
+\end{lem}
+\begin{proof}
+Take the given roots as level zero. At level $j\ge1$ choose a maximal
+$r2^{-j}$-separated subset of $W$. It covers $W$ within that radius
+and has size at most $B2^j/r$ by Lemma~\ref{packing}. Stop at the first
+positive level $J_0$ which contains all of $W$. It exists by finiteness.
+Give each node a nearest parent at the preceding level, breaking ties
+once and for all. Each link has length at most $6r2^{-j}$, using $3r$
+at the first level and $r2^{1-j}$ later. Assign the vertices at the last
+level by their root ancestry. In particular the cells do not depend on
+$\xi$. If a root repeats one may direct all its children to a single
+occurrence.
+
+Let $k_{ij}$ count the nodes at level $j$ descended from occurrence $i$.
+For $1\le j\le J_0$ put
+\[
+ u_{ij}=\left(6r2^{-j}\log\frac{2^{j+1}(1+k_{ij})}{\xi}\right)^{1/2},
+ \qquad
+ t_i=\left(2\sum_{j=1}^{J_0}u_{ij}\right)^2,\qquad
+ a_{ij}=\sqrt{t_i}-\sum_{l=1}^j u_{il}.
+\]
+Set $a_{i0}=\sqrt{t_i}$. The thresholds $a_{ij}$ are all positive.
+Start at $z_i$. At the deadline $\sigma_{z_i}(t_i)$ require every
+descendant at level $j$ to have square root local time at least $a_{ij}$.
+If a requirement fails there is a failed child with a successful parent.
+For a fixed such link, start observing at the parent's first hit. Stop
+when the parent attains local time $a_{i,j-1}^2$. This level is
+deterministic. On the event in question it is attained by the deadline.
+Child occupation before the parent's first hit or after this stopping
+time can only help the child. Thus failure on the link is contained in
+the lower-tail event of Lemma~\ref{inverse} for this fresh walk with
+$u=u_{ij}$. We have imposed no conditioning on the deadline.
+Coincident nodes cannot fail the link. Otherwise the strong Markov
+property bounds its failure probability by
+$\xi/(2^{j+1}(1+k_{ij}))$. Summing over links gives at most $\xi$.
+If all requirements hold, positive occupation at the last level
+ensures coverage.
+
+For the sums use Cauchy--Schwarz with weights $2^{-j/2}$. With $C_0$
+an absolute constant, increasing it when needed, this gives
+\[
+ \begin{aligned}
+ \sum_{i\in I}t_i
+ &\le 4\left(\sum_{j\ge1}2^{-j/2}\right)
+      \sum_{i\in I}\sum_{j=1}^{J_0}2^{j/2}u_{ij}^2\\
+ &\le C_0 mr\sum_{j\ge1}2^{-j/2}
+    \left(j+1+\log(1/\xi)+\log\left(1+\frac{B2^j}{mr}\right)\right).
+ \end{aligned}
+\]
+Indeed concavity of the logarithm and $\sum_i k_{ij}\le B2^j/r$
+give the last term. For $z=mr$ we can bound it by
+$j\log 2+\log(1+B/z)$. The sum is therefore at most
+$C_0 z(1+\log(1/\xi)+\log(1+B/z))$. As $z\le B'$, this proves the
+sum bound in \eqref{high} for all indices.
+
+Use the same partition with $\xi=1/2$. From $z_i$ run fresh trials
+of length $t_i$ on its local clock until a single trial covers $W_i$.
+They end at $z_i$ and each has mean elapsed time $t_i$ by
+\eqref{lt}. Given the past, a new trial fails with probability at most
+$1/2$. Trial $j$ is needed with probability at most $2^{1-j}$ and
+its mean conditional on being needed is $t_i$. Hence $b_i\le2t_i$.
+Increasing $A$ so that $A>eB'$ and using the preceding sum bound
+at $\xi=1/2$ proves \eqref{small}.
+\end{proof}
+
+The cost of adjoining a cell when its root is already a target is at
+most $2b_i$. This follows from \eqref{joint} with $B=\{z_i\}$ and
+the second line of \eqref{F}. In particular the sum of all $b_i$ is
+bounded by a constant depending only on $B'$.
+
+\subsection{A nearly additive sequence of marks}
+
+The next estimate is the finite-dimensional local time calculation
+behind the first Ray--Knight theorem on an interval. We derive it here
+to make the order of uniformity explicit.
+
+\begin{lem}\label{cross}
+Given $0<\beta<1/4$ and $\zeta>0$ there is $\gamma>0$ such that, for
+each integer $q\ge2$, there is $\delta>0$ with the following property.
+Suppose $s>0$ and $x_0,\ldots,x_q$ satisfy
+\begin{equation}\label{almost}
+ \left|\frac{\rn(x_i,x_j)}s-\frac{|i-j|}q\right|\le\delta
+                  \qquad(0\le i,j\le q).
+\end{equation}
+Then, with $b=x_q$,
+\[
+ \Prob_{x_0}\left\{\min_{\beta\le i/q\le1-\beta}
+                  L_{x_i}(H_b)<\gamma s\right\}<\zeta .
+\]
+The assertion holds in reverse order as well.
+\end{lem}
+\begin{proof}
+Take $\delta<1/(2q)$ so that all marks are distinct. For $i,j<q$
+let $G_{ij}=\E_{x_i} L_{x_j}(H_b)/s$. Delete the row and column of
+$b$ from $L$ to obtain $L_b$. In original time the killed generator
+is $-L_b/d$. Integrating its semigroup to infinity gives $d L_b^{-1}$,
+the matrix of mean occupation times before hitting $b$. The $j$th
+column of $L_b^{-1}$ is the unit-current potential from $j$ to $b$
+with $b$ grounded, in the original network. Dividing occupation by
+$ns$ gives
+\begin{equation}\label{green}
+ G_{ij}=\frac{\rn(x_i,b)+\rn(x_j,b)-\rn(x_i,x_j)}{2s}.
+\end{equation}
+
+For a nonnegative diagonal matrix $\Lambda$ put
+$f_i=\E_{x_i}\exp(-\sum_{j<q}\Lambda_{jj} L_{x_j}(H_b)/s)$.
+This is survival to $b$ with additional killing rates
+$\Lambda_{jj}/(ns)$ at $x_j$ in original time. If $f$ is extended to
+all vertices by the same expectation, $f(b)=1$ and on the other
+vertices $L_b(\one-f)=d\,\operatorname{diag}(\text{killing rates})f$,
+by first-step analysis. Multiply by $L_b^{-1}$ and restrict to the
+marks to get $f=\one-G\Lambda f$. The matrix $M=I+G\Lambda$ is
+invertible since $G$ is positive definite and $G\Lambda$ is similar
+to a nonnegative symmetric matrix. The rank-one determinant identity
+gives
+\[
+ f_0=1-G_{0,*}\Lambda M^{-1}\one
+    =\frac{\det(I+(G-\one G_{0,*})\Lambda)}{\det(I+G\Lambda)}.
+\]
+
+For fixed $q$ as the error in \eqref{almost} tends to zero, the matrix
+$G$ tends to $G^0_{ij}=\min(t_i,t_j)$ with $t_i=1-i/q$. If $i\le j$
+this entry is $t_j=G^0_{0j}$. Thus $G^0-\one G^0_{0,*}$ is strictly
+lower triangular and the numerator tends to one. The limiting transform
+is that of
+\[
+          \left(\tfrac12(B_1(t_i)^2+B_2(t_i)^2)\right)_{0\le i<q}
+\]
+for independent standard Brownian motions. In fact each Gaussian
+vector has covariance $G^0$ and Gaussian integration contributes
+$\det(I+G^0\Lambda)^{-1/2}$. The continuity theorem for Laplace
+transforms proves weak convergence on the fixed mesh.
+
+Almost surely $Y(t)=(B_1(t)^2+B_2(t)^2)/2$ has a positive minimum on
+$[\beta,1]$. To see this, at time $\beta$ the planar position is
+nonzero almost surely. From radius $r_0$ in an annulus $a<r_0<R_0$,
+the probability of hitting the inner circle before the outer is
+$\log(R_0/r_0)/\log(R_0/a)$ by harmonicity of the logarithm and optional
+stopping. Let $a\downarrow0$ and then $R_0\uparrow\infty$. The path
+cannot hit zero on the indicated interval, and continuity gives the
+claim. Choose $\gamma>0$ with
+$\Prob\{\min_{[\beta,1]}Y\le\gamma\}<\zeta/2$. This choice is independent
+of $q$. For each $q$, the event that the minimum over the indicated
+coordinates is at most $\gamma$ is closed. If no $\delta$ worked, a
+sequence of errors tending to zero would contradict the weak convergence
+upper bound for this event. Reversal preserves \eqref{almost}.
+\end{proof}
+
+\section{Limits of the metric spaces}\label{compact}
+
+We give the compactness details since the graph metric and the
+resistance metric play different roles. We say finite measured metric
+spaces converge to $(X,D,\mu)$ if there are maps $f_n$ into this
+compact space whose distortion and covering radius tend to zero and
+whose image probabilities converge weakly to $\mu$. Here distortion
+means the supremum of the absolute errors in all pair distances.
+For marked spaces we also require convergence of the images of the
+marks. Every point of $X$ has representatives, meaning vertices with
+images tending to that point.
+
+Uniform diameter bounds and uniform bounds on the size of a net at
+each fixed scale give such a subsequence. Here are details of the
+construction. In each space successively extend a separated set to
+maximal separated sets at radii $2^{-j}$, $j\ge1$, starting with a
+specified point if needed. The cardinalities at a fixed level are
+bounded, since each ball of radius $2^{-j-2}$ in a covering holds at
+most one such point. Label in order of addition. By a diagonal
+subsequence the cardinalities stabilize at every fixed level and all
+distances between the labels converge. Identify zero distances and
+complete the union of the limiting nets. Each level is still a net of
+its radius for every later level and hence for the completion. This
+gives compactness. Use a level tending to infinity sufficiently slowly
+that its cardinality has stabilized and its entire distance matrix
+has error tending to zero. Mapping each vertex to a nearest label
+at that level gives the asserted maps by the triangle inequality.
+Pass to a further subsequence for image probabilities and any finite
+number of extra marks, using compactness.
+
+Apply this first when $d=o(n)$, including the possibility $d=2$.
+By Lemma~\ref{packing}, for each fixed $0<r\le1$, eventually the
+$\dn$-packing numbers at scale $r$ are at most $12/r$. Thus we may
+take a limit $(X,D,\mu)$ for $\dn$. We will use four properties.
+
+\begin{enumerate}
+\item The space is geodesic. On graph geodesics between representatives
+of two given points, midpoints have distance error at most $d/n$.
+Any limiting midpoint is exact. Repeated bisection gives an isometry
+on dyadic subdivisions of the desired interval, by the triangle
+inequality and the distance of the endpoints. Extend by completeness.
+\item The one-dimensional Hausdorff measure $\HH$ for $D$, normalized
+to give intervals their usual lengths, satisfies $\HH(X)\le C_1$ for
+an absolute constant. Indeed for arbitrarily small $r$ the limiting
+nets give covers by $O(1/r)$ sets of diameter at most $2r$.
+Also $\mu$ has full support. For any open ball choose a smaller
+concentric closed ball inside it. A $\dn$-ball of a sufficiently small
+fixed radius about a representative has image in that closed ball
+eventually and has probability bounded below by Lemma~\ref{packing}.
+The closed-set inequality for weak convergence proves the assertion.
+\item There is a continuous pseudometric $\rho\le D$ on $X$ such that
+on a further subsequence
+\begin{equation}\label{unif}
+        \sup_{v,w\in V}|\rn(v,w)-\rho(f_n(v),f_n(w))|\longrightarrow0 .
+\end{equation}
+Take limits of $\rn$ between all the net labels. Each difference of
+two distances is bounded by the sum of the two endpoint displacements
+in $\dn$. Thus the limits extend uniquely to $X$, and approximation by
+a fixed fine net followed by increasing its fineness proves uniformity.
+Write $X_\rho$ for the compact metric quotient identifying points at
+zero $\rho$-distance. It carries the image probability of $\mu$.
+\item For $\rho$ as in \eqref{unif}, set $p(z)=\int\rho(z,w)\,d\mu(w)$.
+Then $\sup_v|p_n(v)-p(f_n(v))|\to0$, and the mean pair distances
+converge. Indeed the family $\rho(z,\cdot)$ is compact in the uniform
+norm as $z$ ranges over $X$. Approximate it by a finite uniform net to
+pass from weak convergence to convergence of all the integrals at
+once. Integrate again for pairs.
+\end{enumerate}
+
+\subsection{A countable family of arcs}
+
+Start at any root of $X$ and consider a countable dense list of
+points. At each stage skip points already in the finite tree constructed
+so far. Otherwise attach a geodesic from the new point to a nearest
+point of that tree, which exists by compactness. A first intersection
+before the chosen endpoint would contradict minimality. Splitting at
+the attachment if necessary gives a finite tree of geodesic arcs.
+Its intrinsic distances can be larger than $D$. As the arcs are disjoint
+except for endpoints, their lengths sum to at most $\HH(X)$.
+
+In fact their union exhausts $\HH$ up to a null set. Fix a finite stage
+$T$. Group the later arcs into branches as follows. A new arc attaching
+directly to $T$ starts its own branch. An arc attaching outside $T$
+belongs to the branch containing its attachment. Each branch together
+with its attachment on $T$ has diameter at most the sum of its arc
+lengths, and this remains true of the closure. For a point $z\notin T$
+put $a=D(z,T)>0$. A sequence of points of the dense union tending to
+$z$ must eventually belong to branches of length at least $a/2$.
+There are finitely many such branches. A subsequence in one branch
+shows that its closure contains $z$. The closures therefore cover
+$X\setminus T$, with sum of diameters and maximum diameter bounded
+by the tail sum of the lengths. As $T$ increases this tail tends to
+zero. Applying the definition of Hausdorff measure to the set missed
+at \emph{every} stage proves the assertion.
+
+There is also a $1$-Lipschitz surjection from $[0,2\HH(X)]$ onto $X$
+starting at the root. Traverse every edge of a finite stage twice at
+unit speed, returning to the root, and stay there for the unused time.
+These maps are $1$-Lipschitz for $D$. By the Arzel\`a--Ascoli theorem
+a subsequence converges uniformly. Every point in the dense list is
+visited eventually at every stage. Taking a convergent subsequence
+of its visiting times puts it in the limiting image, which is compact
+and therefore all of $X$.
+
+\section{From finitely many targets to all vertices}\label{transfersec}
+
+\begin{prop}\label{transfer}
+Suppose $d=o(n)$ and take a subsequence with the limits of
+Section~\ref{compact}. For starts $x_n$ with $f_n(x_n)$ convergent and
+every $\eps>0$, there are sets $A_n$ containing $x_n$, of bounded
+cardinality as $n\to\infty$, such that
+\begin{equation}\label{residual}
+       F_{x_n}(V)-F_{x_n}(A_n)\le\eps
+       \quad\text{for all sufficiently large }n.
+\end{equation}
+If every finite subset of $X$ has a closed tour of $\rho$-length at
+most $2c$, then
+\begin{equation}\label{full}
+             \limsup_n\max_x F_x(V)\le c .
+\end{equation}
+\end{prop}
+\begin{proof}
+We first construct the sets without any tour hypothesis.
+
+\paragraph{A curve for choosing the marks.}
+Root the construction of Section~\ref{compact} at the limiting start.
+Project its surjection onto $X_\rho$ and parametrize the projection by
+accumulated length in $\rho$. In detail, if $\phi$ is the projected
+curve, let $l(t)$ be its variation on $[0,t]$, the supremum of chord
+sums over partitions. Variation is additive on adjacent intervals by
+inserting their common endpoint and taking suprema. Thus $l$ is
+nondecreasing and $1$-Lipschitz, and
+$\rho(\phi(t),\phi(t'))\le |l(t)-l(t')|$. Consequently $\phi(t)=w(l(t))$
+defines a $1$-Lipschitz surjection $w:[0,L]\to X_\rho$, with
+$L\le2\HH(X)$. On any subinterval its variation equals the length
+of that subinterval, since partitions before the change of parameter
+map to partitions with the same chord sums.
+
+If $L=0$ the diameter for $\rn$ tends to zero. At every fixed $r>0$
+the start alone eventually forms a $3r$-net. Lemma~\ref{cells} and
+\eqref{joint} give cost at most $2Ar\log(A/r)$ beyond the start.
+Take $r$ small. Henceforth $L>0$.
+
+\paragraph{Blocks and their mesh.}
+Choose $0<\beta,\zeta<1/4$ and then $\gamma$ from Lemma~\ref{cross}.
+Take an integer $q\ge2$ and the corresponding $\delta$ in that lemma.
+Divide $[0,L]$ into $k$ blocks of length $s=L/k$. A block is good
+if its chord length is at least $(1-\delta/2)s$. With $\delta$ fixed,
+the number $N_k$ of other blocks satisfies $sN_k\to0$. Indeed for
+any $a>0$ take a fixed partition with chord sum at least $L-a$.
+Inserting its interior points in the regular subdivision increases the
+sum by at most $2s$ per inserted point. The refinement has chord sum
+at least $L-a$. Thus the chord deficit of the subdivision tends to
+zero, whereas each bad block contributes more than $\delta s/2$.
+For $t\le t'$ in a good block $[v,v+s]$, the triangle inequality gives
+\[
+ (1-\delta/2)s
+ \le (t-v)+\rho(w(t),w(t'))+(v+s-t').
+\]
+Hence the chord of any subinterval differs from its length by at most
+$\delta s/2$.
+
+Use the $kq+1$ mesh points at spacing $r=s/q$, including both ends.
+Choose representatives of their images first in $X$ and then in the
+graphs, taking $x_n$ at time zero. Denote their set by $A_n$, keeping
+the list of occurrences for the partition. At fixed $k,q$ the
+distances between the representatives differ from the corresponding
+chords by $o_n(1)$ by \eqref{unif}. In particular \eqref{almost} holds
+on each good block for large $n$. For any graph vertex the projection
+of its image lies on the curve and is within $r$ of some mesh image.
+The finite number of representatives and \eqref{unif} therefore give a
+$3r$-net eventually. Take $k$ large enough for $r\le1$. Since
+$1+L/r\le(1+2C_1)/r$, Lemma~\ref{cells} applies with an absolute $B'$.
+Use its partition of $V$ and choose the levels with $\xi=\zeta/q$.
+
+\paragraph{Cells treated individually.}
+Set aside an occurrence if it belongs to a bad block, if its parameter
+is within $\beta s$ of either end of its block, or if $t_i>\gamma s$.
+A shared block endpoint is set aside just once. If $m$ occurrences
+are set aside, the three counts give
+\[
+ \begin{aligned}
+ m&\le(q+1)N_k+2k(\beta q+1)
+                  +\frac{A(1+\log(q/\zeta))}{\gamma s},\\
+ mr&\le(1+1/q)sN_k+2L(\beta+1/q)
+                  +\frac{A(1+\log(q/\zeta))}{\gamma q}.
+ \end{aligned}
+\]
+The last count follows by summing the large levels in \eqref{high}.
+All roots are targets already. Thus these cells together cost at
+most $2Amr\log(A/(mr))$ by \eqref{small} and \eqref{joint}, interpreted
+as zero for $m=0$.
+
+\paragraph{A crossing of one good block.}
+Let $I$ index the remaining occurrences in this block and write
+$S=\bigcup_{i\in I}W_i$. Let $a,b$ be its endpoint representatives.
+For a walk from $a$, let $S_0$ be the part of $S$ still unvisited at
+$H_b$. Lemma~\ref{cross} shows that the probability some root in $I$
+has local time below $\gamma s$ by $H_b$ is less than $\zeta$.
+For each $i\in I$ the event
+\[
+    \{L_{z_i}(H_b)\ge t_i,\ C_{W_i}>H_b\}
+\]
+requires that after the first hit of $z_i$ the fresh walk has failed to
+cover $W_i$ by the time it accumulates $t_i$ at $z_i$. Indeed there
+was no earlier occupation at $z_i$, and earlier visits to members of
+$W_i$ only help. By the strong Markov property and \eqref{high} its
+probability is at most $\zeta/q$. This bounds a joint event without
+conditioning on the amount of local time at $H_b$. As $t_i\le\gamma s$
+and $|I|\le q-1$, the union bound gives
+\begin{equation}\label{miss}
+                         \Prob_a(S_0\ne\varnothing)\le2\zeta .
+\end{equation}
+The same proof works from $b$ to $a$.
+
+\paragraph{The expected cost after the crossing.}
+For $B=\{a,b\}$ the cover from $a$ of $B$ finishes at $H_b$. Condition
+on the entire history up to $H_b$. In the first line of \eqref{F} the
+common prefix has cost $2H_b-p_n(b)+p_n(a)$. The targets that remain
+for the larger set are precisely $S_0$. Thus we have the identity
+and bound
+\begin{equation}\label{aftercross}
+ \Delta_a(S\mid B)=\E_a[F_b(S_0)]
+       \le\Prob_a(S_0\ne\varnothing) F_b(S).
+\end{equation}
+Here $F_b$ is a deterministic function of a set, evaluated at the
+random set $S_0$. Its monotonicity and its value zero on the empty
+set justify the inequality.
+
+To bound $F_b(S)$ enlarge $S$ by all marks in the block. Insert them
+in reverse order from $b$, using twice the preceding mark as the two
+anchors in \eqref{ins}. Their cost is at most the chord sum
+$s+o_n(1)$. Adjoining the cells of $I$ now costs at most
+$2\sum_{i\in I}b_i$. This bound also holds for $F_a(S)$ using forward
+order. When adding $S$ to the targets of the full walk, both endpoints
+are already targets. By \eqref{joint}, \eqref{miss} and \eqref{aftercross}
+the increment is at most
+\[
+           2\zeta\left(s+o_n(1)+2\sum_{i\in I}b_i\right).
+\]
+Summing over good blocks uses $ks=L$ and disjoint index sets $I$.
+To make the uniformity explicit, take $B'=1+2C_1$. The number of
+cells times $r$ is $L+r\le B'$. Since $A>eB'$, the function
+$z\mapsto Az\log(A/z)$ increases on $(0,B']$. Thus \eqref{small}
+gives $\sum_i b_i\le AB'\log(A/B')$. Using $L\le2C_1$, the total
+increment is at most
+\[
+         C_2\zeta+o_n(1),\qquad C_2=4C_1+4AB'\log(A/B').
+\]
+The constant $C_2$ is absolute. Only the $o_n(1)$ term depends on
+$k$ and $q$, which are held fixed as $n\to\infty$.
+
+\paragraph{Order of choices.}
+Choose $z_0>0$ small enough that $2Az\log(A/z)<\eps/3$ on
+$0<z\le z_0$. Take $\beta,\zeta$ small enough that $2L\beta<z_0/4$
+and $C_2\zeta<\eps/3$. With $\gamma$ now fixed, take $q$ so large
+that the two terms involving $1/q$ after $2L\beta$ in the bound for
+$mr$ sum to less than $z_0/2$. Fix $\delta$ for this $q$. Then take
+$k$ sufficiently large that $(1+1/q)sN_k<z_0/4$. Finally let $n$
+increase with the entire mesh fixed. All the remaining errors total
+less than $\eps/3$ eventually. This proves \eqref{residual}.
+
+To prove \eqref{full} take starts maximizing $F_x(V)$ on a subsequence
+realizing the limsup, and pass to convergent images. For the fixed mesh
+the tour hypothesis gives a closed order of length at most $2c$
+through its finitely many representatives in $X$, including the
+limiting start. Repetitions can be inserted next to their first
+occurrence at zero cost in the limit. Transferring this order gives
+length at most $2c+o_n(1)$ on the graphs. Corollary~\ref{tour} and
+\eqref{residual} give the result as $\eps\downarrow0$. The length $L$
+of the curve used to locate the targets need not equal the bound on
+the length of their tour.
+\end{proof}
+
+\section{Balls with two boundary points}\label{tubesec}
+
+We continue with $d=o(n)$ and $d\ge3$. The decomposition in this
+section uses only $(X,D,\mu)$, before taking the metric quotient.
+
+\begin{lem}\label{tubes}
+Given $\eta>0$ and a finite set $P\subset X$, there are finitely many
+open $D$-balls $U_i$ whose closures are pairwise disjoint and miss $P$.
+Each closure has diameter at most $\eta$ and $0<m_i=\mu(U_i)\le\eta$.
+The sphere of each ball consists of two points $a_i,b_i$ of zero mass,
+lying on a geodesic through its center which extends past both points.
+Moreover
+\[
+              Z=X\setminus\bigcup_i U_i
+\]
+has $\HH(Z)<\eta$ and finitely many connected components.
+\end{lem}
+\begin{proof}
+We first analyze where other parts of the space can approach a geodesic
+arc $J$. Write $j:[0,l]\to J$ for an isometry. We claim that for
+Lebesgue almost every $u\in(0,l)$, with $z=j(u)$,
+\begin{equation}\label{density}
+                  \HH(B_D(z,t)\setminus J)=o(t)\qquad(t\downarrow0).
+\end{equation}
+For $k\ge1$, restrict $\HH$ to $\{v:0<D(v,J)<1/k\}$ and push it to
+the real line by $v\mapsto D(j(0),v)$. The resulting finite measures
+$\nu_k$ decrease and their total masses tend to zero by continuity from
+above. The one-dimensional differentiation theorem for finite measures
+gives, at almost every $u$ simultaneously for all $k$,
+\[
+           \lim_{t\downarrow0}\frac{\nu_k([u-t,u+t])}{2t}=g_k(u),
+\]
+where $g_k$ is the density of the absolutely continuous part. These
+limits decrease in $k$ and $\int g_k\le\nu_k(\R)\to0$, so $g_k(u)$
+decreases to zero almost everywhere. For $t<1/k$ all the points counted
+on the left of \eqref{density} belong to the restriction and project
+into $[u-t,u+t]$. Dividing by $t$ and taking the limsup gives at most
+$2g_k(u)$ for every $k$. This proves \eqref{density}, including the
+case of singular projected mass.
+
+Fix such a $z$, away from $P$, the endpoints of $J$ and the atoms of
+$\mu$. For small $t$, the radii in $(t,2t)$ whose spheres meet
+$X\setminus J$ form a set of length $o(t)$. Indeed these radii lie in
+the image of $B_D(z,2t)\setminus J$ by the $1$-Lipschitz distance to
+$z$, so their outer length is bounded by \eqref{density}. They are
+measurable, since $X\setminus J$ is a countable union of compact sets
+and so is its distance image. Exclude also the countably many radii
+meeting atoms of $\mu$. For all remaining small radii $a$ the sphere
+is exactly $\{j(u-a),j(u+a)\}$. The arc extends past both points, so
+they are genuine boundary points. In a geodesic space the closed ball
+is the closure of the open ball, by following geodesics from the center.
+As $\mu(\{z\})=0$ and $P$ is finite, we can require at the same time
+that the closed ball miss $P$, have mass at most $\eta$ and have
+diameter at most $\eta$. Its open ball has positive mass by full support.
+The admissible radii have positive measure in every sufficiently small
+$(t,2t)$. We take them at Lebesgue density points of that set and in
+the set itself. In particular each may be decreased by an arbitrarily
+small positive amount to another admissible radius.
+
+Choose a finite tree from Section~\ref{compact} missing less than
+$\eta/4$ of the length. Split at its finitely many attachments and
+trim the ends of the resulting arcs, losing less than $\eta/4$ in
+total. The remaining compact subintervals are disjoint. If there is
+more than one, their mutual distances have a positive minimum.
+Restrict radii to less than a third of this minimum and to less than
+the distance along the interval to its ends. On each interval the
+closed intervals $[u-a,u+a]$ from the preceding construction form a
+Vitali cover of a full-measure subset of its interior. The only
+exceptions needed are those in \eqref{density}, the finite marked set
+and countably many atoms. By the interval Vitali covering theorem
+select a disjoint family covering up to a null set, then finitely many
+members missing less than $\eta/4$ in total over all the intervals.
+Even if endpoints touch, shrink the finitely many radii as above,
+losing less than another $\eta/4$ in length. Center distances along
+each geodesic equal parameter distances, now strictly greater than
+the sums of the corresponding radii. Hence the full closed metric
+balls are disjoint, including across distinct trimmed intervals.
+Their open parts miss length less than $\eta$, since endpoints have
+zero length.
+
+If any ball was selected, follow a geodesic from a point of $Z$ to a
+ball center up to the infimum of the times of entry into the union of
+the open balls. The initial closed segment stays in $Z$, and its last
+point is on a sphere because the union is finite. This includes the
+case of entry time zero. Every component of $Z$ therefore contains
+one of finitely many boundary points. With no balls, $Z=X$ is
+connected.
+\end{proof}
+
+Form a finite multigraph $M$ on the components of $Z$, writing $[z]$
+for the component of $z$. Each ball gives one edge between $[a_i]$
+and $[b_i]$, with parallel edges and loops allowed. This graph is
+connected. In fact every closed ball is connected by geodesics to its
+center, and it meets $Z$ exactly in its two boundary points. A
+partition of the components with no joining edge would give two
+disjoint nonempty compact sets covering $X$, by adjoining the relevant
+closed balls on each side. We allow the one-vertex graph with no edges.
+
+\section{Electrical comparison with the finite network}\label{networksec}
+
+Pass to a subsequence with degree fixed or tending to infinity and
+write $c=\lim c_d$. Two finite results, proved in Appendix~\ref{cuts},
+will be used on completions of the balls. All resistances in these
+two results are for unit resistors and $m$ denotes the order.
+\begin{itemize}
+\item[(M)] A connected simple graph of minimum degree at least $d\ge3$
+has resistance diameter at most $(m-1)/(d-1)$.
+\item[(E)] A connected simple $d$-regular graph with $d\ge4$ even
+has resistance diameter at most $(m-1)/d$.
+\end{itemize}
+The order of a completion can have either parity, even when the
+original order is odd. This is why we need (E) at both orders.
+
+\begin{prop}\label{network}
+For fixed even degree there exists a set $J$ of edges of $M$ forming
+an even subgraph, meaning that every vertex has even degree in $J$.
+Assign resistances
+\[
+       \ell_i=m_i\quad(i\notin J),\qquad
+       \ell_i=\frac d{d-1}m_i\quad(i\in J).
+\]
+In every other case put $J=\varnothing$ and $\ell_i=c m_i$ throughout.
+With these choices,
+\begin{align}
+  \rho(a_i,b_i)&\le\ell_i, \label{local}\\
+  \rho(x,y)&\le R_M([x],[y])+2\eta\qquad(x,y\in Z),\label{global}
+\end{align}
+where $R_M$ is effective resistance with edge resistances $\ell_i$.
+\end{prop}
+
+\begin{proof}
+We work with fixed $\eta,P$ and the finitely many balls already
+chosen. All limits in this proof are with this choice fixed.
+
+\paragraph{Approximating the cuts.}
+Write $z_i,r_i$ for the center and radius of $U_i$, take representatives
+$z_{i,n}$ and let $U_{i,n}$ be open $\dn$-balls about them with radii
+$r_{i,n}\to r_i$. They are connected since shortest paths to the center
+stay in the ball. We have
+\begin{equation}\label{mass}
+                         |U_{i,n}|/n\longrightarrow m_i .
+\end{equation}
+For any $a>0$ small, the preimage of the open ball of radius $r_i-a$
+is eventually contained in $U_{i,n}$, which is contained in the
+preimage of the closed ball of radius $r_i+a$. Apply weak convergence
+to these two sets and let $a\downarrow0$, using the zero mass of the
+sphere. By compactness any limit of images of vertices in $U_{i,n}$
+is in $\overline U_i$. Thus distinct graph balls are eventually
+disjoint with no edge between them, since $d/n\to0$.
+
+For fixed even $d$ choose $r_{i,n}$ in a window of width $n^{-1/2}$
+about $r_i$ so the number of leaving edges is $O_d(\sqrt n)$. In fact
+the edge $vw$ participates for a set of radii of length at most
+$|\dn(z_{i,n},v)-\dn(z_{i,n},w)|\le d/n$. Summing over $nd/2$ edges
+bounds the integral of the cut size by $d^2/2$. A radius with cut
+size at most the window average suffices.
+
+\paragraph{Identifying the sides.}
+For each leaving edge the images of both ends are within $o(1)$ of
+the same member of $\{a_i,b_i\}$, uniformly over the cut. Otherwise a
+subsequence would give a limit point on the sphere different from
+those two, since the edge lengths tend to zero and its endpoints
+straddle the radius. Label the edge by that member. The two sets of
+inside ends are disjoint for large $n$ because $D(a_i,b_i)>0$.
+
+Both labels occur. Consider the geodesic through $a_i$ and the center.
+Take points on it at distances $r_i-h$ and $r_i+h$ from the center
+on the $a_i$ side, with $h>0$ smaller than the available extension,
+$r_i$ and $D(a_i,b_i)/8$. Their representatives lie inside and outside
+respectively for large $n$. Join them by a graph shortest path of
+scaled length $2h+o(1)$. Every image along this path is within
+$3h+o(1)$ of $a_i$. Thus a leaving edge on it has label $a_i$.
+The other side is obtained by the same construction through $b_i$.
+
+The images of all vertices outside the graph balls have distance
+$o(1)$ from $Z$ uniformly. Otherwise a limiting image would be inside
+one of the open balls, contradicting the radius convergence. Label
+each outside vertex by a nearest component of $Z$. These finitely many
+compact components are positively separated when there is more than
+one. It follows that adjacent outside vertices have the same label,
+and the outside endpoint at side $a_i$ or $b_i$ has label $[a_i]$ or
+$[b_i]$, respectively.
+
+\paragraph{Parity at a ball and at a component.}
+Suppose $d$ is fixed and even. Write $A_{i,n},B_{i,n}$ for the
+numbers of edges leaving the two sides, counting every missing
+incidence separately. Then
+\[
+ A_{i,n}+B_{i,n}
+    =d|U_{i,n}|-2|E(G[U_{i,n}])|\equiv0\pmod2.
+\]
+The two numbers have the same parity. Pass to a subsequence on which
+all these parities are fixed, and put $i\in J$ precisely when both
+numbers are odd. For a vertex $W$ of $M$ let $O_W$ consist of all
+outside vertices with label $W$. There are no edges to another
+outside label. Hence
+\[
+ \sum_{i:[a_i]=W}A_{i,n}+\sum_{i:[b_i]=W}B_{i,n}
+           =d|O_W|-2|E(G[O_W])|\equiv0\pmod2.
+\]
+Modulo two the left side counts the ends of $J$ at $W$. A loop
+appears in both sums. This proves evenness without requiring $O_W$
+to induce a connected subgraph.
+
+\paragraph{An energy inequality inside each ball.}
+Suppose $g$ has values $A,B$ on the inside ends on the two respective
+sides, constant within each side. We claim
+\begin{equation}\label{inside}
+ \frac nd\sum_{vw\in E(G[U_{i,n}])}(g(v)-g(w))^2
+          \ \ge\ \frac{(A-B)^2}{\ell_i+o(1)} .
+\end{equation}
+The error in the denominator is independent of $g$.
+
+For the cases using (M), including $i\in J$, take two fresh disjoint
+cliques of size $d+1$, one on each side. Join each inside vertex
+missing at least one incidence to \emph{every} vertex of the clique on
+its side, once per pair of vertices. The new graph is simple, connected
+and of minimum degree at least $d$. Extend $g$ by the appropriate
+constant to each clique. Every new edge has zero drop. Choose one
+inside terminal on each side. By (M) their resistance in the completed
+network, scaled by $d/n$ using the original $n$, is at most
+\[
+       \frac dn\,\frac{|U_{i,n}|+2(d+1)-1}{d-1}
+             = m_i\lim_n\frac d{d-1}+o(1)=\ell_i+o(1).
+\]
+Here $d=o(n)$, and $\lim d/(d-1)=c$ for fixed odd or divergent
+degree. For fixed even degree this calculation applies on $J$.
+Apply \eqref{dir} to the extension.
+
+For fixed even $d$ and $i\notin J$, pair the missing incidences on each
+side separately. For each pair use a fresh $K_{d+1}$ with one edge
+removed. Attach its two deficient vertices by one edge each to the
+vertices of the pair. If both incidences belong to the same old
+vertex, its two new neighbors are distinct. Different pairs have
+disjoint new vertices. Thus no loop or parallel edge is introduced.
+The old vertices recover exactly the degrees they lost. Both deficient
+vertices now have degree $d$ and all other new vertices already had
+that degree. Each added graph is connected and attached, and there
+are at most $(d+1)O_d(\sqrt n)=o(n)$ new vertices in all. Extending
+by the constant on the corresponding side costs zero energy. By (E)
+the scaled resistance between the chosen terminals is at most
+\[
+              \frac dn\,\frac{|U_{i,n}|+o(n)}d=m_i+o(1).
+\]
+This gives \eqref{inside} in the remaining case.
+
+\paragraph{Making the voltages constant.}
+For a finite union $I$ of closed intervals in $\R$, put
+\[
+                 \psi_I(t)=\int_0^t\one_{\R\setminus I}(u)\,du .
+\]
+This nondecreasing contraction is constant on each interval, changes
+any value by at most $|I|$ and reduces any difference in absolute value
+by at most $|I|$. Composition with it cannot increase energy.
+
+For \eqref{local} use as poles one inside end from each side. They
+represent $a_i,b_i$. In the full graph take the scaled unit-current
+potential $v_n$ between them. Its drop and energy are both the scaled
+resistance $R_n$ between the poles. Since $v_n$ is $1$-Lipschitz for
+$\rn$, the range of values on each group of inside ends is contained
+in an interval of length $o(1)$ by \eqref{unif}. Collapse both intervals
+by $\psi_I$, taking their union for $I$. The new function satisfies
+\eqref{inside} with $|A-B|\ge(R_n-o(1))_+$, where $r_+=\max(r,0)$.
+Its energy on the ball is at most $R_n$. Letting $R_n\to R=\rho(a_i,b_i)$
+gives $R^2\le R\ell_i$, proving \eqref{local} also for $R=0$.
+
+For \eqref{global}, take representatives of $x,y\in Z$ and the
+unit-current potential $v_n$ from the first to the second, grounded at
+the second. Equal poles may be handled with the zero function. Write
+$R_n$ for their resistance in scaled units. Uniformly along $f_n$ the
+potential converges to
+\[
+           v(z)=\tfrac12\big(\rho(x,y)+\rho(y,z)-\rho(x,z)\big)
+\]
+by the voltage formula and \eqref{unif}. Each component $W$ of $Z$
+has image a compact interval $v(W)$ of length at most $\HH(W)$ since
+$v$ is $1$-Lipschitz for $D$. Their lengths sum to less than $\eta$.
+Enlarge each by $o(1)$ at both ends to contain the voltages of all
+outside vertices with its label, of all inside ends on the corresponding
+sides and of any terminal representing a point of $W$. Such an
+enlargement exists by uniform convergence and the preceding label
+estimates. The terminals can lie inside graph balls. The number of
+intervals is fixed, so their union $I_n$ has length at most $\eta+o(1)$.
+
+The values of $\psi_{I_n}$ on these intervals give a function $h_n$
+on $M$. Its drop between $[x]$ and $[y]$ is at least
+$(R_n-\eta-o(1))_+$. Apply \eqref{inside} to $\psi_{I_n}\circ v_n$
+and sum over the disjoint balls. With
+$\Delta_i h_n=h_n([a_i])-h_n([b_i])$ this gives
+\[
+      \sum_i\frac{(\Delta_i h_n)^2}{\ell_i}
+                      \le\En(v_n)+o(1)=R_n+o(1).
+\]
+Indeed the finitely many denominators have positive limits and all
+values are bounded. The Dirichlet inequality on $M$ now gives, for
+$R=\rho(x,y)$,
+\[
+                 (R-\eta)_+^2\le R\,R_M([x],[y]).
+\]
+For $R>\eta$ divide by $R$ and discard the positive term $\eta^2/R$.
+For $R\le\eta$ the conclusion holds directly. This proves
+\eqref{global} even for coinciding labels.
+\end{proof}
+
+\section{Three bounds from the network}\label{consequences}
+
+We use only \eqref{local}, \eqref{global}, evenness of $J$ and the
+relations below for a common $\theta$.
+\begin{equation}\label{rates}
+ \ell_i=c m_i\quad (i\notin J),\qquad
+ \ell_i=\theta c m_i\quad (i\in J),\qquad 1\le\theta\le2 .
+\end{equation}
+If $J$ is empty, put $\theta=1$. These hypotheses also allow
+the degree refinement in Appendix~\ref{degree}.
+
+\subsection{Closed tours}
+
+Take a finite nonempty marked set $P\subset X$. Apply Lemma~\ref{tubes}
+avoiding $P$ and double all edges of $M$ outside $J$. The resulting
+connected multigraph has even degrees and hence an Euler circuit.
+Its length is
+\[
+           2\sum_{i\notin J}\ell_i+\sum_{i\in J}\ell_i
+                    \le2c\sum_i m_i\le2c .
+\]
+Record the points of $P$ at the first occurrence of their respective
+labels, consecutively for a shared label. The one-vertex case permits
+a stationary circuit. The resistance between two recorded labels is
+at most the length of the intervening walk, by deleting cycles and
+using a path as a unit flow. Apply \eqref{global} only between the
+successive recorded points, including the closing pair. This gives
+a $\rho$-tour of length at most $2c+2|P|\eta$, with an error independent
+of the number of balls. As there are finitely many cyclic orders of
+$P$, the minimum length is at most $2c$ on letting $\eta\downarrow0$.
+Proposition~\ref{transfer} gives \eqref{full}.
+
+\subsection{The range of a Lipschitz function}
+
+\begin{lem}\label{dom}
+If $w:X\to\R$ is $1$-Lipschitz for $\rho$, the distribution of $w$
+under $\mu$ dominates Lebesgue measure divided by $c$ on the interval
+$[\min w,\max w]$.
+\end{lem}
+\begin{proof}
+Translate the minimum to zero, let the maximum be $R$, and include
+both extreme points among the marks. Collapse the union $I$ of the
+intervals $w(W)$ for components $W$ of $Z$ using $\psi_I$ from the
+proof of Proposition~\ref{network}. Their total length is at most
+$\HH(Z)<\eta$. The new function $\widetilde w$ gives values on $M$
+with minimum zero and maximum $R'\ge(R-\eta)_+$. It is still
+$1$-Lipschitz for $\rho$, so the difference in absolute value on
+edge $i$ is $\Delta_i\le\ell_i$ by \eqref{local}.
+
+Keep the mass of each component at its new value. Replace the values
+on each ball by linear interpolation of its two boundary values with
+mass $m_i$ uniform in the interpolation parameter. For a flat edge
+this means a point mass. In a coupling with the original value, every
+sample changes by at most $2\eta$. Indeed collapsing costs at most
+$\eta$ and all the new values in a closed ball, including interpolations,
+lie in an interval of length at most $\eta$.
+
+For a level in $(0,R')$ avoiding the finitely many vertex values,
+connectivity gives a crossing edge. Each crossing edge contributes
+density $m_i/\Delta_i$ there. An edge outside $J$ contributes at least
+$1/c$. If all crossings are in $J$, the cut has an even positive
+number of crossing edges, since the sum of the degrees in $J$ on one
+side counts internal edges twice. Each contributes at least $1/(2c)$.
+This proves domination on $[0,R']$ for the interpolated law. Integrate
+against any continuous nonnegative function on $[0,R]$ and let
+$\eta\downarrow0$, using the coupling and $R'\to R$. This proves
+domination as measures.
+\end{proof}
+
+In particular $\rho(x,y)\le c$, by taking $w=\rho(x,\cdot)$. Fix
+$x,y$, let $R=\rho(x,y)$ and put
+\begin{equation}\label{u}
+              u_y(z)=\tfrac12(R+\rho(x,z)-\rho(y,z)).
+\end{equation}
+This $1$-Lipschitz function for $\rho$ takes values in $[0,R]$ and
+sends $x,y$ to $0,R$. Thus
+$\int u_y\,d\mu\ge R^2/(2c)$. Since twice this integral is
+$R+p(x)-p(y)$, we obtain
+\begin{align}
+ p(y)-p(x)&\le R-R^2/c
+            =c/4-(R-c/2)^2/c,\label{asym}\\
+ \tfrac12\big(R+p(y)-p(x)\big)&\le R-R^2/(2c)
+            =c/2-(R-c)^2/(2c).\label{directed}
+\end{align}
+The left side of \eqref{directed} is the limiting directed hitting mean
+by \eqref{hit}. Notice that the two upper bounds are maximized at
+different resistances.
+
+\subsection{Mean pair resistance}
+
+The bound for $K$ requires the average over all pairs. We first record
+a fact about a finite tree with positive edge lengths, viewed as a
+union of intervals with its path metric. Length measure on it is
+denoted by $\lambda_T$.
+
+\begin{lem}\label{tree}
+If a probability $\nu$ on such a tree dominates $\lambda_T/c$, then
+two independent samples have mean distance at most $c/3$.
+\end{lem}
+\begin{proof}
+At a vertex $v$ of degree at least three, detach one incident branch,
+leaving any mass at $v$ in place. On the remaining tree put
+$g(u)=\int d_T(u,z)\,d\nu_{\rm rem}(z)$, using the remaining mass
+without renormalizing. Along a path between two leaves through $v$,
+distance to any fixed $z$ is a constant plus distance along the path
+to the point where the route from $z$ meets it. This is convex in
+arclength. Thus $g$ is convex on the path, and one of the leaves
+$u$ satisfies $g(u)\ge g(v)$. Attach the branch there with its lengths
+and masses unchanged. Only pairs with one point in the branch and
+the other outside change distance. The change of the mean is twice
+the detached mass times $g(u)-g(v)$, hence nonnegative. Domination of
+length is preserved. The old vertex retains degree at least two and
+the chosen leaf ceases to be a leaf. This reduces the number of leaves
+by one. This part of the argument works for arbitrary finite measures.
+
+After finitely many moves the tree is an interval, unless it was a
+point. Write $Q$ for its increasing quantile function. For
+$0<s<t<1$ with $Q(s)<Q(t)$ the open interval between these quantiles
+has mass at most $t-s$, since the distribution function at $Q(s)$ is
+at least $s$ and its left limit at $Q(t)$ is at most $t$. It has mass
+at least $(Q(t)-Q(s))/c$. Hence $Q$ is $c$-Lipschitz. For independent
+uniform $U,V$ on $[0,1]$, $\E|U-V|=2\int_0^1\int_0^v(v-u)\,du\,dv=1/3$.
+Applying $Q$ gives the result.
+\end{proof}
+
+We will show that
+\begin{equation}\label{K}
+                  \iint\rho(z,w)\,d\mu(z)d\mu(w)\le c/3 .
+\end{equation}
+The network can contain cycles with the larger resistance per unit
+mass in \eqref{rates}. We open those cycles at random points. The
+location of the mass at a cut edge requires a separate estimate.
+
+\paragraph{Projecting the mass.}
+Map each $z\in Z$ to $[z]$, and each $U_i$ to the label of one
+chosen boundary point. Let $\nu$ be the resulting measure on $M$.
+Remember the contributions $m_i$ separately, even at a common label.
+For independent samples $z,w$ write $\widehat z,\widehat w$ for their
+projections. Each move from a ball to its chosen boundary point costs
+at most $\eta$ in $\rho$. Thus by \eqref{global} we have pointwise
+\begin{equation}\label{proj}
+           \rho(z,w)\le R_M(\widehat z,\widehat w)+4\eta .
+\end{equation}
+
+\paragraph{Splitting the even subgraph.}
+Temporarily contract each component of $J$, including isolated vertices
+as singleton components. Choose a spanning tree of the quotient.
+Keep the corresponding edges outside $J$ at their original endpoints
+and discard the other edges outside $J$. For each component with edges
+of $J$ take an Euler circuit of length $L$ and realize its successive
+edges on a circle of circumference $L$. This splits a repeated vertex
+into its occurrences. Choose one occurrence of each vertex for all
+attachments of retained edges outside $J$. An isolated vertex stays
+as a point. The resulting circles and points are connected by the
+retained edges in a tree pattern.
+
+Lift the projected masses to this space as follows. For each retained
+edge, lift $m_i$ to the occurrence of its chosen end on that very edge.
+For a loop choose the incidence corresponding to the chosen boundary
+point. For a retained edge outside $J$ use its attachment. For residual
+masses from $Z$ and masses from discarded edges use the chosen
+occurrence of the projected vertex. The resulting probability $\nu'$
+projects back to $\nu$. This description specifies a lift for each
+original sample, even if several masses with one label use different
+occurrences.
+
+Identifying the occurrences and restoring the discarded edges can
+only decrease resistance. Thus the resistance between two lifts bounds
+$R_M(\widehat z,\widehat w)$ from above. It is the sum $A+B$ of the
+lengths $A$ of the connecting edges on their route and a contribution
+$B$ from circles. Indeed the connecting edges are bridges and any
+subnetwork attached at just one point carries no through current. On
+each circle along the route the entry and exit points are determined
+by the lifts and attachments. For separation $t$ along one arc the
+parallel paths contribute
+\[
+                         t(L-t)/L .
+\]
+The formula also covers identical entry and exit points.
+
+\paragraph{Cutting and rescaling.}
+Independently cut each circle at a uniform point of its arclength,
+and multiply all its lengths by $1/\theta$. We obtain a metric tree.
+A cut almost surely avoids all vertices. For a fixed pair on the
+circle, before rescaling the resulting distance is $L-t$ with
+probability $t/L$ and $t$ otherwise. Its mean is $2t(L-t)/L$. Thus
+if $D_0$ is the tree distance between the lifts before moving mass,
+\begin{equation}\label{cutmean}
+      D_0\ge A,\qquad
+      \E[D_0\mid z,w]=A+(2/\theta)B\ge A+B
+                         \ge R_M(\widehat z,\widehat w).
+\end{equation}
+Here the expectation averages over cuts. The common factor on each
+circle is essential to this calculation.
+
+\paragraph{Spreading along the tree.}
+Each retained edge now has length $c m_i$, counting both pieces if
+the edge contains a cut. Spread its assigned mass $m_i$ uniformly over
+that length and leave all other mass where it was. The resulting
+probability dominates tree length divided by $c$. To couple samples,
+given the cuts move each sample of the assigned mass independently
+to a uniform point of the appropriate edge or pair of pieces. Call
+their new distance $D_1$.
+
+On any uncut edge a sample moves by at most $\max_i\ell_i\le2c\eta$.
+On a circle of original length $L$ the cut lies on edge $i$ with
+probability $\ell_i/L$. Then the sample assigned to that edge may
+have to go around the rest of the opened circle, but moves by at most
+$L$. Summed over all circles the extra expected displacement of one
+sample is bounded by
+\[
+           \sum_{i\in J}m_i\frac{\ell_i}{L(i)} L(i)
+                  =\sum_{i\in J}m_i\ell_i\le 2c\eta ,
+\]
+where $L(i)$ is the length of its original circle. In particular
+$\E|D_1-D_0|\le8c\eta$ by the triangle inequality. Conditional on
+the cuts the two spread samples are independent with the same
+probability, so Lemma~\ref{tree} gives $\E D_1\le c/3$. Combining
+\eqref{proj} and \eqref{cutmean} yields
+\[
+             \E\rho(z,w)\le \E D_0+4\eta\le c/3+(4+8c)\eta .
+\]
+Let $\eta\downarrow0$ to obtain \eqref{K}.
+
+\section{Degrees comparable with the order}\label{dense}
+
+Suppose $d/n\to\alpha>0$, so $c_d\to1$. Apply the compactness
+construction of Section~\ref{compact} to $\rn$ itself, using
+Lemma~\ref{packing}. Use $X,\rho,\mu,f_n$ for this metric limit and
+the approximating maps. The convergence of row means and of pair
+means holds exactly as before.
+
+\begin{lem}\label{atoms}
+Every point of $X$ has mass at least $\alpha$. In particular $X$
+is finite, say of size $k\le1/\alpha$. The graph on $X$ joining
+distinct points at distance at most $\alpha$ is connected.
+\end{lem}
+\begin{proof}
+Fix $0<r<1$. A maximal $r$-separated set and assignment to nearest
+centers give a partition of $V$ into at most $B/r$ sets of
+$\rn$-diameter at most $2r$. For a vertex $v$ discard sets containing
+fewer than $\sqrt n$ neighbors of $v$. This loses at most
+$B\sqrt n/r=o(n)$ neighbors. In a remaining set of $j\ge\sqrt n$
+neighbors, choose any one of them, $u$. Send unit flow from $v$
+equally to the $j$ neighbors using direct edges. Its energy is
+$d/(nj)$. Continue from these neighbors to $u$ by the average of
+optimal unit flows, with zero flow for $u$ itself. Each has energy
+at most $2r$. The square root of energy is a norm, so the resulting
+flow from $v$ to $u$ gives
+\[
+             \rn(v,u)\le\left(\sqrt{d/(nj)}+\sqrt{2r}\right)^2
+                         \le3r
+\]
+for sufficiently large $n$. This works for every such $u$.
+The ball about $v$ thus contains at least $d-o(n)$ vertices.
+For $v$ representing $x$ the images lie in the closed ball about
+$x$ of radius $4r$ eventually. The closed-set inequality gives it
+mass at least $\alpha$, and $r\downarrow0$ gives the atom bound.
+
+If the stated finite graph were disconnected, some nontrivial cut of
+$X$ would have every cross distance strictly greater than $\alpha$,
+with a fixed positive margin. Every label occurs for large $n$ by
+vanishing covering radius. Some original edge crosses the preimage cut
+by connectivity, contradicting $\rn(v,u)\le d/n$ on edges and vanishing
+distortion.
+\end{proof}
+
+Choose a spanning tree on these labels and give every edge length
+$\alpha$. It dominates $\rho$ by the triangle inequality and has total
+length $(k-1)\alpha\le1-\alpha$. Choose one representative per label,
+using the specified start for its label. Corollary~\ref{tour} on a
+double traversal gives cost at most $(k-1)\alpha+o(1)$. For fixed
+$r>0$ they eventually form a $3r$-net since equal-label distances
+tend uniformly to zero. The remaining cost is at most
+$2Akr\log(A/(kr))$ by Lemma~\ref{cells} and \eqref{joint}. Take
+$r\downarrow0$ to obtain \eqref{full} with $c=1$.
+
+For $u_y$ of \eqref{u}, the vertex $j$ steps along the tree path from
+$y$ to $x$ has value at least $(R-j\alpha)_+$. The path has at least
+$R/\alpha$ steps. Each vertex has mass at least $\alpha$, giving
+\[
+        \int u_y\,d\mu\ge\alpha\sum_{j\ge0}(R-j\alpha)_+
+                     \ge\int_0^R(R-t)\,dt=R^2/2 .
+\]
+The last inequality is strict if $R>0$, since the sum uses left
+endpoints. This proves \eqref{asym} and \eqref{directed} with $c=1$.
+
+For \eqref{K}, first dominate pair distances by those of the spanning
+tree. Use the branch moves from Lemma~\ref{tree} with the atomic
+measure to make this a path with the same vertex masses and spacing
+$\alpha$, without decreasing the mean. Center an interval of length
+$\alpha$ on each vertex, spread $\alpha$ of its mass uniformly on
+this interval and keep the excess at its center. The intervals meet
+end to end, and the resulting probability dominates length on their
+union. Each conditional mean position stays at the original vertex.
+Thus by convexity of absolute difference, independent spreading
+cannot decrease mean distance. It increases it strictly, since a pair
+originally at one vertex has a positive chance of separation. This
+also applies for $k=1$. Lemma~\ref{tree} proves \eqref{K} with a
+strict inequality at $c=1$.
+
+\section{Proof of Theorem~\ref{main} and the extremal examples}\label{finish}
+
+\subsection{Upper bounds}
+
+Along any sequence with $d\ge3$, we can pass to subsequences as above,
+marking any fixed number of extremizing starts and pairs before extraction.
+Convergence of row means and pair means transfers \eqref{asym},
+\eqref{directed} and \eqref{K} to the graphs up to $o(1)$. The first
+two hold uniformly in the poles, since any violating pairs could
+themselves be marked. Thus $K/n^2\le c/6+o(1)$,
+$\max h\le c/2+o(1)$ and $\max\rn\le c+o(1)$ by \eqref{hit}.
+Using \eqref{full} in each line of \eqref{F} gives
+\begin{align*}
+ 2\E_x C/n^2&\le c+\max_y(p_n(y)-p_n(x))+o(1),\\
+ 2\E_x C^+/n^2&\le c+\max_y\rn(x,y)+o(1).
+\end{align*}
+The first maximum is at most $c/4+o(1)$ by \eqref{asym}, and is zero
+at a maximizer of $p_n$. This proves both the worst-start and best-start
+bounds. The second inequality proves the cover-and-return bound.
+
+When $d=2$ the graph is a cycle. At displacement $j$ the mean hitting
+time is $j(n-j)$, the solution of the second-difference equation with
+zero boundary values at $0,n$ and second difference $-2$.
+Summing and dividing by $n$ gives $K=(n^2-1)/6$. When the visited
+interval first has $j<n$ vertices the walk is at one end. The next
+expansion is exit from $\{1,\ldots,j\}$ started at 1 or $j$, with
+mean time $j$ by the same equation on $[0,j+1]$. Thus
+$\E_x C=\sum_{j=1}^{n-1}j=n(n-1)/2$. Visiting the vertices in cyclic
+order and returning takes mean time $n(n-1)$, an upper bound for
+$\E_x C^+$. These satisfy \eqref{upper} with $c_2=1$.
+
+If the error in \eqref{upper} were not uniform, a sequence of graphs
+would exceed one of the bounds by a fixed positive amount after
+scaling. It would have a subsequence with degree two, fixed degree at
+least three or degree tending to infinity, and with $d/n$ convergent.
+Each case has just been ruled out.
+
+\subsection{Chains of regular graphs at every admissible order}\label{chains}
+
+We give the constructions also for the degree refinement. Suppose
+$3\le d=o(n)$ and $nd$ is even. Define
+\begin{equation}\label{bd}
+ b_d=\begin{cases}
+     d/(d-1)&d\text{ odd},\\
+     d/(2(d-2))&d\text{ even}.
+ \end{cases}
+\end{equation}
+The repeating pieces are the necklace blocks of \cite{AF,Zhu} and
+the even-degree blocks of \cite{AGII,Zhu}. We specify the ends to
+cover all admissible orders. Figure~\ref{fig:cells} shows the two
+degrees needed for the maxima over $\mathcal G_n$.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\newcommand{\dotvertex}[2]{\put(#1,#2){\circle*{4.5}}}
+\newcommand{\diamondcell}{%
+ \put(0,0){\line(3,2){18}}\put(0,0){\line(3,-2){18}}%
+ \put(18,12){\line(3,-2){18}}\put(18,-12){\line(3,2){18}}%
+ \put(18,-12){\line(0,1){24}}%
+ \dotvertex{0}{0}\dotvertex{18}{12}\dotvertex{18}{-12}\dotvertex{36}{0}}
+\newcommand{\fourcell}{%
+ \put(0,0){\line(3,2){18}}\put(0,0){\line(3,-2){18}}%
+ \put(18,12){\line(1,0){36}}\put(18,-12){\line(1,0){36}}%
+ \put(18,-12){\line(0,1){24}}\put(54,-12){\line(0,1){24}}%
+ \put(18,12){\line(3,-2){36}}\put(18,-12){\line(3,2){36}}%
+ \put(54,12){\line(3,-2){18}}\put(54,-12){\line(3,2){18}}%
+ \dotvertex{0}{0}\dotvertex{18}{12}\dotvertex{18}{-12}%
+ \dotvertex{54}{12}\dotvertex{54}{-12}\dotvertex{72}{0}}
+\begin{picture}(372,58)
+ \put(0,10){\makebox(160,0){\small Cubic, joined by bridges}}
+ \put(212,10){\makebox(160,0){\small Quartic, shared terminals}}
+ \put(0,39){\makebox(10,0){$\cdots$}}\put(12,39){\line(1,0){20}}
+ \put(32,39){\diamondcell}\put(68,39){\line(1,0){24}}
+ \put(92,39){\diamondcell}\put(128,39){\line(1,0){20}}
+ \put(150,39){\makebox(10,0){$\cdots$}}
+ \put(205,39){\makebox(10,0){$\cdots$}}
+ \put(220,39){\fourcell}\put(292,39){\fourcell}
+ \put(369,39){\makebox(10,0){$\cdots$}}
+\end{picture}
+\caption{Two successive cells in each chain. Only dots represent
+vertices. A cubic cell with one bridge has resistance $2$ per four
+vertices. A quartic cell has resistance $5/4$ per five new vertices.}
+\label{fig:cells}
+\end{figure}
+
+\paragraph{Odd degree.}
+Use $q$ copies of $K_{d+1}$ with one edge removed. The two deficient
+vertices are the terminals. Link the right terminal of each copy by
+one bridge to the next left terminal and join each loose end by a
+bridge to a cap. For odd $m\ge d+2$ a cap on $\{0,\ldots,m-1\}$ is
+obtained from the $(d-1)/2$ power of the cycle by adding the matching
+\[
+               \big\{\{j,j+(m-1)/2\}:1\le j\le(m-1)/2\big\}.
+\]
+The cycle power joins all distinct vertices of circular separation at
+most $(d-1)/2$. The matching has larger separation and covers exactly
+the nonzero vertices. Vertex zero is deficient by one, repaired by
+the bridge. With one cap of size $d+2$ vary the other by adding
+$0,2,\ldots,d-1$ vertices to $d+2$. The total order is
+$q(d+1)+m_1+m_2$. These choices exhaust the even residues modulo
+$d+1$, and $q\to\infty$ since $d=o(n)$.
+
+With prescribed terminal voltages the $d-1$ other vertices are
+equipotential by symmetry. The two sets of $d-1$ parallel edges in
+series give terminal resistance $2/(d-1)$. With a bridge this is
+$(d+1)/(d-1)$ per $d+1$ vertices.
+
+\paragraph{Even degree.}
+Each cell consists of four consecutive cliques of sizes $1,2,d-2,1$,
+with all edges between consecutive cliques and no other interclique
+edges. The interior degrees are $1+1+(d-2)=d$ and $(d-3)+2+1=d$.
+The left and right singleton terminals have degrees $2$ and $d-2$.
+Identify the right terminal of one copy with the left terminal of the
+next. This adds $d+1$ vertices per subsequent cell and gives degree
+$d$ at each join. For the electrical calculation the four layers
+are equipotential within themselves. Their successive conductances
+are $2,2(d-2),d-2$, giving resistance
+\[
+               \frac12+\frac1{2(d-2)}+\frac1{d-2}
+                       =\frac{d+1}{2(d-2)}.
+\]
+
+We need caps with a distinguished vertex of degree $d-2$ and $2$,
+respectively, and all other degrees $d$. Put $h=d/2$. On $m\ge d+3$
+vertices start with the $h$th power of the cycle, labeled modulo $m$.
+To decrease the degree at zero by $2r$, with $r=1$ or $h-1$, use
+the pairs
+\[
+                \{i,-(h+2-i)\},\qquad i=2,\ldots,r+1 .
+\]
+Both positive magnitudes lie between $2$ and $h$. The pairs are
+disjoint since $m>2h$ and each list has distinct entries. Their
+circular separation is $\min(h+2,m-h-2)>h$. Delete the two edges from
+zero to each pair and join its members. The inserted edges are new,
+all other degrees are restored, and the original cycle survives.
+Identify zero in each cap with its loose terminal. For $d=4$ this
+simply replaces the two edges to $\pm2$ by the edge joining them.
+The order is $q(d+1)+m_1+m_2-1$. Fix $m_1=d+3$ and let $m_2$ range
+from $d+3$ to $2d+3$. All residues occur and $q\to\infty$.
+
+\subsection{A lower bound from two targets}\label{twoends}
+
+Let $a,b$ be the ends of a chain, using the distinguished cap vertices.
+The caps have $O(d)$ vertices and uniformly bounded diameter. In the
+odd case this follows from the cycle power. In the even case the
+nonzero vertices in linear order retain every forward step of size
+at most $h$ staying in that order, and zero is adjacent to 1. The
+cells also have bounded diameter. Assign positions $s_v$ in $[0,1]$
+by putting the caps at 0 and 1 and the successive cells on a mesh
+of spacing $1/q$, assigning shared vertices to either incident cell.
+Use the cap convention at $a,b$.
+
+Resistance adds in series through each join. Between any pair, replacing
+the two partial cells and cap portions by whole cells changes the
+unscaled resistance by $O(1)$, by the diameter bounds and the triangle
+inequality. More explicitly the number of full periods differs from
+$q|s_v-s_w|$ by $O(1)$, and a period has resistance $(d+1)b_d/d$
+in both constructions. Since $q(d+1)=n+O(d)$,
+\begin{equation}\label{interval}
+   \rn(v,w)=b_d|s_v-s_w|+O(d/n)
+                         \qquad\text{uniformly in }v,w .
+\end{equation}
+Grouping each shared terminal with the cell to its left makes the
+periods equal in size up to the end correction. Thus the position of a
+uniform vertex converges in law to uniform measure on $[0,1]$ by
+Riemann sums. The displacement from changing the convention at a
+shared terminal is at most $1/q$.
+
+Pass to any subsequence with $b_d\to c'>0$. For a start at position
+$t$ the row mean is $c'(t^2+(1-t)^2)/2+o(1)$ uniformly, by integrating
+\eqref{interval}. The mean pair distance tends to $c'/3$, giving
+$K/n^2\to c'/6$. A walk covering and returning from $a$ has to hit $b$
+and come back, with mean cost $\rn(a,b)\to c'$ in scaled units.
+By \eqref{hit} and \eqref{volt},
+\[
+ h(x,a)=c'(t-t^2/2)+o(1),\qquad h(a,b)=c'/2+o(1),\qquad
+ \Prob_x(H_a<H_b)=1-t+o(1).
+\]
+At $H_a$ only a walk that saw $a$ first still needs $b$. Consequently
+\begin{equation}\label{twomean}
+ \E_x C_{\{a,b\}}
+   =h(x,a)+\Prob_x(H_a<H_b)h(a,b)
+   =\frac{c'}2(1+t-t^2)+o(1).
+\end{equation}
+This is a lower bound for the full cover from \emph{every} start.
+Its minimum is $c'/2+o(1)$ at the ends and its maximum is
+$5c'/8+o(1)$ at positions tending to the middle. Together with the
+one-way endpoint mean these prove all five lower bounds. The calculation
+uses only convergence to the measured interval indicated in
+\eqref{interval}.
+
+For even order $c_d\le3/2$, attained at degree three. For odd order
+$d$ must be even, so $c_d=1$, and the quartic chain has $b_4=1$.
+The equality $b_d=c_d$ at odd degrees also proves the fixed odd-degree
+assertion. This completes the proof of Theorem~\ref{main}.
+
+The end-to-end means recover the hitting constants of Zhu
+\cite[Theorem 6.3]{Zhu} for even orders and He \cite[Theorem 1]{He}
+for both parities. The chains attain all five bounds simultaneously.
+For lines 5 and 6 alone, odd cycles already attain the sharp odd-order
+constants, since their mean cover time from every start is $n(n-1)/2$
+and $K=(n^2-1)/6$. The latter gives the cycle lower bound used
+by He \cite[Theorem 2]{He} on line 6.
+
+\paragraph{A logarithmic scale in the cover argument.}
+The time to see both ends is only a lower bound on the time to cover
+a finite chain. A walk can reach the far end with a vertex in an
+interior cell still unseen. The planar Brownian motion in the proof
+of Lemma~\ref{cross} suggests why convergence can be slow. From
+fixed radius $r_0$ inside a circle of fixed radius $R_0$, the
+probability that its squared radius divided by two falls to $1/n$
+before it exits that circle is, for large $n$,
+\[
+             \frac{\log(R_0/r_0)}{\log(R_0\sqrt{n/2})}
+                     \sim \frac{2\log(R_0/r_0)}{\log n}.
+\]
+This logarithmic decay concerns the limiting local-time model.
+Lemma~\ref{cross} uses a fixed mesh and a fixed positive threshold,
+so the calculation gives no rate for the cover-time asymptotics.
+
+\appendix
+\section{The finite resistance bounds}\label{cuts}
+
+We give proofs of both inputs to Proposition~\ref{network}. The
+low-cut decomposition and the kernel estimate follow Zhu
+\cite[Lemma 3.5 and proof of Theorem 3.4]{Zhu}. See also Abdi and
+Ghorbani \cite{AG}. In fact \cite[Theorem 5.3]{AG} and
+\cite[Proposition 6.2]{Zhu} give the stronger bound $m/(d-1)-1$
+in (M), even allowing degree $d-1$ at the two terminals. We use the
+cut-current inequalities and the dual method of Huang, Liao and Tang
+\cite[Lemmas 2.1--2.3 and 4.3]{HLT}, including their quartic
+weight assignment. For (E), Huang, Liao and Tang \cite[Lemma 2.7]{HLT}
+give the stronger bound $d\max_{s,t} R_H(s,t)<m-278/45$ at every order
+for even $d\ge8$. For $m\ge15$ their Lemma 2.6 gives this bound in
+degree six and their Theorem 4.11 gives a stronger form of (E) in
+degree four. These results cover both order parities. We give a
+single argument covering all orders.
+
+\begin{lem}\label{finite}
+For a connected simple graph $H$ of order $m$ with minimum degree
+at least $d\ge3$,
+\[
+                        \max_{s,t} R_H(s,t)\le\frac{m-1}{d-1}.
+\]
+If $H$ is $d$-regular with $d$ even, the upper bound improves to
+$(m-1)/d$.
+\end{lem}
+\begin{proof}
+Fix distinct terminals $s,t$ and order the vertices by nonincreasing
+potential for unit current from $s$ to $t$. Put $s$ first and $t$
+last, as allowed by the maximum principle. Write $g_i\ge0$ for
+successive differences of potential. With $S_i$ the first $i$ vertices,
+put $q_i=|\partial S_i|$ and
+$K_{ij}=|\partial S_i\cap\partial S_j|$ for $1\le i,j<m$. Here
+$\partial$ counts crossing edges. Each proper prefix separates the
+poles. Each edge crossing it contributes to the current the sum of
+all $g_j$ whose cuts it crosses. Therefore
+\[
+                        Kg=\one,\qquad R_H(s,t)=\sum_{i=1}^{m-1} g_i.
+\]
+For a block $I$ of indices and a nonnegative vector $w$ on it with
+$K_{II}w\ge\one$, symmetry and nonnegativity give
+\begin{equation}\label{dual}
+     \sum_{i\in I}g_i\le w^TK_{II}g_I\le w^T\one .
+\end{equation}
+Indeed $K_{II}g_I\le\one$ by dropping the other entries of $g$.
+We will partition just the proper indices $1,\ldots,m-1$ into blocks.
+
+\paragraph{Spacing of small cuts.}
+Use $q_0=q_m=0$ only as auxiliary values. The $u$ vertices in
+$S_{i+u}\setminus S_i$ have total degree at least $ud$ and internal
+degree sum at most $u(u-1)$. Their edges to the outside are counted
+by the two cuts. Hence
+\begin{equation}\label{spacing}
+        q_i+q_{i+u}\ge u(d+1-u)
+                     \qquad(0\le i<i+u\le m).
+\end{equation}
+Call a proper index low if $q_i\le d-2$. Two low indices cannot be
+at distance $2,\ldots,d-1$, because the right side is then at least
+$2(d-1)$. In particular a run of low indices has length at most two.
+A cut of size one cannot be at distance $1$ or $d$ from another low
+cut either, since $1+(d-2)<d$. Each low index is at distance greater
+than $d$ from both auxiliary endpoints by \eqref{spacing}.
+
+For each run start a block at its first index $a$, with $k=q_a$.
+Use length $d+1$ for $k=1$ and $d$ otherwise. Successive runs have
+their first indices at least $d$ apart, and at least $d+1$ apart
+when the first cut has size one. Thus the blocks fit without overlap
+and include all low indices. Make each remaining index a singleton.
+For such a singleton $w_i=1/q_i\le1/(d-1)$ works, and $w_i\le1/d$
+when $H$ is regular of even degree because every cut is even.
+
+\paragraph{Weights on a block.}
+Index from offset zero at $a$. For $1\le t\le u$ in the block,
+among the first $t$ vertices after $S_a$ there are at most $t(u-1)$
+incidences to the first $u$ vertices after $S_a$, and at most $k$
+back to $S_a$. All other incident edges go beyond $S_{a+u}$ and cross
+both relevant cuts. This proves the symmetric lower bound
+\[
+ K_{a+t,a+u}\ge D_{tu}:=\big(t(d+1-u)-k\big)_+,\qquad D_{ut}=D_{tu}.
+\]
+Take $w_0=1/k$ for the diagonal at offset zero. On positive offsets
+it suffices to have $Dw_{>0}\ge\one$, where $w_{>0}$ omits offset zero. Use the following
+nonzero weights, with the total in the last column including $w_0$.
+\[
+\begin{array}{ccl}
+\toprule
+\text{Case}&\text{Positive offsets}&\sum w_i\\
+\midrule
+ k=1 & w_1=w_d=1/(d-1)& (d+1)/(d-1)\\
+ k=2 & w_1=1/(d-2),\quad w_{d-1}=1/(2(d-2)) & 1/2+3/(2(d-2))\\
+ (d,k)=(5,3)& w_1=2/5,\quad w_2=w_4=1/5&17/15\\
+ (d,k)=(6,3)& w_1=w_3=1/3&1\\
+ (d,k)=(6,4)& w_1=1/2,\quad w_4=1/4&1\\
+ d\ge7,\ k\ge3 & w_1=1/(d-k),\quad w_3=w_{d-2}=1/(d-2)
+               & 1/k+1/(d-k)+2/(d-2)\\
+\bottomrule
+\end{array}
+\]
+For $k=1$ the row of offset $t$ receives
+$(d-t+t-1)/(d-1)=1$. For $k=2$ it receives
+$(d-1-t)/(d-2)+(2t-2)/(2(d-2))=1$. For the next three rows, the
+matrices restricted to the displayed columns give the products
+\begin{align*}
+ \begin{pmatrix}2&1&0\\1&5&1\\0&3&3\\0&1&5\end{pmatrix}
+ \frac15\begin{pmatrix}2\\1\\1\end{pmatrix}
+ &=\frac15(5,8,6,6)^T,\\
+ \begin{pmatrix}3&1\\2&5\\1&9\\0&6\\0&3\end{pmatrix}
+ \frac13\begin{pmatrix}1\\1\end{pmatrix}
+ &=\frac13(4,7,10,6,3)^T,\\
+ \begin{pmatrix}2&0\\1&2\\0&5\\0&8\\0&4\end{pmatrix}
+ \frac14\begin{pmatrix}2\\1\end{pmatrix}
+ &=\frac14(4,4,5,8,4)^T .
+\end{align*}
+In the final case the first column covers offset one since
+$D_{11}=d-k$. At offsets $2$
+and $d-1$, columns $3$ and $d-2$, respectively, have entry
+$2(d-2)-k\ge d-2$. For $3\le t\le d-2$ these columns together give
+at least $3(d+1-t)-k+3t-k=3(d+1)-2k\ge d-2$ before weighting.
+
+For the last cost, convexity of $1/k+1/(d-k)$ on $[2,d-2]$ bounds it
+by its endpoint value $1/2+1/(d-2)$. The resulting upper bound on the total,
+$1/2+3/(d-2)$, equals $11/10$ for $d=7$, below the block budget
+$7/6$, and is at most one for $d\ge8$. The $k=2$ cost is $5/4$ at $d=4$
+and at most one for $d\ge5$. The cost $17/15$ is below $5/4$.
+Thus all costs are at most the block length divided by $d-1$.
+For regular even $d\ge6$ only even $k$ occur and the cost is at most
+one on each block of length $d$. This proves (M) and the indicated
+cases of (E) by \eqref{dual}.
+
+\paragraph{The quartic improvement.}
+Suppose $H$ is four-regular. Put $p_i=\min(q_i,4)\in\{2,4\}$ for the
+proper indices. The symmetric tridiagonal matrix with diagonal $p_i$
+and adjacent entry $(p_i+p_{i+1}-4)/2$ is a lower bound entrywise for
+$K$. In fact $q_i+q_{i+1}$ counts the four edges incident to the
+intervening vertex once and the common edges twice. Truncation can
+only decrease the entries.
+
+If all $p_i=4$, use $w_i=1/4$. Otherwise put $1/2$ at each two.
+In each run of fours between two twos put $1/4$ at the positive even
+offsets from the left two. In the initial and final runs count from
+the adjacent two outwards, again putting $1/4$ at even offsets. For
+an end run of odd length put $1/8$ at the outermost position. All
+other entries are zero. Every interior zero is flanked by entries
+each contributing $1/2$, either a two at weight $1/2$ or a four at
+weight $1/4$. An outermost $1/8$ receives $1/2$ on its diagonal and
+$1/2$ from its neighbor. All remaining positions are covered on the
+diagonal. This gives a vector for \eqref{dual} on all proper indices.
+
+If there are $b\ge1$ twos, let $a_0,a_b$ be the end run lengths and
+$a_1,\ldots,a_{b-1}$ the numbers of fours between successive twos.
+By \eqref{spacing} the end lengths are at least four. Interior lengths
+are zero or at least three, with no successive zeros. Thus at least
+$\lfloor(b-1)/2\rfloor$ interior lengths contribute two or more to
+$\sum_{j=1}^{b-1}\lceil a_j/2\rceil$, so this sum is at least $b-2$.
+The weights satisfy
+\[
+ 4\sum w_i=2b+(a_0+a_b)/2+\sum_{j=1}^{b-1}\lfloor a_j/2\rfloor .
+\]
+Subtracting this from $m-1=b+\sum_{j=0}^b a_j$ gives
+$(a_0+a_b)/2+\sum_{j=1}^{b-1}\lceil a_j/2\rceil-b\ge0$.
+This proves the remaining case of (E).
+\end{proof}
+
+\section{Commute and relaxation times}\label{spectral}
+
+For completeness the method also yields the two known asymptotics
+\[
+     \max_{\mathcal G_n}\tau^*=(c_*(n)+o(1))n^2,\qquad
+     \max_{\mathcal G_n}\tau_2=(c_*(n)/\pi^2+o(1))n^2 .
+\]
+The stronger results of \cite{HLT,Zhu} and the spectral bounds of
+\cite{AG,AGII} were described in Section~\ref{intro}. The commute
+assertion follows already by summing the two directed hitting bounds
+and using \eqref{interval} for the endpoint pair. The following
+proof of the relaxation assertion uses no spectral extremal result.
+
+\subsection{Eigenvectors at sublinear degree}
+
+Take a real mean-zero eigenvector $g_n$ for the smallest positive
+eigenvalue of $I-P=L/d$, normalized by $\int g_n^2\,d\mu_n=1$. Then
+\[
+       e_n=\En(g_n)=n^2/\tau_2,\qquad
+                   (n/d)Lg_n=(e_n/n)g_n .
+\]
+For an upper bound on $\tau_2/n^2$ it suffices to treat subsequences
+with $e_n\to e<\infty$. Pairing the eigenvector with the scaled
+unit-current voltage $v$ from $x$ to $y$ gives
+\[
+    |g_n(x)-g_n(y)|=\left|\frac{e_n}n\sum_z g_n(z)v(z)\right|
+                         \le e_n\rn(x,y),
+\]
+since $0\le v\le\rn(x,y)$ and the mean of $|g_n|$ is at most one.
+Mean zero and the diameter bound give a uniform bound on $|g_n|$.
+
+For $d=o(n)$, $d\ge3$, use the limit of Section~\ref{compact}.
+Taking limits on the net labels and using the displayed Lipschitz
+estimate gives uniform convergence along $f_n$ to an $e$-Lipschitz
+function $g$ for $\rho$. Weak convergence preserves mean zero and
+variance one. Apply Lemma~\ref{tubes} and Proposition~\ref{network}.
+As in the proof of \eqref{global}, take intervals $g(W)$ over the
+components of $Z$. Their total length is at most $e\HH(Z)$. Enlarge
+by $o_n(1)$ to include all corresponding outside and inside-end
+values of $g_n$. Collapsing their union by $\psi_I$ changes each value
+by at most $e\eta+o_n(1)$ and cannot increase energy. The resulting
+values on the finitely many labels have subsequential limits $h(W)$.
+By \eqref{inside}, if $\Delta_i=|h([a_i])-h([b_i])|$, then
+\[
+                        \sum_i\frac{\Delta_i^2}{\ell_i}\le e .
+\]
+Also $|h(W)-g(z)|\le e\eta$ for $z\in W$ since the collapsed interval
+contained $g(W)$.
+
+Keep residual mass at the values $h(W)$ and put the mass $m_i$
+uniformly in the linear interpolation parameter on each edge.
+Any value so assigned differs by at most $2e\eta$ from the old value
+in the same ball, using $\rho\le D$. Boundedness gives variance
+$1+O_e(\eta)$ for this new real distribution.
+
+Consider an interval between consecutive distinct vertex values.
+The mass density there and the corresponding energy per unit value
+are respectively
+\[
+        a=\sum_{\rm crossing}\frac{m_i}{\Delta_i},\qquad
+        b=\sum_{\rm crossing}\frac{\Delta_i}{\ell_i}.
+\]
+Indeed each nonflat edge contributes its mass and its energy over
+a range of length $\Delta_i$. By Cauchy--Schwarz and \eqref{rates},
+\[
+              ab\ge\left(\sum_{\rm crossing}
+                                  \sqrt{m_i/\ell_i}\right)^2\ge1/c .
+\]
+For the last step there is either a crossing outside $J$ or at least
+two in $J$ by the cut parity used in Lemma~\ref{dom}. The increasing
+quantile $Q$ on $[0,1]$ is continuous and piecewise affine since the
+value intervals have strictly positive density. It is constant on
+the portions corresponding to atoms. An interval of values of length
+$u$ occupies parameter length $au$ with slope $1/a$, hence contributes
+$u/a\le cbu$ to $\int_0^1|Q'|^2$. Summing gives an upper bound $ce$.
+The sharp Neumann Poincar\'e inequality on $[0,1]$ gives
+\[
+                1+O_e(\eta)=\Var(Q)\le ce/\pi^2 .
+\]
+Here and below variance of a function on $[0,1]$ uses uniform measure.
+Letting $\eta\downarrow0$ gives $e\ge\pi^2/c$.
+
+\subsection{Degrees of order \texorpdfstring{$n$}{n}}
+
+Let $d/n\to\alpha>0$ and take a subsequence with fixed degree parity.
+The same eigenvector estimate gives a limiting function of variance
+one on the $k$ points of Lemma~\ref{atoms}. Thus $k\ge2$ and
+$\alpha\le1/2$. Order the points by their values $u_1\le\cdots\le u_k$
+and write $b_i=u_{i+1}-u_i$. Put $p=2$ for even degree and $p=1$ for
+odd degree. Then
+\begin{equation}\label{gapenergy}
+                  e\ge\frac p\alpha\sum_{i=1}^{k-1} b_i^2 .
+\end{equation}
+For each positive gap the preimages on either side give a nontrivial
+cut. Choose $p$ distinct crossing edges by connectivity and, for even
+degree, parity. In the union of these choices count each edge once.
+Along a further subsequence the pattern of shared edges and their
+endpoint labels is constant. Its size is bounded by $p(k-1)$.
+The limiting drop on an edge is the sum of the nonnegative gaps it
+crosses. Its square dominates the sum of the squares for all gaps
+for which the edge was chosen. Each conductance tends to $1/\alpha$,
+proving \eqref{gapenergy}.
+
+For each successive pair of values take $\alpha/2$ mass from the
+vertex at either end. This is possible since each vertex has mass
+at least $\alpha$ and is charged at most twice. Replace these two
+pieces by a linear interpolation over an interval of length $\alpha$.
+Use the excess masses as lengths of constant intervals at their
+respective values. In order this gives a continuous function on
+$[0,1]$ with unchanged mean. Its variance has decreased by
+$\alpha\sum_i b_i^2/6$, since the average of the squared endpoint
+values minus the integral of the squared linear interpolation on a
+unit interval is $b_i^2/6$. Its derivative energy is
+$\sum_i b_i^2/\alpha$. Poincar\'e and \eqref{gapenergy} yield
+\[
+             1\le \left(\frac1{\pi^2}+\frac{\alpha^2}{6}\right)e/p .
+\]
+As $\alpha\le1/2$ and $\pi^2<12$, this implies $e\ge2\pi^2/3$
+for odd degree and $e\ge\pi^2$ for even degree. For the cycle the
+gap is $1-\cos(2\pi/n)$ and $e_n\to2\pi^2$. These estimates and the
+handshake identity give the desired upper constants on both orders.
+
+\subsection{Matching test functions}
+
+On the cubic and quartic chains take the potential $u$ with values
+zero and one at the ends $a,b$. By \eqref{volt} and \eqref{interval}
+it differs from fractional position by $o(1)$ uniformly. Thus
+$\cos(\pi u)$ has limiting variance $1/2$. For any level $t\in(0,1)$
+avoiding vertex values, summing the current equation over the upper
+level set gives
+\[
+           \sum_{\text{edges crossing }t}\frac nd|\Delta u|
+                                 =1/\rn(a,b).
+\]
+Here $\Delta u$ is the drop across an edge. Integrate against
+$\pi^2\sin^2(\pi t)\,dt$. This gives $\pi^2/(2\rn(a,b))$.
+On each nonflat edge the mean of the squared derivative of
+$\cos(\pi t)$ over the edge's range differs from the square of its
+secant slope by $o(1)$ uniformly, since
+$\max|\Delta u|\le(d/n)/\rn(a,b)\to0$. The integrated error is
+$o(1)\En(u)=o(1)$ as $\En(u)=1/\rn(a,b)$. We have obtained
+$\En(\cos(\pi u))=\pi^2/(2c_*(n))+o(1)$. Subtracting the mean does
+not change energy. The Rayleigh quotient gives the matching lower
+bound on relaxation time.
+
+\section{A sharp bound at prescribed sublinear degree}\label{degree}
+
+\begin{thm}\label{refine}
+For $d\ge3$ one may replace $c_d$ in \eqref{upper} by $b_d$ of
+\eqref{bd}. The error is uniform in $d$. For every sequence
+$3\le d=o(n)$ with $nd$ even, one family of graphs attains all five
+bounds up to $o(1)$ after scaling.
+\end{thm}
+
+The examples in Section~\ref{chains} and the calculation in
+Section~\ref{twoends} give the lower bounds, whether or not $b_d$
+converges, by passage to subsequences. For the hitting coordinate,
+Zhu \cite[Theorem 6.3]{Zhu} already gives, for $d\ge3$,
+\[
+                 \max_{x,y}\E_x T_y
+                   \le \frac{d(n-1)(n+d)}{2(d-1)} .
+\]
+For odd $d=o(n)$ division by $n^2$ gives $d/(2(d-1))+o(1)$,
+the corresponding bound in Theorem~\ref{refine}. For the hitting
+maximum with degree free to vary, Zixuan He \cite[Theorem 1]{He}
+proved the sharp leading terms at both order parities.
+
+Only even $d\ge6$ need an improved upper bound relative to
+Theorem~\ref{main}. For this purpose we use the following result
+of Abdi and Ghorbani \cite[Corollary 1.2]{AGII} and Zhu
+\cite[Theorems 1.1 and 3.6]{Zhu}. For every \emph{fixed} even $d\ge6$,
+the smallest positive eigenvalue $\lambda(H)$ of the unit Laplacian
+of any connected simple $d$-regular graph of order $N$ satisfies
+\begin{equation}\label{input}
+                    \liminf_{N\to\infty}N^2\lambda(H)
+                              \ge 2(d-2)\pi^2 .
+\end{equation}
+
+\subsection{From the spectral asymptotic to a finite resistance bound}
+
+A related sharp two-terminal estimate is due to Abdi and Ghorbani
+\cite[Theorem 5.1]{AGII}. For fixed even $d\ge6$ they consider a
+connected simple graph of order $m$ with terminal degrees $k,d-l$,
+where $k,l\in\{2,d-2\}$, and all other degrees $d$. Their bound is
+\[
+ R_H(s,t)\le\frac{m-1}{2(d-2)}+\phi(k)-\phi(l),\qquad
+ \phi(k)=\frac12\left(\frac1k-\frac1{d-k}\right).
+\]
+In Lemma~\ref{repeat} both terminals have full degree $d$.
+
+\begin{lem}\label{repeat}
+In any connected simple $d$-regular graph $H$ of order $m$, for even
+$d\ge4$,
+\[
+                         R_H(s,t)\le \frac{m}{2(d-2)}
+                         \qquad(s,t\in V(H)).
+\]
+\end{lem}
+\begin{proof}
+For $d=4$ use Lemma~\ref{finite}. Fix one graph of even degree
+$d\ge6$, distinct vertices $s,t$ and $R=R_H(s,t)$. We first choose
+edges $su,tv$, with $u\ne t$ and $v\ne s$, whose simultaneous removal
+preserves connectivity. Choose $su$ arbitrarily subject to the
+restriction. There is no bridge in $H$, since every cut is even.
+Any bridge after deleting $su$ must separate $s$ and $u$, since
+otherwise reinserting $su$ would leave a bridge in $H$. Therefore
+all such bridges lie on any fixed simple path from $s$ to $u$ in
+the remaining graph. At most two of them meet $t$. Excluding these
+and a possible $ts$ leaves a choice of $tv$.
+
+Take $r$ copies of $H$, indexed $1,\ldots,r$. At each join of $i$
+and $i+1$ replace $t_iv_i$ and $s_{i+1}u_{i+1}$ by
+$t_i u_{i+1}$ and $v_i s_{i+1}$. Every lost incidence is restored,
+the cross edges are distinct with endpoints in different copies,
+and each copy remains connected. This produces a connected simple
+$d$-regular graph on $rm$ vertices.
+
+Put $a_i=\cos(\pi i/r)$ for $0\le i\le r$. On the original copy $i$
+use the harmonic interpolation with values $a_{i-1},a_i$ at $s_i,t_i$.
+At a join, $t_i$ and $s_{i+1}$ both have value $a_i$. Hence the new
+edges have the same two squared drops as the removed edges, interchanged.
+The unscaled energy of the resulting function is
+\[
+           \frac1R\sum_{i=1}^r(a_i-a_{i-1})^2
+              =\frac{2r}R\sin^2\frac{\pi}{2r}
+              =\frac{\pi^2+o(1)}{2rR}
+\]
+for $r\ge2$, using the cosine difference formula. By the maximum
+principle all values in copy $i$ differ from $a_i$ by at most $\pi/r$.
+The mean tends to zero and the mean square to $1/2$ by Riemann sums.
+The squared norm after centering is therefore $(1+o(1))rm/2$.
+The Rayleigh principle gives
+$\limsup_{r\to\infty}(rm)^2\lambda\le\pi^2m/R$ for these graphs.
+Apply \eqref{input} with the one fixed $d$ and let $r\to\infty$ to
+obtain the claimed inequality. Since $H$ was arbitrary, the finite
+conclusion holds simultaneously for all $m,d$.
+\end{proof}
+
+This repeated-copy argument is related to the proof of
+\cite[Proposition 6.2]{Zhu}. Here the switches keep the degree even
+and preserve the test energy exactly.
+
+\subsection{Sublinear even degree}
+
+Suppose $d=o(n)$ and $d\ge6$ even. Take a subsequence with $d$ fixed
+or tending to infinity and write $b=\lim b_d$, $a=\lim d/(d-1)$.
+Use Lemma~\ref{tubes} and define $J$ by the two side parities as in
+Proposition~\ref{network}, now also for growing $d$. Take
+$\ell_i=b m_i$ off $J$ and $\ell_i=a m_i$ on $J$. These assignments
+satisfy \eqref{rates} with $b$ in place of $c$ because
+$a/b=\lim 2(d-2)/(d-1)\in[1,2]$. The proof of parity is unchanged
+since it uses only even degrees. We justify \eqref{inside} with the
+new denominators.
+
+Use windows of width $\sqrt{d/n}$ for the radii. The cut integral is
+still bounded by $d^2/2$. Thus a chosen ball has at most
+$O(d\sqrt{dn})$ missing incidences, so the number $B$ on either side
+satisfies $B/d=O(\sqrt{dn})=o(n)$. On $J$ use the two cliques as
+before and (M), giving $\ell_i+o(1)$.
+
+Off $J$ the number $B$ at either side is even. For that side take
+\[
+                       p=d+1+\lceil2B/d\rceil=o(n)
+\]
+new vertices. List the missing incidences grouped by their old vertex
+and join them successively to the new vertices in cyclic order.
+Each group has size at most $d<p$, so no edge repeats. The new
+vertices receive either $\lfloor B/p\rfloor$ or $\lceil B/p\rceil$
+incidences each, at most $d/2$. The residual degrees required on
+them differ by at most one, lie in $[0,p-1]$, and sum to the even
+number $pd-B$.
+
+To realize these degrees take a simple graph on the $p$ vertices
+with $(pd-B)/2$ edges minimizing the sum of squared degrees. Such
+graphs exist because the required edge count lies between zero and
+$\binom p2$. If one degree exceeds another by at least two, the
+higher-degree vertex has a neighbor other than the lower-degree
+vertex that is not adjacent to the latter. Moving that edge to the
+lower-degree vertex strictly decreases the sum of squares. Thus
+the minimizing degrees differ by at most one, so their multiset
+is determined by their sum. Relabel to realize the prescribed degrees.
+
+Make these completions separately on the two sides. Keep the connected
+component containing the ball. All degrees in it are $d$, its order
+is $(m_i+o(1))n$, and extending the function by the two constants
+contributes no energy. Lemma~\ref{repeat} bounds scaled resistance
+by $b m_i+o(1)$. This proves \eqref{inside}. The rest of the network
+comparison and all three arguments in Section~\ref{consequences}
+now give the upper bounds with multiplier $b$.
+
+\subsection{The limiting network at positive degree density}
+
+Suppose instead $d/n\to\alpha>0$ with $d$ even, so $b=1/2$. Use the
+finite space of Lemma~\ref{atoms}. For $k=1$ all limiting distances
+are zero and the one-root estimate gives vanishing cost. For $k\ge2$
+label each graph vertex by its image in the finite space. The number
+of edges between any two distinct labels is bounded. Indeed the
+scaled unit-current potential between representatives of these labels
+is asymptotically constant within each label, by vanishing distortion
+and its Lipschitz property. Across every edge between them the drop
+tends uniformly to their positive limiting distance. Each such edge
+has conductance tending to $1/\alpha$ while the total energy remains
+bounded.
+
+Pass to a subsequence on which the finitely many counts stabilize.
+They define a connected multigraph $M$ on the labels. It is even
+since each label has even cut size in the graphs. Give its edges
+unit resistance. For any poles $i,j$, sum the scaled current equations
+over each label. Internal currents cancel. Along a subsequence the
+voltages converge to constants $v_l$ on the labels, with $v_j=0$.
+If $m_{lh}$ is the edge count between labels $l,h$, the resulting
+equations are
+\[
+          \frac1\alpha\sum_h m_{lh}(v_l-v_h)
+                         =\one_{\{l=i\}}-\one_{\{l=j\}} .
+\]
+Hence $\rho(i,j)=v_i-v_j=\alpha R_M(i,j)$.
+
+Along an Euler circuit of $M$ the sum of $\rho$-distances is
+$\alpha(k-1)$ by the trace proof of Foster's identity, counting
+parallel edges separately. Corollary~\ref{tour}, followed by the
+finite representative argument of Section~\ref{dense}, gives the
+bound $\limsup\max_x F_x(V)\le\alpha(k-1)/2\le1/2$.
+
+For $u_y$ in \eqref{u} the positive gaps between consecutive sorted
+values on the $k$ points are at most $\alpha/2$. Indeed $u_y$ is
+the unit-current potential from $y$ to $x$ with edge resistances
+$\alpha$. Each gap separates the poles, at least two edges cross
+its level, and each carries at least the gap divided by $\alpha$ in
+the same direction. Their total current is one. This proves also
+$\rho(x,y)\le\alpha(k-1)/2$. In decreasing order the values are at
+least $(R-j\alpha/2)_+$ for $j=0,\ldots,k-1$, and the omitted terms
+of this progression are zero. Thus
+\[
+            \int u_y\,d\mu\ge\alpha\sum_{j\ge0}(R-j\alpha/2)_+
+                         \ge 2\int_0^R (R-t)\,dt=R^2 ,
+\]
+strictly for $R>0$. This gives \eqref{asym} and \eqref{directed}
+with $c=1/2$.
+
+\subsection{Pair sums in a bridgeless multigraph}
+
+\begin{lem}\label{ear}
+In any connected bridgeless multigraph on $k$ vertices with unit edge
+resistances,
+\[
+ \max_{x,y}R(x,y)\le\frac{k-1}2,\qquad
+ \max_x\sum_y R(x,y)\le\frac{k(k-1)}4,\qquad
+ \sum_{\{x,y\}}R(x,y)\le\frac{k^3-k}{12}.
+\]
+The last sum is over unordered pairs of distinct vertices.
+\end{lem}
+\begin{proof}
+The first estimate follows from the sorted voltage argument just
+given, with $\alpha=1$, since every proper nonempty cut has at least
+two edges. Loops can be ignored. Starting at any specified $z$, build
+a connected bridgeless subgraph by successively adding paths with
+both ends in the current graph and all internal vertices new. The
+two ends may coincide. If some vertices are missing, a component of
+the complement has at least two boundary edges. Join their endpoints
+in that component by a simple path, possibly of length zero, and
+include both boundary edges. The added edges lie on a cycle using
+an old path if necessary. The enlarged graph remains bridgeless and
+has at least one more vertex. Once all vertices are present, adding
+any unused edges can only decrease resistance.
+
+Suppose the old graph has $s$ vertices and a path
+$x=v_0,\ldots,v_h=y$ adds $r=h-1$ new vertices. Put $p_i=i/h$ and
+$a(i)=i(h-i)/h$. Use $R$ for resistance \emph{after} adding the path.
+For old $u$ and $1\le i<j\le r$ the identities we need are
+\begin{align}
+ R(u,v_i)&=(1-p_i)R(u,x)+p_i R(u,y)+a(i)-p_i(1-p_i)R(x,y),
+                                                    \label{earold}\\
+ R(v_i,v_j)&=a(j-i)+(p_i-p_j)^2R(x,y).\label{earnew}
+\end{align}
+The first holds also for $i=r$. To see them, work modulo constants
+with the energy inner product. Evaluation differences have squared
+dual norms given by resistance by \eqref{dir} with equality for the
+corresponding voltage. Every function splits into its linear
+interpolation on the path retaining its old values, plus a function
+zero on the old graph. These subspaces are orthogonal, since the
+gradient of the first part is constant along the path and differences
+of the second sum to zero. Squared dual norms therefore add. On the
+first subspace evaluation at $v_i$ interpolates between $x,y$.
+For \eqref{earold} use
+$\|(1-p)A+pB\|^2=(1-p)\|A\|^2+p\|B\|^2-p(1-p)\|A-B\|^2$
+with the old evaluation differences. They vanish on the second
+subspace, so the resistances used are the full new ones. On that
+second subspace the old vertices are identified, giving a cycle
+of length $h$ whose resistance at separation $i$ is $a(i)$.
+This gives the remaining terms in both identities.
+
+First prove the row bound for every graph, by induction along the
+construction from $z$. Old resistances cannot increase. The $r$ new
+terms in the row of $z$ add at most
+\[
+         r(s-1)/2+\sum_{i=1}^r a(i)
+                =r(s-1)/2+r(r+2)/6
+\]
+by \eqref{earold} and the old diameter bound. This is smaller than
+or equal to the increment of $s(s-1)/4$ on replacing $s$ by $s+r$,
+with slack $r(r-1)/12$. This proves the row bound, since $z$ was
+arbitrary.
+
+Now induct for the pair sum. Old-new terms add at most
+$rs(s-1)/4+sr(r+2)/6$ by the row bound on the old graph at $x,y$.
+For new-new terms use \eqref{earnew}, grouping pairs by $l=j-i$.
+There are $r-l$ such pairs. The two sums are
+\begin{align*}
+ \sum_{l=1}^{r-1}(r-l)\left(l-\frac{l^2}{r+1}\right)
+     &=\frac{r^3+r^2-2r}{12},\\
+ \sum_{l=1}^{r-1}(r-l)\frac{l^2}{(r+1)^2}
+     &=\frac{r^2(r-1)}{12(r+1)} .
+\end{align*}
+Indeed $\sum(r-l)l=r(r^2-1)/6$ and
+$\sum(r-l)l^2=r^2(r^2-1)/12$ by the sums of powers up to three.
+Multiply the second displayed sum by $(s-1)/2$ to bound the term
+involving $R(x,y)$. Subtracting the resulting total increment from
+$((s+r)^3-(s+r)-s^3+s)/12$ leaves
+\[
+                   \frac{(s-1)r(r-1)(r+2)}{24(r+1)}\ge0 .
+\]
+The one-vertex initial values are zero, proving the last assertion.
+\end{proof}
+
+The multigraph in the dense even case is bridgeless by cut parity.
+Write the masses as $\alpha\one+v$ where $v\ge0$ has sum
+$w=1-\alpha k$. For the constant, mixed and remaining terms use,
+respectively, the pair sum, row and diameter estimates of
+Lemma~\ref{ear}. Since $\rho=\alpha R_M$,
+\begin{align*}
+ \iint\rho\,d\mu\,d\mu
+ &\le \frac{\alpha^3(k^3-k)}6
+       +\frac{\alpha^2w k(k-1)}2+\frac{\alpha w^2(k-1)}2\\
+ &\le\frac{(\alpha k+w)^3}6=\frac16 .
+\end{align*}
+This is \eqref{K} with $c=1/2$. The three bounds now give
+Theorem~\ref{refine} by the same use of \eqref{F} and \eqref{hit} as
+in Section~\ref{finish}.
+
+\section{Continuity of the two cover times}\label{continuitysec}
+
+Andriopoulos, Croydon, Margarint and M\'enard
+\cite[Theorem 6.3 and Lemma 8.1]{ACMM} give convergence results for
+cover and cover-and-return times on compact resistance spaces under
+hypotheses on the processes and their local times. Their hypotheses include continuity of the limiting paths
+and equality of the limiting process's cover time with the infimum
+of times at which all its local times are positive.
+Here regularity and the $n^2$ time scale allow a direct argument from
+the measured metric. It includes finite limiting spaces.
+
+\begin{thm}\label{continuity}
+Let $G_n$ be connected simple regular graphs with orders tending to
+infinity and specified starts $x_n$. Suppose the marked measured
+spaces $(V,\rn,\mu_n,x_n)$ converge to a compact marked measured
+metric space. The joint law of $(C/n^2,C^+/n^2)$ converges weakly
+and in all mixed moments to a law determined by this limit. The same
+limit holds for rate-one continuous-time walk before rescaling.
+\end{thm}
+
+\subsection{Uniform approximation by nets}
+
+We claim that for every $r$-net $A$ of $V$ in $\rn$,
+\begin{equation}\label{uniformnet}
+            F_x(V)-F_x(A)\le\omega(r),\qquad
+                        \lim_{r\downarrow0}\omega(r)=0
+\end{equation}
+uniformly over the graphs and starts. The costs are uniformly bounded
+by \eqref{F}, Lemma~\ref{packing} and Theorem~\ref{main}, enlarging
+the bound for finitely many small orders. Suppose a sequence of nets
+with radii $r_j\downarrow0$ has residual bounded below by some $a>0$.
+Their graph orders must tend to infinity on a subsequence since among
+bounded orders there are finitely many positive intervertex distances.
+Pass to a subsequence with $d/n$ convergent.
+
+If $d/n\to0$, Section~\ref{compact} and Proposition~\ref{transfer}
+give sets $S_n$ of bounded size with
+$F_x(V)-F_x(S_n)\le a/2$ eventually. This use of \eqref{residual}
+does not assume a bound on tours. If $d/n$ has positive limit,
+one representative per point of Lemma~\ref{atoms} gives the same
+conclusion by the cell estimate in Section~\ref{dense}. But each
+point of $S_n$ can be added to the given net for cost at most $r_j$
+by using a nearest net point twice in \eqref{ins}. Thus
+\[
+       F_x(V)-F_x(A)\le F_x(V)-F_x(A\cup S_n)+|S_n|r_j
+                      \le a/2+|S_n|r_j ,
+\]
+a contradiction. This proves \eqref{uniformnet}. By \eqref{times}
+it bounds the mean error in each clock in the original coupling.
+
+\subsection{First entrance into a set of marked points}
+
+Work first in continuous time. Fix distinct marks of the limiting
+metric space, including the limiting start, and take representatives
+with the prescribed start. For large $n$ all representatives are
+distinct. Let $B$ be a nonempty subset of these marks, using the same
+letters for their representatives. We show convergence of the joint
+law of $(H_B,X_{H_B})$ from each marked start.
+
+Choose $b\in B$, write $J=B\setminus\{b\}$ and put
+\[
+      g(v,w)=\tfrac12\big(\rn(v,b)+\rn(w,b)-\rn(v,w)\big),\qquad
+      M=g(J,J).
+\]
+In this appendix kernels at finite $n$ are written without subscripts
+when the graph is clear. By \eqref{green} with $s=1$, $g$ gives mean
+local time before $H_b$. Equivalently it is the Green kernel relative
+to $\mu_n$, since $L_w$ is elapsed occupation time times $n$.
+It is also the inverse of the scaled Laplacian grounded at $b$ on the
+nonboundary vertices. In particular $M$ is positive definite when
+$J$ is nonempty.
+
+We need bounded inverses as $n$ varies. Minimize energy with prescribed
+values on $B$, eliminating one other vertex at a time. If the incident
+conductances are $c_i$ and neighboring values $t_i$, the minimum of
+$\sum_i c_i(u-t_i)^2$ is at $u=\sum_i c_i t_i/\sum_i c_i$ and equals
+$\sum_{i<j}c_ic_j(t_i-t_j)^2/\sum_i c_i$. This yields a network on
+$B$ with nonnegative conductances and preserves pair resistances
+there by the Dirichlet principle. Its Laplacian grounded at $b$ is
+$M^{-1}$. Indeed solving the grounded current equations with sources
+only on $J$ gives potentials $M$ times the vector of currents on $J$,
+and the eliminated equations are precisely the minimization conditions.
+Each individual conductance in the reduced network is at most the
+reciprocal of its pair resistance by the direct edge bound.
+The limit marks have positive mutual distances and their number is
+fixed. Thus all entries of $M^{-1}$ are bounded. Since $M$ converges,
+the identity $MM^{-1}=I$ then implies invertibility of the limit and
+convergence of its inverses.
+
+Write $h_i(v)=\Prob_v(X_{H_B}=i)$ for $i\in B$. Stopping the occupation
+of points in $J$ at $H_B$ gives $g(v,J)=h_J(v)M$, since no positive
+occupation at those points is possible before this stop. Consequently
+\[
+             h_J(v)=g(v,J)M^{-1},\qquad
+             h_b(v)=1-\sum_{i\in J}h_i(v).
+\]
+Subtract the mean occupation after the stop from $g$ to get
+\[
+            g_B(v,w)=g(v,w)-g(v,J)M^{-1}g(J,w)
+\]
+for the kernel killed at $B$. Empty $J$ means zero correction.
+The kernels and entrance probabilities therefore converge uniformly
+along the approximating maps to continuous functions determined by the
+limit metric and the marks.
+
+Let $G_B$ denote integration against $g_B$ with respect to $\mu_n$.
+For each $j\ge0$,
+\begin{equation}\label{mom}
+  \E_v[H_B^j\one_{\{X_{H_B}=i\}}]=j!\,(G_B^j h_i)(v).
+\end{equation}
+For $j=0$ this is the definition. For positive $j$ use
+$H_B^j=j!\int_{0<t_1<\cdots<t_j<H_B}dt_1\cdots dt_j$.
+At $t_j$ the conditional entrance probability is $h_i(X_{t_j})$.
+Integrating the successive gaps with the killed semigroup then
+applies $G_B$ once per gap. This also covers a start in $B$.
+Each right side converges, by uniform convergence of the integrands
+and weak convergence of the product measures in these fixed finite
+integrals. Since $0\le g_B\le g\le3$, the moments summed over $i$
+are bounded by $j!3^j$. In particular a common exponential moment
+exists for any positive parameter below $1/3$. This gives tightness,
+uniform integrability of each power and determination of each
+entrance-time subprobability by its moments. Hence the joint laws
+converge.
+
+\subsection{Finishing the proof of Theorem~\ref{continuity}}
+
+For a fixed finite target set including the start, remove the start
+from the list of unseen targets. Hit that list for the first time,
+recording the duration and the target reached. Remove it and repeat
+until the list is empty. Then hit the starting vertex once more,
+allowing a zero duration there. For each specified order of discoveries
+the joint subprobability of these successive durations is the product
+of the entrance-time subprobabilities just computed, by the strong
+Markov property. This formulation also handles orders whose
+probabilities tend to zero. Sum the durations up to the last discovery
+for the first clock and include the last return for the second. Finite
+products, continuous summation and the finite sum over discovery orders
+give joint weak convergence. For the singleton start both clocks are zero.
+
+For an arbitrary $\delta>0$ choose a finite $\delta$-net of the limit
+including its start. Its representatives form a $2\delta$-net for
+large $n$. For a bounded $1$-Lipschitz test function on pairs with
+the sum metric, \eqref{times} and \eqref{uniformnet} bound the error
+in expectation by $2\omega(2\delta)$. The expectations for fixed nets
+have limits determined solely by the marked measured space. Letting
+$\delta\downarrow0$ shows that all subsequential limits agree, also
+across two sequences with the same limit space.
+
+For tightness and moments, from any present state the scaled mean
+time to cover from scratch and then hit the original start is bounded
+by an absolute constant $M_0$. This follows from the bounds for cover
+and hitting in Theorem~\ref{main} and finiteness at bounded orders.
+This fresh task suffices regardless of the history. Conditional Markov
+inequality at times $2jM_0$ and iteration give
+$\Prob(C_V^+>2jM_0)\le 2^{-j}$ in continuous time. The same argument
+in discrete time with blocks of $\lceil2M_0n^2\rceil$ steps gives a
+uniform exponential tail in scaled units. This proves tightness and
+uniform integrability of all mixed powers. Finally, given a discrete
+clock of $N$ steps, the corresponding continuous time is the sum of
+$N$ independent mean-one exponential variables. The mean square
+difference of the scaled clocks is $\E N/n^4=O(n^{-2})$ for each
+clock. Coupling both with the same waits proves the joint statement
+also in discrete time.
+\hfill$\square$
+
+\section{Near maximizers and the limiting cover law}\label{rigidsec}
+
+We now describe the sense in which a long chain is forced by near
+equality. The geometry used here records resistance and the uniform
+vertex measure. It need not determine the individual edges of a graph.
+
+\begin{thm}\label{rigidity}
+Consider a sequence with $d\ge3$, $n\to\infty$ and with one of the
+two multipliers $c_d$ of Theorem~\ref{main} or $b_d$ of
+Theorem~\ref{refine} converging to $b$. Use the same choice throughout
+the sequence. The following are equivalent.
+\begin{enumerate}
+\item[\rm(i)] $\max_x\E_x C^+/n^2\to b$.
+\item[\rm(ii)] $\max_{x,y}h(x,y)\to b/2$.
+\item[\rm(iii)] $\max_{x,y}\rn(x,y)\to b$.
+\item[\rm(iv)] The measured resistance spaces converge to $[0,1]$
+with metric $b|s-t|$ and uniform probability.
+\item[\rm(v)] $\max_x\E_x C/n^2\to5b/8$.
+\end{enumerate}
+Each implies $Q(G)/n^2\to b v_*$. For starts tending to $t$ in (iv),
+the limiting pair of clocks is the time to visit both ends and the
+total time to do so and return to $t$ for reflecting Brownian motion
+on $[0,1]$ with generator $b^{-1}d^2/ds^2$ started at $t$.
+\end{thm}
+
+\begin{proof}
+We use \eqref{full}, \eqref{asym}, \eqref{directed} and \eqref{K}
+with multiplier $b$ in the limit. Their proofs apply along every
+further subsequence with degree fixed or divergent and $d/n$
+convergent, using Appendix~\ref{degree} for the sharper choice.
+Once more we may mark extremizing vertices.
+
+\paragraph{From the first three conditions to the metric limit.}
+By the second line of \eqref{F},
+$2\E_x C_V^+\le F_x(V)+\diam(V,\rn)$. Both terms on the right are
+at most $b+o(1)$, so condition (i) forces the diameter to approach $b$. Condition (ii) forces (iii) by the squared deficit in
+\eqref{directed}. Conversely a walk from a pole covering and returning
+must visit the other pole and return, and at least one directed
+hitting mean is at least half the commute. This proves (i) and (ii)
+from (iii) by the upper bounds. Clearly (iv) implies (iii).
+
+Suppose (iii) holds. A subsequence with $d/n\to\alpha>0$ is impossible.
+For limiting multiplier one, Lemma~\ref{atoms} and the spanning tree
+give diameter at most $1-\alpha$. For limiting multiplier $1/2$ the
+even network in Appendix~\ref{degree} gives diameter at most
+$(1-\alpha)/2$. In the sublinear case take a limit as in
+Section~\ref{compact}, with $x,y$ representing poles at distance $b$.
+Include $x,y$ and any further points $z,w$ among the marks in the
+network construction. Put $m_J=\sum_{i\in J}m_i$.
+
+Before the circles are cut in Section~\ref{consequences}, the
+resistance between any two lifts is at most the sum of the lengths
+off $J$ plus a quarter of the lengths on $J$. Indeed a route in the
+tree of circles traverses each circle at most once and its contribution
+is at most $\max_{0\le t\le L}t(L-t)/L=L/4$. Therefore
+\[
+ b-2\eta\le R_M([x],[y])
+       \le\sum_{i\notin J}\ell_i+\tfrac14\sum_{i\in J}\ell_i
+       \le b(1-m_J)+bm_J/2 .
+\]
+Here one can take any occurrences of the two labels, independently of
+the mass allocation. We get $m_J\le4\eta/b$. Thus total length is
+at most $b+4\eta$ by \eqref{rates}. A simple path from $[x]$ to $[y]$
+has length at least $b-2\eta$, leaving total length at most $6\eta$
+outside the path. Every other label can reach the path using only
+such edges, with length at most $6\eta$.
+
+Choose points of attachment to the path for $[z],[w]$, and write
+$s_z,s_w$ for their path distances from $[x]$. By \eqref{global}
+and the path bounds,
+\[
+             \rho(x,z)\le s_z+O(\eta),\qquad
+             \rho(y,z)\le b-s_z+O(\eta).
+\]
+Since their sum is at least $b$, both are equalities up to $O(\eta)$.
+The same holds for $w$. In particular
+\[
+ |\rho(x,z)-\rho(x,w)|\le\rho(z,w)\le|s_z-s_w|+O(\eta)
+                  \le|\rho(x,z)-\rho(x,w)|+O(\eta).
+\]
+Let $\eta\downarrow0$. The coordinate $\rho(x,\cdot)$ induces an
+isometry of $X_\rho$ onto $[0,b]$, since its image is connected and
+contains both extremes. By Lemma~\ref{dom} its law dominates length
+divided by $b$ and therefore equals it, since both have mass one.
+Rescale the coordinate by $1/b$. Every subsequence has a further
+subsequence with this same measured limit, proving (iv). Explicitly,
+the infimum over maps to the stated interval of the sum of distortion,
+covering radius and a metric for weak convergence of image probabilities
+must tend to zero, or a subsequence would contradict the conclusion.
+
+Under (iv) the argument of Section~\ref{twoends} gives all five lower
+bounds. In particular it gives (v), and the upper bounds yield the
+assertion about $Q(G)$.
+
+\paragraph{Worst-start cover forces the same diameter.}
+Assume (v). Pass to a subsequence with worst starts $x_n$ converging
+to $x$ in the resistance limit. In the sublinear case work on the
+metric quotient. Write $Y_n$ for the last discovery. By \eqref{F}
+and \eqref{full},
+\[
+   \liminf_n \E_{x_n}\big[p_n(Y_n)-p_n(x_n)\big]
+                \ge 2(5b/8)-b=b/4 .
+\]
+By \eqref{asym} the integrand is at most $b/4+o(1)$ uniformly.
+Along a subsequence the images of $Y_n$ converge in law by compactness,
+and uniform convergence of the row means shows that the limiting law
+is supported on
+\[
+                   Y=\{y:p(y)-p(x)=b/4\}.
+\]
+This set is nonempty. For every $y\in Y$, equality in \eqref{asym}
+requires $R=\rho(x,y)=b/2$ and $\int u_y\,d\mu=R^2/(2b)$ with $u_y$
+as in \eqref{u}. The strict left-sum inequalities at positive degree
+density in Section~\ref{dense} and Appendix~\ref{degree} rule out
+that case.
+
+By Lemma~\ref{dom} the law of $u_y$ dominates length divided by $b$
+on $[0,R]$. That part already accounts for the whole first moment.
+The remaining mass $1/2$ must be at zero. Suppose $y,z\in Y$ have
+$\rho(y,z)<b$. Then $u_y(z)=u_z(y)=R-\rho(y,z)/2>0$. We have
+\begin{equation}\label{zero}
+                   u_z(v)\ge\frac{u_y(v)}R\,u_z(y)
+                                   \qquad(v\in X_\rho).
+\end{equation}
+Indeed on the finite graphs the event of reaching $y$ before $x$
+and then $z$ before $x$ implies hitting $z$ before $x$. Its probability
+is the product of two first-hit probabilities by the strong Markov
+property. Use representatives, apply \eqref{volt} with poles $y,x$
+and $z,x$, and take limits. This proves \eqref{zero} since both pole
+distances tend to $R$. Interchanging $y,z$ shows that their voltages
+have the same zero set. Hence $\max(u_y,u_z)$ has mass $1/2$ at
+zero, is $1$-Lipschitz, and has range $[0,R]$. By Lemma~\ref{dom}
+its law too is determined, as the required continuous part already
+has mass $1/2$. The maximum has the same expectation as each voltage,
+so the two agree almost everywhere. They are continuous and the
+measure has full support on the quotient. They therefore agree at
+$y$, forcing $\rho(y,z)=0$. Two distinct members of $Y$ would
+consequently give (iii).
+
+To exclude a singleton $Y=\{y\}$, take representatives $y_n$ and
+fix $0<r<1$. The last discovery lies in the closed $\rn$-ball $W_n$
+of radius $r$ about $y_n$ with probability tending to one. On that
+event the full cover finishes no later than the first hit of $y_n$
+followed by covering $W_n$ from scratch. Indeed this latter procedure
+has visited the last-discovered vertex by its completion. The expected
+duration of the additional task, without conditioning on the event,
+is at most $Ar\log(A/r)$ by Lemma~\ref{cells} applied to $W_n$ with
+one root and the strong Markov property. On the complementary event
+the contribution of $C_V$ to its mean is $o(1)$ by Cauchy--Schwarz
+and the uniform second moment in Appendix~\ref{continuitysec}. Thus
+\[
+             \limsup_n\E_{x_n}C_V\le b/2+Ar\log(A/r)
+\]
+using the hitting bound. Let $r\downarrow0$ to contradict (v).
+Every extracted limit has diameter $b$, proving (iii) along the
+original sequence.
+
+\paragraph{Identification of the two clocks.}
+Choose representatives $a_n,z_n$ of the ends in (iv). For $A=\{a_n,z_n\}$
+the singleton identity followed by \eqref{margid} and \eqref{volt}
+gives the exact formula
+\[
+ F_x(A)=\tfrac12\big(\rn(x,a_n)+\rn(x,z_n)+\rn(a_n,z_n)\big)
+                    =b+o(1)
+\]
+uniformly in $x$. This includes $x\in A$. By \eqref{full} and
+\eqref{times} replacing all targets by $A$ changes both clocks by
+$o(1)$ in mean. If the starting point tends to an endpoint, use
+just the opposite endpoint as the target, since its singleton cost
+tends to $b$. This keeps all distinct limiting marks separated.
+
+For a single target $r$ the limiting kernel in
+Appendix~\ref{continuitysec} is
+\[
+                       g_r(s,v)=\tfrac b2
+                  \big(|s-r|+|v-r|-|s-v|\big).
+\]
+This is the Green kernel for the reflecting diffusion killed at $r$.
+Indeed it vanishes at $s=r$ and between $r$ and $v$ it varies linearly
+with slope of magnitude $b$. Beyond $v$ it is constant up to the
+reflecting end, and on the opposite side of $r$ it is zero. Thus for
+continuous $f$, integration against $f(v)\,dv$ gives the solution
+of $-u''/b=f$ on each side of $r$, with $u(r)=0$ and Neumann condition
+at each unabsorbed end. The same description applies to an endpoint
+target. The stopped diffusion formula for this solution gives the
+expected occupation integral up to hitting $r$. For example, first
+use $f=1$ and stop also at a deterministic time to bound the mean
+hitting time by the bounded nonnegative solution. Let that time
+increase to infinity and then apply the formula to general $f$.
+
+For several targets, the harmonic entrance functions have the same
+kernel formula as in Appendix~\ref{continuitysec}. They have the
+prescribed boundary values by matrix inversion, are affine between
+targets and have zero derivative at unabsorbed ends, which determines
+them uniquely. Stopping at the first target subtracts the same
+post-entrance Green kernel. Formula \eqref{mom} therefore gives the
+diffusion entrance laws, including their joint times and locations.
+The successive hits have the limiting law in Theorem~\ref{continuity}.
+By path continuity visiting both ends covers the interval.
+\end{proof}
+
+For clarity, write $(U,V)$ for the limiting pair of times, and set
+$p=\sqrt{b\lambda}$, $q=\sqrt{b\nu}$ for $\lambda,\nu\ge0$. Then
+\begin{equation}\label{transform}
+ \E e^{-\lambda U-\nu(V-U)}=
+ \frac1{\cosh p}\left(
+ \frac{\sinh((1-t)p)}{\sinh p\,\cosh((1-t)q)}
+ +\frac{\sinh(tp)}{\sinh p\,\cosh(tq)}\right).
+\end{equation}
+Use continuity at $p=0$. Indeed the transform of the first exit time
+weighted by exit at zero solves $f''=p^2f$ with $f(0)=1$, $f(1)=0$,
+giving $\sinh((1-t)p)/\sinh p$. Interchange the endpoints for exit at
+one. A subsequent crossing with reflection at its starting end has
+transform $1/\cosh p$, by solving the same equation with derivative
+zero at that end and value one at the opposite end. The final return
+from one to $t$ has transform $1/\cosh((1-t)q)$ by the reflected
+equation on $[t,1]$. From zero it has transform $1/\cosh(tq)$.
+Multiplication on the two exit events yields \eqref{transform}.
+
+\subsection{Equality for Kemeny's constant}
+
+\begin{cor}\label{Krigid}
+With the multiplier $c_d$ of Theorem~\ref{main}, for $d\ge3$ the
+conditions in Theorem~\ref{rigidity} are also equivalent to
+$K/n^2\to b/6$. With $b_d$ of Theorem~\ref{refine} this equivalence
+holds at every fixed degree $d\ge3$.
+\end{cor}
+\begin{proof}
+Only the implication from equality for $K$ to (iii) remains. With
+the first multiplier and $d/n\to\alpha>0$ the strict pair inequality
+in Section~\ref{dense} excludes equality. At fixed degree the case
+$d=o(n)$ is automatic. We need a distributional version of
+Lemma~\ref{tree} in the sublinear case.
+
+If a probability on a finite metric tree dominates length divided
+by $b$, and $D_T$ is the distance of two independent samples, then
+\begin{equation}\label{tail}
+                 \Prob(D_T>s)\le(1-s/b)_+^2\qquad(s\ge0).
+\end{equation}
+On a combinatorial tree with $N$ vertices at most $(N-j)(N-j+1)/2$
+unordered pairs have distance at least $j$ for $1\le j\le N$.
+Remove a leaf and induct on $N$, with zero pairs for $j\ge N$.
+At most $N-j$ qualifying pairs use the leaf, because if any does,
+the first $j$ vertices on a path to such a partner, including the
+leaf, are closer than $j$. The other pair distances do not change,
+and adding $N-j$ to the preceding bound gives the claim.
+
+To pass to a metric tree, replace each edge of length $h$ by
+$\lfloor Nh/b\rfloor$ edges of length $b/N$. For large $N$ they all
+survive. The total number used is at most $N$ since the total original
+length is at most $b$. Use the remaining edges up to $N$ for new leaves
+of length $b/N$ attached at mesh vertices. The mass to be approximated
+by the leaves is the excess measure over length divided by $b$.
+Indeed the number of spare edges divided by $N$ tends to its total
+mass. If this mass is positive, approximate the normalized excess by
+empirical probabilities on the mesh with that many points, allowing
+repetitions. For instance first partition the original tree into
+finitely many sets of small diameter, round the mass counts within
+one per set with the correct total, and use a nearby mesh vertex in
+each part. Let the partition diameter tend to zero slowly so the
+ratio of the number of parts to the number of new leaves tends to zero.
+For zero excess
+any placements suffice. The original subdividing vertices supply
+length divided by $b$ by Riemann sums. Thus the uniform law on the
+$N+1$ vertices projects weakly to the desired probability, taking
+each leaf to its attachment and each mesh to equal subdivisions of
+the original edge. Writing $m$ for the number of original edges, the projection has
+distance distortion at most $(2+m)b/N$, allowing one rounding error
+on each edge and a new leaf at either end. Apply the finite bound to two
+uniform vertices with $j=\lfloor Ns/b\rfloor+1$ and count both orders.
+The resulting upper bound tends to $(1-s/b)_+^2$ for $s<b$, and
+distances never exceed $b$. The open-set inequality for weak
+convergence proves \eqref{tail}.
+
+Return to the circle construction in Section~\ref{consequences} with
+$c$ there replaced by $b$. In the cases of the corollary there is a
+fixed $\delta>0$ with $1/\theta\ge1/2+\delta$. Indeed for $c_d$ we
+have either $\theta=1$ or $\theta=d/(d-1)$ at a fixed even degree.
+For the sharper choice at fixed even $d$ the ratio is
+$\theta=2(d-2)/(d-1)<2$. Take independent original samples and put
+$D=\rho(z,w)$. The condition on $K$ gives $\E D=b/3$. In the notation
+of \eqref{proj}--\eqref{cutmean},
+\[
+    D\le A+B+4\eta,\qquad D_0\ge A,\qquad
+    \E[D_0\mid z,w]\ge A+(1+2\delta)B .
+\]
+As $\E D_1\le b/3$ and $\E|D_1-D_0|\le8b\eta$, these inequalities
+give $2\delta\E B\le(4+8b)\eta$ and
+$|\E D_0-\E D|=O(\eta)$. Also
+$\E(D-D_0)_+\le4\eta+\E B$. Expressing the mean absolute difference
+as twice this positive part plus $\E D_0-\E D$ shows
+$\E|D-D_0|=O(\eta)$, hence $\E|D-D_1|=O(\eta)$.
+
+Conditional on each cut realization $D_1$ satisfies \eqref{tail}.
+Let $\eta\downarrow0$. For any $\eps>0$,
+$\Prob(D>s)\le\Prob(D_1>s-\eps)+\Prob(|D-D_1|>\eps)$, so $D$
+inherits the tail bound by then sending $\eps\downarrow0$. Its mean
+$b/3$ equals the integral of the upper bound in \eqref{tail}. The
+two tails therefore coincide almost everywhere and by right
+continuity everywhere. In particular distances arbitrarily close to
+$b$ occur with positive probability. The limiting diameter is at
+least $b$ and was already bounded by $b$. This proves (iii).
+\end{proof}
+
+\subsection{Two other limiting geometries}
+
+\paragraph{A ring for increasing even degrees.}
+Let $d\to\infty$ through even degrees and $q\to\infty$. Take a ring
+of $q$ copies of $K_{d+1}$ minus an edge, joining right to next left
+terminal by single edges cyclically. This is $d$-regular with
+$n=q(d+1)$. Between left terminals the network reduces to a circle
+whose scaled length is
+\[
+              \frac dn\,q\left(1+\frac2{d-1}\right)=\frac d{d-1}.
+\]
+Every vertex lies within $O(d/n)=o(1)$ of the left terminal of its
+own copy. The terminals are equally spaced and equally weighted by
+the corresponding block masses. Thus at fractional separation $s$
+the limiting resistance is $s(1-s)$ by parallel addition. Its
+diameter is $1/4$ and its mean is $\int_0^1s(1-s)\,ds=1/6$. Hence
+$K/n^2\to1/12$, attaining the refined bound with $b=1/2$ without
+attaining diameter $b$.
+
+\paragraph{Three arms for the best start.}
+Take a central vertex and attach by bridges three identical arms,
+each a chain of $r$ cubic necklace cells closed by a fixed end cap.
+Every degree is three. Mark one tip in each cap at corresponding
+vertices. As $r\to\infty$, series addition as in \eqref{interval}
+gives three arms of scaled length $b/3$ each, with $b=3/2$, carrying
+uniform length mass after normalization. The limiting diameter is
+$2b/3$. For tips $A,B,D$, symmetry and \eqref{hit} give
+$h(A,B)=h(D,B)=b/3+o(1)$. From $A$ the chance of seeing $D$ before
+$B$ is $1/2$ by exchange symmetry. Stopping on first reaching either
+$B$ or $D$ gives
+\[
+           \E_A H_{\{B,D\}}=h(A,B)-\tfrac12 h(D,B)=b/6+o(1).
+\]
+It then costs another $b/3+o(1)$ in expectation to see the third tip.
+From every start the first tip hit still leaves this same expected
+task. Therefore the best-start expectation divided by $n^2$ is at
+least $b/2+o(1)$, and Theorem~\ref{main} gives equality to leading
+order. Thus best-start extremality permits a branch point even in
+degree three.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AG}
+M. Abdi and E. Ghorbani.
+Graphs with minimum algebraic connectivity I. Proofs of Aldous--Fill
+and Guiduli--Mohar conjectures. \arxiv{2609.26699v1}, 2026.
+
+\bibitem{AGII}
+M. Abdi and E. Ghorbani.
+Graphs with minimum algebraic connectivity II. Regular graphs of even
+degree. \arxiv{2609.26700v1}, 2026.
+
+\bibitem{AF}
+D. Aldous and J. A. Fill.
+\href{https://www.stat.berkeley.edu/~aldous/RWG/book.pdf}{\emph{Reversible
+Markov Chains and Random Walks on Graphs}}.
+Unfinished monograph, 2002, recompiled 2014.
+Open Problem 6.14, \bookpage.
+
+\bibitem{ACMM}
+G. Andriopoulos, D. A. Croydon, V. Margarint and L. M\'enard.
+On the cover time of Brownian motion on the Brownian continuum random
+tree. \arxiv{2410.03922}, 2024.
+
+\bibitem{BDNP}
+M. T. Barlow, J. Ding, A. Nachmias and Y. Peres.
+The evolution of the cover time. \arxiv{1001.0609}, 2010.
+
+\bibitem{Breen}
+J. Breen, N. Faught, C. Glover, M. Kempton, A. Knudson and A. Oveson.
+Kemeny's constant for non-backtracking random walks.
+\arxiv{2203.12049}, 2022.
+
+\bibitem{CFS}
+D. Coppersmith, U. Feige and J. Shearer.
+\href{https://doi.org/10.1137/S0895480193260595}{Random walks on
+regular and irregular graphs}.
+\emph{SIAM Journal on Discrete Mathematics} \textbf{9} (1996), 301--308.
+
+\bibitem{DLP}
+J. Ding, J. R. Lee and Y. Peres.
+\href{https://doi.org/10.4007/annals.2012.175.3.8}{Cover times,
+blanket times, and majorizing measures}.
+\emph{Annals of Mathematics} \textbf{175} (2012), 1409--1471.
+
+\bibitem{Feige}
+U. Feige.
+\href{https://doi.org/10.1007/BF01270386}{Collecting coupons on trees,
+and the cover time of random walks}.
+\emph{Computational Complexity} \textbf{6} (1996), 341--356.
+
+\bibitem{He}
+Zixuan He.
+Parity constraints on hitting times of regular graphs: Directed maxima
+and an odd-order random-target gap.
+Preprint, December 2026.
+\href{https://doi.org/10.5281/zenodo.25128548}{doi:10.5281/zenodo.25128548}.
+The Zenodo record was later removed.
+\href{https://raw.githubusercontent.com/eli3360593302-hue/published-preprints/f52fecd9c37f67ba04f18824591652e4db908d3c/papers/n1212-regular-graph-hitting-parity/v1.0/Parity\%20constraints\%20on\%20hitting\%20times\%20of\%20regular\%20graphs\%20-\%20Directed\%20maxima\%20and\%20an\%20odd-order\%20random-target\%20gap.pdf}{PDF in the author's GitHub archive}.
+
+\bibitem{HLT}
+J. Huang, X. Liao and J. Tang.
+The maximum commute time of regular graphs.
+\arxiv{2610.25800v1}, 2026.
+
+\bibitem{Kim}
+S. Kim, N. Madras, A. Chan, M. Kempton, S. Kirkland and A. Knudson.
+Bounds on Kemeny's constant of a graph and the Nordhaus--Gaddum
+problem. \arxiv{2309.05171}, 2023.
+
+\bibitem{PGR}
+J. L. Palacios, E. G\'omez and M. Del R\'io.
+\href{https://doi.org/10.1155/2014/852481}{Hitting times of walks on
+graphs through voltages}.
+\emph{Journal of Probability} \textbf{2014} (2014), Article ID 852481.
+
+\bibitem{Zhu}
+H. Zhu. The maximum relaxation time of a random walk on regular graphs.
+\arxiv{2609.06818v2}, 2026.
+\end{thebibliography}
+\end{document}

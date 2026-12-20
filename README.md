@@ -6,6 +6,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 |---|---|---|---|
 | The Aldous–Fill stationary cover-time bound at small and large orders | deposit pending | 2026-12-19 | [papers/new-aldous-fill-cover-time](papers/new-aldous-fill-cover-time) |
 | Sharp entropy bounds for fermionic reduced density matrices | deposit pending | 2026-12-19 | [papers/new-fermionic-entropy](papers/new-fermionic-entropy) |
+| \vspace{-2.4em | deposit pending | 2026-12-20 | [papers/new-aldous-fill-regular-extrema](papers/new-aldous-fill-regular-extrema) |
 | Two distances in a finite-dimensional normed space | deposit pending | 2026-12-20 | [papers/new-swanepoel-two-distances](papers/new-swanepoel-two-distances) (Lean files: [two-distances-lean](https://github.com/wrenaquila7-sys/two-distances-lean)) |
 | The 24-cell conjecture for Voronoi cells of unit-ball packings | [2612.04522v1](https://hexagonmath.org/abs/2612.04522v1) | 2026-12-20 | [papers/2612.04522](papers/2612.04522) (ancillary files: [24-cell-ancillary](https://github.com/wrenaquila7-sys/24-cell-ancillary)) |
 | Four intervals without semiprimes beside reflected blocks of consecutive primes | [2612.03655v1](https://hexagonmath.org/abs/2612.03655v1) | 2026-12-18 | [papers/2612.03655](papers/2612.03655) |
