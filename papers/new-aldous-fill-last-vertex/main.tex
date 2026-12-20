@@ -1,0 +1,1128 @@
+\documentclass[10pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[width=6.45in,height=9.75in,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{17,63,104}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A nonuniform last vertex on vertex-transitive graphs},
+ pdfauthor={Wren Aquila},
+ pdfsubject={Aldous and Fill's Open Problem 7.10},
+ pdfkeywords={random walk, cover time, local time, vertex-transitive graph}}
+\setlength{\emergencystretch}{1.5em}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}}
+\setlength{\parindent}{1.25em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\booklink}[2]{\href{https://www.stat.berkeley.edu/~aldous/RWG/book.pdf\#page=#1}{#2}}
+\newcommand{\stephead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\title{A nonuniform last vertex on vertex-transitive graphs}
+\author{Wren Aquila}
+\date{December 2026}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}
+  {\Large\bfseries\@title\par}\vspace{9pt}
+  {\large\@author\par}\vspace{4pt}
+  \@date
+  \end{center}\vspace{4pt}}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+From a fixed start, the last vertex discovered by simple random walk
+on a vertex-transitive graph need not be asymptotically uniform. This gives
+a negative answer to Open Problem 7.10 of Aldous and Fill. Replace the sites of an $N$-cycle
+by independent sets of size $m\sim aN/\log N$ and join consecutive sets
+completely. The rescaled position of the last discovery converges to the
+position of Brownian motion on the circle when its minimum local time
+first reaches $2a$. We find a continuous, nonconstant density for every
+$a>0$. At $a=1/4$ the arc of length $1/5$ centered at the start
+has limiting mass less than $7/40$.
+The same limits hold on arc-transitive Cayley graphs of degrees four and eight.
+
+\smallskip\noindent
+\textit{2020 Mathematics Subject Classification (MSC).} 60J10, 05C81, 60G50.
+\end{abstract}
+
+\section{The question and the example}\label{sec:question}
+
+Let $X$ be simple random walk on a finite connected simple graph $G$ of order
+$n\ge2$. We count the start $X_0$ as visited. At the cover time
+$C=\min\{t:|\{X_0,\ldots,X_t\}|=n\}$ the walk discovers its last new
+vertex $V=X_C$. Aldous and Fill
+\cite[\booklink{246}{p.~246, Open Problem 7.10}]{AF} ask
+\begin{quote}
+\textquotedblleft Let $V$ denote the last state to be hit. In a sequence
+of vertex-transitive graphs with $n\to\infty$,
+is it always true that $V$ converges (in variation distance, say) to the
+uniform distribution?\textquotedblright
+\end{quote}
+
+The question leaves the starting law implicit. Its preamble points to
+Chapter~6, where $V$ is the last vertex visited on the cycle from an
+initial vertex $v_0$ \cite[\booklink{214}{p.~214}]{AF}.
+For a \emph{fixed} start $o$ the answer is \emph{no}.
+With a \emph{uniform} start the path law is invariant under every
+automorphism, so transitivity gives $\Prob(V=v)=1/n$ exactly.
+Changing the fixed start by an automorphism just permutes the sets in
+\[
+ \tv(\law_o(V),\pi_G)
+   =\max_{S\subseteq V(G)}
+       \left|\Prob_o(V\in S)-|S|/n\right|,
+\]
+where $\pi_G$ is uniform. Excluding $o$ from the uniform law changes it
+by $1/n$ in total variation. On a Cayley graph the fixed-start law at the
+identity is also the law of $X_0^{-1}V$ from a uniform start, by left translation.
+
+For $N\ge3$ and $m\ge1$ let $G_{N,m}$ have vertex set
+$(\Z/N\Z)\times\{1,\ldots,m\}$. Two vertices are adjacent precisely when
+their first coordinates differ by $\pm1$ modulo $N$. Call the vertices with a common first
+coordinate a column. The graph is connected, simple and $2m$-regular.
+The symmetries of the cycle act transitively on directed edges of the cycle,
+and one can permute the labels independently in each column. Thus the graph
+is arc-transitive. Odd $N$ gives a nonbipartite example.
+
+Let $W$ be standard Brownian motion on $\T=\mathbb R/\Z$,
+started at zero. Write $L_s(u)$ for its jointly continuous local time,
+normalized by $\int_{\T}g(u)L_s(u)\,du=\int_0^s g(W_v)\,dv$.
+All logarithms are natural. For $a>0$ set
+\[
+             \tau(a)=\inf\{s\ge0:\min_{u\in\T}L_s(u)\ge2a\}.
+\]
+
+\begin{theorem}\label{th:main}
+Let $m\sim aN/\log N$ for fixed $a>0$ as $N\to\infty$.
+Start at $(0,1)$ on $G_{N,m}$ and write $Y_N$ for the column of the last
+new vertex $V$. Then
+\[
+              Y_N/N\ \Rightarrow\ W_{\tau(a)},\qquad
+   \liminf_{N\to\infty}\tv(\law_{(0,1)}(V),\pi_{G_{N,m}})>0.
+\]
+The time $\tau(a)$ is finite almost surely and $W_{\tau(a)}$ has a continuous
+nonconstant density $f_a$ on $\T$.
+\end{theorem}
+
+For $a=1/4$ the arc $I=[-1/10,1/10]$ modulo one has limiting probability
+less than $7/40$, compared with its length $1/5$
+(Proposition~\ref{pr:gap}). No degree restriction appears in the question.
+Here the degree grows. Theorem~\ref{th:fixed} in the appendix gives the same law
+and bound at degrees four and eight.
+
+\stephead{First visits and last discoveries}
+The column walk on $G_{N,m}$ is simple walk on the cycle, so the last
+column reached is uniform off the start \cite[\booklink{214}{p.~214}]{AF}.
+For $m>1$ it still has $m-1$ unseen labels on arrival. A column reached
+earlier can be the last to yield all its labels.
+
+\newpage
+\stephead{Related results}
+Lov\'asz and Winkler \cite{LW} showed that only cycles and complete graphs
+give exact uniformity off every start. Buchanan, Horn and Rombach
+\cite{BHR} extended this classification to directed graphs.
+See Oliveira's account of joint work with Prata \cite[Section 7]{O}
+on the last $k$ points and Miller and Sousi \cite[Theorem 1.2]{MS} on late
+points of discrete tori. Louidor and Saglietti \cite{LS} found a scaling
+limit for the last vertex in wired planar domains. Berestycki, Hermon and
+Teyssier \cite[Theorem 4.8]{BHT} proved asymptotic uniformity of the set
+of the last $k$ vertices from stationarity for fixed $k$ and fixed degree
+when $\operatorname{diam}(G)^2=o(n/\log n)$. Here the cycle projection gives
+$\operatorname{diam}(G)^2\ge\lfloor N/2\rfloor^2\asymp n\log n$.
+Shmalo \cite{Sh} used $G_{N,m}$ for Open Problem 7.27 on hitting and
+relaxation times.
+
+\stephead{Why the scale matters}
+Each step chooses a fair direction and an independent uniform label in
+the new column. Permuting labels lets us randomize the initial label
+without changing $Y_N$. With $j$ labels missing, the next visit succeeds
+with probability $j/m$. Thus a column needs $\sum_{j=1}^m m/j\sim
+m\log m\sim aN$ visits on average, but the maximum in every fixed arc
+of positive length is about $2aN$. We first impose a common occupation
+requirement. A last-exit count represents the square roots of occupations
+by a weighted Gaussian bridge shifted to its minimum. This yields a density
+strictly higher just to the right of the start than at the start. Brownian
+local times then let us pass to random visit requirements.
+
+\section{An exact law on the cycle}\label{sec:finite}
+
+Run a continuous-time walk on $\Z/N\Z$ at rate one along each edge. Stop
+when every site has accumulated occupation time at least $t=aN$.
+Let $F_N$ be the last site to reach $t$, and write $z_i$ for the
+occupations at that instant. On the infinite trajectory each site is visited
+infinitely often, with independent rate-two exponential holding times.
+Almost surely no sum of complete holds at a site equals $t$, and only
+one site reaches $t$ last. By translation and reflection,
+\[
+ p_N(x):=\Prob_x(F_N=0)=\Prob_0(F_N=x).
+\]
+Put $w_i=\sqrt{z_i/N}=\sqrt a+h_i$. On $\{F_N=0\}$ we have $z_0=t$, $h_0=0$
+and $h_i\ge0$. Use cyclic subscripts, with comparisons in
+$\{0,\ldots,N-1\}$. Set
+\[
+ T_i=2Nw_iw_{i+1},\qquad
+ b_i(x,k)=\ind_{\{i\ge x\}}+\ind_{\{i<k\}}-\ind_{\{i>k\}}.
+\]
+For integer $l$, define the modified Bessel function and two normalizations by
+\[
+ I_l(v)=\sum_{d\ge0}\frac{(v/2)^{2d+|l|}}{d!\,(d+|l|)!},\qquad
+ Q(v)=\sqrt{2\pi v}\,e^{-v}I_0(v),\qquad R_l(v)=I_l(v)/I_0(v).
+\]
+Let $H^{(N)}$ be the bridge of $N$ independent centered Gaussian increments
+of variance $1/(2N)$, conditioned on sum zero and then on all partial
+sums being nonnegative. Index it from $0$, with both endpoints zero.
+
+\begin{lemma}\label{le:count}
+For any nonnegative measurable $g$, evaluating $h=H^{(N)}$ on the right,
+\begin{equation}\label{eq:finite}
+ N\E_x\big[g(h)\ind_{\{F_N=0\}}\big]
+ =\frac{1}{2\sqrt\pi}\E\left[
+ g(h)w_x\prod_i Q(T_i)\cdot
+ \frac1N\sum_{k=0}^{N-1}
+ \frac{\displaystyle\sum_{j\in\Z}\prod_i R_{j+b_i(x,k)}(T_i)}
+      {w_kw_{k+1}}\right].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Stop when the occupation at $0$ first reaches $t$. Then $F_N=0$ exactly
+if all other $z_i\ge t$. We derive the last-exit formula of Huang, Kious, Sidoravicius and Tarr\`es
+\cite[Theorem 1 and Remark 1]{HKST} in this setting to keep track of
+the two endpoints and the constrained coordinate.
+
+\stephead{Trails}
+Let $u_i,v_i$ count the crossings from $i$ to $i+1$ and back, respectively.
+There are $d_i=u_i+v_{i-1}$ departures from $i$. For $c_i=u_i-v_i$,
+flow balance gives
+\[
+ c_i-c_{i-1}=\ind_{\{i=x\}}-\ind_{\{i=0\}},
+ \qquad c_i=j+\ind_{\{i\ge x\}}\quad(j\in\Z).
+\]
+The second formula also runs through all constant currents when $x=0$.
+The last exit from each nonzero site points either into $0$ or to a site
+whose last exit is later. These arrows form a tree towards $0$. The
+tree omits some edge $(k,k+1)$ and uses a backward arrow for $i<k$
+and a forward arrow for $i>k$.
+
+Temporarily distinguish parallel arrows. There are
+$\prod_{i<k}v_i\prod_{i>k}u_i$ choices of tree arrows. Reserve each as
+the last departure at its tail. The outgoing lists can be ordered in
+$d_0!\prod_{i\ne0}(d_i-1)!$ ways.
+
+Follow the lists from $x$, taking the next unused arrow on each visit.
+If the trail currently ends at $y$, subtract its flow balance from
+that of all the arrows. The unused outdegree minus unused indegree at
+$i$ is $\ind_{\{i=y\}}-\ind_{\{i=0\}}$. Thus the trail can stop only at
+$0$, when the unused arrows balance.
+
+A site with an unused exit still
+has its tree arrow, so the next site towards $0$ has an unused arrival
+and hence an unused exit. Iteration contradicts exhaustion at $0$.
+The lists therefore give exactly the trails with distinguished arrows.
+Divide by $\prod_i u_i!v_i!$ to forget the distinctions.
+
+\stephead{Holding times}
+Each prescribed jump has rate one. Holding for time $s$ contributes
+$e^{-2s}$, including survival of the unfinished hold at $0$.
+At $i\ne0$ the $d_i$ complete holds with sum $z_i$ give density
+$z_i^{d_i-1}/(d_i-1)!$ by differentiating the simplex volume
+$z_i^{d_i}/d_i!$. At $0$ the $d_0$ complete holds have sum below $t$,
+giving volume $t^{d_0}/d_0!$. Thus for fixed counts and omitted edge the
+density with respect to $\prod_{i\ne0}dz_i$ is
+\begin{equation}\label{eq:counts}
+ e^{-2\sum_i z_i}\prod_{i\ne0}z_i^{-1}
+ \prod_{i<k}v_i\prod_{i>k}u_i
+ \prod_i\frac{z_i^{u_i}z_{i+1}^{v_i}}{u_i!\,v_i!}.
+\end{equation}
+
+\stephead{Summing the counts}
+Remove the tree arrows. Their multiplicities cancel one factorial
+factor each and their powers of $z_i$ cancel $\prod_{i\ne0}z_i^{-1}$.
+The remaining current on edge $i$ is $l=j+b_i(x,k)$. The residual
+counts can now be summed independently given $j,k$, since adding back
+the tree restores balance and ensures a trail. Directly from the series,
+\[
+ \sum_{\substack{u,v\ge0\\u-v=l}}
+ \frac{z_i^u z_{i+1}^v}{u!\,v!}
+ = (z_i/z_{i+1})^{l/2}I_l(T_i).
+\]
+The common current telescopes away. The square of the product of powers is
+\[
+ \prod_i(z_i/z_{i+1})^{b_i(x,k)}
+   =\frac{z_x}{z_0}\frac{z_0}{z_k}\frac{z_0}{z_{k+1}},
+\]
+so the factor itself is $w_x\sqrt a/(w_kw_{k+1})$.
+
+\stephead{Normalization}
+Factor out $\prod_i I_0(T_i)$ and change variables to $h$. We have
+$-2\sum_i z_i+\sum_i T_i=-N\sum_i(h_i-h_{i+1})^2$ and
+\[
+ \frac{\prod_{i\ne0}2Nw_i}{\prod_i\sqrt{2\pi T_i}}
+ =\frac{(2N)^{N-1}}{(4\pi N)^{N/2}\sqrt a}
+ =\frac{(N/\pi)^{(N-1)/2}}{2\sqrt{\pi t}} .
+\]
+The integral of $(N/\pi)^{(N-1)/2}\exp(-N\sum_i(h_i-h_{i+1})^2)$
+over the $N-1$ free heights is $1/\sqrt N$. Indeed, inserting the missing
+factor $\sqrt{N/\pi}$ gives the density at zero of the increment sum,
+which is normal of variance $1/2$. Conditional on this sum the increments
+are cyclically exchangeable. Almost surely there is one minimum among the
+first $N$ partial sums including the initial zero, so just one of the $N$
+rotations gives nonnegative heights. This contributes a further factor
+$1/N$ and leaves the law of $H^{(N)}$. As $t=aN$, the resulting
+prefactor for each $k$ is $w_x/(2\sqrt\pi\,N^2w_kw_{k+1})$.
+Inserting $g$, summing over $j,k$ and multiplying by $N$ gives
+\eqref{eq:finite}. All terms are nonnegative, so Tonelli's theorem applies.
+\end{proof}
+
+\section{The limiting density}\label{sec:limit}
+
+Let $B$ be a standard Brownian bridge of duration one divided by $\sqrt2$.
+Write $\rho$ for its minimum time and
+$H(s)=B((\rho+s)\bmod 1)-B(\rho)$. To see that $\rho$ is unique, recall
+that a bridge of this variance parameter from $x$ to $y$ over time $d$
+has probability $\exp(-4(x-h)(y-h)/d)$ of hitting $h<\min(x,y)$,
+by reflecting at the first hit and taking the ratio of endpoint densities.
+Its minimum has no atoms and is strictly below both ends almost surely.
+Conditionally on the endpoints of two disjoint rational subintervals the
+bridge pieces are independent, so their minima cannot tie. A countable
+union excludes two distinct minimizers. Reflection also gives
+$\Prob(-\min B>h)=\Prob(\max B>h)=e^{-4h^2}$ for $h>0$. In particular
+$M=\max B-\min B$ has all moments. Put $K=\sqrt a+M$.
+
+For $0\le u,r,s\le1$ define
+\begin{align}
+ w(s)&=\sqrt a+H(s),\qquad A=\int_0^1\frac{ds}{w(s)^2},
+ \qquad b_s(u,r)=\ind_{\{s\ge u\}}+\ind_{\{s<r\}}-\ind_{\{s>r\}},
+ \notag\\
+ D_a(u)&=e^{A/16}\int_0^1\frac{dr}{w(r)^2}
+   \sum_{j\in\Z}\exp\left(-\frac14\int_0^1
+       \frac{(j+b_s(u,r))^2}{w(s)^2}\,ds\right),\label{eq:D}\\
+ f_a(u)&=\frac1{2\sqrt\pi}\E[w(u)D_a(u)].\label{eq:f}
+\end{align}
+The values at $u=0,1$ agree by reindexing $j$. To control the clock later,
+keep the total occupations
+\[
+ U_N=\frac{2}{N^2}\sum_i z_i,\qquad U=2\int_0^1 w(s)^2\,ds .
+\]
+
+\begin{proposition}\label{pr:limit}
+For $q=0,1,2$ and $x/N\to u$,
+\begin{equation}\label{eq:moments}
+ N\E_x[U_N^q\ind_{\{F_N=0\}}]\ \longrightarrow\
+ f_{a,q}(u):=\frac1{2\sqrt\pi}\E[U^q w(u)D_a(u)].
+\end{equation}
+These functions are continuous in $(a,u)\in(0,\infty)\times\T$.
+From zero, $F_N/N$ converges weakly to $f_a(u)\,du$ with $f_a=f_{a,0}$, and
+$\E_0 U_N^q\to\int_{\T} f_{a,q}(u)\,du$.
+\end{proposition}
+
+\begin{proof}
+Sample $B$ at the mesh $i/N$, rotate to its grid minimum and subtract
+that value. The unique nonnegative rotation argument in
+Lemma~\ref{le:count} gives exactly $H^{(N)}$. Indeed, each rotation has
+the original bridge law, and restriction to its being nonnegative has
+mass $1/N$. Uniqueness of $\rho$ and compactness force the mesh minimizers
+to converge to $\rho$. Uniform continuity of $B$ now gives uniform
+convergence of the interpolated heights to $H$, with all heights bounded
+by $M$. In \eqref{eq:finite} take $g=(2N^{-1}\sum_i w_i^2)^q$, which
+converges in this coupling to $U^q$.
+
+\stephead{Bounds for the Bessel factors}
+For fixed integer $l$ as $v\to\infty$,
+\begin{equation}\label{eq:asym}
+ Q(v)=1+\frac1{8v}+O(v^{-2}),\qquad
+ R_l(v)=1-\frac{l^2}{2v}+O_l(v^{-2}).
+\end{equation}
+Expanding the two exponentials in
+$e^{v\cos\theta}=\exp((v/2)e^{i\theta})\exp((v/2)e^{-i\theta})$
+identifies the $l$th Fourier coefficient as $I_l(v)$.
+In the integral for $e^{-v}I_l(v)$ take the real part and set
+$y=\sqrt v\,\theta$. On $|y|\le v^{1/10}$, Taylor expansion gives
+\[
+ e^{v(\cos\theta-1)}\cos(l\theta)
+ =e^{-y^2/2}
+  \left(1+\frac{y^4/24-l^2y^2/2}{v}
+         +O_l\left(\frac{y^4+y^6+y^8}{v^2}\right)\right).
+\]
+Here the exponent correction is $y^4/(24v)+O(y^6/v^2)=o(1)$ uniformly,
+so its exponential has a quadratic remainder. Outside this range use
+$1-\cos\theta\ge 2\theta^2/\pi^2$ for $|\theta|\le\pi$ to obtain a tail
+smaller than any power of $v^{-1}$. The Gaussian second and fourth
+moments are $1$ and $3$. Integration with measure $dy/(2\pi\sqrt v)$
+gives the first expansion for $l=0$ and division by that case gives
+the second.
+
+For arbitrary $l$, shift the contour for the coefficient with
+$e^{-il\theta}$ by $-i\operatorname{sgn}(l)\lambda$. Periodicity cancels
+the vertical sides. Taking absolute values gives
+\[
+ R_l(v)\le e^{-|l|\lambda}\frac{I_0(v\cosh\lambda)}{I_0(v)}
+ \le \exp\{-|l|\lambda+v(\cosh\lambda-1)\}.
+\]
+The last bound follows inside the integral from $\cos\theta\le1$.
+With $\lambda=\min(1,|l|/(2v))$ and $\cosh\lambda-1\le\lambda^2$,
+the exponent is at most $-l^2/(4v)$ if $|l|\le2v$ and $-|l|/2$
+otherwise. For $|j|\ge4$ every
+$|j+b_i|\ge |j|/2$ and $T_i\le 2NK^2$, whence
+\begin{equation}\label{eq:tail}
+ 0\le \prod_i R_{j+b_i}(T_i)
+ \le e^{-c\min(j^2/K^2,N|j|)}
+ \le e^{-cj^2/K^2}+e^{-c|j|}
+\end{equation}
+for an absolute $c>0$. Comparing the Gaussian sum to its integral bounds
+the whole current sum by $C(1+K)$, uniformly in $N,x,k$.
+
+\stephead{Passage to the limit}
+For $a$ in a compact subinterval of $(0,\infty)$ the bound
+$T_i\ge2Na$ makes $\sum_i T_i^{-2}=O(N^{-1})$. Taking logarithms
+in \eqref{eq:asym} therefore gives
+\[
+ \sum_i\log Q(T_i)=\frac1{16N}\sum_i\frac1{w_iw_{i+1}}+O(N^{-1})
+ \ \longrightarrow\ A/16.
+\]
+For each fixed $j$ and $k/N\to r$ the log of the corresponding product
+of ratios is
+\[
+ -\frac1{4N}\sum_i\frac{(j+b_i(x,k))^2}{w_iw_{i+1}}+O_j(N^{-1})
+ \ \longrightarrow\
+ -\frac14\int_0^1\frac{(j+b_s(u,r))^2}{w(s)^2}\,ds .
+\]
+Indeed the step functions of $s$ with $i=\lfloor Ns\rfloor$ converge
+away from $u,r$, and are bounded for fixed $j$. This covers coincident
+jumps and the exceptional edge $i=k$. Use \eqref{eq:tail} to sum over
+$j$ and write the edge average as an integral with $k=\lfloor Nr\rfloor$.
+The factors $1/(w_kw_{k+1})\le1/a$, $U_N\le2K^2$ in the bridge integral,
+and the bounded $Q$ product give an integrable majorant
+$C(1+M)^{2q+2}$. Dominated convergence proves \eqref{eq:moments}.
+The same bounds hold if the parameter tends to any positive $a$ and
+give continuity in the limiting formula.
+
+For fixed $a$ the error on the grid tends to zero uniformly, since a
+sequence of offending grid points would have a convergent subsequence.
+Translation and reflection preserve $U_N$ and exchange the roles of
+start $x$, finish $0$ and start $0$, finish $x$. Thus for continuous
+$\phi$ the sum of \eqref{eq:moments} weighted by $\phi(x/N)/N$ gives
+$\E_0[U_N^q\phi(F_N/N)]\to\int_{\T}\phi(u)f_{a,q}(u)\,du$.
+In particular $\int f_a=1$.
+\end{proof}
+
+\begin{lemma}\label{le:bias}
+For every $a>0$, $f_a(u)>f_a(0)$ for all sufficiently small $u>0$.
+\end{lemma}
+
+\begin{proof}
+Measure distance along the bridge using
+$z(u)=\int_0^u w(s)^{-2}\,ds$, so $z(1)=A$. For $0\le v\le A$ put
+\[
+ P_A(v)=\sum_{j\in\Z}\exp\{(-Aj^2+(2j-1)v)/4\},\qquad
+ F_A(v)=\int_0^v e^{-(v-y)/4}P_A(y)\,dy.
+\]
+We claim that for $z=z(u)$,
+\begin{equation}\label{eq:split}
+ D_a(u)=e^{A/16}\big(F_A(z)+F_A(A-z)\big).
+\end{equation}
+In \eqref{eq:D} substitute $t=z(r)$. If $r<u$, the successive values of
+$b_s$ are $1,-1,0$ on intervals of weighted lengths $t,z-t,A-z$.
+Hence the inner integral in the exponent is $Aj^2+2j(2t-z)+z$.
+If $r>u$, absorb $1$ into $j$. The remaining shift takes values $0,1,-1$
+on lengths $z,t-z,A-t$, giving
+$Aj^2+2j(2(t-z)-(A-z))+(A-z)$. The two integrals thus have the form
+\[
+ \int_0^v\sum_j e^{-(Aj^2+2j(2t-v)+v)/4}\,dt
+ =\int_0^v \sum_j e^{-Aj^2/4+jy/2-v/4}\,dy=F_A(v),
+\]
+with $v=z$ or $A-z$ after translating $t$ in the second integral.
+The first equality uses $y=2t-v$ and evenness after summing over $j$.
+
+Now $P_A(0)=P_A(A)$ by replacing $j$ by $j-1$ at $A$.
+Each summand is convex and bounded by the sum of its endpoint values,
+so the series converges uniformly. Thus $F_A'=P_A-F_A/4$. At $z=0$ the derivative of the sum in
+\eqref{eq:split} with respect to $z$ is therefore $F_A(A)/4>0$.
+Since $z'(0)=1/a$, this yields
+\[
+                     D_a'(0+)=D_a(0)/(4a).
+\]
+By convexity and integral comparison,
+$P_A(v)\le P_A(0)\le1+2\sqrt{\pi/A}$. Thus $0\le F_A\le4P_A(0)$ and $|F_A'|\le P_A(0)$.
+As $K^{-2}\le A\le a^{-1}$ and $z'\le1/a$, all difference quotients of
+$D_a$ on $[0,1]$ are bounded by $C_a(1+M)$. Dominated convergence gives
+$(\E D_a)'(0+)=\E D_a(0)/(4a)>0$. Finally $w(u)\ge\sqrt a=w(0)$
+and $D_a(u)>0$, so
+\[
+ f_a(u)-f_a(0)\ \ge\
+ \frac{\sqrt a}{2\sqrt\pi}\big(\E D_a(u)-\E D_a(0)\big)>0
+\]
+for all sufficiently small positive $u$.
+\end{proof}
+
+\section{Brownian motion and random visit counts}\label{sec:clock}
+
+Starting from $W_0=0$, mark the successive times when $W$ hits a grid
+point $i/N$ different from the last one marked. Between marks the lift
+from the current point is a real Brownian motion stopped on exiting
+$(-b,b)$ with $b=1/N$. The marked positions form simple walk on the grid.
+Only the current grid point can gain local time in such an interval.
+
+For clarity, let $\xi$ be the exit time of a real Brownian motion $Z$
+started at zero, and $\Lambda$ its local time at zero at exit. Stopping
+$Z_s^2-s$ at $\xi\wedge t$ gives $\E(\xi\wedge t)\le b^2$.
+Hence $\E\xi<\infty$ and the stochastic integral in Tanaka's formula for
+$|Z_\xi|$ has mean zero. Thus $\E\Lambda=\E|Z_\xi|=b$. At the first attainment of local
+time $v>0$ before exit, $Z$ is at zero by continuity and the support
+of local time. The strong Markov property gives
+$\Prob(\Lambda\ge v+h)=\Prob(\Lambda\ge v)\Prob(\Lambda\ge h)$ for $v,h>0$.
+This nonincreasing survival function with finite positive integral $b$
+is $e^{-v/b}$. Reflection preserves $\Lambda$ and swaps the two exits, so the
+side is independent of $\Lambda$. Successive pairs of directions and increments
+are independent by the strong Markov property at the marks.
+
+Consequently $N L_s(i/N)/2$, parametrized by the sum over $i$ of
+these quantities, gives precisely the occupations of the rate-two cycle
+walk. Each increment in that clock is exponential of mean $1/2$.
+Set
+\[
+ \tau_N(a)=\inf\{s:\min_i L_s(i/N)\ge2a\},\qquad
+ U_N^*=\frac1N\sum_i L_{\tau_N(a)}(i/N).
+\]
+At the first attainment of a positive level the path is at the point
+in question. A deterministic level almost surely misses all completed
+sums of the exponential increments. Since $N(2a)/2=aN$, we have the
+joint identity in law from zero
+\begin{equation}\label{eq:coupling}
+           (W_{\tau_N(a)},U_N^*)\ \stackrel{d}{=}\ (F_N/N,U_N).
+\end{equation}
+
+\begin{lemma}\label{le:clock}
+For each fixed $a>0$, almost surely $\tau(a)<\infty$,
+$\tau_N(a)\to\tau(a)$ and $\lim_{b\to a}\tau(b)=\tau(a)$.
+Moreover $W_{\tau(a)}$ has density $f_a$.
+\end{lemma}
+\begin{proof}
+We have $\tau_N(a)\le\tau(a)$. At each rational $s<\tau(a)$ an open
+arc has $L_s<2a$ and every sufficiently fine grid meets it, giving
+$\tau_N(a)>s$. This proves convergence even allowing infinity.
+At finite $\tau(a)$, joint continuity gives uniform convergence
+of $L_{\tau_N(a)}$ to $L_{\tau(a)}$, so the grid means $U_N^*$ tend
+to $\int_{\T}L_{\tau(a)}=\tau(a)$. If $\tau(a)=\infty$, their lower
+limit dominates $\int_{\T}L_k=k$ for every integer $k$, by monotonicity
+and Riemann summation at time $k$. Fatou's lemma, \eqref{eq:coupling}
+and Proposition~\ref{pr:limit} thus give $\E\tau(a)<\infty$.
+Bounded second moments give uniform integrability, so
+$\E\tau(a)=\int_{\T}f_{a,1}(u)\,du$, continuous in $a$ by joint
+continuity on compact parameter intervals. Take sequences increasing and decreasing to $a$ in $(0,2a]$.
+Their times are monotone and bounded by the integrable $\tau(2a)$.
+Both limits therefore have expectation $\E\tau(a)$. They bracket
+$\tau(a)$, so both equal it almost surely. This proves continuity at
+the given deterministic $a$. Finally use continuity of $W$ in
+\eqref{eq:coupling} and Proposition~\ref{pr:limit}.
+\end{proof}
+
+\stephead{A comparison for random quotas}
+Suppose the cycle walk needs $J_i\ge1$ visits to each column $i$,
+counting time zero. The $J_i$ may be dependent and may use the whole
+column walk and additional randomness. Assume for every fixed open arc
+$I$ of positive length and also for $I=\T$ that
+\begin{equation}\label{eq:quota}
+        \frac1N\max_{i/N\in I} J_i \ \longrightarrow\ 2a
+                   \qquad\text{in probability}.
+\end{equation}
+Then the rescaled last column converges in law to $W_{\tau(a)}$.
+
+Couple the column walks using the marks of one $W$. Write $S_i(j)$
+for the total grid local time gained in the first $j$ visits to $i$,
+with $S_i(0)=0$. Conditionally on the directions, the increments over
+these visits are independent exponentials of mean $1/N$. Set
+\[
+ q_i=\tfrac12\big(S_i(J_i-1)+S_i(J_i)\big),\qquad
+ \sigma_N=\inf\{s:L_s(i/N)\ge q_i\ \text{for all }i\}.
+\]
+Each $q_i$ is strictly inside the increment of visit $J_i$. Its first
+attainment is at $i/N$ in that interval. Hence $W_{\sigma_N}$ is exactly
+the rescaled last column. This argument is pathwise, even for quotas
+depending on the future.
+
+For fixed $\eps>0$ and $j\le cN$ with $c=2a+1$, the probability of
+$|S_i(j)-j/N|>\eps$ is at most $2e^{-\gamma N}$ for some $\gamma>0$.
+Indeed a centered unit exponential has log moment generating function
+$-\lambda-\log(1-\lambda)\le2\lambda^2$ for $|\lambda|\le1/2$.
+Use Markov's inequality with both signs of
+$0<\lambda<\min(1/2,\eps/(4c))$ to obtain exponents at most
+$-\lambda\eps N+2cN\lambda^2$. A union bound over $O_a(N^2)$ prefixes
+and the global bound in \eqref{eq:quota} give
+$\max_i|q_i-J_i/N|\to0$ in probability, since the midpoint costs only
+$1/(2N)$ in the means. Thus $\max_{i/N\in I}q_i\to2a$ in probability.
+
+From any subsequence extract one on which these maxima converge almost
+surely for the circle and all arcs with rational endpoints. Indeed at
+stage $k$ choose an index with probability below $2^{-k}$ of error
+above $1/k$ for any of the first $k$ sets in an enumeration, and use
+Borel--Cantelli. For every rational $s<\tau(a)$ some such arc has
+$\sup L_s<2a$ on its closure, so eventually $\sigma_N>s$.
+Conversely for $b>a$ the global maximum is eventually below $2b$, giving
+$\sigma_N\le\tau(b)$. Take a sequence $b\downarrow a$ and apply
+Lemma~\ref{le:clock}. Thus $\sigma_N\to\tau(a)$ almost surely along
+the extracted subsequence, hence in probability on the original sequence.
+Continuity of $W$ proves the comparison.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Give each column an independent list of uniform labels and use them in
+order on visits, including the randomized initial label. Let $J_i$ be the
+number of draws to collect all $m$ labels in list $i$. For $r$ draws let
+$D$ count the missing labels and put $\lambda=\E D=m(1-1/m)^r$.
+Two given labels are both missing with probability
+$(1-2/m)^r\le(1-1/m)^{2r}$ for $m\ge2$, so
+$\E D^2\le\lambda+\lambda^2$. Cauchy--Schwarz applied to
+$D\ind_{\{D>0\}}$ and Markov's inequality yield
+\[
+       \frac{\lambda}{1+\lambda}\le\Prob(J_i>r)\le\lambda .
+\]
+For $0<\eta<a$ take $r_\pm=\lfloor(2a\pm\eta)N\rfloor$. Since
+$\log m\sim\log N$ and $r_\pm/m^2=o(1)$,
+\[
+ \log\lambda=\log m-r_\pm/m+O(r_\pm/m^2)
+             =(-1\mp\eta/a+o(1))\log N.
+\]
+At $r_+$ the union bound over all $N$ columns tends to zero. At $r_-$
+each fixed arc contains at least $c_I N$ independent lists, so the
+chance all are complete is at most
+$\exp(-N^{\eta/a+o(1)})$. This proves \eqref{eq:quota}, and the comparison
+and Lemma~\ref{le:clock} give the claimed limit.
+
+By Lemma~\ref{le:bias} and continuity there is an arc $I$ with
+$\int_I f_a\ne|I|$ and null boundary. Its columns have uniform mass
+$|I|+O(1/N)$, so weak convergence gives
+\begin{equation}\label{eq:TV}
+ \liminf_N\tv(\law_{(0,1)}(V),\pi_{G_{N,m}})
+             \ \ge\ \left|\int_I f_a(u)\,du-|I|\right|>0 .
+ \qedhere
+\end{equation}
+\end{proof}
+
+\section{A specific arc}\label{sec:gap}
+
+\begin{proposition}\label{pr:gap}
+At $a=1/4$ the limiting probability of finishing within cyclic column
+distance $N/10$ of the start is less than $7/40$. The limit inferior
+of the total variation distance is greater than $1/40$.
+\end{proposition}
+
+\begin{proof}
+We first bound $D_a$. In \eqref{eq:split}, convexity gives
+$F_A(v)\le4(1-e^{-v/4})P_A(0)$. This bound is concave in $v$, so
+averaging at $z,A-z$ gives
+\[
+ \frac{D_a(u)}{2\sqrt\pi}
+ \le\frac{16\sinh(A/16)}{2\sqrt\pi}P_A(0)
+ =\sqrt A\,\frac{\sinh(A/16)}{A/16}
+             \sum_{j\in\Z}e^{-4\pi^2j^2/A}
+ \le 1.011\sqrt A .
+\]
+Indeed $8e^{A/16}(1-e^{-A/8})=16\sinh(A/16)$.
+For the equality, periodize $e^{-Ax^2/4}$. Its Fourier coefficient at $j$ is
+$\int_{\mathbb R}e^{-Ax^2/4-2\pi ijx}\,dx
+=2\sqrt{\pi/A}\,e^{-4\pi^2j^2/A}$ by the Gaussian integral.
+The absolutely convergent Fourier series evaluated at zero gives $P_A(0)$.
+For the last bound $A\le4$, so the hyperbolic ratio is at most
+$\sum_{k\ge0}16^{-k}/(2k+1)!<1.0105$. Sum through $k=3$ and bound the
+tail from $k=4$ by a geometric series of ratio $1/1000$.
+Also $e^{-\pi^2}<10^{-4}$ by $\pi>3.14$ and the exponential series
+through degree $16$. Since $j^2\ge |j|$, the Gaussian sum is at most
+$1+2/9999$, and $1.0105(1+2/9999)<1.011$.
+
+To estimate $\E A$, take $T$ uniform on $[0,1]$, independent of $B$.
+Conditionally on $B$, rotating the integration variable shows that
+$H(T)$ has the law of $B(T)-\min B$. The bridge
+$B((T+s)\bmod1)-B(T)$ has the law of $B(s)$, since for each fixed
+shift its increments on any partition are independent Gaussian increments
+conditioned to sum to zero, with variances proportional to the lengths
+before conditioning. Thus $H(T)$ has the law of $-\min B$.
+By reflection $2H(T)$ has density $2x e^{-x^2}$ on $x>0$. Consequently
+\[
+ \E A=8\int_0^\infty \frac{x e^{-x^2}}{(1+x)^2}\,dx
+       =8\left(\sqrt\pi-1-\int_0^\infty\frac{e^{-x^2}}{1+x}\,dx\right).
+\]
+For the second equality put $J=\int_0^\infty e^{-x^2}/(1+x)\,dx$.
+Integrating the derivative of $e^{-x^2}/(1+x)$ gives
+$\int_0^\infty e^{-x^2}/(1+x)^2\,dx=1-\sqrt\pi+2J$.
+Subtract this from $J$. To bound $J$ from below set
+$p(x)=1-7x/10+x^2/5$. For $x\ge0$,
+\[
+ \frac1{1+x}\ge2p(x)-(1+x)p(x)^2
+ =1-x+\frac{91x^2-61x^3+24x^4-4x^5}{100},
+\]
+since the difference is $(1-(1+x)p(x))^2/(1+x)$. Write
+$M_k=\int_0^\infty x^k e^{-x^2}\,dx$. Substitution using
+$M_0=\sqrt\pi/2$, $M_1=1/2$ and $M_k=(k-1)M_{k-2}/2$ by parts gives
+\[
+ \E A\le \frac{73}{50}\sqrt\pi-\frac{31}{25}
+ <1.35,
+ \qquad \sqrt\pi<\sqrt{22/7}<1.773 .
+\]
+
+By Vervaat's theorem \cite{V}, $\sqrt2H$ is a normalized Brownian excursion,
+equivalently a three-dimensional Bessel bridge from zero to zero
+\cite[Corollary 11 and preceding paragraph]{BCP}. This is the norm of
+three independent standard bridges, by conditioning three-dimensional
+Brownian motion to return to the origin. Hence $H(u)$ has the law of
+$\sqrt{u(1-u)/2}$ times the norm of a standard Gaussian vector in
+$\mathbb R^3$. The latter has density $\sqrt{2/\pi}\,x^2e^{-x^2/2}$
+on $x>0$ by spherical integration, with first two moments
+$2\sqrt{2/\pi}$ and $3$. For $I=[-1/10,1/10]$ modulo one,
+\begin{align*}
+ \frac1{|I|}\int_I \E w(u)^2\,du
+ &=10\int_0^{1/10}\left(\frac14+2\sqrt{u(1-u)/\pi}
+                                  +\frac32 u(1-u)\right)du\\
+ &\le\frac8{25}+\frac{2}{\sqrt{10\pi}}
+                   \left(\frac23-\frac1{50}\right)<0.551 ,
+\end{align*}
+using $\sqrt{1-u}\le1-u/2$ and $\pi>3.14$. Apply Cauchy--Schwarz to
+$w(u)\sqrt A$ under the product of bridge law and uniform measure on $I$.
+By \eqref{eq:f} this yields
+\[
+ \int_I f_a(u)\,du\le \frac{1.011}{5}\sqrt{1.35\cdot0.551}
+        <\frac7{40}.
+\]
+The result follows from \eqref{eq:TV} since $|I|=1/5$.
+\end{proof}
+
+\stephead{Size of the bias}
+The first inequality in \eqref{eq:TV} holds for any finite union of arcs,
+since the boundary is finite. Exhaust the open set $\{f_a>1\}$ by
+increasing finite unions of arcs with rational endpoints. By monotone
+convergence the limit inferior is at least
+$b_a=\int_{\{f_a>1\}}(f_a-1)=\tfrac12\int_{\T}|f_a-1|$, since $\int_{\T} f_a=1$.
+At $a=1/4$, averaging \eqref{eq:split} with the weight in \eqref{eq:f}
+over $4\,000$ sampled bridges gives a Monte Carlo estimate $b_{1/4}\approx0.061$.
+The rigorous bound in Proposition~\ref{pr:gap} is $1/40$.
+
+\newpage
+\section{Small cycles}\label{sec:small}
+
+The table gives exact column probabilities for two labels and, separately,
+the common-quota values from \eqref{eq:poisson} rounded to twelve places.
+Entries run from $x=0$ to $\lfloor N/2\rfloor$ and extend by reflection.
+On $G_{N,2}$ the start has probability zero of being last. Its column
+mate gets the entire mass at zero. In every other column the two vertices
+split the mass equally by symmetry.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$N$ & $\Prob_{(0,1)}(Y_N=x)$ on $G_{N,2}$ & $Np_N(x)$ at $a=1/2$\\
+\midrule
+3 & $(23,41)/105$ & $(0.742238186499,\ 1.128880906750)$\\
+4 & $(41,75,82)/273$ & $(0.716603528273,\ 1.065413898464,\ 1.152568674799)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\stephead{Graph}
+By symmetry compute the probability of finishing in column zero from $x$,
+with initial label uniform. For a set of selected vertices with $s_i$
+in column $i$ and $s_0>0$, let $h_i$ be the probability from column $i$
+that the first selected vertex hit lies in column zero. Conditioning on
+the current label gives the uniquely solvable equations
+\[
+  2m h_i=2s_i\ind_{\{i=0\}}+(m-s_i)(h_{i-1}+h_{i+1}).
+\]
+Indeed, the homogeneous equations propagate a nonzero absolute maximum
+to every neighbor until a column with $s_i>0$ forces a strict decrease.
+Sum $h_x$ over $0\le s_i\le m$ with $s_0>0$, weighted by
+$(-1)^{\sum_i s_i-1}\prod_i\binom m{s_i}$. For each vertex in column
+zero the sets for which it is hit first consist of that vertex together
+with a subset of the vertices discovered later. Their signed sum vanishes
+unless there are no later vertices, when it is one. For example, for
+$G_{5,2}$ the same calculation gives
+\[
+ \big(\Prob_{(0,1)}(Y_5=x)\big)_{x=0}^2=
+ \frac{(28430093808912,\ 52517578748317,\ 60297046206317)}{254059343718180}.
+\]
+
+\stephead{Common quota}
+At a site the number of complete rate-two holds before occupation $N/2$
+is Poisson with mean $N$. Preassigning the holds independently at each
+site gives independent counts. One further visit is needed at each
+site to cross the quota. For a nonzero integer vector $r\ge0$ of remaining
+visit requirements let $g_i(r)$ be the chance that zero finishes last
+starting at $i$, counting the present visit. This is zero if $r_0=0$
+and one if only $r_0$ is positive. Otherwise
+$g_i(r)=(g_{i-1}(r-e_i)+g_{i+1}(r-e_i))/2$ at $r_i>0$, where $e_i$
+is a unit vector. At inactive sites it is the average of its two
+neighbors for unchanged $r$, hence linear between active sites. Induction
+on the total gives every $g_i$ as a rational number. With $\mathbf1$
+the all-ones vector and $|k|=\sum_i k_i$,
+\begin{equation}\label{eq:poisson}
+ Np_N(x)=N e^{-N^2}\sum_{k\in\Z_{\ge0}^N}
+       \frac{N^{|k|}}{\prod_i k_i!}\,g_x(\mathbf1+k).
+\end{equation}
+For $N=3,4$ retain $|k|\le56$ and write $S$ for the sum of retained weights without
+$g_x$. The omitted weights total at most
+$R=(N^2)^{57}/(57!(1-N^2/58))$ by the multinomial theorem and a
+geometric bound. Indeed the weight at total $h$ is $(N^2)^h/h!$,
+and after $h=57$ the successive ratios are at most $N^2/58$.
+Let $T$ be the retained sum with $g_x$. Since $0\le g_x\le1$, the
+answer is $N(T+v)/(S+u)$ for $0\le v\le u\le R$. It lies between
+$NT/(S+R)$ and $N(T+R)/(S+R)$, using $T\le S$.
+These bounds differ by less than $10^{-14}$ and round alike.
+
+\stephead{Coefficients}
+We can also compare the series before integration in Lemma~\ref{le:count}.
+Remove $e^{-2\sum_i z_i}$ from the density in \eqref{eq:counts}. A trail ending at zero and
+visiting all sites contributes $\prod_i(z_i^{p_i}/p_i!)$ with
+$p_0=d_0$ and $p_i=d_i-1$ elsewhere. Thus degree at most $12$ requires
+at most $N+11$ jumps. For $3\le N\le9$ and all starts this gives
+$1\,409\,722$ trails and $88\,204$ nonzero coefficients counted separately
+by $N$ and start. Expanding the Bessel products with their telescoping
+factor gives the same coefficients. Only $|j|\le14$ can contribute
+since each order has absolute value at least $|j|-2$.
+Indeed with $l_i=j+b_i(x,k)$ the term indexed by $(d_i')$ in the
+Bessel products has degree $\sum_i(2d_i'+|l_i|)$, and the telescoping
+factor has degree zero. More precisely the exponent of $z_i$ is
+\[
+ d'_{i-1}+d'_i+
+ \tfrac12\left(|l_{i-1}|+|l_i|+\ind_{\{i=x\}}+\ind_{\{i=0\}}
+             -\ind_{\{i=k\}}-\ind_{\{i=(k+1)\bmod N\}}\right).
+\]
+Its term has coefficient $\prod_i\big(d'_i!(d'_i+|l_i|)!\big)^{-1}$
+before summing over the indices producing the same monomial.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$N$ & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+\midrule
+Trails & 32\,738 & 63\,782 & 111\,738 & 172\,906 & 246\,430 & 335\,968 & 446\,160\\
+Coefficients & 476 & 483 & 4\,018 & 4\,312 & 16\,128 & 19\,590 & 43\,197\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\appendix
+\section{Arc-transitive examples of fixed degree}\label{sec:fixed}
+
+Let $\ell\ge3$ tend to infinity through odd integers and put $m=\ell^3$.
+On $\Z/N\Z\times(\Z/\ell\Z)^3$ join $(i,z)$ to $(i+1,z+v)$ by undirected
+edges as below, with $e_0,e_1,e_2$ the unit vectors.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Degree $d$ & Increments $v$ & Choice of $N$\\
+\midrule
+$8$ & $0,e_0,e_1,e_2$ & odd multiple of $\ell$\\
+$4$ & $0,e_{i\bmod 3}$ & odd multiple of $3\ell$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $\theta_d$ be the probability that simple walk from zero with the
+same rule on $\Z\times\Z^3$ never returns after time zero.
+Shmalo \cite[Theorem 1.2(iii)]{Sh} describes each connected arc-transitive
+graph as a blow-up of a twin-free graph. Distinct open neighborhoods
+force every fiber to be a singleton, so the bias here persists without twins.
+
+\begin{theorem}\label{th:fixed}
+For $d\in\{4,8\}$ one has $\theta_d>0$. The finite graphs are connected,
+nonbipartite, arc-transitive Cayley graphs with distinct open
+neighborhoods. For $d=8$ the group is abelian. Choose
+$N\sim m\log m/(a\theta_d)$ for fixed $a>0$. From the origin the column of the
+last new vertex, divided by $N$, converges to $W_{\tau(a)}$. The total
+variation conclusions of Theorem~\ref{th:main} and, at $a=1/4$,
+Proposition~\ref{pr:gap} hold.
+\end{theorem}
+
+\begin{proof}
+\emph{Symmetries.}
+At degree eight the four generators $(1,v)$ form a basis of $\Z^4$
+since their differences give the unit label translations. Hence they
+generate the finite quotient. A relation holds there exactly when the
+coefficient sum vanishes modulo $N$ and the three coefficients for
+$v\ne0$ vanish modulo $\ell$. As $\ell\mid N$, the fourth then also
+vanishes modulo $\ell$. Thus permutations preserve the relations and
+induce automorphisms. Together with inversion they act transitively on
+the neighbors of zero.
+
+At degree four let $S e_j=e_{j+1}$ and $P e_j=e_{-1-j}$, indices modulo
+three. Since $3\mid N$, the semidirect product law
+$(i,z)(k,y)=(i+k,z+S^i y)$ is well defined. Right multiplication by
+$(1,0),(1,e_0)$ gives the forward edges. Their quotient gives a unit
+translation and conjugation by $(1,0)$ cycles the coordinates, proving
+generation. The map $(i,z)\mapsto(-i,-Pz)$ reverses column direction,
+since the edge from $i$ to $i+1$ becomes the reverse of the edge from
+$-1-i$ to $-i$. Set $D_0=0$, $D_{i+1}=D_i+e_{i\bmod3}$. Then
+$D_N=0$ modulo $\ell$ since $3\ell\mid N$. The map
+$(i,z)\mapsto(i,D_i-z)$ interchanges the two forward increments.
+Both maps fix zero and together act transitively on its neighbors.
+
+In both cases left translations give vertex transitivity and hence,
+with the stabilizer just described, arc transitivity. Constant labels
+give an odd cycle. If two open neighborhoods agreed, a nonidentity
+left translation would preserve the generating set including inverses.
+Its orbits have length equal to its order, an odd number greater
+than one since $Nm$ is odd. This cannot divide four or eight.
+
+\stephead{Conditional label transitions}
+The column signs are independent fair coins. Write $Z_t$ for the label
+and $\mathsf P$ for probability given all signs. Randomize $Z_0$ uniformly
+by translation, preserving the last column. Label increments are independent,
+uniform on the listed choices on forward steps and their negatives on
+reverse steps along the same edge. Thus $Z_t$ is always uniform and
+the backward kernels are the transposes, obtained by reversing increments.
+
+Set $R=\lceil\ell^2(\log m)^2\rceil$ and $L=\lceil(\log m)^6\rceil$.
+For $s\ge1$ steps write $p$ for the conditional probability of any given
+terminal label from a specified initial label. We will use
+\begin{equation}\label{eq:heat}
+ p\le C(s^{-3/2}+m^{-1}),\qquad
+ |p-m^{-1}|\le m^{-10}\quad(s\ge R).
+\end{equation}
+For degree eight these bounds hold for all signs. Indeed a frequency
+$\xi$ represented in $[-\ell/2,\ell/2]^3$ has one-step multiplier of
+modulus
+\[
+ \frac14\left|1+\sum_{j=0}^2 e^{2\pi i\xi_j/\ell}\right|
+      \le e^{-c|\xi|^2/\ell^2}.
+\]
+On squaring, the deficit from one contains the three terms
+$(1-\cos(2\pi\xi_j/\ell))/8$ and other nonnegative terms, proving the bound.
+For degree four call an interval good if each coordinate is active at
+least $s/100$ times. Here the active coordinate on the edge from $i$
+to $i+1$ in either direction is $i\bmod3$. On a good interval the
+modulus of the product is at most
+$\prod_j|\cos(\pi\xi_j/\ell)|^{s/100}
+ \le e^{-cs|\xi|^2/\ell^2}$,
+since each active step has multiplier $(1+e^{\pm2\pi i\xi_j/\ell})/2$.
+
+In both cases Fourier inversion bounds
+$|p-m^{-1}|$ by $m^{-1}\sum_{\xi\ne0}e^{-cs|\xi|^2/\ell^2}$.
+Including zero and comparing each one-dimensional sum to a Gaussian
+integral gives $Cm^{-1}(1+\ell/\sqrt s)^3$, proving the first bound.
+Excluding zero gives at most $e^{-cs/\ell^2}$ after division by $m$,
+proving the second for large $\ell$. The bounds apply backwards as well.
+
+At degree four every run of three positive steps uses all three coordinates.
+Among $\lfloor s/3\rfloor$ disjoint triples the number of all-positive
+ones is binomial with mean $\lfloor s/3\rfloor/8$. A bad interval must
+have fewer than $s/100$ of them. The binomial lower tail is at most
+$Ce^{-c's}$, uniformly in the starting column.
+At degree eight regard every interval as good.
+In particular the unconditional probability of return to the starting
+vertex at step $s$ is at most $C(s^{-3/2}+m^{-1}+e^{-c's})$.
+At each fixed $s$ the finite and infinite return probabilities agree
+for sufficiently large moduli, since a displacement is at most $s$
+in every coordinate. The limiting bound is summable. Thus the expected
+number of visits to the origin is finite, so $\theta_d>0$ by the strong
+Markov property. The required rounding of $N$ is possible since
+$6\ell=o(m\log m)$. With $\kappa_\ell$ denoting the unconditional
+probability of no return through step $R$ on the finite graph, we have
+$\kappa_\ell\to\theta_d$. Indeed the probability of a return from
+step $K$ through $R$ is $O(K^{-1/2}+R/m)$. First let $\ell\to\infty$
+at fixed $K$, using $R/m\to0$, and then let $K\to\infty$.
+
+\stephead{The time interval needed}
+Fix $0<\eta<a$ and $r_\pm=\lfloor(2a\pm\eta)N\rfloor$. With probability
+tending to one, every column receives $r_+$ visits by time $N^5$.
+Indeed, the mean time to a chosen column from distance $j$ around the
+cycle is $j(N-j)$, which vanishes at $0,N$ and equals one plus the
+average at the two neighbors. The mean return time is therefore
+$1+(N-1)=N$. Summing the expected times of the $r_+$-th visits over
+the $N$ columns gives $O(N^3)$, so Markov's inequality suffices.
+Also all intervals up to time $N^5$ of length at least $L$ are good
+with probability tending to one, by a union bound of order
+$N^{10}e^{-c'L}$. Restrict for now to signs with these two properties.
+
+\stephead{Avoiding prescribed labels}
+At times $0\le t\le N^5$ let $A_t$ require $Z_t$ to belong to a prescribed
+set of at most two labels, possibly empty. The sets may depend on the signs.
+Let $D$ count times with nonempty sets and put
+$B_t=\bigcap_{s=0}^t A_s^c$, with $B_t$ certain for $t<0$. Define
+\[
+ \alpha_t=\mathsf P(A_t\mid B_{t-1}),\qquad
+ \beta_t=\mathsf P\left(A_t\cap
+       \bigcap_{s=\max(0,t-R)}^{t-1} A_s^c\right).
+\]
+Uniformly over such schedules we claim
+\begin{equation}\label{eq:avoid}
+ \log\mathsf P(B_{N^5})=-\sum_t\beta_t+O(DR/m^2).
+\end{equation}
+
+Inductively suppose $\alpha_s\le4/m$ for $s<t$.
+Given $B_{t-2R-1}$ the probability of $B_{t-1}$ is the product of at
+most $2R$ factors $1-\alpha_s$, hence is $1-O(R/m)$.
+Under this same conditioning all probabilities for the window
+$[\max(0,t-R),t]$ differ from their unconditioned values under
+$\mathsf P$ by a factor $1+O(m^{-9})$. Indeed the conditioning is either
+void or separated from the window by at least $R$ steps. In the latter
+case \eqref{eq:heat} gives the relative error for each initial label
+of the window, and the subsequent kernels are unchanged. Consequently
+$\alpha_t\le(2/m)(1+O(m^{-9}))/(1-O(R/m))\le4/m$ for large $\ell$,
+including the base case.
+
+To estimate the numerator
+$\mathsf P(A_t\cap B_{t-1}\mid B_{t-2R-1})$, first impose avoidance
+only in the last $R$ steps. This gives $\beta_t(1+O(m^{-9}))$.
+In the intervening interval $[\max(0,t-2R),t-R-1]$ a first hit has
+conditional probability $O(R/m)$ by the same product estimate.
+From its time and label the probability of $A_t$ is at most $3/m$ by
+\eqref{eq:heat} since the gap exceeds $R$. Imposing avoidance there
+therefore costs $O(R/m^2)$. Division by $1-O(R/m)$ preserves this
+absolute error because $\beta_t\le2/m$. Summing
+$\log(1-\alpha_t)=-\alpha_t+O(\alpha_t^2)$ over active times proves
+\eqref{eq:avoid}.
+
+\stephead{One vertex}
+Fix $r=r_+$ or $r_-$ and test for label $b$ at the first $r$ visits to
+column $i$. Write $t_{i,j}$ for the $j$th visit time. At $t=t_{i,j}$,
+$\beta_t=q_{i,j}/m$, where $q_{i,j}$ is the probability, going backwards
+from label $b$ at $t$, of no visit to $(i,b)$ in the preceding $\min(R,t)$ steps. Translation makes
+$q_{i,j}$ independent of $b$.
+
+We now use the original random signs, before any restriction to good
+intervals. With probability tending to one, simultaneously for all $i$
+and both values of $r$,
+\begin{equation}\label{eq:excursions}
+ \left|\sum_{j=1}^r q_{i,j}-r\kappa_\ell\right|=o(m).
+\end{equation}
+After the first visit to $i$ the column excursions are independent
+and identically distributed. Each is reversible since a first-return
+path of length $s$ has probability $2^{-s}$ in either direction.
+
+For $j>R$, $q_{i,j}$ uses only the preceding $R$ excursions, which
+span at least $R$ steps. Reversing their paths and their order gives
+$R$ fresh excursions in law, so the first $R$ steps backwards have the
+law of a fresh column walk. The backward label kernel uses the reversed
+sign on the same edge, hence the same active coordinate at degree four.
+Averaging gives $\E q_{i,j}=\kappa_\ell$ by vertex transitivity.
+
+For $j>R$ within one residue class modulo $R$ the blocks of excursions
+are disjoint. Hoeffding's inequality for the independent $[0,1]$ variables
+bounds the probability of a class average differing from $\kappa_\ell$
+by more than $(\log m)^{-2}$ by $2\exp(-2h/\log^4 m)$ for a class
+of size $h$. Since $r\asymp N$ and $R=o(N)$, every class has
+$h\ge cN/R$.
+As $N/R\asymp\ell/\log m$, a union bound over $2NR$ classes tends to
+zero. The total error per column is at most
+$R+r/(\log m)^2=o(m)$, proving \eqref{eq:excursions}.
+
+Intersect this event with the earlier two events on the signs. For these
+signs let $E_v$ mean that vertex $v$ is absent on the first $r$ visits
+to its column. Since $NR/m^2=O((\log m)^3/\ell)=o(1)$,
+\eqref{eq:avoid} and \eqref{eq:excursions} give uniformly in $v$
+\begin{equation}\label{eq:single}
+       \mathsf P(E_v)=\exp(-r\kappa_\ell/m+o(1)).
+\end{equation}
+
+\stephead{Two vertices}
+Take $v,w$ separated by at least $L$ in the maximum of the four cyclic
+coordinate distances. Combine their schedules. At a common active time
+the two hit events are disjoint. For each single hit, its contribution
+to $\sum_t\beta_t$ can decrease only if the other vertex was hit in the
+preceding $R$ steps. This is impossible at gaps below $L$, since a step
+changes any coordinate by at most one. Using \eqref{eq:heat} backwards
+given that hit, the loss from the sum of the two separate expressions is
+at most
+\[
+ \frac{2r}{m}\sum_{s=L}^{R} C(s^{-3/2}+m^{-1})
+ \le \frac{Cr}{m}(L^{-1/2}+R/m)=o(1).
+\]
+Here $r/m=O(\log m)$, and the union schedule has at most $2r$ active
+times. Subtraction in \eqref{eq:avoid} and exponentiation give
+$\mathsf P(E_v\cap E_w)=(1+o(1))\mathsf P(E_v)\mathsf P(E_w)$
+uniformly for separated pairs.
+
+\stephead{Extreme quotas}
+Let $J_i$ count the visits needed to see every label in column $i$.
+Since $a\theta_d N\sim m\log m$, we have $\log N\sim\log m$ and
+\[
+ \frac{\kappa_\ell N}{m\log N}
+ =\frac{\kappa_\ell}{\theta_d}
+  \frac{\theta_d N}{m\log m}\frac{\log m}{\log N}
+ \longrightarrow \frac1a.
+\]
+Thus $r_\pm\kappa_\ell/m=(2\pm\eta/a+o(1))\log N$, so
+\eqref{eq:single} gives $\mathsf P(E_v)=N^{-2\mp\eta/a+o(1)}$.
+There are $Nm=N^{2+o(1)}$ vertices, so at $r_+$ a union bound gives
+$\max_i J_i\le r_+$ with probability tending to one.
+At $r_-$, choose vertices greedily in any fixed positive-length arc of
+columns, removing after each choice the sites at distance less than $L$.
+Each removal costs at most $(2L+1)^4$ vertices. This gives at least
+$c_I Nm/(2L+1)^4=N^{2+o(1)}$ separated vertices. The number of events
+$E_v$ occurring among them has conditional mean
+$\mu=N^{\eta/a+o(1)}$ and conditional variance at most
+$\mu+o(\mu^2)$ by the pair bound. Chebyshev's inequality shows that some
+column there has $J_i>r_-$ with probability tending to one.
+All estimates hold uniformly on the indicated event of signs, whose
+probability tends to one, so the conclusions hold unconditionally.
+This proves \eqref{eq:quota}. The comparison in Section~\ref{sec:clock}
+and the same uniform column masses as in \eqref{eq:TV} give the theorem.
+\end{proof}
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{AF}
+D. Aldous and J. A. Fill.
+\emph{Reversible Markov Chains and Random Walks on Graphs}.
+Unfinished monograph, 2002, recompiled 2014.
+\booklink{246}{Open Problem 7.10, p.~246}.
+\bibitem{BHT}
+N. Berestycki, J. Hermon and L. Teyssier.
+\href{https://arxiv.org/abs/2202.02255v4}{On the universality of fluctuations for the cover time}.
+arXiv:2202.02255v4, 2026.
+\bibitem{BCP}
+J. Bertoin, L. Chaumont and J. Pitman.
+Path transformations of first passage bridges.
+\emph{Electron. Commun. Probab.} \textbf{8} (2003), 155--166.
+\href{https://doi.org/10.1214/ECP.v8-1096}{doi:10.1214/ECP.v8-1096}.
+\bibitem{BHR}
+C. Buchanan, P. Horn and P. Rombach.
+\href{https://doi.org/10.47443/dml.2022.158}{On the last new vertex visited by a random walk in a directed graph}.
+\emph{Discrete Math. Lett.} \textbf{11} (2023), 96--98.
+\bibitem{HKST}
+R. Huang, D. Kious, V. Sidoravicius and P. Tarr\`es.
+\href{https://doi.org/10.1214/18-ECP194}{Explicit formula for the density of local times of Markov jump processes}.
+\emph{Electron. Commun. Probab.} \textbf{23} (2018), no.~90.
+\href{https://arxiv.org/abs/1803.06930v2}{arXiv:1803.06930v2}.
+\bibitem{LS}
+O. Louidor and S. Saglietti.
+\href{https://arxiv.org/abs/2602.21277}{A limit in law for the cover time and last visited vertex of wired planar domains}.
+arXiv:2602.21277, 2026.
+\bibitem{LW}
+L. Lov\'asz and P. Winkler.
+\href{https://doi.org/10.1002/jgt.3190170505}{A note on the last new vertex visited by a random walk}.
+\emph{J. Graph Theory} \textbf{17} (1993), 593--596.
+\bibitem{MS}
+J. Miller and P. Sousi.
+\href{https://doi.org/10.1007/s00440-016-0697-1}{Uniformity of the late points of random walk on $\Z_n^d$ for $d\ge3$}.
+\emph{Probab. Theory Related Fields} \textbf{167} (2017), 1001--1056.
+\bibitem{O}
+R. I. Oliveira.
+\href{https://doi.org/10.1214/12-AOP813}{Mean field conditions for coalescing random walks}.
+\emph{Ann. Probab.} \textbf{41} (2013), 3420--3461.
+\bibitem{Sh}
+Y. Shmalo.
+\emph{Arc-transitive graphs that mimic the cycle}.
+\href{https://zenodo.org/records/23329729}{Zenodo 23329729}, 2026.
+\bibitem{V}
+W. Vervaat.
+\href{https://doi.org/10.1214/aop/1176995155}{A relation between Brownian bridge and Brownian excursion}.
+\emph{Ann. Probab.} \textbf{7} (1979), 143--149.
+\end{thebibliography}
+
+\end{document}
+
