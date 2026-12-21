@@ -1,0 +1,1038 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.05in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Lattice points, diameter and the two radius conjectures of Wills},
+ pdfauthor={Wren Aquila},pdfsubject={Geometry of numbers},
+ pdfkeywords={Lattice points, diameter, circumradius, inradius, parallel volume, mean width}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\W}{\mathcal W}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\rad}{\rho}
+\newcommand{\cP}{\mathsf P}
+\newcommand{\cM}{\mathsf M}
+\newcommand{\cI}{\mathsf I}
+\newcommand{\cD}{\mathsf D}
+\newcommand{\cR}{\mathsf R}
+\newcommand{\Prob}{\mathbb P}
+\title[Lattice points and the radius conjectures of Wills]
+ {Lattice points, diameter and the two radius conjectures of Wills}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 11H06. Secondary 52A40, 52C07, 60E15}
+\keywords{Lattice points, diameter, circumradius, inradius, parallel volume, mean width}
+\begin{document}
+\begin{abstract}
+Wills proposed two lattice point bounds in 1973, one in terms of
+circumradius and one in terms of volume and inradius. We prove the
+first and disprove the second. A finite set of integer vectors of
+diameter $D$ in dimension $d$ has at most
+$(1+\kappa_d^{1/d}D/2)^d$ elements, where $\kappa_d$ is unit ball
+volume. The bound by the volume of the outer parallel body at distance
+$\kappa_d^{-1/d}$ holds through dimension $10^9$. V\'azquez Velasco
+has shown its failure in all sufficiently large dimensions.
+We give simultaneous counterexamples to the parallel body, mean width
+and inradius bounds for every $d\ge4\cdot10^{14}$ and determine the
+sharp exponential rates of the three worst ratios.
+\end{abstract}
+\maketitle
+
+\section{The two conjectures}
+A Euclidean ball of volume one in $\R^d$ has radius
+$\rho=\rho_d=\kappa_d^{-1/d}$, where $\kappa_d$ is the volume of the
+unit ball $B$. Let $K\subset\R^d$ be a nonempty bounded convex set.
+Write $G(K)=\#(K\cap\Z^d)$, counting all points of the set, and write
+$V$ for volume, $R$ for circumradius and $r$ for inradius.
+As in Wills \cite[p.~57]{W73}, geometric quantities are taken on the
+closure. Since passage to the closure can only increase $G$, we
+may take $K$ compact throughout.
+
+In the issue of 10 May 1973, Wills \cite[p.~59, Satz~2, (2)--(3)]{W73}
+proved
+\[
+ G(K)\le\kappa_d(R+\sqrt d/2)^d,\qquad
+ G(K)\le V(K)(1+\sqrt d/(2r))^d\quad(r>0).
+\]
+Wills gave the shift $\rho$ in dimensions one and two. In the remark
+after Satz~2, with $\alpha_n=\kappa_n$, Wills wrote
+\begin{quote}
+\textquotedblleft Die rechten Seiten von (2) und (3) lassen sich
+vermutlich auch f\"ur $n>2$ noch zu $\alpha_n(R+c)^n$ bzw.\
+$V(1+c/r)^n$ mit $c=\alpha_n^{-1/n}$ verbessern.\textquotedblright
+\end{quote}
+Thus the remark proposes the same replacement of $\sqrt d/2$ by $\rho$ in
+both bounds. The inverse power is explicit in the remark. The positive
+exponent printed for the first necessary condition in the preceding
+\emph{Zusatz} is a slip. A lattice singleton forces $c\ge\alpha_n^{-1/n}$.
+Already for $n=1$ the shift $1/2$ works, whereas the printed
+condition would require $c\ge2$.
+
+We prove the circumradius conjecture, even with $R$ replaced by half
+the diameter $D$. We refute the inradius conjecture. Put
+\begin{align*}
+ \cD(K)&=(1+D/(2\rho))^d, &
+ \cR(K)&=\kappa_d(R+\rho)^d,\\
+ \cP(K)&=\vol_d(K+\rho B),&
+ \cI(K)&=V(K)(1+\rho/r)^d\quad(r>0),\\
+ \cM(K)&=(1+\bar w/(2\rho))^d ,
+\end{align*}
+where $\bar w$ is mean width, twice the spherical average of the
+support function $h_K(u)=\sup_{x\in K}x\cdot u$.
+Urysohn's inequality applied to $K+\rho B$, the inequalities
+$\bar w\le D\le2R$ and the inclusion
+$K+\rho B\subset(1+\rho/r)K$ for a closed set with inball at zero give
+\[
+       \cP\le\cM\le\cD\le\cR,\qquad \cP\le\cI.
+\]
+
+\begin{theorem}[Diameter]\label{th:diam}
+In every dimension $d\ge1$,
+\[
+ G(K)\le (1+\kappa_d^{1/d}D/2)^d\le\kappa_d(R+\rho)^d .
+\]
+The first inequality is strict if $d\ge2$ and $D>0$.
+For each fixed $d$ neither the constant $1$ nor the coefficient
+$\kappa_d^{1/d}/2$ in the first bound can be decreased.
+\end{theorem}
+Indeed a lattice singleton forces the constant. For a ball of radius
+$t>\sqrt d/2$, unit cubes about the lattice points of the ball cover
+the concentric ball of radius $t-\sqrt d/2$. Thus the coefficient is
+necessary as $t\to\infty$, also for the corresponding circumradius
+form. Taking convex hulls gives the bound for arbitrary nonempty finite
+sets of integer vectors since their diameter is preserved.
+
+In particular, the circumradius bound is uniform in the centre of a
+ball. For $d\ge2$ and $R>0$ it gives
+\[
+ \max_{y\in\R^d} G(y+RB)<\vol_d((R+\rho)B).
+\]
+The maximum exists since the counts are bounded integers.
+For the ball counting problem see Mazo and Odlyzko \cite{MO} (1990),
+Dai, Gujjar and Stephens-Davidowitz \cite{DGS} (30 November 2026)
+and Laarhoven \cite{La} (19 December 2026).
+
+\begin{theorem}[Parallel body, mean width and inradius]\label{th:range}
+For $1\le d\le10^9$ we have $G\le\cP$, hence $G\le\cM$ and
+$G\le\cI$ on their domains. For each $d\ge4\cdot10^{14}$ there is
+an origin-symmetric convex body with positive inradius for which
+\[
+                  G>\max\{\cP,\cM,\cI\}.
+\]
+\end{theorem}
+These are sufficient ranges. We do not determine the first failure of
+any of the three inequalities.
+
+Write $V_j$ for the intrinsic volumes in Steiner's normalization
+\cite{Sch}, so that $V_0=1$, $\kappa_0=1$ and
+\[
+ \vol_d(K+tB)=\sum_{j=0}^d\kappa_{d-j}t^{d-j}V_j(K),\qquad
+ \W(K)=\sum_{j=0}^d V_j(K).
+\]
+Here $\W$ is the Wills functional.
+
+V\'azquez Velasco \cite[\S6, (12)]{V364} showed on 14 December 2026
+that in all sufficiently large dimensions even the parallel radius
+$(1+\delta)\rho$ fails for some absolute $\delta>0$. The proof also gives
+an exponential lower bound on the worst ratio for $\cP$. In detail, let
+$C_k=\conv\{\pm e_i:1\le i\le k\}$ be the coordinate crosspolytope.
+V\'azquez Velasco obtains
+$\cP(K)\le\W(3K)$ and fixes $k$ with
+$\W(3C_k)<2k+1=G(C_k)$. For $d=mk+j$, $0\le j<k$, the example
+$K=C_k^m\times\{0\}^j$ gives
+\[
+ \frac{G(K)}{\cP(K)}\ge
+        \left(\frac{2k+1}{\W(3C_k)}\right)^m
+\]
+by multiplicativity on orthogonal products. This implication for the
+ratio follows directly from these estimates. A counterexample for
+$\cP$ alone leaves the two larger quantities $\cM$ and $\cI$ to be
+considered separately.
+
+\subsection{Sharp exponential rates}
+All logarithms are natural. Let $H(\mu)=-\sum_i\mu_i\log\mu_i$
+with $0\log0=0$. Write $\varphi,\Phi$ for the standard normal density
+and distribution function. For any finitely supported law $\mu$ on
+$\Z$ put
+\[
+ c(\mu)=\sum_{j\in\Z}\varphi\big(\Phi^{-1}(\mu((-\infty,j]))\big),
+\]
+where the summand is zero at probabilities zero and one.
+\begin{theorem}\label{th:rates}
+Let $P_d,I_d,M_d$ be the suprema of $G$ divided respectively by
+$\cP,\cI,\cM$, over the indicated domains in $\R^d$. Then
+\[
+ \frac{P_d}{d+1}\le I_d\le P_d,\qquad
+ \lim_{d\to\infty}P_d^{1/d}=\lim_{d\to\infty}I_d^{1/d}=L,
+ \qquad \lim_{d\to\infty}M_d^{1/d}=J ,
+\]
+where $1<J\le L<\infty$ and
+\begin{align}
+ L&=\sup_{a,s>0}\frac{a e^{-a^2/(2e)}\coth(\pi a s)}
+ {2\int_0^s e^{-\pi u^2}\dd u+e^{-\pi s^2}/(\pi s)},\label{eq:L}\\
+ J&=\sup_\mu\frac{\exp H(\mu)}
+ {1+\sqrt{2\pi e}\,c(\mu)}.\label{eq:J}
+\end{align}
+The latter supremum is over the finitely supported laws above.
+Moreover $2.9263<10^{12}(L-1)<2.9264$.
+\end{theorem}
+The comparison of $P_d$ and $I_d$ concerns suprema and may change
+the body. We give no assertion of equality between $J$ and $L$.
+The scale in \eqref{eq:L} comes from matching the logarithmic
+derivative of parallel volume to a Gaussian weight.
+For \eqref{eq:J} permutations of a list of integers give the lower
+bound. The upper bound generates a uniform lattice point by sampling
+one coordinate at a time.
+
+\subsection{Earlier bounds}
+Bokowski \cite[pp.~93--96]{Bok} in June 1975 stated $G\le\cP$ for
+$2\le d\le5$, with the radius best possible, and deduced the other
+four bounds in remark~(a). Bokowski cites Nosarzewska's planar inequality
+(1948) \cite{N} for $d=2$, the joint paper of Bokowski and Wills
+(1974) \cite{B74} for $d=3$, gives the proof for $d=4$ and refers to
+the 1973 Berlin dissertation \cite{B73} for $d=5$. See also Hadwiger
+\cite[p.~220]{H75}. In 1978 Wills \cite[pp.~509--510]{W78} explicitly
+recorded the mean width and diameter estimates and reported them
+unproved for $d>5$. Wills's 1973 diameter bound was $(D+1)^d$.
+For fixed $d$, Wills \cite[p.~59]{W73} also noted from Krupi\v cka's
+theorem (spelled Krupizka there) that any fixed positive shift in the circumradius bound
+suffices for all sufficiently large $R$.
+
+For a survey of lattice point estimates see Gritzmann and Wills
+\cite{GWh} (1993). The larger problem of determining all $L$ for which
+$G(K)\le\vol_d(K+L)$ universally is due to Betke and Wills
+(1979) \cite{BW}, as recorded by Henze \cite[before Lemma~2.1]{Henze}
+in the 2012 preprint. Henze gives a sufficient condition using lattice tiles.
+Gritzmann and Wills \cite[\S9]{GWf} in 1986 distinguished the
+weights in the parallel volume, the Wills functional and the sausage
+inequality. Their separate bound \cite{GW} uses lattice-dependent
+weights. Betke and Henk \cite[\S4]{BHW} in 1992 gave the parallel
+radius $\sqrt d/2$ using the unit cube, and bounds involving successive
+diameters.
+
+By log convexity of the gamma function $\kappa_h\rho^h\ge1$ for $0\le h\le d$. Thus $\W\le\cP$,
+as in Bokowski \cite[remark~(c)]{Bok}, citing \cite{B73}, and Hadwiger
+\cite[p.~220, (3.2)]{H75}. Wills's separate conjecture $G\le\W$
+appears in \cite[p.~60, right side of (6)]{W73} and is dated to 1971
+in \cite[p.~509]{W78}. The planar result is due to Nosarzewska
+\cite{N}. Overhagen \cite{O} proved the three-dimensional result
+with equality in 1975, with joint credit to Betke and Overhagen in
+\cite[p.~220]{H75}. Our preprint of 20 December 2026, revised on
+21 December \cite[Corollary~2 and \S2.3]{A}, proves $G\le\W$ and records
+all five consequences through dimension 23. The proof of
+Theorem~\ref{th:range} below is independent of that result.
+
+In fact the estimates in \cite[Theorem~3 and \S4.4]{A} already
+imply $G\le\cP$ in dimension 24. Here is the deduction.
+Put $S=\sum_{j=1}^{23}V_j$. The two chords used in
+Section~\ref{s:finite} with $k=2$, $c=1.25$ give
+$\cP-\W\ge S/4$. If $V_{24}\le100S$ this absorbs the error
+$.00007(\W-1)$ from \cite[\S4.4]{A}. Otherwise $K$ has interior.
+By Aleksandrov--Fenchel the mixed volumes
+$q_i=\kappa_i V_{24-i}/\binom{24}i$ are log concave. From
+$q_1/q_0\ge q_{23}/q_{22}$ we obtain
+\[
+ \frac{V_{24}}{V_{23}}\le
+ \frac{4\kappa_{22}}{24\cdot23\kappa_{23}}\frac{V_2}{V_1}
+ \le\frac{V_2}{V_1},
+\]
+using $\kappa_{22}/\kappa_{23}\le\sqrt{24/(2\pi)}$.
+Thus $V_2>100V_1$, and $S/4$ absorbs the error $23V_1$ from the
+order 22 projection bound of \cite{A}.
+
+There are also special classes in unrestricted dimension.
+For lattice zonotopes see Betke's result as reported in
+\cite[p.~509]{W78}, Hadwiger \cite[p.~272]{H79} in 1979 and
+Betke and Gritzmann \cite{BG} in 1986. For a class of bodies of
+revolution Wills \cite[p.~509]{W78} reports the 1974 result of
+Hadwiger and Wills \cite{HW} through dimension six, numerically
+through 20. The product observation in Kampf \cite[p.~32]{Kampf}
+(2009) applies as well to products of bodies in disjoint coordinate
+blocks of at most 23 dimensions each, by \cite{A}.
+
+Examples of Hadwiger (1979) \cite{H79} disprove $G\le\W$
+for $d\ge441$ using $\sqrt d\conv(0,e_1,\ldots,e_d)$.
+Betke and Henk \cite[\S\S1, 3]{BH} in 1993 discuss the related
+simplex of scale 15 in dimension 410 and obtain counterexamples in
+all $d\ge207$, starting with $14C_{207}$, announced by Henk in 1991
+\cite[p.~7]{H91}. An excess over $\W$ alone need not overcome the
+larger intermediate coefficients in $\cP$.
+
+Two recent estimates cover restricted parameter ranges. For each
+fixed $R>0$ the bound of Laarhoven \cite[Theorems~1--2]{La}
+(19 December 2026) for weakly stable lattices is of order
+$d^{\lfloor R^2\rfloor}$ at radius $R$, with maximum $2d+8$ at
+radius one for sufficiently large $d$. This implies the circumradius
+bound on $\Z^d$ for fixed $R$ and sufficiently large $d$, since
+$\log\cR$ then has order $\sqrt d$.
+Zixuan He \cite[Theorem~1]{He} (13 December 2026) gives
+$G/V\le2e^{2T^2}$ for $r\ge16\sqrt d$, where $T=\max(1,8d/r)$.
+It implies $G\le\cI$ when $800\sqrt d\le r\le d\sqrt d/12$.
+Indeed $x=d\sqrt d/r$ lies in $[12,d/800]$, and
+\[
+ \log 2+\max(2,128x^2/d)\le .225x
+   < x/(4.14+1/800)\le d\log(1+\rho/r),
+\]
+using $\rho\ge\sqrt{d/(2\pi e)}$ and $\log(1+t)\ge t/(1+t)$.
+
+\subsection{A common example with exponential loss}
+The following example gives $J>1$ without optimizing either formula.
+Take $\epsilon=e^{-50}$, $m=\lfloor\epsilon d\rfloor$,
+$r_0=11\epsilon\sqrt d$ and
+\[
+ K=\conv\left(r_0B\ \cup\
+   \{x\in\{0,1\}^d:\textstyle\sum_i x_i=m\}\right).
+\]
+Writing $g$ for a standard normal vector, its support function satisfies
+\[
+ r_0\|g\|\le h_K(g)\le
+ \max\left\{r_0\|g\|,\ 10m+\sum_i |g_i|\mathbf 1_{\{|g_i|>10\}}\right\}.
+\]
+Divide by $d$. The first term tends in $L^1$ to $11\epsilon$, while the
+second tends in $L^1$ to $(10+\sqrt{2/\pi})\epsilon$ by the law of large
+numbers. Thus $\bar w/2=\E h_K(g)/\E\|g\|=(1+o(1))r_0$.
+By Urysohn, $\vol_d(K)\le(\bar w/(2\rho))^d$, and $r\ge r_0$.
+Hence $\cI^{1/d}\le(\bar w/(2r_0))(1+r_0/\rho)$.
+Since $\sqrt d/\rho\to\sqrt{2\pi e}$ by Stirling's formula, each of
+$\cI,\cP,\cM$ has logarithm at most
+\[
+ d\big(\log(1+11\sqrt{2\pi e}\,\epsilon)+o(1)\big)
+ \le d(46\epsilon+o(1)).
+\]
+We have $G\ge\binom{d}{m}\ge(d/m)^m$ for $m\ge1$,
+giving $\log G\ge d(50\epsilon+o(1))$. Thus the lower limit
+of each of $P_d^{1/d},I_d^{1/d},M_d^{1/d}$ is at least
+$\exp(4\epsilon)>1$, with $\epsilon$ fixed throughout.
+
+\section{A scaled Gaussian comparison}\label{s:gauss}
+We use Hadwiger's Gaussian formula of 1975
+\cite[p.~214, (1.2)]{H75}
+\[
+ \W(K)=\int_{\R^d}e^{-\pi\dist(x,K)^2}\dd x .
+\]
+Indeed, integrate Steiner's formula against $2\pi t e^{-\pi t^2}\dd t$
+for $0\le t<\infty$, as in \cite[p.~214, (1.4)]{H75}. The scalar
+comparison, its iteration and the crosspolytope argument of Section~\ref{s:rates} arose in the author's
+earlier unpublished work on the growth of the lattice point constants
+(December 2026). We give the arguments in full. For $a,s>0$ put
+\[
+ T(s)=2\int_0^s e^{-\pi u^2}\dd u+\frac{e^{-\pi s^2}}{\pi s},
+ \qquad \gamma(a)=\sup_{s>0}\frac{\coth(\pi a s)}{T(s)} .
+\]
+Since $T(s)\ge\max(1,1/(\pi s))$ by differentiation,
+$\gamma(a)\le 1+1/a$ by $\coth x\le1+1/x$ for $x>0$.
+\begin{proposition}[Scaled sampling]\label{le:scalar}
+For every $a>0$ we have $G(K)\le \gamma(a)^d\W(aK)$.
+If $a\le\sqrt{3/\pi}$, then $\gamma(a)=1/a$.
+\end{proposition}
+\begin{proof}
+First let $f$ be nonnegative, finite and log-concave of bounded support
+on $\R$. We show
+\[
+  \sum_{i\in\Z}f(ai)\le\gamma(a)
+     \int_\R\sup_t f(t)e^{-\pi(x-t)^2}\dd x .
+\]
+The case of no positive sample is immediate. Translate any largest
+sample to zero.
+Replace $f$ by the exponential of the linear interpolant of the log
+samples on the span of the positive samples and by zero outside.
+This preserves the left side and only decreases the integral.
+To the right put $u_i=f(ai)$ for $0\le i\le m$ up to the last positive
+sample and set $u_{m+1}=0$. Write
+\[
+ s_i=(2\pi a)^{-1}\log(u_{i-1}/u_i),\quad 1\le i\le m,
+ \qquad s_0=0,\quad s_{m+1}=\infty .
+\]
+The $s_i$ are nondecreasing. For $x\ge0$ a maximizing $t$ is nonnegative.
+By the one-sided derivatives it equals $ai$ between $ai+s_i$ and
+$ai+s_{i+1}$, and $x-s_i$ between $a(i-1)+s_i$ and $ai+s_i$ for finite
+$s_i$ with $i\ge1$.
+Consequently the sum on this side, counting half of $u_0$, and the
+integral on this side are respectively
+\[
+ \frac12\sum_{i=1}^{m+1}(u_{i-1}-u_i)\coth(\pi a s_i),\qquad
+ \frac12\sum_{i=1}^{m+1}(u_{i-1}-u_i)T(s_i).
+\]
+For $0<s_i<\infty$ use
+$\coth(\pi a s_i)=(u_{i-1}+u_i)/(u_{i-1}-u_i)$.
+In the integral the vertex $ai$ contributes
+$u_i\int_{s_i}^{s_{i+1}}e^{-\pi v^2}\dd v$, which telescopes after
+summation. The preceding linear piece of the logarithm contributes
+$(u_{i-1}-u_i)e^{-\pi s_i^2}/(2\pi s_i)$.
+For equal consecutive samples the whole summands are $u_i$ and $a u_i$
+by continuity. At infinity both factors $\coth(\pi a s_i)$ and $T(s_i)$
+are one. This convention covers $m=0$, even when the support of the
+interpolant is a single point. Reflect and add.
+
+Start with the indicator of $aK$ sampled on $a\Z^d$ and apply this
+inequality one coordinate at a time. Each supremum preserves joint
+log-concavity in the new continuous variable and the remaining inputs,
+by projecting a jointly log-concave function. The unsampled directions
+still have bounded support. Compactness gives measurability of the
+partial suprema. Tonelli's theorem now gives the first claim.
+
+For the second, with $U(s)=\coth(\pi a s)$ one has
+\[
+ T'(s)=-e^{-\pi s^2}/(\pi s^2),\qquad
+ U'(s)/T'(s)=a^{-1} e^{\pi s^2}
+       \left(\frac{\pi a s}{\sinh(\pi a s)}\right)^2 .
+\]
+For $x>0$, $\coth x\le1/x+x/3$ follows by expanding
+$(1+x^2/3)\sinh x-x\cosh x$ in powers of $x$.
+Integration gives $\log(\sinh x/x)\le x^2/6$. Thus for $\pi a^2\le3$
+we have $U'/T'\ge1/a$, hence $(U-T/a)'\le0$. The difference tends to
+zero at zero, and $U/T\to1/a$ there.
+\end{proof}
+
+\section{Diameter in every dimension}
+Put $x=D/(2\rho)$. The case $x=0$ is immediate. In dimension one
+count integers in an interval, so assume $d\ge2$ and $G>0$.
+
+\subsection{Small diameters}
+Suppose $0<x\le1/3$. Take $X$ uniform on $K\cap\Z^d$ and $m=\E X$.
+Comparison with an independent copy gives
+$\E\|X-m\|^2\le D^2/2$. For $\lambda>0$, Jensen's inequality gives
+\[
+ G e^{-\lambda D^2/2}
+ \le \sum_{j\in\Z^d} e^{-\lambda\|j-m\|^2}
+ \le \left(\sum_{i\in\Z} e^{-\lambda i^2}\right)^d .
+\]
+The second step uses the nonnegative Fourier coefficients of the
+periodized Gaussian, by Poisson summation in one dimension.
+For the corresponding shifted theta bound for balls see Mazo and
+Odlyzko \cite[Lemma~1, (2.6), (2.41)]{MO} (1990) and Dai, Gujjar
+and Stephens-Davidowitz \cite[(3), Theorem~3.1]{DGS}
+(30 November 2026). Here we use the variance about the mean of the
+lattice points.
+As the unit ball contains a cube of side $2/\sqrt d$, $\rho^2\le d/4$.
+Take $\lambda=2\log(2/x)$. Summing a geometric majorant gives
+\[
+ \frac{\log G}{d}
+ \le x^2\left(\log(2/x)+\frac{2}{4-x^2}\right)
+ <\frac56x\le\log(1+x).
+\]
+Indeed, after dividing by $x$ both terms in the bound are increasing
+up to $1/3$, where their sum is $(\log 6+18/35)/3<5/6$.
+
+\subsection{Large diameters}
+Set $a=\sqrt{3/\pi}$ and $b=1/a$. By layer integration,
+Proposition~\ref{le:scalar} and the ordinary isodiametric inequality applied to $K+tB$,
+\begin{align}
+ G&\le a^{-d}\W(aK)=\int_0^\infty
+       2\pi a^2t e^{-\pi a^2t^2}\vol_d(K+tB)\dd t \notag\\
+ &\le\int_0^\infty 2\pi a^2t e^{-\pi a^2t^2}
+       (x+t/\rho)^d\dd t
+   =\sum_{k=0}^d\binom dk x^{d-k}b_k,\label{eq:poly}\\
+ b_k&=\Gamma(1+k/2)\left(\frac{b}{\Gamma(1+d/2)^{1/d}}\right)^k .
+ \notag
+\end{align}
+In particular $b_0=1$, $b_d=b^d$. By log-convexity, $b_k-1$ has
+at most one change of sign, from negative to positive, as $k$ increases.
+It suffices to prove strict comparison with $(1+x)^d$ at $x=1/3$.
+Indeed, if $k_0$ is the first index with $b_{k_0}>1$, divide the
+polynomial in \eqref{eq:poly} minus $(1+x)^d$ by $x^{d-k_0}$.
+Every summand is nonincreasing in $x>0$.
+
+For $2\le d\le9$ we have $b_{d-1}<0.91$, whence $b_k<1$ for
+$1\le k\le d-1$. Here are upper bounds in thousandths, obtained
+by raising to $2d$, using $\Gamma(v+1)=v\Gamma(v)$ and $\pi<22/7$.
+\[
+\begin{array}{c|rrrrrrrr}
+ d&2&3&4&5&6&7&8&9\\ \hline
+ 1000 b_{d-1}\ < &908&867&848&840&839&842&849&858
+\end{array}
+\]
+Since $b<1.024$ and $(1.024^9-1)/9<0.03$, it follows by convexity
+that $b^d-1<0.03d$. The $k=d-1$ term alone absorbs this excess at $x=1/3$.
+
+For $d\ge10$ put
+$c^d=\Gamma(1+d/4)^2/\Gamma(1+d/2)$. We claim $c\le4/5$. Indeed
+the beta integral and the substitution $u=(1+y)/2$ give
+\[
+ c^d=(1+d/2)2^{-d/2}\int_0^1(1-y^2)^{d/4}\dd y
+ \le(1+d/2)2^{-d/2}\sqrt{\pi/d}\le(4/5)^d.
+\]
+The last inequality holds at ten by squaring, and the logarithmic
+derivative of $(1+d/2)/\sqrt d$ is at most $1/(2d)<\log(4\sqrt2/5)$.
+Interpolate $\log b_k$ on each half of $[0,d]$ by the chords through
+$k=0,d/2,d$ to obtain $b_k\le b^k c^{\min(k,d-k)}$. Extending
+each half-sum separately to a full binomial expansion bounds the ratio
+in question at $x=1/3$ by
+\[
+ \left(\frac{1/3+bc}{4/3}\right)^d+
+ \left(\frac{c/3+b}{4/3}\right)^d
+ \le 0.865^{10}+0.968^{10}<1.
+\]
+This proves Theorem~\ref{th:diam}.
+
+\section{A finite range for all three inequalities}\label{s:finite}
+We prove Theorem~\ref{th:range}. The key is to use a tangent line to
+the $d$-th root of parallel volume, with different Gaussian scales
+depending on its slope. Appendix~\ref{s:numeric} describes the finite
+calculations.
+
+\subsection{Reducing the positive result to one parameter}
+In dimension one $\cP$ is the interval length plus one. Assume $d\ge2$
+and $G\ge2$, since $\cP\ge1$ always. Write
+$F(t)=\vol_d(K+tB)$, $f(t)=F(t)^{1/d}$ and
+\[
+ p=1-\rho f'(\rho)/f(\rho),\qquad
+ c_j=\frac{\Gamma(1+d/2)^{(d-j)/d}}{\Gamma(1+(d-j)/2)} .
+\]
+Brunn--Minkowski gives concavity of $f$, so
+$f(t)/f(\rho)\le p+(1-p)t/\rho$.
+Steiner's polynomial gives
+\[
+ F(\rho)=\sum_{j=0}^d c_j V_j(K),\qquad
+ dp=\frac{\sum_{j=0}^d j c_j V_j(K)}{F(\rho)}
+ \ge 1-\frac{1}{F(\rho)}\ge\frac{c_1}{1+c_1}\ge\frac12 .
+\]
+Here $V_j$ are intrinsic volumes, normalized by
+$F(t)=\sum_j\kappa_{d-j}t^{d-j}V_j(K)$. We have $V_0=1$ and $V_1\ge1$
+by the segment joining two lattice points. Also $c_0=c_d=1$ and
+$\log c_j$ is concave even for real $j$ between zero and $d$.
+In particular $1/(2d)\le p<1$. Integrating the tangent bound as in
+\eqref{eq:poly}, Proposition~\ref{le:scalar} yields for every $a>0$
+\begin{equation}\label{eq:bin}
+ \frac{G}{\cP}\le \gamma(a)^d
+ \sum_{j=0}^d\binom dj p^j(1-p)^{d-j}\frac{a^j}{c_j}.
+\end{equation}
+If $p\ge1/4$, set $a=\sqrt{3/\pi}$. Then the right side is
+the polynomial in \eqref{eq:poly} divided by $(1+x)^d$, with
+$x=p/(1-p)\ge1/3$. This proves the desired strict bound in this
+range, covering also $d=2$.
+
+For $p\le1/4$ we use the following bounds on $\gamma$.
+The proof in Appendix~\ref{s:numeric} applies to all three rows.
+The unique maximizing slope lies in $(s_0,s_0+10^{-9})$ and the ratio
+of the numerator at the left to the denominator at the right is
+less than $1+\eta$.
+\[
+\begin{array}{c|cc}
+ a&s_0&\eta\\ \hline
+ 1.15&1.182694200&10^{-4}\\
+ 1.30&1.645520650&10^{-6}\\
+ 1.623&2.478621826&8.3\cdot10^{-12}
+\end{array}
+\]
+For $3\le d\le23$ use $a=1.15$. The sum in \eqref{eq:bin} is convex
+in $p$. Its second derivative is $d(d-1)$ times the Bernstein
+polynomial of the second differences of $a^j/c_j$, nonnegative
+by log convexity. At the two endpoints $1/(2d)$ and $1/4$ all 42
+upper bounds, including $(1+\eta)^d$, are less than $.998$.
+Here we bound $c_j$ below by multiples of $10^{-8}$ by comparison of
+$2d$-th powers using bounds for $\pi$.
+
+\subsection{Two chords of the coefficient sequence}
+For an integer $k\ge2$ let $c\le c_{d/k}^{k/d}$ and
+$v\ge c^{-1/(k-1)}$, with $c>1$. The two chords meeting at
+$j=d/k$ show that $c_j\ge c^j$ for $j\le d/k$ and
+$c_j\ge v^{-(d-j)}$ for $j\ge d/k$. Extending both sums gives
+\begin{equation}\label{eq:chords}
+ \frac G{\cP}\le
+ \left[(1+\eta)(1-(1-a/c)p)\right]^d+
+ \left[(1+\eta)(v+(a-v)p)\right]^d .
+\end{equation}
+We use the following data.
+\[
+\begin{array}{c|c|ccc|c}
+ d&p& k& c& v& a\\\hline
+ 24\text{--}100 &[1/(2d),.25]&2&1.25&.8&1.15\\
+ 100\text{--}25000 &[1/(2d),.25]&2&1.37&.73&1.30\\
+ \ge100 &[.0002,.25]&2&1.37&.73&1.30\\
+ 25000\text{--}10^9 &[.6/d,.0002]&1000&1.647&.99951&1.623
+\end{array}
+\]
+In the first row $c_{d/2}^{2/d}\ge1.25$ follows from the beta integral
+estimate in the diameter proof. For the others, put $\theta=1/k$.
+Stirling's bounds (remainder between zero and $1/(12x)$ in the
+logarithm of $\Gamma(1+x)$) give
+\[
+ \frac{\log c_{\theta d}}{\theta d}\ge
+ -\frac{1-\theta}{2\theta}\log(1-\theta)
+ -\frac{\log(\pi d)}{2d}
+ -\frac{1}{6\theta(1-\theta)d^2}.
+\]
+The discarded term $-\log(1-\theta)/(2\theta d)$ is positive.
+The lower bound is increasing for $d\ge100$. At the starting dimensions
+$100$ and $25000$ use $\log(\pi d)<6$ and $<12$, respectively,
+with $-\log(1-\theta)>.693$ and $>.0010005$. This proves the stated
+choices of $c$, and $cv^{k-1}\ge1$ by direct multiplication.
+In the last row $1\le d/k$ gives $c_1\ge c$, so $dp\ge .6$.
+
+To bound the two terms, use $1+t\le e^t$ on the first term
+of \eqref{eq:chords}. On a range $n\le d\le m$ with $p\ge\mu/d$,
+this gives $\exp(m\eta-\mu(1-a/c))$. In the third row use
+$\exp(100(\eta-.0002(1-a/c)))$. Bound the second term at the
+largest $p$ with exponent $n$, since its base is less than one.
+In the first row use these estimates up to $p=.15$ and on $[.15,.25]$
+bound the two terms separately at $.15$ and $.25$ with exponent 24.
+The resulting sums are all below one. For example the last row gives
+\[
+ e^{.0083-.6(1-1.623/1.647)}+
+ [(1+8.3\cdot10^{-12})(.99951+(1.623-.99951)\cdot .0002)]^{25000}
+ < .9997 .
+\]
+For the second term on these ranges we may use
+$y^n\le e^{-n(1-y)}$ and bound $e^{n(1-y)}$ below by the first 24
+terms of its series. This finishes the positive part.
+
+\subsection{A single body for the three failures}
+Let $d\ge4\cdot10^{14}$. Take the coordinate crosspolytope $C=C_d$
+and put
+\[
+ t=\log(2d),\qquad z=\sqrt{2t},\qquad \beta_d=\sqrt{d-1},\qquad
+ r_0=z/\beta_d,\qquad K=\conv(C\cup r_0B).
+\]
+We shall use the estimates from V\'azquez Velasco
+\cite[\S6]{V364}
+\[
+ \frac{\kappa_{h-1}}{\kappa_h}\le\sqrt{\frac{h+1}{2\pi}}
+ \quad(h\ge1),\qquad
+ \rho\ge\sqrt{\frac{d}{2\pi e}} .
+\]
+These follow from log convexity of the gamma function and from
+integrating the standard normal density over $\sqrt d B$ with its
+boundary value as lower bound. Thus with $\Lambda_d=4\pi e d/(d-1)$,
+\[
+ \frac{d r_0}{\rho}\le\sqrt{\Lambda_d t},\qquad
+ t-\sqrt{\Lambda_d t}\ge(t-\Lambda_d)/2>.075 ,
+\]
+since $t>34.31$ and $\Lambda_d<34.16$. Also $z>8.28$,
+$d/(\rho \beta_d)<4.14$ and $r_0<10^{-6}$, the last expression decreasing
+with $d$.
+
+For clarity the parallel body failure at this dimension follows even
+from retaining the constants in \cite[\S6]{V364}. The coefficient
+estimate there, by telescoping, gives
+$\kappa_{d-j}\rho^{d-j}\le a_d^j$ with
+$a_d=\sqrt{e(1+1/d)}$. Thus
+\[
+ \cP(C)\le\W(a_dC)\le\sqrt{2d}\exp(2\pi a_d^2)<2d.
+\]
+The middle inequality is V\'azquez Velasco's exponential moment argument with power
+two. In the Gaussian integral for $\W$ discard the negative quadratic
+term in the support point and bound the square of
+$\exp(2\pi a_d\max_i|x_i|)$ by the sum of the $2d$ signed
+exponentials of twice the exponent. The last inequality uses
+$4\pi a_d^2<t$. This numerical cutoff is a deduction here.
+
+For $g$ standard normal in $\R^d$, put $X=\|g\|$. Radial integration
+gives $\E X=(d-1)\E(1/X)$, so $\E X\ge \beta_d$ and
+$\E(X-\beta_d)^2\le1$. The Gaussian representation of the width of $C$
+is classical, see Kabluchko, Litvak and Zaporozhets
+\cite[(10), (13)]{KLZ} (2015). We have
+\[
+ \frac{\bar w(C)}2=\frac{\E h_C(g)}{\E X},\qquad
+ \E h_C(g)=\E\max_i|g_i|\le
+ \inf_{\lambda>0}\left(\frac t\lambda+\frac\lambda2\right)=z
+\]
+by the same signed exponential estimate. This already gives
+$\cM(C)\le e^{d r_0/\rho}<2d$. For a related estimate see
+Henriksson \cite[Proposition~6.1]{Hen} (30 October 2026), who bounds
+$V_1$ of $\conv(0,e_1,\ldots,e_{n-2})$ by $2\sqrt{\pi\log(n-1)}$.
+
+Adding the ball keeps the mean width small. For a one-dimensional
+standard normal $Z$, write $u_+=\max(u,0)$. Since
+$h_K(g)=\max\{h_C(g),r_0X\}$ and $r_0 \beta_d=z$,
+\[
+ \E h_K(g)\le z+r_0\E(X-\beta_d)_++2d\,\E(Z-z)_+
+ \le z+r_0+\frac1{\sqrt{2\pi}\,z^2}<z+.006 .
+\]
+Here $\varphi(z+v)\le\varphi(z)e^{-zv}$ for $v\ge0$ and
+$2de^{-z^2/2}=1$. Consequently
+\[
+ \log\cP(K)\le\log\cM(K)
+ \le\frac{d\,\E h_K(g)}{\rho \beta_d}<t-.075+4.14\cdot .006<t .
+\]
+
+To bound the volume, the polar satisfies
+$r_0K^\circ=B\cap[-r_0,r_0]^d$. The first coordinate of a uniform
+point of $B$ has density
+$(\kappa_{d-1}/\kappa_d)(1-u^2)^{(d-1)/2}$ on $[-1,1]$.
+By the union bound the fraction removed from $B$ is at most
+\[
+ 2d\sqrt{\frac{d+1}{2\pi(d-1)}}\int_z^\infty e^{-v^2/2}\dd v
+ \le \frac1z\sqrt{\frac{d+1}{2\pi(d-1)}}<\frac1{20}.
+\]
+The symmetric Blaschke--Santal\'o inequality now gives
+$V(K)\le(20/19)\kappa_d r_0^d$. As $r(K)\ge r_0$,
+\[
+ \cI(K)\le (20/19)(1+r_0/\rho)^d
+ \le (20/19)e^{\sqrt{\Lambda_d t}}<2d<2d+1\le G(K).
+\]
+This completes the proof of Theorem~\ref{th:range}.
+
+\section{The outer parallel body and the inradius}\label{s:rates}
+For fixed $K$ let $F(t)=\vol_d(K+tB)$ and $f(t)=F(t)^{1/d}$.
+By Brunn--Minkowski, $f$ is concave. It is differentiable on $t>0$
+by Steiner's formula and $f'(\rho)>0$ since $f$ is unbounded.
+Write $A(a)=a^{-d}\W(aK)$ for the integral in \eqref{eq:poly}
+with general $a>0$.
+\begin{lemma}\label{le:laplace}
+For every $a>0$ we have $F(\rho)\le e^{\pi a^2\rho^2}A(a)$.
+For the choice $2\pi a^2\rho=F'(\rho)/F(\rho)$ we also have
+\[
+ e^{\pi a^2\rho^2} A(a)\le (1+\sqrt{2\pi d})F(\rho).
+\]
+\end{lemma}
+\begin{proof}
+For the first bound integrate over $t\ge\rho$. For the second, concavity
+of $\log F$ gives
+$F(t)\le F(\rho)\exp(2\pi a^2\rho(t-\rho))$ for $t>0$.
+Completing the square leaves the integral
+\[
+ \int_0^\infty 2\pi a^2 t e^{-\pi a^2(t-\rho)^2}\dd t
+ \le 1+2\pi a\rho .
+\]
+Since $\rho f'(\rho)\le f(\rho)$, the last term is at most $\sqrt{2\pi d}$.
+\end{proof}
+
+\subsection{The exponential rate for parallel volume}
+With the scale from Lemma~\ref{le:laplace}, Proposition~\ref{le:scalar} gives
+\[
+ G(K)\le (1+\sqrt{2\pi d})
+ \left(a\gamma(a)e^{-\pi a^2\rho^2/d}\right)^d F(\rho)
+ \le (1+\sqrt{2\pi d})L^d F(\rho).
+\]
+Here $\rho^2/d\ge1/(2\pi e)$ follows by integrating the standard normal
+density over the ball of radius $\sqrt d$ and bounding it from below by
+its boundary value. Finiteness follows from $a\gamma(a)\le a+1$.
+
+For the reverse bound fix $a,s>0$ and put $\tau=2\pi a s$,
+$U=\sum_{j\in\Z}e^{-\tau|j|}=\coth(\pi a s)$.
+Take $d$ independent integers with this normalized law. By Chebyshev,
+the sum of their absolute values takes some integer value $t$ with
+probability at least $c_{a,s}/\sqrt d$, since its variance is a constant
+times $d$ and a window of length $O(\sqrt d)$ has mass at least
+$1/2$. For $K_t=\{y:\sum |y_i|\le t\}$ this gives
+\[
+ G(K_t)\ge c_{a,s}d^{-1/2} e^{\tau t} U^d,
+ \qquad \W(aK_t)\le e^{\tau t}T(s)^d.
+\]
+For the second bound majorize the indicator of $aK_t$ at $y$ by
+$e^{\tau t}\prod_i e^{-2\pi s|y_i|}$ before taking the Gaussian
+supremum and integrating. The one-coordinate envelope is
+$e^{-\pi x^2}$ on $|x|\le s$ and $e^{-2\pi s|x|+\pi s^2}$ elsewhere,
+with integral $T(s)$. Lemma~\ref{le:laplace} now yields
+\[
+ P_d\ge c_{a,s}d^{-1/2}
+   \left(a e^{-\pi a^2\rho^2/d}U/T(s)\right)^d.
+\]
+Take $d$-th roots, let $d\to\infty$, and then take the supremum over
+$a,s$. This proves the formula for $L$.
+
+\subsection{Comparison with the inradius bound in fixed dimension}
+Translate $K$ by a lattice vector to put $0\in K$ when $G>0$.
+The tangent line of $f$ at $\rho$ can be written
+\[
+ f(u)\le f(\rho)\frac{u+q}{\rho+q},
+ \qquad q=f(\rho)/f'(\rho)-\rho\ge0 .
+\]
+For $q>0$ take $K'=\conv(K\cup qB)$. Each Minkowski combination
+$vK+(1-v)qB$, $0\le v\le1$, has volume at most
+$F(\rho)(q/(\rho+q))^d$ by the tangent bound at $u=(1-v)q/v$
+and continuity. These combinations are precisely the horizontal
+sections of the convex hull $\widehat K$ of $K\times\{1\}$ and $qB\times\{0\}$.
+Its projection is $K'$. The vertical fiber length is concave on $K'$
+and equals one at the origin. Thus for $0\le h\le1$ its superlevel
+set at $h$ contains $(1-h)K'$. Integrating in two ways gives
+\[
+ \frac{\vol_d(K')}{d+1}\le\vol_{d+1}(\widehat K)\le
+ F(\rho)\left(\frac q{\rho+q}\right)^d .
+\]
+It follows that $\cI(K')\le(d+1)F(\rho)$ and $G(K')\ge G(K)$.
+If $q=0$, concavity and the tangent through the origin force $f$ to be
+linear on $[0,\rho]$ with $f(0)=0$. A nontrivial segment in $K$ would
+give $F(t)\ge c t^{d-1}$ for some $c>0$ at all $t>0$, impossible.
+So $K$ is a singleton, $G/\cP=1$, and $I_d\ge1$ by taking small
+balls about zero. This proves the claimed comparison.
+
+\section{Mean width via increasing couplings}
+Let $Z$ be standard normal on the line and $Q_\mu$ the left quantile
+function of a finite law $\mu$ on $\Z$. Summing its unit jumps, with
+repetitions for gaps, gives
+\[
+ \E[Z Q_\mu(\Phi(Z))]=c(\mu)
+\]
+by $\int_z^\infty t\varphi(t)\dd t=\varphi(z)$.
+Put $\xi=\sqrt{2\pi e}$ and $\xi_d=d/(\rho\,\E\|g\|)$ for a standard
+normal vector $g$ in dimension $d$. Then $\xi_d\to \xi$.
+
+\subsection{Lower bound by permutations}
+First take rational masses on $z_1<\dots<z_k$. When $d$ is a multiple
+of their common denominator, let $K$ be the hull of all permutations
+of the vector with $d\mu(z_i)$ entries $z_i$. By the multinomial
+formula and Stirling, $d^{-1}\log G(K)\ge H(\mu)+o(1)$.
+By rearrangement, $h_K(g)$ pairs the increasing lists. Consequently
+\[
+ \frac1d\E h_K(g)\longrightarrow
+ \int_0^1 Q_\mu(u)\Phi^{-1}(u)\dd u=c(\mu).
+\]
+For detail, by exchangeability the normalized expectation is
+$\E[g_1 Q_\mu(R_1/d)]$, where $R_1$ is the increasing rank of $g_1$.
+Conditional on $g_1$, $R_1/d\to\Phi(g_1)$ almost surely, which avoids
+the finitely many jumps with probability one. Boundedness of the
+quantiles gives dominated convergence. For intermediate dimensions pad
+the vector space of the preceding construction by zeros in the remaining
+coordinates, whose number is bounded. Both limits are unchanged.
+Since $\cM(K)^{1/d}=1+\xi_d\E h_K(g)/d$ we obtain
+$\liminf M_d^{1/d}\ge J$ by rational approximation on each finite support.
+In particular $J$ is finite because $M_d\le P_d$.
+
+\subsection{Upper bound by conditional sampling}
+Given $G>0$, generate a uniform point $X$ of $K\cap\Z^d$ one coordinate
+at a time from $g$. If $\mu_i$ is the conditional law of $X_i$ given
+the earlier coordinates, use $X_i=Q_{\mu_i}(\Phi(g_i))$.
+The next $g_i$ is independent of the preceding coordinates. Thus the entropy
+chain rule and the coupling identity give
+\[
+ \log G=\sum_i\E H(\mu_i),\qquad
+ \sum_i\E c(\mu_i)=\E\langle X,g\rangle\le\E h_K(g).
+\]
+By the definition of $J$ and concavity of $\log$,
+\[
+ \frac{\log G}d
+ \le\log J+\frac1d\sum_i \E\log(1+\xi c(\mu_i))
+ \le\log J+\log(1+\xi\E h_K(g)/d).
+\]
+It follows that $M_d^{1/d}\le J\max(1,\xi/\xi_d)$. Together with the
+common counterexample this finishes Theorem~\ref{th:rates}.
+
+\appendix
+\section{A numerical enclosure for the parallel-body rate}\label{s:numeric}
+The common example in Section~1 proves strict exponential failure
+without a numerical maximization. To quantify the effect, we show
+\[
+                  2.9263 < 10^{12}(L-1)<2.9264 .
+\]
+All finite calculations in Sections~1, 3 and~4 and this appendix use
+rational arithmetic. They can be reproduced with
+\texttt{python3 -I -B anc/replay.py}.
+Put $h(a)=a\exp(-a^2/(2e))$. Then $L=\sup_a h(a)\gamma(a)$.
+The factor $h$ increases up to $\sqrt e$, with maximum one, and
+$\gamma$ is nonincreasing. Up to $a=\sqrt{3/\pi}$ use
+Proposition~\ref{le:scalar}, and from there to one use $h(1)\sqrt{\pi/3}<1$.
+
+For $a\ge1$ keep $U,T$ from the proof of Proposition~\ref{le:scalar}
+and put $q=U'/T'$. The sign of $q'$ is that of
+\[
+ \left(1+\frac{x^2}{\pi a^2}\right)\sinh x-x\cosh x,\qquad x=\pi a s .
+\]
+The coefficient of $x^{2j+1}$ is
+$2j((2j+1)/(\pi a^2)-1)/(2j+1)!$. There is exactly one positive
+zero since after dividing by the highest power with negative
+coefficient the series increases strictly from a negative value
+or $-\infty$ to $+\infty$. Thus $q$ decreases then increases.
+The function $U-qT$ starts at zero in the limit at zero by expansion,
+has derivative $-q'T$, and tends to $-\infty$. Its positive zero is
+unique and maximizes $U/T$ since $(U/T)'$ has the sign of $U-qT$.
+
+For the five values of $a$ below and the three in the table of
+bounds on $\gamma$ in Section~\ref{s:finite}, the endpoint signs of $U-qT$ are positive
+at $s_0$ and negative at $s_0+10^{-9}$.
+\[
+\begin{array}{c|ccccc}
+ a&1&1.4&1.648&1.6487&1.648721\\ \hline
+ s_0 &.450421791&1.917945200&2.538899176&2.540581278&2.540631737
+\end{array}
+\]
+Bound $\gamma(a)$ by $U(s_0)/T(s_0+10^{-9})$ and multiply by $h$
+at the next $a$, or by one in the last column. These products give
+the desired upper bound for the entire half-line. For the lower bound
+take $a=1.6487212707$ and $s=2.540632387$ in \eqref{eq:L}.
+
+The calculation bounds $\pi$ by Machin's identity with consecutive alternating
+partial sums of 35 and 36 terms. It uses the series through degrees
+160 and 161 for $e^{-x}$, also integrated after replacing $x$ by
+$x u^2$ on $0\le u\le1$. In these Taylor sums $0\le x\le30$,
+so the tails are alternating with decreasing magnitudes. Use
+$y=e^{-2\pi as}$ and the forms
+\[
+ U=(1+y)/(1-y),\qquad
+ q=4a\pi^2s^2 e^{-\pi s(2a-s)}/(1-y)^2.
+\]
+The brackets use monotonicity in each factor separately, with the
+lower endpoint for a denominator in an upper bound. All comparisons
+are rational. The same series gives $e$ by reciprocation at $x=1$.
+
+\begin{thebibliography}{99}
+
+\bibitem{A}
+W. Aquila, \href{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-hadwiger-wills}{\emph{Hadwiger's conjecture on the Wills functional}},
+preprint, \href{https://github.com/wrenaquila7-sys/papers/blob/8d48a48c1c4c7f79faaab2f24766ba8455cb873e/papers/new-hadwiger-wills/main.tex}{20 December 2026},
+revised 21 December 2026.
+
+\bibitem{BG}
+U. Betke and P. Gritzmann,
+\href{https://doi.org/10.1016/0012-365X(86)90188-3}{An application
+of valuation theory to two problems in discrete geometry},
+\emph{Discrete Math.} \textbf{58} (1986), 81--85.
+
+\bibitem{BH}
+U. Betke and M. Henk,
+\href{https://doi.org/10.1007/BF01311208}{Intrinsic volumes and
+lattice points of crosspolytopes},
+\emph{Monatsh. Math.} \textbf{115} (1993), 27--33.
+
+\bibitem{BHW}
+U. Betke and M. Henk,
+\href{https://doi.org/10.1112/S0025579300014984}{Estimating sizes of a
+convex body by successive diameters and widths}, \emph{Mathematika}
+\textbf{39} (1992), 247--257.
+
+\bibitem{BW}
+U. Betke and J. M. Wills, \href{https://doi.org/10.1007/978-3-0348-5765-9_8}{Stetige und diskrete Funktionale konvexer K\"orper},
+in \emph{Contributions to Geometry} (Siegen, 1978), J. T\"olke and
+J. M. Wills, eds., Birkh\"auser, Basel, 1979, 226--237. See \cite{Henze}.
+
+\bibitem{B73}
+J. Bokowski, \emph{Obere Schranken zur Gitterpunktanzahl konvexer
+K\"orper}, Dissertation, Technische Universit\"at Berlin, 1973.
+Cited via \cite[pp.~95--96, 100]{Bok}.
+
+\bibitem{Bok}
+J. Bokowski, \href{https://doi.org/10.1007/BF01585665}{Gitterpunktsanzahl
+und Parallelk\"orpervolumen von Eik\"orpern}, \emph{Monatsh. Math.}
+\textbf{79} (1975), 93--101.
+
+\bibitem{B74}
+J. Bokowski and J. M. Wills,
+\href{https://doi.org/10.1080/00029890.1974.11993629}{Upper bounds for the
+number of lattice points of convex bodies}, \emph{Amer. Math. Monthly}
+\textbf{81} (1974), 620--622. See \cite{Bok}.
+
+\bibitem{DGS}
+J. Dai, R. Gujjar and N. Stephens-Davidowitz, \emph{Some bounds on the
+number of integer points in a ball or on a sphere}, \arx{2611.40262v1}
+(30 November 2026).
+
+\bibitem{GWf}
+P. Gritzmann and J. M. Wills,
+\href{https://real-j.mtak.hu/5463/1/StudScientMath_21.pdf\#page=155}{Finite
+packing and covering}, \emph{Studia Sci. Math. Hungar.} \textbf{21}
+(1986), 149--162.
+
+\bibitem{GW}
+P. Gritzmann and J. M. Wills,
+\href{https://doi.org/10.1112/S0025579300011190}{An upper estimate
+for the lattice point enumerator}, \emph{Mathematika} \textbf{33}
+(1986), 197--203.
+
+\bibitem{GWh}
+P. Gritzmann and J. M. Wills, \href{https://doi.org/10.1016/B978-0-444-89597-4.50006-8}{Lattice points}, in \emph{Handbook of
+Convex Geometry}, Vol.~B, P. M. Gruber and J. M. Wills, eds.,
+North-Holland, Amsterdam, 1993, 765--797.
+
+\bibitem{H75}
+H. Hadwiger, \href{https://doi.org/10.1007/BF01304074}{Das Wills'sche
+Funktional}, \emph{Monatsh. Math.} \textbf{79} (1975), 213--221,
+especially pp.~\href{https://images.sub.uni-goettingen.de/iiif/image/gdz:PPN362162050_0079:00000218/full/1200,/0/default.jpg}{214} and
+\href{https://images.sub.uni-goettingen.de/iiif/image/gdz:PPN362162050_0079:00000224/full/1200,/0/default.jpg}{220}.
+
+\bibitem{H79}
+H. Hadwiger, \href{https://doi.org/10.1007/BF01351491}{Gitterpunktanzahl
+im Simplex und Wills'sche Vermutung}, \emph{Math. Ann.}
+\textbf{239} (1979), 271--288.
+
+\bibitem{HW}
+H. Hadwiger and J. M. Wills,
+\href{https://doi.org/10.1007/BF01419583}{Gitterpunktanzahl konvexer
+Rotationsk\"orper}, \emph{Math. Ann.} \textbf{208} (1974), 221--232.
+
+\bibitem{He}
+Z. He, \href{https://github.com/eli3360593302-hue/published-preprints/blob/f52fecd9c37f67ba04f18824591652e4db908d3c/papers/d13-p05-an-7206/v1.0/The\%20inradius\%20threshold\%20for\%20polynomial\%20comparison\%20of\%20lattice\%20points\%20and\%20volume.pdf}{\emph{The inradius threshold for polynomial comparison
+of lattice points and volume}}, version 1.0, 13 December 2026.
+
+\bibitem{H91}
+M. Henk, \href{https://page.math.tu-berlin.de/~henk/preprints/henk\%26dissertation.pdf\#page=9}{\emph{Ungleichungen f\"ur sukzessive Minima
+und verallgemeinerte In- und Umkugelradien}}, Dissertation,
+Universit\"at Siegen, 1991.
+
+\bibitem{Henze}
+M. Henze, \href{https://doi.org/10.1007/s00605-012-0461-2}{A
+Blichfeldt-type inequality for centrally symmetric convex bodies},
+\emph{Monatsh. Math.} \textbf{170} (2013), 371--379.
+\href{https://arxiv.org/pdf/1203.4075\#page=2}{arXiv:1203.4075, pp.~2--4}.
+
+\bibitem{Hen}
+A. Henriksson, \emph{The first two coefficients in Wills' lattice
+point inequality}, \href{https://doi.org/10.5281/zenodo.23821140}{Zenodo
+23821140} (30 October 2026).
+
+\bibitem{KLZ}
+Z. Kabluchko, A. E. Litvak and D. Zaporozhets, \emph{Mean width
+of regular polytopes and expected maxima of correlated Gaussian
+variables}, \arx{1511.08479} (2015, revised 2016).
+
+\bibitem{Kampf}
+J. Kampf, \href{https://publikationen.bibliothek.kit.edu/1000013156/1016455\#page=33}{\emph{Das Parallelvolumen und abgeleitete Funktionale}},
+Dissertation, Universit\"at Karlsruhe, 2009.
+
+\bibitem{La}
+T. Laarhoven, \emph{Counting short vectors in weakly stable lattices
+and the (non-)extremality of $\Z^n$},
+\href{https://hexagonmath.org/abs/2612.04503v1}{Hexagon 2612.04503v1}
+(19 December 2026).
+
+\bibitem{MO}
+J. E. Mazo and A. M. Odlyzko,
+\href{https://doi.org/10.1007/BF01571276}{Lattice points in high-dimensional
+spheres}, \emph{Monatsh. Math.} \textbf{110} (1990), 47--61.
+
+\bibitem{N}
+M. Nosarzewska, \'Evaluation de la diff\'erence entre l'aire d'une
+r\'egion plane convexe et le nombre des points aux coordonn\'ees
+enti\`eres couverts par elle, \emph{Colloq. Math.} \textbf{1}
+(1948), 305--311. \doi{10.4064/cm-1-4-305-311}.
+
+\bibitem{O}
+T. Overhagen, \href{https://doi.org/10.1007/BF01430961}{Zur
+Gitterpunktanzahl konvexer K\"orper im 3-dimensionalen euklidischen
+Raum}, \emph{Math. Ann.} \textbf{216} (1975), 217--224.
+
+\bibitem{Sch}
+R. Schneider, \emph{Convex Bodies. The Brunn--Minkowski Theory},
+2nd expanded ed., Encyclopedia of Mathematics and its Applications
+\textbf{151}, Cambridge University Press, Cambridge, 2014.
+
+\bibitem{V364}
+A. V\'azquez Velasco, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/d099f0f5fc897eec1d5cb801e4b92e959541daaf/partials/r364-betke-wills-enlargements/PROOF.md\#L232-L275}{\emph{Universal lattice-point enlargements:
+a planar criterion, finite bounds, and a projection obstruction}},
+R364, 14 December 2026, \S6.
+
+\bibitem{W73}
+J. M. Wills, \href{https://doi.org/10.5169/seals-29451}{Zur
+Gitterpunktanzahl konvexer Mengen}, \emph{Elem. Math.} \textbf{28}
+(1973), 57--63, especially
+\href{https://images.sub.uni-goettingen.de/iiif/image/gdz:PPN378850199_0028:00000063/full/1200,/0/default.jpg}{p.~59}
+and \href{https://images.sub.uni-goettingen.de/iiif/image/gdz:PPN378850199_0028:00000064/full/1200,/0/default.jpg}{p.~60}.
+
+\bibitem{W78}
+J. M. Wills, \href{https://doi.org/10.5169/seals-40782}{Gitterzahlen
+und innere Volumina}, \emph{Comment. Math. Helv.} \textbf{53}
+(1978), 508--524.
+
+\end{thebibliography}
+\end{document}

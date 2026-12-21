@@ -1,0 +1,1298 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.05in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Unit gaps, lattice points and totally separable balls in dimension 24},
+ pdfauthor={Wren Aquila},pdfsubject={Discrete geometry},
+ pdfkeywords={Wills functional, lattice points, successive cuts, totally separable packing}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\W}{\mathcal W}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Sphere}{S^{22}}
+\title[Unit gaps in dimension 24]
+ {Unit gaps, lattice points and totally separable balls in dimension 24}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 52A40. Secondary 11H06, 52C07, 52C17}
+\keywords{Wills functional, lattice points, successive cuts, totally separable packing}
+\begin{document}
+\begin{abstract}
+Dimension 24 is the first dimension in which the Wills functional of
+the convex hull of two bodies at distance one can be smaller than the
+sum of their Wills functionals. We prove the opposite inequality for
+polytopes in this dimension if every edge has length at least one half.
+We determine the equality case. This proves Wills's lattice point
+inequality in dimension 24 and gives the dimension-24 answers to
+Bezdek and L\'angi's problem on successive cuts and Bezdek's cube
+conjecture for totally separable balls. In particular the maximum
+upper density of totally separable packings of equal balls is
+$\kappa_{24}/2^{24}$, where $\kappa_{24}$ is unit ball volume.
+We also give a shorter argument for lattice points.
+\end{abstract}
+\maketitle
+
+\section{A unit gap in dimension 24}
+For a nonempty compact convex set $K\subset\R^d$ let
+$\W(K)=\sum_{j=0}^d V_j(K)$ be the Wills functional. We use
+Steiner's normalization of intrinsic volumes \cite{Sch},
+\[
+ \vol_d(K+sB^d)=\sum_{j=0}^d \kappa_{d-j}s^{d-j}V_j(K)
+ \qquad(s\ge0),
+\]
+where $B^d$ is the unit ball and $\kappa_d$ its volume, with
+$\kappa_0=V_0(K)=1$. Lower-dimensional sets are allowed.
+Intrinsic volumes are continuous valuations, invariant under isometric
+embeddings and monotone under inclusion. The sum is strictly monotone
+since $V_1$ is a positive multiple of mean width. Hadwiger's formula
+\cite[p.~214, (1.2)]{H75}
+\[
+ \W(K)=\int_{\R^d} e^{-\pi\dist(x,K)^2}\dd x
+\]
+follows by integrating Steiner's formula against
+$2\pi s e^{-\pi s^2}\dd s$. It gives multiplicativity on orthogonal
+products. Thus a box of side lengths $a_i$ has functional
+$\prod_i(1+a_i)$.
+
+\begin{theorem}\label{th:gap}
+Let $E,F\subset\R^{24}$ be nonempty convex polytopes with
+$\dist(E,F)\ge1$. Suppose that every edge of both polytopes has length
+at least $1/2$. A point has no edges and a segment counts as its own
+edge. Then, for $K=\conv(E\cup F)$,
+\[
+                     \W(K)\ge\W(E)+\W(F).
+\]
+Choose any orthonormal coordinates and origin such that $E$ lies at
+heights $t\le0$ and $F$ at heights $t\ge1$. Equality holds exactly when
+\[
+ K\cap\{t\le0\}=E,\qquad K\cap\{t\ge1\}=F,\qquad
+ K\cap\{0\le t\le1\}=A\times[0,1]
+\]
+for some $A\subset\R^{23}$ in these coordinates.
+\end{theorem}
+A closest pair gives such coordinates. The prism generators at
+equality are perpendicular to the chosen height planes. The assumption
+concerns only edges of $E$ and $F$. We do not claim an optimal lower
+bound on their lengths.
+
+Hadwiger \cite[p.~219, (2.7)]{H75} in 1975 proposed the inequality
+for all compact convex sets at distance at least one, as a route to
+the lattice point problem. Betke \cite[pp.~208--209]{B77} in December
+1977 disproved it in sufficiently large dimensions by taking a unit
+ball in a hyperplane and a point one unit above its centre. In
+\cite[Theorem~1 and \S3.3]{A} (20 December 2026, revised 21 December)
+we proved the unrestricted inequality with the above equality condition for
+$1\le d\le23$. For base radius $s$ in Betke's example the difference
+between the two sides is
+\[
+ \left(\frac{d-1}2-\frac{\pi(d-2)}6\right)s^2+O_d(s^3)
+ \qquad(s\downarrow0).
+\]
+It is negative for small $s>0$ in every $d\ge24$. Approximation of
+the base by polytopes shows the need for a restriction even for
+polytopes. In dimension 24 the deficit for arbitrary bodies is at most
+$7/100007$, and at $s=423/5000$ it exceeds $6.77\cdot10^{-5}$
+\cite[\S4.4]{A}.
+
+When the joint affine span has dimension at most 23, the earlier
+inequality applies by isometric invariance. This observation applies
+at every split of the point sets below, even for lattice points in a
+skew subspace. No lattice identification is needed. The extension
+concerns full-dimensional hulls.
+
+\subsection{Lattice points}
+Write $G(K)=\#(K\cap\Z^d)$, counting points on the boundary when
+they belong to $K$. For bounded convex sets we take geometric
+functionals on the closure, as in Wills \cite[p.~57]{W73}.
+The upper inequality in Wills \cite[p.~60, (6)]{W73} (May 1973)
+is, in Wills's notation with $\alpha_\nu=\kappa_\nu$ and
+quermassintegrals $W_\nu$,
+\[
+ G\le \sum_{\nu=0}^n \binom n\nu\frac{W_\nu}{\alpha_\nu}
+        =\sum_{j=0}^n V_j(K).
+\]
+Wills gives the cube $[0,q]^n$ with integral $q>0$ as a sharp example.
+We use $d$ for the dimension and reserve $\alpha_k$ below for a
+ratio of ball volumes.
+Wills \cite[p.~509]{W78} dated the conjecture to 1971. This is a
+different question from the two radius conjectures on p.~59 of
+\cite{W73}.
+
+\begin{corollary}[Wills's upper bound]\label{cor:lattice}
+Every nonempty bounded convex $K\subset\R^{24}$ satisfies
+$G(K)\le\W(K)$. Equality holds exactly for products of closed
+coordinate intervals with integer endpoints, including intervals of
+length zero.
+\end{corollary}
+
+The planar estimate is due to Nosarzewska \cite{N} (1948).
+Ehrhart \cite[Theorem~2]{E} in 1964 gave the equality case in the
+plane. In 1975 Overhagen \cite{O} recorded the conjectured equality
+case and proved the result in three dimensions. Hadwiger
+\cite[p.~220, note~3]{H75} credits Betke and Overhagen jointly.
+For special cases see Hadwiger and Wills \cite{HW73,HW} (1973--74),
+including a class of bodies of revolution through dimension six,
+numerically through 20, as reported in \cite[p.~509]{W78}. For lattice
+zonotopes in all dimensions see the result of Betke reported there,
+Hadwiger \cite[p.~272]{H79} (1979) and Betke and Gritzmann
+\cite{BG} (1986). Orthogonal products in coordinate blocks preserve
+the bound \cite[p.~32]{Kampf}. In 1979 Hadwiger \cite{H79} gave
+simplex counterexamples for $d\ge441$. Betke and Henk
+\cite[\S\S1, 3]{BH} (1993) obtained counterexamples in every
+$d\ge207$, beginning with 14 times the coordinate crosspolytope in
+dimension 207, announced by Henk \cite[p.~7]{H91} in 1991.
+The general bound with equality through 23 is \cite[Corollary~2]{A}.
+The range $25\le d\le206$ remains undecided here.
+
+Wills's 1981 conjecture concerns the individual Ehrhart coefficients
+$g_i\le2^i\binom di$ of origin-symmetric lattice polytopes with the
+origin their only interior lattice point. Goel \cite{Goel}
+(16 November 2026) gives the universal range $d\le4$ for that problem.
+The Betke--Henk--Wills conjecture concerns successive minima, see
+Wang \cite{Wang} (2026).
+
+\subsection{The optimal coefficient and the enclosing box}
+For Henk's problem \cite[p.~2089]{Henk} (2004) consider
+\[
+ C_d^*=\sup_K\frac{G(K)-V_d(K)-V_{d-1}(K)}{\sum_{j=0}^{d-2}V_j(K)}
+ \qquad(d\ge2).
+\]
+Corollary~\ref{cor:lattice} gives $C_{24}^*=1$, with exactly the
+integral boxes of that corollary as maximizers. The denominator is at
+least one. The projection bound in \cite[Theorem~3]{A} gave
+$C_{24}^*\le24$, and \cite[Corollary~2]{A} gave $C_d^*=1$ for
+$2\le d\le23$.
+
+Henk \cite[p.~7]{H91} reported an earlier result with Betke allowing
+$1+\epsilon$ on $V_{d-1}$ for any fixed $\epsilon>0$.
+AlecKriebel \cite{Kr} (10 October 2026) gave a bound for fixed lattice
+width in every $d\ge2$. Henriksson \cite[Theorem~1.1, \S6.4]{Hen}
+(30 October 2026) proved finiteness for all $d\ge2$ with explicit
+constants and asked for the optimum and the maximizers in low
+dimensions. V\'azquez Velasco \cite{Vdis} (14 December 2026) obtained
+a two-sided discrepancy estimate for $d\ge2$ with leading mixed volume
+$\tfrac d2 V(K[d-1],B_1^d)$, where $B_1^d$ is the coordinate
+crosspolytope, and a dimension-dependent constant times
+$\sum_{j\le d-2}V_j(K)$.
+
+V\'azquez Velasco's separate manuscript \cite[(1)--(2), (6)]{V203} of the same date
+also settles the enclosing-box question in every dimension.
+For a uniform random sign vector $\varepsilon$ and $A_j(K)$ the sum of
+$j$-volumes of coordinate projections it gives
+\begin{align*}
+ G(K)&\le V_d(K)+\Phi_d(K)+\sum_{j=0}^{d-2}A_j(K),\\
+ \Phi_d(K)&=\E\big[\|\varepsilon\|\,
+ \vol_{d-1}(\operatorname{proj}_{\varepsilon^\perp}K)\big]
+ \le V_{d-1}(K).
+\end{align*}
+This includes degenerate sets. For any containing coordinate box
+$Q$, even with real endpoints, $A_j(K)\le V_j(Q)$, giving
+\[
+ G(K)\le V_d(K)+V_{d-1}(K)+\sum_{j=0}^{d-2}V_j(Q).
+\]
+Ehrhart \cite[p.~145, (6)]{E} proposed the three-dimensional bound
+with the actual coordinate widths in 1964. Henk recorded the general
+question with the smallest coordinate box \cite[p.~7]{H91} in 1991
+and the smallest lattice box \cite[p.~2089]{Henk} in 2004.
+
+As recorded in the 21 December revision of \cite[\S1.2]{A},
+the diagonal projection estimate of V\'azquez Velasco already implies
+the order one bound of Theorem~3 there and hence the box inequality.
+V\'azquez Velasco also gives the binomial remainder and characterizes equality for
+full-dimensional sets with the smallest integral box
+\cite[(3), \S5]{V203}. Theorem~3 of \cite{A} treats higher orders
+through 22 and gives equality statements including degenerate sets.
+The sums $A_j(K)$ can exceed $V_j(K)$, so the order one estimate alone does
+not imply Corollary~\ref{cor:lattice}.
+
+\subsection{The two packing questions}
+A packing is \emph{totally separable} if for every pair a hyperplane
+separates its two balls and misses the interiors of \emph{all} balls
+of the packing. We require this global condition throughout the
+packing statements. Kert\'esz \cite{K} in September 1988 proved that a
+cube in $\R^3$ containing a totally separable family of $N$ open balls
+of radius $r$ has volume at least $8Nr^3$, giving the sharp density
+$\pi/6$. See also Brass, Moser and Pach \cite[p.~155]{BMP} (2005)
+and the discussions of higher dimensions by Bezdek, Szalkai and
+Szalkai \cite{BSS} (2015, published 2016) and Oliwa \cite{Oli} (2018).
+
+Bezdek \cite[p.~2, Conjecture~1]{B21} (version 5, 14 May 2021)
+proposed the following extension. If a $d$-dimensional cube $Q$
+contains a totally separable packing of $N$ balls of radius one in
+$\R^d$, $d\ge4$, then $\vol_d(Q)\ge N2^d$, implying that the maximum
+upper density is $2^{-d}\kappa_d$.
+
+Bezdek and L\'angi \cite[pp.~19--20, Problem~7]{BL}
+(29 July 2024, revised 12 January 2025) ask whether, if a
+$d$-dimensional cube of volume $V>0$ in $\R^d$, $d>3$, is partitioned
+into $N>1$ convex cells by $N-1$ successive hyperplane cuts, just
+one cell being divided by each cut, such that each cell contains a
+ball of radius $r>0$, then $V\ge2^d Nr^d$. Their Theorem~3.13
+derives the three-dimensional case from the method of Kert\'esz
+and gives a lower bound $24Nr^2$ on the sum of cell surface areas.
+Here we address the volume question only.
+
+\begin{corollary}\label{cor:cuts}
+In dimension 24 consider either of the following sets of $N\ge1$
+centres, in units of the common ball diameter.
+\begin{enumerate}
+\item Choose one ball in each of $N$ cells of a convex container
+obtained by $N-1$ successive hyperplane cuts, one cell at a time.
+\item Take any totally separable packing of $N$ balls.
+\end{enumerate}
+For the hull $K$ of the centres, $N\le\W(K)$. If a rectangular box
+of side lengths $L_i$ contains the balls, $\prod_i L_i\ge N$.
+Equality in the box bound holds exactly for integral side lengths
+and the full grid of centres
+\[
+ \prod_{i=1}^{24}\{1/2,3/2,\ldots,L_i-1/2\}
+\]
+in coordinates along the edges from a corner.
+The maximum upper density of totally separable packings of equal
+balls is $\kappa_{24}/2^{24}$.
+\end{corollary}
+
+Restoring radius $r$ gives box volume at least $N(2r)^{24}$.
+Taking $r=1$ gives Bezdek's normalization. These conclusions extend
+\cite[Theorem~5 and Corollary~6]{A} from $1\le d\le23$ by one
+dimension. For the planar centre inequality see also Bezdek and
+L\'angi \cite[Theorem~1]{BL20} (2020). The earlier deficit bound
+in dimension 24 gave the estimates
+$G(K)-1\le1.00007(\W(K)-1)$ and, for the two kinds of centre
+hulls, $N-1\le1.00007(\W(K)-1)$, with the same factor in the density
+bound \cite[\S4.4]{A}. We draw no higher-dimensional conclusion.
+
+\subsection{Splitting the point sets}
+We recall the argument of \cite[\S\S2.3--2.4]{A}. At each node of a
+binary splitting of a finite set take the hull of the points there.
+Suppose each split gives two nonempty subsets with a projection gap
+of at least one and that the leaves are singletons. Any two distinct
+points are at distance at least one by the cut separating them, so
+every edge of every node hull has length at least one. The gap
+persists under taking hulls. Theorem~\ref{th:gap} applies at each
+split and gives at the root a functional at least the number of leaves.
+
+\begin{proof}[Proof of Corollary~\ref{cor:lattice}]
+For a compact convex set with a positive count, split the lattice
+points at half-integer levels in any coordinate in which they differ.
+This gives $G(K)\le\W(\conv(K\cap\Z^{24}))\le\W(K)$.
+An empty count gives strict inequality. At equality $K$ must equal
+its lattice hull, and every admissible first split must give equality.
+For any coordinate, split at each half-integer between the extrema
+in turn as first split. The slab between the adjacent integer levels
+must be a prism parallel to the coordinate axis. Consecutive slabs
+have identical sections at the level they share. Membership therefore
+persists under any change of that coordinate within its range.
+Doing this in all coordinates gives the integral box. Conversely such
+boxes give equality by the product formula.
+
+Passing to the closure can only increase the count. At equality
+the original set must then contain every vertex of its closure box
+and hence the whole box.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cuts}]
+Each selected centre is at least $1/2$ inside every ancestral cutting
+half-space. This supplies the required splitting. In a totally
+separable family a separator for any chosen pair assigns every ball
+to one side or the other. Recurse in the two subfamilies.
+Thus both cases give $N\le\W(K)$.
+
+In a containing box the centres lie in
+$Q'=\prod_i[1/2,L_i-1/2]$, with $\W(Q')=\prod_i L_i$.
+At equality $K=Q'$ by strict monotonicity, and each split gives
+equality. Whenever a node hull is a box, its slab within distance
+$1/2$ of the cutting plane is a prism along the unit normal $e$.
+This forces $e$ to vanish in every zero-width coordinate. If
+$e_i e_j\ne0$ for $i\ne j$, intersect the middle section with a line
+through a point of that section in direction
+$e_j\mathbf e_i-e_i\mathbf e_j$, where $\mathbf e_i$ are coordinate
+unit vectors. An endpoint lies at a bound of coordinate $i$ or $j$
+and cannot move both ways along $e$, contradicting the prism.
+
+Every such cut is therefore axial. The two child hulls are boxes by
+Theorem~\ref{th:gap}, replacing one interval $[a,b]$ by $[a,c]$ and
+$[c+1,b]$. Induction back from the singleton leaves gives integral
+widths and the full step-one grid in each node box. At the root this
+gives the asserted grid, realized by cutting into unit cubes and
+also totally separable by coordinate planes.
+
+For density use the expanding balls of \cite[Definition~4]{BL}.
+The $N_R$ balls of diameter one meeting $RB^{24}$ have centres in
+$(R+1/2)B^{24}$. Thus
+\[
+ N_R\le\W((R+1/2)B^{24})=\kappa_{24}R^{24}+O(R^{23}).
+\]
+The volume covered in the observation ball is at most
+$N_R\kappa_{24}/2^{24}$. Divide by $\kappa_{24}R^{24}$ and take
+the upper limit. The integer grid attains the bound, by unit cubes
+and their boundary error of order $R^{23}$. We claim no uniqueness
+for infinite packings.
+\end{proof}
+
+\subsection{A different volume inequality}
+Conjecture~3 of Bezdek and L\'angi \cite[p.~21]{BL} concerns the
+volume of the hull of the balls. With $q_i=\kappa_i/2^i$ and $K$
+the centre hull in diameter-one units, the sausage inequality is
+\[
+ \vol_d(K+\tfrac12 B^d)=q_d+\sum_{j=1}^d q_{d-j}V_j(K)
+           \ge q_d+(N-1)q_{d-1}.
+\]
+For $d=24$ the centre estimate for the two classes implies this since $q_0=q_1=1$ and
+$q_i$ decreases for $i\ge1$ by slicing. The weights do not give
+the reverse inference. Stolzenberg's result of 3 December 2026
+\cite{St24} covers arbitrary packings in dimension 24, including the
+equality case of collinear centres at consecutive unit spacings.
+Stolzenberg's preprint of 7 December \cite[Theorem~1.1]{St} treats all $d\ge5$.
+For totally separable packings with $3\le d\le41$, $N>1$, see
+wispiANt \cite{wis} (17 December 2026), whose proof also splits
+the centres recursively.
+
+In dimension three there are counterexamples to the sausage inequality
+among unrestricted packings of every sufficiently large size \cite[p.~5]{HW21}.
+Zihan Liu \cite[Theorem~B, (1.2)]{Liu} (20 December 2026) proposes
+a computer-assisted proof of the alternative of Betke, Henk and Wills
+\cite{BHW94}, as formulated in \cite[Conjecture~3.5]{HW21}. For $N\ge1$
+points at mutual distances at least one, their hull $K$ and every
+$r>0$, the alternative reads
+\[
+ \vol_3(K+rB^3)\ge\pi r^2(N-1+4r/3)
+ \quad\text{or}\quad
+ \vol_3(K+rB^3)>N/\sqrt2 .
+\]
+At $r=1/2$ the first alternative is the sausage bound
+$\pi/6+(N-1)\pi/4$. The second means that the fraction of the hull
+of the balls occupied by them is strictly below $\pi/\sqrt{18}$.
+For $N\ge4$ this second alternative alone falls short of the sausage
+bound. For coplanar centres the computation of \cite[\S7]{Liu},
+applied at radius $1/2$, reduces the bound to Oler's inequality,
+which applies since $1/2<\sqrt3/\pi$. The equality case is proved in
+\cite[\S2.5]{A}. After division by $\pi/4$ the coefficient of area
+is $4/\pi$, strictly above Oler's $2/\sqrt3$, so equality requires
+collinear centres.
+
+\subsection{Plan of the proof}
+We retain a gradient term and a curvature term in the slab calculation
+of \cite{A}. A quantitative monotonicity estimate then suffices for
+a separate proof of Corollary~\ref{cor:lattice} in
+Section~\ref{sec:lattice}. For general polytopes we have to control
+changes of supporting vertex. Nearly vertical edges require varying
+the tilt of the normal. In the proof of Theorem~\ref{th:gap} the edge hypothesis enters only in
+Section~\ref{sec:walls}, in the estimate for the mass of a change
+of vertex.
+
+\section{Two terms retained in the slab argument}\label{sec:slab}
+For two horizontal polytopes $A,B\subset\R^{23}$ put
+\[
+ H=\conv((A\times\{0\})\cup(B\times\{1\})),\quad
+ p=h_B-h_A,\quad \Delta=\W(H)-\W(A)-\W(B)
+\]
+with $h$ the support function on $\Sphere$. Write $n=22$ for the
+dimension of this sphere, $\sigma$ for uniform probability on it, and
+$T_A=\nabla^2 h_A+h_A I$. Its trace $\Delta_S h_A+n h_A$ is a positive
+measure, using the Laplacian with nonpositive spectrum and the
+normalization relative to $\sigma$. Define the odd piecewise linear function
+\[
+ u(s)=\begin{cases}
+ s&0\le s\le .13,\\
+ 2.6(.18-s)&.13<s<.18,\\
+ 0&s\ge .18 .
+ \end{cases}
+\]
+Write $u=u(p)$ inside integrals. Put $D_0=\{|p|<.18\}$ and
+\[
+ U=\int u^2\dd\sigma,\quad P=\int_{D_0}|\nabla p|^2\dd\sigma,\quad
+ T=\int u^2\dd\tr(T_A+T_B).
+\]
+Decimal constants are exact rationals.
+\begin{lemma}\label{l:slab}
+One has
+\[
+             \Delta\ge -.021 U+.40P+.0009T.
+\]
+The inequality is strict if $\{|p|>.13\}$ has positive measure.
+\end{lemma}
+\begin{proof}
+We recall the section formula and multiplier argument of
+\cite[\S\S3--4, (12)--(25)]{A} in the normalization needed here.
+First assume smooth supports with positive curvature radii.
+Write $m=23$,
+\[
+ I_k=\frac1{k\kappa_k},\qquad \alpha_k=\frac{k\kappa_k}{\kappa_{k-1}},
+ \qquad R_t=(1-t)T_A+tT_B.
+\]
+Ordinary sphere area is $\dd\sigma/I_m$. For $1\le k\le m$ put
+\[
+ \dd\mu_k(t)=\frac{I_k}{I_m} e_{m-k}(R_t)\dd\sigma,\qquad
+ \mu_0(t)=\vol_m((1-t)A+tB),
+\]
+where $e_j$ is the elementary symmetric function of degree $j$ of
+the eigenvalues. In particular $\mu_m=\sigma$. An integral against
+$\mu_0$ means multiplication by this scalar. Define $\mathcal H_0=1$
+and for $s\ge0$, $k\ge1$ define
+\[
+ \lambda_k(s)=k\int_s^\infty(x-s)(1+x^2)^{-1-k/2}\dd x,\qquad
+ \mathcal H_k(s)=\lambda_k(s)+\alpha_k s/2.
+\]
+Then $\mathcal H_k(0)=1$, $\mathcal H_k'(0)=0$ and
+$\mathcal H_k''(s)=k(1+s^2)^{-1-k/2}$.
+By the section identity of \cite[\S3]{A},
+\begin{equation}\label{eq:sec}
+ \W(H)-\tfrac12(\W(A)+\W(B))
+ =\int_0^1\sum_{k=0}^m\int\mathcal H_k(|p|)\dd\mu_k(t)\dd t.
+\end{equation}
+The masses of $\mu_k$ are $V_{m-k}((1-t)A+tB)$. Both formulas
+use the exterior Jacobian $\det(R_t+rI)$ at normal distance $r$.
+
+For clarity, the identity comes from taking the maximum in $t$ of
+$\exp(-\pi(\dist(x,(1-t)A+tB)^2+(y-t)^2))$ at $(x,y)$.
+This function is log concave by interpolating nearest points, and
+Lipschitz in $t$. Its maximum is half the sum of its endpoint values
+plus half its total variation. For the latter term the derivative of
+half the squared horizontal distance is $-rp$ at exterior points,
+by the supporting plane at the nearest point. Integration in $y$
+therefore gives
+$e^{-\pi r^2}\pi\int_\R |y+rp|e^{-\pi y^2}\dd y$.
+Averaging the factor after $e^{-\pi r^2}$ against
+$r^{k-1}e^{-\pi r^2}\dd r/I_k$ gives $\mathcal H_k(|p|)$ by the
+second derivative and the data at zero. The interior gives $\mu_0$.
+
+Use $f_0(v,s)=v$ and locally Lipschitz functions $f_k$ for
+$1\le k\le22$ on $[0,1]\times[0,\infty)$ with values in $[0,1]$,
+nonincreasing in $s$, such that
+\begin{gather}
+ f_k(0,s)=0,\qquad f_k(1,s)=1,\qquad f_k(v,0)=v,\notag\\
+ r_k(v,s):=\lambda_k(s)+\alpha_k s f_{k-1}(v,s)-\partial_v f_k(v,s)
+ \ge0 .\label{eq:step}
+\end{gather}
+The derivative inequality holds for each $s$ and almost every $v$.
+
+Appendix~\ref{sec:cert}
+constructs such functions with the following extra properties.
+Put $F(s)=\int_0^1 f_{22}(v,s)\dd v$. Then
+\begin{align}
+ M_{23}(s)&:=\lambda_{23}(s)+\alpha_{23}s F(s)-1\ge -.021u(s)^2,
+ \label{eq:M}\\
+ M_{23}(s)&>0 \quad(s\ge .13),\notag\\
+ -F'(s)&\ge .75\quad\text{for a.e. }s\in(0,.18),\label{eq:F}\\
+ r_{22}(v,s)&\ge .0037s^2\quad(0\le s\le .18,\ \text{a.e. }v).
+ \label{eq:r}
+\end{align}
+
+Set $b_0=t-1/2$ and
+\[
+ b_k(t,p)=
+ \begin{cases}
+  1/2-f_k(1-t,p)&p\ge0,\\
+  f_k(t,-p)-1/2&p<0 .
+ \end{cases}
+\]
+These are nondecreasing in $p$ and go from $-1/2$ to $1/2$ in $t$.
+For either sign,
+$\mathcal H_k(|p|)-\partial_t b_k-\alpha_k p b_{k-1}$
+equals $r_k(v,|p|)$, with $v=1-t$ or $t$, respectively.
+
+Differentiate $\sum_{k=0}^{22}\int b_k\dd\mu_k(t)$.
+The volume derivative is $\mu'_0=\alpha_1\int p\dd\mu_1$.
+For $1\le k\le22$ the part from the measure derivative is
+\begin{align*}
+ \int b_k\,\partial_t\dd\mu_k
+  &=\alpha_{k+1}\int p b_k\dd\mu_{k+1}\\
+  &\quad-\frac{I_k}{I_m}\int \partial_p b_k
+  \langle D e_{m-k}(R_t)\nabla p,\nabla p\rangle\dd\sigma .
+\end{align*}
+Indeed the Newton tensor $D e_{m-k}$ is positive semidefinite,
+divergence free and has trace $k e_{m-k-1}$, so the formula follows by
+integration by parts and $k I_k/I_{k+1}=\alpha_{k+1}$
+\cite[Lemma~9]{A}. The formula holds for our Lipschitz multipliers by
+the chain rule. The gradient of $p$ vanishes almost everywhere on each
+exceptional level of the piecewise smooth multipliers.
+
+After integration in $t$ the endpoint difference is
+$(\W(A)+\W(B))/2-1$, since the omitted mass is one. Subtract
+this identity and the missing one from \eqref{eq:sec}. The last
+measure contributes $\int M_{23}(|p|)\dd\sigma$, including the
+subtracted one, since
+\[
+ \int_0^1 p b_{22}(t,p)\dd t=|p|(1/2-F(|p|)).
+\]
+All remainders and all gradient integrals now enter $\Delta$ with
+positive sign. Retain the two terms for $k=22$.
+
+First, $D e_1=I$ and $\int_0^1\partial_p b_{22}(t,p)\dd t=-F'(|p|)$
+off the breakpoints for either sign of $p$. Since
+$I_{22}/I_{23}=\alpha_{23}/22$ and $\alpha_{23}>11.8$, this gives
+at least $.75\alpha_{23}P/22\ge .40P$.
+Second, \eqref{eq:r} gives $r_{22}\ge .0037u(p)^2$ everywhere it is
+defined, using \eqref{eq:step} outside the support of $u$.
+Its integral against $\dd\mu_{22}(t)\dd t$ is at least
+$.0037\alpha_{23} T/44\ge .0009T$, since
+$\int_0^1 R_t\dd t=(T_A+T_B)/2$.
+Together with \eqref{eq:M} this proves the smooth estimate.
+
+For polytopes approximate both supports by rotational averaging
+near the identity and add a vanishing ball, as in \cite[Proposition 11]{A}. The trace measures converge weakly, by the
+distributional formula, positivity and convergence of their masses.
+The weights $u^2$ converge uniformly. Gradients converge at almost
+every direction by convergence of support points at directions with
+unique maximizers. Fatou applies on the open slope range $|p|<.18$, and $M_{23}$
+is continuous. This proves the lemma, including strictness.
+\end{proof}
+
+\section{The cost of passing to a smaller body}\label{sec:loss}
+We need a quantitative form of monotonicity for $m\ge3$. On $S^{m-1}$ use
+probability area $\sigma_m$ and let $C\supseteq D$ be nonempty convex
+compact sets in $\R^m$ with $g=h_C-h_D$. For every $l>0$,
+\begin{equation}\label{eq:loss}
+ \W(C)-\W(D)\ge
+ (\alpha_m-\pi(m-1)l)\int g\dd\sigma_m+
+ \pi\int_{\{g<l\}}|\nabla g|^2\dd\sigma_m .
+\end{equation}
+Indeed the first two nonconstant intrinsic volumes are
+\[
+ V_1(C)=\alpha_m\int h_C\dd\sigma_m,\qquad
+ V_2(C)=\pi\int h_C\tr T_C\dd\sigma_m .
+\]
+These follow from \cite[(12)]{A} by integration by parts, using
+$\int 2e_2(T_C)=(m-2)\int h_C\tr T_C$ from the divergence-free
+Newton tensor and $(m-2)I_{m-2}/I_m=2\pi$.
+For smooth supports, $\int h_C\tr T_D\dd\sigma_m$ is symmetric
+in $C,D$ by integration by parts. Thus the $V_2$ difference is
+$\pi\int g\dd\tr(T_C+T_D)$.
+In this integral use
+\[
+ g\,\tr(T_C+T_D)\ge \min(g,l)\tr(T_D-T_C)
+           =\min(g,l)(-\Delta_S g-(m-1)g).
+\]
+Indeed the difference of the two sides of the inequality has
+coefficients $g+\min(g,l)$ and $g-\min(g,l)$ on the two positive traces.
+Integration by parts with $\min(g,l)$ gives the indicated gradient
+integral and costs at most $(m-1)l\int g\dd\sigma_m$ before multiplication
+by $\pi$. This gives \eqref{eq:loss} since all higher intrinsic
+volumes are monotone. Common smoothing preserves inclusion and the
+passage to the limit is as in Lemma~\ref{l:slab}.
+
+\section{A shorter proof for lattice points}\label{sec:lattice}
+We prove Corollary~\ref{cor:lattice} directly from the last two
+sections and dimension 23. Take the closure as before.
+Replace the original set by the hull $K$ of its lattice points,
+assuming the count is positive. At all integer heights from the minimum to the maximum
+of the last coordinate write $C_i$ for its
+sections, $A_i$ for the horizontal hulls of their lattice points when
+nonempty, and $G_i$ for the corresponding counts. The single-level
+case follows in dimension 23 by \cite[Corollary 2]{A}. Otherwise
+valuation and monotonicity on each piece give
+\[
+ \W(K)-\sum_i G_i\ge \sum_i(\W(C_i)-G_i)+\sum_i\Delta(C_i,C_{i+1}).
+\]
+For a nonempty lattice layer put $g_i=h_{C_i}-h_{A_i}$. By
+\cite[Corollary 2]{A} and \eqref{eq:loss} with $l=.08$,
+\[
+ \W(C_i)-G_i\ge \int \big(6g_i+3\ind_{\{g_i<.08\}}|\nabla g_i|^2\big)
+                  \dd\sigma .
+\]
+Here $\alpha_{23}-22\pi(.08)>6$ and $\pi>3$.
+For a section with no lattice points use the constant integrand one,
+since $C_i$ is still nonempty.
+
+Allocate half of each layer's integrand to each adjacent slab.
+For $p=h_{C_{i+1}}-h_{C_i}$ the only possible loss in
+Lemma~\ref{l:slab} is at $0<|p|<.18$, of size at most $.021p^2$.
+An empty layer or $g_i$ or $g_{i+1}$ at least $.08$ gives a strict surplus.
+Otherwise the exposed vertices of $A_i,A_{i+1}$ in almost every
+direction are integer vectors. If they coincide then
+$|p|\le g_i+g_{i+1}$, so the available $3(g_i+g_{i+1})$ suffices strictly. If distinct, their difference
+has length at least one and radial component of absolute value at
+most $.18+2(.08)=.34$. Its tangential component is
+$\nabla p+\nabla g_i-\nabla g_{i+1}$. Consequently the sum of the three
+squared gradient norms is at least $(1-.34^2)/3$. Their available
+coefficient is at least $.40$. This gives a strict surplus since
+$.40(1-.34^2)/3>.021(.18)^2$.
+A nonzero $p$ somewhere gives strictness by continuity and the strict
+part of Lemma~\ref{l:slab}. Thus equality requires identical sections
+and equality in the dimension-23 bound on each. The hull of the lattice
+points is then their product with the full height interval, since
+all vertices are lattice points and the endpoint sections coincide. Strict
+monotonicity accounts for the initial passage to this hull.
+
+\section{Averaging tilted supporting planes}\label{sec:tilt}
+We prove Theorem~\ref{th:gap}. Set $K=\conv(E\cup F)$, take $A,B$ to
+be its sections at zero and one, and write $C_-,C_+$ for its parts
+at heights $\le0$ and $\ge1$. Valuation across the two horizontal cuts and inclusion of the
+hull $H$ of the sections in the middle piece give, as in
+\cite[(11)]{A},
+\begin{equation}\label{eq:split}
+ \W(K)-\W(E)-\W(F)
+ \ge \Delta(A,B)+\W(C_-)-\W(E)+\W(C_+)-\W(F).
+\end{equation}
+Use coordinates $(a,t)$ on the lower side, $(b,1-t)$ on the upper side,
+so in each system the outer part has last coordinate nonpositive.
+Let $H_1(\theta,z),H_2(\theta,z)$ be the support functions of $E,F$ in
+these systems evaluated at the unnormalized normal $(\theta,z)$.
+Here $\theta\in\Sphere$ and $.18\le z\le .4$. On $D_0$ the supports of
+$C_-,C_+$ are exactly $h_A(\theta),h_B(\theta)$ at these normals.
+Indeed the support of a horizontal section is concave in height, and its
+secant slope from zero to one is $p$. Outside this interval the secant
+line gives an upper bound, so the slopes $z+p$ and $z-p$ in the local coordinates are
+both positive on $D_0$. Put
+\[
+ g_1=h_A-H_1,\qquad g_2=h_B-H_2,\qquad g=g_1+g_2 .
+\]
+On this domain the gaps are nonnegative, nondecreasing and concave
+in $z$, since the $H_i$ are maxima of affine functions with
+nonpositive slopes. Set $l=.08$ and $\chi=(1-g/l)_+$.
+In what follows $\nabla$ without a subscript is the spherical gradient
+in $\theta$ only.
+
+Average in $z$ with the probability density
+\[
+ \psi(z)=\frac{1}{.13}\min\{50(z-.18),1.8-4z\}
+                  \qquad(.18\le z\le .4).
+\]
+Write $\langle f\rangle=\int_{D_0}\int_{.18}^{.4}
+ f\psi\dd z\dd\sigma$, and set
+\[
+ G=\langle g\rangle,\qquad
+ D^2=|\nabla g_1|^2+|\nabla g_2|^2,\qquad
+ L=\langle\ind_{\{g<l\}} D^2\rangle .
+\]
+Here and below $G$ without an argument denotes the averaged gap.
+The two pieces of $\psi$ meet at $.2$ and have total integral one.
+The mean of $(z-.18)/.22$ is greater than $1/3$.
+Concavity gives $\int g\psi\dd z\ge g(\theta,.4)/3$
+by comparison with the chord from $(.18,0)$.
+Since $\sup\psi<8$ and $(\psi')_+\le 50/.13$ in the interior,
+\begin{equation}\label{eq:vertical}
+ \langle g_z\rangle\le24G,\qquad
+ \int_{D_0}\int_{.18}^{.4}(\psi')_+ g_z\dd z\dd\sigma\le1200G .
+\end{equation}
+
+\begin{lemma}\label{l:outer}
+The two outer differences in \eqref{eq:split} sum to at least
+$.6G+.4L$.
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:loss} in dimension 24 with $l=.08$ on each side.
+The gap on the unit sphere is $g_i/\sqrt{1+z^2}$ for these tilts.
+The map $(\theta,z)\mapsto(\theta,z)/\sqrt{1+z^2}$ pulls back the
+spherical metric to $(1+z^2)^{-1}g_S+(1+z^2)^{-2}\dd z^2$, with
+$g_S$ the metric of $\Sphere$,
+so the squared gradient of the unit gap dominates $|\nabla g_i|^2$.
+Also $g<l$ implies $g_i/\sqrt{1+z^2}<l$ for both sides.
+The probability area element on $S^{23}$ in these coordinates is
+\[
+ c(1+z^2)^{-12}\dd z\dd\sigma,\qquad
+ c=\frac{4^{11}(11!)^2}{\pi (22)!}>1.8.
+\]
+Its density is at least $.13\psi$ in our interval. On each interval
+$[a,b]$ of the mesh of size $.001$ this follows from
+$1.8/(1+b^2)^{12}\ge\min(1,1.8-4a)$, by the rational bounds in Appendix~\ref{sec:cert}.
+Use $\sqrt{1+z^2}\le1.08$, $\alpha_{24}>12$,
+$(12-23\pi l)(.13)/1.08>.6$ and $\pi(.13)>.4$.
+\end{proof}
+
+\section{Counting changes of supporting vertex}\label{sec:walls}
+On the product of the sphere and the open tilt interval consider
+the following positive measures, using the product metric
+$g_S+\dd z^2$ for this calculation,
+\[
+ \mathcal L H_i=(\Delta_S+n)H_i-nz\partial_zH_i+\partial_{zz}H_i .
+\]
+All distributional formulas use the product measure $\dd\sigma\dd z$.
+A support function here is a finite maximum of functions
+$a\cdot\theta+tz$. Each branch is killed by $\mathcal L$.
+The zero and first order terms give no singular contributions.
+Across an interface the density of $\mathcal L H_i$ in surface area
+(normalized by the area of $\Sphere$) is the length of the jump of
+the product gradient. This follows by integration by parts on the
+regions of linearity, since the jump is normal to the interface and
+points towards the increasing branch. In the interior of each
+codimension-one interface the exposed face is an edge. Indeed
+$(\theta,z)\mapsto(\theta,z)/\sqrt{1+z^2}$ is a diffeomorphism
+onto a spherical band, and the normal cone of a face of dimension
+$j$ has codimension $j$, also for lower-dimensional polytopes.
+Intersections of higher codimension contribute no surface measure.
+
+For an edge $(a,t)$ to $(a',t')$ write $v=a'-a$, $r=t'-t$.
+At the interface $\theta\cdot v=-zr$, so the jump length satisfies
+\[
+ |\nabla_{\theta,z}(v\cdot\theta+rz)|^2
+ =|\Pi_{\theta^\perp}v|^2+r^2
+ \ge\frac{|v|^2+r^2}{1+z^2}\ge\frac{1}{4(1.08)^2}.
+\]
+The first inequality follows on multiplication by $1+z^2$ since
+$z^2(|v|^2-z^2r^2)\ge0$. The last one uses precisely the edge
+hypothesis of Theorem~\ref{th:gap}.
+Thus the surface area measure of the union of interfaces is bounded by
+$2.16\,\mathcal L(H_1+H_2)$. Counting coincident walls twice on the
+right only helps. Define
+\[
+ J=\int_{D_0\times(.18,.4)} u^2\chi\psi\dd\mathcal L(H_1+H_2).
+\]
+\begin{lemma}\label{l:wall}
+One has $J\le T+.6(P+L)+24G$.
+\end{lemma}
+\begin{proof}
+On $D_0$ substitute $H_1+H_2=h_A+h_B-g$.
+The section traces contribute at most $T$ and $-ng$ is favorable.
+For $-\Delta_S g$, integrate by parts against $u^2\chi$.
+The derivative of $\chi$ contributes a nonpositive term. The other
+part is bounded by
+\[
+ 2(.13)3\sqrt2\,\langle\ind_{\{g<l\}}|\nabla p|D\rangle
+       \le .6(P+L).
+\]
+Here $|u|\le .13$, $|u'|\le3$. The test function vanishes at the
+boundary of $D_0$. It can be extended by zero, or one can use
+$(1-(g_1+g_2)_+/l)_+$ outside the domain and $u=0$.
+For $-g_{zz}$ integrate by parts once. Using interior traces, the boundary term
+$-[u^2\chi\psi g_z]_{.18}^{.4}$ is nonpositive.
+Indeed $\psi(.18)=0$, $\psi(.4)>0$ and $g_z\ge0$.
+The derivative of $\chi$ is again favorable.
+Including $nz g_z$, the remaining cost by \eqref{eq:vertical} is at most
+\[
+ (.13)^2(22\cdot .4\cdot24+1200)G <24G
+\]
+when $G>0$. All integrations hold for the Lipschitz test functions
+by piecewise integration, or by angular integration on the entire
+sphere and vertical integration on almost every fibre.
+\end{proof}
+
+\section{A bounded vector field on the sphere}
+At a pair of uniquely exposed vertices let $a,b$ denote their horizontal
+coordinates. These vectors are fixed in each common region of the
+two normal fans. Set
+\[
+ \tau=(b-a)\cdot\theta,\qquad \xi=\nabla\tau,\qquad
+ R=.2,\qquad Y=\chi u\,\operatorname{proj}_{R|u|\mathbb B}(\xi),
+\]
+where projection is Euclidean radial clipping onto the indicated
+tangent ball. Extend by zero where $u=0$. From
+$H_i-z\partial_z H_i$ and the angular derivatives of $H_i$ we get
+\[
+ \tau-p=g_1-g_2-z(g_{1,z}-g_{2,z}),\qquad
+ \xi=\nabla p+\nabla g_1-\nabla g_2 .
+\]
+As $g_{i,z}\ge0$, this gives
+\begin{equation}\label{eq:tau}
+ |\tau-p|\le g+z g_z,\quad
+ V:=|\xi|\le|\nabla p|+\sqrt2 D,\qquad
+ \nabla^2\tau=-\tau I .
+\end{equation}
+The field $Y$ is tangent to $\Sphere$, with no $z$ component.
+On a smooth piece we have almost everywhere on $g<l$
+\begin{align}
+ n\chi u^2 \ \le\ &-\Div_\theta Y
+    + n(.13)(g+z g_z)
+    +\frac{.17 n}{R^2}V^2
+    +6|\nabla p|V+\frac{.13\sqrt2}{l}DV. \label{eq:div}
+\end{align}
+On $g\ge l$ the field vanishes, and the gradient costs need only be
+integrated on $g<l$.
+
+To prove \eqref{eq:div}, hold $\chi,u$ fixed when differentiating
+$\xi$. The negative divergence from this derivative is
+$n\chi u\tau\,b_0$ with $b_0=1$ for $V\le R|u|$ and
+$b_0=(n-1)R|u|/(nV)$ otherwise, by the Hessian in \eqref{eq:tau}.
+Use $up\ge u^2$ and the error estimate there. In the clipped range,
+writing $x=V/(R|u|)\ge1$, the loss satisfies
+\[
+ \frac{1-(n-1)/(nx)}{x^2}
+ \le\frac4{27}\left(\frac n{n-1}\right)^2<.17 .
+\]
+This bounds the loss in replacing $b_0u^2$ by $u^2$.
+The derivative of $u\operatorname{proj}_{R|u|\mathbb B}(\xi)$
+with respect to $u$ has norm at most $2V$, and
+$|\nabla\chi|\le\sqrt2 D/l$. These estimates prove the remaining
+terms. At a switching level use the a.e. chain rule on each side,
+since derivatives of Lipschitz functions agreeing on a set agree
+almost everywhere there. Where $g=l$ or $u=0$ the field vanishes
+and has zero derivative almost everywhere on that set. This includes
+the common zeros of $u$ and $\xi$.
+
+Integrating the piecewise divergence in the product domain gives only
+interface fluxes. The angular boundary has zero field and at the tilt
+endpoints the field is horizontal.
+Its jump has norm at most $2Ru^2\chi$, so
+\[
+ \left|\int\psi\Div_\theta Y\dd\sigma\dd z\right|
+    \le 2R\cdot 2.16 J .
+\]
+Here the divergence is the ordinary one inside each region. This
+bound follows from the divergence theorem by summing
+over the common refinement of the two normal fans. The field is Lipschitz
+up to the boundary within each region since radial projection
+is nonexpansive in the input and Lipschitz with constant one in
+the radius. There is no flux on strata of codimension at least two.
+The factor $\psi$ introduces
+no divergence term since it depends only on $z$.
+
+Multiply \eqref{eq:div} by $.001\psi$ and integrate. By
+$V^2\le3(|\nabla p|^2+D^2)$ the three gradient costs total at most
+\[
+ .001\left(3\frac{.17 n}{R^2}+6\sqrt3+
+                      \frac{.13\sqrt6}{l}\right)(P+L)<.30(P+L)
+\]
+if $P+L>0$. The term with $g+z g_z$ costs at most
+$.022(.13)(1+.4\cdot24)G$. Replacing $\chi$ by $1$ on the left
+costs at most $.022(.13)^2 G/l$, since $1-\chi\le g/l$.
+Together these last two costs are at most $.036G$.
+The interface cost is at most $.000864 J$. By Lemma~\ref{l:wall},
+\begin{equation}\label{eq:final}
+              .022 U\le .000864 T +.301(P+L)+.057G .
+\end{equation}
+Combining Lemmas~\ref{l:slab} and \ref{l:outer} with \eqref{eq:split}
+and \eqref{eq:final} gives
+\[
+ \W(K)-\W(E)-\W(F)
+ \ge .001 U+.099(P+L)+.543G+.000036T .
+\]
+If $U=0$ but $p$ is nonzero somewhere, the strict part of
+Lemma~\ref{l:slab} applies. Thus equality requires $p=0$, so $A=B$.
+The middle hull then has functional $2\W(A)$. In \eqref{eq:split}
+the only discarded difference is the functional of the middle piece
+minus that of its section hull. Valuation and strict
+monotonicity then force the two outer pieces and the prism in
+Theorem~\ref{th:gap}. They also suffice by the product formula.
+\hfill$\square$
+
+\appendix
+\section{Construction of the multipliers}\label{sec:cert}
+The construction modifies \cite[Appendix~A]{A} at the initial
+slope and in row 22. We give all the data here. In this appendix
+$J,N,D,Q$ are integers used for the discretization. The finite
+calculations below, including the elementary bounds in the proof,
+can be reproduced using the Python standard library by running
+\begin{center}
+\texttt{python3 -I -B anc/replay.py}
+\end{center}
+All inequalities in the calculation use integers or rational numbers.
+The functions are polynomial near slope zero. For larger slopes we
+use quadratic polynomials in height, joined by linear interpolation
+in the slope. We first describe the two constructions and then prove
+that the interpolation preserves the inequalities.
+
+\subsection{Small slopes}
+Put
+\[
+ \delta=1/320,\quad J=80,\quad N=512,\quad D=2^{42},\quad Q=2ND.
+\]
+Write $w=v(1-v)$ and $y=1-2v$. For $0\le s\le\delta$ and
+$1\le k\le22$ put
+\begin{equation}\label{eq:origin}
+ f_k(v,s)=v+w\left[-\frac{\alpha_k s}2+
+       \frac{\pi(k-1)s^2}6 y+
+       \frac{\alpha_k\pi(k-2)_+s^3}{12} w\right].
+\end{equation}
+Here $\alpha_1=2$, $\alpha_k\alpha_{k-1}=2\pi(k-1)$ for $k\ge2$
+and $2\le\alpha_k<12$ through index 23. The bracket has absolute
+value at most $6\delta+(7\pi/2)\delta^2+5\pi\delta^3<1$ and
+its $s$-derivative is at most $-1+7\pi\delta+15\pi\delta^2<0$.
+This gives the boundary values, range and monotonicity.
+
+From $\mathcal H_k''(s)\ge k(1-(1+k/2)s^2)$ we have
+\[
+ \lambda_k(s)\ge 1-\alpha_k s/2+ks^2/2-k(k+2)s^4/24 .
+\]
+Since $w'=y$, $(wy)'=1-6w$ and $(w^2)'=2wy$, substitution gives
+\[
+ r_k(v,s)\ge s^2\left(\frac k2-\frac{\pi(k-1)}6
+                           -\frac{k(k+2)}{24}s^2\right).
+\]
+Indeed the linear terms cancel. For $k\ge2$ use the product of
+successive $\alpha$'s to cancel the term in $s^2w$, and the cubic
+terms cancel as well. The fourth-order term from $f_{k-1}$ is
+nonnegative. For $k=1$ use $f_0=v$ directly.
+Through row 22 the bracket is at least
+\[
+             11-7\pi/2-22\delta^2>.0037+\frac{22}{8J^2}.
+\]
+Thus \eqref{eq:step} and \eqref{eq:r} hold, with room at $s=\delta$
+to deduct $k(\delta/J)^2/8$ from $\lambda_k$ for interpolation.
+
+Integrating \eqref{eq:origin} gives
+\[
+ F(s)=\frac12-\frac{\alpha_{22}s}{12}
+            +\frac{20\pi\alpha_{22}s^3}{360}.
+\]
+It follows that $-F'(s)>.75$ here. Also
+\[
+ M_{23}(s)\ge s^2\left(\frac{23}2-\frac{11\pi}3
+                                -\frac{23\cdot25}{24}s^2\right).
+\]
+The bracket exceeds $-.02$ even after subtracting $23/(8J^2)$.
+
+\subsection{Slope knots}
+For $0\le i\le10J=800$ set
+\[
+ h_i=\delta\,2^{\lfloor i/J\rfloor}/J,\qquad
+ s_i=h_i\big(J+(i\bmod J)\big).
+\]
+Then $s_0=\delta$, $s_{424}=.13$, $s_{464}=.18$,
+$s_{480}=.20$, $s_{800}=16/5$ and $s_{i+1}-s_i=h_i$.
+For $i\ge1$, $1\le k\le23$ let $\lambda_k^-$ and
+$\alpha_k^-$ be the rational lower bounds at $s_i$ described below.
+Take
+\begin{align*}
+ A&=\lfloor D\alpha_k^-s_i\rfloor,\\
+ L&=\left\lfloor D\left(\lambda_k^-
+   -\frac{k h_i^2}{8(1+s_{i-1}^2)^{1+\lfloor k/2\rfloor}}\right)
+                 \right\rfloor .
+\end{align*}
+For $k=22$ and $s_i\le .2$ reduce $L$ by
+$1+\lfloor .0037 D s_i^2\rfloor$. In the final column take $L=0$
+in all rows. The lower bound after the curvature deduction is still
+nonnegative there. We have $0\le L\le D$ and $A>0$ throughout.
+
+\subsection{Quadratics in the height}
+Represent a function in one column by an integer row
+$B_0,\ldots,B_{2N}$. On $j/N\le v\le(j+1)/N$ set $\ell=2j$ and
+$t=Nv-j$. The value is
+\[
+ \frac{(1-t)^2 B_\ell+2t(1-t)B_{\ell+1}+t^2 B_{\ell+2}}{Q}.
+\]
+Thus adjacent intervals share an endpoint. Row zero is
+$B_\ell=\ell D$ for all $\ell$.
+
+Process rows $k=1,\ldots,22$ in order in each column $i=1,\ldots,800$.
+Let $C$ denote row $k-1$ of the same column and $U$ row $k$ of the
+preceding column, with the initial bound given below for $i=1$.
+Starting at $B_0=0$, for each interval in order put
+\begin{align*}
+ x&=C_\ell,\qquad y=\min(C_{\ell+2},2C_{\ell+1}-x),\\
+ B_{\ell+1}&=\min\{U_{\ell+1}, B_\ell+L+\lfloor Ax/Q\rfloor\},\\
+ B_{\ell+2}&=\min\{U_{\ell+2}, B_{\ell+1}+L+\lfloor Ay/Q\rfloor\}.
+\end{align*}
+The line with endpoints $x/Q,y/Q$ lies below the preceding quadratic
+by comparison of Bernstein coefficients. More explicitly, with
+$(a,b,c)=(B_\ell,B_{\ell+1},B_{\ell+2})$, the derivative in $v$ is
+$((1-t)(b-a)+t(c-b))/D$. Raising its degree to two, the inequalities
+\begin{align*}
+ Q(b-a-L)&\le A C_\ell,\\
+ Q(c-a-2L)&\le 2A C_{\ell+1},\\
+ Q(c-b-L)&\le A C_{\ell+2}
+\end{align*}
+give $\partial_v f_k\le (L+A f_{k-1})/D$.
+These three comparisons hold on all $9\,011\,200$ intervals.
+Each of the $17\,600$ rows has
+$0=B_0\le B_1\le\cdots\le B_{2N}=Q$ and $B_\ell\le U_\ell$.
+The smallest excess of the final candidate
+$B_{2N-1}+L+\lfloor Ay/Q\rfloor$ over $Q$ is $5\,908\,040$.
+
+\subsection{Initial upper bounds}
+In the first column we need a quadratic upper bound on the new
+row that lies below the initial polynomial at $\delta$.
+Write the bracket in \eqref{eq:origin} there as $a+bv+cw$.
+Take $\bar a,\bar b,\bar c$ to be floors of lower bounds for
+$Qa,Qb,Qc$, using the upper bounds on $\alpha_k,\pi$ in negative
+terms and lower bounds in positive terms. For $v=j/N$ let
+\[
+ U_{2j}=\left\lfloor Qv+w(\bar a+\bar b v+\bar c w)\right\rfloor
+ \quad(0\le j\le N).
+\]
+Set
+\[
+ U_{2j+1}=\left\lfloor(U_{2j}+U_{2j+2})/2\right\rfloor
+           -\left\lceil4\delta Q/N^2\right\rceil
+ \quad(0\le j<N).
+\]
+In \eqref{eq:origin} we have
+$(w^2)''=2y^2-4w=2-12w$, so $|(w^2)''|\le2$.
+Thus $|\partial_{vv} f_k(v,\delta)|\le
+12\delta+21\pi\delta^2+40\pi\delta^3<16\delta$.
+The endpoint chord can exceed the polynomial at fractional position
+$t$ by at most $8\delta t(1-t)/N^2$. The middle coefficient has
+weight $2t(1-t)$, so its deduction covers this error.
+
+\subsection{The last integral and interpolation}
+For row 22 the integral $F(s_i)$ is
+\[
+ \frac1{3NQ}\sum_{j=0}^{N-1}(B_{2j}+B_{2j+1}+B_{2j+2}).
+\]
+This counts both occurrences of each shared endpoint. For $i\ge1$
+put $m_i=(L+A F(s_i))/D-1$ using the data for index 23.
+The rational lower bounds are
+\[
+ \begin{array}{c|c|c}
+ \text{indices}&\text{quantity}&\text{strict lower bound}\\ \hline
+ 1\le i\le424&m_i/s_i^2&-.01960\\
+ 424\le i\le800&m_i&.0000095\\
+ 1\le i\le464&(F(s_{i-1})-F(s_i))/h_{i-1}&.7875
+ \end{array}
+\]
+In the first difference use the lower bound on the polynomial
+integral at $\delta$.
+
+Interpolate linearly in $s$ at each $v$, starting with the actual
+polynomial at $\delta$. The upper bounds $U$ enforce monotonicity,
+so $s f_k$ and $s F$ are concave on each interval. The chord of
+$\lambda_k$ on $[s_i,s_{i+1}]$ exceeds it by at most
+\[
+           \frac{k h_i^2}{8(1+s_i^2)^{1+k/2}}
+\]
+by the second derivative. Both endpoint deductions cover this error
+since $h_{i+1}\ge h_i$ and the exponent was rounded down. For $i=0$
+use the reserve at $\delta$. The chord of $.0037s^2$ dominates that
+function. Hence \eqref{eq:step} and \eqref{eq:r} persist between
+columns. The same reasoning bounds $M_{23}$ below by the chord of
+the deducted values. Through $.13$ use $s_{i+1}/s_i\le81/80$ and
+$.02(81/80)^2<.021$. From $.13$ the bound is strictly positive.
+The differences of $F$ give \eqref{eq:F}. Beyond $16/5$ hold the
+rows fixed. The last column used $L=0$, while $\lambda_k>0$
+and the terms containing $s f_k$ can only increase. The resulting
+functions are locally Lipschitz and satisfy all requirements.
+
+\subsection{Rational bounds at the knots}
+Machin's identity with 32 and 33 terms in the alternating
+arctangent series gives $\pi_-<\pi<\pi_+$ with
+\[
+ \pi_-=3.141592653589793238462643383279502884197,\qquad
+ \pi_+=\pi_-+10^{-39}.
+\]
+The recurrence for
+$\alpha_k$ makes it rational for odd $k$ and a positive rational
+multiple of $\pi$ for even $k$, giving bounds $\alpha_k^\pm$.
+
+At $s=s_i<1/2$ use
+\[
+ \lambda_k^-=1-\alpha_k^+ s/2+\sum_{j=0}^{71} b_j,\qquad
+ b_0=ks^2/2,\quad
+ b_j=-b_{j-1}s^2\frac{(k+2j)(2j-1)}{(2j+1)(2j+2)} .
+\]
+This is the twice integrated binomial series of $\mathcal H_k''$.
+The omitted terms alternate starting positive and decrease in
+magnitude by the displayed recurrence for $k\le23$.
+
+For $s\ge1/2$ put $z=(1+s^2)^{-1}\le4/5$. Substitution of
+$(1+x^2)^{-1}$ in the integral for $\lambda_k$ gives
+\[
+ \lambda_k(s)=z^{k/2}
+    -ksz^{(k+1)/2}\sum_{j=0}^\infty
+     \frac{\binom{2j}{j}z^j}{4^j(k+1+2j)} .
+\]
+Enclose $\sqrt z$ by consecutive multiples of $2^{-128}$ using
+integer square roots. Round down in the first term and up in the
+subtracted one, using exact powers of $z$ for the integer parts of
+the exponents. Starting at weight one, multiply successively by
+$z(2j+1)/(2j+2)$, rounding up to multiples of $2^{-128}$. Round up
+each quotient by $k+1+2j$ at the same precision for $0\le j<356$.
+Add five times the next weight as an upper bound on the tail by
+geometric summation. This gives the specified $\lambda_k^-$.
+
+\begin{thebibliography}{99}
+
+\bibitem{A}
+W. Aquila, \href{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-hadwiger-wills}{\emph{Hadwiger's conjecture on the Wills functional}},
+preprint, \href{https://github.com/wrenaquila7-sys/papers/blob/8d48a48c1c4c7f79faaab2f24766ba8455cb873e/papers/new-hadwiger-wills/main.tex}{20 December 2026},
+revised 21 December 2026.
+
+\bibitem{B77}
+U. Betke, \href{https://doi.org/10.1007/BF01220396}{Zu einem
+Abstandsintegral von Hadwiger}, \emph{Arch. Math. (Basel)}
+\textbf{29} (1977), 208--209.
+
+\bibitem{BG}
+U. Betke and P. Gritzmann,
+\href{https://doi.org/10.1016/0012-365X(86)90188-3}{An application
+of valuation theory to two problems in discrete geometry},
+\emph{Discrete Math.} \textbf{58} (1986), 81--85.
+
+\bibitem{BH}
+U. Betke and M. Henk,
+\href{https://doi.org/10.1007/BF01311208}{Intrinsic volumes and
+lattice points of crosspolytopes},
+\emph{Monatsh. Math.} \textbf{115} (1993), 27--33.
+
+\bibitem{BHW94}
+U. Betke, M. Henk and J. M. Wills,
+\href{https://doi.org/10.1515/crll.1994.453.165}{Finite and infinite
+packings}, \emph{J. Reine Angew. Math.} \textbf{453} (1994), 165--192.
+
+\bibitem{B21}
+K. Bezdek, \href{https://doi.org/10.1112/mtk.12102}{On contact numbers
+of locally separable unit sphere packings}, \emph{Mathematika}
+\textbf{67} (2021), 714--729. See
+\href{https://arxiv.org/pdf/2010.05091v5\#page=2}{arXiv:2010.05091v5, p.~2}.
+
+\bibitem{BL20}
+K. Bezdek and Z. L\'angi,
+\href{https://arxiv.org/pdf/1710.06886v1\#page=3}{Bounds for totally
+separable translative packings in the plane}, \emph{Discrete Comput.
+Geom.} \textbf{63} (2020), 49--72.
+
+\bibitem{BL}
+K. Bezdek and Z. L\'angi,
+\emph{On separability in discrete geometry},
+\href{https://arxiv.org/abs/2407.20169v2}{arXiv:2407.20169v2} (2025),
+especially pp.~10--11 and \href{https://arxiv.org/pdf/2407.20169v2\#page=19}{19--21}.
+
+\bibitem{BSS}
+K. Bezdek, B. Szalkai and I. Szalkai,
+\href{https://doi.org/10.1016/j.disc.2015.10.002}{On contact numbers of
+totally separable unit sphere packings}, \emph{Discrete Math.}
+\textbf{339} (2016), 668--676. \arx{1501.07907v2} (18 September 2015).
+
+\bibitem{BMP}
+P. Brass, W. Moser and J. Pach, \href{https://doi.org/10.1007/0-387-29929-7}{\emph{Research Problems in Discrete Geometry}},
+Springer, New York, 2005.
+
+\bibitem{E}
+E. Ehrhart, Sur le nombre de points \`a coordonn\'ees enti\`eres
+d'une r\'egion convexe plane ou spatiale, \emph{Enseign. Math.}
+(2) \textbf{10} (1964), 138--146, especially
+\href{https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Ehrhart/Erhart2.pdf\#page=3}{p.~140}
+and \href{https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Ehrhart/Erhart2.pdf\#page=8}{p.~145}.
+
+\bibitem{Goel}
+D. Goel, \emph{Wills' (1981) conjecture holds if and only if the
+dimension is at most 4},
+\href{https://hexagonmath.org/pdf/2611.00540v1}{Hexagon 2611.00540v1} (2026).
+
+\bibitem{H75}
+H. Hadwiger, \href{https://doi.org/10.1007/BF01304074}{Das Wills'sche
+Funktional}, \emph{Monatsh. Math.} \textbf{79} (1975), 213--221,
+especially pp.~\href{https://images.sub.uni-goettingen.de/iiif/image/gdz:PPN362162050_0079:00000218/full/1200,/0/default.jpg}{214},
+\href{https://images.sub.uni-goettingen.de/iiif/image/gdz:PPN362162050_0079:00000223/full/1200,/0/default.jpg}{219} and
+\href{https://images.sub.uni-goettingen.de/iiif/image/gdz:PPN362162050_0079:00000224/full/1200,/0/default.jpg}{220}.
+
+\bibitem{H79}
+H. Hadwiger, \href{https://doi.org/10.1007/BF01351491}{Gitterpunktanzahl
+im Simplex und Wills'sche Vermutung}, \emph{Math. Ann.}
+\textbf{239} (1979), 271--288.
+
+\bibitem{HW73}
+H. Hadwiger and J. M. Wills,
+\href{https://doi.org/10.1007/BF00147863}{\"Uber Eik\"orper und
+Gitterpunkte im gew\"ohnlichen Raum}, \emph{Geom. Dedicata}
+\textbf{2} (1973), 255--260. See \cite[p.~509]{W78}.
+
+\bibitem{HW}
+H. Hadwiger and J. M. Wills,
+\href{https://doi.org/10.1007/BF01419583}{Gitterpunktanzahl konvexer
+Rotationsk\"orper}, \emph{Math. Ann.} \textbf{208} (1974), 221--232.
+
+\bibitem{H91}
+M. Henk, \href{https://page.math.tu-berlin.de/~henk/preprints/henk\%26dissertation.pdf\#page=9}{\emph{Ungleichungen f\"ur sukzessive Minima
+und verallgemeinerte In- und Umkugelradien}}, Dissertation,
+Universit\"at Siegen, 1991.
+
+\bibitem{Henk}
+M. Henk, Bounds on the lattice point enumerator of convex bodies,
+in \emph{Mini-Workshop on Ehrhart Quasipolynomials}, Oberwolfach
+Report 39/2004, \emph{Oberwolfach Rep.} \textbf{1} (2004),
+\href{https://ems.press/content/serial-article-files/45962\#page=23}{2089--2091}.
+
+\bibitem{HW21}
+M. Henk and J. M. Wills,
+\href{https://doi.org/10.1007/s13366-020-00502-x}{Packings, sausages and
+catastrophes}, \emph{Beitr. Algebra Geom.} \textbf{62} (2021), 265--280.
+Page references are to \arx{2005.04267}.
+
+\bibitem{Hen}
+A. Henriksson, \emph{The first two coefficients in Wills' lattice
+point inequality}, \href{https://doi.org/10.5281/zenodo.23821140}{Zenodo
+23821140} (30 October 2026).
+
+\bibitem{Kampf}
+J. Kampf, \href{https://publikationen.bibliothek.kit.edu/1000013156/1016455\#page=33}{\emph{Das Parallelvolumen und abgeleitete Funktionale}},
+Dissertation, Universit\"at Karlsruhe, 2009.
+
+\bibitem{K}
+G. Kert\'esz, \href{https://doi.org/10.1007/BF01903343}{On totally
+separable packings of equal balls}, \emph{Acta Math. Hungar.}
+\textbf{51} (1988), 363--364.
+
+\bibitem{Kr}
+AlecKriebel, results on Wills's inequality at bounded lattice width,
+\href{https://github.com/AlecKriebel/Math/pull/1061}{Math, pull request 1061},
+opened 10 October 2026.
+
+\bibitem{Liu}
+Z. Liu, \emph{Finite local balance, an optimal linear Oler remainder
+and the strong sausage conjecture in three dimensions},
+\href{https://hexagonmath.org/pdf/2612.04938v1}{Hexagon 2612.04938v1}
+(20 December 2026).
+
+\bibitem{N}
+M. Nosarzewska, \'Evaluation de la diff\'erence entre l'aire d'une
+r\'egion plane convexe et le nombre des points aux coordonn\'ees
+enti\`eres couverts par elle, \emph{Colloq. Math.} \textbf{1}
+(1948), 305--311. \doi{10.4064/cm-1-4-305-311}.
+
+\bibitem{O}
+T. Overhagen, \href{https://doi.org/10.1007/BF01430961}{Zur
+Gitterpunktanzahl konvexer K\"orper im 3-dimensionalen euklidischen
+Raum}, \emph{Math. Ann.} \textbf{216} (1975), 217--224.
+
+\bibitem{Oli}
+M. Oliwa, \href{https://ucalgary.scholaris.ca/entities/publication/f190dabe-4e98-4f9b-8622-922fa78c9485}{\emph{Totally separable packings of convex domains}},
+thesis, University of Calgary, 2018.
+
+\bibitem{Sch}
+R. Schneider, \emph{Convex Bodies. The Brunn--Minkowski Theory},
+2nd expanded ed., Encyclopedia of Mathematics and its Applications
+\textbf{151}, Cambridge University Press, Cambridge, 2014.
+
+\bibitem{St24}
+R. Stolzenberg, \href{https://github.com/RoryStolzenberg/sausage-conjecture-palomar/blob/a3aa81ac6171e20aee1edb96c2100e3955acd607/Solution.lean\#L26-L42}{\emph{Fejes T\'oth's sausage conjecture in dimension 24}},
+Palomar 000076, 3 December 2026.
+
+\bibitem{St}
+R. Stolzenberg, \emph{The sausage conjecture in dimensions five and
+higher}, \href{https://arxiv.org/pdf/2612.12173v1\#page=2}{arXiv:2612.12173v1}
+(7 December 2026).
+
+\bibitem{V203}
+A. V\'azquez Velasco, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/23c6e797661c920c6c47a58785efd786c808a073/results/discrete-geometry-and-tilings/r203-sharp-wills-coefficients/ENCLOSING-BOX.md}{\emph{A diagonal-projection sharpening of Davenport's bound
+and the enclosing-box inequality}}, R203, 14 December 2026.
+
+\bibitem{Vdis}
+A. V\'azquez Velasco, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/23c6e797661c920c6c47a58785efd786c808a073/results/discrete-geometry-and-tilings/r203-sharp-wills-coefficients/PROOF.md}{\emph{Sharp first two coefficients in a lattice-point bound
+by intrinsic volumes}}, R203, 14 December 2026.
+
+\bibitem{Wang}
+C. Wang, \emph{Local stability and quantitative bounds for the
+Betke--Henk--Wills conjecture}, \arx{2603.00007v2} (5 March 2026).
+
+\bibitem{W73}
+J. M. Wills, \href{https://doi.org/10.5169/seals-29451}{Zur
+Gitterpunktanzahl konvexer Mengen}, \emph{Elem. Math.} \textbf{28}
+(1973), 57--63, especially
+\href{https://images.sub.uni-goettingen.de/iiif/image/gdz:PPN378850199_0028:00000063/full/1200,/0/default.jpg}{p.~59}
+and \href{https://images.sub.uni-goettingen.de/iiif/image/gdz:PPN378850199_0028:00000064/full/1200,/0/default.jpg}{p.~60}.
+
+\bibitem{W78}
+J. M. Wills, \href{https://doi.org/10.5169/seals-40782}{Gitterzahlen
+und innere Volumina}, \emph{Comment. Math. Helv.} \textbf{53}
+(1978), 508--524.
+
+\bibitem{wis}
+wispiANt, \href{https://github.com/wispiANt/lean-proofs/blob/5cf087e1a7dff3800da211a635ed27c62721481d/separableballs/Solution.lean}{proof of the sausage bound for totally separable
+unit balls}, with
+\href{https://github.com/wispiANt/lean-proofs/blob/5cf087e1a7dff3800da211a635ed27c62721481d/separableballs/informal-proof.md}{proof outline}, 17 December 2026.
+
+\end{thebibliography}
+\end{document}

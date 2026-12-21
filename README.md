@@ -4,6 +4,8 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
+| Lattice points, diameter and the two radius conjectures of Wills | deposit pending | 2026-12-21 | [papers/new-wills-radius-conjectures](papers/new-wills-radius-conjectures) |
+| Unit gaps, lattice points and totally separable balls in dimension 24 | deposit pending | 2026-12-21 | [papers/new-wills-dimension-24](papers/new-wills-dimension-24) |
 | Erasure bounds for Renyi information combining with quantum side information | deposit pending | 2026-12-21 | [papers/new-renyi-erasure](papers/new-renyi-erasure) |
 | Bezdek's conjectures on the intrinsic volumes of ball bodies | deposit pending | 2026-12-21 | [papers/new-bezdek-ball-bodies](papers/new-bezdek-ball-bodies) |
 | Sharp asymptotics for the log-Sobolev constant of the multislice | deposit pending | 2026-12-21 | [papers/new-multislice-log-sobolev](papers/new-multislice-log-sobolev) |
@@ -14,11 +16,11 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 | Identity amplification of completely positive maps in Schatten norms | deposit pending | 2026-12-20 | [papers/new-identity-amplification](papers/new-identity-amplification) |
 | Coverings by equal spherical caps and the simplex bound | deposit pending | 2026-12-20 | [papers/new-sphere-cap-covering](papers/new-sphere-cap-covering) |
 | A deterministic second-order bound for spherical discrepancy | deposit pending | 2026-12-20 | [papers/new-spherical-discrepancy](papers/new-spherical-discrepancy) |
-| Hadwiger's conjecture on the Wills functional | deposit pending | 2026-12-20 | [papers/new-hadwiger-wills](papers/new-hadwiger-wills) |
+| Hadwiger's conjecture on the Wills functional | deposit pending | 2026-12-21 | [papers/new-hadwiger-wills](papers/new-hadwiger-wills) |
 | An improved lower bound for the density of ball coverings in three dimensions | deposit pending | 2026-12-20 | [papers/new-ball-covering-density](papers/new-ball-covering-density) |
 | The simplex bound for coverings of the three-sphere | deposit pending | 2026-12-20 | [papers/new-three-sphere-covering](papers/new-three-sphere-covering) |
 | A nonuniform last vertex on vertex-transitive graphs | deposit pending | 2026-12-20 | [papers/new-aldous-fill-last-vertex](papers/new-aldous-fill-last-vertex) |
-| Extremal cover times, hitting times and Kemeny's constant on regular graphs | deposit pending | 2026-12-20 | [papers/new-aldous-fill-regular-extrema](papers/new-aldous-fill-regular-extrema) |
+| Extremal cover times, hitting times and Kemeny's constant on regular graphs | deposit pending | 2026-12-21 | [papers/new-aldous-fill-regular-extrema](papers/new-aldous-fill-regular-extrema) |
 | Two distances in a finite-dimensional normed space | deposit pending | 2026-12-20 | [papers/new-swanepoel-two-distances](papers/new-swanepoel-two-distances) (Lean files: [two-distances-lean](https://github.com/wrenaquila7-sys/two-distances-lean)) |
 | The 24-cell conjecture for Voronoi cells of unit-ball packings | [2612.04522v1](https://hexagonmath.org/abs/2612.04522v1) | 2026-12-20 | [papers/2612.04522](papers/2612.04522) (ancillary files: [24-cell-ancillary](https://github.com/wrenaquila7-sys/24-cell-ancillary)) |
 | Four intervals without semiprimes beside reflected blocks of consecutive primes | [2612.03655v1](https://hexagonmath.org/abs/2612.03655v1) | 2026-12-18 | [papers/2612.03655](papers/2612.03655) |
