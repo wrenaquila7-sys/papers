@@ -1,0 +1,1498 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.05in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Sharp asymptotics for the log-Sobolev constant of the multislice},
+ pdfauthor={Wren Aquila},pdfsubject={Probability theory},
+ pdfkeywords={Bernoulli-Laplace diffusion, multislice, log-Sobolev inequality, interchange process}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\perm}{\mathrm{perm}}
+\newcommand{\one}{\mathrm{one}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hexag}[1]{\href{https://hexagonmath.org/abs/#1}{Hexagon #1}}
+\title[Log-Sobolev constants on multislices]
+ {Sharp asymptotics for the\\ log-Sobolev constant of the multislice}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 60J27. Secondary 60J10, 60K35, 39B62, 05C81}
+\keywords{Log-Sobolev inequality, Bernoulli--Laplace diffusion, multislice,
+random transpositions, interchange process}
+\begin{document}
+\begin{abstract}
+For random transpositions of words with prescribed colour counts,
+we determine the inverse ordinary log-Sobolev constant to relative
+error $O(1/\log n)$ uniformly in the counts and number of colours.
+The leading term is the best quotient obtained by fixing one word
+after identifying colours. For $k$ particles on $n$ sites with unit
+swap rates it is $\log\binom nk/[k(n-k)]$. The optimal asymptotic
+prefactor in Salez's bound is four, attained only at asymptotically
+equal binary splits. We control covariances by revealing sites in
+random order and sum the resulting errors in Li's colour mergers.
+For permutations with rates given by an $\ell_1$ distance we also
+obtain sharp asymptotics for ordinary log-Sobolev and pair entropy
+constants, including the star.
+\end{abstract}
+\maketitle
+
+\section{Random transpositions and the multislice}\label{s:intro}
+In 1996 Diaconis and Saloff-Coste \cite[\S4.3, p.~733]{dsc}
+considered the walk on $S_n$ which chooses one of the $\binom n2$
+transpositions uniformly. For its log-Sobolev constant $\alpha$ they
+gave the bounds
+\[
+                 \frac{1}{3n\log n}\le\alpha\le\frac{1}{n-1}
+\]
+and wrote, \textquotedblleft It would be very interesting to compute
+$\alpha$ exactly or to significantly improve upon the bounds stated
+above.\textquotedblright\
+The leading answer $\alpha\sim1/\log(n!)$ already follows from the
+Lee--Yau recursion as recorded by Filmus, O'Donnell and Wu in 2018
+\cite[p.~11]{fow}. In fact it gives
+$\alpha^{-1}=\log(n!)+O(\log^2 n)$, as we recall in
+Appendix~\ref{s:older}. What happens to the leading term when some of
+the labels are indistinguishable?
+
+Let $r=(r_1,\ldots,r_\ell)$ be positive counts of sum $n$, with
+$\ell\ge2$. The multislice $\Omega_r$ consists of the words with
+$r_i$ copies of colour $i$. Write $\mu$ for its uniform law and
+$f^{ij}$ for $f$ after exchanging sites $i,j$. Use natural logarithms
+and $\Phi(t)=t\log t$ with $\Phi(0)=0$. Put
+\begin{equation}\label{e:energy}
+ \Ent_\mu f=\mu[\Phi(f)]-\Phi(\mu[f]),\qquad
+ R_{ij}(f)=\tfrac12\mu[(\sqrt f-\sqrt{f^{ij}})^2],\qquad
+ \cR(f)=\sum_{i<j}R_{ij}(f).
+\end{equation}
+Our inverse ordinary log-Sobolev constant $\tau(r)$ is the least
+number such that $\Ent_\mu f\le\tau(r)\cR(f)$ for all $f\ge0$.
+Each unordered pair swaps at rate one. Thus
+$\alpha^{-1}=\binom n2\tau(1^n)$ for $1^n=(1,\ldots,1)$, and at
+swap rate $1/n$ Salez's inverse constant is $\tau_{\rm LS}(r)=n\tau(r)$.
+
+\begin{theorem}[Bernoulli--Laplace diffusion]\label{t:binary}
+For $1\le k<n$ write $T_2(n,k)=\log\binom nk/[k(n-k)]$
+and $p_*=\min(k,n-k)/n$. Uniformly in $k$,
+\begin{equation}\label{e:binary}
+ \tau(k,n-k)=T_2(n,k)\big(1+O(n^{-1/128})\big).
+\end{equation}
+If $p_*\ge2n^{-1/64}$ the relative error is $O(n^{-1/40})$.
+In particular $n\tau(k,n-k)\to4\log 2$ when $k/n\to1/2$.
+\end{theorem}
+
+For this two-colour chain Diaconis and Saloff-Coste
+\cite[pp.~738--739]{dsc} asked in 1996 for the exact \emph{order}.
+Lee and Yau \cite[Theorem~5]{ly} obtained it in 1998. For every
+$1\le k<n$ their bounds, in the form recorded by Salez
+\cite[arXiv Theorem~3]{salez}, give
+\[
+ c\log\frac{n^2}{k(n-k)}\le n\tau(k,n-k)
+       \le\frac{2}{\log 2}\log\frac{n^2}{k(n-k)}
+\]
+with an absolute $c>0$. See also Hermon and Salez \cite[(31)]{hs}.
+In 2021 Bristiel and Caputo \cite[v1 and v3, p.~7, before Theorem~1.12]{bc}
+noted that the ordinary and modified estimates for Bernoulli--Laplace
+were sharp up to constant factors and that the exact values remained
+unknown in general (for the modified inequality see
+Section~\ref{s:reveal}). Theorem~\ref{t:binary} gives the leading term
+for the ordinary inequality. Proposition~\ref{p:finite} also gives
+$\tau(k,n-k)\le T_2(n,k)+6/n$ at every size.
+
+\subsection{The universal prefactor}
+Write $z=r_{\min}/n$, where $r_{\min}=\min_i r_i$.
+In September 2018 Filmus, O'Donnell and Wu
+\cite[Theorem~1 and p.~3 after (3)]{fow} gave an upper bound
+involving all the counts. They fixed the sites of a rarest colour
+for the lower bound and predicted the order $\log(1/z)$ for
+$n\tau(r)$ even with unbounded $\ell$. In April 2020 Salez
+\cite[arXiv Conjecture~1, Theorem~5 and Remark~3]{salez} proved
+this prediction, obtaining for every profile
+\begin{equation}\label{e:salez}
+ \log(1/z)\le n\tau(r)\le\frac{4}{\log 2}\log(1/z).
+\end{equation}
+Salez observed that the lower coefficient is sharp from $(1,n-1)$
+and showed from the split
+$(\lfloor n/2\rfloor,\lceil n/2\rceil)$ that the upper prefactor
+must be at least $4-o(1)$. Salez also identified the \textquotedblleft
+possibly loose $\log 2$\textquotedblright\ in this comparison and
+traced it to the binary estimate. These are Theorem~2.1,
+Remark~2.2 and (3.14) of the 2021 journal version. We obtain the
+matching asymptotic upper bound.
+
+\begin{theorem}[Sharp asymptotic prefactor]\label{t:four}
+For the supremum over all profiles of size $n$ with at least two
+colours,
+\[
+ \sup_r\frac{n\tau(r)}{\log(n/r_{\min})}=4+O(n^{-1/40}).
+\]
+Along a sequence with $n\to\infty$ the ratio tends to four if and
+only if the profiles are eventually binary and both frequencies
+tend to $1/2$.
+\end{theorem}
+
+Thus four is the limit of the worst ratio. Section~\ref{s:finitefour}
+proves the upper bound four at every finite size except possibly
+for binary profiles with $z>z_2$ and ternary profiles with $z>z_3$,
+where $z_2\approx0.3595$ and $z_3\approx0.2787$.
+We leave open the exact finite constants for general binary
+slices and random transpositions.
+We do not determine the optimal error rates or identify the extremisers.
+
+\subsection{Every colour profile}
+For a partition $\cP$ of the colours put $R_A=\sum_{i\in A}r_i$
+for $A\in\cP$. Identifying the colours in each block gives a word
+space with log cardinality $L(\cP)$ and degree $d(\cP)$, where
+\begin{equation}\label{e:T}
+ L(\cP)=\log\frac{n!}{\prod_{A\in\cP}R_A!},\qquad
+ d(\cP)=\sum_{\{A,B\}\subseteq\cP}R_AR_B,\qquad
+ T(r)=\max_{|\cP|\ge2}\frac{L(\cP)}{d(\cP)}.
+\end{equation}
+The sum runs over unordered pairs of distinct blocks. The degree
+counts site pairs changing a word. A one-block partition has
+$L=d=0$.
+
+\begin{theorem}[Multislice]\label{t:all}
+There is an absolute constant $C$ such that for all $n\ge2$ and
+all profiles $r$ with $\ell\ge2$,
+\[
+                  T(r)<\tau(r)\le\left(1+\frac{C}{\log n}\right)T(r).
+\]
+\end{theorem}
+
+Li (20 December 2026) \cite[Corollary~3]{li} reduced the maximum
+to $\ell-1$ tests. Order the counts from largest to smallest and
+merge the first $j$ colours into a single block, leaving all others
+separate, for $1\le j<\ell$.
+
+For example, Li's profile $(4,4,1)$ has $T=\log 9/8$, attained at
+$(8,1)$, since $630<9^3$. An intermediate merger can also be
+essential. For $(6,3,1,1)$
+the three successive quotients are
+\[
+       \frac{\log 9240}{37},\qquad
+       \frac{\log 110}{19},\qquad
+       \frac{\log 11}{10}.
+\]
+The maximum occurs at $(9,1,1)$, since $110^{37}>9240^{19}$ and
+$110^{10}>11^{19}$. Thus the original word and the sites of a
+rarest colour need not suffice.
+
+\subsection{Outline}
+Even for two colours we need an upper bound for every density at the
+scale of a point mass. Treating pairs of sites as independent gives
+the desired coefficient, but under the tilted law their covariances
+can be large. We control the total error by summing a centred variance
+identity along a random ordering of the sites. A separate bound at
+low density makes the errors summable across many colour mergers.
+
+Section~\ref{s:pair} deduces Theorem~\ref{t:four} from
+Theorems~\ref{t:binary} and~\ref{t:all}.
+Sections~\ref{s:reveal}--\ref{s:dense} prove Theorem~\ref{t:binary}.
+Section~\ref{s:merge} adapts Li's merger argument to prove Theorem~\ref{t:all}.
+Section~\ref{s:cuts} treats nonuniform rates on permutations.
+Appendix~\ref{s:older} gives consequences of earlier inequalities.
+Implied constants are absolute unless otherwise indicated.
+
+\section{Indicators, pair entropy and the prefactor}\label{s:pair}
+
+\subsection{The best indicator}
+Write $\cQ(f)=\sum_{i<j}Q_{ij}(f)$, where
+\[
+ Q_{ij}(f)=\mu\left[
+       \frac{\Phi(f)+\Phi(f^{ij})}{2}
+              -\Phi\left(\frac{f+f^{ij}}2\right)\right].
+\]
+This is the mean conditional entropy given the other sites. Distinct
+colours give two equiprobable completions and equal colours give
+zero entropy. Bristiel and Caputo
+\cite[Lemma~2.1, (2.3)--(2.4)]{bc} give
+\begin{equation}\label{e:compare}
+         (\log 2)R_{ij}(f)\le Q_{ij}(f)\le R_{ij}(f).
+\end{equation}
+Indicators attain the lower bound. We use the numbering of 10 May 2022
+in \cite{bc} unless specified.
+
+In September 2021 Bristiel and Caputo proposed the optimisation over
+identifications of colours for pair entropy
+\cite[v1, Remark~4.2, (4.18), and v3, (4.19)]{bc}. They obtained
+the exact direct constants in $\kappa\Ent_\mu f\le\cQ(f)$ on the
+permutation space and on every binary slice
+\cite[Theorems~1.9 and 1.12]{bc}, respectively
+\[
+ \frac{\binom n2\log 2}{\log(n!)}
+ \qquad\text{and}\qquad
+ \frac{k(n-k)\log 2}{\log\binom nk}\quad(1\le k<n).
+\]
+Their Remarks~1.11 and 1.13 discuss the gap for the ordinary
+inequality. At half filling the pair comparison allows $n\tau$ to
+range from $4\log 2-o(1)$ to $4+o(1)$.
+
+On 15 November 2026 Vaseghi \cite[Theorem~1.1 and \S3]{vas}
+proved the pair formula for $\ell\ge2$ equal counts $s\ge1$.
+With $N=n!/(s!)^\ell$ and $d=\binom\ell2s^2$, Vaseghi obtained
+$\kappa=d\log 2/\log N$, sharp logarithmic edge expansion
+$d/\log N$ and
+$\log N/d\le\tau\le\log N/(d\log 2)$. The proof uses the binary
+pair inequality and Salez's conditioning on the positions of one
+colour. Vaseghi also used indicators of prescribed coarse words as
+test functions for arbitrary counts.
+On 20 December 2026 Li \cite[Theorem~1]{li} proved the full
+Bristiel--Caputo formula for every profile,
+\begin{equation}\label{e:li}
+          \sup_{\cQ(f)>0}\frac{\Ent_\mu f}{\cQ(f)}
+              =\frac{T(r)}{\log 2}\qquad(f\ge0).
+\end{equation}
+
+To see the ordinary lower bound directly, fix a partition $\cP$
+with at least two blocks and a particular word in its block colours
+(a coarse word). The event $A$ that this word occurs has
+probability $u=e^{-L(\cP)}$,
+since all such words have equally many refinements. Each of the
+$d(\cP)$ site pairs changing it exchanges $A$ with a disjoint event
+of the same probability. The factor $1/2$ in \eqref{e:energy}
+cancels the two orientations. Thus
+\[
+ \Ent_\mu\ind_A=uL(\cP),\qquad \cR(\ind_A)=u d(\cP).
+\]
+Take a maximising partition. For
+$f=\ind_A+\varepsilon\ind_{A^c}$ the energy acquires the factor
+$(1-\sqrt\varepsilon)^2$, whereas at fixed $u$ the entropy changes
+by $O_u(\varepsilon|\log\varepsilon|)$. The quotient strictly
+increases for small positive $\varepsilon$. This proves the strict
+inequality in Theorem~\ref{t:all}.
+
+In the graph of words let $\partial A$ be the unordered edges with
+one endpoint in $A$. For every nonempty proper set,
+$\cR(\ind_A)=|\partial A|/|\Omega_r|$. Consequently
+\eqref{e:compare} and \eqref{e:li} already give
+\begin{equation}\label{e:indicator}
+ \iota(r):=\min_A\frac{|\partial A|}
+                 {|A|\log(|\Omega_r|/|A|)}=\frac1{T(r)},\qquad
+ T(r)\le\tau(r)\le\frac{T(r)}{\log 2}.
+\end{equation}
+The coarse-word indicator above attains the minimum.
+In the notation of Salez \cite[arXiv Lemma~3 and Corollary~1]{salez},
+Theorem~\ref{t:all} therefore says that $\iota(r)n\tau(r)$ is
+$n(1+O(1/\log n))$ uniformly. It is the passage from sets to
+arbitrary nonnegative functions that needs an asymptotically
+lossless upper bound.
+
+\subsection{The worst profiles}
+For block proportions $p_A=R_A/n$ the multinomial theorem gives
+$L(\cP)\le n\sum_A p_A\log(1/p_A)$. Since $p_A\ge z$ and
+$\log(1/t)/(1-t)$ decreases on $(0,1)$,
+\begin{equation}\label{e:envelope}
+ \frac{nL(\cP)}{d(\cP)}
+ \le\frac{2\sum_A p_A\log(1/p_A)}{\sum_A p_A(1-p_A)}
+ \le\frac{2\log(1/z)}{1-z}
+ \qquad (|\cP|\ge2).
+\end{equation}
+The monotonicity follows from $\log u\le u-1$ at $u=1/t$.
+
+\begin{proof}[Proof of Theorem~\ref{t:four} from
+Theorems~\ref{t:binary} and~\ref{t:all}]
+By \eqref{e:envelope} the ratio in Theorem~\ref{t:four} is at most
+$(1+O(1/\log n))\,2/(1-z)$. For $z\le1/3$ this is at most
+$3+o(1)$. For $z>1/3$ the profile is binary, and for sufficiently
+large $n$ the error in this upper bound can be replaced by
+$O(n^{-1/40})$. This gives the upper estimate for the supremum.
+Salez's rounded half split gives $4-O((\log n)/n)$ from below,
+by Stirling's formula applied to the singleton. For the ratio to
+tend to four, \eqref{e:envelope} forces $z\to1/2$ and hence
+eventually $\ell=2$. The converse follows from
+Theorem~\ref{t:binary}.
+\end{proof}
+
+\subsection{The finite-size question}\label{s:finitefour}
+By \eqref{e:indicator} and \eqref{e:envelope},
+$n\tau\le4\log(1/z)$ whenever $z\le z_3:=1-1/(2\log 2)$,
+in particular for four or more colours. For binary profiles the
+2021 Bristiel--Caputo inequality and the binomial entropy bound give
+\[
+ \frac{n\tau}{\log(1/z)}
+ \le F(z):=\frac1{\log 2}\left(\frac1{1-z}
+          +\frac{-\log(1-z)}{z\log(1/z)}\right).
+\]
+By the series for $-\log(1-z)/z$, the function $F$ increases
+strictly from $1/\log 2$ to $4/\log 2$ as $z$ increases from
+zero to $1/2$. Hence the binary bound holds for $z\le z_2$,
+where $F(z_2)=4$. The two thresholds satisfy
+\[
+       0.359497<z_2<0.359498,\qquad
+       0.278652<z_3<0.278653.
+\]
+For these enclosures, write $t=(x-1)/(x+1)$ for $x\ge1$.
+Integrating the geometric series gives
+\[
+ 0\le\log x-2\sum_{j=0}^{15}\frac{t^{2j+1}}{2j+1}
+       \le\frac{2t^{33}}{33(1-t^2)}.
+\]
+Using $x=2,1/z,1/(1-z)$ gives $F(0.359497)<4<F(0.359498)$
+and the bounds on $z_3$ follow from $x=2$ alone.
+Appendix~\ref{s:older} gives an older route to a uniform asymptotic
+gap below four with three or more colours.
+
+\section{Revealing a binary word}\label{s:reveal}
+
+We use the martingale method of Lu and Yau (1993) \cite{lu},
+Lee and Yau (1998) \cite{ly} and Filmus, O'Donnell and Wu
+(2018) \cite[\S3.1]{fow}. A further ingredient is the strategy
+described by Mergen \cite{mergen} in a draft of 12 December 2026
+on the \emph{modified} log-Sobolev inequality. The public preview of that draft
+(\S I.A, item~4) writes the two oriented masses using the covariance
+and identifies the equilibrium offset. Its abstract proposes
+clipping log odds and telescoping a variance reduction along a
+random order of revelation. We adapt these ideas to square-root
+energy in Sections~\ref{s:reveal} and~\ref{s:dense}.
+
+For clarity, the modified inequality uses the Dirichlet form on
+$(f,\log f)$. At swap rate $1/n^2$ the preview states, uniformly
+for $1\le k<n$, that its direct constant $\rho_0$ satisfies
+$n\rho_0=c(k/n)+O(\log\log n/(\log n)^2)$, where $c(p)$ is the
+modified constant for a Bernoulli variable refreshed at rate one.
+The preview's Theorem~1(a) also gives
+$0\le c(k/n)-n\rho_0\le1492/\sqrt{\min(k,n-k)}$, with
+$c(1/2)=2$. In that convention the ordinary direct constant $\rho$ is
+$1/(n^2\tau)$, so at half filling $n\rho$ tends to $1/(4\log 2)$.
+Only the first four pages of the draft were available to us.
+We derive all the estimates we use below.
+
+\subsection{One step}
+Consider $m\ge2$ sites with $s$ ones. The zero function is trivial.
+By homogeneity take $\mu[f]=1$ and write $P=f\mu$ for the law of the bits $X_i$.
+An overbar averages over sites. Define
+\[
+ q=s/m,\qquad x_i=P(X_i=1),\qquad
+ v(t)=t(1-t),\qquad h(t)=-\Phi(t)-\Phi(1-t).
+\]
+For $0<q<1$ put $B(q)=h(q)/v(q)$, and set $B(0)=B(1)=0$
+when multiplying energies on one-word spaces. Write
+\[
+ D=h(q)-\overline{h(x)},\qquad V=\overline{(x-q)^2},\qquad
+ e=\cR(f)/m^2 .
+\]
+Since $\bar x=q$, $D$ is the mean relative entropy of the first
+revealed bit with respect to a Bernoulli variable of mean $q$,
+when its index is chosen uniformly. For $s=0,m$ all three
+quantities vanish.
+
+For $i\ne j$ set $K_{ij}=\Cov_P(X_i,X_j)$ and
+\[
+ a_{ij}=P(X_i=1,X_j=0)=x_i(1-x_j)-K_{ij}.
+\]
+Pair configurations $10$ and $01$ with the same remaining bits
+$u$. The two orientations have equal contributions before the
+factor $1/2$. The reverse triangle inequality in Euclidean space gives
+\begin{equation}\label{e:projection}
+ R_{ij}(f)=\sum_u\big(\sqrt{P(10,u)}-\sqrt{P(01,u)}\big)^2
+            \ge(\sqrt{a_{ij}}-\sqrt{a_{ji}})^2 .
+\end{equation}
+Subtracting the common mass of $11$ from $x_i,x_j$ only increases
+their square-root distance, by rationalising the difference. The
+mass of $00$ gives the complementary bound. Also
+$x_i-x_j=a_{ij}-a_{ji}$ and
+$(\sqrt{a_{ij}}+\sqrt{a_{ji}})^2\le2$. Since
+$m^{-2}\sum_{i<j}(t_i-t_j)^2=\Var_i(t_i)$, we have
+\begin{equation}\label{e:var}
+   \Var_i(\sqrt{x_i})\le e,\qquad
+   \Var_i(\sqrt{1-x_i})\le e,\qquad V\le2e.
+\end{equation}
+
+\subsection{An exact weighted sum}
+Start with $k$ ones among $n$ sites and $P=f\mu$ as above.
+Reveal the bits in an independent uniformly random order. When
+$m$ sites remain, let $s_m$ be their number of ones and $q_m=s_m/m$.
+Use a subscript $m$ on the preceding quantities for the conditional
+law of the remaining bits. The reference law is uniform given the
+revealed bits and the density $f_m$ is normalised on this fibre.
+Write $E_*=\cR(f)$. Expectations include the random order.
+Conditioning first on the order, using the relative entropy chain rule
+and then averaging the next index gives
+\begin{equation}\label{e:chain}
+                  \Ent_\mu f=\sum_{m=2}^n\EE D_m .
+\end{equation}
+The last bit is determined by the preceding ones.
+
+The next identity keeps an unlike pair among the remaining sites,
+as in Filmus, O'Donnell and Wu \cite[(7)]{fow} and the
+binary induction of Bristiel and Caputo \cite[\S4.4]{bc}.
+It accounts for the dependence of the residual energy on the count.
+
+\begin{lemma}\label{l:weight}
+For $2\le m\le n$ and every function $F$ on the possible counts,
+\begin{equation}\label{e:weight}
+     \EE[F(s_m)e_m]
+       =\frac{E_*}{k(n-k)}\,\EE[F(s_m)v(q_m)] .
+\end{equation}
+In particular
+\begin{equation}\label{e:sum}
+ \EE e_m=\frac{m-1}{m}\frac{E_*}{n(n-1)},\qquad
+ \sum_{m=2}^n\EE[B(q_m)e_m]=T_2(n,k)E_* .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix the remaining set $S$ of size $m$ and a fibre $A$ specified by
+the bits off $S$. Let $c_A=\mu[f\mid A]$. If $c_A>0$ the conditional
+density is $f/c_A$, and the tilted fibre probability is $\mu(A)c_A$.
+For $i,j\in S$, the swap preserves $A$. Multiplying the conditional
+energy by $\mu(A)c_A$ thus gives precisely
+$\frac12\mu[\ind_A(\sqrt f-\sqrt{f^{ij}})^2]$. This is zero when
+$c_A=0$ as well. The count on $S$ is fixed on the fibre, so we
+can insert its weight before summing.
+
+Now fix the original word. Its count on a uniform $m$-set has the
+hypergeometric law
+$\pi_m(s)=\binom ks\binom{n-k}{m-s}/\binom nm$,
+independent of the choice of word. The original integrand is zero
+on like pairs. For each unlike pair the probability that $S$ contains
+both sites and has count $s$ is
+\[
+ \frac{\binom{k-1}{s-1}\binom{n-k-1}{m-s-1}}{\binom nm}
+       =\pi_m(s)\frac{s(m-s)}{k(n-k)} .
+\]
+Impossible choices give zero. Multiply by $F(s)$, sum over counts,
+pairs and words, and divide by $m^2$ to obtain \eqref{e:weight}.
+
+Each pair survives with probability $m(m-1)/(n(n-1))$, giving
+the first identity of \eqref{e:sum}. For the second, take the weight
+$B(s/m)$. Under a \emph{uniform} original word the Shannon entropy
+chain rule gives $\sum_{m=2}^n\EE h(q_m)=\log\binom nk$. The law
+$\pi_m$ is unchanged under the tilt, and $B(q_m)v(q_m)=h(q_m)$
+even at deterministic counts.
+\end{proof}
+
+
+\section{Finite bounds and sparse slices}\label{s:sparse}
+
+\begin{proposition}\label{p:finite}
+For $1\le k<n$, with $p_*$ as in Theorem~\ref{t:binary}, put
+$G(t)=\sqrt t\,(2+\log(1/t))$ for $0<t\le1$ and $G(0)=0$.
+Then
+\begin{equation}\label{e:finite}
+ 0<\tau(k,n-k)-T_2(n,k)
+      \le \frac1n\min\{6,144G(p_*)\}.
+\end{equation}
+In particular the relative error is $O(\sqrt{p_*})$.
+\end{proposition}
+
+\subsection{The additive bound}
+For $0<q<1$ put $g(t)=t^2\log(t^2/q)$ on $[0,1]$ using
+continuity at zero. Then
+$g''(t)=2\log(t^2/q)+6\le2\log(1/q)+6$ for $0<t\le1$.
+Writing $u=\overline{\sqrt{x}}$, we have $u^2\le q$ by Jensen's
+inequality, so $g(u)\le0$. Average the quadratic Taylor upper bound
+at $u$. The linear term vanishes, giving
+\[
+             \overline{x\log(x/q)}
+                  \le(\log(1/q)+3)\Var_i(\sqrt{x_i}).
+\]
+Add the corresponding estimate for the zeros. Since
+\[
+ B(q)=\frac{\log(1/q)}{1-q}+\frac{\log(1/(1-q))}{q},
+\]
+equation~\eqref{e:var} yields
+\begin{equation}\label{e:coarse}
+                         D\le(B(q)+6)e .
+\end{equation}
+By \eqref{e:chain} and \eqref{e:sum} this proves the first upper
+bound in \eqref{e:finite}, since $\sum_m\EE e_m\le E_*/n$.
+In particular the relative error is at most $6/\log(1/p_*)$,
+as the product formula gives
+$\binom nk\ge(n/k)^k$ and hence
+\begin{equation}\label{e:lower}
+                 nT_2(n,k)\ge\log(1/p_*)\ge\log 2 .
+\end{equation}
+
+\subsection{An endpoint Taylor bound}
+To sum errors through many mergers we need a bound decreasing
+faster at small $q$. For this purpose we keep the two terms of the
+Bernoulli divergence together in the Taylor expansion.
+
+\begin{lemma}\label{l:sparse}
+For every conditional slice,
+\[
+                 D\le\big[B(q)+24G(\min(q,1-q))\big]e .
+\]
+\end{lemma}
+\begin{proof}
+Complement bits if necessary to take $0<q\le1/2$, the deterministic
+case being immediate. Set $t_i=\sqrt{x_i}$, $u=\bar t$ and
+$\lambda=\log(1/q)$. On $[0,1]$ put
+\[
+ F(t)=t^2\log\frac{t^2}{q}
+       +(1-t^2)\log\frac{1-t^2}{1-u^2}+t^2-u^2 .
+\]
+Then $0<u\le\sqrt q$, $F(u)\le0$, and
+\[
+ \overline{F(t)}-D=(1-q)\log\frac{1-q}{1-u^2}+q-u^2\ge0
+\]
+by $a\log(a/b)-a+b\ge0$. In the interior,
+\[
+ F''(t)=2\log\frac{t^2(1-u^2)}{q(1-t^2)}+2+\frac4{1-t^2}
+\]
+is increasing. Hence the normalised remainder
+\[
+ \frac{F(t)-F(u)-F'(u)(t-u)}{(t-u)^2}
+      =\int_0^1 (1-s)F''(u+s(t-u))\dd s
+\]
+is increasing in $t$ on the interior, with its limiting value used
+at $u$. The left side extends continuously to $0$ and $1$, so its
+maximum is the value at $1$. Since
+$F'(u)=2u(1+\log(u^2/q))$, averaging this quadratic majorant gives
+\[
+ D\le\left[1+\lambda+
+          \frac{(2u-u^2)\log(1/u^2)}{(1-u)^2}\right]\Var_i(t_i).
+\]
+Here $1+\lambda\le B(q)$ since $-\log(1-q)\ge q$.
+The function $y\log(\exp(1)/y)$ increases on $[0,1]$, so the
+numerator in the last fraction is at most
+$4u(1+\log(1/u))\le2G(q)$. Its denominator is at least
+$(1-1/\sqrt2)^2$. Now $2/(1-1/\sqrt2)^2\le24$ and
+\eqref{e:var} applies.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{p:finite}]
+Globally complement so $p=k/n=p_*\le1/2$. For a fixed $m$ write
+$Y=q_m$. Then $\EE Y=p$ and
+\begin{equation}\label{e:hyp}
+ \Var Y=p(1-p)\frac{n-m}{m(n-1)} .
+\end{equation}
+Under the law reweighted by $Y/p$ the mean is
+$b=\EE Y^2/p\in[p,p+1/m]$. The function $G$ is increasing and
+concave, since $G'(t)=\log(1/t)/(2\sqrt t)$ in the interior.
+Jensen's inequality under this new law gives
+\[
+ \EE[v(Y)G(\min(Y,1-Y))]\le\EE[YG(Y)]
+       \le pG(b)\le p\sqrt{p+1/m}\,(2+\log(1/p)).
+\]
+The sum over $m$ is at most $3npG(p)$ by
+$\sqrt{p+1/m}\le\sqrt p+1/\sqrt m$,
+$\sum_{m\le n}m^{-1/2}\le2\sqrt n$ and $np\ge1$.
+Using Lemma~\ref{l:sparse} in \eqref{e:chain} and applying
+\eqref{e:weight} to the error gives an excess over $T_2(n,k)E_*$
+of at most
+\[
+        \frac{24E_*}{k(n-k)}\,3npG(p)\le\frac{144G(p)}n E_* .
+\]
+The lower bound was proved in Section~\ref{s:pair}, and
+\eqref{e:lower} gives the relative estimate.
+\end{proof}
+
+\section{The dense binary estimate}\label{s:dense}
+For $p_*$ bounded away from zero the error in
+Proposition~\ref{p:finite} is of the same order as the leading
+term. Here we use both indices of a swap at once.
+
+\subsection{The cost for independent marginals}
+\begin{lemma}\label{l:product}
+For any $x_i\in[0,1]$ with mean $q\in(0,1)$,
+\begin{align*}
+ h(q)-\overline{h(x)}
+ &\le B(q)\left[v(q)-\big(\overline{\sqrt{v(x)}}\big)^2\right]\\
+ &=\frac{B(q)}{m^2}\sum_{i<j}
+    \left(\sqrt{x_i(1-x_j)}-\sqrt{x_j(1-x_i)}\right)^2 .
+\end{align*}
+\end{lemma}
+\begin{proof}
+The function $v/h$, extended by zero at the endpoints, is concave.
+Indeed
+\[
+ \frac{h(t)}{v(t)}
+     =\int_0^1\left(\frac1{1-st}+\frac1{1-s(1-t)}\right)\dd s .
+\]
+On the disjoint union of two unit intervals let $a_t$ be the
+respective denominators. The reciprocal of the integral equals
+$\inf_{\int g=1}\int a_tg^2$ by Cauchy--Schwarz, with equality at
+$g$ proportional to $1/a_t$ for $0<t<1$. This is an infimum of
+affine functions of $t$. Continuity gives the endpoint assertion.
+Cauchy--Schwarz and Jensen now give
+\[
+ \big(\overline{\sqrt{v(x)}}\big)^2
+     \le\overline{h(x)}\,\overline{v(x)/h(x)}
+     \le\overline{h(x)}/B(q).
+\]
+The equality in the lemma follows by expanding the squares.
+\end{proof}
+
+
+\subsection{Centred covariances}
+For $m\ge2$ put $v_j=v(x_j)$ and define
+\begin{equation}\label{e:Z}
+ C_{ij}=K_{ij}+\frac{v_j}{m-1}\quad(i\ne j),\qquad
+ Z=\frac1{m(m-1)}\sum_{i\ne j}\frac{C_{ij}^2}{v_j}.
+\end{equation}
+A deterministic column has $v_j=K_{ij}=C_{ij}=0$ and contributes
+zero. The centring uses the column mean of $K_{ij}$ over $i\ne j$.
+We first bound the price of replacing independent masses by actual
+masses, following the clipped comparison strategy in
+\cite{mergen}.
+
+\begin{lemma}\label{l:clip}
+If $0<\delta\le1/4$, $0<\eta\le\delta/2$ and
+$\delta\le q\le1-\delta$, then
+\begin{equation}\label{e:clip}
+ D\le B(q)\left[
+ e+\frac{4\sqrt\eta}{\delta^2}V+
+ \frac1{2\eta^2}\left(\sqrt{VZ/2}+\frac{V}{2(m-1)}\right)\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $y_i=\min(1-\eta,\max(\eta,x_i))$ and
+$\rho_i=\sqrt{y_i/(1-y_i)}$. Fix $i<j$ and put
+$t=\rho_j/\rho_i$, $a=x_i(1-x_j)$, $b=x_j(1-x_i)$.
+For $A,B\ge0$ we have
+$(\sqrt A-\sqrt B)^2\ge(1-t)A+(1-t^{-1})B$.
+Apply this at $A=a-K_{ij}$, $B=b-K_{ij}$. By
+\eqref{e:projection},
+\begin{equation}\label{e:tangent}
+ R_{ij}(f)\ge(\sqrt a-\sqrt b)^2
+       -(\sqrt{ta}-\sqrt{b/t})^2+(t+t^{-1}-2)K_{ij}.
+\end{equation}
+
+The subtracted square vanishes if neither index was clipped. The
+products $ta$ and $b/t$ have the forms
+$(x_i/\rho_i)((1-x_j)\rho_j)$ and $(x_j/\rho_j)((1-x_i)\rho_i)$.
+At an unclipped site $l$ the two possible factors both equal
+$\sqrt{v_l}\le1/2$. Since $\eta\le\delta/2\le1/8<1/5$,
+at a clipped site they are bounded by
+$\sqrt{\eta/(1-\eta)}\le\min(1/2,2\sqrt\eta)$.
+Thus the loss on an affected pair is at most
+$\max(ta,b/t)\le\sqrt\eta$. Each clipped site contributes at
+least $\delta^2/4$ to $mV$, so at most $4mV/\delta^2$ sites
+are clipped. Summing the losses and dividing by $m^2$ costs at
+most $4\sqrt\eta\,V/\delta^2$.
+
+For the covariance term, rationalisation and the arithmetic-geometric
+mean inequality give
+\[
+ 0\le t+t^{-1}-2
+   =\frac{(\sqrt{y_i(1-y_j)}-\sqrt{y_j(1-y_i)})^2}
+          {\sqrt{v(y_i)v(y_j)}}
+   \le\frac{(x_i-x_j)^2}{4\eta^2(1-\eta)^2}
+   \le\frac{(x_i-x_j)^2}{\eta^2}.
+\]
+Indeed the squared sum of the two square roots is at least
+$4\sqrt{v(y_i)v(y_j)}$ and clipping contracts distances.
+By Cauchy--Schwarz,
+\begin{align*}
+ \frac1{m^2}\sum_{i\ne j}(x_i-x_j)^2|K_{ij}|
+ &\le\frac1{m^2}
+   \left(\sum_{i\ne j}(x_i-x_j)^4 v_j\right)^{1/2}
+   \big(m(m-1)Z\big)^{1/2}
+   +\frac{V}{2(m-1)}\\
+ &\le \sqrt{VZ/2}+\frac{V}{2(m-1)} .
+\end{align*}
+We used $v_j\le1/4$, $|x_i-x_j|\le1$ and
+$\sum_{i\ne j}(x_i-x_j)^2=2m^2 V$. The sum on the left counts
+each pair twice. Summing \eqref{e:tangent} over unordered pairs
+and using Lemma~\ref{l:product} proves \eqref{e:clip}.
+\end{proof}
+
+\subsection{The variance identity}
+For the general use of random conditioning to control correlations
+and the binary regression identity see Barak, Raghavendra and Steurer
+(2011) \cite[\S4 and Lemma~C.2]{brs}. The fixed total here
+determines the correction for the change in the remaining mean.
+
+\begin{lemma}\label{l:drift}
+Reveal a uniform index $j$ and its bit under $P$. If $V'$ is the
+variance across the remaining sites of their new marginal probabilities,
+then
+\begin{equation}\label{e:drift}
+                         \EE V'-V=Z-\frac{V}{(m-1)^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For fixed $j$ and $i\ne j$ the new marginal is
+$x_i+K_{ij}(X_j-x_j)/v_j$ since $X_j$ is binary. For a deterministic
+bit the correction is zero. Its second moment exceeds $x_i^2$
+by $K_{ij}^2/v_j$ with the same convention. Averaged over $j$
+the original mean square on the surviving sites is
+$\overline{x^2}$. The increase is
+\[
+ \frac1{m(m-1)}\sum_{i\ne j}\frac{K_{ij}^2}{v_j}
+          = Z+\frac{v(q)-V}{(m-1)^2},
+\]
+by $\sum_{i\ne j}K_{ij}=-v_j$ and $\overline{v(x)}=v(q)-V$.
+Here the column sum follows by taking covariance with the fixed
+total. The new mean is $(mq-X_j)/(m-1)$. Averaging over both
+the site and the bit gives second moment $q^2+v(q)/(m-1)^2$.
+Subtracting proves the identity, also at $m=2$ where $V'=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:binary}]
+For $p_*<2n^{-1/64}$ Proposition~\ref{p:finite} gives relative
+error $O(n^{-1/128})$. Otherwise put $\delta=n^{-1/64}$ and
+$\eta=n^{-1/8}$. This second range requires $n\ge4^{64}=2^{128}$,
+so $\delta\le1/4$ and $\eta\le\delta/2$.
+The finite bound applies at every smaller size.
+
+Use \eqref{e:chain} and reserve the main sum in \eqref{e:sum}.
+For steps where $q_m$ lies outside $[\delta,1-\delta]$ use
+\eqref{e:coarse}. The expected sum of the errors $6e_m$ on those
+steps is at most
+\[
+ \frac{6E_*}{k(n-k)}\sum_{m=2}^n\PP(|q_m-k/n|\ge\delta)
+       \le \frac{C E_*\log n}{n^2\delta^3}.
+\]
+Here we used \eqref{e:weight}, \eqref{e:hyp}, Chebyshev's
+inequality and $v(k/n)\ge\delta$.
+
+On the remaining steps $B(q_m)\le C\log n$. We can sum the
+nonnegative errors in Lemma~\ref{l:clip} over all steps after
+taking out this factor. By \eqref{e:var} and \eqref{e:sum},
+$\sup_m\EE V_m\le C E_*/n^2$. Summing \eqref{e:drift} with
+$V_1=0$ gives
+\[
+ \sum_{m=2}^n\EE Z_m
+      =-V_n+\sum_{m=2}^n\frac{\EE V_m}{(m-1)^2}
+      \le C E_*/n^2 .
+\]
+Cauchy--Schwarz over the steps and histories yields
+$\sum_m\EE\sqrt{V_mZ_m}\le C E_*/n^{3/2}$.
+Thus the remaining total error is at most
+\[
+ \frac{C E_*\log n}{n}
+  \left[\sqrt\eta\,\delta^{-2}
+            +\eta^{-2}\left(n^{-1/2}+\frac{\log n}n\right)\right].
+\]
+All errors are proportional to $E_*$. If $E_*>0$, divide by
+$T_2(n,k)E_*$ and use \eqref{e:lower}. The combined relative
+error is at most
+\[
+ C\log n\left(n^{-61/64}+n^{-1/32}+n^{-1/4}
+                                +n^{-3/4}\log n\right)=O(n^{-1/40}).
+\]
+When $E_*=0$ the density is constant. This proves both uniform
+estimates. The last assertion follows by Stirling's formula.
+\end{proof}
+
+
+\section{From two colours to arbitrary multiplicities}\label{s:merge}
+
+We use the argument of Li (20 December 2026)
+\cite[\S2, Lemma~2 and proof of Theorem~1]{li} through the
+summation by parts. This includes measuring the weights on the
+original function, projecting onto the conditional binary spaces,
+choosing the minimum normalised weight and using the monotonicity of
+successive minima. In the pair entropy argument the binary
+inequality is exact after rescaling. For the ordinary energy the
+binary errors are positive. The point will be to sum them on
+\emph{every suffix} of the sequence of mergers.
+
+\subsection{A single merger}
+For a current partition $\cP$ let $f_\cP$ be the conditional mean
+of $f$ given the word of blocks, and $H(\cP)=\Ent_\mu f_\cP$.
+For two distinct blocks $A,B$ of sizes $a=R_A$, $b=R_B$, let
+$I_{ij}^{A,B}$ indicate that the colours at $i,j$ lie one in $A$
+and the other in $B$. Put
+\[
+ W(A,B)=\tfrac12\sum_{i<j}\mu\big[I_{ij}^{A,B}
+                 (\sqrt f-\sqrt{f^{ij}})^2\big],\qquad
+ x(A,B)=\frac{W(A,B)}{ab}.
+\]
+Define the error at a merger by
+\[
+                 u(a,b)=ab\,\tau(a,b)-\log\binom{a+b}a .
+\]
+If $\cP'$ merges $A,B$, then
+\begin{equation}\label{e:merge}
+ H(\cP)-H(\cP')\le x(A,B)
+                    \big[L(\cP)-L(\cP')+u(a,b)\big].
+\end{equation}
+Indeed, given a $\cP'$-word, its refinements into $\cP$-words form a
+uniform binary slice of size $a+b$ with $a$ copies of $A$.
+Apply the ordinary inequality to $f_\cP$ on that slice, with no
+normalisation needed by homogeneity. Averaging its entropy gives
+$H(\cP)-H(\cP')$. Each swap sends the original refinements
+of a $\cP$-word bijectively onto those of the swapped word. Thus
+$(f_\cP)^{ij}$ is the conditional mean of $f^{ij}$ on the same
+fibre. Joint convexity of $s+t-2\sqrt{st}$ and measurability of
+$I_{ij}^{A,B}$ on $\cP$-words bound the average binary energy by
+$W(A,B)$. Compare also Salez's projection in
+\cite[arXiv \S3.2]{salez}. Now
+$L(\cP)-L(\cP')=\log\binom{a+b}a$, proving \eqref{e:merge}.
+
+\subsection{Summation by parts}
+Start with the singleton partition of the colours. At step $j$ choose
+$A,B$ minimising $x(A,B)$ and merge them, breaking ties arbitrarily.
+Write $\cP_j$ for the partition before this step, $L_j=L(\cP_j)$,
+$d_j=d(\cP_j)$, $x_j=x(A,B)$ and $u_j=u(a,b)$.
+The last step is $\ell-1$, and $\cP_\ell$ is the one-block
+partition. For any third block $C$, additivity of $W$ gives
+\[
+ x(A\cup B,C)=\frac{a x(A,C)+b x(B,C)}{a+b}\ge x_j .
+\]
+All other surviving pairs retain their weights. Thus
+$\Delta x_j=x_j-x_{j-1}\ge0$, with $x_0=0$.
+The sum of $W$ over distinct unordered block pairs starts at
+$\cR(f)$, since swaps of identical colours have zero cost.
+It decreases by $abx_j$ at this step, and $d_j-d_{j+1}=ab$.
+At the end $H,L,d$ and the sum of $W$ all vanish. Substitute
+$x_i=\sum_{j\le i}\Delta x_j$ into the sum of \eqref{e:merge}
+and into the energy decomposition. Interchanging finite sums gives
+\begin{equation}\label{e:parts}
+ \Ent_\mu f\le\sum_{j=1}^{\ell-1}\Delta x_j
+             \left(L_j+\sum_{i=j}^{\ell-1}u_i\right),\qquad
+ \cR(f)=\sum_{j=1}^{\ell-1}\Delta x_j\,d_j .
+\end{equation}
+
+\begin{lemma}\label{l:tree}
+For any sequence of pairwise mergers and every $1\le j<\ell$,
+\[
+                 \sum_{i=j}^{\ell-1}u_i\le\frac{C}{\log n} L_j .
+\]
+\end{lemma}
+\begin{proof}
+For each merger write $a\le b$ and $m=a+b$. Proposition~\ref{p:finite}
+and the uniform binary bound of Theorem~\ref{t:binary} give
+\begin{equation}\label{e:mergebound}
+       0\le u(a,b)\le\min\left\{6a,\ C m^{-1/128}\log\binom ma\right\}
+                    \qquad (1\le a\le m/2).
+\end{equation}
+This holds for every $m\ge2$ with a constant independent of $a$.
+In particular $u(a,b)=O(\log\binom ma/\log m)$ uniformly in $a$.
+For $m\ge\sqrt n$ the second term costs at most
+$C n^{-1/256} L_j$ in total, because the log binomials telescope
+over the whole suffix to $L_j$.
+
+For $m<\sqrt n$, regard a block of size $r$ as consisting of $r$
+units. Assign the cost of the merger equally to the units in its
+smaller child, choosing either child in a tie. Each time a unit
+pays again, the parent size is at least twice its previous value.
+Indeed the new smaller child contains the entire previous parent.
+For $m\le2^{128}$ there are at most 128 such
+payments, each at most 6. For larger $m$, by
+$\binom ma\le(\exp(1)m/a)^a$, each payment is at most
+\[
+               C m^{-1/128}(1+\log(m/a))\le C' m^{-1/256}.
+\]
+Their sum is bounded absolutely by a geometric series.
+
+Let $M$ be the total size of all blocks of $\cP_j$ of size at
+most $\sqrt n$. Only units in these blocks can pay for parents of
+size less than $\sqrt n$. If $n\ge16$ and $M>0$, list these
+blocks first in the successive binomial product for the multinomial
+coefficient. Through the block bringing the removed mass to at least
+$M/2$, each removal starts with at least $n/2$ available. A block
+of size $r$ then contributes to $L_j$ at least
+$r\log(n/(2r))\ge(r/4)\log n$. Thus $L_j\ge M\log n/8$,
+also valid for $M=0$. This bounds the total cost of the small
+parents by $C L_j/\log n$. Increasing $C$ for $n<16$ concludes
+the proof.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{t:all}]
+Use Lemma~\ref{l:tree} and $L_j\le T(r)d_j$ in
+\eqref{e:parts}. Each $\Delta x_j$ is nonnegative, giving the
+required upper bound. The strict lower bound follows from
+Section~\ref{s:pair}.
+\end{proof}
+
+
+\section{Transposition rates that are sums of cuts}\label{s:cuts}
+
+We now take $n$ distinct labels and allow nonuniform rates.
+For a nonempty proper subset $A$ of $[n]$ put
+$c^A_{ij}=|\ind_A(i)-\ind_A(j)|$. Let
+$w=\sum_A t_Ac^A$ with $t_A\ge0$ and at least one $t_A>0$.
+Equivalently, the weights are the distances of $n$ points in
+$\ell_1$, allowing coincident points. Each coordinate distance is
+an integral of threshold cuts and conversely each scaled cut gives
+one coordinate. See Deza and Laurent (1997) \cite{dl}.
+Examples include complete multipartite graphs (half the sum of
+the cuts of the parts), Hamming distances and distances on
+weighted trees.
+
+Write $W=\sum_{i<j}w_{ij}$ and $d=\min_i\sum_jw_{ij}$.
+For $F=R$ or $Q$ put $h_R=1$ and $h_Q=\log 2$. Let
+$\kappa^F_{\perm}$ be the largest constant such that
+\[
+           \kappa^F_{\perm}\Ent_\mu f\le\sum_{i<j}w_{ij}F_{ij}(f)
+                 \qquad(f\ge0).
+\]
+Restricting to the position of a fixed label defines
+$\kappa^F_{\one}$. We use the direct constants here to compare
+the two spaces. In the $Q$ convention an edge of weight one puts
+its two labels in uniform order at rate one, so a single label
+crosses it at rate $1/2$.
+
+A single nonzero cut already connects all the sites. The average
+degree and the triangle inequality through a minimum-degree vertex
+give $nd/2\le W\le(n-1)d$. The two scales $W/\log(n!)$ and
+$d/\log n$ arise by fixing a permutation and fixing the position
+of one label, respectively. We will show that both tests are
+asymptotically sharp. The main step is a bound on the entropy of
+a label revealed on the larger side of a cut.
+
+\begin{theorem}\label{t:cuts}
+For $n\ge2$ and every nonzero nonnegative sum of cuts,
+\begin{equation}\label{e:cuts}
+ \frac{h_F W}{\log(n!)+44n\log(2+\log n)}
+       \le\kappa^F_{\perm}\le\frac{h_F W}{\log(n!)} .
+\end{equation}
+In particular, uniformly over these weights,
+\begin{equation}\label{e:ratio}
+ \frac{\kappa^F_{\perm}}{\kappa^F_{\one}}
+   =\frac{W}{nd}\left(1+O\left(\frac{\log\log n}{\log n}\right)\right)
+       \qquad(F=R,Q).
+\end{equation}
+\end{theorem}
+
+Thus the ratio tends to one precisely
+when $W/(nd)\to1$ within this class. On $K_{a,b}$, $1\le a\le b$,
+we get $b/(a+b)+o(1)$ uniformly, since $W=ab$ and $d=a$.
+
+\subsection{What was known for these rates}
+In 2021 Bristiel and Caputo \cite[\S1.4]{bc} wrote,
+\textquotedblleft A very interesting question in the setting of
+permutations is to determine for which hypergraphs one has
+$\kappa[\alpha,S_n]=\kappa[\alpha]$.\textquotedblright\
+They asked about exact equality of the block entropy constants
+on permutations and one particle, mentioning paths and rectangular
+boxes. Equation~\eqref{e:ratio} concerns a limit for pair weights.
+On $K_n$ their Theorems~1.1
+and 1.9 and Remark~1.10 give for every $n\ge2$
+\[
+ \kappa^Q_{\one}=\frac{(n-1)\log 2}{\log n},\qquad
+ \kappa^Q_{\perm}=\frac{\binom n2\log 2}{\log(n!)} .
+\]
+The ordinary permutation equivalent on $K_n$ follows from the
+earlier recursion in Appendix~\ref{s:older}. Summing the $n$
+singleton cuts with coefficients $1/2$ in \eqref{e:cuts} gives
+another proof of that equivalent.
+
+For the star, Bristiel and Caputo use \emph{doubled} edge weights.
+Their Propositions~2.10 and 4.3 give for $n\ge3$ in that convention
+\[
+ \frac{2(\log 2)(1-2/n)}{\log(n-1)}\le\kappa^Q_{\one}
+      \le\frac{2\log 2}{\log n},\qquad
+ \frac{(\log 2)^2}{\log n}\le\kappa^Q_{\perm}
+      \le\frac{2\log 2}{\log n}.
+\]
+They also give the point-mass upper bound
+$2(n-1)\log 2/\log(n!)$ and explain on p.~29 of \cite{bc}
+that even a sharp entropic octopus comparison would leave a factor
+two in that argument. Theorem~\ref{t:cuts} asymptotically closes
+the gap, giving $\kappa^Q_{\perm}=(2\log 2+o(1))/\log n$
+with doubled weights.
+
+For arbitrary block laws, Caputo and Salez (July 2024)
+\cite[Theorem~4]{cs} give a lower bound by the minimum total
+weight of blocks containing a given pair. For pair weights this
+is $\min_{i<j}w_{ij}$, zero for a noncomplete cut.
+On 13 December 2026 He \cite[Theorem~3.1 and \S4]{he} gave the
+sharp local comparison for any weighted star. With centre $x$,
+incident weights $c_y$ and $s=\sum_{y\ne x}c_y>0$, it reads
+\[
+       \sum_{\substack{y<z\\y,z\ne x}}\frac{c_yc_z}{s}Q_{yz}(f)
+                 \le\sum_{y\ne x}c_yQ_{xy}(f).
+\]
+As He explains, the comparison follows from the quadratic octopus
+inequality of Caputo, Liggett and Richthammer (2009)
+\cite[Theorem~2.3]{clr} and the Hilbert space representation of
+Fuglede and Tops{\o}e (2004) \cite{ft}. Our proof of the global estimate
+below proceeds by deleting sites.
+
+Li \cite[Theorems~1--3]{boxes} showed on 20 December 2026 that
+$\kappa^Q_{\one}=1-\cos(\pi/n)$ on unit paths for every $n\ge2$,
+with permutation equality for $n=2,3$. Both constants equal one
+on paths with edge weights $i(n-i)$. For $K_{2,2}$ Li obtained
+$\kappa^Q_{\one}=1$ and
+$\kappa^Q_{\perm}\le\log(16)/\log(24)$. On 21 December Li
+proved permutation equality on all sufficiently long unit paths
+\cite[Theorem~1]{path}, without a numerical threshold.
+The adjacency weights of a path on $n\ge4$ sites violate the
+triangle inequality. Theorem~\ref{t:cuts} does not decide the
+remaining path question.
+
+\subsection{One particle and the upper tests}
+The one-particle estimates needed here already follow from
+Diaconis and Saloff-Coste (1996) \cite[Corollary~A.4]{dsc} and
+Bristiel and Caputo (2021) \cite[Remark~2.3, (2.5)]{bc}. With
+$\gamma_n=(1-2/n)/\log(n-1)$ for $n>2$ and $\gamma_2=1/2$,
+they give a lower bound $h_F\gamma_n\lambda$ in terms of the
+ordinary weighted graph Laplacian gap $\lambda$.
+To see that $\lambda\ge d$ here, take a zero-sum vector $z$.
+Then
+$\sum_{ij}c^A_{ij}z_i z_j=-2(\sum_{i\in A}z_i)^2$.
+Adding over cuts and centring gives, for all $z$,
+\begin{equation}\label{e:poincare}
+ \sum_{i<j}w_{ij}(z_i-z_j)^2\ge d\sum_i(z_i-\bar z)^2 .
+\end{equation}
+For a position law $p$, take $z_i=\sqrt{p_i}$. The one-particle
+$R$ energy is exactly the left side. The complete graph inequality
+\eqref{e:bm} below gives
+$\sum_i p_i\log(np_i)\le\gamma_n^{-1}\sum_i(z_i-\bar z)^2$.
+Hence by \eqref{e:compare}
+\begin{equation}\label{e:one}
+ h_F\gamma_n d\le\kappa^F_{\one}\le\frac{h_F d}{\log n}.
+\end{equation}
+The upper tests in \eqref{e:one} and \eqref{e:cuts} are the event
+that a fixed label is at a minimum-degree vertex and the event of one
+particular permutation, respectively. Each edge changing the
+event contributes $h_F$ times its probability before weighting.
+
+\subsection{Revealing a label on the larger side}
+Fix a single cut with sides $A,B$ of sizes $a\le b$ and
+$a+b=n$. Normalise $\mu[f]=1$ and under $P=f\mu$ let
+$\sigma_i$ be the label at site $i$. Write
+\[
+ p_i(x)=P(\sigma_i=x),\qquad D_i=\sum_x p_i(x)\log(np_i(x)),
+ \qquad E=\sum_{i\in B,\,j\in A} R_{ij}(f).
+\]
+Every row and every column of the matrix $p$ sums to one.
+
+\begin{lemma}\label{l:cut}
+For all $1\le a\le b$,
+\[
+ a\sum_{i\in B}D_i\le\big(\log n+44\log(2+\log n)\big)E .
+\]
+\end{lemma}
+\begin{proof}
+Projecting $P$ and its swap onto the label at $i$ gives
+\[
+ H_{ij}:=\sum_x\big(\sqrt{p_i(x)}-\sqrt{p_j(x)}\big)^2
+          \le 2R_{ij}(f)
+\]
+by Cauchy--Schwarz on each fibre. Write $y=\log n$, $u=2+y$,
+$M=u^4$ and $L=M^2$, so $M\ge4$ and $L\ge8M$.
+We sum the nonnegative terms
+$\phi(t)=t\log(nt)-t+1/n$ of $D_i$, counting each term once
+for each $j\in A$.
+
+\smallskip
+\noindent\emph{Small entries.}
+For $0\le t\le L/n$,
+\[
+       \phi(t)\le(\log L+2)(\sqrt t-1/\sqrt n)^2 .
+\]
+Indeed $\phi(s^2)$ and its derivative vanish at $1/\sqrt n$,
+and its second derivative is $2\log(ns^2)+4$ for $s>0$.
+For each $x$, put $z_i=\sqrt{p_i(x)}$ and
+$c=\sqrt n\,\bar z\in[0,1]$. Then
+\[
+ \sum_i(z_i-1/\sqrt n)^2=2(1-c)\le2(1-c^2)=2\sum_i(z_i-\bar z)^2.
+\]
+Apply \eqref{e:poincare} with $d=a$, sum over $x$ and use
+$H_{ij}\le2R_{ij}$. This part costs at most $4(\log L+2)E$.
+
+\smallskip
+\noindent\emph{Large entries with a small opposite entry.}
+For each $i\in B$, $j\in A$ form the set of labels
+\[
+ S=\{x:p_i(x)>L/n,\ p_i(x)>M p_j(x)\},\qquad U=p_i(S).
+\]
+Let $\gamma=P(\sigma_i\in S,\sigma_j\in S)$. The events that
+exactly one label belongs to $S$, specifying the site, have
+probabilities $\alpha=U-\gamma$ and $\beta=p_j(S)-\gamma$.
+The swap exchanges them. Since $p_j(S)\le U/M$, projection onto
+these two events and their complement gives
+\[
+ R_{ij}(f)\ge(\sqrt\alpha-\sqrt\beta)^2
+       \ge U\left(\sqrt{1-1/M}-1/\sqrt M\right)^2=\theta U .
+\]
+Both orientations are needed to cancel the factor $1/2$ in
+$R_{ij}$. Here $\theta=1-2\sqrt{M-1}/M\ge1-2/u^2$.
+As $\phi(t)\le yt$ for $1/n\le t\le1$, the cost is at most
+$(y/\theta)E\le(y+1)E$, using $2y\le u^2-2$.
+
+\smallskip
+\noindent\emph{Remaining large entries.}
+Fix $j\in A$ and $x$. The mass $p_i(x)$ summed over $i\in B$
+with $L/n<p_i(x)\le M p_j(x)$ is at most one. If any such $i$
+exists, then $bp_j(x)\ge L/(2M)\ge4$ since $b\ge n/2$.
+The reverse triangle inequality on \emph{all} of $B$ yields
+\[
+ \sum_{i\in B}(\sqrt{p_i(x)}-\sqrt{p_j(x)})^2
+      \ge\big(\sqrt{bp_j(x)}-1\big)^2\ge L/(8M).
+\]
+Summing over $j,x$ bounds this last cost by
+$(8yM/L)\sum_{i\in B,\,j\in A} H_{ij}\le(16y/u^4)E\le E$.
+We used $u^2\ge8y$ and $u^2\ge4$.
+
+The three costs sum to at most $(y+32\log u+10)E$.
+Since $u\ge 2+\log 2\ge8/3$ and
+$\log u\ge2(u-1)/(u+1)\ge5/6$, this proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:cuts}]
+We return to the martingale method of Lu and Yau \cite{lu}.
+Li \cite[\S2]{path} reveals labels at endpoints on a path.
+Here the choice of side permits induction with the same denominator
+for every cut. Write
+\[
+   S_n=\sum_{m=2}^n\big(\log m+44\log(2+\log m)\big).
+\]
+We prove $\Ent_\mu f\le S_n E/(ab)$. At $n=2$ a single label
+determines the permutation, so Lemma~\ref{l:cut} suffices.
+Equivalently $S_2\ge1=\tau(1,1)$ by \eqref{e:bm} below.
+For $n>2$ choose $i$ uniformly in $B$ and reveal $\sigma_i$.
+The mean marginal entropy is at most
+$(S_n-S_{n-1})E/(ab)$ by the lemma.
+
+Given the label at $i$, the remaining reference law is uniform
+on permutations with cut sizes $a,b-1$. Here $b\ge2$. Apply
+induction, exchanging sides if necessary. For each edge avoiding
+$i$, the conditional density on the fibre $\sigma_i=x$ is
+$f/(np_i(x))$ when $p_i(x)>0$. Averaging its energy with
+weight $p_i(x)$ restores the original contribution by homogeneity.
+A fibre of zero mass contributes zero. Each edge survives exactly
+$b-1$ of the $b$ choices of $i$. Thus the mean conditional
+entropy is at most
+\[
+           \frac{S_{n-1}}{a(b-1)}\frac{b-1}{b}E.
+\]
+Addition proves the induction. Multiplying the resulting lower
+bound on $E$ by $t_A$ and summing over cuts gives
+$\sum_{i<j}w_{ij}R_{ij}(f)\ge W\Ent_\mu f/S_n$.
+Now use \eqref{e:compare}, the upper tests and
+$S_n\le\log(n!)+44n\log(2+\log n)$ for \eqref{e:cuts}.
+Equation~\eqref{e:ratio} follows from \eqref{e:one} and Stirling's
+formula.
+\end{proof}
+
+\appendix
+\section{Consequences of earlier inequalities}\label{s:older}
+
+We give the normalisations and some deductions to delineate which
+parts of the asymptotic problem can already be treated by earlier
+methods. In particular the issues in the binary case are quite
+different at the two ends of the density range.
+
+\subsection{One particle and random transpositions}
+For $0<p\le1/2$ put
+\[
+ g(p)=\frac{\log((1-p)/p)}{1-2p},\qquad g(1/2)=2
+\]
+by continuity. By Diaconis and Saloff-Coste (August 1996)
+\cite[Theorem~A.1 and Corollaries~A.4--A.5]{dsc}, the inverse
+ordinary constant for refreshing a finite probability law of
+least positive mass $p$ at rate one is $g(p)$.
+For the biased two-point case they credit an independent
+discovery to Higuchi and Yoshida (1995) \cite[p.~743, reference~26]{dsc}.
+On the uniform law with $m$ points, the complete graph with
+unit swap rates has energy $m\Var_\mu(\sqrt f)$. Hence, for every
+$m\ge2$,
+\begin{equation}\label{e:bm}
+ \tau(1,m-1)=b_m:=\frac{g(1/m)}m
+    =\frac{\log(m-1)}{m-2}\quad(m>2),\qquad b_2=1.
+\end{equation}
+See also Salez \cite[arXiv Theorem~1]{salez}. For historical
+accounts of the scales on the complete graph, permutations and
+slices see Aldous and Fill \cite[\S8.4]{af} and Bobkov and Tetali
+\cite[Examples~3.11--3.12]{bt}.
+
+In the notation of Filmus, O'Donnell and Wu
+\cite[(2), p.~11 and Theorem~1]{fow}, their inverse constant
+$R_r$ satisfies
+\[
+           2R_r=\binom n2\tau(r),\qquad
+           R_r\le\frac n2\sum_i\log_2(4n/r_i).
+\]
+Here $\log_2$ has base two. We use the numbering of September 2018.
+For $A_n=\binom n2\tau(1^n)$, their Lemma~5 and the specialisation
+just below (7), following Lee and Yau (October 1998), give
+\[
+    A_2=1,\qquad
+    A_n\le A_{n-1}+\frac{n-1}{n-2}\log(n-1)\quad(n>2).
+\]
+A singleton and summation now give
+\begin{equation}\label{e:oldperm}
+ \log(n!)\le A_n\le
+  1+\log((n-1)!)+\sum_{j=2}^{n-1}\frac{\log j}{j-1}
+     =\log(n!)+O(\log^2 n).
+\end{equation}
+Thus $n\tau(1^n)\sim2\log n$. In 2020 Salez \cite[arXiv Theorem~2]{salez}
+recorded $\log n\le n\tau(1^n)\le4\log n$ as a consequence
+of the 1981 analysis by Diaconis and Shahshahani.
+The identity
+$T(1^n)=\log(n!)/\binom n2$ follows from the permutation
+pair constant of Bristiel and Caputo \cite[Theorem~1.9]{bc}
+and Li's formula \cite[Theorem~1 and Corollary~3]{li}.
+The relative error in \eqref{e:oldperm} is $O((\log n)/n)$.
+
+For general counts put $B=\sum_i\log(r_i!)$. Lifting a function
+to a permutation of individually labelled copies preserves entropy
+and energy, as in Salez \cite[arXiv Remark~1 and \S3.4]{salez}.
+The singleton in the original colours and \eqref{e:oldperm} imply
+\[
+ \frac{\log(n!)-B}{\binom n2}\le T(r)\le\tau(r)
+      \le\frac{\log(n!)+O(\log^2 n)}{\binom n2}.
+\]
+In particular $\tau(r)\sim T(r)$ whenever $B=o(n\log n)$.
+If $B=O(n\log\log n)$ the relative error is
+$O((\log\log n)/\log n)$. This includes
+$r_{\max}:=\max_i r_i\le(\log n)^C$ for fixed $C$.
+For $B=O(n)$ the relative error is $O(1/\log n)$.
+
+\subsection{Very sparse slices by deleting a particle}
+For $1\le k\le n/2$ one also has the earlier consequence
+\[
+                T_2(n,k)\le\tau(k,n-k)\le b_{n-k+1}.
+\]
+For $k=1$ use \eqref{e:bm}. For $k\ge2$ take a uniform $k$-set
+$S$ and delete a uniform member to obtain $U$. The entropy
+contraction for deletion of Cryan, Guo and Mousa (March 2019)
+\cite[v1, Lemma~10, or v4, Lemma~11]{cgm}, applied to the uniform
+matroid, says that
+\[
+       \Ent(\EE[f(S)\mid U])\le(1-1/k)\Ent(f(S)).
+\]
+See also Lee (July 2023) \cite[Lemma~3.3]{hlee} for the slice.
+The chain rule gives
+$\Ent(f(S))\le k\,\EE[\Ent(f(S)\mid U)]$.
+Given $U$ the removed member is uniform on $n-k+1$ choices.
+Its unit-rate complete graph energy averages to $\cR(f)/k$,
+since each occupied-to-vacant exchange requires deleting its
+occupied endpoint. Apply \eqref{e:bm}. The input here is the
+deletion inequality in a proof of a modified log-Sobolev bound.
+
+Since $nT_2\ge\log(n/k)$, this gives relative error
+$O((1+\log k)/\log n)$ for $\log k=o(\log n)$, including
+$O(1/\log n)$ for fixed $k$. The result transfers to the other
+end of the slice by complementation. For $k$ of order $n^\beta$,
+$0<\beta<1$ fixed, these two bounds leave a constant factor.
+
+\subsection{Protecting a pair}
+Here are two further consequences of the recursion of Filmus,
+O'Donnell and Wu \cite[(5), (7) and \S3.2]{fow}. Keep the exact
+one-site constant in their protected-pair argument. For
+$z=r_{\min}/n$ one obtains
+\begin{align}
+ n\tau(r)&\le 2\log(1/z)+O\big(\log(2+\log(1/z))\big),
+       \label{e:oldsmall}\\
+ n\tau(r)&\le 2g(z)+o(1)\qquad(z\ge\epsilon>0)
+       \label{e:oldlarge}
+\end{align}
+with the second estimate uniform for each fixed $\epsilon$.
+
+Indeed, at size $m>2$, protect one copy of each of two distinct
+remaining colours and remove a uniformly chosen unprotected copy.
+Let $p_m$ be the least \emph{positive} frequency before removal.
+For a maximising choice at each step the recursion gives
+\[
+  n\tau(r)\le\frac{2}{n-1}\left(1+
+     \EE\sum_{m=3}^n\frac{m-1}{m}g(p_m)\right).
+\]
+The base term comes from the last two distinct copies. The
+function $g$ is decreasing and $g(p)=\log(1/p)+O(1)$ on
+$(0,1/2]$, by the series for
+$\operatorname{arctanh}(1-2p)$ and the limit at zero.
+
+Suppose $n\ge4$. Each original colour count at size $m$ dominates
+in distribution the number $Y_m$ of marks in a sample of $m-2$
+from $n-2$ objects with $r_{\min}$ marks. Indeed, couple separately
+for each colour with uniform deletion from that population. At
+equal counts $x$ the actual colour is removed with probability
+at most $x/(m-2)$, and a strict lead cannot reverse in one step.
+This comparison allows adaptive choices of the pair. Write
+$\nu_m=(m-2)r_{\min}/(n-2)$. For $0<\delta<1$,
+\[
+       \PP(Y_m\le(1-\delta)\nu_m)\le\exp(-\delta^2\nu_m/2).
+\]
+For example, with $t>0$ the expectation of $\exp(-tY_m)$ is
+the mean product of $m-2$ distinct entries in a list with
+$r_{\min}$ entries $e^{-t}$ and the rest one. By Maclaurin's
+inequality it is at most the corresponding power of the
+arithmetic mean, hence at most $\exp((e^{-t}-1)\nu_m)$.
+Take $t=-\log(1-\delta)$ and use
+$\delta+(1-\delta)\log(1-\delta)\ge\delta^2/2$.
+
+For $m\ge4$ use $\nu_m\ge mz/2$ and $\delta=1/2$. The probability
+that any original count is below $mz/4$ is at most
+$\min(1,z^{-1}e^{-mz/16})$, since $\ell\le1/z$.
+On the complementary event $g(p_m)\le\log(1/z)+O(1)$.
+Always $p_m\ge1/m$, so
+\[
+ \EE g(p_m)\le\log(1/z)+O(1)
+             +\max(0,\log(mz))\min(1,z^{-1}e^{-mz/16}).
+\]
+For $mz\le32\log(1/z)$ the last term is
+$O(\log(2+\log(1/z)))$. Above that point the minimum is at
+most $e^{-mz/32}$. Summation, absorbing the bounded cost at
+$m=3$, proves \eqref{e:oldsmall}.
+
+For $z\ge\epsilon$ use $\delta=m^{-1/4}$. Except with probability
+$O_\epsilon(\exp(-c_\epsilon\sqrt m))$ for some $c_\epsilon>0$,
+$p_m\ge z-O(m^{-1/4})$. The derivative of $g$ is bounded on
+$[\epsilon/2,1/2]$, including its limit at the right endpoint.
+On the exceptional event $g(p_m)\le\log m+O(1)$. Averaging the
+resulting upper bounds proves \eqref{e:oldlarge}.
+
+There are two useful implications. If $\ell\to\infty$ and
+$r_{\max}/r_{\min}$ stays bounded, the unmerged test gives
+$nT(r)\ge2(\log(n/r_{\max})-1)$, using $n!\ge(n/e)^n$.
+Hence \eqref{e:oldsmall} gives relative error
+$O(\log(2+\log\ell)/\log\ell)$, in particular
+$O((\log\log n)/\log n)$ when $\ell\ge n^c$ for fixed $c>0$.
+The constants here may depend on the count ratio bound and on $c$.
+
+Moreover, for $\ell\ge3$ we have $z\le1/3$.
+As $z\to0$, \eqref{e:oldsmall} gives a limiting upper ratio
+$n\tau(r)/\log(1/z)$ of at most two. Elsewhere use
+\eqref{e:oldlarge} and $2g(z)<4\log(1/z)$ for $0<z\le1/3$.
+Indeed $(1-4z)\log(1/z)-\log(1-z)$ is decreasing there by
+differentiation and is positive at $1/3$. Compactness gives a
+uniform asymptotic gap below four for all nonbinary profiles.
+At half filling this argument gives only $n\tau\le4+o(1)$.
+The sharp upper bound $4\log 2+o(1)$ there is the essential
+binary improvement.
+
+\begin{thebibliography}{99}
+
+\bibitem{af}
+D.~Aldous and J.~A.~Fill,
+\emph{Reversible Markov chains and random walks on graphs},
+unfinished monograph,
+\href{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch8.S4.html}
+{Chapter~8, \S8.4}, May 1999.
+
+\bibitem{brs}
+B.~Barak, P.~Raghavendra and D.~Steurer,
+\emph{Rounding semidefinite programming hierarchies via global correlation},
+\arx{1104.4680v1}, 25 April 2011.
+
+\bibitem{bt}
+S.~G.~Bobkov and P.~Tetali,
+\emph{Modified logarithmic Sobolev inequalities in discrete settings},
+J. Theoret. Probab. \textbf{19} (2006), 289--336.
+\doi{10.1007/s10959-006-0016-3}.
+
+\bibitem{bc}
+A.~Bristiel and P.~Caputo,
+\emph{Entropy inequalities for random walks and permutations},
+Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{60} (2024), 54--81.
+\arx{2109.06009v1}, 13 September 2021, and
+\arx{2109.06009v3}, 10 May 2022.
+
+\bibitem{clr}
+P.~Caputo, T.~M.~Liggett and T.~Richthammer,
+\emph{Proof of Aldous' spectral gap conjecture},
+J. Amer. Math. Soc. \textbf{23} (2010), 831--851.
+\arx{0906.1238v4}, 28 September 2009.
+\doi{10.1090/S0894-0347-10-00659-4}.
+
+\bibitem{cs}
+P.~Caputo and J.~Salez,
+\emph{Entropy factorization via curvature},
+\arx{2407.13457v1}, 18 July 2024.
+
+\bibitem{cgm}
+M.~Cryan, H.~Guo and G.~Mousa,
+\emph{Modified log-Sobolev inequalities for strongly log-concave distributions},
+\arx{1903.06081v1}, 14 March 2019, and
+\arx{1903.06081v4}, 8 August 2020.
+
+\bibitem{dl}
+M.~M.~Deza and M.~Laurent,
+\emph{Geometry of cuts and metrics},
+Algorithms and Combinatorics \textbf{15}, Springer, 1997.
+\doi{10.1007/978-3-642-04295-9}.
+
+\bibitem{dsc}
+P.~Diaconis and L.~Saloff-Coste,
+\emph{Logarithmic Sobolev inequalities for finite Markov chains},
+Ann. Appl. Probab. \textbf{6} (1996), 695--750.
+\doi{10.1214/aoap/1034968224}.
+
+\bibitem{fow}
+Y.~Filmus, R.~O'Donnell and X.~Wu,
+\emph{A log-Sobolev inequality for the multislice, with applications},
+\arx{1809.03546v1}, 10 September 2018.
+ITCS 2019, LIPIcs \textbf{124}, Art.~34.
+\doi{10.4230/LIPIcs.ITCS.2019.34}.
+Journal version, \emph{Log-Sobolev inequality for the multislice, with
+applications}, Electron. J. Probab. \textbf{27} (2022), 1--30.
+\doi{10.1214/22-EJP749}.
+
+\bibitem{ft}
+B.~Fuglede and F.~Tops{\o}e,
+\emph{Jensen--Shannon divergence and Hilbert space embedding},
+Proc. IEEE Int. Symp. Information Theory (2004), 30.
+\doi{10.1109/ISIT.2004.1365067}.
+
+\bibitem{he}
+Z.~He,
+\href{https://github.com/eli3360593302-hue/published-preprints/blob/a7cfa1343291c24f8584477b5b0211ae5a5dbcc5/papers/d13-p04-d-38805/v1.0/A\%20sharp\%20entropic\%20octopus\%20inequality.pdf}
+{\emph{A sharp entropic octopus inequality}},
+version 1.0, 13 December 2026.
+
+\bibitem{hs}
+J.~Hermon and J.~Salez,
+\emph{The interchange process on high-dimensional products},
+\arx{1905.02146v2}, 27 January 2021.
+
+\bibitem{hlee}
+H.~Lee,
+\emph{Parallelising Glauber dynamics},
+\arx{2307.07131v1}, 14 July 2023.
+
+\bibitem{ly}
+T.-Y.~Lee and H.-T.~Yau,
+\emph{Logarithmic Sobolev inequality for some models of random walks},
+Ann. Probab. \textbf{26} (1998), 1855--1873.
+\doi{10.1214/aop/1022855885}.
+
+\bibitem{li}
+S.~Li, \emph{The sharp pair entropy constant on every multislice},
+\hexag{2612.04627v1}, 20 December 2026.
+
+\bibitem{boxes}
+S.~Li, \emph{Entropy constants for random walks and permutations on
+paths and boxes}, \hexag{2612.04649v1}, 20 December 2026.
+
+\bibitem{path}
+S.~Li, \emph{The exact entropy constant for adjacent transpositions
+on sufficiently long paths}, \hexag{2612.05113v1}, 21 December 2026.
+
+\bibitem{lu}
+S.~L.~Lu and H.-T.~Yau,
+\emph{Spectral gap and logarithmic Sobolev inequality for Kawasaki
+and Glauber dynamics}, Comm. Math. Phys. \textbf{156} (1993),
+399--433. \doi{10.1007/BF02098489}.
+
+\bibitem{mergen}
+G.~Mergen,
+\href{https://www.gokhanmergen.com/agentic-information-theory/papers/boolean-slice-sharp-mlsi.html}
+{\emph{The sharp uniform asymptotic modified log-Sobolev constant
+on the Boolean slice}}, draft of 12 December 2026,
+\href{https://www.gokhanmergen.com/agentic-information-theory/papers/boolean-slice-sharp-mlsi.pdf}
+{public preview, pp.~1--4}, page updated 19 December 2026.
+
+\bibitem{salez}
+J.~Salez, \emph{A sharp log-Sobolev inequality for the multislice},
+Ann. H. Lebesgue \textbf{4} (2021), 1143--1161.
+\doi{10.5802/ahl.99}.
+\arx{2004.05833v1}, 13 April 2020.
+
+\bibitem{vas}
+S.~Vaseghi,
+\emph{Exact entropy constants for balanced multislices},
+15 November 2026. \doi{10.5281/zenodo.24247349}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1461 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.05in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Erasure bounds for Renyi information combining with quantum side information},
+ pdfauthor={Wren Aquila},pdfsubject={Quantum information theory},
+ pdfkeywords={Renyi entropy, binary erasure channel, trace power, pinching}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\B}{B}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\F}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\widetilde H}
+\newcommand{\KK}{\widetilde K}
+\newcommand{\RE}{R\'enyi}
+\newcommand{\Hein}{Hein\"avaara}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\prlink}[1]{\href{https://github.com/mingulov/formal-research/pull/#1}{\##1}}
+\newcommand{\TT}[2]{\href{https://github.com/the-omega-institute/trureturing/#1/#2}{\##2}}
+\newcommand{\pc}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{\##1}}
+\title[Erasure bounds for R\'enyi information combining]
+ {Erasure bounds for R\'enyi information combining\\
+ with quantum side information}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 94A17. Secondary 81P45, 15A45, 94A40}
+\keywords{\RE\ entropy, information combining, erasure channel, trace inequalities}
+\begin{document}
+\begin{abstract}
+We prove the erasure bound of Hirche, Guan and Tomamichel for
+independent bits with quantum memories at every noninteger order
+$0<a<4$. At fixed input entropies, erasures maximise the sandwiched
+down-arrow \RE\ entropy of the parity for $a<2$ and $3<a<4$,
+and minimise it for $2<a<3$. We characterise equality and give a
+sharp remainder in a normalised trace-power coordinate. Extending
+Zixuan He's order-one comparison, we express a trace-power difference
+as $-\sin(\pi a)/\pi$ times an integral of nonnegative pinching
+losses. Decay of order $v^{-5}$ in the shift $v$ permits continuation
+through two and three. We also derive the known integer bounds through six.
+\end{abstract}
+\maketitle
+
+\section{The erasure problem}\label{s:intro}
+Two independent erasure channels reveal the parity of two fair
+bits precisely when both bits are revealed. In 2017 Hirche and Reeb
+\cite[Conjecture VII.2, (73)]{HR} asked whether this gives the largest
+conditional von Neumann entropy of the parity at fixed input entropies.
+See also Hirche's 2018 thesis \cite[Conjecture 6.2]{thesisH}. The
+2023 \RE\ conjecture of Hirche, Guan and Tomamichel
+\cite[Conjecture V.6]{HGT} predicts two changes of direction.
+
+A bit $X$ with finite-dimensional quantum memory $B$ has state
+$\sum_{x=0}^1 |x\rangle\langle x|\otimes R_x$, where $R_x\ge0$ and
+$\rho=R_0+R_1$ has trace one. On its support, with natural logarithms, put
+\begin{equation}\label{e:K}
+ K=\KK_a^\downarrow(X|B)
+ =\sum_{x=0}^1\Tr\!\left(\rho^{(1-a)/(2a)}R_x
+                    \rho^{(1-a)/(2a)}\right)^a,
+ \qquad H=\HH_a^\downarrow(X|B)=\frac{\log K}{1-a}
+\end{equation}
+for $a>0$, $a\ne1$. Powers inside a trace are matrix powers.
+At one put $H=\Tr\rho\log\rho-\sum_x\Tr R_x\log R_x$, with
+$0\log0=0$. Use subscripts $1,2$ for two independent inputs and
+$\oplus$ for $X_1\oplus X_2$ with both memories. Thus the parity blocks
+are $\sum_j R_{1,z\oplus j}\otimes R_{2,j}$ for $z=0,1$.
+
+\subsection{The conjecture as stated}
+The inputs in \cite[(V.3), (V.5)--(V.6)]{HGT}
+are fair, $R_{i,x}=\sigma_x^{B_i}/2$ for states $\sigma_x^{B_i}$.
+Their product gives $\tau$ on replacing $X_1$ by $X_1+X_2$ modulo
+two and retaining $X_2$. We follow \cite[p.~7]{HGT}.
+
+\begin{quote}
+\begin{samepage}
+\noindent\textbf{Conjecture V.6} ($\HH_\alpha^\downarrow$ BEC-bound).
+For $\alpha\in(0,2]\cup[3,\infty)$,
+\begin{equation*}
+\begin{split}
+ &\HH_\alpha^\downarrow(X_1+X_2|B_1 B_2)_\tau\\
+ &\leq\frac{1}{1-\alpha}\log
+ \frac{(\delta_\alpha^H-\KK_\alpha^\downarrow(X_1|B_1))
+       (\delta_\alpha^H-\KK_\alpha^\downarrow(X_2|B_2))}
+      {1-\delta_\alpha^H}+\delta_\alpha^H .
+\end{split}\tag{V.16}
+\end{equation*}
+For $\alpha\in[2,3]$ the same holds with $\geq$ exchanged by $\leq$
+and for $\alpha\in\{2,3\}$ the above holds with equality.
+\end{samepage}
+\end{quote}
+
+We read the exchange as reversing the displayed inequality. The
+symbols in the sentence occur in the opposite order to the displayed
+sign. We take $\delta_a^H$ to be $\delta=\delta_a=2^{1-a}$, as in the
+definition preceding the classical BEC bound in \cite{HGT}, and
+$K_i=\exp((1-a)H_i)$. The missing parentheses matter. For an erasure
+probability $p$, $K=1-p+p\delta$. The probability of revealing the
+parity is $(1-p_1)(1-p_2)$. Substitution places the final $\delta$
+inside the logarithm, in agreement with \cite[Proposition V.3,
+(V.13)]{HGT} at two. Outside it, a completely erased input would give
+$\log 0$. We therefore write the erasure value as
+\begin{align}
+ U_a(h,k)&=\frac{1}{1-a}\log\!\left(
+ \delta+\frac{(e^{(1-a)h}-\delta)(e^{(1-a)k}-\delta)}{1-\delta}
+ \right),\quad a\ne1,\label{e:U}\\
+ U_1(h,k)&=h+k-hk/\log 2.\nonumber
+\end{align}
+The latter is the continuous limit.
+
+\subsection{Result}
+Say that a source has \emph{erasure form} if its memory splits
+orthogonally into three sectors on which respectively $R_0=R_1$,
+$R_1=0$ and $R_0=0$. Any sector may be absent.
+\begin{theorem}\label{th:main}
+For independent binary sources with arbitrary priors and arbitrary
+finite quantum memories,
+\begin{alignat*}{2}
+ H_\oplus&\le U_a(H_1,H_2) &\qquad &a\in(0,2]\cup[3,4]\cup\{5,6\},\\
+ H_\oplus&\ge U_a(H_1,H_2) &&2<a<3.
+\end{alignat*}
+At two and three there is equality for all inputs. At each other
+order in the theorem there is equality if and only if at least one
+source has erasure form.
+\end{theorem}
+
+For fair bits the erasure examples attain the bound at every pair of
+input entropies in $[0,\log 2]$. We make no such assertion at each
+fixed biased prior $p$. The common sector has mass at most
+$2\min(p,1-p)$ and hence contributes at most $2\min(p,1-p)\log2$ at
+order one. In fact the inequality for arbitrary priors follows from
+the uniform version. Mask each bit by an independent fair bit kept in
+its memory. The blocks become
+$(R_0\oplus R_1)/2,(R_1\oplus R_0)/2$. Direct sums and homogeneity
+preserve \eqref{e:K}, also at the parity output since the two masks
+specify its relabelling. The same observation applies to the second
+output in Section~\ref{s:dual}.
+
+The theorem covers the four open intervals between consecutive
+integers from zero to four. For two unrestricted records we do not
+treat orders above four other than five and six. There is also a
+public result at seven, described below. If one record has commuting
+blocks the bound follows at all positive orders from two known
+theorems (Section~\ref{s:classical}). The two-branch extremum in
+\cite[Conjecture V.5]{HGT} is a separate problem.
+
+
+\subsection{Prior results and method}
+For classical binary memoryless symmetric channels the Shannon
+inequality goes back to the work of Land, Hoeher, Huettinger and
+Huber in 2003--05 \cite{Land03,Land04,Land05} and Sutskover, Shamai
+and Ziv in 2003--05 \cite{SSZ}. The parallel-channel version of
+\cite[Theorem 1]{Land03} is equivalent by the chain rule. Taking
+three bits in the single parity constraint of \cite[Theorems 1 and
+3]{Land04} gives the product inequality. See also Land
+\cite[Theorem 6.1]{LandTh}, M\'easson \cite[Theorem 3.1]{Measson}
+and the historical notes in \cite[Chapter 4]{RU}. Hirche presented
+the classical \RE\ bound in 2018 \cite{Boulder} and proved the
+Hayashi version at all orders in 2020 \cite[Theorem IV.9 and
+Lemmas IV.10--11]{Hirche}. This is the commuting case of
+\eqref{e:K}, as explained in \cite[Theorem I.2 and (IV.4)]{HGT}.
+
+For quantum memories at order one, Zixuan He's preprint of
+21 November 2026, revised 1 December \cite[Theorem 1 and \S2]{He},
+gives the full bound, the equality cases and the sharp moment
+remainder for arbitrary priors. We use He's idea of shifting one
+average, comparing on the spectral subspaces of the shifted
+contrast and then taking a covariance over moment orders. The
+variational comparison and the order-one theorem with equality
+and a moment correction also appear in mingulov's public submissions
+of 14--15 December 2026 \cite{Mone}. We discuss other results at
+order one in Section~\ref{s:moments}.
+
+At order two the identity is due to Hirche, Guan and Tomamichel
+\cite[Proposition V.3]{HGT} (4 May 2023). They anticipated an
+identity at three after Proposition V.4. TrureTuring's October
+2026 calculation \cite{TTthree} for Conjecture V.5 gives the
+same identity as V.6 at three. A further proof appeared in
+Lean4Human on 11 December \cite{Lthree}. At four TrureTuring's
+12 October outline \cite[Lemmas 1--5]{TTfour} gives an exact
+defect and the equality criterion. On 15 December 2026 mingulov
+\cite{Minteger} gave the bounds at \emph{four, five, six and seven},
+including arbitrary priors, singular marginals and the erasure
+criterion for equality. The related submissions \cite{Mregions}
+treat V.5 and the reciprocal-order entropy regions at these four
+orders. The public formulations \cite{Lquestions} of 11 December
+separate the two directions in V.6.
+
+Our argument concerns the dependence on the real order.
+We compare a quantum trace power with the integral obtained by
+replacing one pair of matrices by its tracial joint spectral
+measure. The comparison has a sign before we average over the two
+parities. Using an identity of Liu, Hirche and Cheng \cite{LHC}, we
+express the difference as an integral of losses under pinching.
+A first variation in the matrix argument is linear in the weight.
+Together with stationarity in the off-diagonal part of that weight,
+this gives decay of order $v^{-5}$ in the shift $v$. It permits
+continuation through two and three. The remaining covariance has
+negative weights after its first term for $2<a<3$. Centring it at
+that term proves the reverse inequality with a sharp remainder.
+The proofs at five and six are separate finite word arguments.
+
+\section{The product inequality and its remainder}\label{s:product}
+Fix the order $a>0$ and write
+\[
+ A=\rho^{1/a},\qquad D=\rho^{(1-a)/(2a)}(R_0-R_1)\rho^{(1-a)/(2a)}.
+\]
+Then $A>0$, $-A\le D\le A$, $\Tr A^a=1$ and the two matrices
+inside the powers in \eqref{e:K} are $(A\pm D)/2$. Conversely
+\[
+ R_{0,1}=\tfrac12 A^{(a-1)/2}(A\pm D)A^{(a-1)/2}.
+\]
+We write $(B,E)$ for the second matrix pair. Independence sends
+the two pairs to $(A\otimes B,D\otimes E)$ under parity. For
+arbitrary pairs satisfying these order bounds, without imposing
+the trace normalisation, set
+\begin{align}
+ N_a(A,D)&=\tfrac12\Tr\big((A+D)^a+(A-D)^a\big)-\Tr A^a,\nonumber\\
+ c_a&=2^{a-1}-1,\qquad \F_a(A,D)=N_a(A,D)/c_a.\label{e:F}
+\end{align}
+At one take the removable limit. With the matrices held fixed this is
+\[
+ \F_1(A,D)=\frac{\tfrac12\Tr(f(A+D)+f(A-D))-\Tr f(A)}{\log2},
+ \qquad f(t)=t\log t,\quad f(0)=0 .
+\]
+For a normalised source we have
+\begin{equation}\label{e:coord}
+ K=\delta(1+N_a),\qquad
+ \F_a=\frac{K-\delta}{1-\delta}\quad(a\ne1),\qquad
+ \F_1=1-H/\log2 .
+\end{equation}
+The same limit holds if $A,D$ vary with $a$ as above. Indeed
+$N_1$ vanishes identically, and the order derivative of $t^a$
+is continuous at $t=0$ locally uniformly for $a>0$ when assigned
+value zero there. Thus the difference quotient in \eqref{e:F}
+converges also along the varying pairs, even for singular blocks.
+This proves the order-one limit in \eqref{e:K}.
+
+For $a>1$, trace convexity and trace superadditivity give
+\[
+ \Tr A^a\le \tfrac12\Tr\big((A+D)^a+(A-D)^a\big)
+          \le 2^{a-1}\Tr A^a .
+\]
+Both inequalities reverse below one. For the second, the Gram
+matrix of the row $[P^{1/2},Q^{1/2}]$ has the spectrum of
+$(P+Q)\oplus 0$. Pinching it gives $P\oplus Q$. Eigenvalue
+majorisation and the scalar power inequality apply with
+$P=A+D$, $Q=A-D$. Hence $0\le\F_a\le1$ for normalised inputs,
+and the logarithm in \eqref{e:U} is defined. The coordinate in
+\eqref{e:coord} decreases strictly with $H$, with derivative
+$(1-a)K/(1-\delta)$ away from one. At the erasure value it is
+$\F_a(A,D)\F_a(B,E)$.
+
+For $n\ge1$ write $b_n=\binom an$ and define $m_n=m_n(a,A,D)$ by
+\begin{equation}\label{e:m}
+ b_n m_n=[z^n]\Tr(A+zD)^a .
+\end{equation}
+The matrices are fixed when varying $a$. Use the principal
+power near $z=0$. The right side is entire in $a$ and vanishes
+at $0,1,\ldots,n-1$, since the corresponding polynomial in $z$
+then has degree less than $n$. All quotients at these points
+are defined by removal. Put $m_0=\Tr A^a$ and
+\[
+ d_a(A,D)=m_2-m_4,\qquad w_2=\binom a2/c_a,\qquad
+ w_2(1)=1/(2\log2).
+\]
+Define the signed difference
+\[
+ \Delta_a=\eta_a\big(\F_a(A\otimes B,D\otimes E)
+                   -\F_a(A,D)\F_a(B,E)\big),\qquad
+ \eta_a=\begin{cases}-1&2<a<3,\\1&\text{otherwise}.\end{cases}
+\]
+
+\begin{theorem}[Sharp moment remainder]\label{th:gap}
+For $a\in(0,4]\cup\{5,6\}$ and arbitrary matrix pairs as above,
+\begin{equation}\label{e:gap}
+ \Delta_a\ \ge\ w_2|1-w_2|\,d_a(A,D)d_a(B,E).
+\end{equation}
+The coefficient is best possible, even for uniform bits with
+classical records.
+\end{theorem}
+
+The constant is sharp in the coordinate \eqref{e:coord}. At one
+this is He's sharp correction \cite[\S2.3]{He}, with
+$m_j$ there equal to our $m_{2j}$. The coefficient becomes
+$(\log2-1/2)/(2\log^2 2)$, also present after normalisation in
+\cite{Mone}. We give the connections with the earlier integer
+defect formulas in Sections~\ref{s:four} and~\ref{s:integer}.
+
+The masking construction in Section~\ref{s:intro} also preserves
+the even moments in \eqref{e:m}. The two flags give scaled copies
+of $(A,D)$ and $(A,-D)$, each with scale $2^{-1/a}$.
+
+By Lemma~\ref{l:order} below, $d_a\ge0$ with equality precisely in
+erasure form. Indeed the inverse sandwich preserves a common
+orthogonal splitting with $D=0,A,-A$ on its three sectors.
+For $D=0$ the contribution to \eqref{e:F} is zero. For $D=\pm A$
+it is $\Tr A^a$, and in a product it is this mass times the
+partner's $\F_a$. Thus either erasure source gives equality.
+At two and three direct expansion gives
+$\F_2=\Tr D^2$, $\F_3=\Tr AD^2$, both multiplicative.
+Equivalently,
+\[
+ K_\oplus=2K_1K_2-K_1-K_2+1\quad(a=2),\qquad
+ K_\oplus=\frac{4K_1K_2-K_1-K_2+1}{3}\quad(a=3).
+\]
+The first is \cite[Proposition V.3]{HGT} (2023). The second is
+the cubic identity of \cite{TTthree,Lthree} (October and December
+2026), also given in \cite[Theorem 6]{YQ} on 20 December 2026. The coefficient in
+\eqref{e:gap} will be strictly positive at every other stated
+order. This proves Theorem~\ref{th:main} once we prove
+Theorem~\ref{th:gap} and the lemma.
+
+
+\section{The moments of one source}\label{s:moments}
+\subsection{The tracial representation}
+We use the theorem of \Hein\ \cite[Theorem 1.4, (3) of the
+preprint]{TJ}, first posted 5 October 2023 and published online
+19 December 2024. For a Hermitian pair $A,D$ there is one positive
+measure $\mu_{A,D}$ on the plane such that
+\[
+ \Tr\!\left(\int_0^1 f(t(sA+zD))\frac{1-t}{t}\dd t\right)
+   =\int f(sx+zy)\dd\mu_{A,D}(x,y)
+\]
+for real $s,z$ and admissible $f$ with $f(t)/t$ locally integrable.
+Here we only need the negative part $t_-$ and $|t|^a$ with $a>0$,
+both vanishing at zero. The first gives
+$\int(sx+zy)_-\dd\mu_{A,D}=\tfrac12\Tr(sA+zD)_-$.
+Thus $A\pm D\ge0$ gives $x\ge |y|$ almost everywhere.
+The second gives
+\begin{equation}\label{e:tj}
+ \Tr|sA+zD|^a=a(a+1)\int|sx+zy|^a\dd\mu_{A,D}(x,y).
+\end{equation}
+See also Schmitt \cite[Proposition 2.2]{Schmitt} (11 September
+2026) for these formulas and the support property.
+
+On $x>0$ push $a(a+1)x^a\dd\mu_{A,D}$ forward by $r=y/x$
+to a measure $\nu_a^{A,D}$ on $[-1,1]$. The omitted origin
+has zero weighted mass. Expansion of \eqref{e:tj} for $s=1$,
+$|z|<1$ gives
+\begin{equation}\label{e:nu}
+ m_n(a,A,D)=\int r^n\dd\nu_a^{A,D}(r),\qquad n=0,1,\ldots .
+\end{equation}
+Initially take noninteger $a$. The series converges uniformly
+on each smaller disc. For continuity at the removable orders,
+$x^{a-\epsilon}+x^{a+\epsilon}$ with $0<\epsilon<a$ dominates
+the nearby powers, and both integrals are finite by \eqref{e:tj}.
+
+\begin{lemma}\label{l:order}
+For every $a>0$,
+\[
+ \Tr A^a\ge m_2\ge m_4\ge m_6\ge\cdots\ge0.
+\]
+Equality $m_2=m_4$ holds exactly when $A,D$ split into the
+three sectors $D=0,A,-A$.
+\end{lemma}
+\begin{proof}
+The chain follows from \eqref{e:nu}. If $m_2=m_4$ then
+$r^2(1-r^2)=0$ almost everywhere. With $A,D$ fixed the measures
+$\nu_a^{A,D}$ have the same null sets at all positive orders.
+Hence $m_2=m_4$ also at four. In an eigenbasis of $D$ with
+eigenvalues $d_i$, cyclicity gives
+\begin{align*}
+ m_2(4,A,D)
+ &=\tfrac23\Tr A^2D^2+\tfrac13\Tr ADAD\\
+ &=\tfrac13\sum_{i,j}|A_{ij}|^2(d_i^2+d_id_j+d_j^2)
+ \ge \sum_i A_{ii}^2d_i^2\ge\Tr D^4=m_4(4,A,D).
+\end{align*}
+For $d_i\ne0$, equality forces $A_{ii}=|d_i|$ and $A_{ij}=0$
+for $j\ne i$. Group the eigenvectors according to the sign of
+$d_i$. The converse follows by expansion on the three sectors.
+\end{proof}
+
+For another route to commutation, at order one the shift $r\mapsto
+1+r$ gives the testing law of $A+D$ relative to $A$, since
+$\int(1+r-t)_+\dd\nu_1^{A,D}(r)=\Tr(A+D-tA)_+$.
+Finite support implies commutation by Schmitt
+\cite[Corollary 3.5 and Theorems 3.6, 6.4]{Schmitt} after normalising
+the two operators to states. The case $A+D=0$ is immediate.
+
+Appendix~\ref{s:appendix} proves Lemma~\ref{l:order} directly for
+$0<a\le4$. Thus neither the erasure inequality nor its remainder
+through four requires the tracial representation. We use the
+representation for the moment ordering and equality criterion at
+five and six, for the integral formulation of the comparison and
+for the deduction with a commuting input.
+
+\subsection{Resolvent coefficients}
+For $n\ge1$ and $0<\Re a<n$ we have
+\begin{equation}\label{e:res}
+ m_n(a,A,D)=\frac{1}{\B(a,n-a)}\int_0^\infty
+ t^{a-1}\Tr T_t^n\dd t,\qquad T_t=(A+tI)^{-1/2}D(A+tI)^{-1/2},
+\end{equation}
+where $\B$ denotes Euler's beta function. Indeed, for $0<a<1$,
+$x,y>0$,
+\[
+ x^a-y^a=\frac{a\sin(\pi a)}{\pi}
+ \int_0^\infty t^{a-1}\log\frac{x+t}{y+t}\dd t .
+\]
+Differentiate in $x$, use the beta integral and set $x=y$ to fix
+the constant. In the trace formula for $A+zD$ and $A$ the logarithm
+becomes $\log\det(I+zT_t)$, with coefficient
+$(-1)^{n+1}\Tr T_t^n/n$. For $z$ near zero the integrand after
+removing $t^{a-1}$ is bounded by a constant times $(1+t)^{-1}$.
+Comparing with $A=D=1$ gives \eqref{e:res}. The integral for
+the coefficient is holomorphic up to $\Re a<n$ in the right
+half-plane since $T_t=O((1+t)^{-1})$. We shall use
+\begin{equation}\label{e:reflection}
+ b_n=(-1)^{n+1}\frac{\sin(\pi a)}{\pi}\B(a+1,n-a)
+ \qquad(0<\Re a<n),
+\end{equation}
+by the gamma reflection formula.
+
+\subsection{Earlier moment comparisons}
+At order one, \eqref{e:res} reads
+$m_n=(n-1)\int_0^\infty\Tr T_t^n\dd t$ for $n\ge2$. With a
+positive numerator $D$ this is the integer-index quantity studied
+by Jones \cite[Chapter 6]{Jones} (29 October 2026). Jones's
+Theorems 6.4.1, 6.5.3 and 6.7.1 and Lemma 6.5.2 give the quadratic
+product inequality, association on a simplex and the integer
+comparisons with a pure numerator in one factor. In that setting
+the moment index varies while the entropy order stays at one.
+
+Henry's two preprints \cite{Henry,HenryQ}, registered 3 November
+and dated 4 November 2026, treat signed contrasts. For uniform
+inputs \cite[Theorems 1.1, 4.1 and Corollaries 6.1--2]{Henry}
+gives the order-one bound by comparing all even moments when one
+contrast has rank at most one on each common block of its pair
+and the other is a qubit contrast, with further block extensions.
+Theorem 1.1 of \cite{HenryQ} gives the fourth moment comparison
+for two arbitrary traceless qubit contrasts with positive definite
+averages. This is $m_4$ at $a=1$. The comparison below treats a
+weighted sum of moments.
+
+In related work, Nuradha et al.\ \cite[Theorem 3.6]{Nur}
+(23 November 2026) prove a product
+bound for the noncommutative minimum
+$(\Tr(P+Q)-\|P-Q\|_1)/2$. Koide's abstract \cite{Koide}
+(18 December 2026) describes erasure bounds for uniform inputs on
+binary affine spaces and for arbitrary input laws, and a product
+inequality at every positive order with a pure numerator and
+finite moments.
+
+For the order-one question posed again by Qingyun Qian on
+19 December 2026 \cite{QQ}, Yaoyao Qian \cite[Theorems 1--5]{YQ}
+and Titov \cite[\S1]{Titov} gave further bounds on 20 December
+for uniform inputs. The former includes the quadratic comparison
+and sharp cases with a classical or dual-classical block structure.
+The latter gives an additive error at most $0.03$ bit and the exact
+bound, in particular, if both relative contrast norms are at most $4/5$.
+These posts followed He's general preprint. He's companion paper of
+23 November \cite{HeComm} studies a commutator remainder at fixed
+priors.
+
+
+\section{A comparison under pinching}\label{s:pinch}
+\subsection{An integral for positive parts}
+Take positive definite $S,M,W$ and assume that $W$ commutes with
+$S$. Write $H=W^{-1/2}MW^{-1/2}$ and set
+\begin{equation}\label{e:Q}
+ Q_a(M,W\mid S)=a\int_0^\infty t^{a-1}
+ \Tr\!\left[S^{1/2}(H+tI)^{-1}S^{1/2}\right]^{a+1}\dd t .
+\end{equation}
+This is homogeneous of degree one in $W$ by scaling $t$.
+
+\begin{lemma}[Liu, Hirche and Cheng in weight variables]\label{l:pinch}
+For $a>0$,
+\begin{equation}\label{e:part}
+ Q_a(M,W\mid S)=a(a+1)\int_0^{\|S\|}u^{a-1}
+ \Tr\!\left[M^{-1/2}W(S-uI)M^{-1/2}\right]_+\dd u .
+\end{equation}
+In particular $Q_a$ is convex in $W$ on the positive cone
+commuting with $S$. If orthogonal projections summing to $I$
+commute with both $M$ and $S$, replacing $W$ by its block diagonal
+part in those projections can only decrease $Q_a$.
+\end{lemma}
+
+This is Theorem 4.4 of Liu, Hirche and Cheng
+\cite[(92), (205)--(207)]{LHC} (9 July 2025). To identify the
+variables, put $C=M^{-1/2}W^{1/2}$, $X=CSC^*$, $Y=CC^*$ and
+$p=a+1$. After cancelling the affine term their formula is
+\[
+ \int_0^\infty\Tr\!\left[X^{1/2}(Y+rI)^{-1}X^{1/2}\right]^p\dd r
+ =p\int_0^\infty u^{p-2}\Tr(X-uY)_+\dd u .
+\]
+Here $C^*(Y+rI)^{-1}C=(I+rH)^{-1}$ and $X\le\|S\|Y$.
+Multiplication by $a$ and $t=1/r$ give \eqref{e:part}.
+The integral divergence framework is due to Hirche and Tomamichel
+\cite[Definition 2.3 and Proposition 2.6]{HT} (21 June 2023).
+Beigi, Hirche and Tomamichel \cite[Theorem 3.2, Conjecture 3.3
+and Proposition 3.4]{BHT} (7 January 2025) proved the integral
+identity at integer $p\ge2$ and for a pure numerator, and proposed
+the extension to all $p>1$. This $p$ differs from our entropy order.
+
+\begin{proof}
+We include the spectral counting argument of Yoeli and Gour
+\cite[Proposition 3, (8)--(10)]{YG} (3 December 2026). See also
+the operator layer cake of Cheng and Liu \cite{CL} (8 July 2025).
+Substitution of $t=1/r$ cancels all scalar powers of $r$, giving
+\[
+ a\int_0^\infty
+ \Tr\!\left[S^{1/2}(I+rH)^{-1}S^{1/2}\right]^{a+1}\dd r.
+\]
+For $u>0$, the number of eigenvalues of the matrix in brackets
+above $u$ is the positive index of $S-uI-urH$, by interchanging
+the factors in a Gram product and applying congruence. Integrating
+that count in $r$ gives
+$u^{-1}\Tr[H^{-1/2}(S-uI)H^{-1/2}]_+$. Since $C^*C=H^{-1}$,
+polar decomposition gives the same trace with $C(S-uI)C^*$.
+Use $WS=SW$ and integrate the count against $(a+1)u^a\dd u$.
+This gives \eqref{e:part}. For Hermitian $Z$,
+$\Tr Z_+=\max_{0\le P\le I}\Tr PZ$. The resulting convexity
+gives the last assertion since pinching is an average of
+conjugations by block signs fixing $M,S$.
+\end{proof}
+
+\subsection{The first variation}
+\begin{lemma}\label{l:jet}
+For $\Re a>0$ and $W$ commuting with $S$,
+\begin{equation}\label{e:jet}
+ Q_a(S,W\mid S)=\Tr S^aW,\qquad
+ D_M Q_a(S,W\mid S)[X]=-\Tr S^{a-1}WX .
+\end{equation}
+Both expressions are linear in $W$.
+\end{lemma}
+\begin{proof}
+In a simultaneous eigenbasis write $s,w$ for the eigenvalues
+at position $i$. The matrix in brackets in \eqref{e:Q} at
+$M=S$ has diagonal entry $sw/(s+tw)$. The diagonal entry of its
+first variation is $-swX_{ii}/(s+tw)^2$. Only these entries enter
+the trace derivative. Substitution $t=su/w$ gives the formulas by
+$a\B(a,1)=a(a+1)\B(a,2)=1$.
+
+For clarity we record the regularity used here and below.
+Take $M$ in a compact set of strictly accretive matrices, meaning
+that their Hermitian parts are positive definite, and $W$ in a
+compact set of positive definite matrices. Inversion preserves
+strict accretivity, as does congruence by an invertible matrix.
+The matrix in brackets in \eqref{e:Q} multiplied by $1+t$
+therefore stays in a compact subset of the strictly accretive
+matrices, including at $t=\infty$ where its limit is $S$.
+This persists on sufficiently small complex neighbourhoods of
+$M,W$, using the principal inverse square root of $W$. Holomorphic
+functional calculus for the principal power and Cauchy estimates
+give a bound on the integrand and on every fixed finite number
+of matrix derivatives by a constant times
+\[
+                 t^{\Re a-1}(1+t)^{-\Re a-1}.
+\]
+This has an integrable majorant locally uniformly for $\Re a>0$.
+In particular the mixed fourth derivatives needed below are bounded
+and the integral is holomorphic in the order.
+\end{proof}
+
+
+\subsection{The moving spectral projections}
+For $v>0$ let
+\[
+ V=(B+vI)^{-1},\qquad T=V^{1/2}EV^{1/2}=\sum_j y_jP_j .
+\]
+Take the spectral projections for distinct eigenvalues and set
+\[
+ S=A\otimes I,\quad W=I\otimes V,\quad
+ W_0=I\otimes\sum_jP_jVP_j,\quad M_z=S+zD\otimes T .
+\]
+For a single sign define the loss
+\begin{equation}\label{e:G}
+ G_a(v,z)=Q_a(M_z,W\mid S)-Q_a(M_z,W_0\mid S).
+\end{equation}
+In the first term $H=A\otimes B+zD\otimes E+vS$. In the second,
+diagonalise $P_jVP_j$ within each block. Homogeneity gives, with
+$q_a(Y)=Q_a(Y,I\mid A)$,
+\begin{equation}\label{e:pinched}
+ Q_a(M_z,W_0\mid S)=\sum_j\Tr(VP_j)\,q_a(A+zy_jD).
+\end{equation}
+The projections $I\otimes P_j$ commute with $S,M_z$.
+Lemma~\ref{l:pinch} gives $G_a(v,z)\ge0$ for real $a>0$ and
+real $z$ with $M_z>0$.
+
+Call the pairs \emph{strict} if
+\[
+ d=\|A^{-1/2}DA^{-1/2}\|<1,\qquad
+ e=\|B^{-1/2}EB^{-1/2}\|<1 .
+\]
+The case $de=0$ gives zero loss and a trivial comparison. Otherwise
+take $1<R<1/(de)$. Since $\|T\|\le e$, the Hermitian part of
+$M_z$ is at least $(1-Rde)S$ for $|z|\le R$. On bounded
+$v$-intervals both $V$ and its pinching satisfy the same uniform
+positive lower and upper bounds. Thus the loss is bounded near
+zero, locally uniformly in $\Re a>0$ and uniformly on this disc.
+Equation \eqref{e:pinched} is the trace against $V$ of the continuous
+function $y\mapsto q_a(A+zyD)$ applied to $T$. In particular the
+trace remains continuous at eigenvalue crossings.
+
+\begin{lemma}\label{l:decay}
+Under these hypotheses $G_a(v,z)=O(v^{-5})$ at infinity, uniformly
+for $|z|\le R$ and $a$ in compact subsets of $\Re a>0$.
+\end{lemma}
+\begin{proof}
+Put $L_0=vW_0$, $Z=v(W-W_0)$ and $X=zD\otimes T$. Pinching
+is norm contractive, so
+\[
+ L_0=I+O(v^{-1}),\qquad Z=O(v^{-1}),\qquad X=O(v^{-1}).
+\]
+By homogeneity $vG_a(v,z)=g(1)-g(0)$, with
+\[
+              g(s)=Q_a(S+X,L_0+sZ\mid S).
+\]
+Conjugation by the block signs preserves $S,X,L_0$ and the
+average of the conjugates of $Z$ is zero. Invariance of the
+trace gives $g'(0)=0$. For the second derivative in $s$,
+expand in $X$ at zero. The constant and linear terms vanish
+because both expressions in \eqref{e:jet} are linear along the
+weight segment. The mixed derivative bound of Lemma~\ref{l:jet}
+now gives
+\[
+ |g''(s)|\le C\|Z\|^2\|X\|^2,\qquad 0\le s\le1.
+\]
+Taylor's formula and the factor $1/v$ prove the assertion.
+No projection was differentiated in $v$.
+\end{proof}
+
+\section{An exact trace-power comparison}\label{s:comparison}
+Write $x_n=m_n(a,A,D)$, $t_n=m_n(a,B,E)$ and
+$p_n=m_n(a,A\otimes B,D\otimes E)$. For strict pairs put
+\[
+ L_a(z)=\Tr(A\otimes B+zD\otimes E)^a-
+             \sum_{n=0}^{\infty} b_n x_n t_n z^n .
+\]
+The constant terms agree. The two linear terms are both
+$a\Tr(A^{a-1}D)\Tr(B^{a-1}E)$.
+
+\begin{theorem}[Comparison identity]\label{th:exact}
+For strict pairs, $0<\Re a<4$ and $|z|de<1$,
+\begin{equation}\label{e:exact}
+ L_a(z)=-\frac{\sin(\pi a)}{\pi}
+                  \int_0^\infty v^a G_a(v,z)\dd v .
+\end{equation}
+For real $a\in(0,4)$ and $z=\pm1$, the integral on the right
+is nonnegative.
+\end{theorem}
+
+\begin{proof}
+First fix $0<a<2$ and take a coefficient of degree $n\ge2$ in
+$z$ at zero. By \eqref{e:jet}, $G_a(v,0)=0$ and the linear
+coefficient vanishes, since $D\otimes T$ is block diagonal.
+We take coefficients before integrating. The two costs integrated
+separately without this operation need not be finite.
+
+\smallskip
+\noindent\emph{The original weight.}
+For $t\ge0$ put
+\[
+ K_z=S^{-1/2}(A\otimes B+zD\otimes E+tI)S^{-1/2}.
+\]
+The matrix in brackets in \eqref{e:Q} is $(K_z+vI)^{-1}$.
+For real $z$ near zero we have
+\begin{equation}\label{e:log}
+ \int_0^\infty v^a\Tr\!\left[(K_z+vI)^{-a-1}-
+           (K_0+vI)^{-a-1}\right]\dd v
+       =-\log\det K_z+\log\det K_0 .
+\end{equation}
+Indeed, on differentiating the scalar difference in a positive
+eigenvalue $\lambda$, the integral is
+$-(a+1)\int_0^\infty v^a(\lambda+v)^{-a-2}\dd v=-1/\lambda$.
+The coefficient on the right of \eqref{e:log} is
+\[
+ \frac{(-1)^n}{n}\Tr\!\left[
+        (A\otimes B+tI)^{-1}(D\otimes E)\right]^n .
+\]
+In particular its prefactor is $1/n$ for even $n$.
+
+To justify the exchanges, on the circle $|z|=c(1+t+v)$
+with $c>0$ sufficiently small,
+$(K_z+vI)/(1+t+v)$ lies in a compact subset of the strictly
+accretive matrices. Indeed the unperturbed term has a uniform
+positive lower bound and the perturbation has norm $O(c)$.
+Cauchy's formula bounds the coefficient of the trace before
+integration by $C_n(1+t+v)^{-a-1-n}$. With the weight
+$t^{a-1}v^a$, the tail in $r=t+v$ is bounded by a constant
+times $r^{a-n-1}\dd r$, integrable because $n>a$. This also
+justifies extraction from the subtracted integral for fixed $t$.
+By \eqref{e:res} the integrated coefficient of the first cost is
+\begin{align}
+ &\int_0^\infty v^a [z^n]Q_a(M_z,W\mid S)\dd v \nonumber\\
+ &\quad=\frac{(-1)^n a}{n}\int_0^\infty t^{a-1}
+ \Tr\!\left[(A\otimes B+tI)^{-1}(D\otimes E)\right]^n\dd t
+ =(-1)^n\B(a+1,n-a)p_n .\label{e:full}
+\end{align}
+
+\smallskip
+\noindent\emph{The pinched weight.}
+Use the scalar choice $B=E=1$ in \eqref{e:full}, which only
+requires a neighbourhood of $z=0$. Then the original cost is
+$(1+v)^{-1}q_a(A+zD/(1+v))$. As
+$\int_0^\infty v^a(1+v)^{-n-1}\dd v=\B(a+1,n-a)$, we obtain
+\[
+                   [z^n]q_a(A+zD)=(-1)^n x_n .
+\]
+Equation \eqref{e:pinched} now gives the coefficient
+$(-1)^nx_n\Tr(VT^n)$. For fixed $v$ the sum is finite and
+the Cauchy bounds for $q_a(A+wD)$ on a small fixed circle
+about zero give an absolute bound $C_n\Tr(V)\|T\|^n$ for
+this coefficient. It is $O((1+v)^{-n-1})$, integrable with
+the prescribed weight. Equivalently, for the Cauchy integral
+one may use a circle of radius $c(1+v)$ in $z$ since
+$(1+v)\|T\|$ is bounded. For the integrated coefficient use
+$T'=-(VT+TV)/2$. Cyclicity gives
+$(\Tr T^n)'=-n\Tr(VT^n)$. The boundary terms
+$v^a\Tr T^n$ vanish at both ends. Hence
+\begin{equation}\label{e:weight}
+ \int_0^\infty v^a\Tr(VT^n)\dd v
+  =\frac an\int_0^\infty v^{a-1}\Tr T^n\dd v
+  =\B(a+1,n-a)t_n .
+\end{equation}
+Subtracting from \eqref{e:full} and using \eqref{e:reflection}
+gives precisely $b_n(p_n-x_nt_n)$ after multiplication by
+$-\sin(\pi a)/\pi$.
+
+\smallskip
+\noindent\emph{Continuation.}
+For $n\ge4$, \eqref{e:res} and
+$\|T_t\|\le d\|A\|/(\|A\|+t)$ for the first pair show that
+on compact subsets of $0<\Re a<4$,
+\[
+ |x_n|\le C d^n\,
+ \frac{\B(\Re a,n-\Re a)}{|\B(a,n-a)|}.
+\]
+The ratio is at most polynomial in $n$ locally uniformly by
+the gamma ratio estimate. The same argument gives a factor
+$e^n$ for the second pair, and $b_n$ grows at most polynomially
+on these sets. The indices below four use the removable
+definition \eqref{e:m}. Thus the series is locally normally
+convergent for $|z|de<1$. The matrix in the trace is strictly
+accretive there by the relative norm bound. For the integral
+in \eqref{e:exact}, the estimates in Section~\ref{s:pinch} give
+bounds proportional to $v^{\Re a}$ near zero and
+$v^{\Re a-5}$ near infinity, locally uniformly in both variables.
+They give holomorphy of the integrated loss on the entire
+stated domain. Equality of coefficients proves the identity
+on the $z$-disc for $0<a<2$, and then continuation in $a$
+proves it throughout the strip. This last step continues the
+combined loss. Individual low-degree integrals such as
+\eqref{e:weight} need no interpretation when $\Re a\ge n$.
+\end{proof}
+
+
+\subsection{A tensor sum without averaging}\label{s:sum}
+For positive semidefinite $P,Q,R,L$, let $\mu=\mu_{P,Q}$ and put
+\begin{equation}\label{e:tensor}
+ \mathcal L_a(P,Q,R,L)=
+ \Tr(P\otimes R+Q\otimes L)^a
+ -a(a+1)\int\Tr(xR+yL)^a\dd\mu(x,y).
+\end{equation}
+Here $x,y\ge0$ almost everywhere by the support property.
+\begin{corollary}\label{c:unavg}
+The difference \eqref{e:tensor} is nonpositive on $(0,1)$ and
+$(2,3)$, nonnegative on $(1,2)$ and $(3,4]$, and zero at
+$1,2,3$.
+\end{corollary}
+\begin{proof}
+Take $A=P+Q$, $D=P-Q$, $B=(R+L)/2$, $E=(R-L)/2$ on the
+supports of $A,B$. A zero support is trivial. The tensor sum is
+$A\otimes B+D\otimes E$. By a linear change of variables in
+\eqref{e:tj}, the first law in \eqref{e:nu} uses $r=(x-y)/(x+y)$
+with weight $a(a+1)(x+y)^a\dd\mu$. Thus the second term in
+\eqref{e:tensor} is
+$\int\Tr(B+rE)^a\dd\nu_a^{A,D}(r)$. For strict pairs expansion
+gives $\sum_n b_n x_nt_n$. Theorem~\ref{th:exact} with $z=1$
+gives the signs up to order four.
+
+For the boundary replace $D,E$ by $\lambda D,\lambda E$,
+$0<\lambda<1$. One may take $\mu_{A,\lambda D}$ to be the
+pushforward of $\mu_{A,D}$ by $(s,t)\mapsto(s,\lambda t)$.
+Thus in the original variables the two perturbations become
+$\lambda^2D\otimes E$ and $\lambda^2(x-y)E$ in the pencils
+with constant terms $A\otimes B$ and $(x+y)B$. The latter
+trace power is bounded by a constant times $(x+y)^a$, integrable
+by \eqref{e:tj}. Let $\lambda\uparrow1$. Two neighbouring powers
+dominate locally in $a$ and give the endpoint four by continuity.
+\end{proof}
+
+The derivative at one already occurs in He's one-sign comparison
+\cite[(T5)]{He}. In fact, with $Z=A\otimes B+D\otimes E$, write
+the integral term instead as
+$\int\Tr(A+rD)^a\dd\nu_a^{B,E}(r)$, by \eqref{e:nu} and
+symmetry of the series. At $a=1$ the integrand is affine in $r$.
+Differentiating the mass $\Tr B^a$ and first moment
+$\Tr(B^{a-1}E)$ therefore gives the reference term in
+\[
+ \left.\frac{d}{da}\mathcal L_a(P,Q,R,L)\right|_{a=1}
+ =\Tr Z\log Z-\int\Tr f(A+rD)\dd\nu_1^{B,E}(r)
+             -\Tr\big(Z(I\otimes\log B)\big)\ge0 ,
+\]
+where $f(t)=t\log t$. For general pairs the symmetry follows by
+the same scaling limit. The differentiation is justified by
+boundedness of $t^a\log t$ on bounded positive intervals near
+$a=1$ and by domination of $x^a|\log x|$ by neighbouring powers
+in the measure representation.
+
+\subsection{Order four}\label{s:four}
+The sine in \eqref{e:exact} cannot be evaluated at four with
+a finite integral in general. Write
+$u=\Tr A^2D^2$, $v_*=\Tr ADAD$, $w=\Tr D^4$, with primes for
+the second pair. Of the six words containing two contrasts, four
+have trace $u$ and two have trace $v_*$. All other multiplicities
+factor exactly by cyclicity. Consequently
+\begin{align}
+ L_4(1)=L_4(-1)
+ &=4uu'+2v_*v_*'-\tfrac23(2u+v_*)(2u'+v_*')\nonumber\\
+ &=\tfrac43(u-v_*)(u'-v_*')
+ =\tfrac13\|[A,D]\|_2^2\|[B,E]\|_2^2,\label{e:four}
+\end{align}
+where $\|\cdot\|_2$ is the Hilbert--Schmidt norm. This polynomial
+identity holds also on the boundary. With the substitution in
+Corollary~\ref{c:unavg} it becomes
+$\mathcal L_4=\|[P,Q]\|_2^2\|[R,L]\|_2^2/3$. The two commutators
+can both be nonzero for strict pairs. In the normalisation of
+\eqref{e:gap}, rearranging the quartic defect of TrureTuring
+\cite[Lemma 4]{TTfour} (12 October 2026) gives
+\begin{equation}\label{e:fourF}
+ \Delta_4=\tfrac6{49}d_4(A,D)d_4(B,E)
+          +\tfrac4{21}(u-v_*)(u'-v_*').
+\end{equation}
+See also mingulov \cite{Minteger} (15 December 2026). This already
+gives the sharp coefficient at four, with equality in the remainder
+for commuting examples.
+
+\section{The signs and the optimal coefficient}\label{s:signs}
+\subsection{Proof of Theorem~\ref{th:gap} through four}
+Use strict pairs first, with $0<a<4$, $a\ne1$. All sums in this
+subsection run over even indices $n\ge2$. Let $w_n=b_n/c_a$.
+The binomial series at $1,-1$ are absolutely convergent for $a>0$
+and averaging gives $\sum_n w_n=1$. Put
+$\overline G_a(v)=(G_a(v,1)+G_a(v,-1))/2$.
+Averaging \eqref{e:exact} and subtracting the product of the two
+individual expansions gives
+\begin{align}
+ \eta_a\Delta_a
+ &=-\frac{\sin(\pi a)}{\pi c_a}
+       \int_0^\infty v^a\overline G_a(v)\dd v+C_a,\label{e:split}\\
+ C_a&=\sum_n w_nx_nt_n-
+       \Big(\sum_n w_n x_n\Big)\Big(\sum_n w_n t_n\Big).\nonumber
+\end{align}
+
+For $0<a<2$, $a\ne1$, and $3<a<4$, the integral multiplier
+and all weights are positive. By Lemma~\ref{l:order},
+\[
+ C_a=\sum_{n<k}w_nw_k(x_n-x_k)(t_n-t_k)
+ \ge w_2(1-w_2)(x_2-x_4)(t_2-t_4).
+\]
+We retained just the terms with $n=2$, as in He's order-one
+argument \cite[\S2.3]{He}.
+
+For $2<a<3$ the multiplier is negative and every weight after
+the first is negative. Set $s=\sum_{n\ge4}|w_n|=w_2-1>0$.
+Since the weights sum to one, centring $x_n,t_n$ at $x_2,t_2$
+does not change $C_a$. We get
+\begin{align*}
+ -C_a={}&\sum_{n\ge4}|w_n|(x_2-x_n)(t_2-t_n)\\
+ &+\Big(\sum_{n\ge4}|w_n|(x_2-x_n)\Big)
+   \Big(\sum_{n\ge4}|w_n|(t_2-t_n)\Big)\\
+ \ge{}&(s+s^2)(x_2-x_4)(t_2-t_4).
+\end{align*}
+Now $s+s^2=w_2(w_2-1)$. This proves the reverse case.
+
+At two and three the integral in \eqref{e:split} is finite, its
+multiplier vanishes and the only nonzero weight is $w_2=1$.
+At one the multiplier tends to $1/\log2$. Take the limit in
+the inequality using \eqref{e:F} and the removable coefficients.
+At four take the limit from below or use \eqref{e:fourF}.
+Finally replace $D,E$ by $\lambda D,\lambda E$ and let
+$\lambda\uparrow1$. The individual moments scale by $\lambda^n$,
+and the trace powers and $t\log t$ are continuous at zero.
+This proves \eqref{e:gap} through four for all pairs.
+
+\subsection{The integer orders five and six}\label{s:integer}
+Mingulov's 15 December 2026 submission \cite{Minteger} already
+contains the erasure inequalities and equality cases at both
+orders, with a fifth-order defect identity and a sixth-order
+argument using nonnegative combinations of seven word traces.
+We give a proof by conditioning on the number of contrasts. In
+particular we obtain \eqref{e:gap} at six with coefficient
+$240/961$.
+
+For $p=5,6$ and even $2\le n\le p$, $m_n(p,A,D)$ is the mean
+trace of a word containing $n$ copies of $D$ and $p-n$ of $A$.
+The product trace uses the \emph{same} word in both factors.
+We prove
+\begin{equation}\label{e:word}
+ m_n(p,A\otimes B,D\otimes E)\ge m_n(p,A,D)m_n(p,B,E).
+\end{equation}
+If the less frequent letter occurs at most once, cyclicity
+gives equality. Otherwise some letter $X$ occurs twice and the
+other letter $Y$ occurs $k=p-2$ times. Mark one of the two
+$X$'s uniformly and start at that position. The number $j$ of
+$Y$'s before the other $X$ is uniform on $0,\ldots,k$. There
+are $p(p-1)$ marked arrangements and $p$ for each gap. Thus the
+difference in \eqref{e:word} is the covariance of the two lists
+\[
+ u_j=\Tr XY^jXY^{k-j},\qquad u_j'=\Tr X'(Y')^j X'(Y')^{k-j}.
+\]
+The identity $u_j=u_{k-j}$ follows by cyclicity. In an eigenbasis of $Y$ with eigenvalues
+$\lambda_i$, the summands are
+$|X_{il}|^2\lambda_l^j\lambda_i^{k-j}$.
+
+At five this is Jones's length-five covariance
+\cite[Theorem 6.7.12 and Proposition 6.7.13]{Jones} (29 October
+2026), extended from positive to Hermitian contrasts. Indeed
+$Y=A$, $X=D$ and
+\[
+ h=u_0-u_1=\Tr A^3D^2-\Tr A^2DAD
+          =\Tr [D,A]^*A[D,A]\ge0 .
+\]
+Equivalently each unordered pair of eigenvalues $s,t$ contributes
+$(s-t)^2(s+t)|X_{il}|^2$. The covariance is $hh'/4$.
+The four-contrast word factors. With $w_2=2/3$, $w_4=1/3$ we
+recover the fifth-order defect of \cite{Minteger} in the form
+\begin{equation}\label{e:fiveF}
+ \Delta_5=\tfrac16hh'+\tfrac29d_5(A,D)d_5(B,E).
+\end{equation}
+
+At six $Y$ can have either sign. Put $h=u_0-u_1$ and
+$\ell=u_0-u_2$. The differences per unordered pair, apart from
+$|X_{il}|^2$, are
+\[
+ (s-t)^2(s^2+st+t^2),\qquad (s-t)^2(s+t)^2 .
+\]
+Thus $h\ge0$ and $0\le\ell\le4h/3$ since
+$4(s^2+st+t^2)-3(s+t)^2=(s-t)^2$. For the five gaps,
+\begin{align*}
+ 25\operatorname{Cov}(u,u')
+ &=4hh'+2\ell\ell'+2(\ell-h)(\ell'-h')\\
+ &=6hh'+4\ell\ell'-2(\ell h'+h\ell')\ge0.
+\end{align*}
+If $hh'=0$ all terms vanish. Otherwise the minimum after dividing
+by $hh'$ is $10/3$, by evaluating the bilinear expression at
+the four corners of $[0,4/3]^2$. These multiplicities are
+$2+4$ and $4+2$. The degree-six covariance in
+\cite[Proposition 6.7.13]{Jones} has multiplicities $3+3$.
+This proves \eqref{e:word}. Summing with positive weights
+$\binom pn/c_p$ leaves the decreasing-sequence covariance of
+Section~\ref{s:signs}, so \eqref{e:gap} follows also at six.
+
+\subsection{Sharpness and the limit of this remainder}
+As in \cite[\S2.3]{He}, take $A=B=1$, $D=E=t$. Then
+\[
+ \F_a(1,t)=w_2t^2+O(t^4),\quad d_a(1,t)=t^2-t^4,\quad
+ \Delta_a=w_2|1-w_2|t^4+O(t^6)
+\]
+at the stated orders, with the binary entropy expansion at one.
+Let $t\downarrow0$. The same ratios hold with uniform priors
+by taking $A=2^{-1/a}I_2$,
+$D=2^{-1/a}\operatorname{diag}(t,-t)$ and the same second pair.
+This proves optimality and completes Theorem~\ref{th:gap}.
+
+The coefficient does not extend unchanged even to $4<a<5$.
+For those orders $0<w_2<1$ and $w_n<0$ at every even $n\ge6$.
+Indeed $2^{a-1}-1>\binom a2$ at four and the difference has
+positive increasing derivative thereafter. For equal scalar
+biases the next term gives
+\[
+ \frac{\Delta_a}{(t^2-t^4)^2}
+ =w_2(1-w_2)+2w_2(1-w_2-w_4)t^2+O(t^4).
+\]
+Since $1-w_2-w_4<0$, the ratio is strictly smaller than the
+proposed continuation for all sufficiently small positive $t$.
+This concerns the remainder alone.
+
+
+\section{A commuting input and higher orders}\label{s:classical}
+For $0\le t\le1$ put
+\[
+ f_a(t)=\F_a(1,t)=\frac{(1+t)^a+(1-t)^a-2}{2^a-2}
+\]
+with the limit at one. For $a>0$, Hirche's classical erasure
+bound \cite[Theorem IV.9 and Lemmas IV.10--11]{Hirche} (2020),
+specialised to two binary symmetric channels, says
+\begin{equation}\label{e:scalar}
+ \eta_a\big(f_a(st)-f_a(s)f_a(t)\big)\ge0
+       \qquad(0\le s,t\le1).
+\end{equation}
+If $[A,D]=0$, write $A,D$ simultaneously in diagonal form,
+with entries $a_i,d_i$. By \eqref{e:tj},
+\[
+ \F_a(A\otimes B,D\otimes E)
+   =\sum_i a_i^a\int f_a(|d_i r|/a_i)\dd\nu_a^{B,E}(r).
+\]
+The two individual expressions are
+$\sum_i a_i^a f_a(|d_i|/a_i)$ and $\int f_a(|r|)\dd\nu_a^{B,E}(r)$.
+Thus \eqref{e:scalar} proves the conjectured inequality in both
+directions for all positive orders when either input has commuting
+blocks. This is a consequence of Hirche's theorem and the 2023
+tracial representation \cite{TJ}. It includes order one by
+continuity.
+
+For completeness there is a short proof of \eqref{e:scalar}
+for $a>3$. Then $f_a''$ is a positive multiple of
+$g(t)=(1+t)^k+(1-t)^k$ with $k=a-2>1$. Its logarithmic slope
+\[
+ \frac{tg'(t)}{g(t)}=\frac{kt}{1+t}\frac{1-r^{k-1}}{1+r^k},
+ \qquad r=\frac{1-t}{1+t},
+\]
+increases with $t$. Hence $\log g(e^x)$ is convex in $x<0$.
+By H\"older's inequality the same holds for $f_a$ in place of
+$g$, since $f_a(t)=t^2\int_0^1(1-u)f_a''(ut)\dd u$. Thus
+$f_a(st)/f_a(t)$ decreases with $t$ for $0<s\le1$ and equals
+$f_a(s)$ at one. Use continuity at zero.
+
+\subsection{What would suffice above four}
+For arbitrary pairs, the integral replacing the scalar series
+in the averaged comparison, after subtracting the constant
+and dividing by $c_a$, is
+\[
+ \iint f_a(|rs|)\dd\nu_a^{A,D}(r)\dd\nu_a^{B,E}(s).
+\]
+Indeed this follows by applying \eqref{e:tj} twice. For $a>3$
+this is at least the product of the two individual coordinates.
+Thus for any given $a>4$ it would suffice to prove
+\[
+ \mathcal L_a(P,Q,R,L)+\mathcal L_a(P,Q,L,R)\ge0
+\]
+for all four positive semidefinite matrices. This requires only
+the sum of the two signs. The proof of Theorem~\ref{th:exact}
+gives no such conclusion above four.
+
+For comparison the individual sign at five follows from Jones's
+identity \cite[Proposition 6.7.13]{Jones}. Put
+$e(X,Y)=\Tr X^3Y^2-\Tr X^2YXY$. In \eqref{e:tensor} only the
+compositions $3+2$ and $2+3$ contribute. For each one,
+\eqref{e:tj} identifies the scalar integral with the product
+of the two mean word traces times the multiplicity ten.
+The covariance calculation of Section~\ref{s:integer} gives
+\[
+ \mathcal L_5(P,Q,R,L)
+   =\tfrac52\big(e(P,Q)e(R,L)+e(Q,P)e(L,R)\big)\ge0.
+\]
+
+\section{Conditioning on the parity}\label{s:dual}
+For arbitrary blocks $T_x\ge0$ with $\sum_x\Tr T_x=1$ put
+\[
+ J_b(X|B)=\overline H_b^\uparrow(X|B)
+ =\frac{b}{1-b}\log\Tr(T_0^b+T_1^b)^{1/b},\qquad b>0,
+\]
+using the ordinary conditional entropy at one. For independent
+inputs let $j_i=J_b(X_i|B_i)$ and $j_{\rm out}=
+J_b(X_2|X_1\oplus X_2,B_1B_2)$. This is the Petz up-arrow
+quantity of \cite[(IV.2)]{HGT}.
+
+\begin{corollary}\label{c:dual}
+For $b=1/a$ one has
+\begin{align*}
+ j_{\rm out}&\ge j_1+j_2-U_a(j_1,j_2)
+ && b\in[1/2,\infty)\cup[1/4,1/3]\cup\{1/5,1/6\},\\
+ j_{\rm out}&\le j_1+j_2-U_a(j_1,j_2)
+ && 1/3<b<1/2.
+\end{align*}
+Equality holds identically at $b=1/2,1/3$.
+\end{corollary}
+\begin{proof}
+We give the inverse change of state for arbitrary priors. It
+implements the chain rule of Hirche, Guan and Tomamichel
+\cite[Lemmas IV.1 and V.1, (V.7)--(V.8)]{HGT}, whose channel
+form starts with uniform inputs. For one source set
+\[
+ C=\Tr(T_0^b+T_1^b)^a,\qquad Y_x=T_x^b/C^{1/a},
+ \qquad A=Y_0+Y_1,\quad D=Y_0-Y_1 .
+\]
+Then $\Tr A^a=1$. The source $R_x=A^{(a-1)/2}Y_xA^{(a-1)/2}$
+has $K=\sum_x\Tr Y_x^a=1/C$, so its down-arrow entropy is
+$\log C/(a-1)=J_b(X|B)$. For each parity $z$ the sum of
+the two block powers in the original output is
+\[
+ \sum_{j=0}^1 (T_{1,z\oplus j}\otimes T_{2,j})^b
+   =(C_1C_2)^{1/a}\sum_{j=0}^1 Y_{1,z\oplus j}\otimes Y_{2,j}.
+\]
+Take the $a$-power, trace and sum over $z$. The result is
+$C_1C_2K_\oplus$, where $K_\oplus$ refers to the transformed
+sources. Thus $j_{\rm out}=j_1+j_2-H_\oplus$. Apply
+Theorem~\ref{th:main} and use continuity at one.
+\end{proof}
+
+Hirche, Guan and Tomamichel pointed out this application after
+Conjecture V.6 in May 2023. Their Proposition V.4 gives the first
+identity below. Yaoyao Qian \cite[Theorem 6]{YQ} on 20 December
+2026 gives the second for uniform inputs, together with the cubic
+parity identity. In natural logarithms these read
+\begin{align*}
+ e^{j_{\rm out}}&=1+(e^{j_1}-1)(e^{j_2}-1) &&(b=1/2),\\
+ e^{2j_{\rm out}}&=1+(e^{2j_1}-1)(e^{2j_2}-1)/3 &&(b=1/3).
+\end{align*}
+At one the result is He's bound and the Shannon chain rule. At
+$1/4$ it also follows from the October quartic bound. Mingulov's
+15 December submissions \cite{Mregions} include the reciprocal
+Petz regions at $1/4,1/5,1/6,1/7$.
+
+For classical records the Arimoto version for every $b>0$ is
+\cite[Theorem III.3, (III.14)]{HGT}. See also Hirche
+\cite[Corollary 2]{BISO} (27 August 2025) for the related
+orders on binary symmetric-output channels. For binary memoryless
+symmetric channels it follows as well from the two-bit repetition
+case of Hassani, Kudekar, Mondelli and Urbanke
+\cite[Theorem 1, (2a)--(2c)]{HKMU} (13 December 2026), using
+the erasure probabilities matched in one-bit Arimoto entropy.
+The two cosets selected by the known parity are equivalent by
+output symmetry.
+
+
+\appendix
+\section{A direct proof of the moment lemma through four}\label{s:appendix}
+We give a proof of Lemma~\ref{l:order} on $0<a\le4$ using
+\eqref{e:res} alone. In this appendix $n$ is even and $n\ge2$.
+
+\subsection{Layers of the spectrum}
+For $0<a<n$ the counting argument of
+\cite[Proposition 3]{YG} gives
+\begin{equation}\label{e:layer}
+ m_n=\frac{\int_0^1 u^{n-a-1}h(u)\dd u}{\B(n-a,a+1)},\qquad
+ h(u)=\sum_{\eps=\pm1}\Tr(\eps D-uA)_+^a .
+\end{equation}
+Indeed the count above $u>0$ for $\eps T_t$ in \eqref{e:res}
+equals the count above $ut$ for $\eps D-uA$ by congruence.
+Integrating first in $t$ against $t^{a-1}$, and then in $u$
+against $nu^{n-1}$, gives the factor
+$n/(a\B(a,n-a))=1/\B(n-a,a+1)$. At $a=1$ the formula also
+follows from Frenkel's trace entropy derivatives
+\cite[Theorem 7, (14) in v4]{Frenkel}, first posted 25 August
+2022 (Theorem 8 in v1), by changing variables $t=\pm1/u$.
+
+For $0<u<1$,
+\[
+ \frac{\eps D-uA}{1-u}=A+\frac{\eps D-A}{1-u}
+\]
+decreases in the matrix order. Thus by eigenvalue monotonicity
+$h(u)/(1-u)^a$ decreases. Its expectation under the beta law
+with parameters $n-a,a+1$ is $m_n$. Increasing $n$ by two changes
+the density by a factor proportional to $u^2$. Since this factor
+is strictly increasing, the expectation decreases, strictly
+unless the quotient is constant. This follows by writing the
+covariance as the integral of paired differences against two
+independent copies of the law.
+
+In particular $m_n\le h(0)=\Tr|D|^a\le\Tr A^a$ whenever $a<n$.
+For the last inequality factor $D=A^{1/2}CA^{1/2}$ with
+$\|C\|\le1$. Taking exterior powers bounds the product of the
+largest $k$ singular values of $D$ by the corresponding product
+for $A$ at every $k$. Weak majorisation of the logarithms and
+the increasing convex function $t\mapsto e^{at}$ give the claim,
+with zeros handled by a limit. This proves all the desired
+inequalities for $0<a<2$ and those from $m_4$ onwards for
+$2\le a<4$.
+
+\subsection{The second coefficient}
+Let $L_A,R_A$ be left and right multiplication on the space of
+matrices with the Hilbert--Schmidt inner product. Differentiation
+of the trace twice in an eigenbasis of $A$ gives for $a\ge2$
+\begin{equation}\label{e:div}
+ m_2=\int_0^1\langle D,((1-t)L_A+tR_A)^{a-2}D\rangle\dd t.
+\end{equation}
+Indeed the scalar kernel is the divided difference of
+$x^{a-1}/(a-1)$. If $a_i$ are the eigenvalues of $A$, then
+$D_{ij}=\sqrt{a_ia_j}C_{ij}$. For $x,y>0$, putting
+$M=(x^a+y^a)/2$, we have $xy\le M^{2/a}$ and
+\[
+ \int_0^1((1-t)x+ty)^{a-2}\dd t
+ \le \int_0^1((1-t)x^a+ty^a)^{(a-2)/a}\dd t
+ \le M^{(a-2)/a}.
+\]
+These are the pointwise power mean and Jensen's inequality
+for the concave power $(a-2)/a$. Multiply the resulting bound
+by $|C_{ij}|^2$ and sum. Its row and column sums are at most
+one, giving $m_2\le\Tr A^a$.
+
+For $1<a<n+1$ one has
+\begin{equation}\label{e:derlayer}
+ m_n=\frac{\int_0^1 u^{n-a}(-h'(u))\dd u}{a\B(n-a+1,a)}.
+\end{equation}
+Integrate \eqref{e:layer} by parts first for $1<a<n$ and
+continue to $1<\Re a<n+1$. Indeed
+\[
+ -h'(u)/a=\sum_{\eps=\pm1}\Tr A(\eps D-uA)_+^{a-1}
+\]
+is holomorphic in $a$ there and bounded locally uniformly in
+$a$ for $0\le u\le1$, with $0^{a-1}=0$ for $\Re(a-1)>0$. The weight
+$u^{n-a}$ is integrable at zero in this strip.
+
+For $2<a<3$ we claim that $-h'(u)/(1-u)^{a-1}$ decreases.
+For each sign put $X=(\eps D-uA)/(1-u)$, $P=A-X\ge0$,
+$f(x)=x_+^{a-1}$. Since $X'=-P/(1-u)$, it suffices to show
+\[
+ \Tr A\,Df(X)[P]=
+ \Tr P\,Df(X)[P]+\Tr X f'(X)P\ge0 .
+\]
+In an eigenbasis of $X$ the first term is a sum of squared
+entries of $P$ weighted by nonnegative divided differences of
+$f$. The second is a trace of a product of positive semidefinite
+matrices. Here $f$ is continuously differentiable even at zero.
+The same beta density argument in \eqref{e:derlayer} now gives
+$m_2\ge m_4$. At two use $m_2=\Tr D^2$.
+
+For $3\le a<4$, compress $Z=(1-t)L_A+tR_A$ to the subspace
+of matrices diagonal in an eigenbasis of $D$. The compression
+acts by multiplication by $A_{ii}$ in this basis. For
+$1\le r=a-2\le2$ the compression of $Z^r$ dominates the $r$-th
+power of the compression. For $1<r<2$ use the representation
+of $x^r$ as a positive constant times the integral of
+$x^2/(x+s)$ against $s^{r-2}\dd s$ on $(0,\infty)$.
+In $x^2/(x+s)=x-s+s^2/(x+s)$ the affine terms compress exactly
+and the inverse inequality follows from the Schur complement.
+The endpoints follow by continuity. Since $D$ belongs to the
+subspace, \eqref{e:div} gives
+\[
+ m_2\ge\sum_i |d_i|^2 A_{ii}^{a-2}\ge\Tr |D|^a\ge m_4 .
+\]
+Take limits at four.
+
+\subsection{Equality}
+At four use the quartic expansion in Lemma~\ref{l:order}.
+For $3\le a<4$, equality $m_2=m_4$ forces
+$A_{ii}=|d_i|$ for every nonzero $d_i$. Positivity of $A\pm D$
+then forces the corresponding off-diagonal entries to vanish.
+For $0<a<2$ equality implies that $h(u)/(1-u)^a$ is constant.
+At two equality in $m_4\le h(0)$ has the same consequence.
+For $2<a<3$ first obtain constancy of
+$-h'(u)/(1-u)^{a-1}$, then integrate from one. In all three
+cases differentiate $h(u)=h(0)(1-u)^a$ at $u=0$ from the right.
+Zero eigenvalues of $\eps D$ move strictly negative since
+$A>0$, so only positive eigenvalues contribute. This gives
+\[
+ \sum_{d_i\ne0}|d_i|^{a-1}(A_{ii}-|d_i|)=0.
+\]
+Each term is nonnegative and the argument with $A\pm D$
+finishes the proof.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{BHT}
+S. Beigi, C. Hirche and M. Tomamichel,
+\emph{Some properties and applications of the new quantum
+$f$-divergences}, 7 January 2025, \arx{2501.03799}.
+
+\bibitem{CL}
+H.-C. Cheng and P.-C. Liu,
+\emph{Error exponents for quantum packing problems via an operator
+layer cake theorem}, 8 July 2025, \arx{2507.06232}.
+
+\bibitem{Frenkel}
+P. E. Frenkel, \emph{Integral formula for quantum relative entropy
+implies data processing inequality}, 25 August 2022,
+\arx{2208.12194}, version 4 of 5 September 2023.
+
+\bibitem{HKMU}
+H. Hassani, S. Kudekar, M. Mondelli and R. Urbanke,
+\emph{A sharp Bhattacharyya entropy inequality for binary linear
+codes}, 13 December 2026, \arx{2612.21208}.
+
+\bibitem{He}
+Z. He, \emph{Erasure extremality and rigidity for binary information
+combining with quantum side information}, preprint.
+Author's copies,
+\href{https://github.com/eli3360593302-hue/published-preprints/blob/29814027e2b4f4e223924edcf6631374dcda86a0/papers/zenodo-24377764/record-24377765/Erasure_extremality_and_rigidity_for_binary_information_combining.pdf}{version 1.0, 21 November 2026},
+and \href{https://github.com/eli3360593302-hue/published-preprints/blob/29814027e2b4f4e223924edcf6631374dcda86a0/papers/zenodo-24377764/record-24732781/ERASUR~1.PDF}{version 1.1, 1 December 2026}.
+Original Zenodo records (unavailable),
+\doi{10.5281/zenodo.24377765} and
+\doi{10.5281/zenodo.24732781}.
+
+\bibitem{HeComm}
+Z. He, \emph{Sharp commutator remainders at fixed priors in binary
+quantum information combining}, 23 November 2026,
+\href{https://github.com/eli3360593302-hue/published-preprints/blob/29814027e2b4f4e223924edcf6631374dcda86a0/papers/zenodo-24484616/record-24484617/Prior_dependence_of_the_quantum_remainder.pdf}{author's copy}.
+Original Zenodo record (unavailable), \doi{10.5281/zenodo.24484616}.
+
+\bibitem{TJ}
+O. \Hein, \emph{Tracial joint spectral measures},
+Invent. Math. \textbf{239} (2025), 505--526, online 19 December
+2024, \doi{10.1007/s00222-024-01309-6}.
+Preprint of 5 October 2023, \arx{2310.03227}.
+
+\bibitem{Henry}
+K. Henry, \emph{A sharp quantum information-combining bound for
+rank-one-block and qubit side information}, 4 November 2026,
+\doi{10.5281/zenodo.23925454}.
+
+\bibitem{HenryQ}
+K. Henry, \emph{Unrestricted two-qubit fourth-resolvent-moment
+tensorisation. An exact Dirichlet covariance inequality for quantum
+information combining}, 4 November 2026,
+\doi{10.5281/zenodo.23927232}.
+
+\bibitem{Boulder}
+C. Hirche, \href{https://jila.colorado.edu/rmsqi/talks/rmsqi_hirche.pdf}{\emph{Bounds on information combining revisited}},
+Rocky Mountain Summit on Quantum Information, Boulder,
+25--29 June 2018, slides 18 and 21--23.
+
+\bibitem{thesisH}
+C. Hirche, \emph{From asymptotic hypothesis testing to entropy
+inequalities}, Ph.D. thesis, Universitat Aut\`onoma de Barcelona,
+2018, \arx{1812.05142}.
+
+\bibitem{Hirche}
+C. Hirche, \emph{\RE\ bounds on information combining},
+29 April 2020, \arx{2004.14408}.
+
+\bibitem{BISO}
+C. Hirche, \emph{\RE\ partial orders for BISO channels},
+27 August 2025, \arx{2508.19951}.
+
+\bibitem{HGT}
+C. Hirche, X. Guan and M. Tomamichel,
+\emph{Chain rules for \RE\ information combining},
+IEEE International Symposium on Information Theory, 2023,
+204--209, \doi{10.1109/ISIT54713.2023.10206941}.
+Numbering follows \arx{2305.02589v1}, 4 May 2023.
+
+\bibitem{HR}
+C. Hirche and D. Reeb,
+\emph{Bounds on information combining with quantum side information},
+IEEE Trans. Inform. Theory \textbf{64} (2018), 4739--4757.
+First posted 29 June 2017, \arx{1706.09752}.
+
+\bibitem{HT}
+C. Hirche and M. Tomamichel, \emph{Quantum \RE\ and $f$-divergences
+from integral representations}, 21 June 2023, \arx{2306.12343}.
+
+\bibitem{Jones}
+M. Jones, \emph{Continuity, testing regions and fragility of quantum
+channel divergences}, 29 October 2026,
+\href{https://hexagonmath.org/2610.00611v1}{Hexagon 2610.00611v1},
+Chapter 6.
+
+\bibitem{Koide}
+A. Koide, \emph{Quantum information combining and testing regions.
+Sharp erasure bounds and product inequalities}, 18 December 2026,
+\doi{10.6084/m9.figshare.35404750}, abstract.
+
+\bibitem{LandTh}
+I. Land, \href{https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/dissertation_derivate_00001414/d1414.pdf}{\emph{Reliability information in channel decoding.
+Practical aspects and information theoretical bounds}},
+dissertation, University of Kiel, 2005.
+
+\bibitem{Land04}
+I. Land, P. A. Hoeher and J. Huber, \emph{Bounds on information
+combining for parity-check equations}, International Zurich Seminar
+on Communications, 2004, 68--71, \doi{10.1109/IZS.2004.1287390}.
+
+\bibitem{Land03}
+I. Land, P. A. Hoeher, S. Huettinger and J. Huber,
+\href{https://vbn.aau.dk/ws/files/133777/2003_Bounds_on_Information_Combining.pdf}{\emph{Bounds on information combining}},
+International Symposium on Turbo Codes and Related Topics,
+Brest, September 2003, 39--42.
+
+\bibitem{Land05}
+I. Land, S. Huettinger, P. A. Hoeher and J. Huber,
+\emph{Bounds on information combining}, IEEE Trans. Inform. Theory
+\textbf{51} (2005), 612--619, \doi{10.1109/TIT.2004.840883}.
+
+\bibitem{Lquestions}
+Lean4Human, \href{https://github.com/lean4human/L4H-20261211-041754-DFEC-RenyiQuantumInformationCombiningBinaryErasureUpperBound}{\emph{Binary erasure upper bound for \RE\ information
+combining with quantum side information}} and
+\href{https://github.com/lean4human/L4H-20261211-041910-4DD8-QuantumRenyiErasureBoundBetweenOrdersTwoAndThree}{\emph{Binary erasure lower bound for quantum \RE\ information
+combining between orders two and three}}, problem statements,
+11 December 2026.
+
+\bibitem{LHC}
+P.-C. Liu, C. Hirche and H.-C. Cheng, \emph{Layer cake
+representations for quantum divergences}, 9 July 2025,
+\arx{2507.07065v1}.
+
+\bibitem{Lthree}
+loning, \href{https://github.com/lean4human/L4H-20261210-200927-4D64-RenyiOrderThreeQuantumInformationCombiningEquality/pull/2}{\emph{Order-three \RE\ quantum information-combining equality}},
+Lean4Human, pull request 2, 11 December 2026.
+
+\bibitem{Measson}
+C. M\'easson, \href{https://infoscience.epfl.ch/bitstreams/3750b22f-3a15-48d1-881c-cddf2f2e05fb/download}{\emph{Conservation laws for coding}}, EPFL thesis 3485,
+31 March 2006.
+
+\bibitem{Mone}
+mingulov, formal-research, pull request \prlink{6} on the
+one-sided variational comparison, 14 December 2026, and pull
+request \prlink{7} on binary parity entropy and erasure equality,
+15 December 2026. See the
+\href{https://github.com/mingulov/formal-research/blob/19d2d3df57bd0317186a7a553dae7836feca870b/RESEARCH.md}{order-one formulas}.
+
+\bibitem{Minteger}
+mingulov, \emph{Prove HGT V.6 at orders four through seven with exact
+erasure equality}, formal-research, pull request \prlink{10},
+15 December 2026, \href{https://github.com/mingulov/formal-research/blob/36446069f02994536e05ccf771ed7612a0af84ad/RESEARCH.md}{proof and defect formulas}.
+
+\bibitem{Mregions}
+mingulov, formal-research, pull requests \prlink{11}, \prlink{12},
+\prlink{13} and \prlink{15} on HGT V.5 and the reciprocal Petz
+regions, 15 December 2026.
+
+\bibitem{Nur}
+T. Nuradha, S. Bhalerao, C. Hirche, M. M. Wilde and M. Xu,
+\emph{Super-multiplicativity of the noncommutative minimum and
+applications to quantum privacy and hypothesis testing},
+23 November 2026, \arx{2611.30038}.
+
+\bibitem{QQ}
+Q. Qian, \emph{Does the quantum erasure-channel upper bound hold
+for binary information combining?} Physics Commons, \pc{3561},
+19 December 2026.
+
+\bibitem{YQ}
+Y. Qian, \emph{Bounds for binary information combining with
+quantum memories}, Physics Commons, \pc{4109}, 20 December 2026,
+\href{https://github.com/H-Freax/physics-commons-submissions/blob/7dbc6182d325e7bca3cf53fb16865f4527b3f2d2/PC-90437/submission/solution.md}{Theorems 1--6}.
+
+\bibitem{RU}
+T. Richardson and R. Urbanke, \emph{Modern Coding Theory},
+Cambridge University Press, 2008. See also the
+\href{https://www.karlin.mff.cuni.cz/~holub/soubory/ModernCodingTheory.pdf}{preliminary version of 18 October 2007},
+Theorem 4.143 and Chapter 4 notes.
+
+\bibitem{Schmitt}
+L. Schmitt, \emph{Relative entropy representations via tracial
+joint spectral measures}, 11 September 2026, \arx{2609.12547}.
+
+\bibitem{SSZ}
+I. Sutskover, S. Shamai and J. Ziv,
+\emph{Extremes of information combining},
+IEEE Trans. Inform. Theory \textbf{51} (2005), 1313--1325,
+\doi{10.1109/TIT.2005.844077}.
+
+\bibitem{Titov}
+D. Titov, \emph{A 0.03-bit bound for arbitrary quantum memories and
+sufficient conditions for the sharp inequality}, Physics Commons,
+\pc{4176}, 20 December 2026.
+
+\bibitem{TTthree}
+TrureTuring (ElonSG), \emph{Order-three \RE\ information
+combining}, issue \TT{issues}{15115} and pull request
+\TT{pull}{15354}, 10 and 11 October 2026.
+
+\bibitem{TTfour}
+TrureTuring (ElonSG), \emph{The order-four instance of the
+Hirche--Guan--Tomamichel BEC bound}, issue \TT{issues}{15793},
+12 October 2026, Lemmas 1--5.
+
+\bibitem{YG}
+G. Yoeli and G. Gour, \emph{A half-page proof of Frenkel's
+integral formula}, 3 December 2026, \arx{2612.06196}.
+\end{thebibliography}
+\end{document}
