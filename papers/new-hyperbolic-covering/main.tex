@@ -263,6 +263,51 @@ Appendix~\ref{s:limits} shows that mean multiplicity can fall below
 the sector bound on a Delaunay simplex in high dimension and on an
 individual Dirichlet cell even in the plane.
 
+\subsection*{Formalisation}
+Theorems~\ref{th:global}, \ref{th:finite} and~\ref{th:ideal} have been
+formalised in Lean~4 with Mathlib for every $d\ge2$. The formal
+statements work in the hyperboloid model with the distance
+$\operatorname{arcosh}\pr{x}{y}$. Volume is the Riemannian volume
+computed in a Klein chart, and the solid angle at a vertex is the area
+of the unit tangent directions whose geodesics enter the simplex.
+A horoball is a set $H(p)$ as in Section~\ref{s:ideal}, and these sets
+are shown to be the closed sublevel sets of Busemann functions.
+Theorem~\ref{th:finite} is formalised with both equality statements,
+as equality if and only if $T\cong U_c$ at fixed $c$, and if and only
+if $T\cong T_r$ for equality with the regular ratio at $r$.
+Theorem~\ref{th:ideal} is formalised with its equality statement: the
+sector sum divided by the volume equals $D_d(\infty)$ if and only if an
+isometry carries the horoballs to those of the regular simplex with
+its horospheres through the symmetry centre.
+In Theorem~\ref{th:global} an invariant law is a probability measure
+on the counting measures of the centres, or of the vectors $p$, that
+is invariant under all isometries and almost surely describes a
+locally finite covering. Repeated members are counted, $\Delta$ may be
+infinite and $D_d(r)$ is the quantity \eqref{e:D}. The formalisation
+also proves the bound without assuming local finiteness, and the
+remark in Section~\ref{s:transport} that a finite invariant mean
+forces local finiteness almost surely.
+
+The formal proofs take their own route in places. They prove a
+multiplicative Pr\'ekopa--Leindler inequality and use it in place of
+Pr\'ekopa's theorem, and they do not evaluate the constants that
+cancel. They construct their own equivariant triangulation, breaking
+ties between supporting faces with the marks. It can differ from the
+triangulation of Section~\ref{s:cells} when a supporting cell is not a
+simplex. For it they prove Lemma~\ref{l:fill} in a stronger form, the
+identity and the stability estimate of Proposition~\ref{p:identity},
+and that equality holds in Theorem~\ref{th:global} exactly when almost
+surely every simplex and its members are regular as in \eqref{e:D} and
+no member is repeated or redundant.
+Theorems~\ref{th:eq} and~\ref{th:mono}, in particular the list of
+equality cases and the uniqueness of the extremal law, are not
+formalised. Neither are Corollaries~\ref{c:cox}, \ref{c:limit},
+\ref{c:man} and~15, Proposition~\ref{p:compact},
+Appendix~\ref{s:limits}, formula~\eqref{e:finiteD}, the exact
+constants in Lemmas~\ref{l:volume} and~\ref{l:ideal} and the remarks on
+periodic coverings. The source files are at
+\url{https://github.com/wrenaquila7-sys/hyperbolic-covering-lean}.
+
 \section{The common determinant and the volume comparison}\label{s:volume}
 Throughout put $n=d+1$.
 Use the Lorentz form $\pr{x}{y}=x_0 y_0-x'\cdot y'$ on $\RR^{d+1}$,
