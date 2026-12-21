@@ -134,6 +134,19 @@ constant curvature. G.~\FT's 2022 survey \cite[Section 2.2]{survey}
 records the spherical and hyperbolic covering conjecture in higher
 dimensions as open.
 
+Dalla, Larman, Mani-Levitska and Zong \cite[Remark~2]{DLMZ} proposed
+an approach through angle sums. They conjectured that among spherical
+simplices inscribed in a cap the regular simplex minimises the sum of
+the vertex angles divided by the volume. Theorem~\ref{thm:local}
+proves this on $S^3$ for caps of radius less than $\pi/2$ and also
+allows vertices inside the cap. A companion paper \cite{caps} proves
+it in every dimension for $\sin^2r\le5/12$. Ivanov
+\cite[Theorem~1.3 and Section~2]{Iva} used the same ratio, and the
+same summation over a triangulation of the boundary of the convex hull
+of the centres as in Section~\ref{sec:reduction}, with a different
+local inequality, sharp only for mutually orthogonal vertices, to
+solve Zong's problem on half-spaces containing the unit ball.
+
 L.~\FT\ also conjectured that the 120 circumballs of the dodecahedral
 cells of the regular 120-cell $\{5,3,3\}$ give the thinnest covering of
 $S^3$ by congruent balls. Their centres are the vertices of the dual
@@ -187,6 +200,25 @@ and~\ref{sec:equality} it suffices for the 120-point radius and
 uniqueness. Section~\ref{sec:rotations} treats rotations.
 Section~\ref{sec:density} proves strict monotonicity of $D_3$ and
 completes the comparison across counts.
+
+\subsection*{Formalisation}
+Corollary~\ref{cor:main}, its extension to three caps in
+Section~\ref{sec:density}, the case of 60 rotations in
+Corollary~\ref{cor:so} and Corollary~\ref{cor:rotdensity} have been
+formalised in Lean~4 with Mathlib. The formal statements give the
+distance on $\SO(3)$ as $\arccos((\operatorname{tr}(A^{\mathsf T}B)-1)/2)$,
+the rotation angle of $A^{-1}B$, and the densities as
+$N(2r-\sin 2r)/(2\pi)$ and $M(\alpha-\sin\alpha)/\pi$, which are
+$\Delta(N,r)$ and $\Delta_{\rm rot}(M,\alpha)$. Their identification
+with spherical volume and Haar measure is not formalised, and neither
+are Theorems~\ref{thm:cover} and~\ref{thm:local} for general radii,
+Corollary~\ref{cor:count}, Proposition~\ref{prop:density} and the case
+of four rotations. The formal proof takes a different route. It uses a
+generic polar polytope with exponential weights in place of the
+triangulation and the variational argument, and it compares directly
+with the 600-cell, using exact polynomial certificates, in place of
+Proposition~\ref{prop:density}. The source files are at
+\url{https://github.com/wrenaquila7-sys/three-sphere-covering-lean}.
 
 \section{From tetrahedra to coverings}\label{sec:reduction}
 
@@ -1380,6 +1412,12 @@ L.~\FT's thinnest-covering conjecture undecided for those counts.
 
 \begin{thebibliography}{99}
 
+\bibitem{caps}
+W.~Aquila,
+\emph{Coverings by equal spherical caps and the simplex bound},
+\href{https://github.com/wrenaquila7-sys/papers/tree/3401e58ae758d6c86cbc7de93149ca21ce92d74f/papers/new-sphere-cap-covering}{preprint},
+December 2026.
+
 \bibitem{Bor78}
 K.~\Bor,
 \emph{Packing of spheres in spaces of constant curvature},
@@ -1458,6 +1496,11 @@ vol.~48, Pergamon Press, Oxford, 1964.
 A.~Florian,
 \emph{On the density of packings of spheres in spherical 3-space},
 Sitzungsber. Abt. II \textbf{214} (2005), 89--100.
+
+\bibitem{Iva}
+G.~Ivanov,
+\emph{Zong's problem on $2d$ half-spaces containing the unit ball},
+2026. \arx{2609.38394v3}.
 
 \bibitem{JM}
 C.~Jones and M.~McPartlon,
