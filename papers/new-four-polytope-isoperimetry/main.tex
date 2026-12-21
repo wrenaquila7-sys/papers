@@ -1,0 +1,1468 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.05in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Isoperimetry for four-polytopes and the volume of the 600-cell},
+ pdfauthor={Wren Aquila},pdfsubject={Discrete geometry},
+ pdfkeywords={Isoperimetric inequality, cube, 120-cell, 600-cell, normal fan}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\inte}{\operatorname{int}}
+\newcommand{\ft}{Fejes T\'oth}
+\newcommand{\vi}{v_{\mathrm{in}}}
+\newcommand{\vo}{v_{\mathrm{out}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Isoperimetry for four-polytopes]
+ {Isoperimetry for four-polytopes\\ and the volume of the $600$-cell}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 52B60. Secondary 52A38, 52A40, 52A55, 52B11}
+\keywords{Isoperimetric inequality, facet number, regular polytope,
+120-cell, 600-cell, spherical Voronoi diagram}
+\begin{document}
+\begin{abstract}
+We prove three conjectures of L.~\ft. At fixed surface area the
+four-dimensional cube maximises volume among convex polytopes with
+at most eight facets, and the regular $120$-cell does so for at most
+$120$ facets. In the unit ball the regular inscribed $600$-cell
+maximises volume among polytopes with at most $120$ vertices.
+All three extremisers are unique up to isometry. Using a regular
+spherical tetrahedron, we give lower bounds for $S^4/V^3$ for $8$
+to $1000$ facets and upper bounds for inscribed volume for $37$ to
+$120$ vertices. Here $S$ is surface area and $V$ is volume. A signed divergence formula on the three-sphere
+expresses the volume difference as a sum over a polytope and its
+normal cells. The proof includes an integer interval certificate
+for inequalities in one variable.
+\end{abstract}
+\maketitle
+
+\section{The conjectures}\label{s:intro}
+
+In 1955 L.~\ft\ \cite[pp.~143--144]{ft55} compared convex
+four-dimensional polytopes with a given insphere and topologically
+isomorphic to a prescribed regular polytope. For four of the six
+types, \ft\ proved that the regular polytope has least volume.
+The conjecture on p.~144 asserts the same for the measure polytope
+$\{4,3,3\}$ and the $120$-cell $\{5,3,3\}$. The measure polytope
+is the cube. Topological isomorphism means isomorphism of face lattices.
+
+In \emph{Regular Figures} \cite[\S51, p.~324]{ft64}, \ft\
+dropped the type restriction and conjectured that $\{4,3,3\}$
+and $\{5,3,3\}$ solve the isoperimetric problem
+among all four-dimensional polytopes with $8$ and $120$ cells,
+respectively. A cell is a facet. Section~49, p.~313, pairs the
+least volume of $\{5,3,3\}$ for $120$ cells and unit inradius
+with the greatest volume of $\{3,3,5\}$ for $120$ vertices and
+unit circumradius. For the latter problem see also Gritzmann
+and Klee \cite[\S9.10.1]{gk}. We allow fewer cells or vertices
+and give all equality cases.
+
+Write $V$ for four-dimensional volume, $S$ for the three-dimensional
+measure of the boundary and $B^4$ for the closed Euclidean unit
+ball. All polytopes in the isoperimetric problem are convex and
+full-dimensional.
+
+\begin{theorem}[Facet number]\label{t:facet}
+Let $K\subset\RR^4$ be a polytope with $n$ facets. Then
+\[
+ \begin{aligned}
+     n\le 8\quad &\Longrightarrow\quad S(K)^4/V(K)^3\ge4096,\\
+     n\le120\quad &\Longrightarrow\quad
+           S(K)^4/V(K)^3\ge256(2820\sqrt5-6300).
+ \end{aligned}
+\]
+Up to similarity, equality characterises the cube and the regular
+$120$-cell, respectively. For $K\supset B^4$ the respective minimum
+volumes are $16$ and $2820\sqrt5-6300$, uniquely attained by these
+regular polytopes circumscribed about $B^4$.
+\end{theorem}
+
+\begin{theorem}[Vertex number]\label{t:vertex}
+The hull of at most $120$ points in $B^4$ has volume at most
+\[
+                         \frac{25}{8}(\sqrt5-1).
+\]
+Equality holds just for a regular $600$-cell inscribed in $\Sph^3$.
+\end{theorem}
+
+Theorem~\ref{t:range} extends the facet bound through $1000$
+facets and the vertex bound down to $37$ vertices. Equality
+occurs only in the cases of Theorems~\ref{t:facet} and \ref{t:vertex}.
+We also give a linear penalty for missing facets or vertices
+(Corollary~\ref{c:count}) and an application to Gaussian maxima
+(Corollary~\ref{c:gauss}).
+
+\subsection{Earlier results}
+In dimension three the Goldberg--\ft\ inequality gives the cube
+and the regular dodecahedron at six and twelve faces. See
+Goldberg \cite{gold}, L.~\ft\ \cite{ft48} and Florian
+\cite{fl56,fl93}. For the history of the convexity step see
+Musin \cite[\S5]{musin}. Musin's higher-dimensional proposal
+\cite[(5.8)]{musin} uses the number of \emph{vertices} of the
+circumscribed polytope. This is a related question. In dimension
+four even the restriction to simple polytopes leaves the number
+of vertices undetermined by the number of facets.
+
+The centrally symmetric case of the eight-facet problem is
+elementary. There must be four pairs of parallel facets with
+independent normals. For a body containing $B^4$ the four
+widths are at least two and the absolute determinant of the four
+unit normals is at most one. The volume is the product of the
+widths divided by this determinant. For general estimates with
+a facet constraint see Ball, B\"or\"oczky and Naor \cite{bbn}.
+For approximation of the ball under a bound on the number of
+$k$-faces see Hoehner, Sch\"utt and Werner \cite{hsw1,hsw2}.
+Petty's criterion \cite{petty} also gives the isoperimetric
+minimum in each of the two regular affine classes, by isotropy
+of the surface area measure. For tilings by translations, Novaga
+and Song \cite[Theorem~1.1]{ns}
+proved $S^4/V^3\ge2048$ for four-dimensional parallelohedra,
+with equality only for the regular $24$-cell.
+
+For Theorem~\ref{t:vertex} an important special case is due to
+Linhart \cite{linhart82,linhart85}. Theorem~1 of \cite{linhart85}
+compares simplicial polytopes of given circumradius and given
+number of \emph{facets} with the regular simplicial polytope
+when one exists. See also Florian \cite[p.~202]{fl93}. This
+includes every realisation of the combinatorial $600$-cell and,
+in particular, small perturbations of its vertices on the sphere.
+The tetrahedral facets persist under such perturbations, and
+each triangular ridge already belongs to two of them.
+
+There can be as many as $7020$ tetrahedral facets at $120$ vertices
+on $\Sph^3$. Take $120$ distinct parameters modulo $2\pi$ on
+\[
+              2^{-1/2}(\cos u,\sin u,\cos 2u,\sin 2u).
+\]
+The product $(1-\cos(u-v))(1-\cos(u-w))$ is the restriction of
+an affine functional whose zero set exposes the pair $v,w$. No five points
+lie in a hyperplane, by the zero bound for trigonometric
+polynomials of degree two. Euler's relation gives
+$\binom{120}{2}-120$ facets.
+
+Medgyes \cite[Corollary~5.2]{med8} proved that the regular
+$16$-cell uniquely maximises inscribed volume at eight vertices.
+The papers \cite{med8,med9,med10} treat seven through ten vertices.
+For the inscribed volume problem in dimension three see, for
+example, Hoehner \cite{hoehner} and Ye \cite{ye}.
+
+The eight-facet question requires minimising the volume of the
+\emph{polar} of an eight-point hull. Volume order between two
+hulls gives no such order between their polars. The corresponding
+Hausdorff approximation problem at eight circumscribing facets
+was treated by Dalla, Larman, Mani-Levitska and Zong
+\cite[Theorem~6]{dalla}. Both regular point sets occur in the
+covering problem on $\Sph^3$ \cite{cover}. Covering controls
+the largest distance to the nearest site. Here an integral over
+all distances enters.
+
+\subsection{Method}
+We adapt C.~W.~Ling's signed transfer for the Conway--Sloane
+quantisation bound \cite{cs}. The local proof in three dimensions
+\cite[\S\S3--4]{ling1} and the treatment of dimensions four
+through fifteen \cite[\S4]{ling4} are particularly relevant.
+Ling's other two three-dimensional proofs are \cite{ling2,ling3}.
+Signed heights and a primitive affine in the sum of squared side
+lengths also occur in the contemporaneous work of Mergen
+\cite{mergen}, as noted in \cite[\S1.2]{ling4}.
+
+The signed circumcentre weights, the affine correction for the
+centroid, the successive differential equations and the power
+continuation come from this Euclidean method. We give the full
+argument on the sphere. The squared sine of distance preserves
+affinity, a cosine appears at every step and a singular flux
+counts the sites. The two ends of the resulting identity give
+the volumes of a polytope and its polar. To fix the constants
+we apply the identity on just one regular tetrahedral sector,
+where it reduces to two equations in spherical geometry.
+
+\section{The regular comparison}\label{s:regular}
+
+\subsection{Reduction to sites}
+Let $X$ be the set of outer unit facet normals of $K$ and put
+\[
+       P=\conv X,\qquad
+       Q=P^\circ=\{z\in\RR^4:z\cdot u\le1\text{ for all }u\in X\}.
+\]
+As $K$ is bounded, $0\in\inte P$. Otherwise separation gives a
+recession direction. We have $h_Q(u)=1$ for $u\in X$, since
+$u\in B^4\subset Q$. The first variation of volume and Minkowski's
+first inequality \cite[Chs.~5 and 7]{schneider} give
+\begin{equation}\label{e:mink}
+ 4V(K,K,K,Q)=\sum_{u\in X}S_u(K)h_Q(u)=S(K),\qquad
+ \frac{S(K)^4}{V(K)^3}\ge 256 V(Q),
+\end{equation}
+where $S_u$ is the area of the corresponding facet. Equality
+holds precisely for translates of positive dilates of $Q$.
+This is the Lindel\"of reduction \cite{lind}. Also $S(Q)=4V(Q)$,
+and if $B^4\subset K$ then $Q\subset K$ with strict volume
+increase for proper inclusion.
+
+For the vertex problem a hull in $B^4$ without the origin in
+its interior has volume at most $\pi^2/4$ by separation. This
+is strictly below all the vertex bounds in Theorem~\ref{t:range},
+as we show in Section~\ref{s:equal}.
+Otherwise projecting all its vertices radially out to $\Sph^3$
+preserves positive spanning. The new hull contains zero and
+every original vertex. A moved vertex projects outside the old
+hull, since otherwise that vertex would be interior to a segment
+of the old hull. Thus it suffices to treat finite sets
+$X\subset\Sph^3$ with $0\in\inte P$ in both problems.
+
+\subsection{One tetrahedron}
+Set
+\[
+ a=\frac43,\qquad b=\frac32,\qquad t_*=\frac{3-\sqrt5}{8}.
+\]
+For $0<t<1/b$ let $T_t$ be a regular Euclidean tetrahedron
+with vertices on $\Sph^3$ and squared side length $4t$. Its
+radial projection $\Delta_t$ is a spherical tetrahedron.
+Write $J(t)$ for its spherical volume, $\ell(t)$ for its edge
+length, $\theta(t)$ for its interior dihedral angle and $\Omega(t)$
+for the solid angle at one vertex. With $c=1-2t$,
+\begin{equation}\label{e:angles}
+ \ell=\arccos c,\qquad
+ \cos\theta=\frac{c}{1+2c},\qquad
+ \Omega=3\theta-\pi,\qquad J'=\ell\,\Omega'.
+\end{equation}
+Indeed the vertex Gram matrix has diagonal $1$ and off-diagonal
+$c$. Normalising its inverse gives the products of the facet
+normals. The vertex link is a spherical triangle of angles
+$\theta$, and the last identity is the Schl\"afli differential
+formula \cite{rs} for six equal edges. In particular
+$\Omega'=6/((1+2c)^2\sin\theta)>0$.
+
+Two Euclidean volumes associated to this sector will be used.
+Write $q_b=\sqrt{1-bt}$ and define
+\begin{equation}\label{e:shares}
+ \vi(t)=\sqrt{t^3/18}\,q_b,\qquad
+ \vo(t)=\frac{\sqrt{t^3/18}}{(1-t)(1-at)q_b}.
+\end{equation}
+The first is the volume of the pyramid from zero to $T_t$,
+of height $q_b$. For the second, intersect the cone over $T_t$
+with $z\cdot u\le1$ for its four vertices $u$. In this cone
+the largest coefficient of $z$ in the vertex basis gives the
+largest scalar product, by the Gram matrix. Each ordering of
+the four coefficients cuts out a simplex with vertices zero
+and $p_i=o_i/|o_i|^2$, $0\le i\le3$, where $o_i$ is the mean
+of the first $i+1$ vertices in decreasing order. Indeed the
+extreme rays of the ordered cone are the successive partial
+sums of the basis vectors. We have
+\[
+ |o_i|^2=1-\frac{2i}{i+1}t,\qquad
+ p_i\cdot p_j=|p_i|^2\quad(i\le j).
+\]
+Thus the four successive increments from zero are orthogonal.
+Their squared lengths are $1$ and $|p_i|^2-|p_{i-1}|^2$ for
+$i=1,2,3$. Multiplying lengths and summing over the $4!$
+orders cancels the simplex divisor $4!$ and gives $\vo(t)$.
+Equivalently, if $q(x)$ is the largest scalar product of $x$
+with the four vertices, then
+$\int_{\Delta_t}q(x)^{-4}\dd x=4\vo(t)$.
+
+\subsection{Choosing the edge}
+Introduce the real parameter
+\begin{equation}\label{e:count}
+                 \nu(t)=\frac{2\pi\Omega(t)}{J(t)}.
+\end{equation}
+If $M$ copies of $\Delta_t$ triangulate $\Sph^3$ with $N$
+vertices, then $MJ=2\pi^2$ and $4M\Omega=4\pi N$ by summing
+the links. Hence $\nu(t)=N$. The inscribed regular $600$-cell
+and $16$-cell give the following data \cite{cox}.
+\[
+\begin{array}{c|cccccc}
+  &t&\ell&\theta&\Omega&M&N\\ \hline
+  \{3,3,5\} &t_*&\pi/5&2\pi/5&\pi/5&600&120\\
+  \{3,3,4\} &1/2&\pi/2&\pi/2&\pi/2&16&8
+\end{array}
+\]
+In fact the angles follow from the numbers of cells around an
+edge and \eqref{e:angles}. The function $\nu$ decreases strictly.
+Since $J(0)=0$ by continuity and $\ell$ increases, integrating
+\eqref{e:angles} gives $J(t)<\ell(t)\Omega(t)$, which gives
+$\nu'(t)<0$. Also $\Omega(0)=3\arccos(1/3)-\pi>0$, so
+$\nu(t)\to\infty$ as $t\downarrow0$. For $N\ge8$ let $t_N$
+be the unique solution in $(0,1/2]$ of $\nu(t_N)=N$. Thus
+$t_8=1/2$ and $t_{120}=t_*$. Put
+\begin{equation}\label{e:values}
+    L_N=\frac{2\pi^2\vo(t_N)}{J(t_N)},\qquad
+    I_N=\frac{2\pi^2\vi(t_N)}{J(t_N)}.
+\end{equation}
+
+\begin{theorem}[Facet and vertex bounds]\label{t:range}
+Let $N$ be an integer.
+\begin{enumerate}
+\item[{\rm (a)}] If $8\le N\le1000$ and the convex four-polytope $K$
+has at most $N$ facets, then
+\[
+      \frac{S(K)^4}{256V(K)^3}\ge L_N,\qquad
+      V(K)\ge L_N\quad\text{if } B^4\subset K.
+\]
+The sequence $L_N$ is strictly decreasing and strictly convex
+in this range. Both bounds are strict unless $N=8$ or $120$,
+with equality cases as in Theorem~\ref{t:facet}.
+\item[{\rm (b)}] If $37\le N\le120$, the convex hull of at most $N$
+points in $B^4$ has volume at most $I_N$. The sequence $I_N$
+is strictly increasing and strictly concave in this range.
+The bound is strict for $N<120$. At $N=120$ equality holds
+precisely as in Theorem~\ref{t:vertex}.
+\end{enumerate}
+\end{theorem}
+
+Substitution at the two tilings gives
+\[
+   L_8=16,\qquad L_{120}=2820\sqrt5-6300,\qquad
+   I_{120}=25(\sqrt5-1)/8.
+\]
+For these two regular hulls, the product of a vertex with any
+other vertex is at most $c$. Indeed a vertex maximising this
+product among the remaining vertices has an improving edge,
+which must lead to the original vertex. Thus $o_i$ has product
+$|o_i|^2$ with the first $i+1$ vertices and at most $c<|o_i|^2$
+with every other one. It follows that each $p_i$ belongs to the polar. The ordered
+simplices above exhaust the polar within their cones.
+
+An independent second derivation of the polar comparison, by
+Euclidean integration over the faces of $Q$, led to the observation
+that the same inequalities could be used at the other
+parameters $t_N$. We describe the relation between the two
+transfers in Section~\ref{s:transfer}. We use the spherical
+formula for the proof of all three theorems.
+
+\subsection{Examples}
+The bound $7.87458611<L_{24}<7.87458612$ gives
+$S^4/V^3>2015.89$ for at most $24$ facets. The regular
+$24$-cell has $S^4/V^3=2048$, the minimum among parallelohedra
+\cite{ns}.
+
+For $48$ vertices we have $3.08820<I_{48}<3.08821$. A comparison
+hull of volume $3$ comes from the regular $24$-cell and its dual,
+both scaled to the unit sphere. In an orthonormal basis take
+\[
+ X_1=\{\pm e_i\}\cup\{(\pm1,\pm1,\pm1,\pm1)/2\},\qquad
+ X_2=\{(\pm e_i\pm e_j)/\sqrt2:i<j\},
+\]
+with independent signs. Call two sites neighbours if their
+product is maximal among distinct sites of their respective sets,
+namely $1/2$ within a set and $1/\sqrt2$ between sets.
+
+In $X_1$ there are $96$ neighbouring pairs, $64$ joining axes
+to sign vectors and $32$ joining sign vectors differing in one
+coordinate. Each pair has three common neighbours in $X_2$,
+mutually neighbouring. For an axis and a sign vector choose
+the axis coordinate and any one other, with matching signs.
+For two sign vectors choose two of the three agreeing coordinates.
+Conversely, a neighbouring pair in $X_2$ shares one signed
+coordinate. The common neighbours in $X_1$ are that signed
+axis and the two sign vectors matching on all three specified
+coordinates, again mutually neighbouring.
+
+Thus there are $96\binom32=288$ mutually neighbouring quadruples
+with two sites from each set. Each gives a facet of the hull.
+Its vertex sum has product $3/2+\sqrt2$ with each member and
+at most $1+\sqrt2$ with every other site. Its Gram determinant
+is $(1/2)^2((3/2)^2-2)=1/16$. Every triangular ridge of these
+tetrahedra occurs twice by the common neighbour counts. Hence
+facet adjacency leaves no further facets. Each pyramid from zero
+has volume $1/(4\cdot4!)$, giving the stated volume.
+
+\section{Signed transfer on the sphere}\label{s:transfer}
+
+Let $X\subset\Sph^3$ be finite with $0\in\inte P$, $P=\conv X$,
+$Q=P^\circ$, and write $n=|X|$. We start with simplicial $P$.
+For an $i$-face $\sigma$ write $\sigma^*$ for its spherical normal
+cell, the set of $x\in\Sph^3$ where all vertices of $\sigma$
+maximise $x\cdot u$ over $u\in X$. Define positive linear functionals
+\[
+ E_i f=\binom3i^{-1}\sum_{\dim\sigma=i}|\sigma|
+              \int_{\sigma^*} f(\sigma,x)\dd\mathcal H^{3-i}(x)
+             \qquad(0\le i\le3).
+\]
+Here $|\sigma|$ is Euclidean $i$-volume, the normal measure is
+spherical, and points have mass one. Fix $0<t<1/b$ and put
+\[
+      q=\max_{u\in X}x\cdot u,\qquad y=\frac{1-q^2}{t},
+      \qquad q(y)=\sqrt{1-ty}.
+\]
+Here $q>0$ and $0\le y<1/t$.
+
+Let $o=o_\sigma$ be the foot of zero on $\aff\sigma$, hence
+the Euclidean circumcentre of $\sigma$, and $g$ its vertex mean.
+For $i>0$ define
+\[
+ a_i=\frac{2i}{i+1},\qquad
+ s=\frac{\sum_{\{u,v\}\subset\operatorname{vert}\sigma}|u-v|^2}
+          {2ti(i+1)},\qquad e=\frac{|g-o|^2}{t}.
+\]
+Thus $s$ is the mean squared edge length in units of $4t$.
+The variance identity at $g$ and $x\cdot o=q$ give
+\begin{equation}\label{e:variance}
+               a_i s+e=(1-|o|^2)/t\le y.
+\end{equation}
+For $i=1$ we have $e=0$, and for $i=3$ equality holds in
+\eqref{e:variance}.
+
+\begin{lemma}[Transfer]\label{l:transfer}
+For $i=1,2$ and $G(y,s)$ affine in $s$,
+\begin{equation}\label{e:transfer}
+ E_i\left(q\left[G+\frac{2}{3-i}(y-a_i s-e)G_y\right]\right)
+ =E_{i+1}\left(G\left(y,s-\frac{i+2}{i(i+1)}e\right)\right).
+\end{equation}
+Each side uses the variables of its own face. The coefficients of
+$G$ are assumed continuous and piecewise $C^1$ on $0<y<1/t$,
+with finitely many cuts and locally bounded one-sided derivatives.
+The affine function is defined on the whole real line.
+\end{lemma}
+
+\begin{proof}
+We follow Ling \cite[Lemma~3.1]{ling1}, \cite[(4)]{ling4}.
+The cell $\sigma^*$ lies on the unit sphere perpendicular to
+the direction space of $\sigma$. There $q=x\cdot o$ on the cell
+and the tangent field $\mathbf T=qx-o$ satisfies
+\[
+             \operatorname{div}\mathbf T=(3-i)q,\qquad
+             \mathbf T\cdot\nabla y=2q(y-a_i s-e).
+\]
+Indeed $\mathbf T$ is minus the spherical gradient of $x\cdot o$. Apply
+the divergence theorem to $G\mathbf T$. Internal fluxes at the cuts
+cancel by continuity. A level of $y$ has zero measure on each
+positive-dimensional cell, since $x\cdot o$ is nonconstant on
+the supporting sphere. Also $y$ is bounded away from zero on
+these cells for $i>0$.
+
+Consider a boundary part $\tau^*$ with $\tau$ obtained by adding
+a vertex $v$ to $\sigma$. The unit vector $\eta$ from the projection
+of $v$ on $\aff\sigma$ towards $v$ is the outer conormal, since
+$x\cdot\eta\le0$ inside. Write $h_v$ for this altitude and
+$\lambda_v$ for the barycentric coordinate of $o_\tau$ at $v$.
+Then $o_\tau=o_\sigma+h_v\lambda_v\eta$ and $o_\tau\cdot\eta=0$.
+Thus $\mathbf T\cdot\eta=h_v\lambda_v$ on $\tau^*$. The identity
+$|\sigma|h_v=(i+1)|\tau|$ and
+$(3-i)\binom3i=(i+1)\binom3{i+1}$ give the desired weights.
+
+At each vertex $u$ of $\tau$,
+\[
+       \sum_v\lambda_v |u-v|^2
+       =2(1-|o_\tau|^2)=2t(a_{i+1}s+e).
+\]
+Summing over $u$ counts the squared lengths lost on deleting
+$v$, with signed weight $\lambda_v$. It follows that
+\[
+ \sum_v\lambda_v s(\tau\setminus v)
+ =\frac{(i+1)(i+2)s-(i+2)(a_{i+1}s+e)}{i(i+1)}
+ =s-\frac{i+2}{i(i+1)}e,
+\]
+where $\tau\setminus v$ is the opposite face. Affinity now gives
+\eqref{e:transfer}. The shifted argument can be negative.
+\end{proof}
+
+\subsection{Arbitrary faces}
+Use a compatible triangulation of all faces with no new vertices.
+For example, fix a vertex order. In each face of positive
+dimension, take the convex hull of its first vertex with each
+simplex in the triangulations of the facets that omit this vertex.
+Induction on dimension gives the same triangulation on common
+faces. In $E_i$ use all full $i$-simplices of the
+triangulations of the actual $i$-faces, each with the normal cell
+of its containing face. The circumcentre $o$ is common to these
+simplices because their affine spans agree.
+
+To see that \eqref{e:transfer} is unchanged, fix an actual
+$(i+1)$-face $T$ and a point of $T^*$. In the flux sum from the
+boundary of $T$, add the internal $i$-simplices of the triangulation
+of $T$, once for each incident simplex of dimension $i+1$. Each
+internal pair cancels. Its unit directions towards the two omitted
+vertices are opposite, and $|\sigma|$, $\mathbf T$ and $G$ agree on the
+two sides. On the boundary each subdivided term occurs just once,
+with conormal pointing into $T$. Thus one can perform the signed
+deletion separately in each $(i+1)$-simplex. This argument also
+applies at $i=0$ for a field independent of $s$. In particular
+we can use the identity and its equality cases directly on
+nonsimplicial polytopes.
+
+\subsection{The two ends}
+Use $(k,m)=(1,0)$ for polar volume and $(0,1)$ for hull volume.
+For real constants $d,F$ set
+\begin{equation}\label{e:G0}
+ C(y)=3\int_0^1\frac{u^2\dd u}{\sqrt{1-tyu^2}},\qquad
+ G_0=kq^{-3}+dC(y)+Fy^{-3/2},\qquad \Phi=G_0/q.
+\end{equation}
+Differentiating $y^{3/2}C(y)$ gives
+\begin{equation}\label{e:radial}
+              q(G_0+\tfrac23 yG_0')=kq^{-4}+d.
+\end{equation}
+Apply the divergence argument at each site $u$ to $(qx-u)G_0$,
+excising a spherical ball of angular radius $\epsilon$ about $u$.
+The small sphere has area $4\pi\sin^2\epsilon$ and the outward
+flux factor for the punctured cell is $-\sin\epsilon$. Thus
+the flux tends to $-4\pi t^{3/2}F$ per site. Each endpoint of
+an edge contributes half its length in the other boundary terms.
+Since $1/q$ is the radial function of $Q$, we obtain
+\begin{equation}\label{e:ends}
+ E_1G_0=4kV(Q)+2\pi^2 d+\frac{4\pi}{3}t^{3/2}Fn,
+                 \qquad E_3q=4V(P).
+\end{equation}
+The last identity sums the pyramids from zero to the boundary.
+
+For two affine fields $G_1,G_2$ define the remainders
+\begin{equation}\label{e:rem}
+\begin{aligned}
+ R_1&=\Phi-G_1-(y-s)G_{1,y},\\
+ R_2&=G_1(y,s-3e/2)/q-G_2-2(y-as-e)G_{2,y},\\
+ R_3&=G_2(y,s-2e/3)-m q.
+\end{aligned}
+\end{equation}
+Here unmarked fields have arguments $(y,s)$. As in
+\cite[(7)--(8)]{ling4}, use \eqref{e:transfer} successively
+to telescope. With $\beta(t)=4t^{3/2}/3$ the result is
+\begin{equation}\label{e:master}
+ 4kV(Q)+2\pi^2d+\pi\beta(t)Fn-4mV(P)
+       = E_1(qR_1)+E_2(qR_2)+E_3R_3 .
+\end{equation}
+The three domains in which we will prove nonnegativity are
+\begin{equation}\label{e:domains}
+\begin{array}{lll}
+ R_1:&0\le s\le y,\\
+ R_2:&s,e\ge0,& as+e\le y,\\
+ R_3:&s,e\ge0,& bs+e=y,
+\end{array}
+\qquad 0<y<1/t.
+\end{equation}
+At a cut, derivatives in positive-dimensional integrals may be
+taken from either side. The last remainder uses only values.
+
+\subsection{The Euclidean form}
+The independent derivation of the polar bound uses a transfer
+on Euclidean faces. Assume $P$ simplicial and replace $\sigma^*$
+by the dual face in $Q$. Let $Z_\sigma$ have the vertices of
+$\sigma$ as columns, $\Gamma_\sigma=Z_\sigma^{\mathsf T}Z_\sigma$ and
+$\omega=\mathbf 1^{\mathsf T}\Gamma_\sigma^{-1}\mathbf 1$. For a point $z$ of
+the dual face put $Y=|z|^2$ and set
+$A_\sigma=\sum_{\{u,v\}\subset\operatorname{vert}\sigma}(1-u\cdot v)$.
+Let $\mathcal E_i$ sum Euclidean integrals on these faces with weights
+$\sqrt{\det \Gamma_\sigma}$. For $0\le i\le2$ and smooth $g$ affine
+in its second variable we have
+\[
+ \mathcal E_i\big((3-i)g+2(Y-\omega)g_Y\big)
+ =\mathcal E_{i+1}\big(\omega\,g(Y,A_\tau-(i+2)(1-1/\omega))\big).
+\]
+Here $g$ on the left is evaluated at $(Y,A_\sigma)$ and $\omega$
+on the right belongs to $\tau$. Indeed the radial field on the
+flat has centre $Z_\sigma \Gamma_\sigma^{-1}\mathbf 1$ of squared
+norm $\omega$. Adding $v$ multiplies the determinant weight by the
+length of its component perpendicular to the old columns.
+Multiplying the conormal flux by the old weight therefore gives
+the new weight times $(\Gamma_\tau^{-1}\mathbf 1)_v$, by orthogonal
+projection. These coefficients sum to $\omega$ and their normalisations
+are the barycentric coordinates of $o_\tau$. Signed deletion gives
+the displayed shift. Under radial projection $Y=q^{-2}$ and
+$A_\sigma=ti(i+1)s$. This explains how the same affine variable
+arises in the two calculations.
+
+\section{Contact on a regular tetrahedron}\label{s:contact}
+
+\subsection{The fields}
+At the first two levels we cancel the value and slope in $s$
+at $s=1$, with $e=0$. Following the recurrences of
+\cite[(9)--(10)]{ling4}, define the fields initially by
+\begin{equation}\label{e:fields}
+\begin{aligned}
+ P_1(y)&=\int_0^1 \Phi(1+(y-1)u)\dd u,&
+ H_1(y)&=\frac{P_1(y)-\Phi(1)}{y-1},\\
+ U&=P_1/q,& W&=H_1/q,\\
+ A(y)&=\int_0^1 U(z)\dd u,& z&=a+(y-a)u^2,\\
+ B(y)&=\int_0^1[W(z)+a(1-u^2)U'(z)]\dd u,\\
+ G_1(y,s)&=P_1(y)+(s-1)H_1(y),&
+ G_2(y,s)&=A(y)+(s-1)B(y).
+\end{aligned}
+\end{equation}
+Use the removable value at $y=1$. These expressions are smooth
+for $0<y<1/t$. Later we will replace them beyond a cutoff.
+Integration by parts gives
+\begin{equation}\label{e:rec}
+\begin{aligned}
+ P_1+(y-1)P_1'&=\Phi,& H_1+(y-1)H_1'&=P_1',\\
+ A+2(y-a)A'&=U,& B+2(y-a)B'&=W+2aA'.
+\end{aligned}
+\end{equation}
+For the third equation integrate the derivative of $uU(z)$.
+For the fourth replace the base $a$ in $z$ by $a\lambda$ and
+the input $U$ by $U+(\lambda-1)W$. Differentiating the third
+equation at $\lambda=1$ gives the result. Substitution in
+\eqref{e:rem} yields
+\begin{equation}\label{e:squares}
+ \begin{aligned}
+  R_1&=(s-1)^2H_1',\\
+  R_2&=2a(s-1)^2B'+e[2A'-3W/2+2(s-1)B'].
+ \end{aligned}
+\end{equation}
+
+\subsection{The last contact}
+At level three a regular tetrahedron of squared edge $4ts$
+has $y=bs$. We require a double zero of $R_3$ there at $s=1$,
+that is,
+\begin{equation}\label{e:contact}
+       A(b)=m q_b,\qquad B(b)+b A'(b)=m b q'(b).
+\end{equation}
+Here $q'$ is the derivative in $y$. The following formula avoids
+having to solve integral equations numerically.
+
+\begin{lemma}\label{l:sector}
+Put $H(t)=4(m\vi(t)-k\vo(t))$. Equations \eqref{e:contact}
+determine $d,F$ uniquely. With derivatives in $t$, the solution is
+\begin{equation}\label{e:solve}
+     d=\frac{H-\Omega H'/\Omega'}{J-\ell\Omega},\qquad
+     F=\frac{H'/\Omega'-\ell d}{\beta(t)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $t$ and the fields, including $d,F$, and vary the sector
+$\Delta_{ts}$ for $s$ near $1$. Use only its four sites and
+restrict their normal cells to the sector. We claim that the
+left side of \eqref{e:master} becomes
+\begin{equation}\label{e:sector}
+             dJ(ts)+\beta(t)F\Omega(ts)-H(ts).
+\end{equation}
+Indeed on an outer wall of the cone at least one vertex
+coefficient vanishes. All active sites have largest coefficient,
+so they lie in the wall. Their affine circumcentre lies there
+too. Thus every transfer field is tangent to the wall and there
+is no extra flux. At each of the four excised sites the area
+factor $4\pi$ becomes $\Omega(ts)$, by the link of that vertex.
+The radial integral is $4\vo(ts)$ by Section~\ref{s:regular},
+and the terminal pyramid has volume $\vi(ts)$. This proves
+the claim.
+
+The four sites tie only at the centre of $\Delta_{ts}$. Thus
+the terminal term of the restricted right side is
+\[
+       |T_{ts}|\,\big[A(bs)+(s-1)B(bs)-m q(bs)\big].
+\]
+All its edges and triangles have the common parameter $s$ and
+$e=0$. Hence the first two terms together are $O((s-1)^2)$
+by \eqref{e:squares}. The weights and cell measures stay bounded
+and $y$ on the relevant cells stays in a compact subinterval of
+$(0,1/t)$, since at $s=1$ it lies in $[1,b]$ there. We use
+\eqref{e:fields} on both sides of $b$ in this calculation.
+
+Since $|T_t|>0$, \eqref{e:contact} is equivalent to vanishing
+of \eqref{e:sector} and its first derivative at $s=1$. This gives
+\begin{equation}\label{e:system}
+       Jd+\beta\Omega F=H,\qquad
+       \ell\Omega'd+\beta\Omega'F=H'.
+\end{equation}
+The coefficient $\beta(t)$ was fixed in differentiating.
+Now $J-\ell\Omega<0$ and $\Omega'>0$, proving \eqref{e:solve}.
+\end{proof}
+
+In Theorem~\ref{t:range} take $t=t_N$ in both parts. Use
+$(k,m)=(1,0)$ for the polar comparison in (a) and $(k,m)=(0,1)$
+for the inscribed comparison in (b). In both cases put
+\[
+                  \lambda=\frac{\pi}{3}t^{3/2}F.
+\]
+The first equation of \eqref{e:system}, multiplied by $2\pi^2/J$,
+gives the constant term in \eqref{e:master} at $n=N$. In
+particular for the cube
+\begin{equation}\label{e:cube}
+ d=-\frac{32(\pi-1)}{\pi^2},\qquad
+ F=\frac{12\sqrt2(\pi-2)}{\pi},\qquad \lambda=2(\pi-2).
+\end{equation}
+
+\section{Nonnegativity up to the cutoff}\label{s:local}
+
+Use $R=b$ for the polar comparison and $R=3$ for the inscribed
+one. We keep \eqref{e:fields} up to $R$. Section~\ref{s:cert}
+establishes the scalar inequalities used here and in
+Section~\ref{s:tail} for all the parameters just specified.
+
+\begin{lemma}\label{l:local}
+On the domains \eqref{e:domains} with $0<y\le R$ the three
+remainders are nonnegative. The first vanishes only at $s=1$.
+The third vanishes only at $y=b$, $e=0$.
+\end{lemma}
+
+\begin{proof}
+The first group of scalar bounds is
+\begin{equation}\label{e:basic}
+ \begin{gathered}
+ F>0,\qquad U''(y)>0,\qquad W'(y)>0\qquad (0<y\le R),\\
+ W(R)<0,\qquad B(R)<0,\qquad
+ \Phi(1)>0,\qquad -W(a)/2-U'(a)/3>0 .
+ \end{gathered}
+\end{equation}
+In particular $W<0$ and $H_1'=(qW)'>0$. Differentiation under
+the integral gives
+\[
+ A''=\int_0^1u^4U''(z)\dd u>0,\quad
+ B'=\int_0^1u^2[W'(z)+a(1-u^2)U''(z)]\dd u>0.
+\]
+Thus $B<0$. This proves the first assertion about $R_1$ and
+settles $R_2$ for $e=0$ by \eqref{e:squares}.
+
+For fixed $s$ it remains to consider $e=y-as$ by affinity.
+There the derivative term in $R_2$ in \eqref{e:rem} vanishes
+and the rest is affine in $s$. The endpoint $s=y/a$ has $e=0$.
+At $s=0$ the value is
+\begin{equation}\label{e:corner}
+  y(2A'-3W/2)-2(y-a)B'=U-A+B-(1+3y/2)W .
+\end{equation}
+For $y<a$ use $U(y)=(y-1)W(y)+\Phi(1)/q(y)$ to get
+\[
+ U(y)-U(a)\le(y-a)W(y),\qquad
+ A(y)\ge U(a)+(y-a)U'(a)/3.
+\]
+The second inequality follows by integrating the tangent to $U$
+at $a$. Dividing their difference by $y-a<0$ in \eqref{e:rec}
+gives $2A'-3W/2\ge-W(y)/2-U'(a)/3>0$. The left side of
+\eqref{e:corner} is therefore positive.
+
+For $a\le y\le R$, integrating $U(y)-U(z)\ge(y-z)U'(a)$
+gives $U-A\ge2(y-a)U'(a)/3$. On each interval $[l,h]$ in
+the following subdivision the right side of \eqref{e:corner}
+is consequently at least
+\begin{equation}\label{e:sub}
+ B(a)+\min\{0,2(R-a)U'(a)/3\}-(1+3l/2)W(h)>0.
+\end{equation}
+We use $[a,b]$ for the polar problem and $[a,9/4],[9/4,3]$
+for the inscribed one. The last strict inequality is the next
+scalar bound, with $B(a)=W(a)+2aU'(a)/3$.
+
+Finally $s-2e/3=y/b-4e/3$ at level three. Thus
+\begin{equation}\label{e:terminal}
+       R_3\ge A(y)-m q(y)+(y/b-1)B(y)\ge0.
+\end{equation}
+The first inequality is strict for $e>0$. The strictly convex
+function $A-mq$ has tangent $-(y/b-1)B(b)$ at $b$ by
+\eqref{e:contact}. The difference
+$(y/b-1)(B(y)-B(b))$ is nonnegative, proving the last claim.
+\end{proof}
+
+\section{Continuation beyond the cutoff}\label{s:tail}
+
+\begin{lemma}\label{l:tail}
+The fields admit continuous, piecewise smooth continuations
+for $R<y<1/t$ with $R_1>0$, $R_2\ge0$ and $R_3\ge0$ on
+\eqref{e:domains}. For the inscribed comparison $R_3>0$ there.
+\end{lemma}
+
+\subsection{Polar volume}
+Here $R=b$. Derivatives at $b$ refer to \eqref{e:fields}. Set
+\[
+  p=U(b),\qquad v=-W(b),\qquad
+  \gamma=B'(b)/A'(b)-1,\qquad f=\Phi(b).
+\]
+In addition to \eqref{e:basic} we use the bounds
+\begin{equation}\label{e:polar}
+ \begin{gathered}
+ p>0,\quad A'(b)>0,\quad\gamma>0,\quad q_b^{-4}+d>q_b^2 f,\\
+ f>p+v,\qquad
+ f>v\left(\frac38+\frac{\gamma}{24}+\frac{1}{48q_b^2}\right).
+ \end{gathered}
+\end{equation}
+In this case $m=0$, so $A(b)=0$ and $B(b)=-b A'(b)<0$.
+
+We adapt the power continuation in \cite[\S4]{ling1},
+\cite[\S4.7]{ling4}. For $y>b$ put $\rho=b/y$, $\xi=\rho s$,
+$\Lambda=p+v(1-\xi)$ and set
+\begin{equation}\label{e:power}
+     G_1(y,s)=q(y)\rho^\gamma \Lambda,\qquad
+     G_2(y,s)=\rho^\gamma G_2(b,\xi).
+\end{equation}
+The values agree at the join. Since $G_2(b,\xi)=(\xi-1)B(b)$,
+differentiation at fixed $s$ gives
+\[
+ G_{2,y}(y,s)=-\frac{\rho^{\gamma+1}}{b}B(b)[\gamma(\xi-1)+\xi]
+             =\rho^{\gamma+1}[A'(b)+(\xi-1)B'(b)].
+\]
+The factor $q(y)$ in $G_1$ cancels the denominator in $R_2$.
+Thus $R_2,R_3$ are $\rho^\gamma$ times their values at $(b,\rho s,\rho e)$,
+which is admissible there. This uses $m=0$ in $R_3$. The last
+remainder can vanish throughout $y>b$ when $e=0$.
+
+To treat $R_1$, write $\Psi=(q^{-4}+d)/q$. By \eqref{e:polar}
+$\Psi(b)>G_0(b)=q_b f>0$, so $\Psi$ is positive and increasing
+thereafter. Equation \eqref{e:radial} gives
+$(y^{3/2}(\Psi-G_0))'=y^{3/2}\Psi'$. Hence $G_0$ is increasing. Now
+\[
+ q\big[G_1+(y-s)G_{1,y}\big]
+ =q^2\rho^\gamma\left\{\Lambda+(1-\xi/b)
+       \left[\left(-\gamma-\frac{ty}{2q^2}\right)\Lambda+v\xi\right]\right\}.
+\]
+If $\Lambda\ge0$ the braces are bounded by $p+v-v\xi^2/b\le p+v$.
+Otherwise $1<\xi\le b$ and $-\Lambda\le v(\xi-1)$. Using
+\[
+ \xi(1-\xi/b)\le b/4,\qquad
+ (\xi-1)(1-\xi/b)\le(b-1)^2/(4b)=1/24
+\]
+bounds the whole expression in this case by
+$v[q_b^2(3/8+\gamma/24)+1/48]$, since $ty<1$. In either case
+the expression including the prefactor is strictly below
+$q_b f$ by \eqref{e:polar} and $q^2\le q_b^2\le q_b$. This
+proves $R_1>0$.
+
+\subsection{Inscribed volume}
+Here $R=3$ and a subscript $R$ indicates evaluation there.
+The remaining scalar bounds are
+\begin{equation}\label{e:hull}
+\begin{gathered}
+ B_R<W_R<0,\qquad U_R-W_R-(2U(a)+U_R)/3+B_R>0,\\
+ U_R+(1/t-1)W_R>0,\qquad B_R/b+t/(2q_R)>0,\\
+ \Phi(R)>q_R(U_R-W_R),\qquad
+ d>0,\qquad \frac{4dt}{5}>\frac{3F}{2R^{5/2}q_R}.
+\end{gathered}
+\end{equation}
+For $y>R$ take
+\[
+       G_1=q(y)[U_R+(s-1)W_R],\qquad
+       G_2=A_R+(s-1)B_R .
+\]
+Then $R_3\ge A_R+(y/b-1)B_R-q(y)$. This bound starts strictly
+positive by \eqref{e:terminal} and has positive derivative by
+\eqref{e:hull}. Also
+\[
+ R_2=U_R-W_R-A_R+B_R+s(W_R-B_R)-3eW_R/2>0,
+\]
+since integration of the chord bound for $U$ gives
+$A_R\le(2U(a)+U_R)/3$.
+
+For $0\le s\le y<1/t$ we have
+$0<U_R+(s-1)W_R\le U_R-W_R$. Hence $G_{1,y}<0$.
+The series for $C/q$ in $ty$ starts $1+4ty/5$ and has
+positive coefficients, as shown in Section~\ref{s:cert}.
+Using $1/q\ge1/q_R$ and the tangent to $y^{-3/2}$ at $R$ gives
+\[
+ \Phi(y)\ge\Phi(R)+(y-R)
+       \left(\frac{4dt}{5}-\frac{3F}{2R^{5/2}q_R}\right)
+       >q_R(U_R-W_R).
+\]
+This proves $R_1>0$ and finishes Lemma~\ref{l:tail}.
+\qed
+
+\section{Comparison and equality}\label{s:equal}
+
+\begin{corollary}[Penalty for the number of sites]\label{c:count}
+For $X\subset\Sph^3$ with $n$ distinct sites and $0\in\inte P$,
+write $\lambda_N$ and $\mu_N$ for $\lambda$ at $t_N$ in the
+polar and inscribed comparisons, respectively.
+These coefficients are positive. For any $n$ we have
+\begin{equation}\label{e:countbound}
+ \begin{aligned}
+ V(Q)&\ge L_N+\lambda_N(N-n) &&(N=8,\ldots,1000),\\
+ V(P)&\le I_N-\mu_N(N-n) &&(N=37,\ldots,120).
+ \end{aligned}
+\end{equation}
+In particular $V(Q)\ge16+2(\pi-2)(8-n)$.
+\end{corollary}
+
+\begin{proof}
+Combine \eqref{e:master} with Lemmas~\ref{l:local} and
+\ref{l:tail}. The constant term follows from \eqref{e:system}
+and $\nu(t_N)=N$. For the last assertion use \eqref{e:cube}.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{t:facet}, \ref{t:vertex}
+and \ref{t:range}]
+The scalar certificate of Section~\ref{s:cert} gives
+\begin{equation}\label{e:convex}
+ \begin{aligned}
+   \lambda_N&>L_N-L_{N+1}>\lambda_{N+1} &&(8\le N<1000),\\
+   \mu_N&>I_{N+1}-I_N>\mu_{N+1} &&(37\le N<120).
+ \end{aligned}
+\end{equation}
+Since $\lambda_N$ and $\mu_N$ are positive, this proves
+the assertions about monotonicity, convexity and concavity.
+Also $2.79938<I_{37}<2.79939$, so $I_N>\pi^2/4$ throughout the
+inscribed range. The volume and surface inequalities now follow
+from Corollary~\ref{c:count} and Section~\ref{s:regular}.
+At the claimed extremisers equality follows from \eqref{e:shares} and
+\eqref{e:values}.
+
+Conversely, equality at a prescribed site budget forces the
+full number of distinct sites and zero on the right of
+\eqref{e:master}. Each true edge of $P$ has a normal cell
+of positive area. Off the cut, $R_1$ is strictly positive
+if $s\ne1$. Hence every edge has length $2\sqrt t$. A closest pair
+of sites forms an edge. Indeed if the pair is $u,v$ with
+$u\cdot v=\delta$, every other site has product with $u+v$ at most
+$2\delta<1+\delta$. Thus all pair distances are at least $2\sqrt t$.
+This use of two-site cells is related to \cite[Lemma~4.5]{ling4}.
+At $120$ sites one could now use the uniqueness theorem of
+Boyvalenkov and Danev \cite[Theorem~1(b)]{bd}. We give a
+common geometric argument for all parameters.
+
+For the polar bounds, $R_1>0$ above $b$ forces $y\le b$ on
+each edge cell by continuity of $y$ and density of the relative
+interior. Every facet normal belongs to such a cell. For the
+inscribed bound use $E_3R_3=0$ instead. Each facet has at
+least one tetrahedron of positive volume in its subdivision,
+and \eqref{e:terminal} and Lemma~\ref{l:tail} force $y=b$ at
+its normal. This distinction is needed since the polar
+continuation has no strict terminal bound above $b$.
+
+Let $x$ be the unit normal of a facet with $j\ge4$ vertices $u_i$.
+We have
+\[
+ 2j(j-1)t\le\sum_{i<l}|u_i-u_l|^2
+   =j^2ty(x)-\left|\sum_i(u_i-qx)\right|^2\le j^2bt.
+\]
+Since $b=3/2$ this forces $j=4$ and equality in every pair
+distance. Thus the facets are regular tetrahedra. Their radial
+projections tile $\Sph^3$ face to face, so $2\pi/\theta(t)$
+is an integer by summing angles around an edge. For $8<N<120$
+this number lies strictly between four and five. For $N>120$
+we have $0<t_N<t_*$ and
+\[
+       \pi/3<\arccos(1/3)<\theta(t_N)<2\pi/5 .
+\]
+Thus the number is strictly between five and six.
+
+For $N=8$ or $120$ align one facet with a facet of the reference
+$16$-cell or $600$-cell by an orthogonal map, using its Gram matrix.
+Across a triangular ridge, the three inner products with its
+linearly independent vertices cut out a line. The unit sphere
+allows at most two fourth vertices on this line. One is already
+used, so the adjacent facet is forced and agrees with the
+reference. Connectivity of the facet adjacency graph gives the
+entire regular polytope. Polarity, equality in \eqref{e:mink}
+and the strict inclusions in the reductions give exactly the
+stated equality cases.
+\end{proof}
+
+\section{The scalar certificate}\label{s:cert}
+
+We give the details of the finite calculation for
+\eqref{e:basic}, \eqref{e:sub}, \eqref{e:polar}, \eqref{e:hull}
+and \eqref{e:convex}. The accompanying program
+\texttt{anc/certificate.py} uses only the Python standard library.
+It runs with
+\begin{center}
+      \texttt{python3 -I -B anc/certificate.py}
+\end{center}
+in Python 3.8 or later. Endpoints are integers in units of
+$10^{-140}$. Products and reciprocals are rounded outwards by
+integer division, and square roots by integer square roots. All
+reciprocal intervals exclude zero. Printed bounds are shortened
+outwards. The $993$ polar cases and $84$ inscribed cases use
+$5247$ final subintervals for the derivative inequalities,
+$4420$ and $827$ respectively.
+
+\subsection{Enclosing the parameters}
+The parameters $t_8$ and $t_{120}$ are algebraic.
+For each other integer $N$ from $9$ to $1000$ we use the
+following positive series for $J$. Let $\xi_1,\ldots,\xi_4$
+be uniform barycentric coordinates on the solid tetrahedron.
+For $z=\sum_i\xi_i u_i$ the radial Jacobian from $T_t$ to
+$\Delta_t$ is $q_b/|z|^4$, and
+\[
+    |z|^2=1-tZ,\qquad Z=2\left(1-\sum_i\xi_i^2\right)\in[0,b].
+\]
+Expansion and \eqref{e:shares} give
+\begin{equation}\label{e:volseries}
+             J=4\vi\sum_{j\ge0}(j+1)t^j\EE Z^j .
+\end{equation}
+All coefficients through degree $240$ are obtained by rational
+arithmetic before conversion to intervals. In fact, with
+$\eta_i=\EE[(\sum_r\xi_r^2)^i]$, the simplex monomial integral gives
+\[
+ \eta_i=\frac{6i!}{(2i+3)!}[x^i]
+     \left(\sum_{h=0}^i\frac{(2h)!}{h!}x^h\right)^4,\qquad
+ \EE Z^j=2^j\sum_{i=0}^j(-1)^i\binom ji \eta_i .
+\]
+Here $[x^i]$ extracts a coefficient. These alternating sums use
+a common denominator $(2j+3)!$. For $bt\le\rho\le3/4$ the
+tail of the sum in \eqref{e:volseries} starting at $j$ is at most
+\[
+  \sum_{i\ge j}(i+1)\rho^i
+   =\rho^j\left(\frac{j}{1-\rho}+\frac1{(1-\rho)^2}\right)
+   \le (4j+16)\rho^j.
+\]
+We use $(\rho,j)=(0.15,49)$ for $t\le0.1$ and $(0.75,241)$
+otherwise. Both bounds are below $10^{-26}$.
+
+We evaluate $\pi=6\arcsin(1/2)$, $\ell=2\arcsin\sqrt t$ and
+$\Omega=\pi/2-3\arcsin(c/(1+2c))$ using
+\[
+ \arcsin x=x\sum_{i=0}^{j-1}\frac{\binom{2i}i x^{2i}}{(2i+1)4^i}
+                  +\epsilon,\qquad
+ 0\le\epsilon\le\frac{\rho^j}{1-\rho}
+ \quad (x\ge0,\ x^2\le\rho<1).
+\]
+Use $(\rho,j)=(0.12,37)$ for $x^2\le0.12$ and $(0.51,121)$
+otherwise. All arguments satisfy $x^2\le0.51$ and both errors
+are below $10^{-30}$.
+
+For $9\le N<120$ bisect between the upper endpoint for $t_*$
+and $1/2$. For $120<N\le1000$ bisect between $10^{-3}$ and the
+lower endpoint for $t_*$. After $61$ bisections the interval
+has width less than $10^{-18}$. At its final endpoints the
+program proves strict opposite signs of $2\pi\Omega-NJ$,
+positive on the left. Monotonicity of $\nu$ proves the enclosure.
+All later calculations use the full interval.
+
+\subsection{Constants and slopes}
+The program uses \eqref{e:solve} with
+\[
+ \frac{\vi'}{\vi}=\frac{b}{t}-\frac{b}{2(1-bt)},\qquad
+ \frac{\vo'}{\vo}=\frac{b}{t}+\frac1{1-t}+\frac{a}{1-at}
+                           +\frac{b}{2(1-bt)} .
+\]
+It proves $F>0$ and compares consecutive values and slopes by
+\eqref{e:convex}. The exact contacts follow from Lemma~\ref{l:sector}.
+As additional constraints, both residual intervals of
+\eqref{e:system} must contain zero and lie in $[-10^{-11},10^{-11}]$.
+The same applies to the balance
+$4k L_N-4m I_N+2\pi^2 d+\pi\beta FN=0$ at the regular
+configurations. The following strict enclosures are rounded
+outwards. The program compares all four rows with the table
+in \texttt{main.tex}.
+\[
+\begin{array}{llcc}
+  &N &d&F\\ \hline
+ \text{polar}&8&(-6.94364,-6.94363)&(6.16676,6.16677)\\
+ \text{polar}&24&(-2.16586,-2.16585)&(0.81914,0.81915)\\
+ \text{polar}&120&(-1.27509,-1.27508)&(0.15656,0.15657)\\
+ \text{hull}&120&(0.64934,0.64935)&(0.17752,0.17753)
+\end{array}
+\]
+
+\subsection{Removing singularities}
+Put $D=C/q$. It satisfies
+\[
+ 2y(1-ty)D'+(3-4ty)D=3,\qquad
+ D(y)=\sum_{j\ge0}c_j(ty)^j,\qquad
+ c_0=1,\quad c_{j+1}=\frac{2(j+2)}{2j+5}c_j .
+\]
+This follows from \eqref{e:radial} for the $d$ term. In
+particular $0<c_j\le1$. For the average of $D$ and its divided
+difference in \eqref{e:fields} use
+\[
+ K=\sum_{j\ge0}\frac{c_jt^j}{j+1}\sum_{i=0}^j y^i,\qquad
+ L=\sum_{j\ge1}\frac{c_jt^j}{j+1}\sum_{i=0}^{j-1}(j-i)y^i .
+\]
+Indeed $L=(K-D(1))/(y-1)$. For the singular input in $\Phi$,
+a primitive of $y^{-3/2}/q$ is $-2q/\sqrt y$. Write $r=\sqrt y$
+and $q_1=q(1)$. Its average is $2/[r(q+r q_1)]$. Using
+\[
+           \frac{q_1-rq}{y-1}=-\frac{1-t(1+y)}{q_1+rq}
+\]
+in the next divided difference gives formulas regular at
+$r=0$ and $r=1$, namely
+\begin{equation}\label{e:uw}
+\begin{aligned}
+ u(r)=rU(r^2)&=\frac1q\left[
+ r\left(\frac{k}{q^2(1-t)}+dK\right)+\frac{2F}{q+r q_1}\right],\\
+ w(r)=rW(r^2)&=\frac1q\left[
+ r\left(\frac{kt}{q^2(1-t)^2}+dL\right)
+ -\frac{F}{q_1(q+r q_1)}
+   \left(q_1+\frac{1-t(1+y)}{q_1+rq}\right)\right].
+\end{aligned}
+\end{equation}
+The $k$ terms are the corresponding averages and differences for
+$(1-ty)^{-2}$.
+
+Truncate $K,L$ at outer index $240$. The discarded terms and
+their first two derivatives in $r$ all belong to $[0,10^{-18}]$
+for $r\ge0$, $t\max(1,r^2)\le0.76$. In fact after removing
+$t^j$ the nonnegative coefficients sum to $c_j$ and $jc_j/2$,
+respectively. The degree in $r$ is at most $2j$. Each outer
+term or derivative for $j>240$ is bounded by $4j^3(0.76)^j$,
+with ratio of successive bounds below $0.78$. For direct
+evaluation of $D$ at an endpoint the tail is bounded by
+$0.76^{241}/0.24<10^{-16}$.
+
+\subsection{Direct evaluation at the regular configurations}
+For the polar cases $N=8,120$ and the inscribed case $N=120$
+the program also evaluates both equations of \eqref{e:contact}
+from the integrals \eqref{e:fields}, using the returned intervals
+for $d,F$. With $z=a+(b-a)u^2$ the left sides are
+\[
+          \int_0^1 U(z)\dd u,\qquad
+          \int_0^1[W(z)+zU'(z)]\dd u.
+\]
+Indeed $a(1-u^2)+bu^2=z$. Expand at $y=1+h$. For $D$ use
+the series at zero through degree $240$ to obtain $D(1)$,
+with tail at most $2^{-240}<10^{-70}$. The differential equation
+in the preceding subsection gives the coefficients $D_j$ at $1$
+by $D_{-1}=0$ and
+\[
+ 2(1-t)(j+1)D_{j+1}
+ =3\mathbf 1_{\{j=0\}}+2t(j+1)D_{j-1}
+       -[(2-4t)j+3-4t]D_j .
+\]
+Use the binomial series for $1/q$, $q^{-4}$ and $y^{-3/2}$.
+If $f_j$ are the coefficients of $\Phi$, those of $P_1,H_1$
+are $f_j/(j+1)$ and $f_{j+1}/(j+2)$. Multiplication by $1/q$
+gives $U,W$. Integrate their degree $100$ truncations, differentiating
+the first polynomial for $U'$. The moments
+$m_j=\int_0^1(z-1)^j\dd u$ satisfy $m_0=1$ and
+\[
+       (2j+1)m_j=(b-1)^j+2j(a-1)m_{j-1}
+       \qquad(j\ge1),
+\]
+by integrating the derivative of $u(z-1)^j$.
+
+The absolute coefficients of $D$ are at most
+$t^j/(1-t)^{j+1}\le2$, by $c_i\le1$ in its expansion at zero.
+Those of $1/q$, $q^{-4}$ and $y^{-3/2}$ are at most $2$,
+$4(j+1)$ and $2j+1$, respectively. Since $|d|,F<7$ in these
+cases, $|f_j|\le32(j+1)^2$ by convolution. Thus the absolute
+coefficients of $U,W$ are at most $64(j+2)^2$. As $0\le z-1\le1/2$
+and $z\le3/2$, the error in either integral is at most
+\[
+         \sum_{j>100}64(j+2)^2(1+3j)2^{-j}<10^{-20},
+\]
+using a geometric majorant of ratio $0.53$. With these errors
+included, the two residual intervals contain zero and lie in
+$[-10^{-11},10^{-11}]$.
+
+\subsection{Derivative and endpoint inequalities}
+On $[0,\sqrt R]$ the program propagates values and two ordinary
+derivatives in $r$ through \eqref{e:uw} by the product, reciprocal
+and square root rules. Bisection continues until each part gives
+both inequalities
+\begin{equation}\label{e:scaled}
+          r^2 u''-3r u'+3u>0,\qquad rw'-w>0.
+\end{equation}
+The two halves share the midpoint. All branches terminate
+within $24$ bisections. For $r>0$ the expressions are
+$4r^5U''(r^2)$ and $2r^3W'(r^2)$, respectively. At zero they
+extend with values $6F$ and $2F$. This includes arbitrarily
+close sites without a separation hypothesis.
+
+Endpoint evaluations use $U'= (ru'-u)/(2r^3)$ and
+\eqref{e:rec}. For the polar bounds in particular,
+\[
+ A'(b)=\frac{U(b)}{2(b-a)},\qquad B(b)=-bA'(b),\qquad
+ B'(b)=\frac{W(b)+2aA'(b)-B(b)}{2(b-a)}.
+\]
+For \eqref{e:sub} in that case both arguments of the minimum
+are used in turn. In the inscribed case $U'(a)<0$ and the
+second argument applies.
+
+For the inscribed continuation we still need $B(3)$. Split
+$[0,1]$ in \eqref{e:fields} into eight equal intervals. On $[l,h]$ both
+$W(z)$ and $U'(z)$ increase, so bound each by its two endpoint
+values. The weight $1-u^2$ is nonnegative with mean
+$1-(h^2+hl+l^2)/3$. The resulting enclosure depends on $N$.
+For instance at $N=120$ we get
+\[
+                  -0.04608<B(3)<-0.02924 .
+\]
+Using the enclosure for each parameter gives the strict bounds
+in \eqref{e:basic}, \eqref{e:sub}, \eqref{e:polar}
+and \eqref{e:hull}.
+
+\section{Gaussian maxima and scope}\label{s:gauss}
+
+Mulgund \cite[Problem~7.2 and footnote~4]{mulgund} asks for the
+least distribution function of the maximum of $n$ standard
+normal variables under a rank constraint. We obtain two cases
+near the origin.
+
+\begin{corollary}\label{c:gauss}
+Let $Z$ be standard Gaussian in $\RR^4$ and $N=8$ or $120$.
+For all sufficiently small $\tau>0$ the minimum over unit
+vectors $u_1,\ldots,u_N$ of
+\[
+             \PP\{\max_{1\le j\le N} Z\cdot u_j\le\tau\}
+\]
+is attained precisely at the vertices of the regular inscribed
+$16$-cell or $600$-cell, respectively, up to orthogonal maps and
+relabelling.
+\end{corollary}
+
+\begin{proof}
+First suppose the distinct sites $X$ positively span. The event
+is $Z\in\tau Q$, of probability
+\[
+  \frac{\tau^4}{4(2\pi)^2}\int_{\Sph^3} f_\tau(y)\dd x,\qquad
+  f_\tau(y)=4\int_0^{1/q(y)}v^3\exp(-\tau^2v^2/2)\dd v.
+\]
+In particular $f_0=q^{-4}$. In \eqref{e:G0} for the polar
+comparison replace $q^{-3}$ by
+\[
+            3\int_0^1 u^2 f_\tau(yu^2)/q(yu^2)\dd u .
+\]
+Equation \eqref{e:radial} now has right side $f_\tau+d$.
+The term $4V(Q)$ in \eqref{e:master} becomes $\int f_\tau$.
+Solve \eqref{e:contact} again. Its coefficient matrix in $d,F$
+is unchanged and invertible by Lemma~\ref{l:sector}.
+
+On $[0,b]$ the replacement is smooth jointly in $y,\tau$ and
+equals $q^{-3}$ at zero threshold. The regular part of $\Phi$,
+after separating $Fy^{-3/2}/q$, retains this property.
+Integration and removable divided differences in \eqref{e:fields}
+preserve smooth dependence. For instance the divided difference
+of the first average of a smooth input $g$ is
+$\int_0^1(1-u)g'(1+(y-1)u)\dd u$. Thus after scaling by $r$
+the two expressions in \eqref{e:scaled} are jointly continuous
+even at $r=0$, by the explicit $F$ terms of \eqref{e:uw}.
+At $\tau=0$ they have positive minima on the compact interval.
+All the other inequalities in \eqref{e:basic}, \eqref{e:sub} and
+\eqref{e:polar} are strict, with $q_b^{-4}$ replaced by $f_\tau(b)$.
+Hence they persist on a common interval of positive thresholds.
+Above $b$ the argument following \eqref{e:power} needs only the increase
+of $(f_\tau+d)/q$ once positive, which follows from the increasing
+upper limit in $f_\tau$.
+
+At the regular configuration the right side of \eqref{e:master}
+still vanishes. Indeed every face has $s=1,e=0$, and $y\le b$
+on each normal cell. The latter follows by normalising nonnegative
+combinations of incident unit facet normals, each with support
+$q_b$ on the face. Thus subtraction gives the probability
+comparison, with strict loss for repetitions by $F>0$.
+The equality proof in Section~\ref{s:equal} is unchanged.
+
+Finally if the sites are in a closed hemisphere, take a unit $v$
+with $v\cdot u_j\le0$ for all $j$. The event contains
+\[
+       \{s v+z:s\ge0,\ z\perp v,\ |z|\le\tau\}.
+\]
+For $0<\tau\le1$ its probability is at least a uniform positive
+constant times $\tau^3$, by independence in orthogonal coordinates.
+The reference probability is $O(\tau^4)$. This covers all
+remaining configurations.
+\end{proof}
+
+For four antipodal pairs the comparison at eight sites follows
+for every positive threshold from \v{S}id\'ak's rectangle
+inequality \cite{sidak}. Corollary~\ref{c:gauss} gives no explicit
+threshold and leaves open the comparison at general radii for
+unrestricted sites. In particular it supplies no assertion of
+maximal union area for equal spherical caps at every radius.
+
+\subsection{Limits of the argument}
+The inscribed comparison uses the cutoff $R=3$ throughout
+$37\le N\le120$. At eight vertices the domain ends at $1/t=2$,
+so this continuation does not give Medgyes's result \cite{med8}.
+In dimensions above four we do not know whether the method
+adapts to the simplex or the cube. For the classical simplex
+extremum see \cite[\S49]{ft64}.
+
+There is already a sign obstruction for the regular four-simplex.
+In the polar comparison it would require $t=5/8$, $\Omega=\pi$,
+$J=2\pi^2/5$ and $\ell=\pi/2+\arcsin(1/4)$. In this case
+$H=-40\sqrt5/3$ and $H'/\Omega'=-188\sqrt{15}/27$.
+Using $3.141<\pi<3.142$ and $1.82<\ell<1.83$ in \eqref{e:solve}
+gives $d<-30$ and $F<46$. These angle bounds follow, for
+example, from the arcsine series in Section~\ref{s:cert}.
+At $q_1=\sqrt{1-t}$, integration in \eqref{e:G0} gives
+\[
+           D(1)=\frac{3(\ell/2-\sqrt t\,q_1)}{2t^{3/2}q_1}>2,
+           \qquad D=C/q .
+\]
+Now $H_1(1)=\Phi'(1)/2$ and $H_1'(1)=\Phi''(1)/6$. By the
+differential equation for $D$,
+\[
+ 6q_1W'(1)=\Phi''(1)+\tfrac52\Phi'(1)
+   =\frac{1600}{9}+d\left(10+\frac53D(1)\right)
+                        +\frac{5F}{3q_1}<0.
+\]
+Thus even the uncontinued fields fail the sufficient conditions
+\eqref{e:basic} at this parameter.
+
+\begin{thebibliography}{99}
+
+\bibitem{cover}
+W.~Aquila,
+\href{https://github.com/wrenaquila7-sys/papers/blob/80fcddcb8a1c3676cc97359ee5b5dbacc0a6f127/papers/new-three-sphere-covering/main.pdf}{\emph{The
+simplex bound for coverings of the three-sphere}},
+preprint, December 2026.
+
+\bibitem{bbn}
+K.~Ball, K.~J.~B\"or\"oczky and A.~Naor, \emph{Approximate
+isoperimetry for convex polytopes}, September 2025.
+\arx{2509.13898}.
+
+\bibitem{bd}
+P.~Boyvalenkov and D.~Danev, \emph{Uniqueness of the $120$-point
+spherical $11$-design in four dimensions}, Arch. Math. (Basel)
+\textbf{77} (2001), 360--368. \doi{10.1007/PL00000504}.
+
+\bibitem{cs}
+J.~H.~Conway and N.~J.~A.~Sloane, \emph{A lower bound on the
+average error of vector quantizers}, IEEE Trans. Inform. Theory
+\textbf{31} (1985), 106--109. \doi{10.1109/TIT.1985.1056993}.
+
+\bibitem{cox}
+H.~S.~M.~Coxeter, \emph{Regular Polytopes}, 3rd ed.,
+Dover, New York, 1973.
+
+\bibitem{dalla}
+L.~Dalla, D.~G.~Larman, P.~Mani-Levitska and C.~Zong, \emph{The
+blocking numbers of convex bodies}, Discrete Comput. Geom.
+\textbf{24} (2000), 267--278. \doi{10.1007/s004540010032}.
+
+\bibitem{ft48}
+L.~\ft, \emph{The isepiphan problem for $n$-hedra},
+Amer. J. Math. \textbf{70} (1948), 174--180.
+\doi{10.2307/2371944}.
+
+\bibitem{ft55}
+L.~\ft,
+\href{https://real-j.mtak.hu/7433/1/MTA_ActaMathHung_06.pdf\#page=152}{\emph{Extremum
+properties of the regular polytopes}}, Acta Math. Acad. Sci.
+Hungar. \textbf{6} (1955), 143--146. \doi{10.1007/BF02021272}.
+
+\bibitem{ft64}
+L.~\ft, \emph{Regular Figures},
+International Series of Monographs on Pure and Applied Mathematics,
+vol.~48, Pergamon Press, Oxford, 1964.
+\href{https://real-eod.mtak.hu/17987/1/AkademiaiKiado_007404.pdf\#page=335}{\S49, p.~313}
+and \href{https://real-eod.mtak.hu/17987/1/AkademiaiKiado_007404.pdf\#page=346}{\S51, p.~324}.
+
+\bibitem{fl56}
+A.~Florian, \emph{Eine Ungleichung \"uber konvexe Polyeder},
+Monatsh. Math. \textbf{60} (1956), 130--156.
+\doi{10.1007/BF01300458}.
+
+\bibitem{fl93}
+A.~Florian, \emph{Extremum problems for convex discs and polyhedra},
+in \emph{Handbook of Convex Geometry}, vol.~A,
+P.~M.~Gruber and J.~M.~Wills (eds.), North-Holland, Amsterdam,
+1993, 177--221. \doi{10.1016/B978-0-444-89596-7.50011-0}.
+
+\bibitem{gold}
+M.~Goldberg, \emph{The isoperimetric problem for polyhedra},
+T\^ohoku Math. J. (1)
+\href{https://www.math.tohoku.ac.jp/tmj/1stSpTMJg.pdf\#page=12}{\textbf{40}
+(1935), 226--236}.
+
+\bibitem{gk}
+P.~Gritzmann and V.~Klee,
+\href{https://convexoptimization.com/TOOLS/94-31.pdf\#page=70}{\emph{On
+the complexity of some basic problems in computational convexity,
+II. Volume and mixed volumes}}, in \emph{Polytopes, Abstract,
+Convex and Computational}, Kluwer, Dordrecht, 1994, 373--466.
+\doi{10.1007/978-94-011-0924-6_17}.
+
+\bibitem{hoehner}
+S.~Hoehner, \emph{On maximum volume polytopes inscribed in the
+sphere}, 2026. \arx{2611.10777}.
+
+\bibitem{hsw1}
+S.~Hoehner, C.~Sch\"utt and E.~Werner, \emph{Approximation of the
+Euclidean ball by polytopes with a fixed number of $k$-faces},
+2026. \arx{2510.22771v3}.
+
+\bibitem{hsw2}
+S.~Hoehner, C.~Sch\"utt and E.~M.~Werner, \emph{Dual volume
+approximation of the Euclidean ball by polytopes with a fixed
+number of $k$-faces}, 2026. \arx{2608.02554}.
+
+\bibitem{lind}
+L.~Lindel\"of, \emph{Propri\'et\'es g\'en\'erales des
+poly\`edres qui, sous une \'etendue superficielle donn\'ee,
+renferment le plus grand volume}, Math. Ann. \textbf{2}
+(1869), 150--159. \doi{10.1007/BF01443919}.
+
+\bibitem{ling1}
+C.~W.~Ling, \href{https://github.com/cwling22/Conway-and-Sloane-Conjectural-Lower-Bound/blob/a29403770714962cfda5eb9c3f716a4e3b1a0b6a/Proof\%20for\%20Conway-Sloane-at\%20n\%3D3/Proof\%201\%20-\%20A\%20local\%20proof\%20of\%20the\%20Conway\%E2\%80\%93Sloane\%20bound\%20in\%20three\%20dimensions/ConwaySloaneLB_n\%3D3_1stproof.pdf}{\emph{A local proof of the Conway--Sloane
+bound in three dimensions}}, working draft, 17 December 2026.
+
+\bibitem{ling2}
+C.~W.~Ling, \href{https://github.com/cwling22/Conway-and-Sloane-Conjectural-Lower-Bound/blob/a29403770714962cfda5eb9c3f716a4e3b1a0b6a/Proof\%20for\%20Conway-Sloane-at\%20n\%3D3/Proof\%202\%20-\%20Weighted\%20Fourier\%20bounds\%20for\%20three-dimensional\%20vector\%20quantization/ConwaySloaneLB_n\%3D3_2ndproof.pdf}{\emph{Weighted Fourier bounds for
+three-dimensional vector quantization}}, working draft,
+17 December 2026.
+
+\bibitem{ling3}
+C.~W.~Ling, \href{https://github.com/cwling22/Conway-and-Sloane-Conjectural-Lower-Bound/blob/a29403770714962cfda5eb9c3f716a4e3b1a0b6a/Proof\%20for\%20Conway-Sloane-at\%20n\%3D3/Proof\%203\%20-\%20Voronoi\%20facets\%20and\%20dihedral\%20angles\%20in\%20three-dimensional\%20quantization/ConwaySloaneLB_n\%3D3_3rdproof.pdf}{\emph{Voronoi facets and dihedral
+angles in three-dimensional quantization}}, working draft,
+17 December 2026.
+
+\bibitem{ling4}
+C.~W.~Ling, \href{https://github.com/cwling22/Conway-and-Sloane-Conjectural-Lower-Bound/blob/a29403770714962cfda5eb9c3f716a4e3b1a0b6a/Proof\%20of\%20the\%20Conway\%E2\%80\%93Sloane\%20lower\%20bound\%20in\%20dimensions\%20four\%20through\%20fifteen/Conway_Sloane_Dimensions_4_to_15.pdf}{\emph{The Conway--Sloane quantization
+bound in dimensions four through fifteen}}, working draft,
+18 December 2026.
+
+\bibitem{linhart82}
+J.~Linhart,
+\href{https://oda.mfo.de/bitstream/handle/mfo/1072/full-text.pdf?sequence=1\#page=12}{\emph{Volumen
+und Umkugelradius simplizialer Polytope}}, in \emph{Konvexe
+K\"orper}, Oberwolfach Tagungsbericht 30/1982, p.~12.
+
+\bibitem{linhart85}
+J.~Linhart, \emph{Volume and circumradius of simplicial polytopes},
+Ann. New York Acad. Sci. \textbf{440} (1985), 97--105.
+\doi{10.1111/j.1749-6632.1985.tb14543.x}.
+
+\bibitem{med8}
+C.~Medgyes, \emph{Inscribed $4$-polytopes of maximal volume
+with seven and eight vertices}, 2026. \arx{2610.26886}.
+
+\bibitem{med9}
+C.~Medgyes, \emph{The inscribed $4$-polytope of maximal volume
+with nine vertices}, 2026. \arx{2611.10078}.
+
+\bibitem{med10}
+C.~Medgyes, \emph{The inscribed $4$-polytope of maximal volume
+with ten vertices}, 2026. \arx{2611.14674}.
+
+\bibitem{mergen}
+G.~Mergen,
+\href{https://www.gokhanmergen.com/agentic-information-theory/papers/gersho-quantization-simplex-bounds.html}{\emph{Proof
+of the three-dimensional Conway--Sloane simplex bound and
+dimension-uniform ridge bounds for vector quantization}},
+preprint, 15 December 2026.
+
+\bibitem{mulgund}
+A.~Mulgund, \emph{Stochastic domination of Gaussian maxima by
+the regular simplex}, 2026. \arx{2609.28452v2}.
+
+\bibitem{musin}
+O.~R.~Musin, \emph{Five essays on the geometry of L\'aszl\'o
+\ft}, 2017. \arx{1604.02776v6}.
+
+\bibitem{ns}
+M.~Novaga and L.~Song, \emph{The isoperimetric problem for
+four-dimensional parallelohedra}, November 2026. \arx{2610.01653v3}.
+
+\bibitem{petty}
+C.~M.~Petty, \emph{Surface area of a convex body under affine
+transformations}, Proc. Amer. Math. Soc. \textbf{12} (1961),
+824--828. \doi{10.1090/S0002-9939-1961-0130618-0}.
+
+\bibitem{rs}
+I.~Rivin and J.-M.~Schlenker, \emph{On the Schl\"afli differential
+formula}, 2000. \arx{math/0001176}.
+
+\bibitem{schneider}
+R.~Schneider, \emph{Convex Bodies, the Brunn--Minkowski Theory},
+2nd expanded ed., Encyclopedia of Mathematics and its Applications,
+vol.~151, Cambridge University Press, Cambridge, 2014.
+\doi{10.1017/CBO9781139003858}.
+
+\bibitem{sidak}
+Z.~\v{S}id\'ak, \emph{Rectangular confidence regions for the means
+of multivariate normal distributions}, J. Amer. Statist. Assoc.
+\textbf{62} (1967), 626--633. \doi{10.1080/01621459.1967.10482935}.
+
+\bibitem{ye}
+Z.-N.~Ye, \emph{The maximum volume of an eleven-vertex polytope
+inscribed in the unit sphere}, preprint, 20 December 2026.
+\doi{10.5281/zenodo.25433580}.
+
+\end{thebibliography}
+\end{document}

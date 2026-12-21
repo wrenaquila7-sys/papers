@@ -4,6 +4,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
+| Isoperimetry for four-polytopes and the volume of the 600-cell | deposit pending | 2026-12-21 | [papers/new-four-polytope-isoperimetry](papers/new-four-polytope-isoperimetry) |
 | Lattice points, diameter and the two radius conjectures of Wills | deposit pending | 2026-12-21 | [papers/new-wills-radius-conjectures](papers/new-wills-radius-conjectures) |
 | Unit gaps, lattice points and totally separable balls in dimension 24 | deposit pending | 2026-12-21 | [papers/new-wills-dimension-24](papers/new-wills-dimension-24) |
 | Erasure bounds for Renyi information combining with quantum side information | deposit pending | 2026-12-21 | [papers/new-renyi-erasure](papers/new-renyi-erasure) |
