@@ -14,7 +14,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 | The simplex bound for coverings of hyperbolic space | deposit pending | 2026-12-20 | [papers/new-hyperbolic-covering](papers/new-hyperbolic-covering) |
 | Schatten norms of bosonic Gaussian channels with an arbitrary completely positive partner | deposit pending | 2026-12-20 | [papers/new-gaussian-channel-norms](papers/new-gaussian-channel-norms) |
 | Identity amplification of completely positive maps in Schatten norms | deposit pending | 2026-12-20 | [papers/new-identity-amplification](papers/new-identity-amplification) |
-| Coverings by equal spherical caps and the simplex bound | deposit pending | 2026-12-20 | [papers/new-sphere-cap-covering](papers/new-sphere-cap-covering) |
+| Coverings by equal spherical caps and the simplex bound | deposit pending | 2026-12-21 | [papers/new-sphere-cap-covering](papers/new-sphere-cap-covering) |
 | A deterministic second-order bound for spherical discrepancy | deposit pending | 2026-12-20 | [papers/new-spherical-discrepancy](papers/new-spherical-discrepancy) |
 | Hadwiger's conjecture on the Wills functional | deposit pending | 2026-12-21 | [papers/new-hadwiger-wills](papers/new-hadwiger-wills) |
 | An improved lower bound for the density of ball coverings in three dimensions | deposit pending | 2026-12-20 | [papers/new-ball-covering-density](papers/new-ball-covering-density) |
