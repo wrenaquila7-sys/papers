@@ -347,6 +347,64 @@ $r\ge3$, with the cases $d\le4$ already covered by hand.
 The dimension-24 estimates and the numerical comparison of fixed
 cone radii also use the appendix.
 
+\subsection{Formalization}
+The following statements have been formally verified in Lean~4 with
+Mathlib. In the formalization a body is a nonempty compact convex
+subset of $\R^d$, possibly lower-dimensional, $\W$ is defined by the
+integral~\eqref{eq:gaussian} and $V_j$ by the coefficients of Steiner's
+formula in the normalization of Section~2.1. It is proved that
+$\W=\sum_jV_j$ and that $V_j$ of a coordinate box is the elementary
+symmetric function of its side lengths. Theorem~\ref{thm:h} is verified in every
+dimension, with its equality case for every choice of coordinates as
+stated there and the attainment of distance one at equality, and for
+$d\ge24$ with full-dimensional counterexamples at distance greater than
+one. Also verified are the expansion before~\eqref{eq:cutoff} of the
+difference $\Delta$ in~\eqref{eq:h} for the cone of height one and base
+radius $s$, in the form $|\Delta-c_ms^2|\le C_ms^3$ for $0\le s\le1$,
+with $c_m>0$ exactly for $m\le22$, Corollary~\ref{cor:w},
+Theorem~\ref{thm:p} with
+inequality~\eqref{eq:compare} and Henk's weights $\rho_j=\binom dj$ for
+$j\le d-r-1$, and Corollary~\ref{cor:e}, where moreover equality forces
+an integral box for every enclosing coordinate box.
+Theorem~\ref{thm:cuts} and Corollary~\ref{cor:density} are verified
+with their box statements for boxes whose edges are parallel to the
+coordinate axes and with the density statement for balls of diameter
+one, the upper density being taken over closed balls centred at the
+origin. Further verified are the value and the bounds for $C_d^*$ in
+Section~1.2, the sausage inequality of Section~2.5 with its equality
+case, and in dimension 24 the allowance $7/100007$, the failure of the
+allowance $6.77\cdot10^{-5}$, the bounds with factor $1.00007$ in
+Section~\ref{sec:near} and the first failures and the enclosure in
+Appendix~\ref{sec:radii}. The results through dimension
+four, inequality~\eqref{eq:compare}, the cases $r\le2$ of
+Theorem~\ref{thm:p}, Corollary~\ref{cor:e}, the expansion
+before~\eqref{eq:cutoff} and the failure for $d\ge24$ are proved
+without the integer certificate. For the other positive results Lean's
+kernel recomputes the rows of all 640 columns of Appendix~\ref{sec:cert} from
+the parameters produced by the accompanying script, checks the
+parameters $L,A$ of~\eqref{eq:data} against $\lambda_k$ and $\alpha_k$
+by its own interval arithmetic and deduces~\eqref{eq:boundary},
+\eqref{eq:step}, $M_{22}(s)>0$ and $M_{23}(s)\ge-7/100007$ for all
+$s>0$. The cone values of Appendix~\ref{sec:radii} are verified by
+rational interval enclosures instead.
+
+The formal proofs of the positive results take a different route from
+Sections~\ref{sec:identity}--\ref{sec:projection}. They use polytopes,
+metric projections and Gaussian integrals at all scales in place of
+smooth normal coordinates, so Lemmas~\ref{lem:identity}, \ref{lem:var},
+\ref{lem:end} and~\ref{lem:sweep} and Propositions~\ref{prop:criterion}
+and~\ref{prop:graded} are not verified as stated. Lemma~\ref{lem:slab}
+and formula~\eqref{eq:cone} are. Not formalized are the consequences
+for radii, mean width and diameter after Corollary~\ref{cor:w}, the
+remark on bounded convex sets, the deficit sum after
+Proposition~\ref{prop:criterion}, the decimal values in and
+after~\eqref{eq:cutoff}, the summand bounds for $s=1/10$ in
+Section~\ref{sec:cone}, the numerical minima printed in
+Appendix~\ref{sec:cert}, the paragraph on Liu's three-dimensional
+bound and Oler's inequality in Section~2.5 and the historical remarks.
+The source files
+are at \mbox{\url{https://github.com/wrenaquila7-sys/hadwiger-wills-lean}}.
+
 \section{A unit slab and two splitting arguments}\label{sec:split}
 \subsection{The functional}
 Write $B^d$ for the Euclidean unit ball, with $\kappa_0=1$. We use
