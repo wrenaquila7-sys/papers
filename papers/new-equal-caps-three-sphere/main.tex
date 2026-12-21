@@ -1,0 +1,2143 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.05in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Equal caps on the three-sphere and rank-constrained Gaussian maxima},
+ pdfauthor={Wren Aquila},pdfsubject={Discrete geometry and probability},
+ pdfkeywords={Spherical caps, Gaussian maxima, cross-polytope, 600-cell}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pr}[2]{\langle #1,#2\rangle}
+\newcommand{\ft}{Fejes T\'oth}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\un}{\mathcal U}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Equal caps on the three-sphere]
+ {Equal caps on the three-sphere\\ and rank-constrained Gaussian maxima}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 52C17. Secondary 52A40, 60E15, 94A12}
+\keywords{Spherical cap, Gaussian maximum, spherical code, cross-polytope,
+600-cell, Voronoi diagram}
+\begin{document}
+\begin{abstract}
+Among eight equal caps on the unit three-sphere the union has greatest
+area when the centres are the vertices of the regular cross-polytope.
+Among $120$ equal caps the regular $600$-cell gives the maximum.
+Both comparisons hold at every radius. From packing through covering
+the maximiser is unique up to isometry. We deduce the minimum
+distribution function of the maximum of eight or $120$ standard
+Gaussian coordinates with covariance of rank at most four, answering
+two cases of Mulgund's Problem~7.2. Near packing we bound the cost
+of triple intersections by the excess in a pair inequality.
+At larger radii a signed divergence formula transfers the comparison
+to edges, triangles and tetrahedra. A reciprocal-area term is controlled
+by a signed-distance inequality for Euclidean tetrahedra. The proof
+includes a finite interval certificate.
+\end{abstract}
+\maketitle
+
+\section{The cap and Gaussian problems}\label{s:intro}
+
+For $u\in\Sph^3\subset\RR^4$ and $0\le r\le\pi$ put
+\[
+ C(u,r)=\{x\in\Sph^3:\pr{x}{u}\ge\cos r\},\qquad
+ V_r(X)=\vol_3\bigcup_{i=1}^N C(u_i,r)
+\]
+for a list $X=(u_1,\ldots,u_N)$. We allow repetitions. Write $X_8$
+for the eight signed coordinate vectors and $X_{120}$ for the
+vertices of the regular $600$-cell. The former are the vertices of
+the $16$-cell. Let $r_P$ be half the smallest angular distance between
+distinct vertices of $X_N$ and $r_C$ its covering radius.
+
+\begin{theorem}\label{th:main}
+For $N=8,120$, every list $X$ of $N$ points of $\Sph^3$ satisfies
+\[
+                         V_r(X)\le V_r(X_N)
+                         \qquad (0\le r\le\pi).
+\]
+For $r_P\le r\le r_C$, equality holds precisely for the orthogonal
+images and permutations of $X_N$. Below $r_P$ equality means disjoint
+cap interiors. Above $r_C$ equality means that the caps cover.
+\end{theorem}
+
+Here are the parameters used throughout the paper. We write $a_0$
+for the largest inner product between distinct reference vertices.
+\[
+\begin{array}{c c c c c}
+\toprule
+ N & a_0 & r_P & t=\sin^2 r_P & \sin^2 r_C\\
+\midrule
+ 8 &0 & \pi/4 & 1/2 & 3/4\\
+ 120 &(1+\sqrt5)/4&\pi/10 &(3-\sqrt5)/8 & 3(3-\sqrt5)/16\\
+\bottomrule
+\end{array}
+\]
+Indeed the reference facets are regular tetrahedra. The foot of the
+perpendicular from zero is the mean of the four vertices, of squared
+norm $(1+3a_0)/4=1-3t/2$. Thus the largest ball centred at zero
+in the reference hull has radius $\cos r_C=\sqrt{1-3t/2}$.
+The hull support function is the cosine of the distance to the
+nearest site. For the regular polytope data see \cite{cox}.
+
+\subsection{The rank constraint}
+Let $\mathcal E_n$ consist of the positive semidefinite real symmetric
+$n$ by $n$ matrices with diagonal one. Put
+$F_G(z)=\PP\{\max_i Z_i\le z\}$ for $Z\sim\mathcal N(0,G)$.
+Mulgund's Problem~7.2 \cite[p.~24]{mulgund} asks, for fixed integers
+$d\ge3$, $n\ge d+2$ and a fixed $z>0$, to determine
+\[
+        \min\{F_G(z):G\in\mathcal E_n,\ \rank G\le d\}
+\]
+and to characterise all minimising matrices. Footnote~4 there
+mentions partial results. The unrestricted comparison in
+\cite[Theorem~1.1]{mulgund} has a regular simplex of rank $n-1$.
+
+\begin{corollary}\label{c:gauss}
+For $d=4$ and $n=N\in\{8,120\}$ the minimum is
+\[
+ (2\pi)^{-2}\int_{z P_N^\circ}e^{-|x|^2/2}\dd x,\qquad
+ P_N=\conv X_N,\quad P_N^\circ=\{x:\pr{x}{v}\le1\ (v\in P_N)\}.
+\]
+The minimisers are the Gram matrix of $X_N$ and its simultaneous
+row and column permutations. For $N=8$ the value is
+$(2\Phi_{\rm nor}(z)-1)^4$, where $\Phi_{\rm nor}$ is the standard
+normal distribution function.
+\end{corollary}
+
+\begin{proof}
+Represent $Z_i=\pr{g}{u_i}$ with $g$ standard Gaussian in $\RR^4$,
+using a Gram factor of $G$ and padding with zero columns if needed.
+Conditional on $|g|=\rho$, the required probability is one for
+$\rho\le z$ and $1-V_{\arccos(z/\rho)}(X)/(2\pi^2)$ otherwise.
+Every open subinterval of $(r_P,r_C)$ has positive probability
+under this substitution. Theorem~\ref{th:main} gives the comparison
+and strictness. The event for the reference is $g\in zP_N^\circ$,
+a coordinate box in the eight-point case.
+\end{proof}
+
+For nonpositive thresholds the reference distribution function
+vanishes. Thus the same lists uniquely maximise
+$\EE\exp(\lambda\max_i Z_i)$ for each $\lambda>0$, answering
+\cite[Open Problem~8.2]{weak} at these pairs. In particular they
+maximise the probability of correct decoding for $N$ equiprobable
+signals of length $\lambda$ in standard Gaussian noise in four
+dimensions. Indeed, integrating the largest of the $N$ translated
+densities gives $N^{-1}e^{-\lambda^2/2}\EE\exp(\lambda\max_i Z_i)$.
+This deduction uses the whole distribution comparison. The
+fixed-radius conclusion is stronger than its radial average.
+
+\subsection{Earlier comparisons}
+L.~\ft's spherical moment theorem \cite{ft48,ft49,ft50} gives
+the cap comparison on $\Sph^2$ at the vertices of the tetrahedron,
+octahedron and icosahedron. In particular \cite[pp.~347--349,
+(3)]{ft49} treats the indicator of a distance interval.
+The regular simplex case has a long history in coding and
+probability. See Farber \cite[\S1.9]{farber}, Tanner
+\cite[Conjecture~2]{tanner}, Harangi and Vir\'ag
+\cite[Conjecture~2.13]{hv} and \cite[Conjecture~2.2]{bkt}.
+On $\Sph^{D-1}$, Jin, Li, Tan and Wang \cite[Theorem~1.1]{jltw},
+following the earlier version by Jin, Li and Tan \cite{jlt}, prove
+the all-radius comparison for the regular simplex for
+$3\le N\le D+1$. With $D=4$ this includes the $5$-cell.
+Theorem~\ref{th:main} supplies the other two simplicial regular
+four-polytopes. It gives no comparison for the $24$-cell.
+
+Both endpoints have a separate history. For the right-angle packing
+see Rankin \cite{rankin} and the account of the earlier results
+of Acz\'el and Szele in \cite{bbgk}. For the $600$-cell see
+B\"or\"oczky's packing bound \cite{bor}, Andreev's polynomial
+\cite{andreev} and the uniqueness of the $120$-point spherical
+$11$-design proved by Boyvalenkov and Danev \cite{bd}.
+Bannai and Sloane \cite{bs} developed the related method of
+recovering codes from equality in harmonic bounds in other
+dimensions. We give the packing equality arguments below.
+Stability under a packing hypothesis is treated in \cite{bbgk}.
+The covering endpoint, including uniqueness, follows for both
+counts from \cite[Theorem~1 and Corollary~3]{cover}. For eight
+see also \cite[Theorem~6]{dalla} and \cite{ivanov}, and the recent
+bounds in \cite{vertex,liu}. We include
+a direct endpoint argument in Section~\ref{s:limits}.
+
+For four antipodal pairs the Gaussian comparison follows already
+from the rectangle inequality of \v{S}id\'ak and Khatri
+\cite{sidak,khatri}. See Balitskiy, Karasev and Tsigler
+\cite[Theorem~3.2]{bkt} for the decoding application and
+\cite[Lemma~3]{stability} for a quantitative estimate in that class.
+Landau and Slepian \cite[p.~1249]{ls} credit Weber \cite{weber}
+with a local result for biorthogonal signals. The high signal-to-noise
+leading coefficient for $2d$ signals is treated in \cite[Theorem~4]{zlat}.
+Here the eight sites need not be paired.
+
+If a labelling makes every distance at most its reference value,
+a spherical Kneser--Poulsen comparison suffices. See Csik\'os
+\cite{csikos} for motions and the recent preprints \cite{wu,ma}
+for the finite comparison. The former covers eight sites here.
+The latter states the result for all cardinalities. Under the
+same distance hypothesis the Gaussian comparison follows from
+Slepian's inequality \cite{slepian}. The restriction
+on competitors is substantial. For instance, in a distinct
+antipodal list obtained by such a contraction the opposite pairs
+must already have been opposite. Comparison with a point and its
+negative forces every Gram entry to be unchanged. The universal
+optimality theorem of Cohn and Kumar \cite{ck} concerns sums of
+pair potentials. The union of caps can have intersections of
+every multiplicity even when the reference has no triple overlap.
+
+\subsection{Two ranges of the proof}
+For $r_P\le r<r_C$ use
+\[
+ R=\sin^2 r/t,\qquad a=4/3,\quad b=3/2,\qquad 1\le R<b .
+\]
+The area sum and the full sphere bound suffice outside this interval,
+apart from uniqueness at covering. We prove the remaining assertion
+in two overlapping ranges.
+\begin{enumerate}
+\item Near packing, Sections~\ref{s:pairs} and \ref{s:triples}
+compare the pair loss with a polynomial. If a competitor has no
+greater total loss than the reference, its available loss bounds
+the sum of certain terms through each pair. We use these bounds
+to absorb the full third term of inclusion-exclusion.
+\item From $R=121/100$ for eight and $R=53/50$ for $120$ to
+covering, Sections~\ref{s:transfer}--\ref{s:limits} transfer an
+uncovered area integral to normal cells of faces of increasing
+dimension. We use C.~W.~Ling's signed circumcentre transfer for
+quantisation \cite[Lemma~3.1 and \S4]{ling}. Related signed
+fluxes and affine edge functions are described by Mergen
+\cite{mergen}. The spherical form with a volume potential was
+used in \cite{face}. Here the potential has a moving cutoff.
+For eight points we need nonlinear functions on triangles.
+The principal geometric estimate for their signed averages is
+Lemma~\ref{l:distance}.
+\end{enumerate}
+Section~\ref{s:cert} gives the enclosure details for the finite
+inequalities used throughout. All numerical bounds are rational
+or specified algebraically. The accompanying programs use no
+sampled sign tests.
+
+\section{The first overlaps}\label{s:pairs}
+
+In this and the next section the measure of a set is $2\pi$ times
+its fraction of the sphere. Put $c=\cos r$ and
+$z=a_0-\cos(2r)=2t(R-1)$. The bounds on $z$ we use are
+\[
+ Z_8=222/1024,\qquad Z_{120}=103/8192.
+\]
+They overlap the second range since $21/100<Z_8$ and
+$2t(3/50)<Z_{120}$ for $t=(3-\sqrt5)/8<1/10$.
+
+For inner product $u$ let $L(u)$ be the area of the pair
+intersection, with the dependence on $z$ usually suppressed. Then
+\begin{equation}\label{e:lens}
+ L(u)=\int_{a_0-z}^{u}(x-a_0+z)K(x)\dd x,\quad
+ K(x)=\frac1{(1+x)\sqrt{1-x^2}}\qquad (u\ge a_0-z).
+\end{equation}
+Below this threshold $L=0$. Indeed the projection of uniform
+probability onto a coordinate two-plane is uniform on the unit disk.
+At projected radius $s\ge c$ the available angle is
+$[2\arccos(c/s)-\arccos u]_+$, where $[w]_+=\max(w,0)$.
+Integrate against $2s\dd s$ and differentiate in $u$. The lower
+radial limit is $c\sqrt{2/(1+u)}$, giving \eqref{e:lens}.
+Endpoint values follow by continuity.
+
+Write $L_0=L(a_0)$ and let $\mathcal L$ be the area sum of all
+caps minus the union area. The reference value of $\mathcal L$ is
+\[
+                   B=m L_0,\qquad m=24\ (N=8),\quad
+                         m=720\ (N=120).
+\]
+In fact, the next inner product is $-1$ or $1/2$ respectively.
+A positive triple with inner products $u,v,w$ would require
+\begin{equation}\label{e:centroid}
+                    3+2(u+v+w)>9c^2
+\end{equation}
+by taking the scalar product of the vertex sum with a point in
+all three interiors. This fails for the reference even at $z=Z_N$.
+
+\begin{proposition}\label{p:lens}
+For $0<z\le Z_N$ the polynomial $H$ constructed below satisfies
+\[
+ S(u):=L(u)-H(u)\ge0,\qquad
+ \sum_{i<j} H(\pr{u_i}{u_j})\ge B .
+\]
+If every pair has zero slack $S$ and the sum equals $B$, the list
+is congruent to $X_N$. A packing at $z=0$ is also congruent to $X_N$.
+\end{proposition}
+
+\subsection{The quadratic for eight}
+Take $H(u)=L_0+zu+(z-L_0)u^2$. We have
+\[
+ z^2/2\le L_0\le z^2/(2(1-z)\sqrt{1-z^2}),\qquad z-L_0>0.
+\]
+For $0<u<1$,
+\[
+ S'(u)\ge u\left(\frac{1-z}{1+u}-2(z-L_0)\right)>0
+\]
+since $(1-z)/2>2z-z^2$ up to $z=7/32$. On $[-z,0)$ the
+difference from the middle expression is
+\[
+ \frac{z+u}{1+u}\left((1-u^2)^{-1/2}-1\right)
+ \le zu^2/(1-z)<|u|(1-3z),
+\]
+so $S'<0$. Below $-z$ use the factorisation
+$(1+u)(L_0+(z-L_0)u)$ and the upper bound on $L_0$. This proves
+the slack inequality with zeros only at $0,-1$. We shall also use,
+for $u\ge0$,
+\[
+ \partial_z S=1-\sqrt{(1-u)/(1+u)}-u-(1-\partial_z L_0)u^2\le0 .
+\]
+Indeed $\partial_z L_0\le z/((1-z)\sqrt{1-z^2})<1$, and the square
+root is at least $1-u$.
+
+The sums of the off-diagonal inner products and their squares over
+$i<j$ are at least $-4$ and $4$, by squaring the sum of the vectors
+and using $\operatorname{tr}(G^2)\ge(\operatorname{tr}G)^2/4$.
+Thus $\sum H\ge28L_0-4z+4(z-L_0)=B$. At packing, $u+u^2$
+is nonpositive at every pair but has nonnegative sum. Again all
+products must be $0,-1$. There can be at most four orthogonal
+lines, giving the assertion for eight. For this equality case of
+the right-angle packing bound see Rankin \cite{rankin} and the
+earlier work of Acz\'el and Szele cited in \cite{bbgk}.
+
+\subsection{The contact polynomial for the 600-cell}
+Write $x=2u$, $f=2a_0=(1+\sqrt5)/2$ and $d=u-a_0$. Define
+\[
+ \begin{split}
+ Q(x)&=(x+2)(x+f)^2 x^2(x^2-1)^2(x^2-(f-1)^2)^2,\\
+ \rho&=Q'(f)/Q(f),\qquad
+ T_0=1,\quad T_1=x,\quad T_{j+2}=xT_{j+1}-T_j .
+ \end{split}
+\]
+For $0\le\epsilon\le1/50$ choose the cubic $W_\epsilon$ by
+\begin{equation}\label{e:contact}
+ W_\epsilon(f)=1,\qquad [T_{12}]Q(x)(\epsilon+(x-f)W_\epsilon(x))=0,
+\end{equation}
+and the following coefficients, interpolated linearly.
+\[
+\begin{array}{c rr}
+ \toprule
+ \epsilon &[x^2]W_\epsilon &[x^3]W_\epsilon\\
+ \midrule
+ 0&-187/100&217/250\\
+ 1/50&-477/250&111/125\\
+ \bottomrule
+\end{array}
+\]
+We use Andreev's device \cite{andreev} of taking a polynomial of
+degree $17$ over $\mathbb Q(\sqrt5)$ with zero $T_{12}$ coefficient.
+Cohn and Kumar \cite[\S7]{ck} also credit Elkies (unpublished)
+and explain why this works. The $600$-cell is an $11$-design and
+its zonal sums vanish again in degrees $13$ through $19$.
+
+At each vertex the off-diagonal values $-2,\pm f,\pm1,\pm(f-1),0$
+of $x$ have multiplicities $1,12,20,12,30$, respectively, per sign.
+For example one obtains this list at a coordinate vertex by taking
+the eight signed coordinate vectors, the sixteen sign choices of
+$(1,1,1,1)/2$, and the even permutations and sign choices of
+$(0,1,f,f-1)/2$. The recurrence gives zero row sums including
+the diagonal in degrees $1$ through $17$ except $12$.
+
+The exact program \texttt{exact600.py} proves the following bounds. We have $0<\rho<10$.
+The coefficients in $T_0,\ldots,T_{17}$ of the product in
+\eqref{e:contact} are positive except for the prescribed zero.
+Furthermore $W_\epsilon>1/50$ on $[-2,0]$ and $W_\epsilon>99/100$
+on $[0,f]$. Put
+\[
+ J=\frac{Q(f+2d)}{Q(f)},\qquad V=J W_\epsilon(f+2d),\qquad
+ U=J-2\rho dV .
+\]
+On $[-1/64,1-a_0]$, $(U-1)/d^2<0$. On the successive intervals
+with division points
+\[
+ -1/64,\quad 1/40,\quad 2/40,\ \ldots,\ 7/40,\quad 1-a_0,
+\]
+we have $(V-1)/d<C_j$ with
+\begin{equation}\label{e:Cj}
+                  (C_j)_{j=1}^8=(15,17,18,21,23,26,31,34).
+\end{equation}
+The quotients are polynomials after cancellation. To reproduce these
+bounds, work in $\mathbb Q(f)$ with $f^2=f+1$. Starting with zero
+linear coefficient and constant term set by $W(f)=1$, add a multiple
+of $x-f$ to enforce the second equation of \eqref{e:contact}.
+The divisor is the nonzero degree-$12$ coefficient in the $T_j$
+basis of $Q(x)(x-f)^2$. It suffices to take the two endpoints of
+the $\epsilon$ interval by affinity. On transforming an interval
+to $[0,1]$, the degree-$m$ polynomial $\sum_i b_i u^i$ has
+Bernstein coefficients
+$\sum_{i\le j} b_i\binom ji/\binom mi$, $0\le j\le m$.
+They enclose its range by the binomial theorem. Use four equal
+subintervals for each bound on $W$ and on $(U-1)/d^2$.
+
+Set $D_0=zK(a_0)$, $A=D_0/2-\rho L_0$ and $\epsilon=L_0/A$.
+On the active interval $K$ is increasing and convex, by logarithmic
+differentiation, and
+$9/10<K(a_0-z)\le K(a_0)<19/20$.
+Thus $L_0\le K(a_0)z^2/2$, $A>0$ and
+$\epsilon\le z/(1-10z)<1/50$. Take
+\[
+ H(u)=\frac{A}{Q(f)} Q(x)(\epsilon+(x-f)W_\epsilon(x))
+     =L_0 U+D_0dV .
+\]
+Below the active interval $x\le f-2z$ the last factor in parentheses
+is strictly negative. For $x\le0$ use $f>1$ and for $0\le x\le f-2z$
+use $\epsilon<2z(99/100)$. On the active interval $L''\ge9/10$,
+while $H$ agrees with $L$ to first order at $a_0$. For either sign
+of $d$ we obtain
+\begin{equation}\label{e:slack}
+ S(u)\ge d^2\left(\frac9{20}-\frac{19}{20}z C_j\right).
+\end{equation}
+The coefficient is positive even for $C_j=34$. Thus the zero set
+of $S$ consists exactly of the eight off-diagonal reference values
+in the variable $u$.
+
+\subsection{The pair sum and equality}
+The kernel $T_j(2\pr{x}{y})$ on $\Sph^3$ is a positive multiple
+of the zonal harmonic kernel of degree $j$. Indeed, sum the products
+of an orthonormal basis at the two arguments. Rotation invariance
+and the equation $(1-u^2)F''-3uF'+j(j+2)F=0$ identify the resulting
+polynomial up to a factor, positive by evaluation at $1$.
+Each double sum is therefore nonnegative. The row sums above and
+\eqref{e:contact} show that the reference attains the bound given
+by the constant coefficient. Subtract the common diagonal and
+divide by two to obtain $\sum H\ge720 L_0$.
+At $z=0$ instead use $Q(x)(x-f)W_0(x)$, nonpositive on $[-2,f]$
+with the same zeros and the same harmonic argument.
+
+As Cohn and Kumar \cite[Appendix~A]{ck} note, uniqueness at
+packing follows from the equality case of B\"or\"oczky's bound
+\cite[p.~260]{bor}. Boyvalenkov and Danev \cite{bd} give another
+proof. We give the argument for both equality cases here.
+
+Equality forces the eight possible inner products and vanishing
+double sums at least in degrees $1$ through $7$. These sums are
+squared norms, so the row sums vanish too. Interpolation in degrees
+zero through seven determines each row distribution. In particular
+each site has twelve neighbours at $a_0$. Their projections, after
+normalisation in its tangent space, have maximum inner product
+at most $p=a_0/(1+a_0)=1/\sqrt5$ on $\Sph^2$.
+
+For completeness the Legendre coefficients through degree four of
+$(s+1)(s+p)^2(s-p)$ are positive and the value at $1$ is twelve
+times the constant coefficient. This follows on using
+\[
+ s^4=(8P_4+20P_2+7)/35,\quad s^3=(2P_3+3P_1)/5,\quad
+ s^2=(2P_2+1)/3
+\]
+for Legendre polynomials normalised at $1$. The same kernel argument
+gives $-1,\pm p$ off the diagonal. The degree-two row sum gives
+one antipode, leaving five neighbours at $p$. They project to a
+circle with separation at least $\arccos(p/(1+p))=2\pi/5$,
+hence form a pentagon. Antipodes complete the icosahedron. We can
+therefore match one vertex and all its neighbours with a reference
+star. At an adjacent vertex we already know one neighbour and the
+five common neighbours. In its link these occupy six different
+antipodal pairs and determine their opposites. Propagation along
+the connected reference graph gives congruence. This proves
+Proposition~\ref{p:lens}.
+
+\section{Paying for triple intersections}\label{s:triples}
+
+\begin{proposition}\label{p:pack}
+Theorem~\ref{th:main} holds for $0\le z\le Z_N$.
+\end{proposition}
+
+For $z>0$ suppose that $\mathcal L\le B$. Denote pair and triple
+areas by $L_{ij}$ and $I_{ijk}$. Add the other caps successively
+after caps $i,j$. Each new cap incurs a loss at least its intersection
+with the union of the first two. Thus for every pair
+\begin{equation}\label{e:budget}
+ \sum_{k\ne i,j}(L_{ik}+L_{jk}-I_{ijk})\le B-L_{ij}.
+\end{equation}
+In particular $L_{ij}\le B$, with strict inequality on every
+pair in a positive triple. Write $K_{ij}=S(\pr{u_i}{u_j})/(B-L_{ij})$
+when the denominator is positive, and zero otherwise.
+Within a triple use indices $1,2,3$ for its three edges.
+
+\begin{lemma}\label{l:pay}
+For $0<z\le Z_N$, under the budget $\mathcal L\le B$, every triple
+of positive area $I$ satisfies
+\begin{equation}\label{e:pay}
+           I<\sum_{i=1}^3 K_i(L_j+L_k-I),
+                \qquad \{i,j,k\}=\{1,2,3\}.
+\end{equation}
+\end{lemma}
+
+We first give the deduction. Summing the right side over positive
+triples costs at most $\sum_{i<j}S(\pr{u_i}{u_j})$ by
+\eqref{e:budget}. Bonferroni's inequality and Proposition~\ref{p:lens}
+give
+\[
+ \mathcal L\ge\sum_{i<j}L_{ij}-\sum_{i<j<k}I_{ijk}\ge\sum_{i<j}H(\pr{u_i}{u_j})\ge B,
+\]
+strictly if any triple is positive. Otherwise equality forces all
+slacks to vanish. This proves Proposition~\ref{p:pack}, including
+higher multiplicities. It remains to prove Lemma~\ref{l:pay}.
+
+\subsection{Monotonicity and an upper bound}
+The triple area is nondecreasing in the three inner products in
+the following sense. If each is increased and the resulting matrix
+is positive definite, the triple area cannot decrease. First vary
+one inner product locally in the positive definite domain. Slice
+at the score against the remaining site. Each slice is a two-sphere
+on which two caps of fixed radii have centres that get closer.
+Reflect across the bisector between the old and new positions of
+one moving centre. In each pair of reflected points the fixed cap
+favours the side of the new position, so the intersection cannot
+decrease. This includes empty and full slices. Subdivide the segment
+in the open positive definite domain into coordinate boxes there,
+and use continuity for a singular initial matrix. Increasing $z$
+also increases the area.
+
+Let $G$ be the three by three Gram matrix, $\Delta=\det G$,
+$\lambda=G^{-1}\mathbf 1$, $s=\sum\lambda_i$ and $w=1-c^2s$.
+Suppose first that $G$ is positive definite and all $\lambda_i>0$.
+Write the scores as $c\mathbf 1+y$, $y\ge0$. By projection to
+three coordinates the probability density on the ellipsoid is
+\[
+ \frac1{\pi^2\sqrt\Delta\sqrt{w-2c\lambda^\top y-y^\top G^{-1}y}}.
+\]
+Indeed the two graphs of the remaining coordinate give the inverse
+square root and the score map has determinant of modulus $\sqrt\Delta$.
+For $w\le0$ the intersection is null. Otherwise put
+$y_i=v u_i/\lambda_i$ with $\sum u_i=1$, $u_i\ge0$. The Jacobian
+is $v^2/\prod\lambda_i$. In our area units the integral equals
+$1/(\pi\sqrt\Delta\prod\lambda_i)$ times the uniform simplex mean of
+\[
+ \int_{v>0,\ 2cv+\beta v^2<w}
+        \frac{v^2\dd v}{\sqrt{w-2cv-\beta v^2}},\qquad
+ \beta=u^\top M u,\quad
+ M=\operatorname{diag}(1/\lambda)G^{-1}\operatorname{diag}(1/\lambda).
+\]
+Set $q=(2cv+\beta v^2)/w$ and $T=\sqrt{1+\beta wq/c^2}$. This gives
+\begin{equation}\label{e:ellipse}
+ I=\frac{2w^{5/2}}{15\pi c^3\sqrt\Delta\prod\lambda_i}
+       \EE\frac4{T(1+T)^2},
+\end{equation}
+where independently $q$ has density $(15/16)q^2(1-q)^{-1/2}$ on
+$[0,1]$ and $u$ is uniform on the simplex.
+
+On $\sum u_i=1$, $\beta$ has minimum $b_0=1/s$ at $\lambda/s$.
+In coordinates $u_1,u_2$ the restricted quadratic part has determinant
+\[
+        \det M\,(\mathbf1^\top M^{-1}\mathbf1)
+                  =s/(\Delta\prod\lambda_i^2)
+\]
+by expansion in $e_1-e_3,e_2-e_3$. The ellipse of excess at most
+$x$ has area $\pi x\sqrt\Delta\prod\lambda_i/\sqrt{s}$ in these
+coordinates. The simplex has area $1/2$. Thus $\beta$ stochastically
+dominates the uniform law on $[b_0,b_1]$, where
+\[
+          b_1=b_0+\frac{\sqrt{s}}{2\pi\sqrt\Delta\prod\lambda_i}.
+\]
+The function in \eqref{e:ellipse} decreases in $\beta$. Replacing
+$\beta$ by this uniform law and integrating gives the upper integrand
+\[
+ F(q)=\frac8{(T_0+T_1)(1+T_0)(1+T_1)},\qquad
+ T_i=\sqrt{1+b_i wq/c^2}.
+\]
+For each $\beta$ the original function is convex in $q$ by decreasing
+convex composition with the concave square root. So is $F$. Use
+the secants at $q=1-(j/10)^2$, $0\le j\le10$. The mass and first
+$q$ moment for $0\le\sqrt{1-q}\le y$ are
+\[
+ \frac{15}8(y-2y^3/3+y^5/5),\qquad
+ \frac{15}8(y-y^3+3y^5/5-y^7/7).
+\]
+These two polynomials integrate each secant exactly.
+
+\subsection{An estimate without the sign restriction}
+Order the inner products $a'\ge b'\ge d$. Take the scores of the
+pair with product $d$ as coordinates $c+x,c+y$ for $x,y\ge0$,
+and put $m=1-d^2$. Their area density is $2/\sqrt m$.
+On $x+y=r'$ the squared length of the projection to this two-plane
+is at most
+\[
+ Q(r')=\frac{(2c+r')^2}{2(1+d)}+\frac{r'^2}{2(1-d)} .
+\]
+Conditional on these scores the third score is a mean plus a
+uniform circle cosine times an amplitude. An upper bound on the
+mean and a lower bound on the amplitude when $Q<1$ are
+\[
+ c\frac{a'+b'}{1+d}+r'\frac{a'-b'd}{m},\qquad
+                      \sqrt{(1-Q(r'))\Delta/m}.
+\]
+Indeed the two regression coefficients are $(a'-b'd)/m$ and
+$(b'-a'd)/m$, and the squared length of the perpendicular component
+of the third site is $\Delta/m$. The larger coefficient is
+nonnegative. If $b'<0$, use $a'+b'+d>0$ by \eqref{e:centroid},
+and otherwise use $a'\ge b'\ge b'd$.
+
+Write $E$ for the mean bound minus $c$. A fraction at least $1/2$
+misses the third cap when $E\le0$, and otherwise a lower bound is
+\[
+           \frac{1}{\pi}\sqrt{2[1-E/\sqrt{(1-Q)\Delta/m}]_+}
+\]
+since $\arccos x\ge\sqrt{2(1-x)}$ for $0\le x\le1$.
+Divide $[0,\sqrt{m(1-c^2)}-c(1-d)]$ into twelve equal strips in
+$r'$ when this interval has positive length. Use the right endpoint
+on each strip with $Q<1$ there. The entire strip lies in the
+projection disk and the bounds just proved apply throughout.
+If the width is $l$, the area to subtract from the smallest lens
+on strip $j$ is at least $(2j-1)l^2/\sqrt m$ times the miss fraction.
+Omitting any further strips gives a valid upper bound.
+
+\subsection{The finite box argument}\label{s:lensboxes}
+The programs \texttt{triples8.cpp} and \texttt{triples120.cpp}
+subdivide closed boxes in $a',b',d,z$, retaining ordered triples
+with positive lenses. We specify the inequalities for accepting a
+box. Denote lower bounds by $L_i^-,K_i^-$, using zero if necessary.
+Any pair with $L_i\ge B$ is impossible in a positive triple.
+Also two lenses have sum at most $B$ by adding the cap common
+to both first, and $\sum L_i-I\le B$. Discard boxes failing these
+conditions or \eqref{e:centroid}. For any upper bound $U_3$ on $I$
+we may discard $U_3\le0$. Otherwise the sufficient test is
+\begin{equation}\label{e:enough}
+ \sum_i K_i^-\left(\max(1,L_j^-/U_3)+\max(1,L_k^-/U_3)-1\right)>1 .
+\end{equation}
+Indeed divide \eqref{e:pay} by $I$ and use $L_j\ge I$. In particular
+$\sum K_i^->1$ suffices. Use the smallest upper lens first.
+The two further upper bounds use only the upper corner, including
+$z$, and require a positive definite Gram matrix there. An
+inadmissible corner gives no ground for discarding a box.
+
+For clarity, the numerators of $\lambda_i$ over $\Delta$ are
+$(1-a')(1+a'-b'-d)$ and its permutations. When the numerator
+corresponding to $d$ is below $1/4$ or could be, the program can
+use the strip bound. For \eqref{e:ellipse} require all three
+numerators positive. With $R_*=\Delta w$ the factor
+$w^{5/2}/(\sqrt\Delta\prod\lambda_i)$ becomes $R_*^{5/2}$ divided
+by the product of the numerators. In $b_1-b_0$ the power of $\Delta$
+in the numerator is $5/2$. Use a lower bound on $b_1$ for the
+decreasing integrand. The two bounds on $\pi$ are $3141592653/10^9$
+and $3141592654/10^9$, for example by the alternating series in
+$16\arctan(1/5)-4\arctan(1/239)$.
+
+Lens bounds use the corresponding lower or upper corners.
+For $K_i^-$ divide a nonnegative lower bound for the slack by
+an upper bound on $B-L_i$. Here are the details specific to each
+count.
+
+\smallskip\noindent
+\emph{Eight.} Put $M=15/16$. For $u\ge M$ the program proves
+$L(u)+S(u)>B$ by splitting $[0,Z_8]$ into $256$ equal intervals
+$[\zeta,\eta]$. It uses $L(M,\zeta)+S(M,Z_8)>24L(0,\eta)$.
+Hence $K_i>1$ whenever such an edge belongs to a positive triple
+under the budget. The remaining box starts with all inner products
+in $[-Z_8,M]$. For a positive lower endpoint of the product use
+the slack at that endpoint and the largest $z$ in the box.
+For the integrals from zero to $u\ge-z$ expand
+$(z+x)(1-x)(1-x^2)^{-3/2}$ by the binomial series in $x^2$.
+All integrated terms have the same sign and from index $9$
+the successive absolute ratios are at most $(21/20)u^2<1$.
+Enclose the tail between its first term and the geometric bound
+in magnitude. Subtraction at $-z$ gives \eqref{e:lens}.
+
+\smallskip\noindent
+\emph{One hundred and twenty.} Start with $[3/4,1]$ for all inner
+products since $a_0-Z_{120}>3/4$. Use $B\le720(19/40)z^2$.
+For a positive lower endpoint of $d=u-a_0$, apply \eqref{e:slack}
+with the largest $C_j$ touched and the upper $z$. Also use $L^--H^+$
+with the upper endpoints in
+\[
+ H^+=\tfrac{19}{40}z^2+\tfrac{19}{20}zd(1+C_jd).
+\]
+Take the better lower bound. For a positive lens width $h=u-a_0+z$
+integrate $h^2 K(a_0-z+hv)/2$ against $2v\dd v$ on $[0,1]$.
+Use the mesh $1-(1-j/n)^2$, $n=4$ or $16$. On each interval $[l,h']$
+use Jensen at the barycentre $2((h')^3-l^3)/(3((h')^2-l^2))$
+below and the chord there above. At the singular endpoint one may
+use a smaller lens below and $7>2\pi$ above. If an interval for
+the width straddles zero, $[0,1]$ suffices by the single cap
+bound $2r-\sin(2r)<1$ for $2r<\pi/3$.
+
+The tests of \eqref{e:enough} are made after clearing $U_3$.
+Any unresolved box is bisected or causes failure. All boxes are
+resolved, with $331347$ visits for eight and $153621$ for $120$.
+This proves Lemma~\ref{l:pay} and completes the packing range.
+
+\section{Transfer on spherical normal cells}\label{s:transfer}
+
+We return to ordinary surface three-volume and denote uncovered
+volume by $\un_X=2\pi^2-V_r(X)$. We keep the reference parameters
+$t,N$ fixed but allow $m\le N$ distinct sites. First suppose their
+hull $P$ is simplicial and contains zero in its interior. For
+$x\in\Sph^3$ put
+\[
+ q=\max_i\pr{x}{u_i}>0,\qquad y=(1-q^2)/t,\qquad q(y)=\sqrt{1-ty}.
+\]
+The radius parameter $R$ selects the level $y=R$. The variable
+$y$ on a competitor can exceed $b$.
+
+For an $i$-face $\sigma$, $i>0$, write $s$ for the mean of the
+edge numbers $x_{jk}=|u_j-u_k|^2/(4t)$. Write $o$ for the foot
+from zero to its affine hull, the Euclidean circumcentre, and $g$
+for the vertex mean. Set
+\begin{equation}\label{e:face}
+ e=|g-o|^2/t,\qquad Y=(1-|o|^2)/t=\frac{2i}{i+1}s+e .
+\end{equation}
+The last identity follows by summing squared deviations from $g$.
+On the spherical normal cell $\sigma^*$ of directions exposing at
+least $\sigma$, $q=\pr{x}{o}$, so $y\ge Y$. For edges $Y=s$.
+For tetrahedra $Y=y$. At a vertex take $Y=0$.
+
+Let $E_i$ sum the integrals over these $(3-i)$-dimensional cells
+with weights $|\sigma|/\binom3i$ using Euclidean face volumes and
+unit mass for a point. For a function $G$ on the $i$-faces with
+argument $y$, define on an $(i+1)$-face $\tau$
+\[
+                \Tr G=\sum_{v\in\tau}\ell_v G_{\tau\setminus v}(y),
+\]
+where the sum is over vertices, $\tau\setminus v$ denotes the
+opposite face and $\ell_v$ are the affine coordinates of $o_\tau$.
+The argument stays fixed in this sum. Some $\ell_v$ can be negative.
+
+The following lemma adapts C.~W.~Ling's signed transfer
+\cite[Lemma~3.1]{ling} to spherical normal cells. Its special
+case for fields affine in $s$ is used in \cite{face}.
+
+\begin{lemma}\label{l:transfer}
+For $i=1,2$ and continuous fields piecewise smooth in $y>0$,
+\begin{equation}\label{e:transfer}
+ E_i\left(q\left[G+\frac{2(y-Y)}{3-i}G_y\right]\right)
+                         =E_{i+1}(\Tr G).
+\end{equation}
+In particular $\Tr1=1$ and
+\begin{equation}\label{e:mean}
+ \Tr s=s-\tfrac32 e\quad(1\to2),\qquad
+ \Tr s=s-\tfrac23 e\quad(2\to3),
+\end{equation}
+where the right sides use data of the larger face.
+\end{lemma}
+\begin{proof}
+Work on the unit sphere perpendicular to the directions of the
+affine hull of $\sigma$. The tangent vector $D=qx-o$ has
+divergence $(3-i)q$ and $D\cdot\nabla y=2q(y-Y)$.
+For $\tau$ obtained by adjoining $v$ let $n$ point from the
+projection of $v$ on $\operatorname{aff}\sigma$ towards $v$, with
+unit length. The cell satisfies $\pr{x}{n}\le0$, so the outer
+conormal is $n$. If the altitude is $h_v$, then
+$o_\tau=o+\ell_v h_v n$ is perpendicular to $n$. Thus the flux
+factor is $-\pr{o}{n}=\ell_v h_v$. Apply divergence to $GD$.
+The normalisations agree by $|\sigma|h_v=(i+1)|\tau|$ and
+$(3-i)\binom3i=(i+1)\binom3{i+1}$. Interior cuts cancel by
+continuity. A level of $y$ has measure zero in a positive dimensional
+cell. Only values are used on cells of dimension zero.
+
+Deleting $v$ subtracts the sum of its incident squared lengths.
+The signed average of these sums is $2(i+2)tY$, since the affine
+average of the vertices is $o_\tau$. Division by $4t$ and the
+number of remaining edges gives \eqref{e:mean}.
+\end{proof}
+
+\subsection{The initial field}
+We use a primitive of the cap indicator in the squared sine variable. Define
+\[
+ F(y)=\frac32\int_0^y\frac{\sqrt v}{q(v)}\dd v,\qquad
+ E(y)=\frac1{y^{3/2}q(y)},\qquad D(y)=F(y)E(y).
+\]
+For positive $h,l$ to be chosen let
+\begin{equation}\label{e:potential}
+ \Phi=E-hD+l(F-F(R))_+ E,\qquad G_0=q\Phi.
+\end{equation}
+We use subscripts $0,c$ on the derived scalar functions for the
+parts due to $E-hD$ and $l(F-F(R))_+ E$ respectively. We have
+$q(G_0+2yG'_0/3)=l\ind_{\{y>R\}}-h$. Excise at each site a ball of
+angular radius $\epsilon$. The additional flux in the vertex
+calculation is $-4\pi\sin^3\epsilon\,G_0\to-4\pi t^{3/2}$ per
+site before division by three. Consequently
+\[
+               E_1(G_0)=l\un_X-2\pi^2 h+4\pi t^{3/2}m/3 .
+\]
+For fields $G_1,G_2$ on edges and triangles put
+\begin{equation}\label{e:remainders}
+\begin{aligned}
+ R_1&=\Phi-G_1-(y-s)G_{1,y},\\
+ R_2&=\Tr G_1/q-G_2-2(y-Y)G_{2,y},\\
+ R_3&=\Tr G_2 .
+\end{aligned}
+\end{equation}
+By Lemma~\ref{l:transfer},
+\begin{equation}\label{e:identity}
+ l\un_X-2\pi^2h+4\pi t^{3/2}m/3
+               =E_1(qR_1)+E_2(qR_2)+E_3(R_3).
+\end{equation}
+The objective is to make each remainder nonnegative, with all
+three zero at the reference. The signs must hold before integration
+on each cell, even when circumcentres lie outside the faces.
+
+\section{The fields and the required inequalities}\label{s:fields}
+
+Hereafter a prime denotes a derivative in $y$ with the face held
+fixed. Put $z=a+(y-a)u^2$ inside the last two integrals below.
+For $0<y\le b$ let
+\begin{equation}\label{e:fields}
+\begin{aligned}
+ P(y)&=\int_0^1\Phi(1+(y-1)u)\dd u,& H&=(P-\Phi(1))/(y-1),\\
+ U&=P/q,& W&=H/q,\\
+ A(y)&=\int_0^1 U(z)\dd u,&
+ B(y)&=\int_0^1[W(z)+a(1-u^2)U'(z)]\dd u .
+\end{aligned}
+\end{equation}
+Use removable values and one-sided derivatives at cutoffs.
+Integration gives
+\begin{equation}\label{e:ode}
+\begin{aligned}
+ P+(y-1)P'&=\Phi,& H+(y-1)H'&=P',\\
+ A+2(y-a)A'&=U,& B+2(y-a)B'&=W+2aA'.
+\end{aligned}
+\end{equation}
+For the third equation integrate the derivative of $uU(z)$.
+For the fourth vary $a$ to $a(1+\epsilon)$ and $U$ to
+$U+\epsilon W$ in the third and differentiate at zero.
+
+Choose $h,l$ by the two linear equations
+\begin{equation}\label{e:fit}
+                    A(b)=0,\qquad B(b)+b A'(b)=0 .
+\end{equation}
+The parameter enclosures of Section~\ref{s:cert} give an invertible
+system with $l>h>0$, $p=U(b)>0$ and $v=-W(b)>0$. In particular
+\begin{equation}\label{e:end}
+        A'(b)=3p,\qquad B(b)=-9p/2,\qquad B'(b)=75p/2-3v .
+\end{equation}
+Start with the affine fields
+\[
+            G_1/q=U+(s-1)W,\qquad G_2=A+(s-1)B .
+\]
+Substituting \eqref{e:mean} and \eqref{e:ode} gives, for these fields,
+\begin{equation}\label{e:affine}
+\begin{aligned}
+ R_1/q&=(s-1)^2 H'/q,\\
+ R_2&=2B'(s-1)(Y-a)+eJ,\qquad J=2A'-3W/2,\\
+ R_3&=A+(k-1)B-4eB/3,\qquad k=y/b.
+\end{aligned}
+\end{equation}
+The two conditions \eqref{e:fit} make the last line at $e=0$
+vanish to second order at $b$.
+
+\subsection{Where the fields change}
+The ranges below refer to $R$, while all field arguments still run
+through $0<y\le b$. We use just the affine fields in the low range.
+In the high range add
+\begin{equation}\label{e:add}
+\begin{aligned}
+ \Delta(G_1/q)&=\frac{49W_c}{50y}(s-1)^2+
+                      \alpha[\mu f(s)+K(s-1)^2],\\
+ f(s)&=s^{-1/2}-1+(s-1)/2,\\
+ \Delta G_2&=\alpha[\lambda(L+s-2)-D_2 H_2-D_3 H_3].
+\end{aligned}
+\end{equation}
+The multiplier $\alpha$ is zero in the low range. The first
+summand in $\Delta(G_1/q)$ applies only in the high range,
+including when $\alpha=0$.
+\[
+\begin{array}{c c c c}
+\toprule
+ N&\text{low range}&\text{high range}&\alpha\text{ in high range}\\
+\midrule
+ 120 &[53/50,a]&[a,b)&0\\
+ 8 &[121/100,1303/1000]&[1303/1000,659/500]&18/25\\
+  &&[659/500,53/40]&9/10\\
+  &&[53/40,b)&1\\
+\bottomrule
+\end{array}
+\]
+Either choice works at a common endpoint. The functions of $k$ are
+\begin{equation}\label{e:coeffs}
+\begin{aligned}
+ \mu&=\frac{97}{100k},\qquad \lambda=\frac{17}{25\sqrt k},\\
+ K&=-\frac{2}{5k^{3/2}}+\frac{81}{100k}-\frac{13}{100}-\frac{147k}{200},\\
+ D_2&=\frac{19}{25k^{3/2}}-\frac{379}{50}-\frac{9k}{25},\qquad
+ D_3=-\frac{49}{200k^{3/2}}+\frac{571}{200}+\frac{97k}{100}.
+\end{aligned}
+\end{equation}
+For a triangle index the edge numbers $x_i$ by opposite vertices and
+put $w=\sum(x_i-s)^2$. Divide lengths by $\sqrt t$ for Euclidean
+area and moment calculations. Define
+\begin{equation}\label{e:nonlinear}
+\begin{aligned}
+ L&=\sqrt3/\mathrm{area}=(s^2-2w/3)^{-1/2},\\
+ H_2&=(s-1)^2+w/12,\\
+ H_3&=(s-1)^2(s+2)+[3s^2e+(9s-2Y)w]/31 .
+\end{aligned}
+\end{equation}
+The reciprocal $L$ arises from transferring the reciprocal square
+root of an edge number. The two polynomials are normalised radial
+moments. This choice allows us to evaluate their signed transfers
+without estimating individual affine coordinates.
+
+At the reference $e=0$ and $s=1$ on all faces. The corrections
+vanish there for every $y$, each facet has $y=b$, and $y\le b$
+everywhere by the support bound. It follows from \eqref{e:fit}
+and \eqref{e:affine} that all remainders vanish. In particular
+\begin{equation}\label{e:gap}
+ l(\un_X-\un_{X_N})=E_1(qR_1)+E_2(qR_2)+E_3(R_3)
+                            +(N-m)4\pi t^{3/2}/3 .
+\end{equation}
+
+\begin{proposition}\label{p:rem}
+In both ranges the fields above, extended as in
+Section~\ref{s:tail}, satisfy $R_i\ge0$ for $i=1,2,3$. On the
+edge cells $R_1>0$ for $s\ne1$ away from the exceptional levels.
+\end{proposition}
+
+The next section deals with signs of affine averages in the
+nonlinear terms. Sections~\ref{s:low}--\ref{s:tail} prove the
+proposition. We use only the strict edge inequality in passing
+from a comparison to uniqueness.
+
+\section{Signed averages of the nonlinear terms}\label{s:geometry}
+
+\subsection{From edges to triangles}
+The area and circumradius formulas and the affine coordinates of the
+circumcentre give, for $\{i,j,h\}=\{1,2,3\}$,
+\[
+ x_1x_2x_3=Y(3s^2-2w)/4,\qquad
+ \ell_i=\frac{Y(3s-2x_i)}{4x_j x_h}.
+\]
+Hence
+\begin{equation}\label{e:edgeav}
+\begin{aligned}
+ Z:=\Tr (s-1)^2&=(s-1)^2+e(3-15s/4)+w/2,\\
+ \Tr s^{-1/2}&=\sqrt{Y/3}\,L+1/\sum_i\sqrt{x_i}\\
+ &\ge\sqrt{Y/3}\,L+1/(3\sqrt s).
+\end{aligned}
+\end{equation}
+For the second line each summand is the cosine of the opposite
+angle times $\sqrt Y/\mathrm{area}$. The cosine sum is one plus
+the ratio of inradius to circumradius, also by direct expansion.
+
+For $e>0$ put $w=es\nu$, $\rho=e/s$. We have
+\begin{equation}\label{e:nu}
+        0\le\nu\le\min(9,3/(2\rho)),\qquad
+        (2\nu/9-1)^2\le 2\rho\nu/3 .
+\end{equation}
+Indeed $3s^2>2w$ and
+\[
+ e(3s^2-2w)=2sw/3+4\prod_i(x_i-s).
+\]
+Three numbers summing to zero with sum of squares $w$ have product
+of absolute value at most $w^{3/2}/(3\sqrt6)$, by extremising at
+two equal entries. With $d=\sqrt{2\rho\nu/3}<1$ we get
+$(2\nu/3)(1-d)\le3(1-d^2)\le(2\nu/3)(1+d)$.
+This proves \eqref{e:nu}. At $e=0$ the triangle is regular and
+we put $\nu=9/2$. The smaller root of the quadratic constraint is
+\[
+ \nu_{\min}(\rho)=\frac{9/2}{1+3\rho/2+\sqrt{3\rho+9\rho^2/4}}.
+\]
+For $Y\le b$,
+\begin{equation}\label{e:Z}
+       3-15s/4+s\nu/2\ge0,\qquad Z\ge0 .
+\end{equation}
+The first inequality is immediate up to $s=79/100$.
+For $79/100\le s\le9/8$ the interval test in \texttt{edge.h}
+uses $\nu_{\min}((b-as)/s)$.
+
+\subsection{A Euclidean signed-distance inequality}
+A tetrahedron is a disphenoid if its opposite edges have equal
+lengths in pairs. Its faces are congruent. The signed-distance sum
+is independent of the point precisely for these tetrahedra, by the
+three-dimensional Viviani theorem of Katsuura \cite{katsuura}.
+See also Wittenburg and Egle \cite{we}. At the incentre the sum
+is four times the inradius. We compare its value at the circumcentre
+with this value for an arbitrary tetrahedron.
+
+\begin{lemma}\label{l:distance}
+The sum of the four signed distances from the circumcentre of a
+nondegenerate Euclidean tetrahedron to its face planes, positive
+on the inward side, is at least four times the inradius. Equality
+holds precisely for disphenoids. Equivalently, with $A_i$ the
+face areas and $\ell_i$ the affine coordinates of the circumcentre,
+\begin{equation}\label{e:distance}
+                     \sum_i\ell_i/A_i\ge4/\sum_i A_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The equivalence follows by multiplying by three times the volume.
+The inward area vectors sum to zero. Rescale areas by a common
+factor so the sum of the first two vectors has length one. Write
+the areas of the two pairs as $(P\pm d)/2,(Q\pm f)/2$ with
+$P,Q>1$, $|d|,|f|<1$. Put
+\[
+ M=\sqrt{(P^2-1)(1-d^2)},\qquad N'=\sqrt{(Q^2-1)(1-f^2)} .
+\]
+Choose the vertical direction opposite the first sum. The vertical
+components of that pair are $-(1\pm Pd)/2$, and the horizontal
+components are opposite with length $M/2$. For the second pair
+the vertical sign is positive. The gradients of the barycentric
+functions are proportional to these vectors. We may therefore
+write the four functions as
+\[
+ \tfrac14[(1\pm Pd)(1-z)\pm Mx],\qquad
+ \tfrac14[(1\pm Qf)(1+z)\pm N'y].
+\]
+Indeed the sum of the first pair defines $z$, and the differences
+define $x,y$. Their horizontal covectors have the length of the
+vertical covector and mutual angle of cosine $-c$, $|c|<1$.
+Inverting the Gram matrix gives the metric up to a scalar factor,
+\[
+                  \dd x^2+\dd y^2+2c\dd x\dd y+(1-c^2)\dd z^2 .
+\]
+The first two vertices have $z=-1,y=0,x=2(\pm1-Pd)/M$ and the
+other two have $z=1,x=0,y=2(\pm1-Qf)/N'$. Equating squared
+distances gives the circumcentre equations
+\[
+\begin{split}
+ x+cy&=-2Pd/M,\qquad cx+y=-2Qf/N',\\
+ (1-c^2)z&=(1-Q^2f^2)/(N')^2-(1-P^2d^2)/M^2 .
+\end{split}
+\]
+For this calculation set
+\[
+\begin{array}{ll}
+ R'=P^2/(P^2-1),& S'=Q^2/(Q^2-1),\\
+ u=d/\sqrt{(1-d^2)R'},& v=f/\sqrt{(1-f^2)S'},\\
+ p'=1/[P(1+u^2)],& q'=1/[Q(1+v^2)] .
+\end{array}
+\]
+Use $Pd/M=R'u$ and $(1-P^2d^2)/M^2=R'-1-R'u^2$, and similarly
+for $Q$. Substitution gives
+\[
+\begin{aligned}
+ \sum_i\ell_i/A_i
+ &=p'(1-z-ux)+q'(1+z-vy)\\
+ &=p'+q'+\frac{(R'-S')(1/P-1/Q)}{1-c^2}\\
+ &\quad+\frac{(p'S'+q'R')(u^2+v^2-2cuv)}{1-c^2}\\
+ &\ge 1/P+1/Q\ge4/(P+Q).
+\end{aligned}
+\]
+The first numerator is nonnegative by monotonicity. The quadratic
+in the second is at least $(1-c^2)\max(u^2,v^2)$. Since
+$R',S'>1$, equality requires $u=v=0$ and $P=Q$, and these
+conditions suffice. Then $M=N'$ and the displayed vertices and
+metric show equality of opposite lengths. Conversely a disphenoid
+has equal areas, giving equality by $\sum\ell_i=1$.
+\end{proof}
+
+\subsection{From triangles to tetrahedra}
+Work in scaled units at $y=bk$. Put $j=2e/3$ and $m=k-j=s$ for
+the tetrahedron. Taking its circumcentre as origin, write its
+vertices as $g\pm v_1\pm v_2\pm v_3$ with an even number of minus
+signs. This is an invertible linear change of variables, with
+$|g|^2=e$. Label opposite edge numbers $m+p_i\pm q_i$ so that
+\[
+ \sum p_i=0,\quad |v_i|^2=m/2-p_i,\quad
+ q_i=2\pr{v_h}{v_l}=-2\pr{g}{v_i}\qquad(\{i,h,l\}=\{1,2,3\}).
+\]
+The last equality uses equality of the four vertex norms.
+Put $P=\sum p_i^2$, $Q=\sum q_i^2$, $T=\sum p_iq_i^2$ and
+$F_*=q_1q_2q_3$. We have
+\begin{equation}\label{e:tetdata}
+ -m\le p_i\le m/2,\qquad Q\le9mj,\qquad
+ Q^2\le6j[(m/2)Q-T+3F_*].
+\end{equation}
+Use Cauchy's inequality, in the last instance on
+$2\pr{g}{\sum q_i v_i}$. By \eqref{e:nonlinear} the mean of
+the four squared areas divided by three is $m^2-(2P+Q)/3$.
+Lemma~\ref{l:distance} and the quadratic mean inequality give
+\begin{equation}\label{e:TL}
+                    \Tr L\ge[m^2-(2P+Q)/3]^{-1/2}.
+\end{equation}
+
+The polynomial averages are
+\begin{equation}\label{e:X}
+\begin{aligned}
+ X_2:=\Tr H_2&=(k-1)^2+j(4-17k/4+13j/4)+P/12+Q/4,\\
+ X_3:=\Tr H_3&=(k-1)^2(k+2)+j\left(6+\frac{-210k^2+327kj-148j^2}{31}\right)\\
+ &\quad+\frac{(10m-3k)P+4p_1p_2p_3+(32m-9k)Q+8T-4F_*}{31}.
+\end{aligned}
+\end{equation}
+To derive them, at a point $z$ of barycentric coordinates $\beta$
+use $V=4\sum_{i<h}x_{ih}\beta_i\beta_h=y-|z|^2$. On a triangle
+the uniform mean satisfies
+$\EE V^n/C_n=H_n+1+n(s-1)$, $C_2=16/15$, $C_3=124/105$.
+On the tetrahedron integrate the divergence of $zV^n$. The transfer
+of the left hand side of this mean identity is
+\[
+       [(3+2n)\EE_{\rm tet} V^n-2ny\EE_{\rm tet} V^{n-1}]/(3C_n).
+\]
+In both expansions use $d!\prod h_i!/(d+\sum h_i)!$ for the mean
+of $\prod\beta_i^{h_i}$ in dimension $d$. Subtract $1+n(k-2j-1)$
+by \eqref{e:mean} to obtain \eqref{e:X}.
+
+\begin{lemma}\label{l:tet}
+For $0<k\le1$, put $C(k)=\lambda/k-D_2-(k+2)D_3$. Then
+\begin{equation}\label{e:tet}
+ \lambda(\Tr L+k-2j-2)-D_2X_2-D_3X_3+\tfrac{133}{50}j
+                      \ge(k-1)^2 C(k).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand \eqref{e:TL} to second order in $(2P+Q)/(3m^2)$ with
+nonnegative remainder and omit the mixed term. The increment in $P$
+is at least $P/(3m^3)+P^2/(6m^5)$. Since
+$|p_1p_2p_3|\le P^{3/2}/(3\sqrt6)$, the coefficient after division
+by $P$ is bounded below by
+\[
+ \frac{\lambda}{3m^3}-\frac{D_2}{12}
+       -\frac{D_3(10m-3k)}{31}
+       -\frac{4D_3^2m^5}{9\cdot31^2\lambda}
+\]
+by completing the square in $\sqrt P$. The first test in
+\texttt{tet} proves positivity after multiplication by $m^3\sqrt k$,
+on $0\le\sqrt k,m/k\le1$.
+
+If $j=0$ then $Q=0$ and the remaining terms give equality.
+Otherwise set $u=Q/(9mj)$, $w=m/k$ and $d=\sqrt{mju/3}$.
+For $Q>0$ we have $|F_*|/Q\le d$, and \eqref{e:tetdata} yields
+\[
+ -8m-4d\le(8T-4F_*)/Q\le\min(4m+4d,4m-12mu+20d).
+\]
+For $Q=0$ omit terms multiplied by $Q$. The remaining part of the
+bound for $\Tr L$ is $1/m+Q(1+Q/(4m^2))/(6m^3)$.
+Subtract the right side of \eqref{e:tet} and multiply by $k^{5/2}/j$.
+For clarity, put $\widehat D_i=k^{3/2}D_i$, and let $F$ run through
+the interval just displayed. With $W=1/\max(w,1/100)$ a lower
+bound is
+\[
+\begin{aligned}
+ &\frac{17}{25}\left[W-2k^2+\frac32u W^2
+                   \left(1+\frac94 u(j/k) W\right)\right]\\
+ &+k\left[\frac{133}{50}k^{3/2}
+ -\widehat D_2(4-17k/4+13j/4)
+ -\widehat D_3\left(6+\frac{-210k^2+327kj-148j^2}{31}\right)\right]\\
+ &-9kmu\left[\widehat D_2/4+\widehat D_3(32m-9k+F)/31\right].
+\end{aligned}
+\]
+Here $1/w$ was decreased only in positive terms. The second test
+in \texttt{tet} proves positivity in the unit cube
+$(\sqrt k,j/k,u)$.
+\end{proof}
+
+Since $4e/3=2j$, a sufficient pair of inequalities for $R_3\ge0$
+is now
+\begin{equation}\label{e:target}
+ B\le-\frac{133}{100}\alpha,\qquad
+ A+(k-1)B+\alpha(k-1)^2 C(k)\ge0 .
+\end{equation}
+The same constant occurs twice in \eqref{e:tet} because a loss
+of $133j/50$ there is paid by $-2jB$.
+
+\section{The affine range}\label{s:low}
+
+We prove Proposition~\ref{p:rem} first for low $R$ and $0<y\le b$.
+Two reductions will also be useful at larger radii. First, for
+\eqref{e:affine} the triangle sign follows from
+\begin{equation}\label{e:needle}
+                   B'\ge0,\qquad yJ-2(y-a)B'\ge0 .
+\end{equation}
+Indeed for fixed $s$ interpolate in $0\le e\le y-as$. At zero the
+value is $2aB'(s-1)^2$. At the upper end it is affine in
+$0\le s\le y/a$, with the new endpoint $s=0$ giving the second
+condition. Second, putting $s_z=y+z(b-y)$, \eqref{e:fit} yields
+\begin{equation}\label{e:tangent}
+ \frac{A(y)+(k-1)B(y)}{(b-y)^2}
+       =\int_0^1\left[z A''(s_z)+\frac{B'(s_z)}{b}\right]\dd z
+                      \qquad (y<b).
+\end{equation}
+This follows by writing the numerator as
+$A(y)-A(b)-(y-b)A'(b)+(b-y)(B(b)-B(y))/b$.
+The factor $z$ is important close to covering.
+
+\subsection{A basis above the cutoff}
+For $R\le a$ and $y\ge R$ all the arguments in the integrals for
+$A,B$ are at least $R$. Split the primitive of $\Phi$ at $R$.
+The pair $U,W$ is a linear combination of four pairs, the first
+two for inputs $E,D$, the other two
+\[
+       (Z_0,Z_0/(y-1)),\quad (0,Z_0),\qquad Z_0=1/[(y-1)q].
+\]
+The coefficients in order are
+\begin{equation}\label{e:four}
+\begin{aligned}
+ \beta&=1-lF(R),&\eta&=l-h,\\
+ \gamma_0&=l\int_1^R(F(R)-F(z))E(z)\dd z,&
+ \xi&=l(D(1)-F(R)/q(1)).
+\end{aligned}
+\end{equation}
+This representation also applies in the high range for $R\le a$
+when solving at $b$.
+
+For low $R$, \texttt{param.h} and \texttt{low.h} give
+\begin{equation}\label{e:v}
+ \sigma\le v/p\le38/5,\qquad
+ \sigma=\begin{cases}33/20& (120),\\311/100&(8),\end{cases}
+ \qquad \Phi(b)/(q(b)p)>97/20 .
+\end{equation}
+After division by $p$ the coefficients in \eqref{e:four} are
+affine in $v/p$. Indeed the four by four system with right side
+$(U,W,A,B)(b)/p=(1,-v/p,0,-9/2)$ is nonsingular by interval
+elimination in \texttt{psolve}. At both endpoints $\xi/p<0$,
+and the ratio $\gamma_0/(-\xi)$ is larger at the left endpoint.
+It is fractional linear and therefore decreases throughout. From
+\eqref{e:four} this ratio increases strictly with $R$, since
+$(F(R)-F(z))/(F(R)-F(1))$ increases for fixed $1<z<R$.
+Consequently $v/p$ decreases with $R$.
+
+\subsection{Below the cutoff and at the knot}
+On $y\le R$ we have $U_c=W_c=0$ and $A'_c\ge0$. Indeed for $y>R$
+\[
+ (F(y)-F(R))E(y)=\left(1-(R/y)^{3/2}\right)
+ \frac{\int_R^y\sqrt z/q(z)\dd z}{\int_R^y\sqrt z\dd z}\,\frac1{q(y)} .
+\]
+Each factor increases. The zero extension, the average defining
+$P_c$ and division by $q$ preserve monotonicity here.
+The enclosures in \texttt{lowpre} give
+\[
+ H'_0>0,\qquad J_0>0,\qquad A'_0<0,\qquad
+ B'_0>0,\quad A''_0>0\quad\text{(last two for $120$ only)}.
+\]
+They use the bounds $99/125\le h\le116/125$ for $120$ and
+$81/125\le h\le151/200$ for eight. If $R<a$, set
+$d=\sqrt{(a-R)/(a-y)}$. The change $u=dv$ gives
+\begin{equation}\label{e:below}
+\begin{aligned}
+ A_c(y)&=d A_c(R),& A'_c(y)&=d^3 A'_c(R),\\
+ B_c(y)&=d[B_c(R)+a(1-d^2)A'_c(R)],\\
+ B'_c(y)&=d^3[B'_c(R)+2(1-d^2)A'_c(R)/(a-R)] .
+\end{aligned}
+\end{equation}
+For the last formula differentiate and use \eqref{e:ode} at $R$.
+At $R=a$ the contributions below $a$ vanish. At the common
+cutoff $B'_c(a-)=0$ whereas
+$B'_c(a+)=(2a/15)lZ_0(a)F'(a)E(a)>0$.
+
+At $y=R$ the test \texttt{lowknot} gives the stated bounds on $h$,
+the lower bound in \eqref{e:v}, $B<0$, $A+(k-1)B>0$ and
+$B'_c(R+)>0$. For $120$ it also gives $A'(R)<0$, hence
+$A'(y)\le A'(R)<0$ up to $R$ and $B'>0$ by \eqref{e:below}.
+For eight its additional inequalities are
+\[
+ h\le H_*,\quad B'_c(R)>B_*,\quad
+ 2A'_c(R)/(a-R)>A_*,\quad A'_c(R)<-B(R)/b
+\]
+on the following intervals.
+\[
+\begin{array}{c rrr}
+\toprule
+ R&H_*&B_*&A_*\\
+\midrule
+ {[121/100,5/4]}&69/100&4&59/10\\
+ {[5/4,32/25]}&67/100&5&36/5\\
+ {[32/25,647/500]}&329/500&123/20&9\\
+ {[647/500,13/10]}&653/1000&7&41/4\\
+ {[13/10,1303/1000]}&13/20&743/100&219/20\\
+\bottomrule
+\end{array}
+\]
+In \eqref{e:below} the lower bound
+$d^3[B_*+(1-d^2)A_*]$ increases on $[0,1]$ since $3B_*>2A_*$.
+Use the right endpoint of each interval for $R$ in $d$. Add $B'_0$
+with $81/125\le h\le H_*$. The test \texttt{vert} proves positivity
+after multiplication by $2\sqrt y$. Thus $B<0$ up to $R$ for both
+counts and $A'+B/b<0$, so $A+(k-1)B$ decreases up to $R$.
+This proves \eqref{e:target} there. Also $H'>0$ and $J>0$,
+so \eqref{e:needle} applies.
+
+\subsection{Completion above the cutoff}
+In the four-pair basis normalised by $p$, \texttt{lowpost} proves
+\[
+ H'>0,\quad B<0,\quad B'>5,\quad yJ-2(y-a)B'>0,\quad
+ A+(k-1)B>0\quad(y<b).
+\]
+For the last sign it can use $A''>-5$ from $69/50$ to $b$ and
+\eqref{e:tangent}. These tests use $v/p=38/5$ throughout and
+$v/p=\sigma$ from the upper endpoint of the low range onwards.
+For smaller $y$ with $R\le y$, monotonicity allows $R=y$ as the
+other endpoint. At this knot the preceding subsection supplies
+the required signs with $B'>0$ in place of $B'>5$. All the
+required signs are linear in the normalised coefficients. Thus
+interpolation and \eqref{e:needle} prove the assertion through $b$
+in the low range.
+
+\section{Edges and tetrahedra in the high range}\label{s:high}
+
+\subsection{Bounds for the cap contribution}
+Write $R_0=1303/1000$, $\delta=b-R$, $L_q=t/(2q^2)$.
+For $120$ the parameter bounds are
+\[
+            3/4<h<793/1000,\qquad W_c(b)<31/50 .
+\]
+For eight the bounds are
+\begin{equation}\label{e:par}
+\begin{aligned}
+ &3/5<h<13/20,\quad 9p/2>133\alpha/100,\quad W_c(b)<99\alpha/50,\\
+ R<a:\quad &l>123/50,\quad B_c(a)<13/10,\quad
+                h>321/500\ \text{if }\alpha<1,\\
+ R\ge a:\quad &h<600999/10^6+27\delta/100,\quad
+        l\delta^2>103/1000,\quad A_c(b)<6\delta/5 .
+\end{aligned}
+\end{equation}
+These are the high range tests of \texttt{param.h}.
+On $R<y\le b$, \texttt{cap.h} proves
+\begin{equation}\label{e:cap}
+ (y-R)W'_c\ge W_c,\qquad H'_c/q=W'_c-L_q W_c>0,\qquad U_c''>0 .
+\end{equation}
+For eight it gives, with $c_*=49/50$,
+\begin{equation}\label{e:curve}
+ U_c''\ge\begin{cases}
+ 36 & R<a,\ y\le a,\\
+ 23 & R<a,\ y>a,\\
+ c_*/\delta^2 & R\ge a .
+ \end{cases}
+\end{equation}
+In particular the extension of $U_c$ by zero is convex and
+continuously differentiable. For the integral enclosures write
+$I=\int_R^y(F(z)-F(R))E(z)\dd z$, $d=y-R$, $L=L_q-1/(y-1)$.
+Then $U_c=lZ_0 I$, $W_c=U_c/(y-1)$ and
+\[
+ \frac{U_c''}{lZ_0}=F'E+I'(L_q-b/y+2L)
+                        +I(L^2+2L_q^2+(y-1)^{-2}).
+\]
+Enclose $I/d^2=\int_0^1 E(R+vd)\int_0^v F'(R+ud)\dd u\dd v$
+on equal subdivisions in each variable, weighting diagonal squares
+by one half. Use the fundamental theorem for $I'/d$.
+This removes the zeros at the cutoff. The grids have $4,16$ or $96$
+subintervals per axis.
+
+Consequently
+\begin{equation}\label{e:bc}
+ B'_c\ge a\int_0^1u^2(1-u^2)U_c''(a+(y-a)u^2)\dd u\ge0,
+              \qquad J_c\ge0 .
+\end{equation}
+For the second sign, if $y\le a$ then $A'_c\ge U'_c(y)/3$.
+For $y>a$ bound $A_c$ by integrating the chord to get
+$2A'_c\ge2(U_c(y)-U_c(a))/(3(y-a))$. By convexity both estimates
+on the active interval imply
+\[
+        2A'_c\ge\frac{2U_c(y)}{3(y-\min(a,R))}
+                   \ge\frac32 W_c(y),
+\]
+since $4(y-1)\ge9(y-R_0)$. Else $W_c=0$.
+
+We shall also need $B_c\ge6A_c$ for $y>a$. Use $W_c(z)\ge2U_c(z)$
+and $1-u^2\ge2u(1-u)$ in \eqref{e:fields}. Integration by parts gives
+\[
+             B_c\ge2A_c+a(A_c-U_c(a))/(y-a).
+\]
+If $R<a$, convexity gives
+$A_c\ge U_c(a)(1+(y-a)/(3(a-R)))$. Otherwise $U_c(a)=0$.
+Thus the extra coefficient of $A_c$ is at least
+$a/(y-a+3(a-R)_+)>4$.
+
+\subsection{Edge inequality}
+To obtain $R_1/q$, subtract from \eqref{e:affine} the operator
+$1+(y-s)(\partial_y-L_q)$ applied to $\Delta(G_1/q)$.
+On the coefficient $W_c/y$ the cost is affine in $s$, with values
+$H'_c/q$ at zero and $W_c/y$ at $y$. The second does not exceed
+the first, since $1/(y-R)\ge 1/y+L_q$ when active by $L_q\le1$
+and \eqref{e:cap}. Hence the first term costs at most
+$(49/50)(s-1)^2 H'_c/q$.
+
+For $120$, $H'_0>0$ by \texttt{base.h}. For eight, \texttt{edge.h}
+proves
+\[
+ H'_0/q >
+ [1+(y-s)(\partial_y-L_q)]
+              \left(\mu\frac{f(s)}{(s-1)^2}+K\right).
+\]
+Indeed $f(s)/(s-1)^2=(\sqrt s+2)/(2\sqrt s(1+\sqrt s)^2)$.
+Use $x=\sqrt k$, $z=\sqrt{s/y}$ in the unit square and scale by
+$x^3$. The cost of the $\mu$ term becomes
+\[
+ \frac{97(\sqrt s+2)}{200\sqrt b(1+\sqrt s)^2}
+             \left(z-\frac{(1-z^2)y L_q}{z}\right).
+\]
+The nonpositive singular term may be omitted at zero. The same file
+gives $H'_0>0$ up to $a$. For $\alpha<1$ and $y\ge a$ the remaining
+fraction is covered by the additional bound in \texttt{cap.h}
+on $R_0\le R\le53/40$,
+\[
+           \tfrac7{25}\min(0,H'_0/q)+\tfrac1{50}H'_c/q>0 .
+\]
+It uses $l\ge123/50$ and the same scaling. This proves the edge
+inequality with strictness when $s\ne1$.
+
+\subsection{Tetrahedron inequality}
+For $120$, \texttt{base.h} gives $B'_0>0$, the second inequality
+of \eqref{e:target} below $a$ where the cap terms vanish, and
+$A''_0>0$ above $a$. Thus $B\le B(b)<0$, and above $a$ we use
+\eqref{e:tangent} and convexity of $A_c$.
+
+For eight and $y\le a$, \texttt{base.h} gives $B_0<-263/100$
+and proves the second inequality of \eqref{e:target} with
+$A_0,B_0+13/10$ for $\alpha=0,1$. For $\alpha=1$ multiply by
+$k^{3/2}$. Interpolate, using $A_c\ge0$ and
+$B_c\le B_c(a)\le13/10$. For $a\le y\le b$ the same file gives
+\begin{equation}\label{e:big}
+\begin{aligned}
+ &A'_0<0,\qquad A''_0>-29/20,\qquad B_0<-3,\qquad -73/50<B'_0<0,\\
+ &0<B'_D<17/4,\qquad C(k)>-16/5 ,
+\end{aligned}
+\end{equation}
+where $B_D$ is the contribution for input $\Phi=D$. If $a\le y\le R$
+the cap terms vanish and $A_0(y)\ge A_0(b)=-A_c(b)\ge-6(b-R)/5$.
+With $u=1-k\le1/9$ the second left hand side in \eqref{e:target}
+is at least $-6bu/5+3u-16u^2/5\ge0$.
+
+Now let $y\ge\max(a,R)$. If $R<a$, \eqref{e:curve} and
+\eqref{e:bc} give $A_c''\ge23/5$ and $B_c'\ge46a/15$.
+Hence $B\le B(b)$ and \eqref{e:tangent} gives the second assertion
+of \eqref{e:target}, since
+\[
+    \frac{23/5-29/20}{2}+\frac{46a/15-73/50}{b}>\frac{16}{5b^2}.
+\]
+
+\begin{lemma}\label{l:tangent}
+For eight sites and $a\le R\le y<b$ we have
+\begin{align}
+ \frac{B(b)-B(y)}{b-y}&\ge\frac{473}{750},\label{e:mb}\\
+ \frac{A(y)+(k-1)B(y)+(k-1)^2 C(k)}{(b-y)^2}
+                   &\ge\frac{5627}{9000}.\label{e:mg}
+\end{align}
+\end{lemma}
+\begin{proof}
+At $s>R$ put $v^2=(R-a)/(s-a)$. In both integrals for the cap
+derivatives the active part is $v<u\le1$. Thus
+\begin{equation}\label{e:active}
+ A''_c(s)\ge\frac{c_*}{5\delta^2}(1-v^5),\qquad
+ B'_c(s)\ge\frac{2ac_*}{15\delta^2}
+                        \left(\frac{s-R}{s-a}\right)^2 .
+\end{equation}
+For the latter use
+\[
+ \int_v^1u^2(1-u^2)\dd u-\frac2{15}(1-v^2)^2
+                 =\frac{v^2(1-v)^2(3v+4)}{15}\ge0 .
+\]
+Set $D=b-a=1/6$. At $s=s_z=y+z(b-y)$, $0<z<1$,
+\[
+  1-v^2=\frac{(1-z)(y-R)+z\delta}{s_z-a}
+                                     \ge\frac{z\delta}{D}.
+\]
+Since $1-v^5\ge1-v^2$ and $\delta\le D$ we obtain
+\[
+           A''_c(s_z)\ge\frac{c_*z}{5D^2},\qquad
+           B'_c(s_z)\ge\frac{2ac_*z^2}{15D^2}.
+\]
+Integrating the second inequality and using \eqref{e:big} gives
+the lower bound
+\[
+                 m_*=\frac{2ac_*}{45D^2}-\frac{73}{50}=\frac{473}{750}
+\]
+on the mean slope of $B$.
+Integrate the first inequality with weight $z$. By
+\eqref{e:tangent} and \eqref{e:big} the lower bound in
+\eqref{e:mg} is
+\[
+           \frac{c_*}{15D^2}-\frac{29}{40}
+                +\frac{m_*}{b}-\frac{16}{5b^2}=\frac{5627}{9000}.
+\]
+\end{proof}
+
+Together with \eqref{e:end} and \eqref{e:par} this proves
+\eqref{e:target} up to and including $b$. In particular the
+argument requires no lower cutoff on $b-R$. The numerical
+inequalities of this section are imposed in \texttt{bounds.h}
+and \texttt{identities.py} as well as the field enclosures.
+For Lemma~\ref{l:tangent} the replay requires exact agreement of
+the rational constants in the two calculations.
+
+\section{Triangle inequality in the high range}\label{s:triangles}
+
+Put $D_i^*=D_i+2(y-Y)D_i'$ and $\lambda^*=\lambda Y/y$.
+In \eqref{e:remainders} the correction to the affine $R_2$ is
+\begin{equation}\label{e:cost}
+ \alpha\cc+\frac{49W_c}{50y}Z,\qquad
+ \cc=\mu\Tr f+KZ-\lambda^*(L+s-2)+D_2^*H_2+D_3^*H_3 .
+\end{equation}
+Here $\lambda^*=\lambda+2(y-Y)\lambda'$. The square term is
+nonnegative by \eqref{e:Z}. The sign of $(s-1)(Y-a)$ determines
+which endpoint of the enclosure for $B'_0$ we need.
+
+\subsection{Nonnegative multiplier}
+Outside the region $s<1$, $Y>a$ the multiplier of $B'$ is
+nonnegative since $Y\ge as$. For $120$, \texttt{base.h} gives
+\eqref{e:needle} for input $E-hD$, sometimes via $J_0>0$ below
+$a$. The cap part is nonnegative by \eqref{e:bc}.
+
+For eight, the first test in \texttt{shapes.h} (mode 0) gives
+\begin{equation}\label{e:mode0}
+             2B'_*(s-1)(Y-a)+eJ_0+\cc\ge0 .
+\end{equation}
+Use for $B'_*$ the lower bound on $B'_0$ for $3/5\le h\le13/20$,
+but when $y>a$ reduce the upper endpoint for $h$ to
+\[
+                     \min(13/20,301/500+27(b-y)/100).
+\]
+This reduction is made only for the $B'_0$ term. Below we give
+the reduction of \eqref{e:mode0} to interval tests on the unit cube.
+
+Multiply \eqref{e:mode0} by $\alpha$. We have $J_0>0$ by
+\texttt{base.h} and $J_c\ge0$. It remains to justify
+$B'_0+B'_c\ge\alpha B'_*$.
+\begin{itemize}
+\item If $y\le a$ and $\alpha=1$ this follows directly. For
+$\alpha<1$, \texttt{middle.h} gives
+$(1-\alpha)B'_0+B'_c>0$, using $321/500\le h\le13/20$.
+Here $R<a$. The lower bound for $B'_c$ is
+$36ad^3(1/3-d^2/5)$ by \eqref{e:curve} and \eqref{e:bc},
+where $d=1$ if $y\ge R$ and otherwise $d$ is as in
+\eqref{e:below}. The bound increases in $d$, so use the largest
+$R$ in the band.
+\item For $y>a$ and $R<a$ we have $B'_0+B'_c>0$ and $B'_*<0$
+by \eqref{e:big} and the cap derivative bound.
+\item For $y>a$ and $R\ge a$ we have $\alpha=1$.
+By \eqref{e:par} and $0<B'_D<17/4$ the possible cost of reducing
+the endpoint is at most
+\[
+             \frac{17}4\left(\frac{27}{100}(y-R)-\frac1{1000}\right)_+.
+\]
+For $y>R$, \eqref{e:active} gives
+$B'_c(y)\ge c_*(2a/15)6^4(y-R)^2$. Subtracting the untruncated
+affine expression leaves a quadratic with positive leading
+coefficient and negative discriminant. For $y\le R$ there is no
+cost.
+\end{itemize}
+
+\subsection{Negative multiplier}
+Suppose $s<1$ and $Y>a$. Put
+\[
+ \theta=(Y-a)/(y-a),\qquad
+ M(s)=\max(3(1-s)-1/4,3(1-s)/2).
+\]
+We claim that the affine contribution of the cap part is at least
+$-\theta W_c M(s)$. Interpolate in $Y$ from $a$, where this
+contribution is nonnegative. At $Y=y$, by \eqref{e:ode}, it is
+\[
+         (1-y/2-3(1-s))W_c-A_c+(1-s)B_c .
+\]
+For $s\le5/6$ use $B_c\ge6A_c$ and $1-y/2\ge1/4$.
+Between $5/6$ and $1$ interpolate with the nonnegative value at
+$1$ supplied by $J_c\ge0$.
+
+Define
+\[
+ w_*=\begin{cases}
+ \min(31/50,4(y-a)+7/100)& (120),\\
+ \min(99/50,101(y-a)/10+31/100)& (8).
+ \end{cases}
+\]
+This bounds $W_c$ for $120$ and $W_c/\alpha$ for eight. Indeed
+\eqref{e:cap} gives $W_c(y)\le W_c(b)(y-R)_+/(b-R)$. Use $R\ge a$
+for $120$. For eight the affine bound $(99/50)(y-R_0)/(b-R_0)$
+has slope below $101/10$ and value below $31/100$ at $a$.
+
+The remaining two tests in \texttt{shapes.h} (mode 2 for $120$ and
+mode 1 for eight) give
+\begin{equation}\label{e:mode1}
+ 2B'_0(s-1)(Y-a)+eJ_0+\ind_{\{N=8\}}\cc
+             \ge w_*[\theta M(s)-49Z/(50y)]_+.
+\end{equation}
+Now use the upper bound on $B'_0$ with the full $h$ interval.
+For eight multiply by $\alpha$. The remaining fraction of the
+affine contribution of input $E-hD$ is nonnegative since $B'_0<0$
+and $J_0>0$ here. This proves the required comparison by
+\eqref{e:cost}.
+
+\subsection{The interval inequalities on shapes}\label{s:shapeform}
+For clarity we give the cancellation used near the regular triangle.
+Use
+\[
+ x=\sqrt k,\quad S=s/k,\quad E_*=e/k,\quad T=Y/k,\quad
+ d_2=(s-1)^2,\quad \mu_0=97/100,\quad\lambda_0=17/25 .
+\]
+Multiply \eqref{e:mode0} and \eqref{e:mode1} by $x^3$. In mode 0
+take $S=9z^2/8$ and $T=aS+(b-aS)t'$ with $(x,z,t')$ in the unit
+cube. Only the part with nonnegative multiplier is needed. In the
+other two modes take $s=z^2$, $\theta=t'$ and $\sqrt{a/b}\le x\le1$.
+
+By \eqref{e:edgeav}
+\[
+        \Tr f\ge\sqrt{Y/3}\,L+1/(3\sqrt s)+(s-3)/2-3e/4.
+\]
+The coefficient of $L$ in the scaled bound on $\cc$ is $k\omega_0$
+with
+$\omega_0=\sqrt{T/3}(\mu_0-2\lambda_0\sqrt{T/3})\ge0$.
+Near $S=0$ one may discard it and multiply by $\sqrt S$.
+Otherwise use $L\ge1/s$ or the identity
+\[
+ L=1/s+\frac{2w}{3s^3 d(1+d)},\qquad d=\sqrt{1-2w/(3s^2)} .
+\]
+For an upper bound on $d$ use one, or subdivide the interval for
+$\nu$ in \eqref{e:nu} into twelve pieces and use the expression
+under the square root increased to at least $1/10000$.
+At $L=1/s$ the $\mu,\lambda^*$ part before scaling becomes
+\[
+ \mu f(s)-\lambda^* d_2/s
+ +e\mu\left(\frac1{\sqrt3\,s(\sqrt Y+\sqrt{as})}-\frac34\right).
+\]
+This uses $\sqrt Y-\sqrt{as}=e/(\sqrt Y+\sqrt{as})$.
+
+In the eight-point tests write
+$D=x^3 D_2^*$, $G=x^3 D_3^*$, $K_0=x^3K$, $J_*=x^3J_0$
+and $B_*$ for the selected endpoint of $2x^3B'_0$.
+After splitting $Y=as+e$ in $\lambda^*$, a lower bound on the
+scaled left hand side is $d_2 F+E_*(L_1+\nu M_1)$, where
+\begin{align*}
+ F&=aB_*+K_0+D+(s+2)G+
+ \frac{\mu_0(\sqrt s+2)}{2\sqrt S(1+\sqrt s)^2}-\frac{\lambda_0 a}{b},\\
+ L_1&=k[J_*+B_*(s-1)+K_0(3-15s/4)+3Gs^2/31]-3\mu_0x^3/4\\
+ &\qquad+\left[\frac{\mu_0}{\sqrt3(\sqrt T+\sqrt{aS})}
+                           -\frac{\lambda_0 d_2}{b}\right]/S,\\
+ M_1&=ks[K_0/2+D/12+G(9s-2Y)/31]+\omega_0/(3S^2).
+\end{align*}
+For the sharper subdivision replace the last term by
+$2\omega_0/(3S^2d(1+d))$. The two coefficients of $d_2,E_*$
+can be tested separately or in combination. For \eqref{e:mode1}
+one may impose the bounds at both endpoints of $[0,w_*]$ before
+separating coefficients, or subtract the positive part displayed
+there. For $s\ge21/25$ use also $M(s)=3(1-s)/2\le3e/(2a)$ and
+$Y-a\le e$. This permits subtraction of the loss entirely from the
+coefficient of $e=kE_*$. For $120$ the test uses just this
+estimate or the direct bound \eqref{e:mode1} without $\cc$.
+These alternatives cover the unit boxes by the interval procedure
+of Section~\ref{s:cert}.
+
+\section{The continuation beyond the reference cells}\label{s:tail}
+
+For $y>b$ set $c=b/y$. For both $G_1/q$ and $G_2$ evaluate
+the field at $b$ with every edge number multiplied by $c$, then
+multiply the result by $c^\gamma$, where
+\begin{equation}\label{e:gamma}
+ \gamma=\frac{23}{2}-\frac vp
+        -\frac{2\alpha(3D_3(b)+D_2(b)-\lambda(b))}{9p/2}>\frac52 .
+\end{equation}
+Here and below values at $b$ mean $k=1$. The inequality follows
+from the parameter enclosures. The fields are continuous. All
+face data transform by similarity, so the affine weights do not
+change. This gives $R_3\ge0$ immediately.
+
+In the next calculation $s,Y$ and the other triangle data are the
+rescaled ones. Divide $R_2$ by $c^\gamma$. Keep the affine part
+of \eqref{e:affine} at $b$. For the corrections in \eqref{e:cost}
+replace $\lambda^*,D_2^*,D_3^*$ by the values of $\lambda,D_2,D_3$
+at $b$ multiplied respectively by
+\[
+           1-2(1-Y/b)(\gamma+i),\qquad i=-1,2,3 .
+\]
+To see this, the Euler derivative in all edge numbers sends
+$L+s-2$ to $-(L+s-2)+2(s-1)$ and $H_i$ to
+$iH_i+i(i-1)(s-1)$. The constant discrepancy cancels by
+\eqref{e:fit}. Removing the factor $2(1-Y/b)(s-1)$, the linear
+discrepancy is
+\[
+ (\gamma+1)B(b)+bB'(b)
+       +\alpha(2\lambda(b)-2D_2(b)-6D_3(b))=0
+\]
+by \eqref{e:end} and \eqref{e:gamma}. Thus the low case follows
+from the triangle assertion at $b$. In the high case
+\texttt{tail.h} uses the calculation of Section~\ref{s:shapeform}
+at $k=1$ with these effective coefficients and the full square
+coefficient at $b$. The effective $\lambda$ is at most
+$\lambda(b)Y/b$, so the coefficient of $L$ remains nonnegative.
+For eight divide by $\alpha$ before imposing the bounds. For $120$
+only the affine and square terms occur.
+
+For an edge let $s$ be its rescaled number, $w=1-s/b$ and
+$L_1(s)=G_1(b,s)/(q(b)p)$. Since $l>h$,
+$G_0(y)\ge c^{3/2}G_0(b)$. On multiplying $R_1$ by $q(y)$ and
+dividing by $c^{3/2}q(b)^2p$ it suffices to have
+\begin{equation}\label{e:tail}
+ \frac{\Phi(b)}{q(b)p}>
+ [L_1(1-\gamma w)-wsL_1']_+
+ +\left[-\frac{tbwL_1}{2q(b)^2}\right]_+ .
+\end{equation}
+Here the prime on $L_1$ denotes the derivative in $s$.
+Indeed the first term has multiplier
+$c^{\gamma-3/2}q(y)^2/q(b)^2$ and the second $c^{\gamma-5/2}$,
+both at most one.
+
+The test \texttt{econt} proves \eqref{e:tail} on
+$0<\sqrt s\le\sqrt b$. The singular term from $s^{-1/2}$ has
+first coefficient proportional to $1-(\gamma-1/2)w$ and nonpositive
+second coefficient. It is omitted at zero only with nonpositive
+sign. In the low case use \eqref{e:v}. In the high case the
+parameter intervals are collected into groups by taking interval
+hulls, and every nonempty group is used. When the numerator on
+the left has been multiplied by $\delta$ the test divides by
+$\max(\delta,1/10000)$, which is sufficient since success also
+implies positivity of the numerator. This completes the proof of
+Proposition~\ref{p:rem}.
+
+\section{Limits and equality}\label{s:limits}
+
+For an affine triangle field $G_2$ the tetrahedron remainder in
+\eqref{e:affine} vanishes at $y=b$ for every tetrahedron with
+$e=0$. These are exactly disphenoids. Indeed in the notation of
+Section~\ref{s:geometry}, $g=0$ implies $q_i=0$ for each $i$,
+and the converse holds since the $v_i$ span three-space. By
+continuation the same family gives zero for $y>b$. This applies
+in the low range for both counts and throughout for $120$.
+In the high eight-point range the strictly positive coefficient
+of $P$ in Lemma~\ref{l:tet} rules out nonregular disphenoids
+at the reference level. We will not require rigidity of $R_3$.
+
+\subsection{Zero in the hull}
+Suppose first that zero belongs to the hull. For at least five
+labelled points, perturb the list slightly to have full affine
+dimension. A convex combination that gave zero now gives a point
+near zero. Mix in a vanishing weight of an interior point to get
+an interior point tending to zero. Subtract this point and normalise
+each resulting vector individually. Positive spanning is preserved.
+A further arbitrarily small perturbation gives the simplicial case.
+Continuity of union area follows by dominated convergence off the
+cap boundaries. Thus the lower bound from \eqref{e:gap} passes to
+the original list. If sites repeat, discard repetitions and if
+necessary add distinct sites to obtain $N-1$ sites. This can only
+increase coverage, and the last term in \eqref{e:gap} gives
+$l(\un_X-\un_{X_N})\ge4\pi t^{3/2}/3>0$.
+
+For distinct sites take a closest pair with edge number $s$.
+At the midpoint of its short great-circle arc these sites alone
+maximise the scalar product. Any third maximiser would force
+equality in the triangle inequality along a short geodesic and
+hence a repeated endpoint. There is a closed patch of positive
+area in the bisector with a strict gap to all other sites and
+$q>0$, avoiding the exceptional levels of the fields. Such levels
+have measure zero there. If $s\ne1$, strictness of $R_1$ gives
+a positive integral on this patch bounded away from zero along
+the generic approximants. Indeed rotate the patch to each nearby
+bisector. The strict gap persists, the integrand is continuous
+there, and the edge length has positive limit. Thus equality
+forces $s=1$, giving a packing at the reference separation.
+Proposition~\ref{p:lens} gives congruence.
+
+\subsection{Zero outside the hull}
+If a global maximiser with zero outside exists, choose one minimising
+the norm of the sum of sites among such maximisers. This family
+is compact. Interior containment is open and a boundary limit
+would be a maximiser with zero on the boundary, impossible by the
+preceding result. Take a unit normal $n$ with $\pr{n}{u_i}>0$
+for every $i$. Reflect one site $u_j$ in $n^\perp$. In each
+reflection pair of query points, every cap covering just one
+member originally covered the positive member. Reflecting one
+cap therefore cannot reduce the number covered. The squared norm
+of the site sum drops by
+$4\pr{n}{u_j}\sum_{i\ne j}\pr{n}{u_i}>0$.
+The changed product with any one other site is a nonconstant
+quadratic on the open set of separating directions. Choose $n$
+so this product avoids the finite reference list. The new
+maximiser must still have zero exterior by the result for hulls
+containing zero, contradicting minimality.
+
+\subsection{The covering endpoint}
+We give an alternative to invoking \cite{cover}. If $X$ attains
+full area at $r_C$, its caps cover by closedness. Thus its hull
+contains the ball of radius $q_b=q(b)$ centred at zero. For any
+direction $n$ with $q(n)=q_b$ the point $q_b n$ is on the boundary.
+Every facet through that point has unit normal $m$ with
+$q_b\pr{m}{n}\ge q_b$, hence $m=n$. There are only finitely many
+such directions and each contact is in the relative interior of
+a facet. A three-dimensional disk of some radius $d>0$ about
+the contact in the facet gives
+\[
+              q(x)\ge q_b\cos\theta+d\sin\theta,\qquad
+                         \theta=\angle(x,n).
+\]
+As $\delta=b-R\downarrow0$, the threshold is $q_b+O(\delta)$.
+By compactness away from the contacts, uncovered points lie in
+finitely many angular balls of radii $O(\delta)$.
+Consequently $\un_X=O(\delta^3)$.
+
+The normalised solve of Section~\ref{s:cert} gives
+$l\delta^2=O(1)$, so $0\le l(\un_X-\un_{X_N})=O(\delta)$.
+This excludes repetitions. If the list is incongruent, packing
+rigidity gives a closest pair with $s<1$. At the midpoint $y=s$,
+so take the patch above with $y<1$. The cap term vanishes there.
+The strict edge bound for $120$ or the bound with $\alpha=1$
+for eight is uniform on that patch over the closed high interval
+of $h$, also for nearby approximants. Thus \eqref{e:gap} has a
+fixed positive lower bound, a contradiction. This proves
+Theorem~\ref{th:main}.
+
+\section{Finite enclosures}\label{s:cert}
+
+The source archive contains the complete certificate. From the
+directory containing the source run
+\begin{center}
+\texttt{bash anc/replay.sh}
+\end{center}
+with Python 3.8 or later and a GNU C++ compiler supporting C++20.
+No external input data are needed. The script runs the rational
+inequalities, the two packing bounds, the series generation and
+the transfer bounds. The optional \texttt{algebra.py} uses SymPy
+for the rational-function identities. It is independent of the
+interval calculations.
+
+\subsection{Arithmetic and domains}
+The packing polynomial uses exact arithmetic in $\mathbb Q(\sqrt5)$.
+For the transfer, \texttt{tables.py} encloses coefficients by
+integer multiples of $10^{-1260}$ with integer floor, ceiling
+and square root. Inverse square roots of series use
+$2XZ'+X'Z=0$ for $Z=X^{-1/2}$. The output endpoints are rounded
+outwards in units of $10^{-22}$. They are read by interval operations
+in \texttt{cert.cpp}. The integer $10^{22}=2^{22}5^{22}$ is exactly
+representable in binary64.
+
+The interval programs use IEEE binary64 with gradual underflow,
+round to nearest, correctly rounded basic operations and square
+root, without contraction or fast arithmetic transformations.
+Rounded elementary results are enlarged by one adjacent number on
+each side. Exact zeros and one-sided domain bounds may be imposed
+afterwards. The transfer program widens scalar decimal constants
+on conversion. Two-endpoint intervals have binary endpoints,
+with outward padding or overlap for the rational cutoffs. For
+example
+\[
+ \frac{9428}{10000}<\sqrt{a/b}<\frac{94281}{100000}
+       <\frac{94282}{100000},\qquad b(933/1000)^2>R_0 .
+\]
+The packing programs use dyadic subdivision and rational constants
+enclosed by interval division. Comparisons deciding a mesh size or
+order of subdivision need no accuracy assumption. Both children
+contain their shared boundary. Division by an interval containing
+zero and exhaustion of the subdivision limits cause failure.
+
+For the small-$y$ tests the variable is $x=\sqrt{y/b}$.
+The stored derivatives of $A,B$ are taken with respect to
+$r=\sqrt y$ in this section only. The quantities used by
+\texttt{Pre} are
+\[
+ x^3J=\frac{x^2}{\sqrt b}(A_r-b rW),\quad
+ x^3 B'=\frac{x^2B_r}{2\sqrt b},\quad
+ x^3H'/q=\frac{r(rW)_r-rW-ty(rW)/(1-ty)}{2b\sqrt b}.
+\]
+These eliminate apparent singularities at zero. For each of the
+two inputs $E,D$ the program forms all linear combinations using
+interval coefficients or their endpoints. The tests in
+\texttt{run.h} call the tetrahedron, edge, cap, scalar, triangle,
+parameter and continuation routines. The transfer calculation visits
+$5592268$ interval nodes with the supplied subdivision rules.
+
+\subsection{The two basic inputs}
+Put $p_0=\sqrt a$, $c=2/3$ and $z=(p_0-r)/(p_0-cr)$.
+Expand $rU,rW,A,B$ at $z=0$, needed for $|z|\le1$.
+Primitives of $E,D$ in $y$ are
+\[
+            -2q/r,\qquad -3q\arcsin(\sqrt t\,r)/(t^{3/2}r).
+\]
+The second multiplied by $r/q$ is obtained by integrating the
+derivative of the arcsine. Its initial value and the subtraction
+at $1$ use the series of $D$ in $ty$ with first term one and
+successive ratios $2(j+2)ty/(2j+5)$, $j\ge0$, from differentiating
+$FE$. The tails at $1$ and $a$ after indices $4400$ and $7800$
+are at most $2^{-4400}$ and $3(2/3)^{7801}$ respectively.
+The equations for the other two fields are
+\[
+          (r^2-a)A_r+rA=rU,\qquad (r^2-a)B_r+rB=rW+a A_r .
+\]
+In $z$ the operator on the left multiplied by $(1-cz)/p_0$ is
+$z(2-(1+c)z)(1-cz)\partial_z+(1-z)$. Thus the triangular
+coefficient recursion divides by $2j+1$ at index $j$.
+
+For a Cauchy estimate put $r_*=27/25$. On $|z|\le r_*$ we have
+$|r|\le p_0(1+r_*)/(1+cr_*)<7/5$ by the circle map. Hence
+$|ty|<49/50$, $|D|\le50$ and $|1/q|<8$. The singularity at $r=1$
+is removable and $r=-1$ lies outside. On the contour
+$|y-1|>1/100$ by the two roots $(3\pm\sqrt3)/4$ in $z$.
+Using the first primitive and integrating $D$ from $1$ in
+$|y|\le49/25$ gives $|rU|<10^5$, $|rW|<10^7$ there.
+For the equation with input $f=rU$, use the square-root integrating
+factor and substitute $zu^2$ along the radius. The kernel multiplying
+$f(zu^2)$, integrated on $0\le u\le1$, is
+\[
+ \frac{2(1-cz)}
+ {p_0(1-czu^2)\sqrt{(2-(1+c)z)(2-(1+c)zu^2)}} .
+\]
+It is analytic and bounded by $100$ in modulus. On the contour
+$|r^2-a|>3/100$ by factorisation. The equation bounds $A_r$
+there, and applying the same kernel estimate to the second input
+$rW+aA_r$ bounds all four fields by $10^{15}$.
+From index $1400$ onwards, through two derivatives on $|z|\le1$,
+the error by geometric summation is below
+$20\cdot10^{15}\cdot1400^2/r_*^{1400}<10^{-15}$.
+The generator discards final terms of the finite series only up to
+another $10^{-15}$, weighted by the square of the index. Before
+differentiating by the chain rule in $r$ the evaluator pads by
+$2\cdot10^{-15}$.
+
+\subsection{Terms for cutoffs below the triangle level}
+For the extra pairs of \eqref{e:four} use $x=3(y-a)$. The series
+of $1/q$ has positive coefficients summing to at most $\sqrt6$
+at $x=1$, and $1/(y-1)=3/(1+x)$. For the corresponding averages
+\[
+ A_i=U_i/(2i+1),\qquad B_i=(W_i+6a(i+1)A_{i+1})/(2i+1)
+\]
+in this coordinate. The four series are bounded coefficientwise
+by $1000(i+1)$. On $|x|\le83/100$ the tail from $350$ through
+two derivatives is below
+$10\cdot1000\cdot350^3(83/100)^{348}<10^{-14}$.
+
+For $x=3(R-1)$ store $F(R)$ and $\Gamma=\gamma_0/l$ from
+\eqref{e:four}, using
+\[
+ dF/dx=\sqrt R/(2q(R)),\qquad
+ d\Gamma/dx=\sqrt R\,q(1)/q(R)-1 .
+\]
+Both are analytic and bounded by $100$ on $|x|\le5/2$, since
+$|R|\le11/6$ and $|1-tR|\ge1/12$. Only values are needed.
+On $|x|\le1$ the tail from $65$ is below $5000(2/5)^{65}<10^{-15}$.
+
+\subsection{Normalisation at covering}
+For $R\ge a$ write $R=a+(b-a)z^2$, $0\le z\le1$,
+$\delta=b-R$, $w=1-z^2$. The unknowns in \eqref{e:fit} are
+now $h,l\delta^2$. Put $P=(b-y)/\delta$ for $R\le y\le b$.
+In this paragraph view $E,F',Z_0$ as functions of $V=(b-y)/(b-a)$,
+where $F'$ still denotes the original derivative.
+The normalised $U_c/(l\delta^2)$ equals
+\[
+ \widetilde U(P)=Z_0(wP)\int_P^1 E(wj)\int_j^1 F'(wi)\dd i\dd j .
+\]
+The similarly normalised $W_c$ is $\widetilde U/(y-1)$.
+For the averages at $b$ integrate on $z\le u\le1$, with
+$P=(1-u^2)/(1-z^2)$. For $B_c$ the normalised integrand is
+$\widetilde W-aP\widetilde U_P/(b-a)$. The mean of $P^i$ is
+\[
+      \int_0^1[v(1+d(1-v))]^i\dd v,\qquad d=(1-z)/(1+z).
+\]
+The coefficients in $d$ start at $1/(i+1)$ with successive ratios
+$(i-j)/(i+j+2)$. All are positive, so evaluate at the interval
+endpoints. Multiply by $1-z$ for the integral. To bound $A_c(b)/\delta$
+divide the mean by $(1+z)(b-a)$ before multiplying by $l\delta^2$.
+For $\delta\Phi(b)/q(b)$ use
+$(F(b)-F(R))/\delta=\int_0^1 F'(wi)\dd i$ in this coordinate.
+These expressions continue to $z=1$. Interval division in the
+two by two solve excludes zero in the determinant on the closed
+range, in particular giving bounded $l\delta^2$.
+
+The three kernels use degrees zero through $63$. On $|V|\le5/2$
+we have $|y|\ge13/12$, $|1-ty|\ge1/24$ and $|y-1|\ge1/12$,
+so each is bounded by $60$. Put $\epsilon=(2/5)^{64}$.
+Cauchy's estimate gives absolute coefficient sums and first
+derivative sums at most $100$, with tails on the unit disk at
+most $100\epsilon$ and $7000\epsilon$ respectively.
+For the triple product with the two integrals, on $0\le P\le1$
+the error is at most $3\cdot10^6\epsilon$ for values and below
+$10^9\epsilon$ for derivatives by the product rule. Division by
+$y-1$ costs a factor at most three. Before this division the
+polynomial for $\widetilde U$ has degree at most $191$ and absolute
+coefficient sum at most $4\cdot10^6$, since each definite integration
+costs at most two. Expansion with $2/(1-wP/3)$ through total degree
+$255$ thus costs at most $10^9/3^{64}$ in the tail. Even
+$10^{11}\epsilon+10^9/3^{64}<10^{-13}$, the allowance used for
+values and averages before the final parameter operations.
+
+\begin{thebibliography}{99}
+
+\bibitem{andreev}
+N.~N.~Andreev, \href{https://doi.org/10.1070/RM1999v054n01ABEH000123}{\emph{A spherical code}}, Russian Math. Surveys
+\textbf{54} (1999), 251--253.
+
+\bibitem{face}
+W.~Aquila, \href{https://github.com/wrenaquila7-sys/papers/blob/149f293052f59654ac2da72cece687a0efa4037a/papers/new-four-polytope-isoperimetry/main.pdf}{\emph{Isoperimetry for four-polytopes and the volume
+of the $600$-cell}}, preprint, December 2026.
+
+\bibitem{cover}
+W.~Aquila, \href{https://github.com/wrenaquila7-sys/papers/blob/80fcddcb8a1c3676cc97359ee5b5dbacc0a6f127/papers/new-three-sphere-covering/main.pdf}{\emph{The
+simplex bound for coverings of the three-sphere}}, preprint,
+December 2026.
+
+\bibitem{bkt}
+A.~Balitskiy, R.~Karasev and A.~Tsigler, \emph{Optimality of
+codes with respect to error probability in Gaussian noise}, 2017.
+\arx{1701.07986}.
+
+\bibitem{bs}
+E.~Bannai and N.~J.~A.~Sloane, \emph{Uniqueness of certain
+spherical codes}, Canad. J. Math. \textbf{33} (1981), 437--449.
+\doi{10.4153/CJM-1981-038-7}.
+
+\bibitem{bor}
+K.~B\"or\"oczky, \emph{Packing of spheres in spaces of constant
+curvature}, Acta Math. Acad. Sci. Hungar. \textbf{32} (1978),
+243--261. \doi{10.1007/BF01902361}.
+
+\bibitem{bbgk}
+K.~B\"or\"oczky, K.~J.~B\"or\"oczky, A.~Glazyrin and
+\'A.~Kov\'acs, \emph{Stability of the simplex bound for packings by
+equal spherical caps determined by simplicial regular polytopes},
+2017. \arx{1711.00211}.
+
+\bibitem{bd}
+P.~Boyvalenkov and D.~Danev, \emph{Uniqueness of the $120$-point
+spherical $11$-design in four dimensions}, Arch. Math. (Basel)
+\textbf{77} (2001), 360--368. \doi{10.1007/PL00000504}.
+
+\bibitem{ck}
+H.~Cohn and A.~Kumar, \emph{Universally optimal distribution of
+points on spheres}, J. Amer. Math. Soc. \textbf{20} (2007),
+99--148. \arx{math/0607446}.
+
+\bibitem{cox}
+H.~S.~M.~Coxeter, \emph{Regular Polytopes}, 3rd ed., Dover,
+New York, 1973.
+
+\bibitem{csikos}
+B.~Csik\'os, \emph{A Schl\"afli-type formula for polytopes with
+curved faces and its application to the Kneser--Poulsen conjecture},
+Monatsh. Math. \textbf{147} (2006), 273--292.
+\doi{10.1007/s00605-005-0363-7}.
+
+\bibitem{dalla}
+L.~Dalla, D.~G.~Larman, P.~Mani-Levitska and C.~Zong, \emph{The
+blocking numbers of convex bodies}, Discrete Comput. Geom.
+\textbf{24} (2000), 267--278. \doi{10.1007/s004540010032}.
+
+\bibitem{stability}
+\href{https://github.com/ab8266339/simplex-stability-lean/blob/fb53a9293dabf1cd43af0d6d57750045984d66aa/paper_main.pdf}{\emph{Explicit stability of the weak simplex bound}},
+research draft, 6 November 2026.
+
+\bibitem{farber}
+S.~M.~Farber, \emph{On the signal selection problem for phase
+coherent and incoherent communication channels}, Ph.D. thesis,
+California Institute of Technology, 1968. \doi{10.7907/2JDG-ST74}.
+
+\bibitem{ft48}
+L.~\ft, \emph{The isepiphan problem for $n$-hedra}, Amer. J. Math.
+\textbf{70} (1948), 174--180. \doi{10.2307/2371944}.
+
+\bibitem{ft49}
+L.~\ft, \emph{\"Uber dichteste Kreislagerung und d\"unnste
+Kreis\"uberdeckung}, Comment. Math. Helv. \textbf{23} (1949),
+342--349. \doi{10.1007/BF02565608}.
+
+\bibitem{ft50}
+L.~\ft, \emph{Extremum properties of the regular polyhedra},
+Canad. J. Math. \textbf{2} (1950), 22--31.
+\doi{10.4153/CJM-1950-003-X}.
+
+\bibitem{hv}
+V.~Harangi and B.~Vir\'ag, \emph{Independence ratio and random
+eigenvectors in transitive graphs}, Ann. Probab. \textbf{43}
+(2015), 2810--2840. \arx{1308.5173}.
+
+\bibitem{ivanov}
+G.~Ivanov, \emph{Zong's problem on $2d$ half-spaces containing the
+unit ball}, 2026. \arx{2609.38394v3}.
+
+\bibitem{jlt}
+J.~Jin, J.~Li and H.~Tan, \emph{The regular simplex maximizes
+the union of congruent spherical caps}, 27 November 2026.
+\doi{10.5281/zenodo.24578404}.
+
+\bibitem{jltw}
+J.~Jin, J.~Li, H.~Tan and J.~Wang, \emph{A proof and some
+consequences of the spherical cap conjecture}, 9 December 2026.
+\arx{2612.06442v2}.
+
+\bibitem{katsuura}
+H.~Katsuura,
+\href{https://www.heldermann-verlag.de/jgg/jgg23/j23h2kats.pdf}{\emph{Three-dimensional
+Viviani theorem on a tetrahedron}}, J. Geom. Graph.
+\textbf{23} (2019), 179--182.
+
+\bibitem{khatri}
+C.~G.~Khatri, \emph{On certain inequalities for normal distributions
+and their applications to simultaneous confidence bounds}, Ann.
+Math. Statist. \textbf{38} (1967), 1853--1867.
+\doi{10.1214/aoms/1177698618}.
+
+\bibitem{ls}
+H.~J.~Landau and D.~Slepian, \emph{On the optimality of the
+regular simplex code}, Bell System Tech. J. \textbf{45} (1966),
+1247--1272. \doi{10.1002/j.1538-7305.1966.tb01696.x}.
+
+\bibitem{ling}
+C.~W.~Ling, \href{https://github.com/cwling22/Conway-and-Sloane-Conjectural-Lower-Bound/tree/a29403770714962cfda5eb9c3f716a4e3b1a0b6a}{\emph{A local proof of the Conway--Sloane bound in three dimensions}},
+working draft, Proof~1, 17 December 2026.
+
+\bibitem{liu}
+M.~Liu, \emph{Vertex indices and coverings of the sphere by few
+caps}, 20 December 2026.
+\href{https://hexagonmath.org/abs/2612.04835v1}{Hexagon 2612.04835v1}.
+
+\bibitem{mergen}
+G.~Mergen, \href{https://www.gokhanmergen.com/agentic-information-theory/papers/gersho-quantization-simplex-bounds.html}{\emph{Proof
+of the three-dimensional Conway--Sloane simplex bound and
+dimension-uniform ridge bounds for vector quantization}},
+preprint preview, 15 December 2026.
+
+\bibitem{weak}
+A.~Mulgund, \emph{Stochastic domination of Gaussian maxima:
+a resolution of the weak simplex conjecture}, 2026.
+\arx{2607.14087v4}.
+
+\bibitem{mulgund}
+A.~Mulgund, \emph{Stochastic domination of Gaussian maxima by the
+regular simplex}, 2026. \arx{2609.28452v2}.
+
+\bibitem{ma}
+\emph{On the Kneser--Poulsen conjecture via spherical caps},
+20 December 2026.
+\href{https://hexagonmath.org/abs/2612.04790v1}{Hexagon 2612.04790v1}.
+
+\bibitem{rankin}
+R.~A.~Rankin, \emph{The closest packing of spherical caps in $n$
+dimensions}, Proc. Glasgow Math. Assoc. \textbf{2} (1955),
+139--144. \doi{10.1017/S2040618500033219}.
+
+\bibitem{sidak}
+Z.~\v{S}id\'ak, \emph{Rectangular confidence regions for the means
+of multivariate normal distributions}, J. Amer. Statist. Assoc.
+\textbf{62} (1967), 626--633. \doi{10.1080/01621459.1967.10482935}.
+
+\bibitem{slepian}
+D.~Slepian, \emph{The one-sided barrier problem for Gaussian noise},
+Bell System Tech. J. \textbf{41} (1962), 463--501.
+\doi{10.1002/j.1538-7305.1962.tb02419.x}.
+
+\bibitem{tanner}
+R.~M.~Tanner, \emph{Some content maximizing properties of the
+regular simplex}, Pacific J. Math. \textbf{52} (1974), 611--616.
+\doi{10.2140/pjm.1974.52.611}.
+
+\bibitem{vertex}
+\emph{The vertex index of the Euclidean ball}, 16 December 2026.
+\href{https://hexagonmath.org/abs/2612.02491v2}{Hexagon 2612.02491v2}.
+
+\bibitem{weber}
+C.~Weber, \emph{New solutions to the signal design problem for
+coherent channels}, IEEE Trans. Inform. Theory \textbf{12}
+(1966), 161--167. \doi{10.1109/TIT.1966.1053877}.
+
+\bibitem{we}
+J.~Wittenburg and K.~Egle,
+\href{https://www.heldermann-verlag.de/jgg/jgg29/j29h1witt.pdf}{\emph{Sums of distances from a point to the faces of polyhedra.
+Generalizations of Viviani's theorem}}, J. Geom. Graph.
+\textbf{29} (2025), 19--22.
+
+\bibitem{wu}
+P.~Wu and Q.~Peng, \emph{The Kneser--Poulsen inequalities for
+$d+5$ spherical caps}, 14 December 2026.
+\doi{10.5281/zenodo.25175086}.
+
+\bibitem{zlat}
+N.~Zlatanov, \emph{Beyond minimum distance: the optimal leading
+coefficient in the high-SNR error-probability expansion for AWGN
+spherical codes}, 2026. \arx{2608.25805}.
+\end{thebibliography}
+\end{document}
