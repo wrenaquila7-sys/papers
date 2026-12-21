@@ -4,7 +4,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
-| The Aldous–Fill stationary cover-time bound at small and large orders | deposit pending | 2026-12-19 | [papers/new-aldous-fill-cover-time](papers/new-aldous-fill-cover-time) |
+| The Aldous–Fill stationary cover-time bound at small and large orders | [2612.05108v1](https://hexagonmath.org/abs/2612.05108v1) | 2026-12-21 | [papers/2612.05108](papers/2612.05108) |
 | Sharp entropy bounds for fermionic reduced density matrices | deposit pending | 2026-12-19 | [papers/new-fermionic-entropy](papers/new-fermionic-entropy) |
 | The simplex bound for coverings of hyperbolic space | deposit pending | 2026-12-20 | [papers/new-hyperbolic-covering](papers/new-hyperbolic-covering) |
 | Schatten norms of bosonic Gaussian channels with an arbitrary completely positive partner | deposit pending | 2026-12-20 | [papers/new-gaussian-channel-norms](papers/new-gaussian-channel-norms) |
