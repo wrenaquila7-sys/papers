@@ -7,7 +7,7 @@ from runpy import run_path
 
 ROOT = Path(__file__).resolve().parent.parent
 FILES = {
-    "main.tex": "d8ec50ac7e5b23463952d8e55327eadfec2d6ed2302b8d11343720124e8e6388",
+    "main.tex": "e17f6648a2c8d516282cf662c8d16d6889f06e89c7d745268c732744eaa9c991",
     "anc/README.txt": "1ab5aacabf208f07df3f70130ef89180d81a89ac4764c5259632ffe3567f1604",
     "anc/algebra.py": "2d5d4ed0c6a247577ebe7dec5848d5ce7b7b8593ce878abe3205bb7ce8963ec4",
     "anc/cube.py": "212d14411caa4c29122f46cf5e6ec0cb667cf0a6f64209750a4b9d22c047349e",

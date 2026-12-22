@@ -10,10 +10,10 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 | Chen's theorem with a prime below N^0.908 (version 2 of 2612.01170) | revision pending | 2026-12-22 | [papers/2612.01170/v2](papers/2612.01170/v2) |
 | The discrete monotonicity property fails from rank four | deposit pending | 2026-12-22 | [papers/new-discrete-monotonicity](papers/new-discrete-monotonicity) |
 | The optimal cosine measure of positive bases of size 2n-2 | deposit pending | 2026-12-21 | [papers/new-positive-bases-cosine-measure](papers/new-positive-bases-cosine-measure) |
-| Isoperimetry for five-polytopes and the biorthogonal code in dimension five | deposit pending | 2026-12-21 | [papers/new-five-polytope-isoperimetry](papers/new-five-polytope-isoperimetry) |
-| Isoperimetry for polytopes with d+2 facets | deposit pending | 2026-12-21 | [papers/new-polytopes-d-plus-2-facets](papers/new-polytopes-d-plus-2-facets) |
+| Isoperimetry for five-polytopes and the biorthogonal code in dimension five | deposit pending | 2026-12-22 | [papers/new-five-polytope-isoperimetry](papers/new-five-polytope-isoperimetry) |
+| Isoperimetry for polytopes with d+2 facets | deposit pending | 2026-12-22 | [papers/new-polytopes-d-plus-2-facets](papers/new-polytopes-d-plus-2-facets) |
 | Equal caps on the three-sphere and rank-constrained Gaussian maxima | deposit pending | 2026-12-21 | [papers/new-equal-caps-three-sphere](papers/new-equal-caps-three-sphere) |
-| Isoperimetry for four-polytopes and the volume of the 600-cell | deposit pending | 2026-12-21 | [papers/new-four-polytope-isoperimetry](papers/new-four-polytope-isoperimetry) |
+| Isoperimetry for four-polytopes and the volume of the 600-cell | deposit pending | 2026-12-22 | [papers/new-four-polytope-isoperimetry](papers/new-four-polytope-isoperimetry) |
 | Lattice points, diameter and the two radius conjectures of Wills | deposit pending | 2026-12-21 | [papers/new-wills-radius-conjectures](papers/new-wills-radius-conjectures) |
 | Unit gaps, lattice points and totally separable balls in dimension 24 | deposit pending | 2026-12-21 | [papers/new-wills-dimension-24](papers/new-wills-dimension-24) |
 | Erasure bounds for Renyi information combining with quantum side information | deposit pending | 2026-12-21 | [papers/new-renyi-erasure](papers/new-renyi-erasure) |
