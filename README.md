@@ -12,7 +12,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 | Bezdek's conjectures on the intrinsic volumes of ball bodies | deposit pending | 2026-12-21 | [papers/new-bezdek-ball-bodies](papers/new-bezdek-ball-bodies) |
 | Sharp asymptotics for the log-Sobolev constant of the multislice | deposit pending | 2026-12-21 | [papers/new-multislice-log-sobolev](papers/new-multislice-log-sobolev) |
 | The Aldous–Fill stationary cover-time bound at small and large orders | [2612.05108v1](https://hexagonmath.org/abs/2612.05108v1) | 2026-12-21 | [papers/2612.05108](papers/2612.05108) |
-| Sharp entropy bounds for fermionic reduced density matrices | deposit pending | 2026-12-19 | [papers/new-fermionic-entropy](papers/new-fermionic-entropy) |
+| Sharp entropy bounds for fermionic reduced density matrices | [2612.05730v1](https://hexagonmath.org/abs/2612.05730v1) | 2026-12-22 | [papers/2612.05730](papers/2612.05730) |
 | The simplex bound for coverings of hyperbolic space | deposit pending | 2026-12-21 | [papers/new-hyperbolic-covering](papers/new-hyperbolic-covering) |
 | Schatten norms of bosonic Gaussian channels with an arbitrary completely positive partner | deposit pending | 2026-12-20 | [papers/new-gaussian-channel-norms](papers/new-gaussian-channel-norms) |
 | Identity amplification of completely positive maps in Schatten norms | deposit pending | 2026-12-21 | [papers/new-identity-amplification](papers/new-identity-amplification) |
