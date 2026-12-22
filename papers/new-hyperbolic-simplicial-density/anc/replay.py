@@ -27,7 +27,7 @@ if __name__ == "__main__" and len(sys.argv) != 1:
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parent / "main.tex"
-SOURCE_SHA256 = "eb2d632d79c46984ea87cef3978168d934250ef911865acc8765181812ced356"
+SOURCE_SHA256 = "7ca4e66b238054897b70104dfc8088fd977c01f66ba13ed9457e75cd4d1c6544"
 GRIDS = HERE / "second" / "certificate_d4_60.json"
 GRIDS_SHA256 = "31a0420bf09831197df73bcc4fb9d45655156fa721ab6c73c33d343f1c0c8617"
 NOTE = HERE / "second" / "second_verification.tex"
