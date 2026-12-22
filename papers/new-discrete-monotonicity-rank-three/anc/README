@@ -1,0 +1,155 @@
+Ancillary files for the paper "Discrete monotonicity in rank three for the moduli three and four" (W. Aquila).
+
+The paper proves N_4(A)/64 <= N_3(A)/27 for every finite lattice-convex set A in Z^3. Its proof has two kinds of finite
+computations: the small checks in the proof of Proposition 3.3 (Lemmas 3.2 and 3.5), and the search of Section 6
+(Theorem 6.6). This directory contains the programs, their outputs, and a script that reruns them. All mathematical
+tests are exact integer arithmetic on small integers and bit sets. Floating point occurs only where the third program
+reports its running times. Appendix A of the paper describes the programs.
+
+    python3 verify.py          # the checks, the search program, the controls, the third program with -stab
+    python3 verify.py --all    # also the second program, the third program without -stab, the runs behind Remark 6.8
+
+verify.py compiles the C++ programs with  g++ -std=c++17 -O3  into a temporary directory, runs them, compares the outputs
+with the stored logs and with the numbers of Table 1 of the paper, and prints PASS or FAIL for each check. It exits with
+status 1 if a check fails. Its output for the option --all is stored as verify.log. A stored output of the first or
+second program must be reproduced byte for byte. A stored output of the third program must be reproduced line by line,
+every RESULT line in its order with all its fields except the running time. Assertions must stay enabled when
+the programs are compiled (no -DNDEBUG). The stored outputs were produced with g++ 15.2.0 and Python 3.14.4 on Linux
+(x86-64). The programs need a compiler with the built-in functions __builtin_popcount and __builtin_ctz (GCC or Clang),
+and search3.cpp includes <bits/stdc++.h>.
+
+The commands below reproduce every stored output. Each block is run in the directory that it names. The run times
+in the comments are from our runs on one core of a desktop machine and are rough guides only.
+
+
+checks/    Section 3 of the paper (Appendix A.1)
+
+    cd checks
+    python3 checks.py > checks.log
+    python3 shapes.py > shapes.log
+
+  checks.py    Lemma 3.2 (the table of subsets of the plane over F_3 by size, number of lines and number of functions
+               with sum zero on lines), Lemma 3.5 (a), the six points of (b) one by one, the two sets of (c), and the
+               two sets of Remark 3.7 with their numbers of points and classes. On these two sets it also tests the
+               statements of Proposition 3.3 (the plane lies in O, the shape of the labels of the parity, the number
+               of points for six positions, the classes in the two outside planes) and the conditions (K0), (K1) for
+               all pairs of points of a parity, (K2) and (K5).
+  shapes.py    An independent check of the table of Lemma 3.2 (row reduction modulo 3) and of Lemma 3.5 (a) (lattice
+               points of the tetrahedra by signed determinants), and a computation of the classes of the two sets of
+               Remark 3.7 in the two outside planes. It does not repeat Lemma 3.5 (b) and (c) literally.
+
+
+search/    Theorem 6.6 (Appendix A.2)
+
+    cd search
+    g++ -std=c++17 -O3 band.cpp -o band
+    ./band 14 23 > band.log                     # less than half a minute (without arguments band runs 15 to 23 only)
+    ./band 14 23 13 > band_order13.log
+    ./band control 36 > control.log
+    ./band control 43 >> control.log            # this run ends with exit status 1, as it must
+
+  band.cpp     The search of Section 6. ./band 14 23 prints one line for each k: the number of k-subsets of F_3^3
+               ("masks"), the number of orbits, the value floor(64k/27) ("cap") and the numbers of alive nodes of
+               length 1, 2, ... ("prefixes"). The first of these numbers is the row "first rows" of Table 1. The
+               numbers for longer nodes depend on the order in which the search visits the tree and are not used in
+               the paper. A surviving complete node would be reported as "surviving prefix" with exit status 1.
+               ./band 14 23 13 visits the subsets in another order, so that the orbits have other representatives
+               (same numbers of orbits and of first rows, no surviving prefix).
+               ./band control T runs the search for the set O of the first control of Appendix A.5 with the target T.
+               It prints "survives 1" and exits with status 0 if there is an alive complete node, and it prints
+               "survives 0" and exits with status 1 if there is none. The target 36 must survive, the target 43
+               must not.
+
+
+audit/     The second program (Appendix A.3)
+
+    cd audit
+    g++ -std=c++17 -O3 audit.cpp -o audit
+    python3 -B audit_inputs.py > audit.dat      # also writes the summary audit_inputs.log into the current directory
+    ./audit < audit.dat > audit.log             # under two minutes
+
+  audit_inputs.py, orbits.py   write the input list: the types of placements, the linear bijections of F_2^3, and the
+               sets O with a marked plane. The file audit.dat is not stored (verify.py makes it again).
+  audit.cpp    Prints "lowered-cap control survived" for its built-in control (the set O of the first control with the
+               target 36), then the number of sets examined for each k, and a last line "admissible" with its own
+               counts of nodes by length, which are not used in the paper. It prints "prefix survived" and exits with
+               status 1 if a set O has an alive complete node.
+
+
+third/     The third program (Appendix A.4)
+
+    cd third
+    g++ -std=c++17 -O3 search3.cpp -o search3
+    ./search3 -k 14 23 > search3.log                    # about eight minutes, most of them for k = 23
+    ./search3 -k 14 23 -stab > search3_first_rows.log   # about one minute
+
+  search3.cpp  Written separately, without the code of band.cpp and audit.cpp. It removes from its candidate lists
+               every row candidate that the propagation rejects when placed alone. Without -stab there is no reduction
+               of the first row by the stabiliser of O. With -stab one first row from each class is used. Its numbers
+               of alive nodes of length at least two are not those of band.cpp (they depend on the candidate lists and
+               on the order in which the tree is visited) and are not used in the paper. For each k the program prints
+               a line "RESULT k=... : EXHAUSTS" when no alive complete node exists, followed by the numbers of alive
+               nodes by length. With -stab the first of these numbers is the row "first rows" of Table 1. The lines
+               contain CPU times, so verify.py compares the outputs by their RESULT lines without the times.
+               Further options: -t T (target), -b B (baseline), -mask M (one set O given as a bit set), -first (stop at
+               the first surviving node of each set O), -off n (switch off a part of the conditions: 2 = (R2), 3 = the
+               plane test, 31, 32, 33 = its parts for at least seven, six, five positions, 4 = (P1) to (P3),
+               41 = (P3), 5 = (P5), 6 = (P4), 61 = the forcing step of (P4)), -v.
+               The program also has an option -max. It is not used for any statement of the paper and should not be
+               relied on: it starts from the value T - 1 and prints this value also when no surviving node was found.
+
+  search3_targets.log   The runs behind Remark 6.8. For each run the file has the command line, after "## ", and the
+               RESULT line of its output. The runs that must print EXHAUSTS are
+                   ./search3 -k K K -stab -t T          for (K, T) = (15, 35), (16, 36), (17, 38), (18, 39), (19, 45),
+                                                        (20, 45), (21, 48),
+               and the runs that must print SURVIVORS are
+                   ./search3 -k K K -stab -t T -first   for (K, T) = (14, 33), (15, 34), (16, 35), (17, 37), (18, 38),
+                                                        (19, 44), (20, 44), (22, 52), (23, 54).
+               The same lists are in verify.py (TARGETS_NO, TARGETS_YES). The run for (21, 48) takes about twelve
+               minutes, and the other fifteen together about two minutes.
+
+  search3_mask47.log    The yes answer for 21 classes at the target 47 (Remark 6.8), for one set O:
+                   ./search3 -mask 20774911 -t 47 -stab -first > search3_mask47.log      # about ten seconds
+               The output has a line "MASK 20774911 k=21 b=5 t=47 ... : ACCEPTS" and a line "survivor" with the rows
+               of the surviving node, each as a list of entries label@position.
+
+
+controls/  Appendix A.5
+
+    cd controls
+    g++ -std=c++17 -O3 rowcheck.cpp -o rowcheck          # includes ../search/band.cpp
+    ./rowcheck sets.tsv > rowcheck.log
+    ./rowcheck more_controls.tsv > rowcheck_more.log
+    python3 -B setcheck.py sets.tsv --selftest > setcheck.log
+    python3 -B setcheck.py more_controls.tsv > setcheck_more.log
+
+  rowcheck.cpp Includes search/band.cpp and applies its routines to the rows of lattice-convex sets that exist.
+               verify.py also compiles two changed copies of band.cpp. In the first the plane test rejects every row
+               whose bound lies in a plane, and rowcheck must then report the row of model5 as rejected. In the second
+               the equality step (P3) is applied without its hypothesis, and rowcheck must then report a rejected
+               placement or a state that is not valid on the set extra5 of the second list. The first list alone
+               does not detect the second change (twelve of its thirteen sets have at most one point in every class
+               modulo 4, and the remaining points of model6 lie in rows that are never placed). The second changed
+               program itself still answers no, but it finds 990 first rows for k = 23, where Table 1 has 991.
+               What these controls show is that the routines never reject the rows of the listed sets and that two
+               particular wrong rules are noticed. They do not show that every wrong rule would be noticed.
+  sets.tsv     The list of sets, one per line, in three fields separated by tabs: the name, the number n of points, and
+               the 3n coordinates x1 y1 z1 ... xn yn zn separated by blanks. There is no header line. model5 and model6
+               are the two sets of Remark 3.7, prism is the set of the first control of Appendix A.5, and set14, ...,
+               set23 are lattice-convex sets with N_3 = 14, ..., 23 and N_4 = 23, 26, 28, 30, 36, 37, 38, 40, 44, 49.
+  more_controls.tsv   A second list in the same format. longprism is the product of {0, 1, 2, 3, 4} with the nine
+               lattice points of the triangle of the first control (45 points, N_3 = 18, N_4 = 36), so that classes
+               modulo 4 contain two points with different labels. extra5 is the set of the lattice points of 2P,
+               where P is the tetrahedron with the vertices (1,0,0), (0,1,0), (-1,-1,0), (2,4,6) (32 points, N_3 = 21,
+               N_4 = 31). Its parity (0,0,0) has five positions and six labels, and the labels lie in a plane.
+  setcheck.py  Checks in integer arithmetic that every set of sets.tsv is lattice-convex (facet planes of the convex
+               hull, lattice points of the hull compared with the set) and counts its classes modulo 3 and modulo 4.
+               With --selftest it first removes a point that is not a vertex from the first set and checks that the
+               test then fails. A point is a vertex if it lies on at least three facet planes.
+               The sets set14, ..., set23 were found by a computer search. Their values of N_4 are the largest that
+               we know for these N_3 (Remark 6.8). They are lower bounds for the maxima, not the maxima.
+
+
+Numbering: labels of F_3^3 are numbered x + 3y + 9z and subsets are bit sets, so the set O of the first control is the
+number 1867775. Parities and positions are numbered by their binary digits. audit_inputs.py and orbits.py number the
+labels 9x + 3y + z.

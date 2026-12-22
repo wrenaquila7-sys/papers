@@ -1,0 +1,1446 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[letterpaper,textwidth=6.20in,textheight=9.20in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Discrete monotonicity in rank three for the moduli three and four},
+ pdfauthor={Wren Aquila},pdfsubject={Geometry of numbers},
+ pdfkeywords={Lattice points, residue classes, discrete monotonicity, successive minima, Betke-Henk-Wills conjecture}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\conv}{conv}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\xor}{\oplus}
+\newcommand{\Req}{\mathrm{Req}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\title[Discrete monotonicity in rank three for the moduli three and four]{Discrete monotonicity in rank three\\ for the
+moduli three and four}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 11H06, 52C07. Secondary 52B20}
+\keywords{lattice points, residue classes, discrete monotonicity, successive minima, Betke--Henk--Wills conjecture}
+
+\begin{document}
+
+\begin{abstract}
+For a finite set $A\subset\Z^3$ let $N_q(A)$ be the number of residue classes modulo $q$ that $A$ meets. We prove that
+$N_4(A)/64\le N_3(A)/27$ for every set $A$ of all lattice points of a convex body. This is the comparison of the moduli $3$
+and $4$ in the discrete monotonicity property of Malikiosis for subgroups of rank three, without a condition on the
+lattice width. It implies the comparison of the moduli $3t$ and $4t$ for every $t\ge1$. For sets that meet at most eight
+classes modulo $3$ the inequality has a short proof, and for sets that meet $9$, $11$, $12$, $13$, $24$, $25$ or $26$
+classes it follows from the bounds of an earlier paper. We give a direct proof at $10$ classes and a parity-row argument
+at $14$ through $23$. A class modulo $4$ is written as $p+2i$ with two binary vectors $p$
+and $i$, and the least point of the set in each class, for a generic linear form, is labelled by its class modulo $3$. We
+prove six necessary conditions for the resulting array of labels. One of them rests on a structure lemma for the points of
+one parity whose classes modulo $3$ lie in an affine plane. An exhaustive search then shows that no array that satisfies
+the conditions has more than $\lfloor 64N_3(A)/27\rfloor$ entries when $14\le N_3(A)\le23$. The search is a finite
+computation in exact integer arithmetic. Three programs for it and programs for the finite checks in the structure lemma
+accompany the paper.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection*{The result}
+Let $\Lambda\subset\R^d$ be a lattice and $K\subset\R^d$ a convex body, that is, a compact convex set with nonempty
+interior. For a subgroup $\Gamma\le\Lambda$ and an integer $r\ge1$ let
+\[
+  D_\Lambda(K,r\Gamma)=\#\{x+r\Gamma: x\in K\cap\Lambda\}
+\]
+be the number of cosets of $r\Gamma$ that contain a lattice point of $K$. Malikiosis
+\cite[Definition~4.2.1]{Mal} calls the following the \emph{discrete monotonicity property} of $K$ with respect to $\Lambda$:
+for every subgroup $\Gamma\le\Lambda$ the sequence
+\begin{equation}\label{eq:dmp}
+  r\longmapsto\frac{D_\Lambda(K,r\Gamma)}{r^{\operatorname{rank}\Gamma}}\qquad(r=1,2,3,\dots)
+\end{equation}
+is nonincreasing. It is a discrete counterpart of the monotonicity of the volumes of quotients in the classical proofs of
+Minkowski's second theorem, and it implies the inequality $\#(K\cap\Lambda)\le q_1q_2\cdots q_d$ of Betke, Henk and Wills
+\cite{BHW} in the form that Malikiosis gave it for all convex bodies, where $q_i=\lfloor2/\lambda_i\rfloor+1$ and
+$\lambda_i$ is the $i$-th successive minimum of $\frac12(K-K)$ with respect to $\Lambda$ \cite[Theorem~4.2.1]{Mal}.
+Malikiosis introduces the property in \cite[Section~4.2]{Mal} and comments there on the difficulty of the general
+problem. Xue \cite[Theorem~1.1]{Xue} proved the property for all subgroups of rank at most two. In rank four and above it
+does not hold in general \cite{Aqu}. This paper is about rank three.
+
+A finite set $A\subset\Z^d$ is \emph{lattice-convex} if $A=\conv(A)\cap\Z^d$, and $N_q(A)$ denotes the number of classes
+of $\Z^d/q\Z^d$ that meet $A$. The lattice-convex sets are the sets $P\cap\Z^d$ with $P$ compact and convex. For a subgroup
+$\Gamma$ of rank $i$ the number $D_\Lambda(K,r\Gamma)$ is the sum, over the cosets $\xi$ of $\Gamma$ in $\Lambda$, of the
+numbers $N_r(A_\xi)$ of the sets $A_\xi=(K\cap\xi)-z_\xi$ with $z_\xi\in\xi$, which are lattice-convex in $\Gamma\cong\Z^i$
+\cite[Lemma~2.1]{Xue}. So the property for subgroups of rank three is the statement that $N_r(A)/r^3$ is nonincreasing
+in $r$ for every lattice-convex set $A\subset\Z^3$. The comparison of the moduli $1$ and $2$ is immediate, and the comparison
+of the moduli $2$ and $3$ is proved in \cite{Aqu}. We prove the next one.
+
+\begin{theorem}\label{thm:main}
+Every finite lattice-convex set $A\subset\Z^3$ satisfies
+\begin{equation}\label{eq:main}
+  \frac{N_4(A)}{64}\le\frac{N_3(A)}{27}.
+\end{equation}
+Equivalently, for every lattice $\Lambda\subset\R^d$, every convex body $K\subset\R^d$ and every subgroup $\Gamma\le\Lambda$
+of rank three, $D_\Lambda(K,4\Gamma)/64\le D_\Lambda(K,3\Gamma)/27$.
+\end{theorem}
+
+Since $N_4(A)$ is an integer, \eqref{eq:main} says that $N_4(A)\le\lfloor64N_3(A)/27\rfloor$. For nonempty $A$ there is
+equality in \eqref{eq:main} exactly when $N_3(A)=27$ and $N_4(A)=64$, for instance for $A=\{0,1,2,3\}^3$.
+
+\begin{corollary}\label{cor:multiples}
+For every integer $t\ge1$ and every finite lattice-convex set $A\subset\Z^3$,
+\[
+  \frac{N_{4t}(A)}{(4t)^3}\le\frac{N_{3t}(A)}{(3t)^3}.
+\]
+\end{corollary}
+
+\subsection*{What is known in rank three}
+The following comparisons for a lattice-convex set $A\subset\Z^3$ are stated in the literature or proved here. The list
+is not meant to contain every pair of moduli for which the comparison can be derived from these results.
+\begin{itemize}
+\item The comparison of two moduli $r<s$ with $r\mid s$ is immediate in every rank, because a class modulo $r$ is the union
+of $(s/r)^d$ classes modulo $s$.
+\item The comparison of the moduli $2$ and $3$ holds \cite[Theorem~1.3]{Aqu}, and hence that of the moduli $2t$ and $3t$
+for every $t\ge1$ \cite[Remark~11.9]{AquB}. The proof in \cite{Aqu} uses Xue's theorem for sets contained in a plane.
+\item The comparison of the moduli $3$ and $4$ holds (Theorem~\ref{thm:main}), and hence that of the moduli $3t$ and $4t$
+(Corollary~\ref{cor:multiples}).
+\item All comparisons of consecutive moduli hold for sets of lattice width at most three, by a preprint of Badalov
+\cite{Bad}, which states that the general question in rank three at unrestricted width remains open.
+\item For sets contained in a plane all comparisons hold by Xue's theorem \cite[Theorem~1.1]{Xue}, a preprint, because the
+classes modulo $q$ of the lattice points of a lattice plane are the classes modulo $q$ of its plane lattice.
+\end{itemize}
+Other pairs of moduli follow by composition. For example, the comparison of the moduli $4$ and $9$ follows from those of
+the pairs $(4,6)$ and $(6,9)$, which are the cases $t=2$ and $t=3$ of the second item. We do not know a proof of the
+comparison of the consecutive moduli $4$ and $5$ in rank three, or of the property in rank three in general. From rank
+four on the property fails already between the moduli $2$ and $3$ \cite[Corollary~1.4]{Aqu}.
+
+\subsection*{What the proof uses}
+Write $k=N_3(A)$ for a nonempty lattice-convex set $A\subset\Z^3$. The proof of Theorem~\ref{thm:main} has four parts, and
+we state exactly what each of them rests on.
+\begin{itemize}
+\item For $k\le8$ we prove $N_4(A)\le2k$ in Section~\ref{sec:ten} (Proposition~\ref{prop:small}).
+\item For $k=9,11,12,13$ and $k=24,25,26$ the inequality follows from the bounds $N_4(A)\le20,26,28,30$ and
+$N_4(A)\le56,58,60$ of \cite[Theorems~6.1 and~7.1]{AquB}, which are entries of \cite[Table~1]{AquB}. That paper is a
+preprint of ours. These seven entries are proved in \cite{AquB} without its two computer-assisted steps, which serve only
+\cite[Theorems~5.4 and~5.5]{AquB}. For $k=27$ there is nothing to prove.
+\item For $14\le k\le23$ the inequality is proved here, by the necessary conditions of Section~\ref{sec:rows} and the
+search of Section~\ref{sec:search} (Theorem~\ref{thm:search}).
+\item For $k=10$ it is proved by hand in Section~\ref{sec:ten} (Proposition~\ref{prop:ten}).
+\end{itemize}
+The values $k=10$ and $14\le k\le23$ are those that \cite[Table~1]{AquB} leaves: its entries are $24$ for $k=10$, $34$ for
+$k=14$ and $39,45,49,50,\dots,55$ for $k=15,\dots,23$, where \eqref{eq:main} asks for $23$, $33$ and
+$35,37,40,42,45,47,49,52,54$. The lemmas of \cite{AquB} give more than its table at two of these values: by themselves
+they give $f(10)\le23$, and together with the descent of Lemma~\ref{lem:descent} they give $f(14)\le32$
+(Remark~\ref{rem:posted}). So the values at which neither that table nor these two arguments give \eqref{eq:main} are
+$15\le k\le23$. We obtain \eqref{eq:main} at these values, and again at $k=14$, from an obstruction for configurations
+that is uniform in $14\le k\le23$, and we give a self-contained proof at $k=10$.
+
+The first, third and fourth part require no unproved input from \cite{Bad}, \cite{Fang}, \cite{Xue} or \cite{AquB}. Besides
+the present paper they use only Pick's theorem, and we include proofs of the observations borrowed from \cite{Fang}, as
+the credits below say. So Theorem~\ref{thm:main} rests on the present paper and, for the seven values of $k$ of the second
+part, on \cite[Theorems~6.1 and~7.1]{AquB} with the lemmas of \cite{AquB} that their proofs use. The published results
+among the inputs of those proofs are Lov\'asz's theorem on maximal lattice-free convex sets, White's theorem on empty
+lattice tetrahedra and Pick's theorem, with the references given in \cite{AquB}. The search is a computation, and
+Theorem~\ref{thm:search} is computer-assisted.
+
+\subsection*{What was easy before}
+Several special cases of \eqref{eq:main} follow in a few lines from results that were available, and they should not be
+counted as the content of this paper. If $A$ is contained in a line, then $N_q(A)=\min(|A|,q)$. If $A$ is contained in a
+plane, then $N_4(A)\le\frac{16}9N_3(A)$ by Xue's theorem. If $k=27$ there is nothing to prove. If $k=26$, then $A$ misses at
+least four classes modulo $4$, by a result of Badalov \cite[Section~2]{Bad} that extends an argument of Xue (it is
+\cite[Proposition~3.1]{AquB}). If $A$ has lattice width at most three, \eqref{eq:main} is part of Badalov's theorem. If $A$
+misses a class modulo $2$, then $N_4(A)\le4N_2(A)\le28$, which gives \eqref{eq:main} for $k\ge12$ (Remark~\ref{rem:parity}).
+If $k\le8$, then $N_4(A)\le2k$ by two observations of Fang, as at the start of the proof of
+\cite[Theorem~5.5]{AquB} (Proposition~\ref{prop:small}). Together with the entries of \cite[Table~1]{AquB} for
+$k=9,11,12,13,24,25$, these cases leave the sets of lattice width at least four with $k=10$ or $14\le k\le23$, and for
+$k\ge14$ only those among them that meet all classes modulo $2$. For $k=10$ the lemmas of \cite{AquB} suffice, and for
+$k=14$ they suffice together with the descent of Lemma~\ref{lem:descent} (Remark~\ref{rem:posted}).
+
+\subsection*{The method}
+Fix a linear form $\varphi$ that is injective on $\Z^3$, and call the $\varphi$-least point of $A$ in a class modulo $4$ the
+representative of that class. Distinct representatives are incongruent modulo every $j\ge4$, by an observation of Fang,
+and every class modulo $3$ that meets $A$ contains a representative (Lemma~\ref{lem:reps}(c)). So $N_4(A)$ is the number of
+representatives, and
+\eqref{eq:main} bounds the average number of representatives in a class modulo $3$ by $64/27$. The bounds of \cite{AquB}
+count the representatives class by class modulo $3$. Here we sort them by their classes modulo $2$. A class modulo $4$ is
+$p+2i$ for unique binary vectors $p,i\in\{0,1\}^3$. We call $p$ its parity and $i$ its position, and we attach to an
+occupied class the class modulo $3$ of its representative as a label. This gives eight \emph{rows}, one for each parity,
+each with at most eight labelled positions (Section~\ref{sec:rows}). The convexity of $A$ forces relations between the
+labels: midpoints of two points of one parity (their label is determined and their parity is determined), centroids of
+three points of one row whose labels are collinear, the two interior lattice points of a segment between two
+representatives with the same label, and the fact that the representatives meet every occupied class modulo $3$. A further
+relation comes from the set of the points of one parity, divided by $2$. If the classes modulo $3$ of that set lie in a
+plane, then the row has at most six entries, six entries force $k\ge23$, and five entries force a specific pattern in the
+two parallel planes (Proposition~\ref{prop:parity}). The proof of this structure lemma is by hand, with two small
+finite checks. We then forget the set $A$. A \emph{configuration} is an array of labels with the properties just listed
+(Definition~\ref{def:config}), and a search over all configurations, organised by the set of occupied classes modulo $3$
+up to affine maps of $\F_3^3$ and by the rows with more than $b$ entries for a baseline $b\in\{4,5,6\}$, shows that a
+configuration with $14\le k\le23$ has at most $\lfloor64k/27\rfloor$ entries (Theorem~\ref{thm:search} and
+Corollary~\ref{cor:band}).
+
+\subsection*{Outline}
+Section~\ref{sec:prelim} contains the notation, the representatives, a lemma on equality of two residue counts
+(Lemma~\ref{lem:equality}) and the bounds quoted from \cite{AquB}. Section~\ref{sec:parity} proves the structure lemma for one
+parity. Section~\ref{sec:rows} defines the parity rows and proves the necessary conditions. Section~\ref{sec:config} defines
+configurations and proves that the transformations used by the search preserve them. Section~\ref{sec:search} describes
+the search and states its result. Section~\ref{sec:ten} treats $k=10$ and $k\le8$ and derives bounds for $k=10$ and $k=14$
+from the lemmas of \cite{AquB}, in part together with the arguments of that section, and Section~\ref{sec:proofs} proves
+Theorem~\ref{thm:main} and Corollary~\ref{cor:multiples} and relates the theorem to the inequality of Betke, Henk and
+Wills in dimension four. The appendix describes the programs.
+
+\subsection*{Credits}
+The discrete monotonicity property and its relation to the inequality of Betke, Henk and Wills are due to Malikiosis
+\cite{Mal}. The representatives of Lemma~\ref{lem:reps} are due to Fang \cite[Section~3]{Fang}, for linear forms. Part (a)
+of that lemma is Fang's observation, and (b) is its formulation in terms of the lattice length. The two assertions of (c)
+are \cite[Lemma~2.2(c) and (b)]{AquB}, and the second is an immediate consequence of (b). Also due to Fang are the
+change of lattice used in the proofs of Propositions~\ref{prop:parity} and~\ref{prop:small}
+\cite[Section~3]{Fang}, the passage to the points of one class divided by the modulus, with the bound by the number of
+classes modulo $2$ for the representatives in the divided set \cite[Section~3]{Fang} (the passage is used here in
+Lemma~\ref{lem:fibre} for one parity, and the bound in Section~\ref{sec:ten} for one class modulo $3$), and the observation
+that a set of points in one class modulo $3$ of affine dimension at least two forces eight classes of an affine plane of
+$\F_3^3$ \cite[Section~4]{Fang}, which is Lemma~\ref{lem:tri}(a). For the pair of moduli $2$ and $3$, Fang
+\cite[Section~3]{Fang} indexes the representatives modulo $3$ in a parity $a$ by the classes $U$ modulo $2$ of their halved
+differences from a fixed point of that parity. Midpoints show that every parity in $a+U+U$ is occupied, and five such
+representatives force all eight parities. We use the same indexing, up to a translation, for the occupied classes
+modulo $4$ in a parity. We retain the labels modulo $3$ of their representatives and the sets of labels of all points in
+each position. Remark~\ref{rem:parity} applies Fang's observation on five elements in this setting. Compare also
+\cite[Lemma~4.2(b),(d),(e) and Lemmas~6.9 and~6.10]{AquB} for the triangle and adjacent-triangle arguments of
+Lemma~\ref{lem:tri}, \cite[Lemmas~4.4 and~6.7]{AquB} for the section and the descent of Lemma~\ref{lem:descent}, and the
+start of the proof of \cite[Theorem~5.5]{AquB} for Proposition~\ref{prop:small}. The reduction of the property to
+lattice-convex sets in the subgroup is Xue's
+\cite[Lemma~2.1]{Xue}, and Xue's paper contains the comparison for all sets in a plane. Badalov \cite{Bad} proves the
+comparisons of consecutive moduli in rank three for width at most three and has the bound for one missed class used in
+\cite{AquB}. The argument for multiples in the proof of Corollary~\ref{cor:multiples} is that of \cite[Remark~11.9]{AquB}.
+The link from Theorem~\ref{thm:main} to the inequality of Betke, Henk and Wills in dimension four (Remark~\ref{rem:bhw}) is
+Fang's reduction \cite[Section~2]{Fang}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+A finite set $A\subset\Z^d$ is lattice-convex if $A=\conv(A)\cap\Z^d$. Two facts are used constantly. Every lattice point
+of a segment $[x,y]$ with $x,y\in A$ lies in $A$, in particular $x+(y-x)/q\in A$ if $y-x\in q\Z^d$. Affine unimodular maps
+$x\mapsto Ux+t$ with $U\in GL_d(\Z)$ and $t\in\Z^d$ preserve lattice-convexity and permute the classes modulo $q$ for
+every $q$. A vector of $\Z^d$ is \emph{primitive} if the greatest common divisor of its coordinates is $1$. A primitive
+vector is nonzero modulo every prime. The symbol $\subset$ always allows equality.
+
+From now on $d=3$ unless another rank is named. We write $\F_3^3=\Z^3/3\Z^3$ and $\ov x$ for the class of $x\in\Z^3$ modulo
+$3$, and we call $\ov x$ the \emph{label} of $x$. For a lattice-convex set $A\subset\Z^3$ let $O=O(A)\subset\F_3^3$ be the set
+of \emph{occupied} classes, the classes modulo $3$ that meet $A$, and $k=N_3(A)=|O|$. Lines and planes of $\F_3^3$ are affine
+lines and planes. Three distinct points of $\F_3^3$ lie on a line if and only if their sum is zero, and the line through two
+points $x\ne y$ is $\{x,y,-x-y\}$. The \emph{direction} of a line $\{x,x+d,x-d\}$ is the pair $\{d,-d\}$.
+
+A \emph{lattice plane} is an affine plane $H\subset\R^3$ spanned by lattice points. Its direction lattice
+$M_H=(H-h_0)\cap\Z^3$, $h_0\in H\cap\Z^3$, is saturated of rank two, so $M_H\cap q\Z^3=qM_H$ for every $q$. Hence two lattice
+points of $H$ are congruent modulo $q\Z^3$ if and only if their difference lies in $qM_H$, the lattice points of $H$ meet
+exactly $q^2$ classes modulo $q$, and their classes modulo $3$ form an affine plane $E(H)$ of $\F_3^3$, the \emph{class
+plane} of $H$. A lattice triangle in $H$ is \emph{unimodular} if its edge vectors form a basis of $M_H$. By Pick's theorem
+a lattice triangle whose only lattice points are its vertices is unimodular, and all unimodular triangles in $H$ have the
+same area.
+
+\begin{definition}
+For $1\le k\le27$ let $f(k)$ be the largest value of $N_4(A)$ over all lattice-convex sets $A\subset\Z^3$ with $N_3(A)=k$.
+Such sets exist: the points $(x_1,x_2,x_3)$ of $\{0,1,2\}^3$ with $x_1+3x_2+9x_3\le k-1$ form one.
+\end{definition}
+
+Theorem~\ref{thm:main} is the statement $f(k)\le\lfloor64k/27\rfloor$ for $1\le k\le27$. The values of the right-hand side
+are
+\begin{equation}\label{eq:caps}
+\begin{array}{c|ccccccccccccc}
+k & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13\\ \hline
+\lfloor64k/27\rfloor & 2 & 4 & 7 & 9 & 11 & 14 & 16 & 18 & 21 & 23 & 26 & 28 & 30\\[6pt]
+k & 14 & 15 & 16 & 17 & 18 & 19 & 20 & 21 & 22 & 23 & 24 & 25 & 26\\ \hline
+\lfloor64k/27\rfloor & 33 & 35 & 37 & 40 & 42 & 45 & 47 & 49 & 52 & 54 & 56 & 59 & 61
+\end{array}
+\end{equation}
+and $64$ for $k=27$.
+
+\subsection{Representatives}
+Fix a linear form $\varphi\colon\R^d\to\R$ that is injective on $\Z^d$. For a lattice-convex set $B\subset\Z^d$ and an
+integer $r\ge1$, the \emph{representative modulo $r$} of a class modulo $r$ that meets $B$ is the point of $B$ in that
+class at which $\varphi$ is least. There are $N_r(B)$ representatives modulo $r$.
+
+\begin{lemma}[Fang for (a) and (b)]\label{lem:reps}
+Let $B\subset\Z^d$ be lattice-convex and $r\ge1$.
+\begin{enumerate}
+\item[(a)] Distinct representatives modulo $r$ are incongruent modulo $j$ for every integer $j\ge r$. In particular
+$N_s(B)\ge N_r(B)$ for $s\ge r$.
+\item[(b)] If $q\ne q'$ are representatives modulo $r$ and $q'-q=cw$ with $w$ primitive and $c\ge1$, then $c\le r-1$.
+\item[(c)] For $d=3$ and $r=4$: every class modulo $3$ that meets $B$ contains a representative modulo $4$. If $q\ne q'$ are
+representatives modulo $4$ in the same class modulo $3$, then $q'-q=3w$ with $w$ primitive, and $q+w$ and $q+2w$ lie
+in $B$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $q'-q=jw$ with $w\in\Z^d\setminus\{0\}$, $j\ge r$ and, after swapping, $\varphi(w)>0$. The lattice point
+$q'-rw=q+(j-r)w$ lies on $[q,q']$, hence in $B$. It is congruent to $q'$ modulo $r$ and has a smaller value of $\varphi$.
+This contradicts the choice of $q'$. (b) follows from (a) with $j=c$. (c) Let $y$ be the $\varphi$-least point of $B$ in a
+class $\xi$ modulo $3$, and let $q$ be the representative modulo $4$ of the class of $y$ modulo $4$. If $q\ne y$, then
+$y-q=4w$ with $\varphi(w)>0$, and the point $q+w\in B$ lies in $\xi$, because it differs from $y$ by $3w$, and
+$\varphi(q+w)<\varphi(y)$. So $y=q$. For the second statement write $q'-q=3cw$ with $w$ primitive and $c\ge1$. By (b),
+$3c\le3$. The points $q+w$ and $q+2w$ are lattice points of $[q,q']$.
+\end{proof}
+
+\begin{lemma}[Equality]\label{lem:equality}
+Let $B\subset\Z^d$ be lattice-convex and let $1\le r<s$ be integers. If $|B|>N_r(B)$, then $N_s(B)\ge N_r(B)+1$.
+Consequently $N_s(B)=N_r(B)$ implies $|B|=N_r(B)$.
+\end{lemma}
+
+\begin{proof}
+Let $Q$ be the set of representatives modulo $r$. By Lemma~\ref{lem:reps}(a) its points lie in $|Q|=N_r(B)$ different
+classes modulo $s$. Suppose $B\ne Q$, and let $z$ be the $\varphi$-least point of $B\setminus Q$. We show that $z$ is
+congruent modulo $s$ to no point of $Q$, which proves the lemma. Suppose $z\equiv q$ modulo $s$ with $q\in Q$, and write
+$z-q=mu$ with $u\in\Z^d$, $\varphi(u)>0$ and an integer $m$ with $|m|\ge s$. If $m>0$, the points $q$ and $q+ru$ lie on
+$[q,z]$ and are different from $z$, because $r<s\le m$. So they are points of $B$ with a smaller value of $\varphi$ than
+$z$, and by the choice of $z$ both belong to $Q$. They are congruent modulo $r$, a contradiction. If $m<0$, then
+$q-ru$ is a lattice point of $[z,q]$, so it lies in $B$. It is congruent to $q$ modulo $r$ and has a smaller value of
+$\varphi$, which contradicts $q\in Q$.
+\end{proof}
+
+\subsection{Sets in a plane and the bounds of the earlier paper}
+
+\begin{lemma}\label{lem:planar}
+Let $B\subset\Z^3$ be lattice-convex and contained in a plane. Then $N_q(B)\le q^2$ for every $q$. In particular
+$N_2(B)\le4$, $N_3(B)\le9$ and $N_4(B)\le16$.
+\end{lemma}
+
+\begin{proof}
+A set of lattice points in a plane lies in a lattice plane or in a lattice line or is a point, so it lies in a lattice
+plane $H$, and the lattice points of $H$ meet $q^2$ classes modulo $q$.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorems~6.1 and~7.1]{AquB}}]\label{thm:table}
+The numbers $f(k)$ satisfy $f(k)\le T(k)$ with
+\[
+\begin{array}{c|cccc|ccc}
+k & 9 & 11 & 12 & 13 & 24 & 25 & 26\\ \hline
+T(k) & 20 & 26 & 28 & 30 & 56 & 58 & 60
+\end{array}
+\]
+\end{theorem}
+
+These are entries of \cite[Table~1]{AquB}. The sources are \cite[Theorem~6.1]{AquB} for $k=9,11,12,13$ and
+\cite[Theorem~7.1]{AquB} for $k=24,25,26$. Comparing with \eqref{eq:caps} we see that $T(k)\le\lfloor64k/27\rfloor$ for
+these seven values of $k$. For $k\le8$ the bound $f(k)\le2k\le\lfloor64k/27\rfloor$ is Proposition~\ref{prop:small} below, and
+$f(27)\le64$ is trivial. So Theorem~\ref{thm:main} holds for these $k$, and it remains to prove
+\begin{equation}\label{eq:todo}
+  f(10)\le23,\qquad f(14)\le33,\qquad f(k)\le\lfloor64k/27\rfloor\quad(15\le k\le23).
+\end{equation}
+The entries of \cite[Table~1]{AquB} for these values of $k$, which are $24$ for $k=10$, $34$ for $k=14$, $39$ and $45$ for
+$k=15,16$, and $32+k$ for $17\le k\le23$, are larger than $\lfloor64k/27\rfloor$. For $1\le k\le8$ that table has the bounds
+$1,2,4,5,6,9,10,13$, which are smaller than $2k$ and are not needed here.
+
+\section{The points of one parity}\label{sec:parity}
+
+\subsection{Parity fibres}
+Let $A\subset\Z^3$ be lattice-convex. A \emph{parity} is a class modulo $2$. For a parity $p$ that meets $A$ fix a point
+$a\in A\cap p$ and put
+\[
+  B=B_p=\{b\in\Z^3: a+2b\in A\},\qquad T_p=\{\ov x: x\in A\cap p\},
+\]
+and let $h_p$ be the number of classes modulo $4$ that meet $A\cap p$. We call $B$ the \emph{divided parity fibre}. For another choice of $a$ it changes by a translation. The eight numbers
+$h_p$, with $h_p=0$ for a parity that does not meet $A$, add up to $N_4(A)$.
+
+\begin{lemma}\label{lem:fibre}
+\begin{enumerate}
+\item[(a)] $B$ is lattice-convex and contains $0$, and $b\mapsto a+2b$ is a bijection from $B$ onto $A\cap p$. The points
+$a+2b$ and $a+2b'$ are congruent modulo $4$ if and only if $b\equiv b'$ modulo $2$, and congruent modulo $3$ if and only if
+$b\equiv b'$ modulo $3$. The label of $a+2b$ is $\ov a-\ov b$. Hence $N_2(B)=h_p$ and $N_3(B)=|T_p|$.
+\item[(b)] A point $a+2b$ is the representative modulo $4$ of its class in $A$ if and only if $b$ is the representative
+modulo $2$ of its class in $B$. Two different representatives modulo $2$ in $B$ differ by a primitive vector. So the
+representatives modulo $4$ of $A$ in the parity $p$ have pairwise different labels, and $h_p\le|T_p|$.
+\item[(c)] If $x,y\in A\cap p$, then $\frac12(x+y)\in A$, and its label is $-\ov x-\ov y$. Hence $-x-y\in O$ for all
+$x,y\in T_p$.
+\item[(d)] If $|T_p|=h_p$, then $|A\cap p|=h_p$, that is, every class modulo $4$ in the parity $p$ contains at most one
+point of $A$.
+\item[(e)] If $h_p\ge5$, then $B$ is not contained in a plane.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $B$ is the set of lattice points of the convex set $\frac12(\conv(A)-a)$. The statements on congruences hold because
+$2$ is invertible modulo $3$, and $2\equiv-1$ modulo $3$ gives the label. (b) The first statement holds because
+$\varphi(a+2b)=\varphi(a)+2\varphi(b)$ and by (a). The second is Lemma~\ref{lem:reps}(b) with $r=2$. A primitive vector is
+nonzero modulo $3$, so the labels differ by (a). (c) The midpoint is a lattice point of $\conv A$, and
+$\frac12\equiv-1$ modulo $3$. (d) This is Lemma~\ref{lem:equality} for $B$ with $r=2$ and $s=3$, by (a). (e) By
+Lemma~\ref{lem:planar} a set in a plane has $N_2\le4$.
+\end{proof}
+
+\subsection{Functions on subsets of an affine plane over \texorpdfstring{$\F_3$}{F3}}
+
+\begin{lemma}\label{lem:nullity}
+For a subset $W$ of the affine plane $\F_3^2$ let $Z(W)$ be the vector space of all functions $f\colon W\to\F_3$ with
+$f(x)+f(y)+f(z)=0$ for every line $\{x,y,z\}$ contained in $W$. If $|W|\ge5$, then $W$ is not contained in a line, and the
+restrictions to $W$ of the affine functions on $\F_3^2$ form a subspace of dimension $3$ of $Z(W)$. There are exactly two
+kinds of sets $W$ with $|W|\ge5$ and $\dim Z(W)>3$:
+\begin{enumerate}
+\item[(i)] $|W|=5$ and $W$ consists of a line and two points of one line parallel to it,
+\item[(ii)] $|W|=6$ and $W$ is the union of two parallel lines.
+\end{enumerate}
+In case (i) the set $W$ contains exactly one line.
+\end{lemma}
+
+\begin{proof}
+An affine function has sum zero on every line, and an affine function that vanishes on three points not on a line is zero.
+The rest is a finite check over the $126+84+36+9+1$ subsets with at least five elements. For each of them one counts the
+lines contained in it and computes $\dim Z(W)$. The numbers of subsets by (size, number of lines, $\dim Z$) are
+\[
+\begin{array}{c|ccccccc}
+(|W|,\ \text{lines},\ \dim Z(W)) & (5,1,4) & (5,2,3) & (6,2,4) & (6,3,3) & (7,5,3) & (8,8,3) & (9,12,3)\\ \hline
+\text{number of sets } W & 72 & 54 & 12 & 72 & 36 & 9 & 1
+\end{array}
+\]
+A six-set with exactly two lines has a line as its complement, so it is the union of the two other lines of that parallel
+class, and there are $12$ of these. A five-set with exactly one line $L$ has its two other points on one line parallel to
+$L$, because for $u$ and $v$ on the two different lines parallel to $L$ the third point $-u-v$ of their line lies on $L$,
+which would give a second line. There are $12\cdot2\cdot3=72$ of these. The check is carried out by two programs
+(Appendix~\ref{app:checks}).
+\end{proof}
+
+\subsection{The structure lemma}
+
+\begin{proposition}[One parity with labels in a plane]\label{prop:parity}
+Let $A\subset\Z^3$ be lattice-convex and let $p$ be a parity with $h_p\ge5$ such that $T_p$ is contained in a plane $E$
+of $\F_3^3$. Let $E'$ and $E''$ be the two planes parallel to $E$ and different from $E$.
+\begin{enumerate}
+\item[(a)] $h_p\le6$, the plane $E$ is contained in $O$, and $T_p$ consists either of a line and two points of one line
+parallel to it, or of two parallel lines.
+\item[(b)] If $h_p=6$, then $|A\cap p|=6$, each of $E'$ and $E''$ contains at least seven classes of $O$, and hence $k\ge23$.
+\item[(c)] If $h_p=5$, then the labels of the five representatives modulo $4$ in the parity $p$ contain exactly one line.
+If $\{d,-d\}$ is its direction, there are three distinct classes of $O$ in $E'$ with sum $s$ and three distinct classes of
+$O$ in $E''$ with sum $-s$, for some $s\in\{d,-d\}$.
+\end{enumerate}
+\end{proposition}
+
+The rest of this section proves the proposition. We keep its hypotheses, write $h=h_p$, $T=T_p$ and $B=B_p$, and let
+$W=\{\ov b: b\in B\}$ be the set of classes modulo $3$ of $B$. By Lemma~\ref{lem:fibre}(a), $T=\ov a-W$. So $W$ lies in the
+plane $E_0=\ov a-E$, which contains $0$ and is therefore a subspace of dimension two, and the planes parallel to $E$ are
+$E$, $E+\gamma$ and $E-\gamma$ for any $\gamma\notin E_0$. By Lemma~\ref{lem:fibre}(b), $|W|\ge h\ge5$.
+
+\subsubsection*{Step 1. The lattice generated by $B$}
+Let $J\subset\Z^3$ be the subgroup generated by $B$. By Lemma~\ref{lem:fibre}(e) it has rank three. For $b\in B$ we call
+the class of $b$ in $J/3J\cong\F_3^3$ its \emph{$J$-label}. The inclusion $J\subset\Z^3$ induces a linear map
+$\pi\colon J/3J\to\F_3^3$ that sends the $J$-label of $b$ to $\ov b$. We claim:
+\begin{enumerate}
+\item[(1)] $\pi$ is injective on the set of $J$-labels, and maps it onto $W$.
+\item[(2)] If three classes of $W$ form a line, then the three $J$-labels over them form a line of $J/3J$.
+\item[(3)] The $J$-labels are not contained in a plane of $J/3J$.
+\item[(4)] The image of $\pi$ is $E_0$, and the kernel of $\pi$ has dimension one.
+\end{enumerate}
+For (1) let $b,b'\in B$ with $b'-b=3w$, $w\in\Z^3$. Then $b+w\in B$, so $w=(b+w)-b\in J$ and $b'-b\in3J$. For (2) choose points
+$b_1,b_2,b_3\in B$ in the three classes. Their sum lies in $3\Z^3$, so their centroid is a lattice point of $\conv B$,
+hence a point of $B\subset J$, and $b_1+b_2+b_3\in3J$. For (3) note that the $J$-labels contain $0$ and generate $J/3J$. For
+(4), the image of $\pi$ is spanned by $W$, because the $J$-labels span $J/3J$, and $W$ spans $E_0$, because it has at
+least five points.
+
+Choose a linear form $\lambda$ on $J/3J$ that does not vanish on the kernel of $\pi$, and define $f\colon W\to\F_3$ by
+$f(\pi(\beta))=\lambda(\beta)$ for every $J$-label $\beta$. By (2), $f\in Z(W)$ in the sense of Lemma~\ref{lem:nullity},
+with $E_0$ in the place of $\F_3^2$. The function $f$ is not the restriction of an affine function $g$ on $E_0$. Otherwise
+$\lambda$ and $g\circ\pi$ would be two affine functions on $J/3J$ that agree on the $J$-labels, hence everywhere by (3),
+and $\lambda$ would vanish on the kernel of $\pi$. So $\dim Z(W)>3$, and by Lemma~\ref{lem:nullity} the set $W$ is of kind
+(i) or (ii). In particular $|W|\le6$, so $h\le6$, and $T=\ov a-W$ has the shape stated in (a). Since $|T|\ge5$, for every
+$e\in E$ the two subsets $T$ and $-e-T$ of the nine-element set $E$ have a common element, so $e=-x-y$ with $x,y\in T$,
+and $e\in O$ by Lemma~\ref{lem:fibre}(c). This proves (a).
+
+In both cases $W$ lies on two parallel lines $\ell_1,\ell_2$ of $E_0$, where $\ell_1\subset W$ and $|W\cap\ell_2|\in\{2,3\}$.
+By (2) the three $J$-labels over $\ell_1$ form a line $m_1$ of $J/3J$. Let $m_2$ be the line of $J/3J$ through the
+$J$-labels over $W\cap\ell_2$ (by (2) again when there are three of them). Then $\pi(m_1)=\ell_1$ and $\pi(m_2)=\ell_2$,
+all $J$-labels lie on $m_1\cup m_2$, and by (3) the lines $m_1$ and $m_2$ are not contained in a common plane. If
+$\ell_2\subset W$, the two lines play symmetric roles.
+
+\subsubsection*{Step 2. A triangle in $B$}
+Let $b_1,b_2,b_3$ be representatives modulo $2$ of $B$ whose classes modulo $3$ are the three points of a line $\ell\subset
+W$. The line $\ell$ is one of the two lines of Step~1, because a line of $E_0$ that is not parallel to them contains a
+point outside $\ell_1\cup\ell_2$. We name the two lines so that $\ell=\ell_1$. Then the $J$-labels of $b_1,b_2,b_3$ are the
+points of $m_1$.
+
+\begin{lemma}\label{lem:star}
+In the setting of Steps~1 and~2, the points $b_1,b_2,b_3$ are the vertices of a triangle $\Delta$. Its lattice points are
+its vertices and its centroid
+$c=\frac13(b_1+b_2+b_3)$, which is a point of $B$. The $J$-label of $c$ lies on $m_2$. The vectors $u=b_1-c$ and $v=b_2-c$
+are linearly independent modulo $3\Z^3$, and they are also linearly independent modulo $3J$.
+\end{lemma}
+
+\begin{proof}
+The pairwise differences of $b_1,b_2,b_3$ are primitive by Lemma~\ref{lem:fibre}(b). Three collinear lattice points cannot
+have pairwise primitive differences, so $\Delta$ is a triangle, and its edges contain no lattice points besides the
+vertices. Let $H$ be its plane. All lattice points of $\Delta$ belong to $B$, hence to $J$. The lattice $J_H=(H-b_1)\cap J$
+is a saturated sublattice of rank two of $J$, so its image in $J/3J$ is a subspace of dimension two, and the $J$-labels of
+the points of $B\cap H$ lie in a plane $\Pi$ of $J/3J$, which contains $m_1$. The plane $\Pi$ meets $m_2$ in at most one
+point $\beta_0$, since $m_1$ and $m_2$ are not coplanar. So the $J$-labels of the lattice points of $\Delta$ are the three
+points of $m_1$ and possibly $\beta_0$.
+
+Triangulate $\Delta$ with all its lattice points as vertices. Each triangle $D$ of the triangulation contains no lattice
+point of $J$ besides its vertices, so by Pick's theorem in the lattice $J_H$ its edge vectors form a basis of $J_H$. As
+$J_H$ is saturated in $J$, they are linearly independent modulo $3J$, and the $J$-labels of the vertices of $D$ are not
+collinear. Hence every triangle $D$ has a vertex with $J$-label $\beta_0$. There is only one lattice point of $\Delta$ with
+this label. Indeed, if $y\ne y'$ were two of them, write $y'-y=nu_0$ with $u_0$ primitive in $J$ and $3\mid n$. Then
+$y+u_0$ and $y+2u_0$ are lattice points of $\Delta$, and the $J$-labels of $y$, $y+u_0$, $y+2u_0$ form a line through
+$\beta_0$ in $\Pi$. Two of its points would be on $m_1$, so the line would be $m_1$, which does not contain $\beta_0$. Let
+$c$ be the lattice point of $\Delta$ with $J$-label $\beta_0$. It is not a vertex of $\Delta$, so it is an interior
+point. Every triangle $D$ has the vertex $c$, and the edge of $D$ opposite to $c$ lies on the boundary of $\Delta$,
+because an interior edge belongs to two triangles, which would both be the convex hull of this edge and $c$. The boundary
+of $\Delta$ consists of three edges without further lattice points. So the triangulation consists of the three triangles
+with vertex $c$ over the three edges of $\Delta$, the lattice points of $\Delta$ are $b_1,b_2,b_3$ and $c$, and since the
+three triangles have the same area, $c$ is the centroid. The vectors $u$ and $v$ are edge vectors of one of the three
+triangles, so they are independent modulo $3J$. The labels of $b_1$ and $b_2$ modulo $3$ are two points of
+$\ell_1$, the label of $c$ lies on $\ell_2$, and so $\ov u$ and $\ov v$ are two different points of the line
+$\ell_1-\ov c$ of $E_0$, which does not pass through $0$. Hence they are linearly independent.
+\end{proof}
+
+In the situation of Lemma~\ref{lem:star} we have $b_3-c=-u-v$. Choose a point $b_w\in B$ whose $J$-label lies on $m_2$ and
+is different from the $J$-label of $c$, and put $w=b_w-c$. Since $\pi(m_2)=\ell_2$ is parallel to $\ell_1$, the class of
+$w$ modulo $3$ is $\pm(\ov u-\ov v)$. Exchanging $b_1$ and $b_2$ if necessary, we may assume
+\begin{equation}\label{eq:wuv}
+  w\equiv u-v\pmod{3\Z^3}.
+\end{equation}
+The classes of $u$, $v$, $w$ in $J/3J$ are linearly independent. Indeed, those of $u$ and $v$ are independent by
+Lemma~\ref{lem:star}. The plane of $J/3J$ through the $J$-label of $c$ that they span contains the $J$-labels of $b_1$ and
+$b_2$, hence the line $m_1$. If the class of $w$ were in their span, this plane would also contain the line $m_2$, which
+passes through the $J$-labels of $c$ and of $c+w$. Let $M$ be the integer matrix with the columns $u,v,w$. We have shown:
+\begin{equation}\label{eq:indep}
+  \text{if } n\in\Z^3 \text{ and } Mn\in3J, \text{ then } n\in3\Z^3.
+\end{equation}
+Finally, since $\conv(B)\supset c+\conv\{u,v,-u-v,w\}$ and $A\supset(a+2\conv B)\cap\Z^3$, we have, with $\theta=\ov a-\ov c$,
+the label of the point $a+2c\in A\cap p$,
+\begin{equation}\label{eq:doubled}
+  \theta+\ov y\in O\qquad\text{for every lattice point } y \text{ of } 2\conv\{u,v,-u-v,w\}.
+\end{equation}
+
+\subsubsection*{Step 3. Two finite checks}
+
+\begin{lemma}\label{lem:models}
+Let
+\begin{align*}
+  K_5&=\conv\{e_1,\,e_2,\,-e_1-e_2,\,e_3\}, & g_5&=(-1,1,1),\\
+  K_6&=\conv\{e_1,\,-e_1-e_3,\,e_2,\,3e_3-e_2\}, & g_6&=(1,-1,-1).
+\end{align*}
+\begin{enumerate}
+\item[(a)] For $K=K_5$, $g=g_5$ and for $K=K_6$, $g=g_6$ the following holds. For every $b\in\Z^3$ there are an integer $m$
+prime to $3$ and a point $n\in\Z^3\cap9K$ with $n\equiv m(g+3b)$ modulo $9$.
+\item[(b)] The points $(-1,-2,1)$, $(-1,1,1)$, $(2,1,1)$ and $(-2,-1,2)$, $(1,-1,2)$, $(1,2,2)$ lie in $6K_5$. The first
+three are congruent to $g_5$ modulo $3$ and the last three to $-g_5$.
+\item[(c)] For $\epsilon=\pm1$ let $V_\epsilon$ be the set of the pairs $(i+j,i+l)$ modulo $3$ over all $(i,j,l)\in\Z^3$ with
+$\epsilon g_6+3(i,j,l)\in6K_6$. Then, with $xy$ standing for the pair $(x,y)$,
+\[
+  V_+=\{00,01,02,10,11,20,21\},\qquad V_-=\{00,01,02,11,12,21,22\}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A point $(x,y,z)$ lies in $NK_5$ if and only if $z\ge0$ and $\max(x+y,\,y-2x,\,x-2y)\le N-z$. A point $(x,y,z)$ lies in
+$NK_6$ if and only if the four numbers $D$, $8y+D$, $3D-8z$, $8x+3D-8z$ are nonnegative, where $D=N-x-y+2z$. These are
+the conditions that the barycentric coordinates with respect to the vertices are nonnegative. In (a) the truth of the
+statement depends only on $b$ modulo $3$, and $m$ may be taken in $\{1,2,4,5,7,8\}$. So (a) is a finite check over $27$
+vectors $b$, six values of $m$ and the lattice points of $9K$. Statement (b) is verified by inserting the six points into
+the inequalities with $N=6$, and (c) is a finite enumeration of the lattice points of $6K_6$. The checks are carried out
+by the first program of Appendix~\ref{app:checks}, and (a) also by the second. In (a) the number of suitable $m$ is $2$ for
+$18$ of the classes of $b$ and $4$
+for $9$ of them when $K=K_5$, and $6$ for $18$ of them and $4$ for $9$ of them when $K=K_6$.
+\end{proof}
+
+\begin{lemma}\label{lem:outside}
+In the setting of Step~1, with $J$ the lattice generated by $B$ and $E_0$ the span of $W$, let $c\in B$, and let $M$ be a
+matrix with three columns in $B-c$ whose classes modulo $3$ span $E_0$, such that
+\eqref{eq:indep} holds. Let $K\subset\R^3$ be a polytope with $MK\subset\conv(B)-c$, and let $g\in\Z^3$ with
+$g\not\equiv0$ modulo $3$ and $Mg\in3\Z^3$. Suppose that for every $b\in\Z^3$ there are an integer $m$ prime to $3$ and a
+point $n\in\Z^3\cap9K$ with $n\equiv m(g+3b)$ modulo $9$. Then the class $\gamma$ of the lattice point $\frac13Mg$ modulo $3$
+does not lie in $E_0$.
+\end{lemma}
+
+\begin{proof}
+If $\gamma\in E_0$, there is $b'\in\Z^3$ with $\frac13Mg-Mb'\in3\Z^3$, because the classes of the columns of $M$ span $E_0$.
+So $\frac19M(g+3b)\in\Z^3$ for $b=-b'$. Take $m$ and $n$ for this $b$. Then $\frac19Mn\in\Z^3$, because $n-m(g+3b)\in9\Z^3$ and $M$ is an integer matrix. The point
+$\frac19Mn$ lies in $MK\subset\conv(B)-c$, so it is a point of $B-c\subset J$. Hence $Mn\in9J$. But
+$n\equiv mg\not\equiv0$ modulo $3$, which contradicts \eqref{eq:indep}.
+\end{proof}
+
+\subsubsection*{Step 4. Five representatives}
+Let $h=5$. If $|W|=5$, all five classes of $W$ contain representatives modulo $2$, and by Lemma~\ref{lem:nullity} their
+labels contain exactly one line. If $|W|=6$, five of the six points of the two parallel lines are labels of
+representatives, so again exactly one line consists of such labels. In both cases let $\ell_1$ be this line, and apply
+Step~2 to the representatives $b_1,b_2,b_3$ over $\ell_1$. The labels in $T$ of the five representatives modulo $4$ in $p$
+are the points $\ov a-\ov b$, so they contain exactly one line, with the direction $\{d,-d\}$, $d=\ov u-\ov v$.
+
+By \eqref{eq:wuv}, $Mg_5=-u+v+w\in3\Z^3$, and $MK_5=\conv\{u,v,-u-v,w\}\subset\conv(B)-c$. The classes of $u$ and $v$
+modulo $3$ span $E_0$ by Lemma~\ref{lem:star}. By Lemma~\ref{lem:models}(a) and Lemma~\ref{lem:outside} the class $\gamma$ of $\frac13Mg_5$ is not in $E_0$. By Lemma~\ref{lem:models}(b) the points
+$\frac13Mn$ for the six listed vectors $n$ are lattice points of $2MK_5$. Writing $n=g_5+3(0,-1,0)$, $g_5$,
+$g_5+3(1,0,0)$ and $n=-g_5+3(-1,0,1)$, $-g_5+3(0,0,1)$, $-g_5+3(0,1,1)$, we get from \eqref{eq:doubled} and
+\eqref{eq:wuv} the occupied classes
+\[
+  \theta+\gamma+\{-\ov v,\,0,\,\ov u\}\qquad\text{and}\qquad\theta-\gamma+\{-\ov v,\,\ov u-\ov v,\,\ov u\}.
+\]
+Since $\theta\in E$ and $\gamma\notin E_0$, the first three lie in one of the planes $E'$, $E''$ and the last three in the
+other. In each triple the three classes are distinct, since $\ov u$ and $\ov v$ are independent. The sums are
+$\ov u-\ov v=d$ and $2\ov u-2\ov v=-d$. This proves (c).
+
+\subsubsection*{Step 5. Six representatives}
+Let $h=6$. Then $|W|=6$ by (a) and Lemma~\ref{lem:fibre}(b), so $|B|=6$ by Lemma~\ref{lem:fibre}(d), and $B$ has exactly
+one point over each point of $\ell_1\cup\ell_2$, each of them a representative modulo $2$. Apply Step~2 to the three
+points over $\ell_1$, with centroid $c_1$, and to the three points over $\ell_2$, with centroid $c_2$. By
+Lemma~\ref{lem:star}, $c_1$ is one of the three points of $B$ over $\ell_2$ and $c_2$ is one of the three points over
+$\ell_1$. Translate $B$ so that $c_1=0$, which replaces the point $a$ by $a+2c_1$, and translate the lines $\ell_1$, $\ell_2$
+and $m_1$, $m_2$ accordingly. The lattice $J$ does not change, because $0$ and $c_1$ lie in $B$. Put $w=c_2$. Let $u$ be
+another point of $B$ over $\ell_1$ and $v$ a point of
+$B$ over $\ell_2$ other than $0$. Since the centroids are $0$ and $w$,
+\[
+  B=\{0,\ w,\ u,\ -u-w,\ v,\ 3w-v\}.
+\]
+The directions of $\ell_1$ and $\ell_2$ are $\pm(\ov u-\ov w)$ and $\pm\ov v$. Exchanging $v$ and $3w-v$ if necessary we may
+assume $u-w\equiv v$ modulo $3\Z^3$. The points $u,v,w$ generate $J$, so the matrix $M$ with these columns satisfies
+\eqref{eq:indep}, and $Mg_6=u-v-w\in3\Z^3$. Moreover $MK_6=\conv\{u,-u-w,v,3w-v\}\subset\conv B$, and the classes of $v$ and
+$w$ modulo $3$ span $E_0$, since $\ov v\ne0$ is the direction of $\ell_2$ and $\ov w$ lies on $\ell_1$, which does not pass
+through $0$. By Lemma~\ref{lem:models}(a) and Lemma~\ref{lem:outside} with $c=0$, the class $\gamma$ of $\frac13Mg_6$ is not
+in $E_0$. For $\epsilon=\pm1$ and
+$(i,j,l)$ with $n=\epsilon g_6+3(i,j,l)\in6K_6$ the point $\frac13Mn=\epsilon\frac13Mg_6+iu+jv+lw$ is a lattice point of
+$2\conv B$, and its class modulo $3$ is $\epsilon\gamma+(i+j)\ov v+(i+l)\ov w$. As in \eqref{eq:doubled}, the translates
+of these classes by $\ov a$ are occupied. By Lemma~\ref{lem:models}(c) this gives seven classes of $O$ in each of the
+planes $E+\gamma$ and $E-\gamma$. With the nine classes of $E$ we get $k\ge23$. This proves (b) and completes the proof of
+Proposition~\ref{prop:parity}.
+
+\begin{remark}\label{rem:sharpmodels}
+Both cases of Proposition~\ref{prop:parity} occur. For $u=(1,0,0)$, $v=(0,1,0)$, $w=(1,-1,3)$ the lattice points $B$ of
+$\conv\{u,v,-u-v,w\}$ and the set $A$ of the lattice points of $2\conv B$ give a parity with $h_p=5$ and labels in a
+plane, and $A$ has $21$ points, $k=15$ and $N_4(A)=21$. For $u=(1,1,3)$, $v=(1,0,0)$, $w=(0,1,0)$ the six points
+$0,w,u,-u-w,v,3w-v$ form a lattice-convex set $B$, and the set $A$ of the lattice points of $2\conv B$ has a parity with
+$h_p=6$ and labels in a plane, with $37$ points, $k=23$ and $N_4(A)=33$. So the bound $k\ge23$ in (b) is attained.
+\end{remark}
+
+\section{Parity rows and the necessary conditions}\label{sec:rows}
+
+\subsection{Rows, positions and labels}
+We identify $\{0,1\}^3$ with $\F_2^3$ and write $\xor$ for its addition. Every class $c$ of $\Z^3/4\Z^3$ can be written
+uniquely as $c=p+2i$ with $p,i\in\{0,1\}^3$: if the coordinates of $c$ are taken in $\{0,1,2,3\}$, then $p$ consists of
+their remainders modulo $2$ and $i$ of their quotients by $2$. We call $p$ the \emph{parity} and $i$ the \emph{position}
+of the class $c$, and of every lattice point in it. The eight classes with parity $p$ form the \emph{row} $p$.
+
+Let $A\subset\Z^3$ be lattice-convex, and let $\varphi$ be the linear form of Section~\ref{sec:prelim}. A representative
+means a representative modulo $4$. For $p\in\F_2^3$ let
+\[
+  I_p=\{i\in\F_2^3:\ \text{the class } p+2i \text{ meets } A\},\qquad h_p=|I_p|,
+\]
+and for $i\in I_p$ let $r_{p,i}$ be the representative of the class $p+2i$, let $x_{p,i}=\ov{r_{p,i}}\in O$ be its label, and
+let $Y_{p,i}\subset O$ be the set of the labels of all points of $A$ in the class $p+2i$. Put
+\[
+  S_p=\{x_{p,i}: i\in I_p\},\qquad T_p=\bigcup_{i\in I_p}Y_{p,i}.
+\]
+So $T_p$ is the set of labels of $A\cap p$ as in Section~\ref{sec:parity}, $h_p$ is the number of that section, and
+$N_4(A)=\sum_ph_p$. For a subset $X\subset\F_3^3$ let $\Sigma_3(X)$ be the set of the sums $x_1+x_2+x_3$ of three distinct
+elements of $X$.
+
+\begin{proposition}[Necessary conditions]\label{prop:conditions}
+Let $A\subset\Z^3$ be lattice-convex with $k=N_3(A)$. Then the following hold.
+\begin{enumerate}
+\item[(K0)] \emph{Labels and coverage.} $x_{p,i}\in Y_{p,i}$ for all $p$ and $i\in I_p$. For every $p$ the labels $x_{p,i}$,
+$i\in I_p$, are pairwise different. Every class of $O$ is the label of a representative: $\bigcup_pS_p=O$.
+\item[(K1)] \emph{Midpoints.} If $i,j\in I_p$ (the case $i=j$ is included), $y\in Y_{p,i}$ and $z\in Y_{p,j}$, then
+$-y-z\in T_{p\xor i\xor j}$. In particular the row $p\xor i\xor j$ is not empty, and $-y-z\in O$.
+\item[(K2)] \emph{Centroids in one row.} If $i,j,l\in I_p$ are distinct and $x_{p,i}+x_{p,j}+x_{p,l}=0$, then
+$i\xor j\xor l\in I_p$.
+\item[(K3)] \emph{Rows with labels in a plane.} Suppose $h_p\ge5$ and $T_p$ is contained in a plane $E$ of $\F_3^3$, and let
+$E'$, $E''$ be the two other planes parallel to $E$. Then $h_p\le6$. If $h_p=6$, then $k\ge23$. If $h_p=5$, then $S_p$
+contains exactly one line, and if $\{d,-d\}$ is its direction, there is $s\in\{d,-d\}$ with $s\in\Sigma_3(O\cap E')$ and
+$-s\in\Sigma_3(O\cap E'')$.
+\item[(K4)] \emph{Equality.} If $|T_p|=h_p$, then $Y_{p,i}=\{x_{p,i}\}$ for every $i\in I_p$.
+\item[(K5)] \emph{Two representatives with the same label.} Let $p\ne q$, $i\in I_p$, $j\in I_q$ with $x_{p,i}=x_{q,j}=x$,
+and put $d=p\xor q$. Then $i\xor d\in I_p$, $j\xor d\in I_q$, and there is $y\in Y_{p,i\xor d}$ with $y\ne x$ and
+$-x-y\in Y_{q,j\xor d}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We write a lattice point as $a=P+2I+4\alpha$ with $P,I\in\{0,1\}^3\subset\Z^3$ and $\alpha\in\Z^3$, so that $P$ and $I$ are
+its parity and its position. For vectors $I,I',I''\in\{0,1\}^3$ the sum $I+I'$ is congruent modulo $2$ to $I\xor I'$, and
+likewise for three summands.
+
+(K0) The first statement is the definition, the second is Lemma~\ref{lem:fibre}(b), and the third is
+Lemma~\ref{lem:reps}(c).
+
+(K1) Let $a=P+2I+4\alpha$ and $a'=P+2I'+4\alpha'$ be points of $A$ with the labels $y$, $z$ in the classes $p+2i$, $p+2j$.
+Their midpoint $P+I+I'+2(\alpha+\alpha')$ is a lattice point of $\conv A$, so it lies in $A$. Its parity is
+$p\xor i\xor j$, and its label is $-y-z$, because $\frac12\equiv-1$ modulo $3$.
+
+(K2) Let $a,a',a''$ be the three representatives. The sum of their labels is zero, so the centroid
+$c=\frac13(a+a'+a'')$ is a lattice point of $\conv A$ and lies in $A$. Since $3\cdot3\equiv1$ modulo $4$,
+\[
+  c\equiv3(a+a'+a'')\equiv9P+6(I+I'+I'')\equiv P+2(I+I'+I'')\pmod4 ,
+\]
+and $2(I+I'+I'')\equiv2(I\xor I'\xor I'')$ modulo $4$. So $c$ lies in the class $p+2(i\xor j\xor l)$.
+
+(K3) This is Proposition~\ref{prop:parity}, where by Lemma~\ref{lem:fibre} the labels of the five representatives are the
+elements of $S_p$.
+
+(K4) By Lemma~\ref{lem:fibre}(d) every class modulo $4$ of the row $p$ contains exactly one point of $A$ or none.
+
+(K5) Let $r=r_{p,i}$ and $r'=r_{q,j}$. By Lemma~\ref{lem:reps}(c), $r'-r=3w$ with $w$ primitive, and $r+w$, $r+2w$ lie in
+$A$. Their labels are $x+\ov w$ and $x-\ov w$, and $\ov w\ne0$. Put $y=x-\ov w$, so that $y\ne x$ and the label of $r+w$ is
+$-x-y$. From $3w\equiv r'-r$ modulo $4$ we get $w\equiv r-r'$ modulo $4$. Write $r\equiv P+2I$ and $r'\equiv Q+2I'$ modulo
+$4$. Then
+\[
+  r+2w\equiv3r-2r'\equiv3P+2I+2Q,\qquad r+w\equiv2r-r'\equiv2P+3Q+2I'\pmod4 .
+\]
+The first point has the parity $P$ and the position $\frac12(3P+2I+2Q-P)=P+I+Q$ modulo $2$, which is $i\xor d$. The second
+has the parity $Q$ and the position $\frac12(2P+3Q+2I'-Q)=P+Q+I'$ modulo $2$, which is $j\xor d$.
+\end{proof}
+
+\begin{remark}\label{rem:parity}
+By (K1), if a parity $u$ does not meet $A$, then no two positions of a row $p$ differ by $p\xor u$, so $h_p\le4$ for every
+$p$ and $N_4(A)\le4N_2(A)\le28$. This gives \eqref{eq:main} when $k\ge12$ and $A$ misses a class modulo $2$. The proof below
+does not use this remark.
+\end{remark}
+
+\section{Configurations and their symmetries}\label{sec:config}
+
+From here on the set $A$ is replaced by the combinatorial data of Proposition~\ref{prop:conditions}.
+
+\begin{definition}\label{def:config}
+A \emph{configuration} consists of a set $O\subset\F_3^3$, a set $I_p\subset\F_2^3$ for every $p\in\F_2^3$, and for every $p$
+and every $i\in I_p$ a set $Y_{p,i}\subset O$ and an element $x_{p,i}\in Y_{p,i}$, such that the conditions (K0) to (K5) of
+Proposition~\ref{prop:conditions} hold with $k=|O|$, $h_p=|I_p|$, $S_p=\{x_{p,i}:i\in I_p\}$ and
+$T_p=\bigcup_{i\in I_p}Y_{p,i}$. Its \emph{size} is $\sum_ph_p$. The pair $(I_p,(x_{p,i})_{i\in I_p})$ is its \emph{row}
+$p$, the elements of $I_p$ are the positions of the row and the $x_{p,i}$ its labels.
+\end{definition}
+
+By Proposition~\ref{prop:conditions} every lattice-convex set $A\subset\Z^3$ gives a configuration with $|O|=N_3(A)$ and
+size $N_4(A)$. The search of Section~\ref{sec:search} proves the following statement, which contains \eqref{eq:todo} for
+$14\le k\le23$: \emph{a configuration with $14\le|O|\le23$ has size at most $\lfloor64|O|/27\rfloor$.}
+
+\begin{lemma}[Symmetries]\label{lem:sym}
+The following three kinds of transformations map configurations to configurations. They preserve $|O|$ and the multiset of
+the row sizes.
+\begin{enumerate}
+\item[(S1)] For an affine bijection $g$ of $\F_3^3$: replace $O$ by $g(O)$, every label $x_{p,i}$ by $g(x_{p,i})$ and every
+set $Y_{p,i}$ by $g(Y_{p,i})$.
+\item[(S2)] For a linear bijection $L$ of $\F_2^3$ and $c\in\F_2^3$: the new row $Lp\xor c$ has the positions $L(I_p)$, and
+at the position $Li$ the label $x_{p,i}$ and the set $Y_{p,i}$.
+\item[(S3)] For one parity $p_0$ and $\tau\in\F_2^3$: the new row $p_0$ has the positions $I_{p_0}\xor\tau$, and at the
+position $i\xor\tau$ the label $x_{p_0,i}$ and the set $Y_{p_0,i}$. The other rows are unchanged.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(S1) Write $g(x)=Nx+c$. Then $-g(y)-g(z)=N(-y-z)-2c=g(-y-z)$, and $g(x_1)+g(x_2)+g(x_3)=N(x_1+x_2+x_3)$ for any three
+elements. So (K1) is preserved, three labels with sum zero are mapped to three labels with sum zero, which gives (K2), and
+$\Sigma_3(g(X))=N\,\Sigma_3(X)$. A line with direction $\{d,-d\}$ is mapped to a line with direction $\{Nd,-Nd\}$, and
+planes and parallel planes are mapped to planes and parallel planes. This gives (K3). In (K5), $-g(x)-g(y)=g(-x-y)$.
+(K0) and (K4) are clear.
+
+(S2) The sets $S_p$, $T_p$ and the numbers $h_p$ are carried to the row $Lp\xor c$. In (K1) the row $p\xor i\xor j$ is carried
+to the row $L(p\xor i\xor j)\xor c=(Lp\xor c)\xor Li\xor Lj$. In (K2) the position $i\xor j\xor l$ is carried to
+$Li\xor Lj\xor Ll$. In (K5) the new rows have the difference $Lp\xor Lq=Ld$, and the positions $i\xor d$, $j\xor d$ are
+carried to $Li\xor Ld$, $Lj\xor Ld$. (K0), (K3), (K4) do not involve positions.
+
+(S3) Condition (K1) refers to the positions of a row only through $i\xor j$ for two positions of the same row, and it
+refers to the row $p\xor i\xor j$ only through the set $T$ of that row. Condition (K2) refers to three positions
+of one row and a fourth position of the same row, and $(i\xor\tau)\xor(j\xor\tau)\xor(l\xor\tau)=(i\xor j\xor l)\xor\tau$.
+Condition (K5) refers to the positions $i$ and $i\xor d$ of the row $p$ and to the positions $j$ and $j\xor d$ of the row
+$q$, and a translation of the positions of one of these rows changes both positions of that row in the same way.
+\end{proof}
+
+The transformations (S2) and (S3) need not come from a transformation of the set $A$. This is the reason for passing to
+configurations. The group generated by (S2) and (S3) contains an independent translation of the positions in every row,
+while an affine unimodular map of $\Z^3$ acts on the classes modulo $4$ in a more restricted way.
+
+\begin{remark}[A condition that is valid and not used]\label{rem:crossrow}
+Three representatives in three different rows whose labels have sum zero also have a centroid in $A$, and the class modulo
+$4$ of this centroid is determined by the three classes modulo $4$. It lies in the row that is the sum of the three
+parities, which is a fourth row, and its position there is a function of the positions of the three representatives in
+their rows. This is a valid necessary condition for a lattice-convex set. It is not preserved by (S3), because a
+translation of the positions of one of the three rows changes the prescribed position in the fourth row, whose positions
+are not translated. For this reason (K2) is stated for three representatives of one row only, and the condition for three
+rows is not part of Definition~\ref{def:config}. Adding it would make Lemma~\ref{lem:sym} false and the reductions of
+Section~\ref{sec:search} invalid.
+\end{remark}
+
+\begin{lemma}[Baseline]\label{lem:baseline}
+Let $b\ge0$ and $t\ge1$ be integers. A configuration of size at least $t$ has a row of size at least $\lceil t/8\rceil$, and
+its rows of size larger than $b$ satisfy
+\[
+  \sum_{p:\,h_p>b}(h_p-b)\ \ge\ t-8b .
+\]
+\end{lemma}
+
+\begin{proof}
+There are eight rows, and $\sum_ph_p\le8b+\sum_{p:h_p>b}(h_p-b)$.
+\end{proof}
+
+\section{The search}\label{sec:search}
+
+Throughout this section $O\subset\F_3^3$ is a set with $k$ elements, $14\le k\le23$, and $b$ and $t$ are the \emph{baseline}
+and the \emph{target} of Table~\ref{tab:search}, with $t=\lfloor64k/27\rfloor+1$. We describe a finite search that decides
+whether a tree of partial configurations with the set $O$ has a certain kind of node, and show that the absence of such
+nodes for all $O$ implies that no configuration with $|O|=k$ has size at least $t$. The description is meant to be complete:
+the search can be programmed from it.
+
+\subsection{Notation for a fixed set \texorpdfstring{$O$}{O}}
+For $x\in O$ let $G(x)=\{y\in O:-x-y\in O\}$. Then $x\in G(x)$, and $y\in G(x)$ if and only if $x\in G(y)$. For a subset
+$D\subset O$ put $C(D)=\bigcap_{x\in D}G(x)$, with $C(\emptyset)=O$.
+
+A \emph{row candidate} $\rho=(I,x)$ consists of a set $I\subset\F_2^3$ of positions with $|I|=h\ge5$ and an injective map
+$i\mapsto x_i$ from $I$ to $O$. Its set of labels is $S(\rho)=\{x_i:i\in I\}$, and for $\delta\in\F_2^3$ its \emph{forced set}
+and its \emph{possible set} are
+\[
+  F_\delta(\rho)=\{-x_i-x_j:\ i,j\in I,\ i\xor j=\delta\},\qquad P_\delta(\rho)=C(F_\delta(\rho)).
+\]
+Here $i=j$ is allowed, so $F_0(\rho)=S(\rho)$, because $-2x=x$ in $\F_3^3$. If some forced set contains a class outside
+$O$, the row candidate is discarded at once: it is not admissible in the sense of Definition~\ref{def:admissible}. The
+possible sets are formed only for the remaining row candidates.
+
+\begin{definition}[Plane test]\label{def:planetest}
+Let $\rho$ be a row candidate with $h$ positions and let $U\subset O$ be a set that contains $S(\rho)$. The pair $(\rho,U)$
+\emph{passes the plane test} in each of the following cases, and fails it otherwise.
+\begin{enumerate}
+\item[(i)] $U$ is not contained in a plane of $\F_3^3$.
+\item[(ii)] $U$ is contained in a plane $E$, $h=5$, the set $S(\rho)$ contains exactly one line, and for the direction
+$\{d,-d\}$ of this line and the two other planes $E'$, $E''$ parallel to $E$ there is $s\in\{d,-d\}$ with
+$s\in\Sigma_3(O\cap E')$ and $-s\in\Sigma_3(O\cap E'')$.
+\end{enumerate}
+So the test fails when $U$ lies in a plane and $h\ge6$. The plane $E$ in (ii) is unique, because $U$ has at least five
+elements. The condition in (ii) is symmetric in $E'$ and $E''$.
+\end{definition}
+
+By (K3), if $\rho$ is a row of a configuration and $U\supset T_p$, then $(\rho,U)$ passes the plane test, provided that
+$h\ne6$ or $k\le22$. The search applies the test to rows with six positions only when $k\le21$ (for $k=22$ and $k=23$ the
+baseline is $6$, and only rows with at least seven positions are placed).
+
+\begin{definition}\label{def:admissible}
+A row candidate $\rho$ is \emph{admissible} if
+\begin{enumerate}
+\item[(R1)] $F_\delta(\rho)\subset O$ and $F_\delta(\rho)\subset P_\delta(\rho)$ for every $\delta\in\F_2^3$,
+\item[(R2)] for distinct $i,j,l\in I$ with $x_i+x_j+x_l=0$ the position $i\xor j\xor l$ belongs to $I$,
+\item[(R3)] $\bigcup_\delta P_\delta(\rho)=O$,
+\item[(R4)] $(\rho,P_0(\rho))$ passes the plane test.
+\end{enumerate}
+\end{definition}
+
+The first part of (R1) says that $-x_i-x_j\in O$ for all $i,j\in I$. Condition (R2) says nothing about the label at the
+position $i\xor j\xor l$.
+
+\begin{lemma}\label{lem:rowadm}
+Let $p$ be a row with $h_p\ge5$ of a configuration with the set $O$, and let $\rho=(I_p,x_p)$. Then
+$F_\delta(\rho)\subset T_{p\xor\delta}\subset P_\delta(\rho)$ for every $\delta$. If moreover $h_p\ne6$ or $k\le22$, then the
+row candidate $\rho$ is admissible.
+\end{lemma}
+
+\begin{proof}
+By (K0) and (K1), $F_\delta(\rho)\subset T_{p\xor\delta}\subset O$. If $y\in T_{p\xor\delta}$ and $z\in F_\delta(\rho)$, then
+both are labels of the row $p\xor\delta$, so $-y-z\in O$ by (K1) and $y\in G(z)$. Hence
+$T_{p\xor\delta}\subset P_\delta(\rho)$, also when $F_\delta(\rho)$ is empty. This proves the inclusions, and they give (R1).
+(R2) is (K2). For (R3), $O=\bigcup_qS_q\subset\bigcup_qT_q$ by (K0), and $T_q\subset P_{q\xor p}(\rho)$. If $h_p\ne6$ or
+$k\le22$, then (R4) follows from (K3), since $T_p\subset P_0(\rho)$.
+\end{proof}
+
+\subsection{States and propagation}
+Let $\mathcal P\subset\F_2^3$ be a set of parities, and for each $p\in\mathcal P$ let $\rho_p=(I_p,x_p)$ be a row candidate.
+We say that the rows $\rho_p$ are \emph{placed}. A \emph{state} for these placed rows consists of
+\begin{itemize}
+\item sets $\Req_q\subset O$ (required labels) and $U_q\subset O$ (upper bounds) for all $q\in\F_2^3$,
+\item sets $V_{p,i}\subset O$ (position bounds) for all $p\in\mathcal P$ and $i\in I_p$. For $i\notin I_p$ we put
+$V_{p,i}=\emptyset$.
+\end{itemize}
+The state is \emph{valid} for a configuration if the configuration has the set $O$, its row $p$ is $\rho_p$ for every
+$p\in\mathcal P$, and
+\[
+  \Req_q\subset T_q\subset U_q\ \ (q\in\F_2^3),\qquad Y_{p,i}\subset V_{p,i}\ \ (p\in\mathcal P,\ i\in I_p).
+\]
+The \emph{initial state} has no placed row, $\Req_q=\emptyset$ and $U_q=O$ for all $q$. It is valid for every configuration
+with the set $O$. The following operations change a state or \emph{reject} it.
+
+\begin{enumerate}
+\item[(P0)] \emph{Placing a row.} To place a row candidate $\rho$ at a parity $p\notin\mathcal P$: reject if
+$F_\delta(\rho)\not\subset U_{p\xor\delta}$ for some $\delta$. Otherwise, for every $\delta$, add $F_\delta(\rho)$ to
+$\Req_{p\xor\delta}$ and replace $U_{p\xor\delta}$ by $U_{p\xor\delta}\cap P_\delta(\rho)$. Put $V_{p,i}=O$ for $i\in I$.
+\item[(P1)] \emph{Positions.} For a placed row $p$ and $i\in I_p$ replace $V_{p,i}$ by
+\[
+  \{z\in V_{p,i}\cap U_p:\ -z-x_{p,j}\in U_{p\xor i\xor j}\ \text{for all } j\in I_p\},
+\]
+where $j=i$ is included. Reject if the new set does not contain $x_{p,i}$.
+\item[(P2)] \emph{Row bound.} For a placed row $p$ put $W_p=\bigcup_{i\in I_p}V_{p,i}$. Reject if $\Req_p\not\subset W_p$.
+Reject if $(\rho_p,W_p)$ fails the plane test. Otherwise replace $U_p$ by $W_p$.
+\item[(P3)] \emph{Equality.} For a placed row $p$ with $|W_p|=h_p$ replace $V_{p,i}$ by $\{x_{p,i}\}$ for all $i\in I_p$.
+\item[(P4)] \emph{Coverage.} Put $Z_q=S(\rho_q)$ for $q\in\mathcal P$ and $Z_q=U_q$ for $q\notin\mathcal P$. Reject if
+$\bigcup_qZ_q\ne O$. For every $q\notin\mathcal P$ let $X_q$ be the set of the labels that lie in $Z_q$ and in no $Z_{q'}$ with
+$q'\ne q$. Add $X_q$ to $\Req_q$ and replace $U_q$ by $U_q\cap C(X_q)$. Reject if then $\Req_q\not\subset U_q$.
+\item[(P5)] \emph{Common labels.} For any two placed rows $p\ne q$ and positions $i\in I_p$, $j\in I_q$ with
+$x_{p,i}=x_{q,j}=x$, with $d=p\xor q$: reject unless there is $y\in V_{p,i\xor d}$ with $y\ne x$ and $-x-y\in V_{q,j\xor d}$.
+In particular reject if $i\xor d\notin I_p$ or $j\xor d\notin I_q$.
+\end{enumerate}
+
+To \emph{propagate} a state means to repeat the following round until a round changes none of the sets, and then to
+apply (P5) once to all pairs of placed rows. In a round, the placed rows $p$ are taken in increasing order, and for each
+of them (P1) is applied to its positions in increasing order, then (P2), then (P3). After that (P4) is applied, with all
+sets $X_q$ computed from the same sets $Z_q$. With this schedule $W_p\subset U_p$ whenever (P2) is reached, because (P1) has
+just been applied to every position of the row $p$ and leaves $V_{p,i}\subset U_p$. So the operations (P1) to (P4) only
+remove elements from the sets $U_q$ and $V_{p,i}$ and add elements to the sets $\Req_q$, and the propagation ends. The
+schedule is fixed here to make the search definite. Each single operation is sound whenever it is applied to a valid
+state, by the following lemma. So a variant of the search that applies sound operations with another schedule, or omits
+some of them, and that terminates, proves the same bound for configurations if it answers no. In such a variant (P2)
+should replace $U_p$ by $U_p\cap W_p$, since $W_p$ need not lie in $U_p$ then. The tree of a variant can be different.
+
+\begin{lemma}[Soundness]\label{lem:sound}
+Suppose a state is valid for a configuration, and suppose that $k\le22$ or that no placed row has exactly six
+positions. Then none of the operations (P1) to (P5) rejects it, and the new state is valid for the same configuration. The same
+holds for (P0) if the row candidate $\rho$ that is placed is the row $p$ of the configuration, and for (P0) the
+supposition on $k$ and on rows with six positions is not needed.
+\end{lemma}
+
+\begin{proof}
+(P0) By Lemma~\ref{lem:rowadm}, $F_\delta(\rho)\subset T_{p\xor\delta}\subset P_\delta(\rho)$. The first inclusion shows that
+there is no rejection and that the enlarged sets $\Req$ stay inside the sets $T$, the second that the reduced sets $U$
+still contain the sets $T$. (P1) Let $z\in Y_{p,i}$. Then $z\in T_p\subset U_p$, and for $j\in I_p$ we have
+$-z-x_{p,j}\in T_{p\xor i\xor j}\subset U_{p\xor i\xor j}$ by (K1), since $x_{p,j}\in Y_{p,j}$. So $z$ stays in $V_{p,i}$. In
+particular $x_{p,i}$ does. (P2) By the validity of the position bounds, $T_p\subset W_p$. So $\Req_p\subset W_p$, the plane
+test is passed by (K3), and $W_p$ is a valid new bound. (P3) Since $S_p\subset T_p\subset W_p$ and $|S_p|=h_p$ by (K0), the
+equality $|W_p|=h_p$ gives $|T_p|=h_p$, and (K4) applies. (P4) By (K0), $O=\bigcup_qS_q$, and $S_q\subset Z_q$ for all $q$,
+because $S_q\subset T_q\subset U_q$. A label in $X_q$ lies in no $S_{q'}$ with $q'\ne q$, so it lies in $S_q\subset T_q$.
+Then $T_q\subset C(X_q)$ by (K1), as in the proof of Lemma~\ref{lem:rowadm}. (P5) This is (K5), since $Y\subset V$.
+\end{proof}
+
+\subsection{Normal form}
+Fix the bijection $(x_1,x_2,x_3)\mapsto x_1+3x_2+9x_3$ from $\F_3^3$, with coordinates in $\{0,1,2\}$, to $\{0,\dots,26\}$,
+and order the labels by it. A subset of $\F_3^3$ is ordered by the integer $\sum2^{n}$ over the numbers $n$ of its elements.
+Likewise we number the elements $(i_1,i_2,i_3)$ of $\F_2^3$ by $i_1+2i_2+4i_3\in\{0,\dots,7\}$.
+
+A row candidate is \emph{normalised} if, when its labels are listed in increasing order, the first three have the
+positions $0$, $1$, $2$, and the first label whose position is not in $\{0,1,2,3\}$ has the position $4$. So the fourth
+label has the position $3$ or $4$, and if it is $3$ the fifth has the position $4$. For every row candidate $\rho$ there
+is exactly one affine bijection of $\F_2^3$ that maps its positions so that the result is normalised, because any three
+points of $\F_2^3$ are affinely independent, four points are affinely independent if and only if their sum is not zero,
+and $\rho$ has at least five positions. We write $\nu(\rho)$ for this normalised row candidate.
+
+The group of the affine bijections of $\F_3^3$ has $27\cdot11232=303264$ elements. Let $\mathcal R_k$ be a set of
+representatives of its orbits on the $k$-element subsets of $\F_3^3$. For $O\in\mathcal R_k$ let $\operatorname{Stab}(O)$ be
+the group of the affine bijections $g$ with $g(O)=O$. For a row candidate $\rho$ and $g\in\operatorname{Stab}(O)$ let $g\rho$
+be the row candidate with the same positions and the labels $g(x_i)$. Normalised row candidates are compared first by
+their label sets and then by the sequences of the positions of their labels, taken in increasing order of the labels and
+compared lexicographically. A normalised row candidate $\rho$ is \emph{canonical} if $\rho$ is not larger than
+$\nu(g\rho)$ for every $g\in\operatorname{Stab}(O)$.
+
+\begin{lemma}[Normal form]\label{lem:normal}
+Suppose there is a configuration with $|O|=k$ and size at least $t$, where $14\le k\le23$. Then there is one with the same
+$k$ and the same size such that
+\begin{enumerate}
+\item[(N1)] $O\in\mathcal R_k$,
+\item[(N2)] the row $0$ is a largest row, $h_0\ge h_p$ for all $p$, and $h_0\ge\max(b+1,\lceil t/8\rceil)$,
+\item[(N3)] the row $0$ is normalised and canonical,
+\item[(N4)] in every row $p\ne0$ with $h_p>b$ the least label has the position $0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+An application of (S1) gives (N1). By Lemma~\ref{lem:baseline} a largest row has at least $\lceil t/8\rceil$ positions,
+and at least $b+1$, because $t>8b$ (Table~\ref{tab:search}). By (S2) with $L$ the identity we move it to the parity $0$. In
+all cases of Table~\ref{tab:search}, $b+1\ge5$, so the row $0$ is a row candidate. Among the row candidates $\nu(g\rho_0)$,
+$g\in\operatorname{Stab}(O)$, choose a least one, say for $g_0$. It is canonical, because the set of these candidates is
+mapped to itself by $\rho\mapsto\nu(g'\rho)$ for every $g'\in\operatorname{Stab}(O)$. Indeed, $g'\nu(g\rho_0)$ and
+$g'g\rho_0$ differ by an affine bijection of the positions, so $\nu(g'\nu(g\rho_0))=\nu(g'g\rho_0)$ by the uniqueness of the
+normalising bijection. Apply (S1) with $g_0$, which preserves $O$, and then the affine bijection of
+the positions of the row $0$ that normalises it. This bijection is the composition of a linear map $L$, applied by (S2)
+with $c=0$ to all rows, which keeps the row $0$ at the parity $0$, and of a translation of the positions of the row $0$,
+applied by (S3). Finally (S3) for the rows $p\ne0$ gives (N4) without changing the row $0$.
+\end{proof}
+
+\subsection{The tree}
+Let $O\in\mathcal R_k$. A \emph{node} is a sequence $(p_1,\rho_1),\dots,(p_m,\rho_m)$, $m\ge1$, such that
+\begin{itemize}
+\item $p_1=0<p_2<\dots<p_m\le7$ in the numbering of $\F_2^3$,
+\item $\rho_1$ is an admissible, normalised and canonical row candidate with $h(\rho_1)\ge\max(b+1,\lceil t/8\rceil)$,
+\item for $2\le j\le m$, $\rho_j$ is an admissible row candidate with $b<h(\rho_j)\le h(\rho_1)$ whose least label has the
+position $0$.
+\end{itemize}
+The row candidates in the third item are exactly the images of the normalised ones under the $168$ linear bijections of
+$\F_2^3$ applied to the positions, because the bijection that normalises a row candidate whose least label has the
+position $0$ fixes $0$ and is therefore linear. So for the later rows the search takes all $168$ images of every
+admissible normalised row candidate of an allowed size, including those that are not canonical. A node is \emph{alive} if
+the following procedure never rejects: start with the initial
+state, and for $j=1,\dots,m$ place $\rho_j$ at $p_j$ by (P0) and propagate. A node is \emph{complete} if
+\[
+  \sum_{j=1}^m\bigl(h(\rho_j)-b\bigr)\ \ge\ t-8b .
+\]
+The search visits the alive nodes depth first: the children of an alive node that is not complete are obtained by
+appending a pair $(p,\rho)$ with $p>p_m$, and the search stops with the answer \emph{yes} as soon as it meets an alive
+complete node. It answers \emph{no} if it ends without meeting one. Two shortcuts do not change the answer. A child whose
+row candidate $\rho$ has $F_\delta(\rho)\not\subset U_{p\xor\delta}$ for some $\delta$, for the final state of the parent or of
+an earlier ancestor, need not be tried, because the sets $U$ only shrink along a branch and (P0) would reject it. And if
+at an alive node $(p_1,\rho_1),\dots,(p_m,\rho_m)$ and for a parity $p>p_m$ the sum over the parities $q\ge p$ of the
+largest value of $h(\rho)-b$ among the candidates still available at $q$ is smaller than the amount still missing for
+completeness, the children at the parities $q\ge p$ need not be tried. Here a row candidate $\rho$ is \emph{still
+available} at $q$ if it is admissible, $b<h(\rho)\le h(\rho_1)$, its least label has the position $0$, and
+$F_\delta(\rho)\subset U_{q\xor\delta}$ for all $\delta$ in the final state of the node. If there is none at $q$, the largest
+value at $q$ is zero.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l|cccccccccc}
+$k$ & 14 & 15 & 16 & 17 & 18 & 19 & 20 & 21 & 22 & 23\\ \hline
+$\lfloor64k/27\rfloor$ & 33 & 35 & 37 & 40 & 42 & 45 & 47 & 49 & 52 & 54\\
+target $t$ & 34 & 36 & 38 & 41 & 43 & 46 & 48 & 50 & 53 & 55\\
+baseline $b$ & 4 & 4 & 4 & 4 & 4 & 5 & 5 & 5 & 6 & 6\\
+$t-8b$ & 2 & 4 & 6 & 9 & 11 & 6 & 8 & 10 & 5 & 7\\
+$\lceil t/8\rceil$ & 5 & 5 & 5 & 6 & 6 & 6 & 6 & 7 & 7 & 7\\ \hline
+$k$-subsets & 20058300 & 17383860 & 13037895 & 8436285 & 4686825 & 2220075 & 888030 & 296010 & 80730 & 17550\\
+orbits & 127 & 114 & 91 & 68 & 47 & 28 & 16 & 10 & 5 & 3\\
+first rows & 22 & 88 & 279 & 29 & 118 & 401 & 919 & 249 & 561 & 991
+\end{tabular}
+\medskip
+\caption{Parameters and results of the search. The row \emph{orbits} is $|\mathcal R_k|$. The last row is the total, over
+$O\in\mathcal R_k$, of the numbers of alive nodes of length one, that is, of the canonical first rows that survive the
+propagation.}
+\label{tab:search}
+\end{table}
+
+\begin{theorem}[computer-assisted]\label{thm:search}
+For every $k$ with $14\le k\le23$, with $b$ and $t$ as in Table~\ref{tab:search}, and for every $O\in\mathcal R_k$, the
+search answers no: there is no alive complete node.
+\end{theorem}
+
+The computation is described in Appendix~\ref{app:comp}. The first program exhausts the search just defined, with the
+two shortcuts. Two further programs verify the bound of Corollary~\ref{cor:band} for all $k$ from $14$ to $23$ by variants
+of the search, the second for lattice-convex sets and the third for configurations. Both apply the operations with other
+schedules. The second examines only the sets $O$ that contain eight classes of a plane. For a lattice-convex set $A$ with
+$N_4(A)\ge t$ this is a necessary condition by Lemma~\ref{lem:tri}(a). It is not derived from (K0) to (K5), which is why
+the second program verifies the bound for lattice-convex sets only (Appendix~\ref{app:audit}). The third uses by default
+all first rows, and it removes
+from its lists of candidates in advance every row candidate that the propagation rejects when it is placed alone. By
+Lemmas~\ref{lem:sym} and~\ref{lem:sound} such a candidate is not a row of any configuration. The numbers of alive nodes of
+length at least two that a program counts depend on choices that do not affect the answer: the element of the orbit of
+$O$ that is taken into $\mathcal R_k$, and with it the canonical first rows and the numbering of the parities, the lists
+of candidates, and the point at which a child is discarded by the second shortcut (Appendix~\ref{app:third}). For
+$k\ge20$ they differ between the first and the third program, and they are not used. The numbers of orbits and of alive
+nodes of length one in Table~\ref{tab:search} are those found by the first program, and the third program, which does not
+share code with it, finds the same numbers when it uses one first row from each class under $\operatorname{Stab}(O)$.
+
+\begin{corollary}\label{cor:band}
+A configuration with $14\le|O|\le23$ has size at most $\lfloor64|O|/27\rfloor$. Hence $f(k)\le\lfloor64k/27\rfloor$ for
+$14\le k\le23$, that is, $f(k)\le33,35,37,40,42,45,47,49,52,54$ for $k=14,\dots,23$.
+\end{corollary}
+
+\begin{proof}
+Suppose a configuration with $|O|=k$ has size at least $t$. By Lemma~\ref{lem:normal} we may assume (N1) to (N4). Let
+$p_1=0<p_2<\dots<p_n$ be the parities of the rows with more than $b$ positions, and let $\rho_j$ be the row $p_j$. Each
+$\rho_j$ has at least $b+1\ge5$ positions. Rows with exactly six positions occur among them only if $b\le5$, that is, only
+if $k\le21$. So by Lemma~\ref{lem:rowadm} every $\rho_j$ is admissible. By (N2), $h(\rho_j)\le h(\rho_1)$. By
+Lemma~\ref{lem:baseline}, $\sum_{j\le n}(h(\rho_j)-b)\ge t-8b$. Let $m\le n$ be the least index for which the sum over
+$j\le m$ is at least $t-8b$. Then $(p_1,\rho_1),\dots,(p_m,\rho_m)$ is a complete node. It is alive: by
+Lemma~\ref{lem:sound} all states that occur in the procedure are valid for the configuration, and no operation rejects.
+Each nonempty proper initial segment of it is an alive node that is not complete, so the search reaches this node unless
+it has answered yes before. In both cases the search answers yes, which contradicts Theorem~\ref{thm:search}. The statement on
+$f(k)$ follows from Proposition~\ref{prop:conditions}.
+\end{proof}
+
+\begin{remark}[What the search shows beyond Theorem~\ref{thm:main}]\label{rem:sharper}
+The argument of Corollary~\ref{cor:band} works for every target $t>8b$, and so does the third program of
+Appendix~\ref{app:third}. With the baselines of Table~\ref{tab:search} it answers no for the targets $35$, $36$, $38$, $39$,
+$45$, $45$, $48$ at $k=15,\dots,21$. So
+\[
+  f(15)\le34,\ \ f(16)\le35,\ \ f(17)\le37,\ \ f(18)\le38,\ \ f(19)\le44,\ \ f(20)\le44,\ \ f(21)\le47.
+\]
+For $k=15,\dots,21$ it answers yes for the next smaller target, so these are the best bounds that this search gives with
+these baselines. For $k=21$ and the target $47$ the yes answer was computed for one set $O$, the one whose integer
+$\sum2^n$ in the sense of Section~\ref{sec:search} is $20774911$, which suffices. For $k=14$, $22$ and $23$ it
+answers yes already for the targets $33$, $52$ and $54$, so there it gives exactly the bound of Theorem~\ref{thm:main} and
+no more. A yes answer only exhibits a set of placed rows that survives the propagation. It need not extend to a
+configuration or to a lattice-convex set, since the rows with at most $b$ positions are not chosen and the sets $Y_{p,i}$
+are only bounded. Unlike Theorem~\ref{thm:search}, the statements of this paragraph were computed with one program only.
+For $k=14$ a better bound than that of the search is known, $f(14)\le32$, and for $k=10$ the bound of
+Proposition~\ref{prop:ten} improves to $f(10)\le20$ (Remark~\ref{rem:posted}).
+
+In the other direction, the largest values of $N_4(A)$ that we know for lattice-convex sets with $N_3(A)=14,15,\dots,23$ are
+\[
+  23,\ 26,\ 28,\ 30,\ 36,\ 37,\ 38,\ 40,\ 44,\ 49 .
+\]
+Sets with these values are in the ancillary directory (Appendix~\ref{app:controls}). They were found by a computer
+search, so these numbers are lower bounds for $f(k)$, and we do not know the values of $f(k)$ for $14\le k\le23$.
+\end{remark}
+
+\section{Sets with at most ten classes modulo three}\label{sec:ten}
+
+In this section $A\subset\Z^3$ is lattice-convex, the representatives are the representatives modulo $4$, and $n_\xi$ is
+the number of representatives in the class $\xi\in O$, so that $N_4(A)=\sum_{\xi\in O}n_\xi$. Lemmas~\ref{lem:tri}
+and~\ref{lem:descent} apply for every $k$. Proposition~\ref{prop:ten} is about $k=10$, Proposition~\ref{prop:small} about
+$k\le8$, and Remark~\ref{rem:posted} at the end of the section derives bounds for $k=10$ and $k=14$ from the lemmas of
+\cite{AquB}, in part together with Lemma~\ref{lem:descent} and the proof of Proposition~\ref{prop:ten}.
+
+\begin{proposition}\label{prop:ten}
+$f(10)\le23$.
+\end{proposition}
+
+The proof uses tripled unimodular triangles. A \emph{$3$-triangle} is a triangle $y_0+3\conv\{0,e,f\}$, where $y_0$ is a
+lattice point and $e,f$ form a basis of the direction lattice $M_H$ of a lattice plane $H$ through $y_0$. Its ten lattice
+points are $y_0+ie+jf$ with $i,j\ge0$, $i+j\le3$. They meet eight classes of the class plane $E(H)$, namely all classes
+$\ov{y_0}+i\ov e+j\ov f$ except $\ov{y_0}+2\ov e+2\ov f$. So the class of $E(H)$ that a $3$-triangle with vertices in the
+class $\xi$ does not meet is
+\begin{equation}\label{eq:omitted}
+  \xi-\ov e-\ov f=\xi-(\ov{g_0}+\ov{g_1}+\ov{g_2}),
+\end{equation}
+where $y_0+3g_0$, $y_0+3g_1$, $y_0+3g_2$ are its vertices ($g_0=0$, $g_1=e$, $g_2=f$). The right-hand side does not change
+if $y_0$ is replaced by another point of $\xi$.
+
+\begin{lemma}\label{lem:tri}
+Let $A$ be lattice-convex and $\xi\in O$.
+\begin{enumerate}
+\item[(a)] (Fang) If $n_\xi\ge3$, then $\conv A$ contains a $3$-triangle with vertices in $A\cap\xi$. In particular $O$
+contains eight classes of a plane of $\F_3^3$.
+\item[(b)] If $A\cap\xi$ is contained in a lattice plane $H$, then $n_\xi\le4$. If moreover $n_\xi=4$, then $\conv A$ contains
+two $3$-triangles in $H$ with vertices in $A\cap\xi$ that together meet all nine classes of $E(H)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix $y\in A\cap\xi$ and let $F=\{g\in\Z^3:y+3g\in A\}$, a lattice-convex set. By Lemma~\ref{lem:reps}(c) the points of $F$
+that correspond to the representatives in $\xi$ differ pairwise by primitive vectors.
+
+(a) Three points with pairwise primitive differences are not collinear. So $F$ contains three points that span a lattice
+plane $H'$. Among the triangles of positive area with vertices in $F\cap H'$ take one of least area, with vertices
+$g_0,g_1,g_2$. It contains no further lattice point, because such a point would belong to $F$ and give a smaller triangle.
+By Pick's theorem it is unimodular, and $y+3\conv\{g_0,g_1,g_2\}\subset\conv A$ is a $3$-triangle.
+
+(b) Now $F$ lies in a lattice plane $H'$, and primitive vectors of its direction lattice are nonzero modulo $2$ in that
+lattice. So the points of $F$ that correspond to representatives are pairwise incongruent modulo $2$ in a lattice of rank
+two, and there are at most four of them. Let $n_\xi=4$. Then $F$ has at least four points, not all on a line. Triangulate
+$\conv F$ with all points of $F$ as vertices. The triangles are unimodular by Pick's theorem, there are at least two, and
+two of them, $D$ and $D'$, have a common edge. Choose coordinates of the plane lattice in which this edge joins $(0,0)$
+and $(1,0)$. The third vertices of $D$ and $D'$ have the second coordinates $1$ and $-1$. So the sums of the three vertices
+of $D$ and of $D'$ are different modulo $3$, and by \eqref{eq:omitted} the $3$-triangles $y+3D$ and $y+3D'$ omit different
+classes of $E(H)$.
+\end{proof}
+
+\begin{lemma}\label{lem:descent}
+Suppose that $\conv A$ contains the $3$-triangle $\conv\{0,3e_1,3e_2\}$, let $E=\{\ov x:x_3\equiv0\}$, and suppose that each
+of the two planes of $\F_3^3$ parallel to $E$ meets $O$ in a subset of a line. Then every point $(x_1,x_2,x_3)\in A$ with
+$x_3\ne0$ and $x_3\equiv0$ modulo $3$ satisfies $(x_1,x_2)\equiv(1,1)$ modulo $3$. If $k=10$, the supposition on the two
+planes holds, and $E$ is the only plane of $\F_3^3$ that contains at least eight classes of $O$.
+\end{lemma}
+
+\begin{proof}
+The $3$-triangle gives eight classes of $O$ in $E$. Let $k=10$. Two different planes of $\F_3^3$ have at most three common
+points, so a second plane with eight classes of $O$ would give $k\ge8+8-3$. At most two classes of $O$ lie outside $E$, and
+two classes lie on a line. This proves the last statement.
+
+Suppose the first statement fails, and let $y=(a_1,a_2,3\tau)\in A$ be a counterexample with $|\tau|$ least. The section of
+$\conv(\{y\}\cup\conv\{0,3e_1,3e_2\})\subset\conv A$ at the height $x_3=\tau$ is the triangle $(a_1/3,a_2/3)+2\conv\{0,e_1,e_2\}$
+in the coordinates $x_1,x_2$. Its lattice points are the points $(\lceil a_1/3\rceil+X,\lceil a_2/3\rceil+Y)$ with integers
+$X,Y\ge0$ and
+\[
+  X+Y\le2-\bigl(\lceil a_1/3\rceil-a_1/3\bigr)-\bigl(\lceil a_2/3\rceil-a_2/3\bigr).
+\]
+The number $\lceil a/3\rceil-a/3$ is $0$, $\frac23$, $\frac13$ for $a\equiv0,1,2$ modulo $3$. So the right-hand side is less
+than $1$ only if $a_1\equiv a_2\equiv1$, and otherwise the section contains three lattice points $z$, $z+e_1$, $z+e_2$, which
+lie in $A$. If $3\nmid\tau$, their classes are three classes of $O$ in one plane parallel to $E$ that do not lie on a line,
+which contradicts the supposition. If $3\mid\tau$, the
+three points have $x_3=\tau\ne0$, $\tau\equiv0$ modulo $3$, and three different residues of $(x_1,x_2)$ modulo $3$, so one of
+them is a counterexample with a smaller value of $|x_3|/3$. This contradicts the choice of $y$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ten}]
+If $n_\xi\le2$ for all $\xi\in O$, then $N_4(A)\le20$. Otherwise let $\xi_0$ be a class with $n_{\xi_0}\ge3$. By
+Lemma~\ref{lem:tri}(a) and an affine unimodular change of coordinates we may assume that $\conv A$ contains the
+$3$-triangle $\conv\{0,3e_1,3e_2\}$ with vertices in $\xi_0$. Let $E$ be as in Lemma~\ref{lem:descent}, $H=\{x_3=0\}$ and
+$\eta$ the class of $(1,1,0)$.
+
+\emph{Every class has $n_\xi\le4$, a class with $n_\xi\ge3$ lies in $E$, and if some class has $n_\xi=4$, then $E\subset O$.}
+Let $n_\xi\ge3$. By Lemma~\ref{lem:tri}(a) there is a $3$-triangle with vertices in $A\cap\xi$. Its class plane contains
+eight classes of $O$, so it is $E$ by Lemma~\ref{lem:descent}, and $\xi\in E$. Apply Lemma~\ref{lem:descent} in coordinates
+in which this $3$-triangle is $\conv\{0,3e_1,3e_2\}$. The points of $A\cap\xi$ have $(x_1,x_2)\equiv(0,0)$ and
+$x_3\equiv0$ modulo $3$ there, so they all have $x_3=0$. Thus $A\cap\xi$ lies in the lattice plane of its $3$-triangle,
+whose class plane is $E$, and Lemma~\ref{lem:tri}(b) gives $n_\xi\le4$, and $E\subset O$ if $n_\xi=4$.
+
+\emph{Counting.} By Lemma~\ref{lem:descent} in the original coordinates, every point of $A$ with label in $E$ lies in $H$
+or has the label $\eta$. A representative of $A$ that lies in $H$ is a representative of the lattice-convex set $A\cap H$,
+and $N_4(A\cap H)\le16$ by Lemma~\ref{lem:planar}. So at most $16$ representatives lie in $H$. The representatives that do
+not lie in $H$ have the label $\eta$ or a label outside $E$. A class outside $E$ has at most two representatives.
+
+If $|O\cap E|=8$, there are two classes outside $E$, and no class has four representatives, so
+$N_4(A)\le16+3+2+2=23$. If $|O\cap E|=9$, there is one class $\zeta$ outside $E$, and $n_\zeta\le1$. Indeed, two
+representatives $r,r'$ in $\zeta$ have $r'-r=3w$ with $w$ primitive, and the points $r+w$, $r+2w$ of $A$ have the labels
+$\zeta\pm\ov w$. The line $\{\zeta,\zeta+\ov w,\zeta-\ov w\}$ meets $E$ in at most one point, so it contains a second class
+of $O$ outside $E$. Hence $N_4(A)\le16+4+1=21$.
+\end{proof}
+
+\begin{proposition}\label{prop:small}
+$f(k)\le2k$ for $1\le k\le8$.
+\end{proposition}
+
+\begin{proof}
+Let $k=N_3(A)\le8$. We show that $n_\xi\le2$ for every $\xi\in O$, or $k=8$ and $A$ is contained in a plane. In the first
+case $N_4(A)\le2k$, and in the second $N_4(A)\le16$ by Lemma~\ref{lem:planar}. If $k\le7$, a class with $n_\xi\ge3$ is
+impossible, because by Lemma~\ref{lem:tri}(a) the set $O$ would contain eight classes. Let $k=8$, and suppose that $A$ is
+not contained in a plane. Fix $x_0\in A$ and let $J\subset\Z^3$ be the subgroup generated by $A-x_0$. It has rank three. If
+$x,y\in A$ and $y-x\in q\Z^3$ for an integer $q\ge1$, then $x+(y-x)/q\in A$, so $(y-x)/q\in J$. Hence two points of $A$ are
+congruent modulo $q\Z^3$ if and only if their difference lies in $qJ$. Moreover $A-x_0$ is the set of the points of $J$ in
+$\conv(A-x_0)$. So in a basis of $J$ the set $A-x_0$ becomes a lattice-convex set $A'\subset\Z^3$ with $N_3(A')=8$ and
+$N_4(A')=N_4(A)$, and with the linear form $\varphi$ on $J$ its representatives are those of $A$. The classes of $A'$
+modulo $3$ contain $0$ and generate $\F_3^3$, because $A-x_0$ generates $J$. So they do not lie in a plane of $\F_3^3$. If a
+class had three representatives, then by Lemma~\ref{lem:tri}(a) for $A'$ the eight classes of $A'$ modulo $3$ would lie in a
+plane. Hence no class has three representatives.
+\end{proof}
+
+\begin{remark}[The values $k=10$ and $k=14$ from the lemmas of \cite{AquB}]\label{rem:posted}
+The table of \cite{AquB} has the bounds $24$ and $34$ for $k=10$ and $k=14$. Its lemmas give more, by themselves for $k=10$
+and together with the descent of Lemma~\ref{lem:descent} for $k=14$. A set with $k\ge10$ is not contained in a plane
+(Lemma~\ref{lem:planar}). We use the notation of
+\cite[Section~6]{AquB}: a class $\xi$ is \emph{fat} if $n_\xi\ge3$, a plane $E$ of $\F_3^3$ is \emph{rich} if it contains at
+least eight classes of $O$, it is an $8$-plane or a $9$-plane according to $|O\cap E|$, and $b_E=k-|O\cap E|$. A fat class is
+assigned to the class plane of the lattice plane that its points span, $\sigma_E$ is the sum of the numbers $n_\xi-2$ over
+the fat classes assigned to $E$, and $\rho_9$ and $\rho_8$ are the numbers of $9$-planes and of $8$-planes. As in
+\cite[Section~6]{AquB} we may assume, by the change of lattice \cite[Lemma~2.3]{AquB}, that $O$ lies in no plane of
+$\F_3^3$. Since $k\le16$, every class has $n_\xi\le4$, and the plane to which a fat class is assigned is rich
+\cite[Corollary~4.3]{AquB}.
+
+(a) \emph{$f(10)\le23$ follows from \cite{AquB}.} Let $k=10$. By \cite[Lemma~6.12(a)]{AquB} there is at most one rich plane.
+If there is none, no class is fat and $N_4(A)\le20$. Let $E$ be the rich plane. Then $b_E\le2$, so $E$ has no crossing pair
+of fat planes by \cite[Lemma~6.7]{AquB}, and $\sigma_E\le2$ if $E$ is an $8$-plane and $\sigma_E\le4$ if $E$ is a $9$-plane, by
+\cite[Lemma~6.6(c)]{AquB}. In the first case $N_4(A)\le22$ by \cite[Lemma~6.3]{AquB}. In the second case $O=E\cup\{\zeta\}$,
+and $n_\zeta=1$: two representatives in $\zeta$ would give a line of $O$ through $\zeta$ by
+\cite[Lemma~4.2(c)]{AquB}, and such a line contains a second class outside $E$. The identity
+$N_4(A)-2k=\sum_{\xi\in O}(n_\xi-2)$ in the proof of \cite[Lemma~6.3]{AquB} then gives
+$N_4(A)-20\le\sigma_E+(n_\zeta-2)\le3$.
+
+(b) \emph{$f(10)\le20$.} This uses the proof of Proposition~\ref{prop:ten} and \cite[Corollary~3.2(b)]{AquB}, which says
+that a lattice-convex set in a lattice plane $H$ that misses one of the nine classes of $E(H)$ meets at most $13$ classes
+modulo $4$. Let $k=10$, and suppose that some class has three representatives, since otherwise $N_4(A)\le20$. We use the
+notation of the proof of Proposition~\ref{prop:ten}. If $|O\cap E|=8$, the set $A\cap H$ misses a class of $E=E(H)$, so at
+most $13$ representatives lie in $H$, and the count of that proof gives $N_4(A)\le13+3+2+2=20$. Let $|O\cap E|=9$ and
+let $\zeta$ be the class outside $E$. The point $c=(1,1,0)$ of the $3$-triangle lies in $A$ and has the label $\eta$. Suppose
+that a point $y\in A$ with a label in $E$ does not lie in $H$. By Lemma~\ref{lem:descent} its label is $\eta$, so $y=c+3mw$
+with an integer $m\ge1$ and a primitive vector $w$ whose third coordinate is not zero. The points $c+w$ and $c+2w$ of $A$ do
+not lie in $H$, and their labels $\eta+\ov w$ and $\eta-\ov w$ are different from each other and from $\eta$. By
+Lemma~\ref{lem:descent} neither of these labels lies in $E$. So $O$ has two classes outside $E$, a contradiction. Hence all
+points of $A$ with a label in $E$ lie in $H$, at most $N_4(A\cap H)\le16$ representatives have a label in $E$, and with
+$n_\zeta\le1$ from the proof of Proposition~\ref{prop:ten} we get $N_4(A)\le17$.
+
+(c) \emph{$f(14)\le32$.} Let $k=14$. By \cite[Lemma~6.12(b)]{AquB} the pair $(\rho_9,\rho_8)$ is $(0,0)$, $(1,0)$, $(0,1)$,
+$(0,2)$ or $(1,1)$. A $9$-plane has $b_E=5$ and an $8$-plane has $b_E=6$, so no rich plane has a crossing pair of fat planes
+\cite[Lemmas~6.7 and~6.8]{AquB}, and $\sum_E\sigma_E\le4\rho_9+2\rho_8$ by \cite[Lemma~6.6(c)]{AquB}. Except for the pair
+$(1,1)$ this is at most $4$, and $N_4(A)\le32$ by \cite[Lemma~6.3]{AquB}. Let $(\rho_9,\rho_8)=(1,1)$, with the $9$-plane $E$
+and the $8$-plane $F$. They are not parallel, because two disjoint rich planes would contain $17$ classes of $O$, and the
+line $E\cap F$ lies in $E\subset O$. So $E\cup F$ contains $9+8-3=14$ classes of $O$, that is, $O\subset E\cup F$, and each of
+the two planes parallel to $E$ meets $O$ in a subset of a line. A class of $O$ outside $E$ is not fat or is assigned to $F$,
+so the five classes of $O$ outside $E$ contain at most $10+\sigma_F\le12$ representatives. If no fat class is assigned to
+$E$, then $N_4(A)\le28+\sigma_F\le30$ by \cite[Lemma~6.3]{AquB}. Otherwise there is a $3$-triangle with vertices in a fat
+class assigned to $E$, in a lattice plane $H$ with the class plane $E$ \cite[Lemma~4.2(d)]{AquB}. In coordinates in which
+this $3$-triangle is $\conv\{0,3e_1,3e_2\}$, Lemma~\ref{lem:descent} shows that a point of $A$ with a label in $E$ lies in $H$
+or has the label of $(1,1,0)$. So at most $N_4(A\cap H)\le16$ representatives with a label in $E$ lie in $H$, and at most
+$4$ do not. Hence $N_4(A)\le16+4+12=32$.
+
+So for $k=14$ the lemmas of \cite{AquB}, with the descent of Lemma~\ref{lem:descent}, give one less than \eqref{eq:main} asks
+for, while the search of Section~\ref{sec:search} gives exactly $33$ there (Remark~\ref{rem:sharper}).
+Proposition~\ref{prop:ten} and the search for $k=14$ remain in this paper, because they keep the first, third and fourth
+part of the proof of Theorem~\ref{thm:main} independent of \cite{AquB}.
+\end{remark}
+
+\section{Proofs of the theorem and its corollary}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Theorem~\ref{thm:table}, Proposition~\ref{prop:small} and \eqref{eq:caps} it remains to prove \eqref{eq:todo}, as
+explained after Theorem~\ref{thm:table}. The bound $f(10)\le23$ is Proposition~\ref{prop:ten}, and the bounds for
+$14\le k\le23$ are Corollary~\ref{cor:band}. For the second form of the
+statement choose a point $z_\xi$ in every coset $\xi$ of $\Gamma$ in $\Lambda$ that meets $K$. The set $(K\cap\xi)-z_\xi$
+consists of the points of $\Gamma$ in the convex set $K-z_\xi$, so it is lattice-convex in $\Gamma\cong\Z^3$. Points of
+$K\cap\Lambda$ in different cosets of $\Gamma$ are incongruent modulo $r\Gamma$. Hence $D_\Lambda(K,r\Gamma)$ is the sum of
+the numbers $N_r$ of these sets, for every $r$, and \eqref{eq:main} for each of them gives the claim. Conversely, a
+nonempty finite lattice-convex set $A\subset\Z^3$ is the set of lattice points of the convex body
+$\conv(A)+\varepsilon[-1,1]^3$ for small $\varepsilon>0$, and $D_{\Z^3}(K,r\Z^3)=N_r(K\cap\Z^3)$. For the empty set
+\eqref{eq:main} holds trivially.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:multiples}]
+For every class $\pi$ modulo $t$ that meets $A$ choose $y_\pi\in A\cap\pi$ and put $C_\pi=\{c\in\Z^3:y_\pi+tc\in A\}$. This is
+the set of lattice points of $(\conv(A)-y_\pi)/t$, so it is lattice-convex, and $A\cap\pi=y_\pi+tC_\pi$. Points of $A$ in
+different classes modulo $t$ are incongruent modulo $3t$ and modulo $4t$, and $y_\pi+tc\equiv y_\pi+tc'$ modulo $jt$ if and
+only if $c\equiv c'$ modulo $j$. Hence $N_{3t}(A)=\sum_\pi N_3(C_\pi)$ and $N_{4t}(A)=\sum_\pi N_4(C_\pi)$, and
+Theorem~\ref{thm:main} for the sets $C_\pi$ gives $N_{4t}(A)\le\frac{64}{27}N_{3t}(A)$.
+\end{proof}
+
+\begin{remark}[The inequality of Betke, Henk and Wills for $(q_4,q_3)=(3,4)$]\label{rem:bhw}
+Let $K\subset\R^4$ be a convex body and $\Lambda\subset\R^4$ a lattice with $q_4=3$ and $q_3=4$, in the notation of the
+introduction. Fang's reduction \cite[Section~2]{Fang}, in the form of \cite[Lemma~11.4 and Theorem~11.5]{AquB}, gives a
+lattice $M$ of rank three and compact convex sets $P_h$, $h\in\Z$, in its real span, finitely many of them nonempty, such
+that $(P_h-P_{h'})\cap3M=\emptyset$ for $h\ne h'$ with $h\equiv h'$ modulo $3$, and
+\[
+  \#(K\cap\Lambda)\le\frac{q_1q_2}{16}\sum_hN_4(P_h,M),
+\]
+where $N_q(P,M)$ is the number of classes modulo $qM$ that meet $P\cap M$. For a fixed residue of $h$ modulo $3$ the sets
+$P_h\cap M$ lie in pairwise disjoint sets of classes modulo $3M$, so their numbers $N_3$ add up to at most $27$, and by
+Theorem~\ref{thm:main} their numbers $N_4$ add up to at most $64$. Summing over the three residues gives
+$\#(K\cap\Lambda)\le\frac{q_1q_2}{16}\cdot192=q_1q_2q_3q_4$. This is a second proof of \cite[Theorem~1.2]{AquB}. It
+replaces the family bound \cite[Theorem~1.1]{AquB}, that is, the two-set bounds and the count over multisets of that
+paper, by Theorem~\ref{thm:main}. It still uses the single-set bounds of \cite[Table~1]{AquB} for the values of $k$ in
+Theorem~\ref{thm:table}, and in Fang's reduction it uses, as the proof in \cite{AquB} does, the comparison
+$N_q(S)/q^2\le N_4(S)/16$ for planar lattice-convex sets $S$ and $q=q_2$ when $4$ does not divide $q_2$. This comparison is
+a special case of Xue's theorem, and \cite[Theorem~10.1]{AquB} gives a proof of it that does not use Xue's preprint.
+Specialising \cite[Theorem~1.1]{AquB} to a family with one member gives only $N_4\le64$, so that specialisation does not
+recover \eqref{eq:main}.
+\end{remark}
+
+\appendix
+
+\section{The computations}\label{app:comp}
+
+The proof has the following finite computations: the two checks in the proof of Proposition~\ref{prop:parity}
+(Lemmas~\ref{lem:nullity} and~\ref{lem:models}) and the search of Theorem~\ref{thm:search}. The programs are in the
+ancillary directory \texttt{anc/} of this paper, together with a file \texttt{README} that says how to run them and what
+they print, their outputs, and a script \texttt{verify.py} that runs them and compares the results with the numbers
+printed in the paper. All mathematical tests use exact integer arithmetic on small integers and bit sets, with no solver
+and no search window. Floating point occurs only where the third program reports its running times.
+
+\subsection{The checks for Section~\ref{sec:parity}}\label{app:checks}
+The program \texttt{checks/checks.py} lists all subsets $W$ of $\F_3^2$ with at least five elements, and for each of them
+the lines contained in $W$, and counts the functions in $Z(W)$ by extending a function point by point. The number of
+functions is $3^{\dim Z(W)}$, and the program prints the table in the proof of Lemma~\ref{lem:nullity}. For
+Lemma~\ref{lem:models} it lists the lattice points of $9K$ and $6K$ from the inequalities in the proof of that lemma and
+checks (a) for all $27$ classes of $b$, the six points of (b) one by one and the two sets of (c). It also builds the two
+sets of Remark~\ref{rem:sharpmodels}, computes their numbers of points and of classes, and checks on them directly the
+conclusions of Proposition~\ref{prop:parity} (the plane $E$ lies in $O$, the shape of $T_p$, the number of points for six
+positions, the classes in the two planes parallel to $E$) and the conditions (K0), (K1) for all pairs of points of a
+parity, (K2) and (K5). The program \texttt{checks/shapes.py}, written separately, checks the table of
+Lemma~\ref{lem:nullity} and part (a) of Lemma~\ref{lem:models} again by other means and computes the classes of the two
+sets in the two planes parallel to $E$. It does not repeat parts (b) and (c) of Lemma~\ref{lem:models} literally. It
+computes $\dim Z(W)$ by row
+reduction modulo $3$ of the matrix of the lines, lists the lattice points of the tetrahedra $9K$ by the signs of four
+determinants, recovers from each lattice point the classes of $b$ that it serves, and counts the classes modulo $3$ of
+the lattice points of the doubled tetrahedra $2MK_5$ and $2MK_6$ of the two sets of Remark~\ref{rem:sharpmodels} in the
+two planes parallel to $E$.
+
+\subsection{The search program}\label{app:search}
+The program \texttt{search/band.cpp} carries out the search of Section~\ref{sec:search} for all $O\in\mathcal R_k$ and prints,
+for each $k$, the number of $k$-subsets, the number of orbits and the numbers of alive nodes by length. It stops with an
+error message if it finds an alive complete node. Labels and positions are numbered as in Section~\ref{sec:search}, and
+subsets of $\F_3^3$ are bit sets.
+
+\emph{Orbits.} The program runs through all $k$-subsets. For each subset that has not been seen, it marks its orbit
+under the group generated by five affine bijections (a translation, the cyclic permutation of the coordinates, the
+exchange of two coordinates, $x_1\mapsto x_1+x_2$ and $x_1\mapsto-x_1$) and takes the subset as the element of
+$\mathcal R_k$. It checks that the orbits have $\binom{27}{k}$ elements in total. It computes $\operatorname{Stab}(O)$ as
+the set of all maps $x\mapsto Nx+c$ that map $\F_3^3\setminus O$ to itself, where $N$ runs over the $11232$ invertible
+matrices and, for each $N$, the vector $c$ runs over those for which the image of one fixed class outside $O$ lies outside
+$O$. It checks that the size
+of the marked orbit times $|\operatorname{Stab}(O)|$ is $303264$, which shows that the orbit under the five maps is the
+orbit under the whole group. Since every subset is visited, the result would be complete even if the orbits were
+smaller than the orbits of the whole group.
+
+\emph{Row candidates.} The label sets $S$ with $-x-y\in O$ for all $x,y\in S$ are listed by adding labels in increasing
+order. For each such set with more than $b$ and at most $8$ elements all normalised placements are formed and tested for
+(R1) to (R4), and the $168$ images under linear bijections of the positions are stored with their sets $F_\delta$ and
+$P_\delta$, which are permuted by the same bijection.
+
+\emph{The tree.} The first rows are taken in decreasing order of their size, and only canonical ones are used. A state is
+stored as the sets $\Req_q$, $U_q$ and $V_{p,i}$ of Section~\ref{sec:search}, and a child node is formed from a copy of
+the state of its parent by (P0) and the propagation. In each round the program applies (P1), (P2), (P3) to the placed rows
+in increasing order of their parities and then (P4), and after the last round (P5). The two shortcuts of
+Section~\ref{sec:search} are used.
+
+The run for $14\le k\le23$ takes less than half a minute on one core. With a third argument the program visits the
+$k$-subsets in another order, so that other subsets become the elements of $\mathcal R_k$. The numbers of orbits and of alive nodes of
+length one are the same in such a run, and the answer is again no for every $O$. The output of both runs is in
+\texttt{search/}.
+
+\subsection{The second program}\label{app:audit}
+The program \texttt{audit/audit.cpp} was written separately from the first, by the same reduction. It differs from it as
+follows.
+\begin{itemize}
+\item It examines only sets $O$ that contain at least eight points of a plane. This is enough for \eqref{eq:todo}: if
+$N_4(A)\ge t$, then $N_4(A)>2k$, so some class contains three representatives, and by Lemma~\ref{lem:tri}(a) the set $O(A)$
+contains eight classes of a plane. The sets $O$ are read from a list made by \texttt{audit/audit\_inputs.py}. A plane $E_1$
+of $\F_3^3$ and, in a second list, $E_1$ without one point $o$ are fixed, and the list contains one set $O\supset E_1$,
+respectively one set $O$ with $O\cap E_1=E_1\setminus\{o\}$ that contains no plane, from each orbit of the group of the
+affine bijections that preserve $E_1$, respectively $E_1$ and $o$. Each set comes with the elements of that group that
+preserve it. There are $53$, $73$, $96$, $98$, $83$, $50$, $26$, $15$, $8$, $6$ sets for $k=14,\dots,23$.
+\item The placements of the labels of a row on positions are taken up to affine bijections of $\F_2^3$ from a list of
+$5$, $15$, $30$, $30$ types for $5$, $6$, $7$, $8$ positions. A type is determined by the set of the quadruples of
+positions with sum zero. The linear bijections of $\F_2^3$ are found by testing all permutations of the eight positions.
+\item The first row is a largest row, at the parity $0$, and one first row is kept from each class under the stored
+group. The other rows are tried in all $168$ orientations.
+\item The state of a node is computed from the placed rows alone, without the state of the parent. In (P1) the condition
+is imposed for $j\ne i$ only, which is weaker.
+\item The tree is traversed differently: among the parities that are still free, the program takes one with the
+shortest list of available candidates, tries each of them, and then tries to leave this parity without a placed row.
+\end{itemize}
+It answers no for all sets of its list. Its output is in \texttt{audit/}.
+
+\subsection{The third program}\label{app:third}
+The program \texttt{third/search3.cpp} was written separately, without the code of the other two programs. Besides the
+operations of Section~\ref{sec:search} it removes from its lists of candidates every row candidate that the propagation
+rejects when it is placed alone.
+It lists all $303264$ affine bijections of $\F_3^3$, finds the orbits of the $k$-subsets and the stabilisers by applying
+all of them, forms the row candidates with all placements whose least label has the position $0$, and by default uses no
+reduction of the first row by $\operatorname{Stab}(O)$: every normalised row candidate of the required size in its lists
+is a first row. With this larger tree it answers no for every $k$ from $14$ to $23$. With an option that restricts the first
+rows to one from each class under $\operatorname{Stab}(O)$ it finds the numbers of alive nodes of length one of
+Table~\ref{tab:search}. In the tree the program sharpens the second shortcut: before it places and counts a child with
+the row candidate $\rho$ at a parity $q$, it tests whether $h(\rho)-b$ plus the largest values at the parities after $q$
+can reach the amount that is still missing, and it discards the child if not. This does not change the answer. Together
+with the removal of candidates in advance it can change the numbers of alive nodes of length at least two. The program
+also accepts a target and a baseline as options, and a single set $O$ given by its integer, and this is how the statements
+of Remark~\ref{rem:sharper} are computed. The outputs of these runs are in \texttt{third/}, and \texttt{verify.py} repeats
+them when it is called with the option \texttt{-{}-all}.
+
+\subsection{Controls}\label{app:controls}
+A search that answers no must be shown to be able to answer yes. The following controls are part of \texttt{verify.py}.
+\begin{itemize}
+\item \emph{A set that exists.} Let $A$ be the product of $\{0,1,2,3\}$ with the nine lattice points of the triangle with
+the vertices $(0,-1)$, $(-1,3)$, $(3,0)$. It is lattice-convex with $36$ points, $N_3(A)=18$ and $N_4(A)=36$. For its set
+$O$ and the target $36$ instead of $43$ the first and the second program answer yes, as they must by
+Proposition~\ref{prop:conditions}.
+\item \emph{Rows of sets that exist.} The program \texttt{controls/rowcheck.cpp} takes lattice-convex sets from a list,
+computes their representatives for six linear forms and their rows, and checks, with the routines of the search program
+itself, that every row with at least five positions is admissible, that placing these rows in several orders is never
+rejected, and that the final states are valid for the true sets $T_q$ and $Y_{p,i}$. Rows with six positions are left
+out when $k\ge23$. The list contains the two sets of Remark~\ref{rem:sharpmodels}, the set of the first control and
+the ten sets with $k=14,\dots,23$ of Remark~\ref{rem:sharper}. The first set of Remark~\ref{rem:sharpmodels} has a row with
+five positions and labels in a plane, so that case (ii) of the plane test is exercised on a set that exists. The program
+\texttt{controls/setcheck.py} checks that every set of the list is lattice-convex: it determines the facet planes of the
+convex hull in integer arithmetic, lists the lattice points of the hull and compares them with the set. It also counts
+the classes modulo $3$ and modulo $4$ of each set. A second list has two more sets. One is the product of $\{0,1,2,3,4\}$
+with the nine lattice points of the triangle of the first control, so that classes modulo $4$ contain two points with
+different labels. The other is the set of the lattice points of $2P$ for the tetrahedron $P$ with the vertices
+$(1,0,0)$, $(0,1,0)$, $(-1,-1,0)$, $(2,4,6)$. It has $32$ points, $k=21$ and $N_4=31$, and its parity $0$ has five positions
+and six labels, which lie in a plane.
+\item \emph{What the controls detect.} \texttt{verify.py} compiles two changed copies of the first program. In the first
+the plane test rejects every row whose bound lies in a plane, and the row control then reports the row of the first set
+of Remark~\ref{rem:sharpmodels} as rejected. In the second the equality step (P3) is applied without its hypothesis
+$|W_p|=h_p$. The first list of sets does not detect this change, because its sets have no placed position with more than
+one label. The second list does: placements are rejected and states are not valid. So the controls show that the
+routines never reject the rows of the listed sets and that these two wrong rules are noticed. They cannot show that
+every wrong rule would be noticed. The comparison of the numbers of Table~\ref{tab:search} between the programs is a
+further control of this kind: with the second change the first program still answers no, but it finds $990$ first rows
+for $k=23$ in place of $991$.
+\item \emph{Rows with six positions.} The rejection of a row with six positions by the plane test is valid only for
+$k\le22$. The first two programs contain an assertion that stops them if this rejection is ever reached with $k=23$.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{Aqu} W.~Aquila, \emph{Discrete monotonicity of residue counts: failure from rank four, and the moduli $2$ and $3$ in rank
+three}, preprint (2026), \url{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-discrete-monotonicity}.
+\bibitem{AquB} W.~Aquila, \emph{Residue classes of separated convex sets modulo three and four, and the Betke--Henk--Wills
+inequality for $q_4=3$}, preprint (2026),
+\url{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-betke-henk-wills-dimension-four}.
+\bibitem{Bad} E.~Badalov, \emph{Discrete monotonicity in rank-three lattice slabs of width at most three}, preprint (2026),
+doi:10.6084/m9.figshare.35199991.v1.
+\bibitem{BHW} U.~Betke, M.~Henk and J.~M.~Wills, \emph{Successive-minima-type inequalities}, Discrete Comput. Geom. \textbf{9}
+(1993), 165--175.
+\bibitem{Fang} Y.~Fang, \emph{Four-dimensional lattice-point bounds for separated moduli and the pairs $(2,3)$ and $(3,5)$},
+preprint (2026), doi:10.5281/zenodo.24596241.
+\bibitem{Mal} R.-D.~Malikiosis, \emph{A discrete analogue for Minkowski's second theorem on successive minima}, Adv. Geom.
+\textbf{12} (2012), 365--380. arXiv:1001.3729. Numbered citations follow arXiv:1001.3729v1.
+\bibitem{Xue} F.~Xue, \emph{The discrete monotonicity property in rank two}, preprint (2026), arXiv:2610.39026.
+\end{thebibliography}
+
+\end{document}
