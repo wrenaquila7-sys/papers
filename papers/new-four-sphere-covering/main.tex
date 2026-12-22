@@ -1,0 +1,1833 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.05in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\author{Wren Aquila}
+\date{December 2026}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ft}{Fejes T\'oth}
+\newcommand{\bor}{B\"or\"oczky}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\tr}{\operatorname{tr}}
+\hypersetup{pdftitle={The simplex bound for coverings of the four-sphere},
+ pdfauthor={Wren Aquila},pdfsubject={Discrete geometry},
+ pdfkeywords={Spherical covering, simplex bound, solid angle, ball arithmetic}}
+\title[The simplex bound for coverings of the four-sphere]{The simplex
+bound for coverings of the four-sphere}
+\subjclass[2020]{Primary 52C17. Secondary 52A55, 52B55, 65G30}
+\keywords{Spherical covering, simplex bound, solid angle, ball arithmetic}
+\begin{document}
+\begin{abstract}
+We prove L.~\ft's simplex bound for coverings of the unit sphere in
+$\RR^5$ by equal caps of every radius $0<r<\pi/2$. Equality holds only
+for the ten vertices of a regular cross-polytope and for the six
+vertices of a regular simplex. For $\sin^2r\le0.871$ we prove the local
+comparison behind the bound. Among spherical simplices with vertices in
+a cap of radius $r$, the regular simplex inscribed in the cap uniquely
+minimises the sum of the vertex solid angles per unit volume. This was
+known for $\sin^2r\le1/2$, and for $\sin^2r=4/5$ it follows from work
+of Ivanov. On the four-sphere it confirms a conjecture
+of Dalla, Larman, Mani-Levitska and Zong up to the stated radius. For
+larger radii the covering bound follows from the known sharp bounds for
+six and seven caps. The local comparison has two steps. Moment
+identities for the exit angles of geodesics from the vertices show that
+a simplex which is at least as good as the regular one has nearly equal
+edges. For such simplices we expand a ratio of Gaussian sign
+probabilities to third order, with an explicit remainder. Both steps
+end in explicit inequalities in at most two real variables, which are
+verified in ball arithmetic.
+\end{abstract}
+\maketitle
+
+\section{The simplex bound on the four-sphere}\label{s:intro}
+We use the notation of \cite{caps}. For $p\in\Sph^4\subset\RR^5$ and
+$0<r<\pi/2$ take the closed cap
+\[
+ C(p,r)=\{x\in\Sph^4:p\cdot x\ge\cos r\}.
+\]
+Write $|\,\cdot\,|$ for spherical area in the appropriate dimension
+and $\omega_j=|\Sph^j|$, so that $\omega_3=2\pi^2$ and
+$\omega_4=8\pi^2/3$. A cap has area fraction
+$\delta=|C(p,r)|/\omega_4$, and $m$ caps of radius $r$ have mean
+multiplicity $m\delta$. We count repeated caps. Let $T_*$ be a regular
+spherical simplex inscribed in a cap of radius $r$, with vertices
+$p_1^*,\ldots,p_5^*$ on the boundary of the cap and its symmetry centre
+at the centre of the cap. The comparison density is
+\begin{equation}\label{e:tau}
+ \tau_{5,\delta}=\frac1{|T_*|}\sum_{i=1}^5|C(p_i^*,r)\cap T_*| ,
+\end{equation}
+the mean multiplicity on $T_*$ of its five vertex caps.
+
+\begin{theorem}[Simplex bound]\label{th:cover}
+Let $0<r<\pi/2$. Every covering of\/ $\Sph^4$ by $m$ caps of radius $r$
+satisfies
+\begin{equation}\label{e:sharp}
+                         m\delta\ge\tau_{5,\delta}.
+\end{equation}
+Equality holds only in the two cases below, each unique up to isometry.
+The centres are the vertices of the indicated regular polytope
+inscribed in the unit sphere.
+\[
+ \begin{array}{lcc}
+ \toprule
+ \text{Polytope} & m & \sin^2 r\\
+ \midrule
+ \text{Cross-polytope} & 10 & 4/5\\
+ \text{Simplex} & 6 & 24/25\\
+ \bottomrule
+ \end{array}
+\]
+Both give equality.
+\end{theorem}
+
+This is L.~\ft's spherical covering simplex bound \cite[p.~34]{ft60},
+see also \cite{ft59} and Conjecture~2 of Jones and McPartlon \cite{jm},
+on the four-sphere and for every radius. On $\Sph^2$ the bound is
+classical \cite[p.~114]{ft53}, and on $\Sph^3$ it holds for every
+radius below $\pi/2$ \cite{s3}. On $\Sph^d$ with $d\ge4$ it was proved
+in \cite[Theorem~2]{caps} for $\sin^2r\le1/2$, and it was observed
+there to hold for radii close to $\pi/2$. For the remaining radii the
+question was left open in \cite{caps}. Theorem~\ref{th:cover} settles
+dimension four.
+
+The proof of \eqref{e:sharp} in \cite{caps} sums a local comparison
+over a triangulation. Let $p_1,\ldots,p_5$ be linearly independent unit
+vectors in $\RR^5$. Their nonnegative cone meets $\Sph^4$ in a
+spherical simplex $T$ of volume $V=|T|$. At the vertex $p_i$ the unit
+tangent directions pointing into $T$ form the link, of area $\Omega_i$
+on the unit tangent sphere $\Sph^3$. Put $\Omega=\sum_i\Omega_i$.
+
+\begin{theorem}[Local comparison]\label{th:local}
+Suppose $0<r<\pi/2$ and $\sin^2r\le871/1000$. If $p_1,\ldots,p_5$ are
+linearly independent unit vectors in a cap $C(q,r)\subset\Sph^4$, then
+\begin{equation}\label{e:local}
+                  \frac{\Omega}{V}\ge\frac{\Omega_*}{V_*},
+\end{equation}
+where the star denotes the regular simplex inscribed in $C(q,r)$.
+Equality holds exactly for such a regular simplex.
+\end{theorem}
+
+For $\sin^2r\le1/2$ this is the case $d=4$ of \cite[Theorem~4]{caps}.
+The range $1/2<\sin^2r\le0.871$ is new, except for the value
+$\sin^2r=4/5$, see Section~\ref{ss:earlier}. Dalla, Larman,
+Mani-Levitska and Zong \cite[p.~277, Remark~2]{dalla} conjectured that
+among simplices inscribed in a cap exactly the regular ones minimise
+$\Omega/V$, for every radius and in every dimension.
+Theorem~\ref{th:local} proves this on $\Sph^4$ for the stated radii,
+and allows vertices in the interior of the cap. The conjecture fails on $\Sph^d$ for
+$d\ge5$ and radii close to $\pi/2$ \cite[Theorem~A]{caps}. Whether
+\eqref{e:local} holds on $\Sph^4$ for $0.871<\sin^2r<1$ remains open.
+Theorem~\ref{th:cover} does not need it there, for the following
+reason.
+
+Write $s=\sin^2r$ and let $\Psi_*(s)$ be the number
+$\omega_4\Omega_*/(\omega_3V_*)$ for the regular simplex. By
+\cite[Section~2]{caps} one has $\tau_{5,\delta}=\delta\,\Psi_*(s)$, so
+that \eqref{e:sharp} says $m\ge\Psi_*(s)$. By
+Lemma~\ref{l:regular} the function $\Psi_*$ decreases strictly, from
+$\Psi_*(1/2)=29.959\ldots$ through $\Psi_*(4/5)=10$ to
+$\Psi_*(24/25)=6$. Its limit at $s=1$ is $5$ \cite[Section~2]{caps}.
+Moreover
+\[
+ \Psi_*(0.871)<8,\qquad \Psi_*(0.92)<7 .
+\]
+On the other hand a covering of $\Sph^4$ by caps of radius $r<\pi/2$
+needs at least six caps, at least seven if $\cos r>1/5$, and at least
+eight if $\cos^2r>1/13$. The second fact is classical, and the third
+is a theorem of \bor\ Jr.\ and Wintsche \cite[Theorem~1.4]{bw}. Since
+$1/13<1-0.92$, these counts exceed $\Psi_*(s)$ for $0.871<s<24/25$.
+Thus only $s\le0.871$ requires the local comparison.
+
+\subsection{The proof of the local comparison}
+The method of \cite{caps} bounds the changes of two cone integrals by
+variances of the vertex inner products, and it stops near
+$\sin^2r=1/2$. Here we argue in two steps which overlap. Measure the
+distance of the simplex from a regular one by
+\[
+ \epsilon=\Big(\sum_{i<j}\big(p_i\cdot p_j-M\big)^2\Big)^{1/2},
+ \qquad M=\frac1{10}\sum_{i<j}p_i\cdot p_j .
+\]
+Let $1/2\le s\le0.871$.
+
+\emph{Concentration} (Sections~\ref{s:exit}--\ref{s:edges}). If the
+vertices lie in a cap with $\sin^2r=s$ and
+$\omega_4\Omega/(\omega_3V)\le\Psi_*(s)$, then $\epsilon<23/100$. Take
+a uniform random point $X$ of $T$ and expand it in the basis of the
+vertices. Seen from a vertex, the coefficients of $X$ have explicit
+conditional moments given the direction of $X$, in terms of the exit
+angle of the geodesic through $X$ \cite[Section~3]{caps}. As in
+Ivanov's proof of \cite[Theorem~3.1]{ivanov} we complete a square for
+the centroid of $T$, use convexity in one variable, and bound one
+product by log-concavity. This shows that the exit angles at all five
+vertices concentrate near one value. Two exact
+moment identities then turn this into a bound for the Gram matrix.
+
+\emph{Expansion} (Section~\ref{s:gauss}). If the smallest cap
+containing the vertices has $\sin^2r=s$ and $0<\epsilon\le6/25$, then
+$\omega_4\Omega/(\omega_3V)>\Psi_*(s)$. By \cite[Lemma~14]{caps} the
+ratio is $5+Q_1/Q_0$, where $Q_j$ is the probability that a Gaussian
+vector has exactly $j$ negative coefficients in the basis of the
+vertices. A change of density turns the comparison with the regular
+simplex into an inequality between two exponential moments. We expand
+to third order. The coefficients are moments of the regular Gaussian
+measure on two sign classes. Integration by parts computes them from
+the volume, the dihedral angle and the face area of the regular
+simplex, and symmetry reduces the quadratic term to two numbers.
+
+Each step ends in inequalities for explicit functions of the radius
+and of one further real variable. They are verified in ball arithmetic
+with Arb \cite{arb}, through python-flint. The script
+\texttt{anc/replay.py} runs in a few seconds.
+Section~\ref{s:checks} describes it. No part of this paper is
+formalised. For $\sin^2r\le1/2$ we rely on \cite[Theorem~4]{caps}. Its
+formal verification covers $\sin^2r\le5/12$, and for
+$5/12<\sin^2r\le1/2$ it rests on \cite[Section~10]{caps}.
+
+\subsection{Earlier work and what is new}\label{ss:earlier}
+Coxeter, Few and Rogers \cite{cfr} proved the Euclidean covering
+simplex bound. L.~\ft\ proposed the bound in spaces of constant
+curvature \cite{ft59,ft60}. Jones and McPartlon \cite[pp.~4--5]{jm}
+state the spherical bound as Conjecture~2, with reference to
+Conjecture~6.7.3 of \cite{book}, and note that it has remained
+unproven. G.~\ft's survey \cite[\S2.2]{survey} records the spherical
+and hyperbolic conjectures in higher dimensions as open. For the
+history in general dimension we refer to \cite[Section~1]{caps}.
+
+On $\Sph^4$ the inequality \eqref{e:sharp} was known, or follows in a
+few lines from published bounds, in the following cases.
+
+\emph{Small radii.} For $\sin^2r\le1/2$ it is \cite[Theorem~2]{caps}.
+For $r\le1/\sqrt5$ it is reported in \cite[p.~5]{jm}, with reference
+to \cite{cfr} and to Lemma~6.8.4 of \cite{book}.
+
+\emph{The two equality cases.} Both were known to be optimal
+coverings, and Coxeter observed that they attain the bound, see
+\cite[p.~5]{jm}. For six caps this is classical. Borodachov
+\cite[Theorem~3.1]{boro} gives a proof and attributes the result in
+this dimension to Galiev \cite{galiev} and to \cite{book}. For
+positive bases it is due to N\ae vdal \cite{naevdal}, and it is the
+case $k=1$ of \cite[Corollary~3]{schejter}. The short proof in
+Lemma~\ref{l:few} below is also in \cite[Section~2.1]{jltw}, see also
+\cite[Chapter~6]{book}. For ten caps it is the case $n=5$ of Zong's
+problem \cite[Problem~4]{dalla}, solved by Ivanov
+\cite[Theorem~1.1]{ivanov}.
+
+\emph{Few caps.} \bor\ Jr.\ and Wintsche \cite[Theorem~1.4]{bw}
+determined the optimal covering of $\Sph^d$ by $d+3$ equal caps. For
+seven caps on $\Sph^4$ the centres are the vertices of a regular
+triangle and a regular tetrahedron in orthogonal subspaces, and
+$\cos^2r=1/13$. We use only the resulting inequality and include a
+short proof by averaging over facets. It is a variant of an argument
+of Liu \cite[Lemmas~4.2 and~4.3]{liu}, who determined the optimal
+covering by $d+4$ caps. For eight caps on $\Sph^4$ this gives
+$\cos r\le1/3$ \cite[Theorem~1.3]{liu}.
+
+\emph{Bounds for every number of caps.} Schejter
+\cite[Theorem~2]{schejter} proved that the squared norms of the $m$
+vertices of a polytope containing the unit ball of $\RR^n$ add up to at
+least $mn^2/(m-n)$, with equality only if $m-n$ divides $n$. Caps of
+radius $r$ cover the sphere exactly when the convex hull of their
+centres contains the ball of radius $\cos r$ about zero
+\cite[Lemma~7.1]{bw}. Hence a covering of $\Sph^4$ by caps of radius
+$r$ with $m'$ distinct centres satisfies
+\begin{equation}\label{e:counts}
+                    \cos^2r\le\frac{m'-5}{25},
+\end{equation}
+with equality only for $m'=6$ and $m'=10$. This is also
+\cite[Lemma~4.1]{liu}, and for $m'\le10$ it is
+\cite[Corollary~3]{schejter}. In the same way Ivanov's second moment
+bound \cite[Theorem~1.2]{ivanov} gives
+$\cos^{-2}r\ge5+(\pi/4)(10-m')$, with equality only for $m'=10$.
+Let $s_k$ denote the solution of $\Psi_*(s)=k$, so that
+\[
+ s_{13}=0.7195\ldots,\qquad s_{12}=0.7436\ldots,\qquad
+ s_{11}=0.7702\ldots
+\]
+Since $m'$ is an integer, the two bounds and their equality cases
+imply $m'\ge\Psi_*(s)$, and so \eqref{e:sharp}, for
+\[
+ s_{13}\le s\le0.72,\qquad
+ s_{12}\le s\le1-\frac4{20-\pi}=0.7627\ldots,\qquad s\ge s_{11}.
+\]
+Here \eqref{e:counts} suffices, except that the part $s>0.76$ of the
+second interval needs Ivanov's bound. For every other $s>1/2$ the two
+bounds allow fewer than $\Psi_*(s)$ caps. We have not found these
+deductions in the literature. They rest on \cite{schejter},
+\cite{liu} and \cite{ivanov}, which are recent. In turn
+Theorem~\ref{th:cover} improves both bounds for every number of caps
+from eleven on. For example, a covering by eleven caps needs
+$s>s_{11}$, against $s>0.7627\ldots$ from Ivanov's bound, and a
+covering by twelve caps needs $s>s_{12}$, against $s>0.72$ from
+\eqref{e:counts}.
+
+\emph{What is new.} By \cite[Theorem~2]{caps} no $29$ caps with
+$\sin^2r=1/2$ cover $\Sph^4$. By compactness this persists for slightly
+larger caps, so that \eqref{e:sharp} also holds on some interval to
+the right of $s=1/2$. In the same way the first two intervals above
+extend a little beyond their right ends, because twelve caps do not
+suffice at $s=0.72$ and eleven caps do not suffice at
+$s=1-4/(20-\pi)$. None of these lengths is specified. For any other
+$s>1/2$ we know of no earlier proof of \eqref{e:sharp} on $\Sph^4$, and
+we know of none which covers every radius below $\pi/2$.
+
+Theorem~\ref{th:local} extends the range of the local comparison
+\eqref{e:local} from $\sin^2r\le1/2$ in \cite{caps} to
+$\sin^2r\le0.871$. Within the new range the case $\sin^2r=4/5$
+follows from Ivanov's work. For vertices on the
+boundary of the cap it is contained in \cite[Theorem~1.3]{ivanov}, as
+observed in \cite[Section~2]{caps}. For vertices anywhere in the cap it
+follows from Corollary~3.1, the identities (3.12) and Lemma~3.3 of
+\cite{ivanov}, as in the proof of Theorem~3.1 there, if the point $v$
+of that proof is replaced by $q/\cos r$. This point satisfies
+$p_i\cdot v\ge1$ for each $i$, so that the last identity in (3.12)
+becomes an inequality in the direction needed. To our
+knowledge the local comparison is new for the other radii with
+$1/2<\sin^2r\le0.871$.
+
+Our proof of \eqref{e:sharp} for $\sin^2r>0.871$ uses only the bound
+for six caps and the theorem of \bor\ Jr.\ and Wintsche for seven caps.
+It does not use \cite{schejter}, \cite{liu} or \cite{ivanov}.
+
+\subsection{Plan}
+Section~\ref{s:reduction} recalls the reduction to simplices, proves
+the facts about $\Psi_*$ and about six and seven caps, and deduces
+Theorem~\ref{th:cover} from Theorem~\ref{th:local}.
+Sections~\ref{s:exit}--\ref{s:edges} prove the concentration step and
+Section~\ref{s:gauss} the expansion step. Section~\ref{s:proof} proves
+Theorem~\ref{th:local}. Section~\ref{s:checks} describes the
+computations. Section~\ref{s:remarks} discusses the room in the
+estimates and the radii for which the local comparison remains open.
+
+\section{From simplices to coverings}\label{s:reduction}
+\subsection{The ratio and the covering sum}
+For linearly independent unit vectors $p_1,\ldots,p_5$ let
+$G=(p_i\cdot p_j)$ be the Gram matrix. With $T$,
+$V$ and $\Omega$ as in Section~\ref{s:intro} put
+\[
+ \Psi_G=\frac{\omega_4}{\omega_3}\frac{\Omega}{V}
+       =\frac{4\,\Omega}{3\,V}.
+\]
+This is Ivanov's ratio \cite[(1.3)]{ivanov}, see
+\cite[Section~2]{caps}. Write $s=\sin^2r$ and
+\[
+ \mu_0=\frac{5s}4,\qquad G_*=\mu_0\,\mathrm{Id}+(1-\mu_0)\one\one^\top ,
+\]
+where $\one$ is the vector of ones. The regular simplex $T_*$ inscribed
+in a cap of radius $r$ has Gram matrix $G_*$. Its common off-diagonal
+entry $1-\mu_0$ is denoted by $a$ in \cite{caps}. Let $\Psi_*(s)$ be
+the value of $\Psi_G$ at $G=G_*$. For $0<s<1$ the matrix $G_*$ is
+positive definite, with eigenvalues $\mu_0$ and $5(1-s)$. By
+\cite[(5)]{caps} and the definition of $\delta$,
+\begin{equation}\label{e:count}
+ \tau_{5,\delta}=\delta\,\Psi_*(s),\qquad\text{so \eqref{e:sharp} is
+ the inequality}\quad m\ge\Psi_*(s),
+\end{equation}
+and \eqref{e:local} is the inequality $\Psi_G\ge\Psi_*(s)$.
+
+Suppose $m$ caps of radius $r<\pi/2$ cover $\Sph^4$, with $m'\le m$
+distinct centres. By Lemma~7.1 of \cite{bw}, see also
+\cite[Section~2]{caps}, the covering condition is equivalent to the
+statement that the convex hull $K$ of the centres contains the ball of
+radius $\cos r$ about the origin. The boundary of $K$ has a
+triangulation whose vertices are the centres and whose radial
+projection is a face-to-face triangulation of $\Sph^4$ by spherical
+simplices $T$. The vertices of each $T$ are linearly independent and
+lie in a cap $C(q,r)$, where $q$ is the unit outer normal of the facet
+of $K$ containing them. If $G_T$ denotes the Gram matrix of the
+vertices of $T$, then \cite[(6)]{caps} reads
+\begin{equation}\label{e:sum}
+ \sum_T V(T)=\omega_4,\qquad
+ m'=\sum_T\frac{V(T)}{\omega_4}\,\Psi_{G_T}.
+\end{equation}
+
+\subsection{Angle sums}
+Let $\theta_{ij}$ be the interior dihedral angle of $T$ between the
+facets opposite $p_i$ and $p_j$, and
+\[
+                E=\sum_{i<j}\theta_{ij}-4\pi .
+\]
+Expand a standard Gaussian vector $g$ of $\RR^5$ as
+$g=\sum_i\xi_ip_i$, and let $Q_j$ be the probability that exactly $j$
+of the coefficients $\xi_i$ are negative. By \cite[Lemma~14]{caps} and
+its proof,
+\begin{equation}\label{e:signs}
+          \Psi_G=5+\frac{Q_1}{Q_0},\qquad V=\omega_4Q_0 .
+\end{equation}
+
+\begin{lemma}\label{l:excess}
+One has $E=4\pi(3Q_0+Q_1)$. Consequently $E>0$ and
+\[
+                 \Psi_G=2+\frac{2\pi E}{3V}.
+\]
+\end{lemma}
+\begin{proof}
+Let $p^1,\ldots,p^5$ be the dual basis, with
+$p^i\cdot p_j=\mathbf1_{i=j}$. Its Gram matrix is $G^{-1}$, and
+$\xi_i=p^i\cdot g$. So $\xi$ is centred Gaussian with covariance
+$G^{-1}$. Let $\rho_{ij}$ be the correlation of $\xi_i$ and $\xi_j$. The
+vector $p^i$ is an inward normal of the facet opposite $p_i$, so
+$\cos\theta_{ij}=-\rho_{ij}$ and $\theta_{ij}=\pi/2+\arcsin\rho_{ij}$.
+For two standard normal variables with correlation $\rho$ the product
+of the signs has mean $(2/\pi)\arcsin\rho$. Hence
+\[
+ E=\pi+\frac\pi2\,\EE\sum_{i<j}\operatorname{sgn}(\xi_i)
+                              \operatorname{sgn}(\xi_j).
+\]
+If $k$ of the coefficients are negative, the sum of the ten products
+equals $((5-2k)^2-5)/2$, that is, $10$, $2$ and $-2$ for
+$k\in\{0,5\}$, $\{1,4\}$ and $\{2,3\}$. The law of $\xi$ is symmetric,
+so these three classes have probabilities $2Q_0$, $2Q_1$ and
+$1-2Q_0-2Q_1$. This gives $E=4\pi(3Q_0+Q_1)$. Eliminate $Q_1$ and $Q_0$
+by \eqref{e:signs} and use $\omega_4=8\pi^2/3$.
+\end{proof}
+
+Thus on $\Sph^4$ the comparison \eqref{e:local} says that the regular
+simplex has the least dihedral excess $E$ per unit volume.
+
+\subsection{The regular simplex}
+For $G=G_*$ all dihedral angles are equal to
+\begin{equation}\label{e:reg}
+ \theta_*=\arccos\frac{1-\mu_0}{4-3\mu_0},\qquad\text{and we put}\quad
+ E_*=10\,\theta_*-4\pi,\quad
+ A_*=3\arccos\frac{1-\mu_0}{2-\mu_0}-\pi .
+\end{equation}
+The first formula is \cite[(25)]{caps}. The same formula in dimension
+two shows that $A_*$ is the area of a regular spherical triangle with
+vertex inner products $1-\mu_0$. The ten two-dimensional faces of $T_*$
+are such triangles. By Schl\"afli's formula the volume $V_*$ of $T_*$
+satisfies
+\begin{equation}\label{e:schlafli}
+                    3\dd V_*=A_*\dd E_* .
+\end{equation}
+
+\begin{lemma}\label{l:regular}
+The function $\Psi_*$ is strictly decreasing on $0<s<1$. Moreover
+\[
+ \Psi_*(4/5)=10,\qquad\Psi_*(24/25)=6,\qquad
+ \Psi_*(871/1000)<8,\qquad \Psi_*(23/25)<7 .
+\]
+\end{lemma}
+\begin{proof}
+Both $\theta_*$ and $A_*$ increase strictly with $s$, since the two
+quotients in \eqref{e:reg} decrease strictly with $\mu_0$. As
+$s\to0$ the simplex shrinks to a point, $V_*\to0$,
+$A_*\to3\arccos(1/2)-\pi=0$ and $E_*\to10\arccos(1/4)-4\pi>0$. Hence
+$E_*>0$, and integrating \eqref{e:schlafli} from $s=0$ gives
+$3V_*<A_*E_*$ for $0<s<1$. Then
+\[
+ 3V_*^2\dd\left(\frac{E_*}{V_*}\right)=(3V_*-A_*E_*)\dd E_*<0 ,
+\]
+and $\Psi_*$ decreases strictly by Lemma~\ref{l:excess}.
+
+For $s=4/5$ the vertices are orthonormal, $\theta_*=\pi/2$, $E_*=\pi$
+and $V_*=\omega_4/32$, which gives $\Psi_*=10$. For $s=24/25$ the
+inner products are $-1/5$. The vertices are five of the six vertices of
+a regular simplex inscribed in the unit sphere of $\RR^5$, whose six
+facets project to congruent simplices tiling $\Sph^4$. Hence
+$V_*=\omega_4/6$, while $\theta_*=2\pi/3$ and $E_*=8\pi/3$, which gives
+$\Psi_*=6$.
+
+For the last two inequalities integrate \eqref{e:schlafli} from
+$s=4/5$, where $3V_*=\pi^2/4$. In ball arithmetic this gives
+$\Psi_*(871/1000)=7.99647\ldots$ and $\Psi_*(23/25)=6.84907\ldots$,
+see Section~\ref{s:checks}.
+\end{proof}
+
+The value $8$ is attained at $s_8=0.870859\ldots$, since
+$\Psi_*(0.870859)>8>\Psi_*(0.870860)$. So the cutoff $871/1000$ in
+Theorem~\ref{th:local} leaves little room, see
+Section~\ref{s:remarks}.
+
+\subsection{Six and seven centres}
+The following counts are known, see Section~\ref{s:intro} for the
+references. The bound for seven centres is contained in Theorem~1.4 of
+\bor\ Jr.\ and Wintsche \cite{bw}, which identifies the optimal seven
+centres as the vertices of a regular triangle and a regular tetrahedron
+inscribed in the unit spheres of orthogonal subspaces of dimensions two
+and three. We include proofs to keep the argument self-contained. The
+proof for six centres is the classical one. The proof for seven centres
+averages over facets, as in Liu \cite[Lemmas~4.2 and~4.3]{liu}. In the
+proof of Theorem~\ref{th:cover} the weaker bound $\cos^2r\le2/25$ for
+seven centres, which is the case $m'=7$ of \eqref{e:counts}, would
+serve as well.
+
+\begin{lemma}\label{l:few}
+Suppose caps of radius $r<\pi/2$ with $m'$ distinct centres cover
+$\Sph^4$. Then $m'\ge6$. If $m'=6$, then $\cos r\le1/5$, with equality
+only if the centres are the vertices of a regular simplex. If $m'=7$,
+then $\cos^2r\le1/13$.
+\end{lemma}
+\begin{proof}
+The hull $K$ of the centres contains the ball of radius $\cos r$ about
+zero. So it has interior points, which requires six centres.
+
+Let $m'=6$. Then $K$ is a simplex with vertices $p_1,\ldots,p_6$, and
+$0=\sum_iw_ip_i$ with positive weights of sum one. Let $q_i$ be the unit
+outer normal of the facet opposite $p_i$ and $h_i\ge\cos r$ its
+distance from zero, so that $q_i\cdot p_j=h_i$ for $j\ne i$. Taking the
+inner product of $\sum_jw_jp_j$ with $q_i$ gives
+$w_i(-q_i\cdot p_i)=(1-w_i)h_i$. Since $-q_i\cdot p_i\le1$,
+\[
+            w_i\ge\frac{h_i}{1+h_i}\ge\frac{\cos r}{1+\cos r}.
+\]
+Summing over $i$ gives $\cos r\le1/5$. Equality forces $q_i=-p_i$ and
+$h_i=1/5$ for all $i$, hence $p_i\cdot p_j=-1/5$ for $i\ne j$.
+
+Let $m'=7$, with centres $p_1,\ldots,p_7$. The number
+$\min_{|x|=1}\max_ip_i\cdot x$ is the largest radius of a ball about
+zero contained in $K$. It depends continuously on the centres. It
+therefore suffices to prove that it is at most $1/\sqrt{13}$ when it is
+positive and the unit vectors $p_i$ are in general position, that is,
+when every six of them are affinely independent. Then the affine
+dependences form a line, and all coefficients of a dependence are
+nonzero. Separating the indices by the sign of the coefficient gives
+disjoint sets $I$ and $J$ with $I\cup J=\{1,\ldots,7\}$ and
+\[
+ \sum_{i\in I}\alpha_ip_i=\sum_{j\in J}\gamma_jp_j=x,\qquad
+ \alpha_i,\gamma_j>0,\qquad\sum_{i\in I}\alpha_i=\sum_{j\in J}\gamma_j=1 .
+\]
+Zero is interior to $K$, so $0=\sum_kw_kp_k$ with positive weights of
+sum one.
+
+Fix $i\in I$ and $j\in J$. The five centres other than $p_i,p_j$ span a
+hyperplane. Apply an affine function $f$ vanishing on it to the
+dependence. This gives $\alpha_if(p_i)=\gamma_jf(p_j)$, so $p_i$ and
+$p_j$ lie strictly on the same side. The hyperplane therefore supports
+$K$ and does not contain zero. Let $v_{ij}$ be the vector with
+$v_{ij}\cdot y=1$ on it. Then $K$ lies in the half-space
+$v_{ij}\cdot y\le1$, and the ball of radius $1/|v_{ij}|$ about zero is
+the largest one in that half-space. Put $\sigma_k=1-v_{ij}\cdot p_k$,
+which vanishes for $k\ne i,j$. Pairing $v_{ij}$ with the two
+representations of $x$ gives $\alpha_i\sigma_i=\gamma_j\sigma_j$. Call
+this number $z_{ij}$. Pairing with $\sum_kw_kp_k=0$ gives
+$w_i\sigma_i+w_j\sigma_j=1$, that is,
+\[
+               \frac1{z_{ij}}=\frac{w_i}{\alpha_i}+\frac{w_j}{\gamma_j}.
+\]
+Choose the pair $(i,j)$ at random with probabilities
+\[
+    \pi_{ij}=\frac{\alpha_i\gamma_j}{z_{ij}}=w_i\gamma_j+\alpha_iw_j .
+\]
+They add up to $\sum_{i\in I}w_i+\sum_{j\in J}w_j=1$. Under this law
+\[
+ \EE[p_i\cdot p_j]=\Big(\sum_{i\in I}w_ip_i\Big)\cdot x
+                +x\cdot\Big(\sum_{j\in J}w_jp_j\Big)=0,
+ \qquad
+ \EE[\sigma_i]=\sum_{i\in I}\sum_{j\in J}\gamma_j=|I| ,
+\]
+and likewise $\EE[\sigma_j]=|J|$. Put $d_I=|I|-1$ and $d_J=|J|-1$, so
+that $\EE[v_{ij}\cdot p_i]=-d_I$, $\EE[v_{ij}\cdot p_j]=-d_J$ and
+$d_I+d_J=5$. By Cauchy's inequality
+\[
+ (d_I^2+d_J^2)^2=\big(\EE[v_{ij}\cdot(d_Ip_i+d_Jp_j)]\big)^2
+ \le\EE|v_{ij}|^2\,\EE|d_Ip_i+d_Jp_j|^2
+ =\EE|v_{ij}|^2\,(d_I^2+d_J^2).
+\]
+Hence some pair has $|v_{ij}|^2\ge d_I^2+d_J^2\ge2^2+3^2=13$, and the
+ball about zero in $K$ has radius at most $1/\sqrt{13}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{th:cover} from Theorem~\ref{th:local}}
+\label{s:coverproof}
+Let $m$ caps of radius $r$ cover $\Sph^4$, with $m'$ distinct centres,
+and $s=\sin^2r$. By \eqref{e:count} we must show $m\ge\Psi_*(s)$ and
+find the cases of equality.
+
+Let $s\le871/1000$. Each simplex $T$ of the triangulation has its
+vertices in a cap of radius $r$, so $\Psi_{G_T}\ge\Psi_*(s)$ by
+Theorem~\ref{th:local} and \eqref{e:count}. Then \eqref{e:sum} gives
+$m\ge m'\ge\Psi_*(s)$. Suppose equality holds. For $s\le1/2$ this is
+impossible on $\Sph^4$ by \cite[Theorem~2]{caps}. For $s>1/2$ the
+centres are distinct and, by the equality statement of
+Theorem~\ref{th:local}, the triangulation is a face-to-face tiling by
+regular simplices with Gram matrix $G_*$. As in
+\cite[Section~9]{caps}, the simplices around a face of codimension two
+fill a full turn, so $\theta_*=2\pi/k$ for an integer $k$. For
+$1/2<s\le871/1000$ we have $5/8<\mu_0\le871/800$ and, by \eqref{e:reg},
+\[
+ -\frac{71}{587}\le\cos\theta_*<\frac3{17}.
+\]
+Here $k\ge3$ because $\theta_*<\pi$. Since $\cos(2\pi/3)=-1/2$ and
+$\cos(2\pi/k)\ge\cos(2\pi/5)>3/10$ for $k\ge5$, only $k=4$ is
+possible. Then $\mu_0=1$, $s=4/5$ and every simplex has orthonormal
+vertices. The neighbour of a simplex across a facet replaces the
+opposite vertex $p$ by its reflection in the span of the facet, which
+is $-p$. By connectedness of the tiling the centres are the ten
+vectors $\pm p_i$ for one orthonormal basis, the vertices of a regular
+cross-polytope. Conversely these ten caps cover, because every unit
+vector has a coordinate of absolute value at least $1/\sqrt5$, and
+$m=10=\Psi_*(4/5)$.
+
+Let $871/1000<s<24/25$. If $\cos^2r>1/13$, then $m'\ge8$ by
+Lemma~\ref{l:few}, and $8>\Psi_*(871/1000)>\Psi_*(s)$ by
+Lemma~\ref{l:regular}. Otherwise $s\ge12/13>23/25$ and $\cos r>1/5$, so
+$m'\ge7>\Psi_*(23/25)>\Psi_*(s)$. In both cases \eqref{e:sharp} is
+strict.
+
+Let $s\ge24/25$. Then $m\ge m'\ge6=\Psi_*(24/25)\ge\Psi_*(s)$. Equality
+requires $s=24/25$ and six distinct centres, which are the vertices of
+a regular simplex by Lemma~\ref{l:few}. Conversely the regular simplex
+inscribed in the unit sphere of $\RR^5$ contains the ball of radius
+$1/5$, so its six vertex caps with $\cos r=1/5$ cover, and
+$m=6=\Psi_*(24/25)$. \qed
+
+\section{Exit angles and conditional moments}\label{s:exit}
+Let $p_1,\ldots,p_5$ be linearly independent unit vectors in a cap
+$C(q,r)$ with $r<\pi/2$ and $s=\sin^2r$, with simplex $T$ and Gram
+matrix $G$. Each $x\in T$ has the form $x=\sum_ia_i(x)p_i$ with
+$a_i(x)\ge0$. Let $X$ be a uniformly distributed random point of $T$
+and $a=(a_1(X),\ldots,a_5(X))$ its vector of coefficients. Then
+\begin{equation}\label{e:Ga}
+               X\cdot p_i=(Ga)_i\qquad(1\le i\le5).
+\end{equation}
+
+Fix $i$. For an interior direction $u$ of the link at $p_i$ the
+geodesic $p_i\cos v+u\sin v$ stays in $T$ for $0\le v\le t$ and leaves
+$T$ through the opposite facet at $v=t$. We call $t$ the exit angle. By
+\cite[Section~3]{caps} one has $0<t\le2r<\pi$, and along the geodesic
+\begin{equation}\label{e:geodesic}
+ a_i=\frac{\sin(t-v)}{\sin t}=\cos v-\cot t\,\sin v,\qquad
+ a_j=\beta_j\sin v\quad(j\ne i),
+\end{equation}
+with positive numbers $\beta_j$ which depend only on $u$. Indeed for
+$u=\sum_kb_kp_k$ the coefficients are $b_j\sin v$ for $j\ne i$ and
+$\cos v+b_i\sin v$, and the latter first vanishes when $\cot t=-b_i$.
+
+Let $v_i$ be the distance from $p_i$ to $X$, so that
+$X\cdot p_i=\cos v_i$, let $u_i$ be the direction of $X$ seen from
+$p_i$, let $t_i$ be the exit angle in that direction and $c_i=\cos t_i$.
+Since $t_i\le2r$,
+\begin{equation}\label{e:range}
+                    1-2s\le c_i<1 .
+\end{equation}
+In polar coordinates about $p_i$ the volume element is
+$\sin^3v\dd v\dd u$. Hence, conditionally on $u_i$, the angle $v_i$ has
+density $\sin^3v/I(t_i)$ on $(0,t_i)$, where
+\[
+ I(t)=\int_0^t\sin^3v\dd v=\frac{(1-c)^2(2+c)}3,\qquad c=\cos t,
+\]
+and $u_i$ has density $I(t(u))/V$ with respect to area on the link. We
+write $\EE_v$ for the conditional expectation given $u_i$.
+
+\begin{lemma}\label{l:psi}
+\[
+ \Psi_G=\sum_{i=1}^5\EE\,\psi(c_i),\qquad\text{where}\quad
+ \psi(c)=\frac4{(1-c)^2(2+c)}.
+\]
+\end{lemma}
+\begin{proof}
+By the density of $u_i$ the mean of $1/I(t_i)$ is $\Omega_i/V$. Sum
+over $i$ and multiply by $4/3$.
+\end{proof}
+
+For $-1<c<1$ put $b=\sqrt{1-c^2}$ and define
+\begin{equation}\label{e:functions}
+\begin{aligned}
+ h&=\frac{3(1+c)^2}{4(2+c)},&
+ H&=\frac{8b^5}{5\big(3\arccos c-cb(5-2c^2)\big)},&
+ \ell_2&=\frac2{5(1+c)(2+c)},\\
+ \ell&=h\left(1-\frac{4c}{5H}\right),&
+ L&=H\,\frac{c+3}{3(1+c)^3},&&\\
+ \kappa_1&=\ell_2-L\ell,&
+ \kappa_2&=\frac15-H\ell .&&
+\end{aligned}
+\end{equation}
+
+\begin{lemma}[Conditional moments]\label{l:moments}
+Given $u_i$, and with the functions \eqref{e:functions} evaluated at
+$c=c_i$,
+\[
+ \EE_v\cos v_i=h,\qquad \EE_va_i=\ell,\qquad \EE_va_i^2=\ell_2,\qquad
+ \EE_v[a_i\cos v_i]=\frac15,
+\]
+\[
+ \EE_v[\cos v_i\sin v_i]=H\,\EE_v\sin v_i,\qquad
+ \EE_v[a_i\sin v_i]=L\,\EE_v\sin v_i .
+\]
+Moreover $c<H<1$, $L>0$, $\ell\ge1/5$, and $h$ increases strictly
+with $c$.
+\end{lemma}
+\begin{proof}
+Write $t=t_i$, $c=\cos t$ and $b=\sin t$. Elementary integration gives
+\[
+ \int_0^t\cos v\sin^3v\dd v=\frac{b^4}4,\qquad
+ \int_0^t\cos v\sin^4v\dd v=\frac{b^5}5,
+\]
+\[
+ \int_0^t\sin^4v\dd v=\frac{3t-cb(5-2c^2)}8,\qquad
+ \int_0^t\sin^5v\dd v=\frac{(1-c)^3(8+9c+3c^2)}{15}.
+\]
+The first integral divided by $I(t)$ is $h$, and the second divided by
+the third is $H$. Hence $\EE_v\sin v_i=b^5/(5H\,I(t))=4hb/(5H)$. By
+\eqref{e:geodesic}, $\EE_va_i=h-(c/b)\EE_v\sin v_i=\ell$. Likewise the
+conditional mean of $a_i\sin v_i$ divided by that of $\sin v_i$ is
+\[
+ H-\frac cb\cdot\frac{5H(1-c)^3(8+9c+3c^2)}{15\,b^5}
+ =H\left(1-\frac{c\,(8+9c+3c^2)}{3(1+c)^3}\right)=L .
+\]
+The identity $\EE_v[a_i\cos v_i]=1/5$ is \cite[(9)]{caps} in dimension
+four. It follows by integrating the derivative of
+$\sin^4v\,\sin(t-v)/\sin t$, which is $\sin^3v\,(5a_i\cos v-1)$. Then
+\[
+ \EE_va_i^2=\EE_v[a_i\cos v_i]-\frac cb\,\EE_v[a_i\sin v_i]
+   =\frac15-\frac{4hcL}{5H}
+   =\frac15-\frac{c\,(c+3)}{5(1+c)(2+c)}=\ell_2 .
+\]
+
+The number $H$ is a weighted mean of $\cos v$ over $0<v<t$, so
+$c<H<1$, and then $L>0$. The derivative of $h$ is
+$3(c+1)(c+3)/(4(c+2)^2)>0$. Finally $\sin(t-v)/\sin t\ge1-v/t$ by
+concavity of the sine on $[0,\pi]$. The density of $v_i/t$ on $(0,1)$
+is proportional to $y^3$ times the decreasing function
+$(\sin(ty)/y)^3$. Its mean is therefore at most the mean $4/5$ of the
+density $4y^3$, by the two-copy covariance inequality. Hence
+$\ell\ge1/5$.
+\end{proof}
+
+\begin{lemma}[Two identities]\label{l:identities}
+For all $i$ and $j$,
+\[
+ \EE\big[(a_i-L(c_i))\,a_j\big]=\mathbf1_{i=j}\,\EE\,\kappa_1(c_i),
+ \qquad
+ \EE\big[((Ga)_i-H(c_i))\,a_j\big]=\mathbf1_{i=j}\,\EE\,\kappa_2(c_i).
+\]
+\end{lemma}
+\begin{proof}
+Condition on $u_i$. For $j\ne i$ the coefficient $a_j$ is a constant
+multiple of $\sin v_i$ by \eqref{e:geodesic}, and by
+Lemma~\ref{l:moments} both $a_i-L$ and $\cos v_i-H$ have conditional
+mean zero against $\sin v_i$. For $j=i$ the conditional means are
+$\ell_2-L\ell$ and $1/5-H\ell$. Finally $\cos v_i=(Ga)_i$ by \eqref{e:Ga}.
+\end{proof}
+
+The first identity involves only the coefficients. The second involves
+the Gram matrix. For a real number $\nu$ put
+\[
+ T_\nu=H-\nu L,\qquad D_\nu=\kappa_2-\nu\kappa_1 .
+\]
+Subtracting $\nu$ times the first identity from the second gives
+\begin{equation}\label{e:shifted}
+ \EE\big[((Ga)_i-\nu a_i-T_\nu(c_i))\,a_j\big]
+        =\mathbf1_{i=j}\,\EE\,D_\nu(c_i).
+\end{equation}
+
+\section{Concentration of the exit angles}\label{s:conc}
+We keep the notation of Section~\ref{s:exit}. For a function $f$ on
+$(-1,1)$ write $\bar f_i=\EE f(c_i)$. By Lemma~\ref{l:moments} and
+\eqref{e:Ga},
+\begin{equation}\label{e:centroid}
+ \bar h_i=p_i\cdot\bar X,\qquad \bar\ell_i=\EE a_i,\qquad
+ \text{where}\quad\bar X=\EE X=\sum_i\bar\ell_i\,p_i .
+\end{equation}
+
+\begin{lemma}\label{l:square}
+For every number $h_0>0$,
+\[
+ \sum_{i=1}^5(2h_0-\bar h_i)\,\bar\ell_i\le\frac{h_0^2}{1-s}.
+\]
+Moreover $\bar h_i\,\bar\ell_i\le6/25$ for each $i$.
+\end{lemma}
+\begin{proof}
+By \eqref{e:centroid}, $\sum_i\bar h_i\bar\ell_i=|\bar X|^2$. Since
+$q\cdot p_i\ge\sqrt{1-s}$ and $\bar\ell_i\ge0$, also
+$\sqrt{1-s}\,\sum_i\bar\ell_i\le q\cdot\bar X\le|\bar X|$. The left
+side is therefore at most $2h_0|\bar X|/\sqrt{1-s}-|\bar X|^2$, which
+is at most $h_0^2/(1-s)$.
+
+For the second assertion let $\mathcal K$ be the part of the cone
+$\{\sum_ka_kp_k:a_k\ge0\}$ inside the Euclidean unit ball, and let $X'$
+be uniform on this convex body. Then $X'=\varrho X$, where $\varrho$ is
+independent of $X$ with density $5\varrho^4$ on $(0,1)$. The
+coefficient of $p_i$ in $X'$ is $\varrho\,a_i$, with mean
+$5\bar\ell_i/6$. Let $S(\varepsilon)$ be the probability that this
+coefficient is at least $\varepsilon\ge0$. The points of $\mathcal K$
+with coefficient at least $\varepsilon$ form a convex set
+$\mathcal K_\varepsilon$, and
+$(1-\lambda)\mathcal K_{\varepsilon}+\lambda\mathcal K_{\varepsilon'}
+\subset\mathcal K_{(1-\lambda)\varepsilon+\lambda\varepsilon'}$. By
+the Brunn--Minkowski inequality $S$ is log-concave. Translation by
+$-\varepsilon p_i$ maps $\mathcal K_\varepsilon$ onto the points $y$ of
+the cone with $|y+\varepsilon p_i|\le1$. For $0\le\varepsilon<1$, on the ray
+through $x\in T$ these are the points $\varrho x$ with
+\[
+ 0\le\varrho\le-\varepsilon\,x\cdot p_i
+        +\sqrt{1-\varepsilon^2+\varepsilon^2(x\cdot p_i)^2} .
+\]
+For these $\varepsilon$ the probability $S(\varepsilon)$ is the mean
+of the fifth power of the right side at $x=X$. So $S(0)=1$ and $S$ has
+right derivative $-5\,\EE[X\cdot p_i]=-5\bar h_i$ at zero. By
+log-concavity $S(\varepsilon)\le\exp(-5\bar h_i\varepsilon)$. Here
+$\bar h_i>0$ since $h$ is positive, and integration gives
+$5\bar\ell_i/6\le1/(5\bar h_i)$.
+\end{proof}
+
+Both inequalities are modelled on Ivanov's proof of
+\cite[Theorem~3.1]{ivanov}. The first completes a square for the
+centroid $\bar X$, as in \cite[(3.13)]{ivanov}. The second is the
+spherical form of \cite[Lemma~3.7]{ivanov}. Our proof is the one given
+there, with the Brunn--Minkowski inequality in place of Pr\'ekopa's
+theorem. It also follows from that lemma, with $9\pi/128$ in place of
+$6/25$, because the direction of a standard Gaussian vector in the cone
+is uniform on $T$ and independent of its length, whose mean is
+$8\sqrt2/(3\sqrt\pi)$.
+
+Now fix a reference value $c_0\in(-1,1)$. A subscript zero denotes
+evaluation at $c_0$. Since $h$ increases strictly with $c$, functions
+of $c$ may be regarded as functions of $h$, and \emph{primes denote
+derivatives with respect to $h$}. For a function $f$ put
+\[
+                 \cB_f=f-f_0-f_0'\,(h-h_0),
+\]
+the difference between $f$ and its tangent at the reference. Define
+\begin{equation}\label{e:CP}
+ C=\frac{\psi_0'}{\ell_0-h_0\ell_0'},\qquad
+ P=\cB_\psi+C\,h_0\,\cB_\ell
+  =\psi-\psi_0+C\big(h_0(\ell-\ell_0)-\ell_0(h-h_0)\big).
+\end{equation}
+The two expressions for $P$ agree because
+$\psi_0'+Ch_0\ell_0'=C\ell_0$. A direct computation gives
+\begin{equation}\label{e:psider}
+ \psi'=\frac{16}{(1-c)^3(c+3)},\qquad
+ \psi''=\frac{256\,(c+2)^3}{3(1-c)^4(1+c)(c+3)^3}.
+\end{equation}
+
+\begin{lemma}[Concentration]\label{l:conc}
+Let $\mathcal I\subset(-1,1)$ be an interval which contains $c_0$ and
+$[1-2s,1)$. Suppose that
+\[
+ \psi''\ge6\ \text{ and }\ \cB_\ell\ge0\ \text{ on }\mathcal I,\qquad
+ \ell_0'<0,\qquad \psi_0'+6h_0>\frac{3C}{25h_0}.
+\]
+Let $\Lambda\ge\Psi_G$ and put
+\[
+ \Delta=\Lambda-5\psi_0+C\left(\frac{h_0^2}{1-s}-5h_0\ell_0\right),
+ \qquad
+ \eta=\frac1{h_0}\sqrt{\frac{\max\{\Delta,0\}}{3-C\ell_0'}}.
+\]
+If $\eta<1$, then $\Delta\ge0$ and
+\[
+             \sum_{i=1}^5\EE\,P(c_i)\le\frac{\Delta}{1-\eta}.
+\]
+\end{lemma}
+\begin{proof}
+We have $\psi_0'>0$ by \eqref{e:psider}, and $\ell_0-h_0\ell_0'>0$
+since $\ell_0>0$, $h_0>0$ and $\ell_0'<0$. Thus $C>0$. Put
+$z_i=\bar h_i-h_0$ and
+\[
+ J_i=\bar\psi_i-\psi_0
+      +C\big((2h_0-\bar h_i)\,\bar\ell_i-h_0\ell_0\big).
+\]
+By Lemma~\ref{l:psi} and the first part of Lemma~\ref{l:square},
+$\sum_iJ_i\le\Delta$. All $c_i$ lie in $\mathcal I$ by
+\eqref{e:range}. Averaging the definition of $\cB_f$ gives
+$\bar\psi_i=\psi_0+\psi_0'z_i+\overline{\cB_\psi}_i$ and
+$\bar\ell_i=\ell_0+\ell_0'z_i+\overline{\cB_\ell}_i$. Substituting, and
+using $\psi_0'=C(\ell_0-h_0\ell_0')$, we find
+\begin{equation}\label{e:Ji}
+ J_i=\overline{\cB_\psi}_i+C\,(h_0-z_i)\,\overline{\cB_\ell}_i
+       -C\ell_0'\,z_i^2 .
+\end{equation}
+Since $\psi''\ge6$ on $\mathcal I$ we have $\cB_\psi\ge3(h-h_0)^2$
+there, and $\overline{\cB_\psi}_i\ge3z_i^2$ by Jensen's inequality.
+
+If $z_i\le h_0$, all terms of \eqref{e:Ji} are nonnegative and
+$J_i\ge(3-C\ell_0')z_i^2$. If $z_i>h_0$, we use
+$\bar\psi_i-\psi_0\ge\psi_0'z_i+3z_i^2$ and the second part of
+Lemma~\ref{l:square}. Since $2h_0-\bar h_i=h_0-z_i<0$ and
+$\bar h_i=h_0+z_i$, this gives $J_i\ge g(z_i)$ with
+\[
+ g(z)=\psi_0'z+3z^2-Ch_0\ell_0-\frac{6C}{25}\cdot\frac{z-h_0}{z+h_0}.
+\]
+Here $g(h_0)=(3-C\ell_0')h_0^2$, and for $z\ge h_0$
+\[
+ g'(z)=\psi_0'+6z-\frac{12\,C\,h_0}{25\,(z+h_0)^2}
+       \ge\psi_0'+6h_0-\frac{3C}{25h_0}>0 .
+\]
+In both cases $J_i\ge(3-C\ell_0')\min\{z_i^2,h_0^2\}\ge0$. Hence
+$\Delta\ge0$ and $J_i\le\Delta$ for each $i$, and $\eta<1$ forces
+$|z_i|\le\eta h_0$. Then $h_0-z_i\ge(1-\eta)h_0$, and \eqref{e:Ji}
+gives $J_i\ge(1-\eta)\bar P_i$. Summation proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{c:errors}
+In the situation of Lemma~\ref{l:conc}, with $\eta<1$, put
+$\Delta_\eta=\Delta/(1-\eta)$. Here $P\ge0$ on $\mathcal I$, because
+$\cB_\psi\ge0$, $\cB_\ell\ge0$ and $C>0$. Let $f$ be a measurable
+function with $|f-f_0|\le b_f\sqrt P$ on $\mathcal I$. Then
+\[
+ \sum_{i=1}^5\EE\big(f(c_i)-f_0\big)^2\le b_f^2\Delta_\eta,\qquad
+ \text{and in particular}\qquad \sum_{i=1}^5(\bar f_i-f_0)^2\le b_f^2\Delta_\eta .
+\]
+\end{corollary}
+The five exit cosines $c_1,\ldots,c_5$ are functions of the same random
+point $X$. The first bound controls them jointly.
+
+\section{Concentration of the edges}\label{s:edges}
+\subsection{Edge variables}
+For $i<j$ put $x_{ij}=1-p_i\cdot p_j$. We regard $x$ as a vector of
+$\RR^{10}$ with coordinates indexed by the ten pairs. Let $\mu$ be the
+mean of its coordinates,
+\[
+ y=x-\mu\one,\qquad \epsilon=|y|,
+\]
+and let $Y$ be the symmetric $5\times5$ matrix with zero diagonal and
+entries $y_{ij}$. Then $\epsilon$ is the number of
+Section~\ref{s:intro}, it vanishes exactly when all inner products
+$p_i\cdot p_j$ agree, and
+\begin{equation}\label{e:GY}
+           G=\mu\,\mathrm{Id}+(1-\mu)\one\one^\top-Y .
+\end{equation}
+In $\RR^{10}$ consider the subspaces
+\[
+ \cL=\Big\{(z_i+z_j)_{i<j}:z\in\RR^5,\ \sum_iz_i=0\Big\},\qquad
+ \cE=\Big\{w:\sum_{j\ne i}w_{ij}=0\text{ for each }i\Big\},
+\]
+with $w_{ji}=w_{ij}$. They have dimensions $4$ and $5$, and
+$\RR^{10}=\RR\one\oplus\cL\oplus\cE$ is an orthogonal decomposition.
+Indeed $\cE$ is the kernel of the map to the five sums, which is onto,
+and for $w\in\cE$ the inner product with $(z_i+z_j)$ is
+$\sum_iz_i\sum_{j\ne i}w_{ij}=0$. Both spaces are orthogonal to
+$\one$. Write $P_\cL$ and $P_\cE$ for the
+orthogonal projections. Since $y\perp\one$ we have
+$y=P_\cE y+P_\cL y$. For $\epsilon>0$ put
+\[
+               \chi=\frac{|P_\cL y|}{\epsilon}\in[0,1],
+\]
+and put $\chi=0$ if $\epsilon=0$.
+
+\begin{lemma}\label{l:norms}
+Let $\Pi=\mathrm{Id}-\one\one^\top/5$ and $N=\Pi Y$. Then
+\[
+ \one^\top N=0,\qquad N\one=Y\one,\qquad |Y\one|=\sqrt3\,\chi\,\epsilon,
+ \qquad \tr N=0,
+\]
+\[
+ \|N\|_F^2=\Big(2-\frac35\chi^2\Big)\epsilon^2,\qquad
+ \sum_iN_{ii}^2=\frac3{25}\chi^2\epsilon^2,\qquad
+ \|N\|\le\|Y\|\le\sqrt2\,\epsilon,
+\]
+where $\|\cdot\|_F$ is the Frobenius norm and $\|\cdot\|$ the operator
+norm. If the $p_i$ lie in a cap with $\sin^2r=s$, then $0<\mu\le5s/4$.
+\end{lemma}
+\begin{proof}
+If $P_\cL y=(z_i+z_j)$ with $\sum_iz_i=0$, the $i$th row sum of $Y$ is
+$4z_i-z_i=3z_i$, because $P_\cE y$ has zero sums. Also
+$|P_\cL y|^2=3|z|^2$ by expanding the squares. Hence $Y\one=3z$ is
+orthogonal to $\one$ and has length $\sqrt3\chi\epsilon$. The other
+identities follow from $N=Y-\one(Y\one)^\top/5$ and
+$\|Y\|_F^2=2\epsilon^2$. For the last assertion, $\mu>0$ because distinct unit
+vectors have $x_{ij}>0$. The centroid of the vertices has squared
+length $\one^\top G\one/25=1-4\mu/5$ by \eqref{e:GY}, and at least
+$1-s$ by projection onto the axis of the cap.
+\end{proof}
+
+\subsection{The edge norm}
+\begin{proposition}\label{p:edges}
+Let $1/2\le s\le871/1000$, and let $p_1,\ldots,p_5$ be linearly
+independent unit vectors in a cap with $\sin^2r=s$. If
+$\Psi_G\le\Psi_*(s)$, then $\epsilon<23/100$.
+\end{proposition}
+
+The proof uses Lemma~\ref{l:conc} with $\Lambda=\Psi_*(s)$ and the
+following scalar inequalities. Section~\ref{s:checks} explains how
+they are verified.
+
+\begin{lemma}[First finite check]\label{l:checkA}
+Let $1/2\le s\le871/1000$. There are a reference $c_0$ with
+$-17/100\le c_0\le12/25$, an interval $\mathcal I$ containing $c_0$ and
+$[1-2s,1)$, and positive numbers $b_\ell$, $b_L$, $b_\kappa$, $b_T$,
+$b_D$ with the following properties.
+\begin{enumerate}
+\item The conditions on $\mathcal I$ and $c_0$ in the first display of
+Lemma~\ref{l:conc} hold, and the number $\eta$ formed with
+$\Lambda=\Psi_*(s)$ is less than $1$. In particular $\Delta\ge0$, by
+that lemma applied to the regular simplex $T_*$.
+\item On $\mathcal I$, and for every $0\le\nu\le5s/4$,
+\[
+ |\ell-\ell_0|\le b_\ell\sqrt P,\qquad |L-L_0|\le b_L\sqrt P,\qquad
+ |\kappa_1-\kappa_{1,0}|\le b_\kappa\sqrt P,
+\]
+\[
+ |T_\nu-T_{\nu,0}|\le b_T\sqrt P,\qquad
+ |D_\nu-D_{\nu,0}|\le b_D\sqrt P .
+\]
+\item Put $\Delta_\eta=\Delta/(1-\eta)$ and $e_f=b_f\sqrt{\Delta_\eta}$ for the five
+indices $f$. Then $\kappa_{1,0}>e_\kappa$, and for every
+$0\le\chi\le1$ the numbers
+\[
+ \beta=(\kappa_{1,0}-e_\kappa)\Big(2-\frac35\chi^2\Big)
+       +3L_0\ell_0\chi^2-\sqrt6\,\chi\,L_0\,e_\ell,
+ \qquad
+ \sigma=\sqrt{\beta+\frac{e_L^2}2}-\frac{e_L}{\sqrt2}
+\]
+satisfy
+\begin{equation}\label{e:cutoff}
+ \beta>0,\qquad
+ \frac{e_T}{\sigma}+\frac{\sqrt3\,\chi\,e_D}{5\,\sigma^2}<\frac{23}{100}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of Proposition~\ref{p:edges}]
+Suppose $\epsilon>0$. Take $c_0$, $\mathcal I$ and the numbers $b_f$
+from Lemma~\ref{l:checkA}, and apply Lemma~\ref{l:conc} and
+Corollary~\ref{c:errors} with $\Lambda=\Psi_*(s)$, which is allowed
+because $\Psi_G\le\Psi_*(s)$. By
+Lemma~\ref{l:norms} we may take $\nu=\mu$ in the bounds for $T_\nu$ and
+$D_\nu$. Write $\mathbf L$, $\mathbf T$ for the random vectors with
+entries $L(c_i)$, $T_\mu(c_i)$, and $\boldsymbol\ell=\EE a$ for the
+vector with entries $\bar\ell_i$. Corollary~\ref{c:errors} gives
+\begin{equation}\label{e:errs}
+ |\boldsymbol\ell-\ell_0\one|\le e_\ell,\qquad
+ \EE|\mathbf L-L_0\one|^2\le e_L^2,\qquad
+ \EE|\mathbf T-T_{\mu,0}\one|^2\le e_T^2,
+\end{equation}
+and $|\overline{\kappa_1}_i-\kappa_{1,0}|\le e_\kappa$ for each $i$,
+$\sum_i(\overline{D_\mu}_i-D_{\mu,0})^2\le e_D^2$. With $N$ as in
+Lemma~\ref{l:norms} put
+\[
+                  \Theta=\big(\EE|Na|^2\big)^{1/2}.
+\]
+
+\emph{A lower bound.} Multiply the first identity of
+Lemma~\ref{l:identities} by $(N^\top N)_{ij}$ and sum over $i,j$. This
+gives
+\[
+ \Theta^2=\sum_i(N^\top N)_{ii}\,\overline{\kappa_1}_i
+            +\EE\big[(N\mathbf L)\cdot(Na)\big].
+\]
+The numbers $(N^\top N)_{ii}$ are nonnegative with sum $\|N\|_F^2$, so
+the first sum is at least $(\kappa_{1,0}-e_\kappa)\|N\|_F^2$. In the
+second term write $\mathbf L=L_0\one+(\mathbf L-L_0\one)$. The constant
+part contributes
+\[
+ L_0\,(N\one)\cdot N\boldsymbol\ell
+ =L_0\ell_0|N\one|^2+L_0\,(N\one)\cdot N(\boldsymbol\ell-\ell_0\one)
+ \ge L_0\ell_0|N\one|^2-L_0\,|N\one|\,\|N\|\,e_\ell ,
+\]
+and the rest is at least $-\|N\|\,e_L\,\Theta$ by Cauchy's inequality
+and \eqref{e:errs}. With the values of Lemma~\ref{l:norms},
+\[
+ \Theta^2\ge\beta\,\epsilon^2-\sqrt2\,\epsilon\,e_L\,\Theta,
+ \qquad\text{hence}\qquad \Theta\ge\sigma\,\epsilon,
+\]
+since $\beta>0$.
+
+\emph{An upper bound.} Multiply \eqref{e:shifted} for $\nu=\mu$ by
+$N_{ij}$ and sum. By \eqref{e:GY},
+$Ga-\mu a=(1-\mu)(\one\cdot a)\one-Ya$. Since $\one^\top N=0$ and $\Pi$
+is an orthogonal projection,
+\[
+ (Ga-\mu a)\cdot Na=-(Ya)\cdot\Pi Ya=-|Na|^2 .
+\]
+Therefore
+\[
+ -\Theta^2-\EE\big[\mathbf T\cdot Na\big]=\sum_iN_{ii}\,\overline{D_\mu}_i .
+\]
+The constants $T_{\mu,0}$ and $D_{\mu,0}$ may be subtracted from
+$\mathbf T$ and from the $\overline{D_\mu}_i$, because $\one^\top N=0$
+and $\tr N=0$. By Cauchy's inequality,
+\eqref{e:errs} and Lemma~\ref{l:norms},
+\[
+ \Theta^2\le e_T\,\Theta+\frac{\sqrt3}5\,\chi\,\epsilon\,e_D .
+\]
+Divide by $\Theta\ge\sigma\epsilon$ to get
+$\sigma\epsilon\le\Theta\le e_T+\sqrt3\chi e_D/(5\sigma)$. Then
+\eqref{e:cutoff} gives $\epsilon<23/100$.
+\end{proof}
+
+The argument uses the same errors in all entries of a row of the
+identities, and the contractions with $N^\top N$ and $N$ remove the
+unknown constants. No estimate of the individual entries of $G$ is
+needed.
+
+\section{Simplices close to regular}\label{s:gauss}
+\subsection{The smallest cap}
+Let $\Sigma$ be the set of vectors $b\in\RR^5$ with nonnegative entries
+of sum one, and write $p(b)=\sum_ib_ip_i$, so that
+$|p(b)|^2=b^\top Gb$. For linearly independent unit vectors
+$p_1,\ldots,p_5$ let $b^*$ minimise $|p(b)|^2$ over $\Sigma$, and put
+\[
+ s_T=1-|p(b^*)|^2,\qquad r_T=\arcsin\sqrt{s_T},\qquad
+ q_T=\frac{p(b^*)}{|p(b^*)|}.
+\]
+\begin{lemma}[Smallest cap]\label{l:cap}
+One has $0<s_T<1$, and the vertices lie in $C(q_T,r_T)$. If a cap
+$C(q,r)$ with $r<\pi/2$ contains the vertices, then $\sin^2r\ge s_T$,
+with equality only for $q=q_T$. Moreover
+\begin{equation}\label{e:sT}
+            s_T=\max_{b\in\Sigma}\,2\sum_{i<j}b_ib_jx_{ij}.
+\end{equation}
+If $\epsilon=0$, then $s_T=4\mu/5$ and $T$ is the regular simplex
+inscribed in $C(q_T,r_T)$.
+\end{lemma}
+\begin{proof}
+For $b\in\Sigma$ the function $|p((1-t)b^*+tb)|^2$ of $t\in[0,1]$ is
+least at $t=0$, hence $p(b)\cdot p(b^*)\ge|p(b^*)|^2$. For the unit
+coordinate vectors this says $p_i\cdot q_T\ge|p(b^*)|=\cos r_T$. If the
+vertices lie in $C(q,r)$, then
+$\cos r\le q\cdot p(b^*)\le|p(b^*)|$, with equality in the second place
+only for $q=q_T$. The formula \eqref{e:sT} holds because
+$b^\top Gb=1-2\sum_{i<j}b_ib_jx_{ij}$ on $\Sigma$. Here $s_T<1$ by
+linear independence and $s_T>0$ since all $x_{ij}$ are positive. If
+$\epsilon=0$, the function maximised in \eqref{e:sT} is
+$\mu(1-|b|^2)$, which is largest exactly at $b^*=\one/5$. Then $s_T=4\mu/5$, the Gram matrix is
+$G_*$ for $s=s_T$, and $p_i\cdot q_T=(Gb^*)_i/|p(b^*)|$ does not depend
+on $i$. So all vertices lie on the boundary of $C(q_T,r_T)$.
+\end{proof}
+
+\begin{proposition}\label{p:gauss}
+Let $p_1,\ldots,p_5$ be linearly independent unit vectors whose
+smallest cap has $1/2\le s_T\le871/1000$. If $0<\epsilon\le6/25$,
+then $\Psi_G>\Psi_*(s_T)$.
+\end{proposition}
+
+The proof occupies the rest of this section. Throughout we write
+\[
+ s=s_T,\qquad \mu_0=\frac{5s}4,\qquad R=\frac6{25},\qquad
+ \gamma=\mu_0-\mu,
+\]
+and assume $1/2\le s\le871/1000$ and $0<\epsilon\le R$. We use $y$,
+$Y$, $\chi$ and the subspaces $\cE$, $\cL$ of Section~\ref{s:edges}.
+
+\subsection{The displacement of the mean}
+\begin{lemma}\label{l:gamma}
+One has $\mu_0-\frac45R-\sqrt2R>0$ and
+\[
+ \frac{3\chi^2\epsilon^2}{20\,(\mu_0+\sqrt2R)}\le\gamma\le
+ \frac{3\chi^2\epsilon^2}{20\,(\mu_0-\frac45R-\sqrt2R)}
+ \le\gamma_{\max},\qquad
+ \gamma_{\max}=\frac{3R^2}{20\,(\mu_0-\frac45R-\sqrt2R)} .
+\]
+\end{lemma}
+\begin{proof}
+The first assertion holds since $\mu_0\ge5/8$ and
+$(4/5+\sqrt2)R<0.532$. Let $b=\one/5+v\in\Sigma$, so that
+$\sum_iv_i=0$. Since $\one^\top Y\one=0$,
+\[
+ 2\sum_{i<j}b_ib_jx_{ij}=\mu(1-|b|^2)+b^\top Yb
+ =\frac45\mu-\mu|v|^2+\frac25\,v\cdot Y\one+v^\top Yv .
+\]
+By \eqref{e:sT} and $s=4\mu_0/5$,
+\begin{equation}\label{e:gammamax}
+ \frac45\gamma=\max_{\one/5+v\in\Sigma}
+      \Big(\frac25\,v\cdot Y\one-\mu|v|^2+v^\top Yv\Big).
+\end{equation}
+The choice $v=0$ shows $\gamma\ge0$. The right side is at most the
+maximum of $b^\top Yb$, and
+\[
+ b^\top Yb=2\sum_{i<j}b_ib_jy_{ij}
+ \le2\epsilon\Big(\sum_{i<j}b_i^2b_j^2\Big)^{1/2}
+ \le\frac{2\epsilon}{\sqrt{10}},
+\]
+because $b_ib_j\le1/4$ and $\sum_{i<j}b_ib_j\le2/5$. Hence
+$\gamma\le4\epsilon/5$ and $\mu\ge\mu_0-4R/5$. Next, by
+Lemma~\ref{l:norms} the right side of \eqref{e:gammamax} is at most
+\[
+ \max_{t\ge0}\Big(\frac{2\sqrt3}5\,\chi\,\epsilon\,t
+       -(\mu-\sqrt2\epsilon)\,t^2\Big)
+ =\frac{3\chi^2\epsilon^2}{25\,(\mu-\sqrt2\epsilon)},
+\]
+which gives the upper bound. For the lower bound take
+$v=Y\one/(5(\mu_0+\sqrt2\epsilon))$. Its entries have absolute value at
+most $|v|<1/5$, since $|Y\one|\le\sqrt3\epsilon<\mu_0$. So
+$\one/5+v\in\Sigma$, and since $\mu\le\mu_0$ the bracket in
+\eqref{e:gammamax} is at least
+\[
+ \frac{2|Y\one|^2}{25\,(\mu_0+\sqrt2\epsilon)}
+ -\frac{(\mu+\sqrt2\epsilon)\,|Y\one|^2}{25\,(\mu_0+\sqrt2\epsilon)^2}
+ \ge\frac{|Y\one|^2}{25\,(\mu_0+\sqrt2\epsilon)}
+ =\frac{3\chi^2\epsilon^2}{25\,(\mu_0+\sqrt2\epsilon)} .
+\]
+Both bounds for $4\gamma/5$ give the assertion, since $\epsilon\le R$
+and $\mu-\sqrt2\epsilon\ge\mu_0-\frac45R-\sqrt2R$.
+\end{proof}
+
+\subsection{Two Gaussian measures}
+Let $\mathcal S_0\subset\RR^5$ be the open positive orthant and
+$\mathcal S_1$ the union of the five open orthants with exactly one
+negative coordinate. For $j=0,1$ let $\EE_j$ denote expectation with
+respect to the probability measure on $\mathcal S_j$ with density
+proportional to $\exp(-\xi^\top G_*\xi/2)$, and put
+\[
+                     \cD=\EE_1-\EE_0 .
+\]
+For $\xi\in\RR^5$ let $B\in\RR^{10}$ be the vector with entries
+$B_{ik}=\xi_i\xi_k$, $i<k$, and
+\[
+ O=\langle\one,B\rangle,\qquad W=\langle y,B\rangle,\qquad Z=W-\gamma O .
+\]
+By \eqref{e:GY}, $G_*-G=\gamma(\mathrm{Id}-\one\one^\top)+Y$, and
+therefore
+\begin{equation}\label{e:Z}
+                -\tfrac12\,\xi^\top(G-G_*)\,\xi=Z .
+\end{equation}
+
+\begin{lemma}\label{l:ratio}
+\[
+ \frac{\Psi_G-5}{\Psi_*(s)-5}=\frac{\EE_1e^Z}{\EE_0e^Z}.
+\]
+In particular $\Psi_G>\Psi_*(s)$ if and only if $\cD e^Z>0$.
+\end{lemma}
+\begin{proof}
+The coefficient vector of a standard Gaussian vector in the basis
+$p_1,\ldots,p_5$ has density
+$(2\pi)^{-5/2}\sqrt{\det G}\,\exp(-\xi^\top G\xi/2)$. By \eqref{e:Z}
+the probability $Q_j$ of \eqref{e:signs} is $\sqrt{\det G}$ times the
+integral of $\exp(-\xi^\top G_*\xi/2)\,e^Z$ over $\mathcal S_j$, up to
+the same constant. In $Q_1/Q_0$ the determinant cancels. The same
+holds for $G_*$ with $Z=0$. Divide the two ratios and use
+\eqref{e:signs}. Both sides of the identity are positive.
+\end{proof}
+
+\subsection{Expansion to third order}
+Put $\cR(x)=e^x-1-x-x^2/2-x^3/6$. By Taylor's formula
+$\cR(x)=e^{x'}x^4/24\ge0$ for some $x'$ between $0$ and $x$. Since $\cD$ annihilates constants,
+\begin{equation}\label{e:expand}
+ \cD e^Z=\cD\Big(Z+\frac{Z^2}2+\frac{Z^3}6\Big)+\EE_1\cR(Z)-\EE_0\cR(Z)
+ \ge\cD\Big(Z+\frac{Z^2}2+\frac{Z^3}6\Big)-\EE_0\cR(Z).
+\end{equation}
+
+\begin{lemma}[Remainder]\label{l:remainder}
+Put
+\[
+ p=\frac{\sqrt{3/2}}{2\mu_0},\qquad
+ \zeta_0=R\left(p+\sqrt{p^2+\frac3{25\,\mu_0\,(1-s)}}\right).
+\]
+If $13\zeta_0<10$, then
+\[
+ \EE_0\cR(Z)\le\frac1{24}\,\EE_0\big(|W|+\gamma O\big)^4
+      +\frac{13\,\zeta_0}{10-13\,\zeta_0}\cdot\frac1{24}\,\EE_0W^4 .
+\]
+\end{lemma}
+\begin{proof}
+On $\mathcal S_0$ we have $O\ge0$. If $Z\le0$, then
+$\cR(Z)\le Z^4/24\le(|W|+\gamma O)^4/24$. If $Z>0$, then $W\ge Z>0$
+and $\cR(Z)\le\cR(W)=\sum_{k\ge4}W^k/k!$. In both cases
+\begin{equation}\label{e:rem1}
+ \cR(Z)\le\frac{(|W|+\gamma O)^4}{24}
+            +\mathbf1_{W>0}\sum_{k\ge5}\frac{W^k}{k!}.
+\end{equation}
+For $\xi\in\mathcal S_0$ write $\lambda=\xi/\sum_i\xi_i=\one/5+v$ and
+$\varrho^2=\xi^\top G_*\xi$. Under $\EE_0$ the variable $\varrho^2$ has
+the chi-square law with five degrees of freedom and is independent of
+$\lambda$, as one sees by a linear change of variables which makes the
+density standard Gaussian on a cone. Since
+$\lambda^\top G_*\lambda=1-s+\mu_0|v|^2$,
+\[
+ W=\frac{\varrho^2}2\,\zeta,\qquad
+ \zeta=\frac{\lambda^\top Y\lambda}{1-s+\mu_0|v|^2}
+      =\frac{\frac25\,v\cdot Y\one+v^\top Yv}{1-s+\mu_0|v|^2}.
+\]
+The restriction of the quadratic form of $Y$ to the hyperplane
+$\sum_iv_i=0$ has trace zero and Frobenius norm at most
+$\sqrt2\epsilon$. A symmetric $4\times4$ matrix of trace zero has
+operator norm at most $\sqrt{3/4}$ times its Frobenius norm, so
+$|v^\top Yv|\le\sqrt{3/2}\,\epsilon|v|^2$. With
+$|v\cdot Y\one|\le\sqrt3\epsilon|v|$ and the coordinates
+$(\sqrt{1-s},\sqrt{\mu_0}|v|)$, the absolute value of $\zeta/\epsilon$
+is at most the largest eigenvalue of the matrix with rows $(0,\iota)$
+and $(\iota,2p)$, where $\iota^2=3/(25\mu_0(1-s))$. Hence
+$|\zeta|\le\zeta_0$.
+
+Conditionally on $\lambda$, the mean of $W^k/k!$ is
+$\zeta^k\,\Gamma(k+5/2)/(\Gamma(5/2)\,k!)$. For $\zeta>0$ and $k\ge4$
+the ratio of consecutive terms is
+$\zeta(k+5/2)/(k+1)\le13\zeta_0/10$. Summing the geometric series, the
+conditional mean of the last term of \eqref{e:rem1} is at most
+$13\zeta_0/(10-13\zeta_0)$ times that of $W^4/24$. Integrate over
+$\lambda$.
+\end{proof}
+
+\subsection{Moments on the edge subspaces}
+The symmetric group $S_5$ permutes the coordinates of $\RR^5$ and the
+pairs indexing $\RR^{10}$. The measures defining $\EE_0$ and $\EE_1$
+are invariant, the map $\xi\mapsto B$ commutes with the two actions,
+and $O$ is invariant.
+
+\begin{lemma}\label{l:invariant}
+A symmetric $10\times10$ matrix which commutes with the action of $S_5$
+on pairs acts as a scalar on each of\/ $\RR\one$, $\cL$ and $\cE$. For
+two pairs which coincide, share one index, or are disjoint, the
+entries of $30P_\cE$ are $15,-5,5$ and those of $30P_\cL$ are
+$12,2,-8$.
+\end{lemma}
+\begin{proof}
+The entry of such a matrix at two pairs depends only on the size of
+their intersection. So the matrix is a combination of the identity,
+$\one\one^\top$ and $F^\top F$, where $F$ is the $5\times10$ incidence
+matrix of indices and pairs. The map $F$ sends $w$ to its five sums. It
+vanishes on $\cE$, and $F^\top F$ equals $3$ on $\cL$ and $8$ on
+$\RR\one$. Hence all three matrices are scalar on the three subspaces,
+$P_\cL=F^\top F/3-4\,\one\one^\top/15$ and
+$P_\cE=\mathrm{Id}-\one\one^\top/10-P_\cL$.
+\end{proof}
+
+All moments below are functions of $s$ alone. Put $d_\cE=5$ and
+$d_\cL=4$, and for $A\in\{\cE,\cL\}$
+\[
+ w_k=\frac{\cD O^k}{k!}\quad(k=1,2,3),\qquad w_4=\frac{\EE_0O^4}{24},
+\]
+\[
+ \alpha_A=\frac{\cD|P_AB|^2}{2d_A},\qquad
+ \alpha_A'=\frac{\cD\big[O\,|P_AB|^2\big]}{2d_A},\qquad
+ \phi_A=\frac{\EE_0|P_AB|^4}{24\,d_A}.
+\]
+Let $\mathcal T=\cD[B\otimes B\otimes B]/6$, a symmetric tensor on
+$\RR^{10}$. For $0\le k\le3$ let $\mathcal T_k$ be its image under
+$P_\cE$ in the first $3-k$ slots and $P_\cL$ in the last $k$ slots, and
+\[
+ \vartheta_k=\frac{\|\mathcal T_k\|}{\sqrt5}\quad(k=0,1,2),\qquad
+ \vartheta_3=\frac{\|\mathcal T_3\|}{\sqrt4},
+\]
+where $\|\cdot\|$ is the Euclidean norm of the thousand entries.
+
+\begin{lemma}\label{l:moments2}
+Write $y_\cE=P_\cE y$ and $y_\cL=P_\cL y$. Then
+\begin{align}
+ \cD\Big(Z+\frac{Z^2}2+\frac{Z^3}6\Big)
+ ={}&-w_1\gamma+w_2\gamma^2-w_3\gamma^3
+    +(\alpha_\cE-\gamma\alpha_\cE')\,|y_\cE|^2 \notag\\
+    &+(\alpha_\cL-\gamma\alpha_\cL')\,|y_\cL|^2
+     +\frac{\cD W^3}6, \label{e:third}
+\end{align}
+\begin{equation}\label{e:cubic}
+ \Big|\frac{\cD W^3}6\Big|\le\sum_{k=0}^3\binom3k\,\vartheta_k\,
+            |y_\cE|^{3-k}\,|y_\cL|^k,
+\end{equation}
+\begin{equation}\label{e:quartic}
+ \frac{\EE_0\langle y_\cE,B\rangle^4}{24}\le\phi_\cE\,|y_\cE|^4,\qquad
+ \frac{\EE_0\langle y_\cL,B\rangle^4}{24}\le\phi_\cL\,|y_\cL|^4 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By invariance $\cD[B\,O^k]$ is a multiple of $\one$ for each $k$, so
+all terms which are linear in $W$ vanish, because $y\perp\one$. The
+terms without $W$ give the three powers of $\gamma$. The matrices
+$\cD[BB^\top]$ and $\cD[O\,BB^\top]$ commute with $S_5$. By
+Lemma~\ref{l:invariant} they are scalar on $\cE$ and on $\cL$, with
+scalars the trace on the subspace divided by its dimension. This gives
+\eqref{e:third}.
+
+For \eqref{e:cubic} expand $\cD W^3/6=\mathcal T(y,y,y)$ with
+$y=y_\cE+y_\cL$ and use the symmetry of $\mathcal T$. It remains to
+show $|\mathcal T_k(a,b,c)|\le\vartheta_k|a||b||c|$ for $a$ in the space of
+the first slot. Contraction of $\mathcal T_k$ with $a$ in the first
+slot is a linear map $\mathcal C_k$ into matrices with the Frobenius
+norm. The form $a\mapsto\|\mathcal C_k(a)\|_F^2$ is invariant and supported on the
+space of the first slot, hence a scalar there by
+Lemma~\ref{l:invariant}. Its trace is $\|\mathcal T_k\|^2$. Thus
+$\|\mathcal C_k(a)\|_F=\vartheta_k|a|$.
+
+For \eqref{e:quartic} note that pointwise
+$\langle y_\cE,B\rangle^4\le|y_\cE|^2\,|P_\cE B|^2\,
+\langle y_\cE,B\rangle^2$. The matrix $\EE_0[|P_\cE B|^2BB^\top]$
+commutes with $S_5$ and equals $\EE_0|P_\cE B|^4/5$ on $\cE$. The same
+argument applies to $\cL$.
+\end{proof}
+
+\subsection{The final inequality}
+\begin{lemma}[Second finite check]\label{l:checkB}
+Let $1/2\le s\le871/1000$ and $R=6/25$. Then
+\[
+ w_1,w_2,w_3<0,\qquad \alpha_\cE',\alpha_\cL'<0,\qquad
+ \alpha_\cE,\alpha_\cL>0,\qquad 13\,\zeta_0<10,\qquad
+ \varkappa:=-w_1+w_2\gamma_{\max}>0 .
+\]
+Put $\alpha_\cL^+=\alpha_\cL+3\varkappa/(20(\mu_0+\sqrt2R))$. For
+$0\le\chi\le1$ and $\bar\chi=\sqrt{1-\chi^2}$ define
+\[
+ C_3=\sum_{k=0}^3\binom3k\,\vartheta_k\,\bar\chi^{3-k}\chi^k,\qquad
+ \Phi=\phi_\cE^{1/4}\bar\chi+\phi_\cL^{1/4}\chi,\qquad
+ \Phi_1=\frac{3\,w_4^{1/4}\,\chi^2R}{20\,(\mu_0-\frac45R-\sqrt2R)},
+\]
+\[
+ C_4=(\Phi+\Phi_1)^4+\frac{13\,\zeta_0}{10-13\,\zeta_0}\,\Phi^4 .
+\]
+Then
+\begin{equation}\label{e:final}
+ \alpha_\cE\,\bar\chi^2+\alpha_\cL^+\,\chi^2-R\,C_3-R^2C_4>\frac1{20}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of Proposition~\ref{p:gauss}]
+We have $|y_\cE|=\bar\chi\epsilon$ and $|y_\cL|=\chi\epsilon$. By the
+signs in Lemma~\ref{l:checkB} and by Lemma~\ref{l:gamma},
+\[
+ -w_1\gamma+w_2\gamma^2-w_3\gamma^3\ge\varkappa\,\gamma
+ \ge\frac{3\,\varkappa\,\chi^2\epsilon^2}{20\,(\mu_0+\sqrt2R)},
+ \qquad -\gamma\alpha_\cE'\ge0,\quad -\gamma\alpha_\cL'\ge0 .
+\]
+Hence \eqref{e:third} and \eqref{e:cubic} give
+\[
+ \cD\Big(Z+\frac{Z^2}2+\frac{Z^3}6\Big)\ge
+ \epsilon^2\big(\alpha_\cE\bar\chi^2+\alpha_\cL^+\chi^2\big)
+ -\epsilon^3C_3 .
+\]
+On $\mathcal S_0$ we have $|W|\le|\langle y_\cE,B\rangle|
++|\langle y_\cL,B\rangle|$ and $O\ge0$. By Minkowski's inequality in
+$L^4$, by \eqref{e:quartic} and by the upper bound of
+Lemma~\ref{l:gamma},
+\[
+ \Big(\frac{\EE_0(|W|+\gamma O)^4}{24}\Big)^{1/4}
+ \le\phi_\cE^{1/4}|y_\cE|+\phi_\cL^{1/4}|y_\cL|+w_4^{1/4}\gamma
+ \le\epsilon\,(\Phi+\Phi_1),
+\]
+and likewise $\EE_0W^4/24\le\epsilon^4\Phi^4$. Lemma~\ref{l:remainder}
+gives $\EE_0\cR(Z)\le\epsilon^4C_4$. By \eqref{e:expand}, by
+$\epsilon\le R$ and by \eqref{e:final},
+\[
+ \cD e^Z\ge\epsilon^2\big(\alpha_\cE\bar\chi^2+\alpha_\cL^+\chi^2
+       -\epsilon\,C_3-\epsilon^2C_4\big)\ge\frac{\epsilon^2}{20}>0 .
+\]
+Lemma~\ref{l:ratio} completes the proof.
+\end{proof}
+
+\subsection{Computing the moments}\label{s:ibp}
+For $1\le n\le5$ let $G_{*,n}=\mu_0\,\mathrm{Id}+(1-\mu_0)\one\one^\top$
+of size $n$, and let $\mathcal S^{(n)}_j\subset\RR^n$ be the set of
+points with exactly $j$ negative coordinates and no zero coordinate.
+For a vector $\mathbf k$ of $n$ nonnegative integers and $j\in\{0,1\}$
+put
+\[
+ M_{n,j}(\mathbf k)=\sqrt{\frac2\pi}\int_{\mathcal S^{(n)}_j}
+   \xi^{\mathbf k}\,\exp\big(-\tfrac12\,\xi^\top G_{*,n}\xi\big)\dd\xi ,
+ \qquad M_{n,-1}=0 .
+\]
+Thus $\EE_j\,\xi^{\mathbf k}=M_{5,j}(\mathbf k)/M_{5,j}(0)$.
+
+\begin{lemma}[Integration by parts]\label{l:ibp}
+Let $\mathbf e_l$ be the $l$th unit vector and let
+$\mathbf k_{\hat\imath}$ omit the $i$th entry of $\mathbf k$. For
+$1\le i\le n$,
+\[
+ \sum_{l=1}^n(G_{*,n})_{il}\,M_{n,j}(\mathbf k+\mathbf e_l)=
+ \begin{cases}
+ k_i\,M_{n,j}(\mathbf k-\mathbf e_i), & k_i>0,\\[2pt]
+ M_{n-1,j}(\mathbf k_{\hat\imath})-M_{n-1,j-1}(\mathbf k_{\hat\imath}),
+       & k_i=0,\ n\ge2 .
+ \end{cases}
+\]
+For $n=1$ and $k_1=0$ the left side is $(-1)^j\sqrt{2/\pi}$. This case
+is not needed below. Moreover $M_{1,0}(0)=M_{1,1}(0)=1$ and
+\[
+ M_{5,0}(0)=\frac{3V_*}{\sqrt{\det G_*}},\qquad
+ M_{5,1}(0)=\frac{2\pi E_*-9V_*}{\sqrt{\det G_*}},
+\]
+\[
+ M_{3,0}(0)=\frac{A_*}{\sqrt{\det G_{*,3}}},\qquad
+ M_{3,1}(0)=\frac{2\pi-A_*}{\sqrt{\det G_{*,3}}},
+\]
+with $\det G_*=5\mu_0^4(1-s)$ and $\det G_{*,3}=\mu_0^2(3-2\mu_0)$.
+\end{lemma}
+\begin{proof}
+The derivative of the exponential in $\xi_i$ is $-(G_{*,n}\xi)_i$
+times the exponential. Integrate by parts in $\xi_i$ on each orthant.
+For $k_i>0$ there is no boundary term. For $k_i=0$ the boundary term
+is the integral over the face $\xi_i=0$, with a positive sign for the
+orthants with $\xi_i>0$ and a negative sign for the others. On that
+face the quadratic form is that of $G_{*,n-1}$. The orthants of
+$\mathcal S^{(n)}_j$ with $\xi_i>0$ meet it in $\mathcal S^{(n-1)}_j$,
+and those with $\xi_i<0$ in $\mathcal S^{(n-1)}_{j-1}$.
+
+The integral of $\exp(-\xi^\top G_*\xi/2)$ over $\mathcal S_j$ equals
+$(2\pi)^{5/2}Q_j/\sqrt{\det G_*}$ for the regular simplex. There
+$Q_0=V_*/\omega_4$ and $Q_1=E_*/(4\pi)-3Q_0$ by \eqref{e:signs} and
+Lemma~\ref{l:excess}. In dimension three the positive orthant has
+probability $A_*/(4\pi)$, and the two classes have total probability
+$1/2$ by symmetry. The eigenvalues of $G_{*,n}$ are $\mu_0$ and
+$n-(n-1)\mu_0$.
+\end{proof}
+
+Since $G_{*,n}$ is invertible, the $n$ equations of the lemma determine
+each $M_{n,j}(\mathbf k+\mathbf e_l)$ from moments of lower degree or
+lower dimension. Starting from an even degree in dimension five, each
+step lowers the degree by two, or the degree and the dimension by one.
+So only the base values in dimensions $5$, $3$ and $1$ occur. The
+quantities $w_k$, $\alpha_A$, $\alpha_A'$, $\phi_A$ and the entries of
+$\mathcal T$ are combinations, with rational coefficients, of the
+numbers $\EE_j\,\xi^{\mathbf k}$ with $|\mathbf k|\in\{2,4,6,8\}$.
+They are therefore explicit functions of $s$, $V_*$, $E_*$ and $A_*$.
+
+\section{Proof of Theorem~\ref{th:local}}\label{s:proof}
+Let $p_1,\ldots,p_5$ be linearly independent unit vectors in $C(q,r)$
+with $s=\sin^2r\le871/1000$. By Lemma~\ref{l:cap} they lie in
+$C(q_T,r_T)$ and $s_T\le s$. We first show
+\begin{equation}\label{e:own}
+                    \Psi_G\ge\Psi_*(s_T),
+\end{equation}
+with equality only if $T$ is the regular simplex inscribed in
+$C(q_T,r_T)$. For $s_T\le1/2$ this is \cite[Theorem~4]{caps} in
+dimension four, applied to the cap $C(q_T,r_T)$. Let $s_T>1/2$ and
+suppose $\Psi_G\le\Psi_*(s_T)$. Proposition~\ref{p:edges}, applied to
+the cap $C(q_T,r_T)$, gives $\epsilon<23/100<6/25$. Then
+Proposition~\ref{p:gauss} excludes $\epsilon>0$. So $\epsilon=0$, and
+$T$ is the regular simplex inscribed in $C(q_T,r_T)$ by
+Lemma~\ref{l:cap}, with $\Psi_G=\Psi_*(s_T)$. This proves
+\eqref{e:own}.
+
+By Lemma~\ref{l:regular}, $\Psi_*(s_T)\ge\Psi_*(s)$ with equality only
+for $s_T=s$. Together with \eqref{e:own} and \eqref{e:count} this
+proves \eqref{e:local}. If equality holds, then $s_T=s$, the cap
+$C(q,r)$ equals $C(q_T,r_T)$ by Lemma~\ref{l:cap}, and $T$ is the
+regular simplex inscribed in it. \qed
+
+The two propositions overlap in the range $23/100\le\epsilon\le6/25$
+only. Section~\ref{s:remarks} gives the actual margins.
+
+\section{The computations}\label{s:checks}
+The file \texttt{anc/replay.py} verifies Lemma~\ref{l:checkA},
+Lemma~\ref{l:checkB} and the numerical part of Lemma~\ref{l:regular}.
+It uses real and complex balls from Arb
+\cite{arb} through python-flint, with a working precision of $100$
+bits. An inequality between balls is accepted only if it holds for all
+points of the balls. Floating point numbers are used only to choose a
+reference among finitely many candidates, to print diagnostics, and to
+compare the printed diagnostics with the numbers quoted in this paper. This
+section states what is computed and proves the facts which the program
+takes as input.
+
+\subsection{Derivatives}
+From \eqref{e:functions},
+\[
+ \frac{\dd h}{\dd c}=\frac{3(c+1)(c+3)}{4(c+2)^2},\qquad
+ \frac{\dd H}{\dd c}=\frac{5H(H-c)}{1-c^2},\qquad
+ \frac{\dd\ell_2}{\dd c}=-\ell_2\left(\frac1{c+1}+\frac1{c+2}\right).
+\]
+For the second formula note that the bracket in the denominator of
+$H$ is eight times the integral of $\sin^4$ up to $\arccos c$. Its
+derivative in $c$ is therefore $-8b^3$, while that of $b^5$ is
+$-5cb^3$. The derivatives of $\ell$, $L$, $\kappa_1$,
+$\kappa_2$, $T_\nu$ and $D_\nu$ follow by the product rule, and division
+by $\dd h/\dd c$ gives the derivatives with respect to $h$. The second
+derivative of $\psi$ is in \eqref{e:psider}, and
+\begin{equation}\label{e:ellsecond}
+ \ell''=\frac{16\,(c+2)^3\big(H\,(15c^3+45c^2+50c+30)
+          -(12c^4+36c^3+45c^2+39c+8)\big)}
+          {15\,H\,(1-c)^2(1+c)^2(c+3)^3}.
+\end{equation}
+All these functions are evaluated on balls through the closed form of
+$H$.
+
+\subsection{The tail}
+Near $c=1$ the function $\psi$ is unbounded and the formulas are
+numerically unstable. The interval $9/10\le c<1$ is therefore treated by hand.
+
+\begin{lemma}\label{l:tail}
+For $9/10\le c<1$ one has
+\[
+ \psi''>6,\qquad \psi'>4000,\qquad \frac15\le\ell\le\frac7{25},\qquad
+ \frac9{10}<H<1,\qquad |\ell'|\le12 .
+\]
+Let $c_0$ be a reference with $|c_0|\le1/2$, $\ell_0'<0$ and $C<76$.
+Then $P$ is increasing on $9/10\le c<1$. If moreover the tangent
+$\ell_0+\ell_0'(h-h_0)$ is less than $1/5$ at $c=9/10$, then
+$\cB_\ell\ge0$ on $9/10\le c<1$.
+\end{lemma}
+\begin{proof}
+By \eqref{e:psider}, for $c\ge9/10$ we have
+$\psi''>256\cdot2^3/(3\cdot10^{-4}\cdot2\cdot4^3)>6$ and
+$\psi'>16\cdot10^3/4=4000$. The bounds
+$\ell\ge1/5$ and $c<H<1$ are in Lemma~\ref{l:moments}. They give
+$\ell=h(1-4c/(5H))\le h(1-4c/5)\le7/25$, since $h<1$.
+
+Put $w=1-c\le1/10$. The substitution $1-\cos v=wy$ in the integral of
+$\sin^4$ gives
+\[
+ \ell=h-\frac{1-w}{\sqrt{2-w}\,(1-w/3)}
+        \int_0^1y^{3/2}(2-wy)^{3/2}\dd y .
+\]
+The factor in front of the integral lies between $0$ and $1$, and its
+derivative in $w$ has absolute value at most $2$. The integral is at
+most $2$, and its derivative in $w$ has absolute value at most $1$.
+Since $1/2<\dd h/\dd c<1$ for $c\ge9/10$, we get
+$|\dd\ell/\dd c|\le1+5$ and then $|\ell'|\le12$.
+
+By \eqref{e:CP}, $P'=\psi'+Ch_0\ell'-C\ell_0$. Here $C>0$ as in the
+proof of Lemma~\ref{l:conc}, $h_0<1$, and
+$\ell_0\le1/\sin t_0\le2/\sqrt3$ by \eqref{e:geodesic}, where
+$\cos t_0=c_0$. So $P'>4000-76\cdot14>0$ on the tail. Finally a
+tangent of negative slope which is below $1/5$ at $c=9/10$ stays below
+$1/5\le\ell$ for larger $c$.
+\end{proof}
+
+\subsection{Convexity and the ratio bounds}
+The program first verifies by bisection, into $67{,}815$ intervals in
+our run, that
+\begin{equation}\label{e:convex}
+ \psi''>6\quad\text{and}\quad\ell''>0\qquad\text{for }
+ -\frac{23}{25}\le c\le\frac9{10}.
+\end{equation}
+Every reference $c_0$ used below satisfies $|c_0|\le1/2$, and the
+program checks for it the conditions $\ell_0'<0$, $0<C<76$,
+$\psi_0'+6h_0>3C/(25h_0)$ and the tangent condition of
+Lemma~\ref{l:tail}. By \eqref{e:convex} and Lemma~\ref{l:tail} the
+hypotheses of Lemma~\ref{l:conc} on $\psi''$ and $\cB_\ell$ then hold
+on $\mathcal I=[c_-,1)$ for every $c_-\ge-23/25$ with $c_-\le c_0$.
+Moreover $P$ is a convex function of $h$ on $-23/25\le c\le9/10$ which
+vanishes with its derivative at $h_0$. So $P$ decreases for $c\le c_0$ and increases for $c\ge c_0$ there,
+and by Lemma~\ref{l:tail} it increases on the tail.
+
+Let $f$ be one of the functions of Lemma~\ref{l:checkA}. The program
+bounds $|f-f_0|/\sqrt P$ on $\mathcal I$ in three regions, with a mesh
+of width $10^{-3}$ on $c_-\le c\le9/10$.
+\begin{itemize}
+\item In a window $|c-c_0|\le\varpi$ it uses
+$|f-f_0|\le\sup|f'|\,|h-h_0|$ and
+$P\ge\frac12(\inf\psi''+Ch_0\inf\ell'')(h-h_0)^2$, with suprema and
+infima over the window.
+\item On a mesh interval outside the window it bounds $P$ from below by
+its value at the endpoint nearer to $c_0$, and encloses $f$ by its
+value at the midpoint and an enclosure of $f'$ on the interval.
+\item On the tail it uses $P\ge P(9/10)$ and the enclosures of
+Lemma~\ref{l:tail}. For $L$, $\ell_2$, $\kappa_1$ and $\kappa_2$ these are
+inserted in \eqref{e:functions}.
+\end{itemize}
+The functions $T_\nu$ and $D_\nu$ are affine in $\nu$. A bound for
+$|f-f_0|/\sqrt P$ at $\nu=0$ and at $\nu=\nu_+$ therefore holds for
+all $0\le\nu\le\nu_+$.
+
+\subsection{The regular simplex on a cell of radii}
+By \eqref{e:schlafli} and the value $3V_*=\pi^2/4$ at $s=4/5$,
+\[
+ 3V_*(s)=\frac{\pi^2}4+\int_{4/5}^sA_*\,\frac{\dd E_*}{\dd t}\dd t,
+ \qquad
+ \frac{\dd E_*}{\dd s}
+ =\frac{25}{2\,(4-3\mu_0)\sqrt{(3-2\mu_0)(5-4\mu_0)}} .
+\]
+The integral is enclosed by the rigorous integrator of Arb
+\cite{arbint}. For this purpose $A_*$ is written with a complex
+logarithm, and the integrand reports whether it is holomorphic on a
+given complex ball. This proves the last two inequalities of
+Lemma~\ref{l:regular}. The same computation gives
+$\Psi_*(1/2)=29.9595\ldots$, the inequalities
+$\Psi_*(0.870859)>8>\Psi_*(0.870860)$, and the facts about $\Psi_*$
+used in Section~\ref{ss:earlier}. These are
+$\Psi_*(0.7195)>13>\Psi_*(0.7196)$,
+$\Psi_*(0.7436)>12>\Psi_*(0.7437)$ and
+$\Psi_*(0.7702)>11>\Psi_*(0.7703)$ for the values of $s_{13}$,
+$s_{12}$ and $s_{11}$, and a comparison of $\Psi_*$ with the two count
+bounds at finitely many values of $s$.
+
+The values of $s$ are divided into cells of width $1/2000$. On a cell the
+volume $V_*$ lies between its values at the endpoints. The number
+$\Delta$ of Lemma~\ref{l:conc} is enclosed on the cell by its value at
+the midpoint and a bound for its derivative, where by
+Lemma~\ref{l:excess} and \eqref{e:schlafli}
+\[
+ \frac{\dd\Psi_*}{\dd s}=(\Psi_*-2)\,\frac{1}{E_*}\frac{\dd E_*}{\dd s}
+ \left(1-\frac{A_*\,(\Psi_*-2)}{2\pi}\right),\qquad
+ \frac{\dd}{\dd s}\,\frac{Ch_0^2}{1-s}=\frac{Ch_0^2}{(1-s)^2}.
+\]
+The two derivatives have opposite signs, and the program bounds
+their sum. All conditions of the finite checks are monotone in
+$\Delta$, so an upper bound for $\Delta$ on the cell suffices.
+
+\subsection{The first finite check}
+For Lemma~\ref{l:checkA} the interval $1/2\le s\le871/1000$ is covered
+by $742$ cells. The references are $c_0=j/1000$ with $j$ divisible by
+five and $-170\le j\le480$. For a cell the program selects the
+reference for which $1-h_0/(5\ell_0)$ is nearest to the midpoint. The
+cells are grouped in eight bands, the first seven of width $1/20$. For
+a band with right end $s_+$ the bounds $b_f$ are computed on
+$\mathcal I=[1-2s_+,1)$ with window $\varpi=0.018$ and $\nu_+=5s_+/4$.
+The program checks that the window lies in $\mathcal I$. On each cell
+it then checks the remaining conditions of Lemma~\ref{l:checkA}, with
+$\chi$ ranging over forty intervals of length $1/40$. The largest
+upper bound obtained for the left side of \eqref{e:cutoff} is
+$0.2257$, on a cell of the last band.
+
+\subsection{The second finite check}
+For Lemma~\ref{l:checkB} the same $742$ cells are used. The moments are
+computed by the recursion of Section~\ref{s:ibp}. A monomial moment
+depends only on the sorted list of exponents, and the products of
+entries of $B$ are sorted by the multiplicities with which the five
+indices occur. The projections are applied in exact integer arithmetic
+with the matrices $30P_\cE$ and $30P_\cL$ of Lemma~\ref{l:invariant}.
+The only continuous input is the radius. On a cell each moment is
+enclosed by its value at the midpoint and its derivative in $s$ on the
+cell. The derivative is the first order coefficient of the same
+recursion applied to truncated power series in $s$, where $3V_*$ enters
+through its enclosure on the cell and its derivative
+$A_*\,\dd E_*/\dd s$. As a
+test of the recursion the program compares all moments used at
+$s=4/5$, where $G_*$ is the identity, with products of moments of
+independent half-normal variables. There $\mu_0=1$, so the dependence
+of the recursion on $\mu_0$ is not tested in this way. Again $\chi$
+ranges over forty intervals. The smallest lower bound obtained for the left side of
+\eqref{e:final} is $0.0618$, on the last cell.
+
+\section{The room in the estimates and larger radii}
+\label{s:remarks}
+\subsection{The room in the two steps}
+The table gives, for the eight bands of radii, the largest upper bound
+obtained for the left side of \eqref{e:cutoff}, which must be less
+than $0.23$, and the smallest lower bound obtained for the left side of
+\eqref{e:final}, which must exceed $0.05$. Both are rounded outwards.
+\[
+ \begin{array}{ccc}
+ \toprule
+ s & \text{bound in \eqref{e:cutoff}} & \text{bound in \eqref{e:final}}\\
+ \midrule
+ 0.500\text{--}0.550 & 0.211 & 0.314\\
+ 0.550\text{--}0.600 & 0.204 & 0.271\\
+ 0.600\text{--}0.650 & 0.189 & 0.236\\
+ 0.650\text{--}0.700 & 0.165 & 0.208\\
+ 0.700\text{--}0.750 & 0.132 & 0.184\\
+ 0.750\text{--}0.800 & 0.083 & 0.162\\
+ 0.800\text{--}0.850 & 0.129 & 0.132\\
+ 0.850\text{--}0.871 & 0.226 & 0.061\\
+ \bottomrule
+ \end{array}
+\]
+In the last band the bound of the concentration step is about two per
+cent below the required $0.23$, and about six per cent below the
+$6/25$ which the expansion step allows. The cutoff $871/1000$ exceeds
+the value $s_8$ of $s$ with $\Psi_*=8$ by less than $0.00015$. The expansion step has more room than the table
+suggests. Its entry $0.061$ for the last band is mostly an effect of
+the width of the cells. On a cell of width $10^{-5}$ ending at
+$s=0.871$ the same computation gives a lower bound above $0.14$. If
+one is willing to use the bound \eqref{e:counts}, the inequality
+\eqref{e:sharp} needs the local comparison only for $s<s_{11}<0.7703$,
+as explained in Section~\ref{ss:earlier}. There the first column of the table is at most
+$0.211$ and the second at least $0.162$. We have not relied on it.
+
+\subsection{Larger radii}
+For $0.871<\sin^2r<1$ the local comparison \eqref{e:local} on $\Sph^4$
+remains open. We know of no counterexample. Near $\pi/2$ the
+comparison is delicate. The construction
+which disproves it on $\Sph^d$ for $d\ge5$ does not extend to $d=4$
+\cite[Section~11]{caps}. Contracting the identity \eqref{e:shifted}
+with an eigenvector of the Gram matrix can be used to bound its
+eigenvalues from below for simplices close to optimal, which may help
+to exclude nearly degenerate simplices at larger radii.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{caps}
+W.~Aquila, \emph{Coverings by equal spherical caps and the simplex bound},
+\href{https://github.com/wrenaquila7-sys/papers/tree/0f2507c5b35bef0b699e949f323657c930ecd773/papers/new-sphere-cap-covering}{preprint},
+December 2026. Numbering follows the version of 22 December 2026.
+
+\bibitem{s3}
+W.~Aquila, \emph{The simplex bound for coverings of the three-sphere},
+\href{https://github.com/wrenaquila7-sys/papers/tree/80fcddcb8a1c3676cc97359ee5b5dbacc0a6f127/papers/new-three-sphere-covering}{preprint},
+December 2026.
+
+\bibitem{boro}
+S.~Borodachov, \emph{Polarization problem on a higher-dimensional
+sphere for a simplex}, 2020. \arx{2003.02165}.
+
+\bibitem{book}
+K.~\bor\ Jr., \emph{Finite Packing and Covering},
+Cambridge Tracts in Mathematics, vol.~154, Cambridge University Press,
+Cambridge, 2004. \doi{10.1017/CBO9780511546587}.
+
+\bibitem{bw}
+K.~\bor\ Jr.\ and G.~Wintsche,
+\emph{Covering the sphere by equal spherical balls},
+in \emph{Discrete and Computational Geometry}, Algorithms and
+Combinatorics, vol.~25, Springer, Berlin, 2003, 235--251.
+\doi{10.1007/978-3-642-55566-4_10}.
+
+\bibitem{cfr}
+H.~S.~M.~Coxeter, L.~Few and C.~A.~Rogers,
+\emph{Covering space with equal spheres},
+Mathematika \textbf{6} (1959), 147--157.
+\doi{10.1112/S0025579300002059}.
+
+\bibitem{dalla}
+L.~Dalla, D.~G.~Larman, P.~Mani-Levitska and C.~Zong,
+\emph{The blocking numbers of convex bodies},
+Discrete Comput. Geom. \textbf{24} (2000), 267--278.
+\doi{10.1007/s004540010032}.
+
+\bibitem{survey}
+G.~\ft, \emph{Packing and covering in higher dimensions},
+2022. \arx{2202.11358}.
+
+\bibitem{ft53}
+L.~\ft, \emph{Lagerungen in der Ebene, auf der Kugel und im Raum},
+Grundlehren der mathematischen Wissenschaften, vol.~65,
+Springer, Berlin, 1953.
+
+\bibitem{ft59}
+L.~\ft, \emph{Kugelunterdeckungen und Kugel\"uberdeckungen in R\"aumen
+konstanter Kr\"ummung}, Arch. Math. (Basel) \textbf{10} (1959), 307--313.
+\doi{10.1007/BF01240803}.
+
+\bibitem{ft60}
+L.~\ft, \emph{Neuere Ergebnisse in der diskreten Geometrie},
+Elem. Math. \textbf{15} (1960), 25--36. \doi{10.5169/seals-20710}.
+
+\bibitem{galiev}
+Sh.~Galiev, \emph{Multiple packings and coverings of a sphere},
+Diskret. Mat. \textbf{8} (1996), no.~3, 148--160 (Russian). English
+translation in Discrete Math. Appl. \textbf{6} (1996), 413--426.
+
+\bibitem{ivanov}
+G.~Ivanov, \emph{Zong's problem on $2d$ half-spaces containing the unit ball},
+2026. \arx{2609.38394v3}.
+
+\bibitem{jltw}
+J.~Jin, J.~Li, H.~Tan and J.~Wang, \emph{A proof and some consequences
+of the spherical cap conjecture}, 2026. \arx{2612.06442v2}.
+
+\bibitem{arb}
+F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius
+interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017),
+1281--1292. \doi{10.1109/TC.2017.2690633}.
+
+\bibitem{arbint}
+F.~Johansson, \emph{Numerical integration in arbitrary-precision ball
+arithmetic}, in \emph{Mathematical Software -- ICMS 2018}, Lecture
+Notes in Computer Science, vol.~10931, Springer, Cham, 2018, 255--263.
+\doi{10.1007/978-3-319-96418-8_30}.
+
+\bibitem{jm}
+C.~Jones and M.~McPartlon,
+\emph{Spherical discrepancy minimization and algorithmic lower bounds
+for covering the sphere}, in \emph{Proceedings of the 2020 ACM--SIAM
+Symposium on Discrete Algorithms (SODA)}, SIAM, Philadelphia, 2020,
+874--891. \doi{10.1137/1.9781611975994.53}. Numbering follows
+\arx{1907.05515v2}.
+
+\bibitem{liu}
+M.~Liu, \emph{Vertex indices and coverings of the sphere by few caps},
+15 December 2026. \doi{10.5281/zenodo.25228951}. Numbering as in
+\href{https://hexagonmath.org/pdf/2612.04835v1}{Hexagon 2612.04835v1}.
+
+\bibitem{naevdal}
+G.~N\ae vdal, \emph{Positive bases with maximal cosine measure},
+Optim. Lett. \textbf{13} (2019), 1381--1388.
+\doi{10.1007/s11590-018-1334-y}.
+
+\bibitem{schejter}
+A.~Schejter, \emph{The vertex index of the Euclidean ball}, 2026.
+\href{https://hexagonmath.org/pdf/2612.02491v2}{Hexagon 2612.02491v2}.
+\end{thebibliography}
+\end{document}

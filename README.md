@@ -4,6 +4,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
+| The simplex bound for coverings of the four-sphere | deposit pending | 2026-12-22 | [papers/new-four-sphere-covering](papers/new-four-sphere-covering) |
 | Residue classes of separated convex sets modulo three and four, and the Betke-Henk-Wills inequality for q_4 = 3 (version 2) | deposit pending | 2026-12-22 | [papers/new-betke-henk-wills-dimension-four](papers/new-betke-henk-wills-dimension-four) |
 | The Payne-Polya-Weinberger inequality under an upper curvature bound, on spheres and on minimal submanifolds | deposit pending | 2026-12-22 | [papers/new-payne-polya-weinberger-curvature](papers/new-payne-polya-weinberger-curvature) |
 | The isoperimetric problem for polyhedra with seven and with thirty-two faces | deposit pending | 2026-12-22 | [papers/new-isoperimetric-polyhedra-7-and-32-faces](papers/new-isoperimetric-polyhedra-7-and-32-faces) |
