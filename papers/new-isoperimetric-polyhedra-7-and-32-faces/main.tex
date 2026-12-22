@@ -1,0 +1,1244 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.05in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={The isoperimetric problem for polyhedra with seven and with thirty-two faces},
+ pdfauthor={Wren Aquila},pdfsubject={Discrete geometry},
+ pdfkeywords={Isoperimetric problem, polyhedra, Lindelof, Goldberg polyhedron, pentagonal prism}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\inte}{\operatorname{int}}
+\newcommand{\ft}{Fejes T\'oth}
+\newcommand{\lin}{Lindel\"of}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Polyhedra with seven and with thirty-two faces]
+ {The isoperimetric problem for polyhedra\\ with seven and with thirty-two faces}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 52B60. Secondary 52A40, 52A38, 52B10, 65G30}
+\keywords{Isoperimetric problem for polyhedra, \lin's theorem, Goldberg polyhedron,
+pentagonal prism, interval arithmetic}
+\begin{document}
+\begin{abstract}
+Among convex polyhedra with a given number of faces, which has the
+least value of $S^3/V^2$, where $S$ is the surface area and $V$ the
+volume? We prove that for at most seven faces the unique minimiser up
+to similarity is the right prism with a regular pentagonal base and
+height twice the inradius of the base. For at most thirty-two faces
+it is the polyhedron with twelve regular pentagonal and twenty
+hexagonal faces proposed by Goldberg in 1935. We write the volume of
+a polyhedron circumscribed about the unit ball as a signed sum over
+a triangulation of the boundary of the convex hull of its contact
+points. Each summand satisfies a lower bound in three variables.
+Monotonicity and the non-negative length of the corresponding
+segment in the polyhedron imply that the two edge terms at each
+common side have non-negative sum. For thirty-two faces four such
+inequalities and Euler's formula suffice without enumerating
+combinatorial types. We verify the inequalities by interval
+arithmetic in independent programs.
+\end{abstract}
+\maketitle
+\enlargethispage{3pt}
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The problem}
+By a polyhedron we mean a bounded full-dimensional convex polytope
+in $\RR^3$, and we count its two-dimensional faces. Write $B^3$ for
+the closed unit ball centred at the origin. For a polyhedron $K$ let
+$S(K)$ and $V(K)$ denote its surface area and volume. The quotient
+$S^3/V^2$ is invariant under similarities. The isoperimetric problem
+for polyhedra, which goes back to Lhuilier and Steiner
+\cite[\S47]{ft64}, asks for its minimum among polyhedra
+with $n$ faces. \lin\ \cite{lin69,lin99} showed that a minimiser
+must be circumscribed about a ball touching every face at its
+centroid. Steinitz \cite[\S12]{st2} proved existence among
+polyhedra with at most $n$ faces and that a minimiser has exactly
+$n$ faces. Minkowski's inequality reduces the problem to polyhedra
+circumscribed about $B^3$, for which $S=3V$.
+
+Goldberg \cite{gold} stated and L.~\ft\ \cite[Theorem~1]{ft48}
+proved that a polyhedron with $n$ faces circumscribed about $B^3$
+has volume at least
+\begin{equation}\label{e:ft}
+ (n-2)\sin 2\omega_n\,(3\tan^2\omega_n-1),\qquad
+ \omega_n=\frac{\pi n}{6(n-2)} ,
+\end{equation}
+with equality exactly for the regular tetrahedron, the cube and
+the regular dodecahedron. Goldberg left a convexity assertion
+unproved. L.~\ft\ gave a different proof of the bound, and
+Florian \cite{fl56} later proved the missing convexity assertion.
+See \cite[\S\S43, 47]{ft64}.
+For five faces the minimiser is a right prism with equilateral
+triangular base and height twice the inradius of the base
+\cite{suck,lin99}.
+For $n=4,5,6,12$ we have located proofs in the literature.
+
+An abstract of Goldberg \cite{gold31} says that solutions had been
+obtained only for $n<8$. In \cite[p.~226]{gold} he lists the right
+pentagonal prism among the determined cases but describes a proof he
+attributes to \lin\ as tentative. We have been unable to locate that proof.
+In \cite[\S\S13--15]{lin99} \lin\ shows that among circumscribed
+prismatic figures with parallel lateral edges, only the regular
+prism satisfies his centroid condition. This does not cover every
+realisation of the combinatorial type. In \cite[\S21]{lin99} he
+also records a gap concerning six faces. Steinitz
+\cite[p.~134]{st1} left open whether the regular pentagonal prism
+was best even within its type. Berman and Hanes \cite[p.~84]{bh}
+remark that for $n=4,\dots,7$ the duals of the polyhedra of maximum
+volume with $n$ vertices inscribed in the unit sphere are the
+polyhedra with $n$ faces circumscribed about it of minimum volume.
+Klee \cite[p.~5]{klee} expressed
+uncertainty about seven, and Schoen \cite[p.~160]{schoen}
+reported accepted proofs for $4,5,6,12$. Later accounts list
+seven as solved \cite[p.~437]{bmp}, \cite[\S5.1]{musin},
+\cite[\S1.2]{bl}. The pentagonal prism has thus long been listed as
+a solution, but we have been unable to find a proof of its
+optimality among all convex polyhedra with seven faces.
+
+For $n=8$ the regular octahedron is not optimal
+\cite[\S\S22--23]{lin99}, \cite[p.~134]{st1}. Goldberg \cite[Table~2]{gold} proposed
+a type with four quadrilaterals and four pentagons. More generally,
+with the exceptions $n=11,13$, he conjectured
+\cite[\S\S8--9]{gold} that a minimiser is \emph{medial}, that is,
+simple with every face having $\lfloor6-12/n\rfloor$ or
+$\lceil6-12/n\rceil$ sides. Here simple means that three faces
+meet at each vertex. For $n=32$ his candidate has twelve pentagons
+and twenty hexagons, of the combinatorial type of the truncated
+icosahedron. Schoen's numerical results \cite[p.~165]{schoen}
+support this candidate. See also \cite{lgt} for the problem with
+icosahedral symmetry. We are not aware of a previous proof of its
+optimality among all polyhedra with at most thirty-two faces.
+
+In concurrent work Korotov \cite[Theorem~1(ii)]{kor} proves the
+four-dimensional analogue for $120$ facets: a convex polytope in
+$\RR^4$ with at most $120$ facets that contains the unit ball has
+volume at least that of the circumscribed regular $120$-cell, with
+equality exactly for such $120$-cells.
+
+\subsection{Results}
+\begin{theorem}[Seven faces]\label{t:seven}
+Let $K\subset\RR^3$ be a convex polyhedron with at most seven faces.
+Then
+\[
+   \frac{S(K)^3}{V(K)^2}\ \ge\ 270\tan\frac{\pi}{5}
+     =270\sqrt{5-2\sqrt5}=196.1664\ldots
+\]
+Equality holds exactly for right prisms with a regular pentagonal
+base and height twice the inradius of the base. Equivalently,
+if $K\supseteq B^3$ then $V(K)\ge 10\tan(\pi/5)$, with equality
+exactly for such prisms circumscribed about $B^3$.
+\end{theorem}
+
+For the second theorem let $L\subset\Sph^2$ be the twelve vertices of
+a regular icosahedron and $H$ the twenty centres of its faces,
+projected radially to $\Sph^2$. Put
+\[
+ P_{32}=\{x\in\RR^3:\ \langle x,u\rangle\le1\ \text{for all }u\in L\cup H\}.
+\]
+It has twelve regular pentagonal faces and twenty hexagonal faces
+with sides of two alternating lengths, and it is combinatorially the
+truncated icosahedron (Remark~\ref{r:dual}). With
+\begin{equation}\label{e:xy}
+ x=\frac{3-\sqrt5}{2},\qquad
+ b_0=\sqrt{\frac{1+2/\sqrt5}{3}},\qquad
+ y=\sqrt{\frac{1-b_0}{1+b_0}} ,
+\end{equation}
+its volume is
+\begin{equation}\label{e:v32}
+ V_{32}=\frac{20}{\sqrt3}\,\bigl(6xy-x^2-2y^2\bigr)=4.6244184701\ldots
+\end{equation}
+
+\begin{theorem}[Thirty-two faces]\label{t:32}
+Let $K\subset\RR^3$ be a convex polyhedron with at most thirty-two
+faces. Then
+\[
+   \frac{S(K)^3}{V(K)^2}\ \ge\ 27\,V_{32}=124.8592\ldots
+\]
+Equality holds exactly when $K$ is similar to $P_{32}$. Equivalently,
+if $K\supseteq B^3$ then $V(K)\ge V_{32}$, with equality exactly when
+$K$ is a rotated copy of $P_{32}$.
+\end{theorem}
+
+The bound \eqref{e:ft} gives $7.1216\ldots$ for $n=7$ and
+$4.6211\ldots$ for $n=32$, so $V_{32}$ exceeds it by a factor of approximately $1+7.0\cdot10^{-4}$. Theorem~\ref{t:32} confirms Goldberg's candidate
+for $n=32$.
+
+\subsection{Method}
+Let $u_1,\dots,u_n$ be the contact points of a polyhedron $P$
+circumscribed about $B^3$. The faces of the convex hull of the $u_i$,
+triangulated if necessary, give a triangulation of the sphere, the
+Delaunay triangulation of the contact points. Section~\ref{s:dec}
+writes $V(P)$ as a sum over its triangles $T$ of a function $\tau(T)$
+of the three side lengths. The summands are signed: $\tau$ involves
+for each side $e$ of $T$ a signed length $s_{e,T}$, and the two
+triangles $T,T'$ on $e$ satisfy
+\begin{equation}\label{e:pair}
+            s_{e,T}+s_{e,T'}\ \ge\ 0 ,
+\end{equation}
+because the sum is the length of the corresponding edge of $P$, or
+zero for an inserted diagonal.
+The angles of the triangles at each $u_i$ add up to $2\pi$.
+
+A lower bound for $\sum_T\tau(T)$ is obtained from inequalities for
+single triangles of the form
+\begin{equation}\label{e:shape}
+ \tau(T)-\sum_{\text{corners }v}\lambda_v\,\alpha_{v,T}
+ -\sum_{e\subset T}F_{T,e}\bigl(\theta_e,s_{e,T}\bigr)\ \ge\ c_T ,
+\end{equation}
+where $\alpha_{v,T}$ are the angles and $\theta_e$ the side lengths of
+$T$. The multipliers $\lambda_v$ account for the angle sums. The
+functions $F_{T,e}$ are chosen so that
+$F_{T,e}(\theta,s)+F_{T',e}(\theta,s')\ge0$ whenever $s+s'\ge0$, so
+by \eqref{e:pair} their total over all triangles is non-negative.
+Each inequality \eqref{e:shape} concerns one spherical triangle, that
+is, three real variables.
+
+The function $\tau$ is bounded on each closed parameter domain
+of Section~\ref{s:comp} with fixed cutoff below $\pi/2$.
+It is unbounded below if the cutoff is removed. For example,
+take the three opposite half gaps on the circumcircle to be
+$(\pi/6,2\pi/3,\pi/6)$. Then $\cos R\,\tau$ tends to
+$-1/(3\sqrt3)$ as $R$ increases to $\pi/2$.
+Even within our cutoffs, dropping the edge terms can spoil a sharp
+bound. For the same half gaps, at $R=45^\circ$ with just corner
+$0$ of class $\mathrm L$, the expression $P_1$ of \eqref{e:pk}
+is about $-0.012$. At $R=74^\circ$ with corner $0$ the apex,
+the left side of Proposition~\ref{p:seven}(a) without its edge
+terms falls short of $c_0$ by about $0.28$.
+The edge terms exploit \eqref{e:pair} to remedy this. They are the
+new ingredient of this paper.
+
+Our starting examples have congruent triangles and angle $2\pi/d$
+at every corner of degree $d$. Remark~\ref{r:which} describes a
+local test in these examples. For seven sites we treat the five
+triangulations separately. For thirty-two we adapt the method of
+Hoehner \cite[Theorem~1.4, Lemma~7.1 and \S7.2]{hoe}. He proved
+that among convex hulls of at most $32$ points on $\Sph^2$ the
+inscribed pentakis dodecahedron $\conv(L\cup H)$ has maximum volume.
+In that problem the volume of a facial cone is strictly concave
+in the spherical half-angles \cite[Lemma~3.18]{hoe}.
+His upper bound for one triangle uses slopes indexed by the
+degrees $d_i$, deviations of the half-angles from $\pi/d_i$,
+and a correction proportional to $\sum_i1/d_i-8/15$.
+He sums it over the facets of a simplicial hull containing the
+origin in its interior.
+
+Here we use full angles, two degree classes, the correction
+in \eqref{e:pk} and the paired edge terms. Four lower bounds
+and Euler's formula suffice (Section~\ref{s:32}). For equality we
+adapt the propagation argument of \cite[\S7.3]{hoe} to labelled
+triangles. Polarity identifies the two candidate configurations
+but does not transfer the volume bound.
+
+Linear programming was used to find the tables. The proofs use
+their dyadic node values, the specified constants and the incidence
+data, independently of the optimisation (Section~\ref{s:comp}).
+Section~\ref{s:eight} reports numerical experiments for eight faces.
+
+\section{Reduction and the triangle decomposition}\label{s:dec}
+
+Throughout, $u_1,\dots,u_n\in\Sph^2$ are distinct points not contained
+in a closed hemisphere, $Q=\conv\{u_1,\dots,u_n\}$, so $0\in\inte Q$,
+and
+\[
+   P=P(u_1,\dots,u_n)=\{x\in\RR^3:\ \langle x,u_i\rangle\le1,\ i=1,\dots,n\}.
+\]
+$P$ is a bounded polyhedron containing $B^3$ with exactly $n$ faces:
+the plane $\langle x,u_i\rangle=1$ touches $B^3$ at $u_i$, and
+$\langle u_i,u_j\rangle<1$ for $j\ne i$, so a neighbourhood of $u_i$
+in this plane lies in $P$. We call $u_i$ the \emph{sites}.
+
+\begin{lemma}[Reduction]\label{l:red}
+Let $n\ge4$ and let $v_n$ be the infimum of $V(P(u_1,\dots,u_n))$ over
+all configurations of $n$ sites. Let $K$ be a convex polyhedron with
+$m\le n$ faces and outer unit normals $w_1,\dots,w_m$.
+\begin{enumerate}
+\item[(a)] $S(K)^3/V(K)^2\ge 27\,V(P(w_1,\dots,w_m))$, with equality if
+and only if $K$ is homothetic to $P(w_1,\dots,w_m)$. If $K\supseteq
+B^3$ then $K\supseteq P(w_1,\dots,w_m)$.
+\item[(b)] If $m<n$ then $V(P(w_1,\dots,w_m))>V(P(w_1,\dots,w_m,w))$ for
+every $w\in\Sph^2$ different from all $w_i$. Hence
+$V(P(w_1,\dots,w_m))>v_n$.
+\end{enumerate}
+Consequently $S(K)^3/V(K)^2\ge27v_n$ for every polyhedron with at
+most $n$ faces, and equality holds exactly for the polyhedra
+homothetic to some $P(u_1,\dots,u_n)$ of volume $v_n$. If
+$K\supseteq B^3$ then $V(K)\ge v_n$, with equality exactly when $K$
+is such a $P(u_1,\dots,u_n)$.
+\end{lemma}
+\begin{proof}
+(a) The normals of a bounded polyhedron are not contained in a closed
+hemisphere, so $P'=P(w_1,\dots,w_m)$ is bounded. Its support function
+satisfies $h_{P'}(w_i)=1$. If $F_i$ is the area of the face of $K$
+with normal $w_i$, the mixed volume is
+$V(K,K,P')=\frac13\sum_i h_{P'}(w_i)F_i=S(K)/3$. Minkowski's first
+inequality $V(K,K,P')^3\ge V(K)^2V(P')$, with equality exactly for
+homothetic bodies \cite[Theorem~7.2.1]{schn}, gives the claim. If
+$K\supseteq B^3$ then $K=\{x:\langle x,w_i\rangle\le h_i\}$ with
+$h_i\ge1$, so $K\supseteq P'$. Since both are convex bodies,
+$V(K)=V(P')$ only if $K=P'$. Also $S(P')=3V(P')$ by the unit
+heights of its face pyramids.
+
+(b) The point $w$ satisfies $\langle w,w_i\rangle<1$ for all $i$, so
+it is an interior point of $P'$. The half-space
+$\langle x,w\rangle\le1$ therefore cuts off a set of positive volume.
+Repeating this $n-m$ times gives a configuration of $n$ sites with
+smaller volume.
+\end{proof}
+
+No existence statement and no property of a minimiser is used in
+what follows.
+
+\subsection{Spherical triangles}
+Let $T$ be a spherical triangle with vertices $a_0,a_1,a_2\in\Sph^2$
+that are linearly independent. Its side $e_i$ joins the two vertices
+other than $a_i$, has length $\theta_i\in(0,\pi)$, and we put
+$t_i=\tan(\theta_i/2)$. The angle at $a_i$ is $\alpha_i$. The plane through
+$a_0,a_1,a_2$ does not contain the origin. Let $o$ be its unit normal
+pointing away from the origin and define $R\in(0,\pi/2)$ by
+$\cos R=\langle a_i,o\rangle$. The vertices lie on the circle of
+spherical radius $R$ about $o$. We call $R$ the \emph{circumradius},
+$o$ the \emph{circumcentre} and $\{z\in\Sph^2:\langle z,o\rangle>\cos R\}$
+the circumscribed cap of $T$. Define
+\begin{equation}\label{e:s}
+  s_i=\frac{\langle a_j-a_i,\ a_k-a_i\rangle}
+           {(1+\langle a_j,a_k\rangle)\,\langle d,a_i\rangle},
+  \qquad \{i,j,k\}=\{0,1,2\},
+\end{equation}
+where $d$ is the unit vector orthogonal to $a_j$ and $a_k$ with
+$\langle d,a_i\rangle>0$, and
+\begin{equation}\label{e:tau}
+  \tau(T)=\frac13\,(t_0s_0+t_1s_1+t_2s_2).
+\end{equation}
+\begin{lemma}\label{l:s}
+$s_i^2=\tan^2R-t_i^2$, and $s_i$ has the sign of the cosine of the
+angle at $a_i$ of the planar triangle $a_0a_1a_2$. In particular
+$s_i$ and $\tau$ are functions of the three side lengths.
+\end{lemma}
+\begin{proof}
+Put $v=o/\cos R$, so $\langle v,a_l\rangle=1$ for $l=0,1,2$, and $M=(a_j+a_k)/(1+\langle a_j,a_k\rangle)$. Then
+$\langle M,a_j\rangle=\langle M,a_k\rangle=1$ and $|M|=\sec(\theta_i/2)$.
+The points $z$ with $\langle z,a_j\rangle=\langle z,a_k\rangle=1$
+form the line $M+\RR d$, and $v$ lies on it, with $\langle v,a_i\rangle=1$.
+Writing $v=M+sd$ and taking the scalar product with $a_i$ gives
+$s=(1-\langle M,a_i\rangle)/\langle d,a_i\rangle$, which is
+\eqref{e:s} because $1+\langle a_j,a_k\rangle-\langle a_j,a_i\rangle
+-\langle a_k,a_i\rangle=\langle a_j-a_i,a_k-a_i\rangle$. Since
+$d\perp M$, $s^2=|v|^2-|M|^2=\sec^2R-\sec^2(\theta_i/2)$. The
+numerator of \eqref{e:s} is the scalar product of the two sides of
+the planar triangle at $a_i$, and the denominator is positive.
+\end{proof}
+
+\subsection{The decomposition}
+The boundary of $Q$ consists of polygons with vertices among the
+sites. Every site is a vertex of $Q$, being an extreme point of the ball.
+Triangulate each face of $Q$
+that is not a triangle by diagonals. Radial projection gives a
+triangulation $G$ of $\Sph^2$ by spherical triangles with vertex set
+$\{u_1,\dots,u_n\}$. It has $2n-4$ triangles and $3n-6$ edges, and
+the angles of its triangles at each site add up to $2\pi$. The plane
+of each face of $Q$ has the origin strictly on its inner side, so
+every triangle of $G$ has circumradius $R<\pi/2$ in the sense above,
+and the open cap of radius $R$ about its circumcentre contains no
+site. We call $G$ a \emph{Delaunay triangulation} of the sites. It is
+unique unless four sites lie on an empty circle. For an edge $e$ of
+$G$ and a triangle $T$ of $G$ containing it we write $\theta_e$ for
+its length and $s_{e,T}$ for the quantity \eqref{e:s} of $T$ belonging
+to the side $e$.
+
+\begin{lemma}[Decomposition]\label{l:dec}
+Let $G$ be a Delaunay triangulation of the sites $u_1,\dots,u_n$.
+\begin{enumerate}
+\item[(a)] If $T,T'$ are the two triangles of $G$ on an edge $e$, then
+$s_{e,T}+s_{e,T'}\ge0$. It is the length of the segment in which $P$
+meets the line $\{z:\langle z,u_i\rangle=\langle z,u_j\rangle=1\}$,
+where $e=u_iu_j$. This segment is an edge of $P$, or a single point
+when the planar triangles underlying $T$ and $T'$ lie in the same
+face of $Q$.
+\item[(b)] $V(P)=\sum_{T\in G}\tau(T)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For a triangle $T$ of $G$ let $v_T$ be the point $v$ of the proof of
+Lemma~\ref{l:s}. If the planar triangle underlying $T$ lies in the face of $Q$ with
+supporting plane
+$\langle z,o\rangle=\cos R$, then $\langle u_m,o\rangle\le\cos R$ for
+all $m$, so $v_T=o/\cos R\in P$.
+
+(a) Let $e=u_iu_j$, let $u_k,u_{k'}$ be the third vertices of $T,T'$,
+and let $M$, $d$ be as in Lemma~\ref{l:s} for $T$ and the side $e$.
+A spherical triangle lies in the closed hemisphere bounded by the
+great circle of each of its sides, and $T,T'$ lie on different sides
+of $e$. So the points $u_k$ and $u_{k'}$ lie strictly on opposite
+sides of the plane spanned by $u_i,u_j$, hence $\langle d,u_{k'}\rangle<0$ and the
+vector belonging to $T'$ is $-d$. Hence $v_T=M+s_{e,T}d$ and
+$v_{T'}=M-s_{e,T'}d$. On the line $M+td$ the constraint of $u_k$
+reads $t\le s_{e,T}$ and that of $u_{k'}$ reads $t\ge-s_{e,T'}$.
+Both $v_T$ and $v_{T'}$ lie in $P$. So $P$ meets the line exactly in
+the segment $[v_{T'},v_T]$, of length $s_{e,T}+s_{e,T'}\ge0$. The
+face of $P$ in the plane $\langle z,u_i\rangle=1$ and that in the
+plane $\langle z,u_j\rangle=1$ meet in this segment. It is a point
+exactly when $v_T=v_{T'}$, that is, when $T$ and $T'$ have the same
+plane.
+
+(b) The face $F_i$ of $P$ in the plane $\langle z,u_i\rangle=1$ is a
+convex polygon with $u_i$ in its relative interior. At a relative interior point $z$ of any side $F_i\cap F_j$ only
+these two facet constraints are active, so $z$ exposes
+$[u_i,u_j]$ in $Q$. Hence (a) accounts for every side exactly
+once in $F_i$. The line containing it is at distance
+$|M-u_i|=\tan(\theta_e/2)$ from $u_i$. Therefore the
+area of $F_i$ is $\frac12\sum_{e\ni u_i}t_e(s_{e,T}+s_{e,T'})$, where
+the edges inside a face of $Q$ contribute zero. $P$ is the union of
+the cones with apex $0$ over the $F_i$, of height one, so
+\[
+ V(P)=\frac13\sum_i\operatorname{area}(F_i)
+     =\frac13\sum_{e}t_e\,(s_{e,T}+s_{e,T'})=\sum_{T}\tau(T).\qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{r:dtau}
+Write $A,B,C$ for the angles and $a,b,c$ for the opposite sides.
+In the tangent plane at the first vertex take the contact point as
+origin. The lines from the other two tangent planes have unit
+normals in the two outgoing spherical directions, at angle $A$, and
+offsets $t=t_b$ and $u=t_c$. Resolving their intersection along
+each line towards the other normal gives
+\begin{equation}\label{e:corner}
+ s_b=\frac{u-t\cos A}{\sin A},\qquad s_c=\frac{t-u\cos A}{\sin A} .
+\end{equation}
+Put $K_A=(t s_b+u s_c)/2$. Thus $3\tau=K_A+K_B+K_C$.
+Differentiating $K_A=(2tu-(t^2+u^2)\cos A)/(2\sin A)$ gives
+$\partial_t K_A=s_b$, $\partial_u K_A=s_c$ and
+$\partial_A K_A=(t^2+s_b^2)/2=\tan^2R/2$.
+Each side occurs twice and $\dd t_e=(1+t_e^2)\dd\theta_e/2$, so
+\begin{equation}\label{e:dtau}
+ \dd\tau=\frac{\tan^2R}{6}\,\dd(A+B+C)
+        +\frac13\sum_{e}s_e\,(1+t_e^2)\,\dd\theta_e .
+\end{equation}
+Differentiating $\cos a=(\cos A+\cos B\cos C)/(\sin B\sin C)$
+and using its cyclic variants gives
+\begin{equation}\label{e:da}
+ \dd a=\frac{\sin A}{\sin a\,\sin B\,\sin C}\,
+        \bigl(\dd A+\cos c\,\dd B+\cos b\,\dd C\bigr)
+\end{equation}
+and the two cyclic formulas. Together these give the partial
+derivatives of $\tau$ with respect to the angles in closed form.
+\end{remark}
+
+\section{Certificates}\label{s:cert}
+
+A function $g\colon\RR\to\RR$ is \emph{odd and non-decreasing} if
+$g(-s)=-g(s)$ and $g(s)\le g(s')$ for $s\le s'$. Then
+$g(s)+g(s')\ge g(s)+g(-s)=0$ whenever $s+s'\ge0$. More generally we
+call a pair of functions $(g,g')$ \emph{admissible} if
+$g(s)+g'(s')\ge0$ whenever $s+s'\ge0$. If $h$ is non-decreasing, the
+pair $\bigl(h(s),-h(-s')\bigr)$ is admissible.
+
+\begin{lemma}[Certificate principle]\label{l:cert}
+Let $G$ be a Delaunay triangulation of the sites $u_1,\dots,u_n$, and
+let $\rho<\pi/2$ be at least the circumradius of each of its
+triangles. Suppose given real numbers $\lambda_v$ for the vertices,
+real numbers $c_T$ for the triangles, and for every triangle $T$ and
+every side $e$ of $T$ a function $F_{T,e}\colon(0,\pi)\times\RR\to\RR$,
+such that for the two triangles $T,T'$ on an edge $e$ the pair
+$\bigl(F_{T,e}(\theta,\cdot),F_{T',e}(\theta,\cdot)\bigr)$ is
+admissible for every $\theta$. Suppose that for every triangle $T$ of
+$G$, with vertices $v_0,v_1,v_2$ and opposite sides $e_0,e_1,e_2$,
+the inequality
+\begin{equation}\label{e:star}
+ \tau(T^*)-\sum_{i=0}^2\lambda_{v_i}\alpha_i(T^*)
+        -\sum_{i=0}^2F_{T,e_i}\bigl(\theta_i(T^*),s_i(T^*)\bigr)\ \ge\ c_T
+\end{equation}
+holds for every spherical triangle $T^*$ with circumradius at most
+$\rho$ and labelled corners $0,1,2$. Then
+\[
+   V(P)\ \ge\ \sum_{T}c_T+2\pi\sum_v\lambda_v .
+\]
+If equality holds, then equality holds in \eqref{e:star} for
+$T^*=T$, for every triangle $T$ of $G$.
+\end{lemma}
+\begin{proof}
+Apply \eqref{e:star} to $T^*=T$ and sum over the triangles of $G$.
+The terms $\tau(T)$ add up to $V(P)$ by Lemma~\ref{l:dec}(b). The
+angle terms add up to $2\pi\sum_v\lambda_v$. For each edge the two
+terms $F_{T,e}(\theta_e,s_{e,T})+F_{T',e}(\theta_e,s_{e,T'})$ are
+non-negative by admissibility and Lemma~\ref{l:dec}(a).
+The difference in the conclusion is the sum of these edge sums
+and all individual triangle slacks. Equality forces each to vanish.
+\end{proof}
+
+\section{A bound for the circumradius}\label{s:cap}
+
+\begin{lemma}[Cap lemma]\label{l:cap}
+Let $0<\rho<\pi/2$ and suppose that some triangle of a Delaunay
+triangulation of the sites $u_1,\dots,u_n$ has circumradius at least
+$\rho$. Then
+\begin{equation}\label{e:cap}
+ V(P)\ \ge\ b_n(\rho):=\frac{\pi}{3}\Bigl[\frac{\sin^2\rho}{\cos\rho}
+   +n\Bigl(\Bigl(1-\frac{1+\cos\rho}{n}\Bigr)^{-2}-1\Bigr)\Bigr].
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $z\in\Sph^2$ let $D(z)$ be the spherical distance from $z$ to the
+nearest site. The ray from the origin through $z$ leaves $P$ at
+distance $\sec D(z)$, and $D<\pi/2$ since $P$ is bounded. Hence
+$3V(P)=\int_{\Sph^2}\sec^3D\dd\sigma$. Let $p$ be the circumcentre of
+the triangle in question. Its circumscribed cap contains no site and
+has radius at least $\rho$, so the open cap of radius $\rho$ about $p$
+contains no site. Hence $D(z)\ge\rho-r$ for a point $z$ at distance
+$r\le\rho$ from $p$. The cap contributes at least
+\[
+ 2\pi\int_0^\rho\sec^3(\rho-r)\sin r\dd r=\pi\,\frac{\sin^2\rho}{\cos\rho}.
+\]
+The complement of the cap has area $2\pi(1+\cos\rho)$. Divide it into
+$n$ measurable pieces according to the nearest site. The piece $A_i$
+of $u_i$ lies in the open hemisphere about $u_i$, and on it the
+integrand is $\sec^3$ of the distance to $u_i$, which increases with
+the distance. Among subsets of that hemisphere of the same area
+$a_i$, the integral is least for the disc about $u_i$, where it
+equals $M(a_i)=\pi\bigl[(1-a_i/2\pi)^{-2}-1\bigr]$. The function $M$
+is convex on $[0,2\pi)$, so $\sum_iM(a_i)\ge nM\bigl(2\pi(1+\cos\rho)/n\bigr)$.
+\end{proof}
+
+We use Lemma~\ref{l:cap} only through two numerical facts:
+\begin{equation}\label{e:capnum}
+\begin{aligned}
+  b_7(74.7^\circ)&=7.2784\ldots>10\tan\frac{\pi}{5}=7.2654\ldots,\\
+  b_{32}(45.1^\circ)&=4.62457\ldots>V_{32}=4.62441\ldots
+\end{aligned}
+\end{equation}
+So a configuration of seven sites with $V(P)\le10\tan(\pi/5)$ has all
+Delaunay circumradii below $74.7^\circ$, and one of thirty-two sites
+with $V(P)\le V_{32}$ has all of them below $45.1^\circ$.
+
+\begin{remark}\label{r:cap2}
+The verification of Proposition~\ref{p:four} up to $45.1^\circ$
+covers more than is needed. For $n=32$ suppose
+some circumradius is at least
+$\rho_0=\arccos(5/6)=33.557\ldots^\circ$. Put
+$w=\arccos(15/16)$ and $z=\rho_0-w$. The concentric cap of radius
+$z$ lies in the empty cap, so its contribution to $3V(P)$ is at
+least
+\[
+ 2\pi\int_0^z\sec^3(\rho_0-r)\sin r\dd r
+   =\pi\cos\rho_0\,(\tan\rho_0-\tan w)^2 .
+\]
+Use the disc estimate on the complement of area $2\pi(1+\cos z)$.
+Since $\cos z=(75+\sqrt{341})/96$, we obtain
+\[
+ V(P)\ge\frac{\pi}{3}\left[
+ \frac{65-3\sqrt{341}}{135}
+ +32\left(\left(\frac{3072}{2901-\sqrt{341}}\right)^2-1\right)
+ \right]>4.62445>V_{32},
+\]
+using $\pi>3.14159$ and $18.46618<\sqrt{341}<18.46619$. So a
+configuration with $V(P)\le V_{32}$ has all circumradii below
+$\rho_0$.
+\end{remark}
+
+\section{Thirty-two faces}\label{s:32}
+
+\subsection{The triangle \texorpdfstring{$T_0$}{T0} and the constants}
+Let $T_0$ be the spherical triangle with angles $(2\pi/5,\pi/3,\pi/3)$.
+By the cosine rule for angles its sides are $a$ with $\cos a=\sqrt5/3$,
+opposite the angle $2\pi/5$, and $b=c$ with $\cos b=b_0$. In the
+notation \eqref{e:xy}, $\tan(a/2)=x$ and $\tan(b/2)=y$, and
+\eqref{e:corner} at a corner of angle $\pi/3$ gives
+\[
+ s_a=\frac{2y-x}{\sqrt3},\qquad s_b=s_c=\frac{2x-y}{\sqrt3},\qquad
+ m^*:=\tau(T_0)=\frac{xs_a+2ys_b}{3}=\frac{V_{32}}{60}.
+\]
+Near $T_0$ regard $\tau$ as a function of the three angles $(A,B,C)$
+and put
+\[
+ \lambda_5:=\frac{\partial\tau}{\partial A}(T_0),\qquad
+ \lambda_6:=\frac{\partial\tau}{\partial B}(T_0)=\frac{\partial\tau}{\partial C}(T_0).
+\]
+At $T_0$, \eqref{e:da} reads
+$\dd a=2\sin\frac{2\pi}{5}\,(\dd A+b_0\dd B+b_0\dd C)$ and
+$\dd b=\sqrt3\,(\dd B+\frac{\sqrt5}{3}\dd C+b_0\dd A)$, and
+$\tan^2R=x^2+s_a^2$. By \eqref{e:dtau}, with $U=2\sin(2\pi/5)(1+x^2)s_a$,
+$W=\sqrt3\,(1+y^2)s_b$ and $J=(x^2+s_a^2)/6$,
+\begin{equation}\label{e:lam}
+\begin{aligned}
+ \lambda_5&=J+\frac{U+2b_0W}{3}=0.4040041578\ldots,\\
+ \lambda_6&=J+\frac{b_0U+(1+\sqrt5/3)W}{3}=0.4033071994\ldots
+\end{aligned}
+\end{equation}
+Finally let
+\[
+   \kappa=0.4226414624437597 .
+\]
+We distinguish two classes of labels, $\mathrm L$ and $\mathrm H$, and
+put $\lambda_{\mathrm L}=\lambda_5$, $\vartheta_{\mathrm L}=2\pi/5$,
+$\lambda_{\mathrm H}=\lambda_6$, $\vartheta_{\mathrm H}=\pi/3$. For a
+spherical triangle $T$ whose corners $0,1,2$ carry classes
+$\gamma_0,\gamma_1,\gamma_2$, exactly $k$ of them equal to $\mathrm L$, let
+\begin{equation}\label{e:pk}
+ P_k(T)=\tau(T)-\sum_{i=0}^2\lambda_{\gamma_i}\bigl(\alpha_i-\vartheta_{\gamma_i}\bigr)
+        -m^*-\frac{\kappa\,(k-1)}{5}.
+\end{equation}
+The side $i$, opposite corner $i$, receives the class $X_i\in
+\{\mathrm{LL},\mathrm{LH},\mathrm{HH}\}$ given by the classes of its two
+endpoints. By the definition of the constants, $P_1(T_0)=0$ when the
+corner of $T_0$ with angle $2\pi/5$ carries the class $\mathrm L$, and
+the gradient of $P_1$ vanishes there.
+
+\begin{proposition}[Four inequalities, computer-assisted]\label{p:four}
+There are three functions $G_{\mathrm{LL}}$, $G_{\mathrm{LH}}$,
+$G_{\mathrm{HH}}$ from $[0,\pi)\times\RR$ to $\RR$, each odd and
+non-decreasing in the second variable for every value of the first,
+such that for $k=0,1,2,3$ and
+every spherical triangle $T$ with circumradius at most $45.1^\circ$
+and classes on its corners, exactly $k$ of them $\mathrm L$,
+\begin{equation}\label{e:four}
+  \Phi_k(T):=P_k(T)-\sum_{i=0}^2G_{X_i}\bigl(\theta_i,s_i\bigr)\ \ge\ 0 .
+\end{equation}
+Equality holds exactly when $k=1$ and $T$ is congruent to $T_0$ with
+the class $\mathrm L$ at the corner of angle $2\pi/5$. Moreover
+\begin{equation}\label{e:window}
+   \frac{\pi\lambda_6}{3}=0.42234\ldots\ <\ \kappa\ <\ \frac{\pi\lambda_5}{3}=0.42307\ldots
+\end{equation}
+\end{proposition}
+The functions are specified, and the proof is described, in
+Section~\ref{s:comp}.
+
+\subsection{The count}
+\begin{lemma}\label{l:count}
+Let $G$ be a Delaunay triangulation of $32$ sites all of whose
+triangles have circumradius at most $45.1^\circ$. Give a site the
+class $\mathrm L$ if its degree $d_v$ in $G$ is at most $5$ and the
+class $\mathrm H$ otherwise, and let
+$X=\sum_{v\in\mathrm L}(5-d_v)\ge0$ and
+$Y=\sum_{v\in\mathrm H}(d_v-6)\ge0$. Then
+\begin{equation}\label{e:count}
+ V(P)-V_{32}\ \ge\ \sum_{T\in G}\Phi_{k(T)}(T)
+   +\frac{2\pi\lambda_5-6\kappa}{5}\,X+\Bigl(\kappa-\frac{\pi\lambda_6}{3}\Bigr)Y ,
+\end{equation}
+where $k(T)$ is the number of corners of $T$ of class $\mathrm L$.
+Both coefficients are positive.
+\end{lemma}
+\begin{proof}
+$G$ has $60$ triangles, and $\sum_Tk(T)=D_{\mathrm L}$, the sum of
+the degrees of the sites of class $\mathrm L$. Let $n_{\mathrm L}$ be
+their number. Euler's formula gives $\sum_v(6-d_v)=12$, that is,
+$n_{\mathrm L}+X-Y=12$, so
+$D_{\mathrm L}=5n_{\mathrm L}-X=60+5Y-6X$. The angles at each site
+add up to $2\pi$, hence
+\[
+ \sum_T\sum_{i}\lambda_{\gamma_i}(\alpha_i-\vartheta_{\gamma_i})
+ =\sum_v\lambda_{\gamma(v)}\bigl(2\pi-d_v\vartheta_{\gamma(v)}\bigr)
+ =\frac{2\pi\lambda_5}{5}X-\frac{\pi\lambda_6}{3}Y .
+\]
+With Lemma~\ref{l:dec}(b) and \eqref{e:pk},
+\[
+ V(P)=\sum_T\tau(T)=\sum_TP_{k(T)}(T)+60m^*+\frac{\kappa}{5}(5Y-6X)
+      +\frac{2\pi\lambda_5}{5}X-\frac{\pi\lambda_6}{3}Y .
+\]
+Both triangles on an edge $e$ assign to it the same class, so they
+use the same function $G_{X}(\theta_e,\cdot)$, and
+$G_X(\theta_e,s_{e,T})+G_X(\theta_e,s_{e,T'})\ge0$ by
+Lemma~\ref{l:dec}(a). Hence
+$\sum_TP_{k(T)}(T)\ge\sum_T\Phi_{k(T)}(T)$. The coefficients are
+positive by \eqref{e:window}.
+\end{proof}
+Vertices of degree $3$, $4$ or at least $7$ need no separate
+treatment: they contribute to $X$ or $Y$. The bound on the
+circumradii is needed only to apply Proposition~\ref{p:four}.
+
+\subsection{The extremal configuration}
+\begin{lemma}\label{l:att}
+The convex hull of $L\cup H$ has $60$ triangular faces. Their radial
+projections are congruent to $T_0$, with the angle $2\pi/5$ at the
+point of $L$. In particular $V(P_{32})=60\,m^*=V_{32}$.
+\end{lemma}
+\begin{proof}
+Let $\delta=1/\sqrt5$ be the scalar product of adjacent vertices of
+the icosahedron. Non-adjacent distinct vertices have scalar product
+$-\delta$ or $-1$. For $p\in L$ and $h\in H$, with $h$ the normalised sum
+of the vertices $p_1,p_2,p_3$ of a face, $\langle p,h\rangle
+=\sum_i\langle p,p_i\rangle/\sqrt{3+6\delta}\le b_0$, with equality
+exactly if $p$ is a vertex of that face. Let $p,q$ be adjacent
+vertices and $h,h'$ the two faces containing both. Put
+$\eta=(1-b_0)/(b_0-\delta)=2/(1+3b_0)\in(0,1)$ and
+$f(z)=\langle z,p+\eta q\rangle$. On $H$ the maximum of $f$ is
+$(1+\eta)b_0$, attained only at $h$ and $h'$. Further
+$f(p)=1+\eta\delta=(1+\eta)b_0$, and $f\le\delta+\eta<1+\eta\delta$ on
+$L\setminus\{p\}$. So $p,h,h'$ span a face of the hull. The $60$
+ordered pairs $(p,q)$ give $60$ distinct triangular faces, and a
+polytope with $32$ vertices has at most $60$ faces. The rotation
+group of the icosahedron permutes these triangles transitively, and
+each of them is mapped to itself by the reflection in the plane
+through $0$, $p$ and $q$, which exchanges $h$ and $h'$. There are five
+of them around each point of $L$ and six around each point of $H$, so
+their angles are $2\pi/5$ at $p$ and $\pi/3$ at $h$ and $h'$.
+\end{proof}
+\begin{remark}\label{r:dual}
+In the polar polyhedron $P_{32}$ the vertex indexed by $(p,q)$ is
+joined to the one indexed by $(q,p)$ and to the two indexed by
+$(p,r)$ with $r$ next to $q$ around $p$. These are exactly the
+adjacencies of the truncated icosahedron. The face at $p$ is a
+regular pentagon by fivefold symmetry. Around each $h$ the
+neighbours alternate between $H$ and $L$. By Lemma~\ref{l:dec}(a)
+the hexagon has alternating side lengths $2s_a$ and $2s_b$,
+distinct since $x\ne y$. Finally $\conv(L\cup H)$ and its polar
+body are centrally symmetric, so an orthogonal image under a map
+$U$ of determinant $-1$ is also the image under the rotation $-U$.
+\end{remark}
+
+
+\begin{lemma}\label{l:rigid}
+Let $G$ be a triangulation of $\Sph^2$ by spherical triangles with
+vertices of classes $\mathrm L$ and $\mathrm H$ such that every
+triangle is congruent to $T_0$, with exactly one vertex of class
+$\mathrm L$, at its angle $2\pi/5$. Then the vertex set is the image
+of $L\cup H$ under an orthogonal map.
+\end{lemma}
+\begin{proof}
+Let $G_0$ be the triangulation of Lemma~\ref{l:att}. Apply an
+orthogonal map that carries one triangle $T$ of $G$ to a triangle of
+$G_0$, respecting classes. Let $T'$ be the triangle of $G$ across a
+side $e$ of $T$. If $e$ joins two vertices of class $\mathrm H$, the
+third vertex of $T'$ has class $\mathrm L$. Otherwise it has
+class $\mathrm H$. In both cases its distances from the two endpoints of
+$e$ are prescribed by $T_0$, which leaves two points, mirror images
+in the plane spanned by $e$, and it lies on the side opposite to $T$.
+The same holds in $G_0$. So $T'$ is a triangle of $G_0$. The triangles
+of $G$ are connected through common sides, hence all of them belong to
+$G_0$, and since both triangulations cover the sphere they coincide.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:32}}
+By Lemma~\ref{l:red} it suffices to show that $V(P)\ge V_{32}$ for
+every configuration of $32$ sites, with equality only for images of
+$L\cup H$ under orthogonal maps, which are also images under
+rotations by Remark~\ref{r:dual}. Lemma~\ref{l:att} shows that
+equality holds for these. Let $u_1,\dots,u_{32}$ be sites with
+$V(P)\le V_{32}$, and let $G$ be a Delaunay triangulation. By
+Lemma~\ref{l:cap} and \eqref{e:capnum} all circumradii are below
+$45.1^\circ$. By Lemma~\ref{l:count} and
+Proposition~\ref{p:four}, $V(P)-V_{32}\ge0$. Hence $V(P)=V_{32}$,
+so $X=Y=0$ and $\Phi_{k(T)}(T)=0$ for every triangle. By the equality
+statement of Proposition~\ref{p:four}, every triangle has exactly one
+corner of class $\mathrm L$ and is congruent to $T_0$ with that
+corner at the angle $2\pi/5$. Lemma~\ref{l:rigid} completes the
+proof. \qed
+
+\section{Seven faces}\label{s:seven}
+
+A triangulation of $\Sph^2$ with seven vertices is one of five
+combinatorial types, with degree sequences
+\[
+ 4^55^2,\qquad 3\,4^35^3,\qquad 3^24^25^26,\qquad 3^24^36^2,\qquad 3^35^36 .
+\]
+To see this, delete a vertex of degree three and fill its link
+by a triangle. For more than four vertices this triangle cannot
+already be a face, since that would close a tetrahedral sphere.
+Call the inverse move stacking. On five vertices the degree sum
+forces a vertex of degree three, so the result is the face-transitive
+triangular bipyramid. On six vertices minimum degree four gives
+the octahedron, since the missing edges form a perfect matching
+and all eight possible triangles must occur. Otherwise we stack
+on the triangular bipyramid. Equivalently, start with a tetrahedron
+$uvwx$ and stack $y,z$ on $uvw,uvx$, respectively. The symmetries
+$(u\,v)$ and $(w\,x)(y\,z)$ act transitively within each of the
+three face types of degrees $345,355,445$. Stacking on the
+octahedron or on these types in order gives the last four
+sequences displayed above.
+
+On seven vertices with minimum degree four, a vertex of maximum
+degree has degree five or six by the degree sum $30$. The disc
+complementary to its open star has at most one interior vertex.
+Any chord of the boundary cuts off on at least one side a polygon
+with no interior vertex. A smallest such polygon over all chords
+is a triangle, since a further diagonal would cut off a smaller
+one. Its middle boundary vertex has degree three on the sphere,
+a contradiction. With no chords, the hexagon with no interior
+vertex is impossible and the pentagon with one interior vertex
+must be a fan. This gives the first type, the pentagonal bipyramid.
+
+In the realisation coming from the right regular pentagonal prism
+circumscribed about $B^3$, the two apexes of degree $5$ are
+antipodal and the five other sites are equally spaced on their
+equator. The ten triangles are congruent to the triangle $T'_0$
+with sides $(2\pi/5,\pi/2,\pi/2)$ and angles
+$(2\pi/5,\pi/2,\pi/2)$, for which $\tau(T'_0)=\tan(\pi/5)$. Let
+\[
+ \lambda_{\mathrm P}=3-\sqrt5,\qquad
+ \lambda_{\mathrm E}=\frac{5-\sqrt5}{3},\qquad
+ c_0=\sqrt{5-2\sqrt5}-\frac{\pi\,(43-11\sqrt5)}{15}.
+\]
+The first two are the partial derivatives of $\tau$ with respect to
+the angles at $T_0'$, at the apex and at the other two corners.
+Indeed put $t=\tan(\pi/5)$, so $t^2=5-2\sqrt5$. At $T'_0$ the
+half-tangents are $(t,1,1)$ and the offsets are $(1,t,t)$ by
+\eqref{e:corner}, so $\tan^2R=1+t^2$. Here \eqref{e:da} reads
+$\dd a=\dd A$ and
+$\dd b=(\dd B+\cos\frac{2\pi}{5}\dd C)/\sin\frac{2\pi}{5}$, and
+$t\,(1+\cos\frac{2\pi}{5})=\sin\frac{2\pi}{5}$. By \eqref{e:dtau}
+the derivatives with respect to the three angles are
+\[
+ \left(\frac{1+t^2}{2},\ \frac{5+t^2}{6},\ \frac{5+t^2}{6}\right)
+  =(\lambda_{\mathrm P},\lambda_{\mathrm E},\lambda_{\mathrm E}).
+\]
+Also $c_0=t-\frac{2\pi}{5}\lambda_{\mathrm P}-\pi\lambda_{\mathrm E}$,
+so $10c_0+2\pi(5\lambda_{\mathrm E}+2\lambda_{\mathrm P})=10t$.
+
+\begin{proposition}[Seven faces, computer-assisted]\label{p:seven}
+\begin{enumerate}
+\item[(a)] There are two functions $G_{\mathrm E}$, $G_{\mathrm P}$
+from $[0,\pi)\times\RR$ to $\RR$, odd and non-decreasing in the
+second variable, such that every spherical triangle $T$ with circumradius at
+most $74.7^\circ$ and labelled corners $0,1,2$ satisfies
+\[
+ \tau(T)-\lambda_{\mathrm P}\alpha_0-\lambda_{\mathrm E}(\alpha_1+\alpha_2)
+ -G_{\mathrm E}(\theta_0,s_0)-G_{\mathrm P}(\theta_1,s_1)-G_{\mathrm P}(\theta_2,s_2)\ \ge\ c_0,
+\]
+with equality exactly when $T$ is congruent to $T_0'$ with corner $0$
+at the angle $2\pi/5$.
+\item[(b)] For each of the other four combinatorial types $G$
+there are numbers $\lambda_v,c_T$ and functions $F_{T,e}$ as in
+Lemma~\ref{l:cert}, admissible in pairs on every edge for every
+$\theta\in(0,\pi)$, such that \eqref{e:star} holds strictly for
+each face $T$ of $G$ and every labelled spherical triangle $T^*$
+of circumradius at most $74.7^\circ$. The quantity
+$\sum_T c_T+2\pi\sum_v\lambda_v$ is at least $7.2899$, $7.7348$,
+$8.0202$ and $7.6880$ for the types $3\,4^35^3$, $3^24^25^26$,
+$3^24^36^2$ and $3^35^36$, respectively.
+\end{enumerate}
+\end{proposition}
+
+\subsection*{Proof of Theorem~\ref{t:seven}}
+By Lemma~\ref{l:red} it suffices to consider seven sites.
+The prism just described has base area $5\tan(\pi/5)$ and
+height $2$, so $V=10\tan(\pi/5)=7.2654\ldots$.
+Let $u_1,\dots,u_7$ be sites with $V(P)\le10\tan(\pi/5)$
+and $G$ a Delaunay triangulation. By
+Lemma~\ref{l:cap} and \eqref{e:capnum} all circumradii are below
+$74.7^\circ$. If $G$ is not the bipyramid,
+Proposition~\ref{p:seven}(b) and Lemma~\ref{l:cert} give
+$V(P)\ge7.2899>10\tan(\pi/5)$, a contradiction. So $G$ is the
+bipyramid. Apply Lemma~\ref{l:cert} with $\lambda_{\mathrm P}$ at
+the two apexes, $\lambda_{\mathrm E}$ at the other five vertices,
+$c_T=c_0$, the function $G_{\mathrm E}$ on the five edges joining
+vertices of degree $4$ and $G_{\mathrm P}$ on the ten edges at the
+apexes. This gives
+$V(P)\ge10c_0+2\pi(5\lambda_{\mathrm E}+2\lambda_{\mathrm P})
+=10\tan(\pi/5)$. If equality holds, every triangle is congruent to
+$T_0'$ with the apex at the angle $2\pi/5$. All five equatorial
+sites are perpendicular to both apexes. If the apex vectors were
+independent their common perpendicular space would meet $\Sph^2$
+in only two points. Thus the distinct apexes are antipodal.
+Consecutive sites on their equator are separated by $2\pi/5$,
+as seen from either apex. These are precisely the contact points
+of the stated prism. \qed
+
+\section{The computer-assisted part}\label{s:comp}
+
+\subsection{What is proved}
+The computational inputs are Propositions~\ref{p:four}
+and~\ref{p:seven} and the strict comparisons in \eqref{e:capnum}
+and \eqref{e:window}. The ancillary files contain the data and the
+verification programs. We use zero-based indices.
+
+\emph{Thirty-two faces.} In \texttt{cert32\_C.json} the arrays are
+in \texttt{nodes}, with key \texttt{HL} for $\mathrm{LH}$.
+The knots and $\kappa$ are exact decimal fractions. The fields
+\texttt{mstar}, \texttt{lam5} and \texttt{lam6} are approximations
+only. We use the exact value $m^*$ and the exact derivatives
+$\lambda_5,\lambda_6$ defined in Section~\ref{s:32}.
+The functions $G_X$, $X\in\{\mathrm{LL},\mathrm{LH},\mathrm{HH}\}$,
+are given by integer arrays $N^X_{ij}$, $0\le i\le45$,
+$0\le j\le35$, on the grid of knots
+\[
+\begin{aligned}
+ (\vartheta_i)&=(0,\,0.06,\,\dots,\,0.42,\ 0.45,\,0.47,\,\dots,\,0.99,\ 1,\,1.06,\,\dots,\,1.54),\\
+ (\sigma_j)&=(0,\,0.02,\,\dots,\,0.5,\ 0.55,\,\dots,\,1).
+\end{aligned}
+\]
+Let $B_X$ interpolate $2^{-30}N^X_{ij}$ bilinearly on this grid. Put
+\[
+ G_X(\theta,s)=\operatorname{sign}(s)\,
+ B_X\bigl(\min(\theta,1.54),\min(|s|,1)\bigr).
+\]
+Integer comparisons give $N^X_{i0}=0$ and
+$N^X_{ij}\le N^X_{i,j+1}$. Linear interpolation in $\theta$ takes
+convex combinations of non-decreasing rows, so clipping and odd
+extension give functions that are odd and non-decreasing in $s$.
+For the labelled $T_0$ the edge terms of $\Phi_1$ are
+$G_{\mathrm{HH}}(a,s_a)$ and twice $G_{\mathrm{LH}}(b,s_b)$. Each
+vanishes throughout a neighbourhood of its argument.
+For $R\le45.1^\circ$ we have $\theta\le2R<1.5743$ and
+$|s|\le\tan R\le\tan(45.1^\circ)<1.0035$.
+Both upper clips are needed on this domain.
+
+\emph{Seven faces.} In \texttt{bip\_cert.json} the arrays
+\texttt{GE\_numerators} and \texttt{GP\_numerators} give
+$G_{\mathrm E},G_{\mathrm P}$ on $(i/10,j/10)$,
+$0\le i\le27$, $0\le j\le37$, with odd extension in $s$ and
+clipping to the grid.
+All seven-face table entries are the stored integers divided by
+$2^{20}$.
+
+The files \texttt{exact\_g1.json} through \texttt{exact\_g4.json}
+are in the order of Proposition~\ref{p:seven}(b). Use
+$\lambda_v=\texttt{lam\_num}[v]/2^{60}$ and
+$c_T=\texttt{c\_num}[t]/2^{60}$ for triangle number $t$.
+Corner $i$ is vertex \texttt{triangles}[$t$][$i$].
+The record \texttt{terms}[$t$][$i$] specifies the key of a table
+$H$ in \texttt{tables} and a sign $\epsilon$ for the opposite side.
+Take the node integers from \texttt{numerators} and put
+\[
+ F_{T,e_i}(\theta,s)=\epsilon H(\theta,\epsilon s).
+\]
+The grid is $(i/5,j/5)$ with $0\le i\le14$ and $-19\le j\le19$.
+For a general table read column $j+19$. For an odd table read
+column $j$ for $j\ge0$ and extend oddly. In every case clip to
+the grid and interpolate bilinearly. The bounds
+$\theta\le2R<2.7$ and $|s|\le\tan(74.7^\circ)<3.7$
+keep the arguments in range. We check monotonicity on integer rows
+and the zero column at $s=0$ for odd tables. The two records at an
+edge use the same table, with opposite signs for a general table
+and two plus signs for an odd one. This proves admissibility.
+
+\subsection{How it is proved}
+Up to orthogonal maps a labelled triangle is determined by $R$
+and the central angles $\psi_i$ of the three arcs on its
+circumcircle. Arc $i$ joins the other two vertices and avoids
+vertex $i$. Thus $\psi_i>0$, $\sum_i\psi_i=2\pi$, and
+$h_i=\psi_i/2$ is the planar chord angle at vertex $i$.
+With indices modulo three and $\operatorname{atan2}$ taking
+values in $[0,\pi]$ here, we have
+\[
+\begin{gathered}
+ \sin\frac{\theta_i}{2}=\sin R\,\sin h_i,\qquad
+ s_i=\frac{\tan R\,\cos h_i}{\cos(\theta_i/2)},\qquad
+ \tau=\frac{\sin^2R}{3\cos R}\sum_{i}\frac{\sin h_i\cos h_i}{1-\sin^2R\,\sin^2h_i},\\
+ \alpha_i=\pi-\varphi_{i+1}-\varphi_{i+2},\qquad
+ \varphi_i=\operatorname{atan2}\bigl(\cos R\,\sin h_i,\ \cos h_i\bigr).
+\end{gathered}
+\]
+The first formula follows from the chord length and the second
+from Lemma~\ref{l:s}, including the sign of $\cos h_i$.
+For the angles put the circumcentre at the north pole.
+In the tangent basis pointing east and north at vertex $i$,
+the directions to the next and previous vertices are proportional
+to $(\cos h_j,\cos R\sin h_j)$ and
+$(-\cos h_k,\cos R\sin h_k)$, respectively, where $2h_j,2h_k$
+are the corresponding gaps. This follows by projecting the two
+chords on the basis. The function $\varphi(h)$ is increasing and
+$\varphi(\pi-h)=\pi-\varphi(h)$. Since $h_j+h_k<\pi$, the included
+angle is $\pi-\varphi_j-\varphi_k$, also for a gap exceeding $\pi$.
+
+The closed parameter domain is $0\le R\le\rho$, $h_i\ge0$,
+$\sum_i h_i=\pi$. These formulas extend continuously in the
+parameters, since $\cos(\theta_i/2)\ge\cos R>0$.
+The first program covers it by the map
+\[
+ (h_0,h_1,h_2)=\pi(u,(1-u)v,(1-u)(1-v)),\qquad 0\le u,v\le1 .
+\]
+This is onto, by taking $u=h_0/\pi$ and, if $u<1$,
+$v=h_1/(\pi-h_0)$. For \eqref{e:four} we order the classes as
+$\mathrm{HHH},\mathrm{LHH},\mathrm{HLL},\mathrm{LLL}$ for
+$k=0,1,2,3$. Relabelling covers every ordering, and interchanging
+corners 1 and 2 preserves each slack, so $v\le1/2$ suffices here.
+The second program uses $(R,h_0/\pi,h_1/\pi)$ on the product of
+an interval and a triangle.
+
+We enclose the slack (left side minus right side) on each cell
+by outward-rounded interval arithmetic. We use direct evaluation
+and a mean value bound. For a point $p$ in the cell $C$, a slack
+$f$ and interval bounds $D_j$ on its partial derivatives, we use
+\[
+ f(z)\in f(p)+\sum_j D_j(z_j-p_j),\qquad z\in C .
+\]
+For a table we enclose the slopes of the pieces traversed, including
+zero in a clipped direction. This suffices even at knots. Along a
+segment in $C$ the arguments are analytic, so each knot level is
+met finitely often or the corresponding argument is constant there.
+On a grid line either adjacent formula gives the same tangential
+derivative. Integrating along the segment proves the inclusion.
+A fixed derivative sign permits restriction to the minimising face
+of a box. On a polyhedral cell the lower endpoint of the affine
+interval bound is concave in $z$, so it suffices to check its
+vertices.
+
+Cells beyond the radius cutoff are discarded. Every other final
+cell has a strictly positive lower bound on the part under
+consideration or is contained in a local box $N$ proved separately.
+All remaining cells are subdivided until these tests succeed.
+
+There are two local arguments, for $\Phi_1$ at $T_0$ and for the
+slack in Proposition~\ref{p:seven}(a) at $T'_0$.
+In each case corner $0$ has angle $2\pi/5$. By symmetry and the
+positive offsets the labelled point is given by
+\[
+ R=\arctan\sqrt{t_0^2+s_0^2},\quad
+ h_0=\arcsin\frac{\sin(\theta_0/2)}{\sin R},\quad
+ h_1=h_2=(\pi-h_0)/2 .
+\]
+Each computation encloses this point in the interior of its $N$
+and checks that the table entries used throughout $N$ vanish.
+The smooth slack has value and gradient zero by the exact
+identities in Sections~\ref{s:32} and~\ref{s:seven} and the chain
+rule. On every subbox of a partition of $N$, interval arithmetic shows
+that every matrix in the enclosure of its Hessian is positive definite.
+Taylor's formula on the segment from the labelled point to any
+other point of $N$ gives strict positivity there.
+The comparisons in \eqref{e:capnum} and \eqref{e:window}
+are verified by intervals.
+
+\subsection{Independent programs}\label{ss:two}
+Two independently written programs verified the four inequalities
+\eqref{e:four} and the $41$ inequalities of
+Proposition~\ref{p:seven}, including the local checks. They share
+the certificate data. A third verified \eqref{e:four} and
+\eqref{e:window}.
+
+The first uses binary64 intervals with outward rounding and series
+bounds for elementary functions. It assumes correctly rounded
+binary64 basic operations and square roots. Its initial boxes in
+$(R,u,v)$ cover $[0,51/64]\times[0,1]\times[0,1/2]$ for thirty-two
+faces and $[0,21/16]\times[0,1]^2$ for seven. The counts of final
+boxes over the respective inequalities are
+\[
+\begin{array}{c|rrrr}
+ n&\text{positive bound}&\text{inside }N&\text{beyond cutoff}&\text{total}\\
+ 32&9{,}882{,}244&1{,}144&6{,}769&9{,}890{,}157\\
+ 7&16{,}501{,}737&580&104{,}655&16{,}606{,}972
+\end{array}
+\]
+For seven faces it uses the rational grids above. For thirty-two
+faces it takes the nearest binary64 numbers as knots, including
+the last knot for clipping. Its enclosure of $\kappa$ includes
+the exact decimal.
+The counts are those of its first complete runs. The copy in the
+ancillary files includes later revisions, which are listed there.
+
+A separate integer interval program checked the exact tilings of
+all $45$ initial domains and the exclusions. It repeated the
+positive lower bound tests for all $312{,}588$ such boxes for the
+bipyramid, for samples of $3{,}000$ per triangle in the four other
+seven-vertex types and for at least $10{,}000$ per inequality
+in \eqref{e:four}. It also repeated the local check for $T_0$ and
+the counting and cap comparisons for thirty-two faces.
+
+The second program uses Arb ball arithmetic \cite{arb}, the exact
+decimal knots and $\kappa$, and its own subdivisions and local boxes.
+For thirty-two faces through $45.1^\circ$ it proved positive
+bounds on $2{,}892{,}965$ cells and placed $1{,}116$ in $N$.
+For seven faces through $74.7^\circ$ the corresponding counts
+were $9{,}865{,}747$ and $444$. There were no unresolved cells.
+It also checked admissibility, the list of triangulations, the
+four totals in Proposition~\ref{p:seven}(b), \eqref{e:capnum}
+and \eqref{e:window}. As a consistency check it compared numerical
+enclosures of \eqref{e:lam} with those from differentiation.
+For thirty-two faces it also verified all four inequalities with
+the knots and $\kappa$ rounded to binary64, and repeated both
+versions on the smaller domain of Remark~\ref{r:cap2}.
+
+The third program was written independently of the other two,
+from the statements and the data files. It uses its own binary64
+interval arithmetic with directed rounding and its own series
+bounds, the exact decimal knots and $\kappa$, its own coordinates
+and its own local box. For thirty-two faces through
+$45.1^\circ$ it proved $\Phi_0,\Phi_2,\Phi_3>4.9\cdot10^{-6}$ and
+$\Phi_1>10^{-9}$ outside its local box, on $767{,}095$ final cells,
+with $760$ further cells inside the local box and none unresolved.
+
+The first verification also implies the assertion for the exact
+decimal grid. Dividing adjacent differences of the node values
+by the corresponding decimal knot spacings gives absolute slopes
+less than $1/25$ in each direction, hence the same bounds inside
+every cell. In each coordinate map the rounded knots to the
+decimal ones by linear interpolation between consecutive knots.
+The rounded-grid interpolant equals the decimal-grid interpolant
+at the mapped arguments. After clipping, the changes from the
+decimal-grid arguments are at most $2^{-53}$ in $\theta$ and
+$2^{-54}$ in $|s|$, by the rounding bounds at the knots and
+linearity between them. This holds also between two versions of
+the last knot, by constant extension. The change in the slack is
+at most $3(2^{-53}+2^{-54})/25<3\cdot10^{-17}$.
+Every positive box bound in the first verification of
+\eqref{e:four} exceeds $2.6\cdot10^{-15}$.
+For the remaining boxes the first program's $N$ lies in
+\[
+ (.3959,.3962)\times(.3758,.3761)\times(.4998,.5002)
+\]
+in the coordinates $(R,u,v)$.
+Substitution in the formulas of the preceding subsection puts
+$(\theta,s)$ in $(.72,.74)\times(.16,.18)$ for $\mathrm{HH}$
+and in $(.64,.66)\times(.24,.26)$ for both $\mathrm{LH}$ sides.
+The $\mathrm{HH}$ nodes through $(.75,.22)$ in both coordinates
+and the $\mathrm{LH}$ nodes through $\theta=.73$ at all offsets
+are zero. Thus on $N$ the slack is unchanged.
+
+As a numerical check we tested the decomposition and the
+thirty-two-face summation on configurations including cocircular
+sites and vertices of degrees ranging from $3$ to $12$.
+
+\section{Remarks}\label{s:eight}
+
+\begin{remark}[Which face numbers]\label{r:which}
+At a triangle where \eqref{e:star} is sharp its left side has
+a minimum. A useful test when the edge terms vanish locally
+is to set $\lambda_i=\partial_{\alpha_i}\tau$ at that triangle
+and examine the Hessian of $\tau-\sum_i\lambda_i\alpha_i$.
+Consider congruent triangles with angles $2\pi/d_i$, where $d_i$
+are the degrees at the three vertices. Examples include the
+bipyramids dual to right regular $(n-2)$-gonal prisms with $n$
+faces. In the inscribed problem concavity makes each such
+configuration optimal among the inscribed realisations of its
+triangulation containing the origin \cite[Remark~3.20]{hoe}. In addition to the regular cases we tested the degree triples
+$(3,4,4)$, $(5,4,4)$, $(6,4,4)$, $(7,4,4)$, $(8,4,4)$, $(3,6,6)$,
+$(4,6,6)$, $(5,6,6)$, $(4,6,8)$ and $(4,6,10)$. Numerically, the
+Hessian was positive definite for $(5,4,4)$ and $(5,6,6)$, and
+appeared indefinite or singular for the other triples on this
+list. The test alone does not decide whether a certificate exists.
+\end{remark}
+
+\begin{remark}[Eight faces, numerical observations]\label{r:eight}
+We have no proof of optimality for eight faces. For polyhedra
+circumscribed about $B^3$ the smallest volume we found numerically
+was $V\simeq6.7009171036$, with $27V\simeq180.92476$.
+The candidate has symmetry $D_{2d}$ and four isosceles trapezoids
+and four pentagons, of the type proposed by Goldberg
+\cite[Table~2]{gold}. Its eight outward unit normals are given
+approximately by
+\[
+ (\pm\sin t_j,0,\cos t_j),\quad(0,\pm\sin t_j,-\cos t_j),
+ \qquad j=1,2,
+\]
+where $t_1\simeq36.813757^\circ$ and $t_2\simeq105.251799^\circ$.
+Its Delaunay triangles have two shapes. We did not find a sharp
+certificate of the form \eqref{e:star}. In one experiment with
+each side length sampled within $0.15$ radians of its candidate
+value, the linear program gave about $6.69265$, a shortfall of
+about $0.0083$. This sampled value provides no certified lower
+bound for the continuous problem. We also found a numerical saddle
+at volume $6.7151962\ldots$, about $0.21\%$ higher. At this
+non-simple configuration the numerical Hessian for each of the two
+choices of diagonal had one negative eigenvalue.
+\end{remark}
+
+\begin{remark}[A constant-volume family]
+For $0\le s\le1/3$ put $c=\sqrt{1-s^2}$. Take as unit normals
+$\pm e_3$ and
+\[
+ (c\cos(k\pi/3),c\sin(k\pi/3),(-1)^k s),\qquad 0\le k<6 .
+\]
+The section at height $z$, $|z|\le1$, is the intersection
+of two oppositely oriented concentric equilateral triangles of
+inradii $r_\pm=(1\pm sz)/c$. Neither radius exceeds twice the
+other. Cutting from the first triangle three corners of altitude
+$2r_+-r_-$ gives section area
+\[
+ 3\sqrt3\,r_+^2-\sqrt3(2r_+-r_-)^2
+ =\sqrt3(2-6s^2z^2)/c^2 .
+\]
+Integration from $-1$ to $1$ gives $4\sqrt3$ throughout.
+At $s=0$ we have a regular hexagonal prism. For $0<s<1/3$ there
+are two hexagons and six quadrilaterals. At $s=1/3$ the north
+pole and the three side normals of negative height have pairwise
+scalar product $-1/3$. Together with their antipodes these are the
+vertices of a cube on the sphere, giving a regular octahedron.
+This explains the equal volumes of the regular octahedron and the
+regular hexagonal prism noted by \lin\ \cite[\S22]{lin99}.
+\end{remark}
+
+\begin{remark}[Five and six faces]
+For six faces \eqref{e:ft} is sharp. For five faces there is
+no analogue of Proposition~\ref{p:seven}(a) with odd non-decreasing
+edge functions giving the sharp prism total, even locally.
+At the triangular bipyramid triangle the angles are
+$(2\pi/3,\pi/2,\pi/2)$ and the offsets are $(1,\sqrt3,\sqrt3)$.
+All offsets stay positive nearby. Dropping the subtracted edge
+functions therefore preserves any lower bound there. For a sharp
+total the constant must equal the value of the resulting smooth
+expression at the stated triangle, since all six triangles have
+these labelled angles. Stationarity forces multipliers
+$(2,4/3,4/3)$ by Remark~\ref{r:dtau}.
+
+Now vary the angles as $(2\pi/3-2t,\pi/2+3t,\pi/2+3t)$.
+To compute the expansion, the formulas in Section~\ref{s:comp}
+give $\varphi_i=\pi/2+\alpha_i-\tfrac12\sum_j\alpha_j$,
+$\cot h_i=\cos R\cot\varphi_i$, and
+$(t_i,s_i)=\tan R\,(\sin\varphi_i,\cos\varphi_i)$.
+Since $\sum_{i<j}\cot h_i\cot h_j=1$, we get
+\[
+ 6\tau=\Bigl(\sum_{i<j}\cot\varphi_i\cot\varphi_j-1\Bigr)
+          \sum_i\sin(2\varphi_i).
+\]
+Substituting $(\pi/3-4t,\pi/6+t,\pi/6+t)$ for the $\varphi_i$
+gives $\tau=\sqrt3+4t+(128/3)t^3+O(t^4)$.
+The angle terms remove the linear term, so small negative $t$
+contradicts the lower bound.
+\end{remark}
+
+\begin{thebibliography}{99}
+\bibitem{bh} J.~D.~Berman and K.~Hanes, Volumes of polyhedra inscribed in
+ the unit sphere in $E^3$, \emph{Math. Ann.} \textbf{188} (1970), 78--84.
+\bibitem{bl} K.~Bezdek and Z.~L\'angi, \emph{Volumetric Discrete Geometry},
+ CRC Press, 2019.
+\bibitem{bmp} P.~Brass, W.~Moser and J.~Pach, \emph{Research Problems in
+ Discrete Geometry}, Springer, 2005.
+\bibitem{ft48} L.~\ft, The isepiphan problem for $n$-hedra,
+ \emph{Amer. J. Math.} \textbf{70} (1948), 174--180.
+\bibitem{ft64} L.~\ft, \emph{Regular Figures}, Pergamon Press, 1964.
+\bibitem{fl56} A.~Florian, Eine Ungleichung \"uber konvexe Polyeder,
+ \emph{Monatsh. Math.} \textbf{60} (1956), 130--156.
+\bibitem{gold31} M.~Goldberg, The isoperimetric problem for polyhedra
+ (abstract 403), \emph{Bull. Amer. Math. Soc.} \textbf{37} (1931), 834.
+\bibitem{gold} M.~Goldberg, The isoperimetric problem for polyhedra,
+ \emph{T\^ohoku Math. J.} \textbf{40} (1935), 226--236.
+\bibitem{hoe} S.~Hoehner, On maximum volume polytopes inscribed in the
+ sphere, \arx{2611.10777}, 2026.
+\bibitem{arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius
+ interval arithmetic, \emph{IEEE Trans. Comput.} \textbf{66} (2017), 1281--1292.
+\bibitem{klee} V.~Klee, \emph{Shapes of the Future: Some Unsolved Problems
+ in Geometry. Part II: Three Dimensions}, preliminary viewer's manual,
+ Mathematical Association of America, January 1972.
+\bibitem{kor} S.~Korotov, Two conjectures of Fejes T\'oth on extremal
+ volumes of four-polytopes, \arx{2612.34312}, 2026.
+\bibitem{lgt} A.~Lengyel, Zs.~G\'asp\'ar and T.~Tarnai, The roundest
+ polyhedra with symmetry constraints, \emph{Symmetry} \textbf{9} (2017), 41.
+\bibitem{lin69} L.~\lin, Propri\'et\'es g\'en\'erales des poly\`edres qui,
+ sous une \'etendue superficielle donn\'ee, renferment le plus grand
+ volume, \emph{Bull. Acad. Sci. St.-P\'etersbourg} \textbf{14} (1869),
+ cols.~257--269. Extract in \emph{Math. Ann.} \textbf{2} (1870), 150--159.
+\bibitem{lin99} L.~\lin, Recherches sur les poly\`edres maxima,
+ \emph{Acta Soc. Sci. Fenn.} \textbf{24} (1899), no.~8, 1--47.
+\bibitem{musin} O.~R.~Musin, Five essays on the geometry of L\'aszl\'o
+ Fejes T\'oth, \arx{1604.02776}, 2016.
+\bibitem{schn} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski
+ Theory}, 2nd ed., Cambridge Univ. Press, 2014.
+\bibitem{schoen} A.~H.~Schoen, A defect-correction algorithm for
+ minimizing the volume of a simple polyhedron which circumscribes a
+ sphere, in \emph{Proc. 2nd Symp. Comput. Geom.}, ACM, 1986, 159--168.
+\bibitem{st1} E.~Steinitz, \"Uber isoperimetrische Probleme bei konvexen
+ Polyedern, \emph{J. reine angew. Math.} \textbf{158} (1927), 129--153.
+\bibitem{st2} E.~Steinitz, \"Uber isoperimetrische Probleme bei konvexen
+ Polyedern (Fortsetzung), \emph{J. reine angew. Math.} \textbf{159} (1928), 133--143.
+\bibitem{suck} C.-G.~Sucksdorff, D\'etermination du penta\`edre de volume
+ donn\'e, dont la surface est un minimum, \emph{J. Math. Pures Appl.}
+ (2) \textbf{2} (1857), 91--109.
+\end{thebibliography}
+\end{document}
