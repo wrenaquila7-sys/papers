@@ -5,7 +5,7 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{18,64,106}
 \usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
-\hypersetup{pdftitle={The discrete monotonicity property fails from rank four},
+\hypersetup{pdftitle={Discrete monotonicity of residue counts: failure from rank four, and the moduli 2 and 3 in rank three},
  pdfauthor={Wren Aquila},pdfsubject={Geometry of numbers},
  pdfkeywords={Successive minima, lattice points, residue classes, discrete monotonicity}}
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
@@ -14,6 +14,7 @@
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
 \DeclareMathOperator{\conv}{conv}
 \DeclareMathOperator{\inte}{int}
 
@@ -27,7 +28,7 @@
 \newtheorem{example}[theorem]{Example}
 \numberwithin{equation}{section}
 
-\title{The discrete monotonicity property fails from rank four}
+\title[Discrete monotonicity of residue counts]{Discrete monotonicity of residue counts: failure from rank four, and the moduli $2$ and $3$ in rank three}
 \author{Wren Aquila}
 \date{December 2026}
 \subjclass[2020]{Primary 11H06, 52C07. Secondary 52B20}
@@ -43,8 +44,13 @@ residue class modulo $r$ and exactly $d+1$ classes modulo $r+1$. By a known argu
 the normalized number of occupied residue classes increases from modulus $r$ to modulus $r+1$ as soon as $d+1<(1+1/r)^d$, and in
 particular from $2$ to $3$ for every $d\ge4$. In $\R^4$ an explicit simplex with $125$ lattice points occupies $15$ of the $16$
 classes modulo $2$ and $76$ of the $81$ classes modulo $3$. The failure persists for $0$-symmetric bodies and for subgroups of
-rank four in every dimension above four. It does not touch the conjecture itself, and it leaves rank three, the case that
-matters for dimension four, open.
+rank four in every dimension above four. In rank three we prove the first nontrivial case of the property. A lattice-convex set in $\Z^3$
+never occupies a larger proportion of the residue classes modulo $3$ than of the classes modulo $2$, so the comparison of the
+moduli $2$ and $3$ holds exactly up to rank three. For the sets with five or six classes modulo $2$ the comparison was
+previously known only when their lattice width is at most three. For sets
+that miss two classes modulo $2$ we obtain the sharp bound of $18$ classes modulo $3$, with the help of a small exhaustive
+computation in $\F_3^3$. None of this touches the conjecture itself, and the other pairs of moduli in rank three, which
+matter for dimension four, remain open.
 \end{abstract}
 
 \maketitle
@@ -75,7 +81,8 @@ all lattices. Xue \cite{Xue} proved \eqref{eq:dmp} for all subgroups of rank at 
 \eqref{eq:bhw} for $d\le3$. Rank three would give dimension four, and partial results in that direction are due to Fang
 \cite{Fang} and Badalov \cite{Bad}.
 
-The purpose of this note is to record that the property does not hold in general from rank four on. For a finite set
+This note has two purposes. The first is to record that the property does not hold in general from rank four on. The second
+is to prove its first nontrivial instance in rank three, the comparison of the moduli $2$ and $3$. For a finite set
 $A\subset\Z^d$ and an integer $q\ge1$ write $N_q(A)$ for the number of residue classes of $\Z^d/q\Z^d$ that meet $A$, so that
 $D_{\Z^d}(K,q\Z^d)=N_q(K\cap\Z^d)$.
 
@@ -107,18 +114,49 @@ Section~\ref{sec:cons}. The failure occurs for subgroups of rank four in every d
 \cite[Theorem~4.2.1]{Mal} would use in dimension five. The ratio of the two normalized counts is unbounded as the rank grows,
 and there are $0$-symmetric examples (a subgroup of rank four in $\R^5$, and the full lattice in $\R^7$).
 
+In rank three we can prove the property for the first nontrivial pair of moduli. The comparison of the moduli $1$ and $2$ is
+immediate, since every coset of $\Gamma$ is the union of $2^{\operatorname{rank}\Gamma}$ cosets of $2\Gamma$. A finite set $A\subset\Z^d$ is
+\emph{lattice-convex} if $A=\conv(A)\cap\Z^d$.
+
+\begin{theorem}\label{thm:rank3}
+Let $A\subset\Z^3$ be lattice-convex. Then
+\[
+  \frac{N_3(A)}{27}\le\frac{N_2(A)}{8}.
+\]
+More precisely, if $N_2(A)=5$ then $N_3(A)\le 16$, and if $A$ misses two classes modulo $2$ then $N_3(A)\le 18$, with
+equality for $A=\{(0,1),(1,3),(3,0),(1,1),(1,2),(2,1)\}\times\{0,1,2\}$.
+\end{theorem}
+
+\begin{corollary}\label{cor:dichotomy}
+For a convex body $K\subset\R^d$, a lattice $\Lambda\subset\R^d$ and a subgroup $\Gamma\le\Lambda$ of rank $i\le3$,
+\[
+  \frac{D_\Lambda(K,3\Gamma)}{3^{i}}\le\frac{D_\Lambda(K,2\Gamma)}{2^{i}} .
+\]
+For every $i\ge4$ this inequality fails for suitable $K$, $\Lambda$ and $\Gamma$ of rank $i$.
+\end{corollary}
+
+For sets in $\Z^3$ that are not contained in a plane, the cases $N_2(A)=4$ and $N_2(A)=7$ of Theorem~\ref{thm:rank3} are due
+to Fang \cite[Section~3]{Fang}, the second one also to Badalov \cite{Bad}, and sets contained in a plane are covered by Xue's
+theorem. For $N_2(A)=5$ and $N_2(A)=6$ the inequality was known only for sets of lattice width at most three, by Badalov
+\cite{Bad}. Sets of larger width occur already for $N_2(A)=5$. For instance, the lattice points of the octahedron with
+vertices $(0,0,1)$, $(0,0,-3)$, $(2,-1,-1)$, $(-2,1,-1)$, $(1,2,-1)$, $(-1,-2,-1)$ meet five classes modulo $2$, and their
+lattice width is four. The example of equality in Theorem~\ref{thm:rank3} is, up to a unimodular affine map, the
+product of the planar set of \cite[Section~3.1]{Bad} with $\{0,1,2\}$. The proof
+for $N_2(A)=5$ is by hand. The proof for $N_2(A)=6$ reduces the claim to a statement about triples of subsets of $\F_3^3$
+(Proposition~\ref{prop:finite}), which is verified by an exhaustive computation with two independent programs.
+Sections~\ref{sec:tools}--\ref{sec:finite} contain the proofs.
+
 None of this contradicts \eqref{eq:bhw}. The proof of \cite[Theorem~4.2.1]{Mal} applies \eqref{eq:dmp} only to the subgroups
 of the flag defined by the successive minima of $K$, and only between the moduli $q_{i+1}\le q_i$. The simplex $K$ of
 Section~\ref{sec:K}, for instance, has a large difference body and satisfies \eqref{eq:bhw} with room (Remark~\ref{rem:bhw}).
 What the examples show is that \eqref{eq:dmp} is not a property of all convex bodies in rank four or more. The
 proof of \cite[Theorem~4.2.1]{Mal} uses rank four as soon as $d\ge5$. For $d\le3$ one has $(1+1/r)^d\le d+1$ for all $r\ge2$, so the simplices of
 Theorem~\ref{thm:family} give no violation of \eqref{eq:dmp} for $\Gamma=\Z^d$ between the moduli $r$ and $r+1$ there.
-Whether the property holds in rank three is open.
+Whether the property holds in rank three for the other pairs of moduli is open.
 
 \section{Residue counts and the lower bound}\label{sec:lower}
 
-A finite set $A\subset\Z^d$ is \emph{lattice-convex} if $A=\conv(A)\cap\Z^d$. These are exactly the sets $P\cap\Z^d$ with $P$
-compact and convex. For such a set put $m_q(A)=q^d-N_q(A)$, the number of classes modulo $q$ that $A$ misses. In this
+The lattice-convex sets are exactly the sets $P\cap\Z^d$ with $P$ compact and convex. For such a set put $m_q(A)=q^d-N_q(A)$, the number of classes modulo $q$ that $A$ misses. In this
 notation \eqref{eq:dmp} for $\Gamma=\Lambda=\Z^d$ between consecutive moduli $r$ and $s=r+1$ reads
 \begin{equation}\label{eq:missed}
   m_{s}(A)\ \ge\ \Bigl(\frac{s}{r}\Bigr)^{d} m_r(A).
@@ -336,13 +374,331 @@ $q_i$ there to be at least $\lfloor 2/\lambda_i\rfloor+1$. The examples show tha
 a property of all convex bodies once the rank reaches four.
 \end{remark}
 
-\begin{remark}[Rank three]
+\begin{remark}[Rank three]\label{rem:rank3}
 For $d=3$ the simplices $S_{3,r}$ have $m_r=1$ and $m_{r+1}=4\ge(1+1/r)^3$, in agreement with \eqref{eq:missed}. For $r=2$
 there is no room to spare, since \eqref{eq:missed} then asks for $\lceil 27/8\rceil=4$ missed classes. Badalov \cite{Bad} proves \eqref{eq:dmp} for $\Gamma=\Lambda$ of rank three when the lattice
 width of the set is at most three, and Fang \cite{Fang} obtains \eqref{eq:bhw} in dimension four when $q_3>2q_4$ or
-$(q_4,q_3)\in\{(2,3),(3,5)\}$. We do not know whether \eqref{eq:dmp} holds in rank three in general. A non-exhaustive computer
+$(q_4,q_3)\in\{(2,3),(3,5)\}$. Theorem~\ref{thm:rank3}, proved in the following sections, gives \eqref{eq:dmp} for
+$\Gamma=\Lambda$ of rank three between the moduli $2$ and $3$, without a condition on the width. For the other pairs of moduli
+we do not know whether \eqref{eq:dmp} holds in rank three. A non-exhaustive computer
 search over random and structured families of lattice polytopes in $\Z^3$, for the pairs of moduli $(2,3)$, $(3,4)$, $(3,5)$,
 $(4,5)$, $(4,6)$, $(4,7)$ and $(5,6)$, found no violation, and the sets that came closest were those missing a single class.
+\end{remark}
+
+\section{Rank three: tools}\label{sec:tools}
+
+Sections~\ref{sec:tools}--\ref{sec:finite} prove Theorem~\ref{thm:rank3}. Throughout them $L$ is a lattice of rank three and
+$X$ is a nonempty finite subset of $L$ that is \emph{lattice-convex in $L$}, that is, $\conv(X)\cap L=X$. We write $N_q(X,L)$
+for the number of classes of $L/qL$ that meet $X$. A class is \emph{occupied} if it meets $X$ and \emph{missed} otherwise.
+Everything is invariant under translations by vectors of $L$. We use repeatedly that $x+(y-x)/q\in X$ whenever $x,y\in X$
+are congruent modulo $qL$. For $q=2$ this point is the midpoint of $x$ and $y$.
+
+Lemmas~\ref{lem:reps}--\ref{lem:N4} are taken from Fang \cite[Section~3]{Fang}, who derives from them that $N_3\le20$ when
+$N_2=5$, and from a refinement of Proposition~\ref{prop:lower} \cite[Lemma~3]{Fang} that $N_3\le22$ when $N_2=6$. We include the
+short proofs.
+
+Fix a linear form $\varphi$ on $L\otimes\R$ that is injective on $L$. The \emph{representative} of an occupied class modulo
+$3L$ is the point of $X$ in that class at which $\varphi$ is least. Let $R$ be the set of representatives, so that
+$|R|=N_3(X,L)$.
+
+\begin{lemma}[Representatives]\label{lem:reps}
+Two distinct representatives are incongruent modulo $kL$ for every integer $k\ge3$. In particular they are incongruent
+modulo $4L$.
+\end{lemma}
+
+\begin{proof}
+Let $y,y'\in R$ with $y'-y=kw$, where $w\in L\setminus\{0\}$ and $k\ge3$, and let $\varphi(y)<\varphi(y')$. Then
+$\varphi(w)>0$. The point $y'-3w=y+(k-3)w$ lies on the segment $[y,y']$, so it belongs to $X$. It is congruent to $y'$
+modulo $3L$ and has a smaller value of $\varphi$, which contradicts the choice of $y'$.
+\end{proof}
+
+\begin{lemma}[Half-differences]\label{lem:Q}
+Let $\xi$ be a class modulo $2L$ that contains a representative $x$, and put
+\[
+  Q_\xi=\{(y-x)/2+2L \,:\, y\in R\cap\xi\}\subset L/2L .
+\]
+Then $|Q_\xi|=|R\cap\xi|$, and the class $\xi+q+q'$ is occupied for all $q,q'\in Q_\xi$.
+\end{lemma}
+
+\begin{proof}
+If $(y-x)/2\equiv(y'-x)/2$ modulo $2L$, then $y\equiv y'$ modulo $4L$, so $y=y'$ by Lemma~\ref{lem:reps}. For
+$y,y'\in R\cap\xi$ the midpoint $(y+y')/2=x+(y-x)/2+(y'-x)/2$ is a point of $X$, and it lies in the class $\xi+q+q'$, where
+$q$ and $q'$ are the classes of $(y-x)/2$ and $(y'-x)/2$.
+\end{proof}
+
+\begin{lemma}[Change of lattice]\label{lem:J}
+Let $x_0\in X$ and let $J\le L$ be the subgroup generated by $X-x_0$. For every $q\ge1$, two points of $X$ are congruent
+modulo $qL$ if and only if they are congruent modulo $qJ$. If $X$ is not contained in a plane, then $J$ has rank three and
+$N_2(X,L)\ge4$.
+\end{lemma}
+
+\begin{proof}
+If $x,y\in X$ and $y-x\in qL$, then $x+(y-x)/q\in X$, so $(y-x)/q\in J$. The converse holds because $qJ\subset qL$. If $X$
+is not contained in a plane, then $X-x_0$ spans the space and $J$ has rank three. The classes of the points of $X-x_0$
+generate $J/2J$, a vector space of dimension three over $\F_2$, and one of them is $0$. So there are at least four of
+them.
+\end{proof}
+
+The set $X$ is also lattice-convex in $x_0+J$. By Lemma~\ref{lem:J} the partitions of $X$ into classes modulo $2$ and
+modulo $3$, the numbers $N_q$ and the representatives are the same for $J$ as for $L$. So, when $X$ is not contained in a
+plane, we may replace $L$ by $J$ and assume that $X-x_0$ generates $L$.
+
+\begin{lemma}[At most four classes modulo $2$]\label{lem:N4}
+Suppose that $N_2(X,L)\le4$. If $X$ is contained in a plane, then $N_3(X,L)\le9$. Otherwise $N_2(X,L)=4$, every class
+modulo $2L$ contains at most two representatives, and $N_3(X,L)\le8$.
+\end{lemma}
+
+\begin{proof}
+Translate so that $0\in X$. If $X$ lies in a plane $\Pi$ through $0$, then $L\cap\Pi$ is a saturated sublattice of rank at
+most two, and its image in $L/3L$ is a subspace with at most nine elements. Otherwise $N_2(X,L)=4$ by Lemma~\ref{lem:J},
+and we may assume that $X$ generates $L$. The set $O\subset L/2L$ of occupied classes then contains $0$ and generates
+$L/2L\cong\F_2^3$, so $O=\{0,b_1,b_2,b_3\}$ for a basis $b_1,b_2,b_3$. Suppose that a class $\xi$ contains three
+representatives. Then $Q_\xi$ contains three distinct elements $0,q_1,q_2$, and by Lemma~\ref{lem:Q} the four classes
+$\xi$, $\xi+q_1$, $\xi+q_2$, $\xi+q_1+q_2$ are occupied. So $O$ is a coset of a subgroup of order four, and the sum of its
+elements is $0$. But $b_1+b_2+b_3\ne0$. Hence every class contains at most two representatives, and
+$N_3(X,L)=|R|\le8$.
+\end{proof}
+
+The next lemma is the tool for five classes. It passes to a sublattice of index two, in which the count modulo $3$ does
+not change and the count modulo $2$ can be read off.
+
+\begin{lemma}[A sublattice of index two]\label{lem:index2}
+Let $G\colon L\to\Z$ be a surjective homomorphism and $L'=\{x\in L : G(x)\text{ is even}\}$. Let $p\in X$ and
+$X'=X\cap(p+L')$.
+\begin{enumerate}
+\item[(a)] The set $X'-p$ is lattice-convex in $L'$.
+\item[(b)] Two points of $p+L'$ are congruent modulo $3L'$ if and only if they are congruent modulo $3L$.
+\item[(c)] Two points $x,y$ of $p+L'$ are congruent modulo $2L'$ if and only if $x\equiv y$ modulo $2L$ and
+$G(x)\equiv G(y)$ modulo $4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A point of $\conv(X'-p)\cap L'$ is of the form $x-p$ with $x\in\conv(X)\cap(p+L')$, and such an $x$ belongs to $X'$.
+(b) If $x-y=3w$ with $w\in L$ and $G(x-y)$ is even, then $G(w)$ is even. (c) If $x-y=2w$ with $w\in L$, then $w\in L'$
+exactly when $G(x)-G(y)=2G(w)$ is divisible by $4$.
+\end{proof}
+
+\section{Five classes modulo \texorpdfstring{$2$}{2}}\label{sec:five}
+
+\begin{proposition}\label{prop:five}
+If $N_2(X,L)=5$, then $N_3(X,L)\le16$.
+\end{proposition}
+
+\begin{proof}
+Three distinct points of $L/2L\cong\F_2^3$ span an affine plane, which has four points. Apply this to the three missed
+classes. The fourth point $u_4$ of their plane is an occupied class. Let $g$ be the nonzero linear functional on $L/2L$
+that is constant on this plane, and let $G\colon L\to\Z$ be a surjective homomorphism whose reduction modulo $2$ is $g$.
+After a translation of $X$ by a vector of $L$ we may assume that $g=0$ on the plane. Call a point $x\in L$ \emph{even} or
+\emph{odd} according to the parity of $G(x)$. Then every even point of $X$ lies in the class $u_4$, and the odd points of
+$X$ occupy all four classes on which $g=1$, which we call the odd classes. An odd class is \emph{pure} if $G$ takes only
+one value modulo $4$ on its points in $X$, and \emph{mixed} otherwise. Let $L'$ be as in Lemma~\ref{lem:index2}.
+
+\emph{Step 1. The class $u_4$ contains at most two representatives.} Let $y,y'$ be distinct representatives in $u_4$, and
+let $m\in X$ be their midpoint. If $G(m)$ were even, then $m$ would lie in $u_4$, and $y'-y=2(m-y)$ would lie in $4L$,
+against Lemma~\ref{lem:reps}. So $G(y)+G(y')=2G(m)\equiv2$ modulo $4$, that is, $G(y)\not\equiv G(y')$ modulo $4$. Three
+even numbers cannot be pairwise incongruent modulo $4$.
+
+\emph{Step 2. A mixed odd class $\pi$ contains at most two representatives.} Let $y_1,y_2\in X\cap\pi$ with
+$G(y_1)\equiv G(y_2)$ modulo $4$, and choose $z\in X\cap\pi$ with $G(z)\not\equiv G(y_1)$ modulo $4$. Two odd numbers that
+are incongruent modulo $4$ have a sum divisible by $4$. So the midpoints $e_i=(y_i+z)/2$ are even points of $X$, they lie
+in $u_4$, and $y_2-y_1=2(e_2-e_1)\in4L$. By Lemma~\ref{lem:reps}, the class $\pi$ contains at most one representative for
+each of the two odd residues of $G$ modulo $4$.
+
+\emph{Step 3. A pure odd class $\pi$ contains at most four representatives.} If $x,y\in R\cap\pi$, then
+$G(y)\equiv G(x)$ modulo $4$, so $g$ vanishes on the class of $(y-x)/2$. Hence $Q_\pi$ lies in the kernel of $g$, which
+has four elements, and Lemma~\ref{lem:Q} gives the claim.
+
+\emph{Step 4. If all four odd classes are pure, then $N_3(X,L)\le11$.} Let $p$ be an odd point of $X$ and
+$X'=X\cap(p+L')$, the set of odd points of $X$. By Lemma~\ref{lem:index2}, the set $X'-p$ is lattice-convex in $L'$, it
+meets exactly four classes modulo $2L'$, one for each odd class, and $N_3(X'-p,L')$ is the number of classes modulo $3L$
+that contain an odd point of $X$. By Lemma~\ref{lem:N4}, applied in $L'$, this number is at most $9$. So at most nine
+representatives are odd. The even representatives lie in $u_4$, and by Step~1 there are at most two of them.
+
+\emph{Step 5. The remaining case.} If $k\ge1$ of the odd classes are mixed, then Steps~1 to~3 give
+$N_3(X,L)=|R|\le2+2k+4(4-k)=18-2k\le16$.
+\end{proof}
+
+\section{Two missed classes modulo \texorpdfstring{$2$}{2}}\label{sec:six}
+
+In this section $A\subset\Z^3$ is lattice-convex and misses two classes $u_1\ne u_2$ modulo $2$. The reduction
+$\mathrm{GL}_3(\Z)\to\mathrm{GL}_3(\F_2)$ is surjective, and $\mathrm{GL}_3(\F_2)$ is transitive on nonzero vectors. So
+after a unimodular change of coordinates and a translation we may assume that $u_1=(0,0,0)$ and $u_2=(0,0,1)$, that is,
+\[
+  A\cap\Lambda=\emptyset,\qquad\text{where }\Lambda=2\Z\times2\Z\times\Z .
+\]
+The \emph{type} of a point $(x,y,z)\in\Z^3\setminus\Lambda$ is the class of $(x,y)$ modulo $2$, one of the three nonzero
+elements $01$, $10$, $11$ of $\F_2^2$. Let $A^\tau$ be the set of points of $A$ of type $\tau$. It is the intersection of
+$A$ with a coset of $\Lambda$, so $A^\tau-b$ is lattice-convex in $\Lambda$ for every $b\in A^\tau$. Since
+$\Lambda\cap3\Z^3=3\Lambda$, the inclusion induces an isomorphism $\Lambda/3\Lambda\to\Z^3/3\Z^3=\F_3^3$, and two points of
+one coset of $\Lambda$ are congruent modulo $3\Lambda$ exactly when they are congruent modulo $3$. Let
+\[
+  C_\tau=\{p+3\Z^3 \,:\, p\in A^\tau\}\subset\F_3^3,\qquad\text{so that}\qquad N_3(A)=|C_{01}\cup C_{10}\cup C_{11}| .
+\]
+A \emph{line} of $\F_3^3$ is a set $\{c,c+d,c+2d\}$ with $d\ne0$. There are $117$ lines.
+
+\begin{lemma}[Rainbow lemma]\label{lem:rainbow}
+There are no $c_1\in C_{01}$, $c_2\in C_{10}$, $c_3\in C_{11}$ with $c_1+c_2+c_3=0$.
+\end{lemma}
+
+\begin{proof}
+Let $p,q,r\in A$ be points of the three different types with $p+q+r\in3\Z^3$. Then $(p+q+r)/3$ is a lattice point of
+$\conv(A)$, so it belongs to $A$. The first two coordinates of $p+q+r$ are even, because the three types add up to zero in
+$\F_2^2$. So the first two coordinates of $(p+q+r)/3$ are even as well, and this point of $A$ lies in $\Lambda$, which is
+impossible.
+\end{proof}
+
+Three elements of $\F_3^3$ have sum $0$ exactly when they are equal or form a line. So Lemma~\ref{lem:rainbow} says that
+no class modulo $3$ contains points of all three types, and that no line has one point in each of the three sets
+$C_\tau$.
+
+\begin{lemma}[Two values modulo $4$]\label{lem:V}
+Let $\xi$ be a class modulo $2$. On the points of $A\cap\xi$ the pair $(x,y)$ takes at most two values modulo $4$.
+Consequently $N_2(A^\tau-b,\Lambda)\le4$ for every type $\tau$ and every $b\in A^\tau$.
+\end{lemma}
+
+\begin{proof}
+Let $\tau$ be the type of the points of $\xi$ and fix $w_0\in A\cap\xi$. For $w\in A\cap\xi$ let $t(w)\in\F_2^2$ be the
+class of the first two coordinates of $(w-w_0)/2$. For $w,w'\in A\cap\xi$ the midpoint
+$(w+w')/2=w_0+(w-w_0)/2+(w'-w_0)/2$ is a point of $A$, and its first two coordinates are congruent to
+$\tau+t(w)+t(w')$ modulo $2$. This is not $0$, so $t(w)+t(w')\ne\tau$, and with $w'=w_0$ also $t(w)\ne\tau$. Hence the
+values of $t$ lie in $\{0,a,b\}$, where $a,b$ are the two elements of $\F_2^2\setminus\{0,\tau\}$, and since $a+b=\tau$
+they do not include both $a$ and $b$. So $t$ takes at most two values, and $t(w)$ determines $(x,y)$ modulo $4$. A class
+modulo $2\Lambda=4\Z\times4\Z\times2\Z$ is given by $(x,y)$ modulo $4$ and $z$ modulo $2$, and the points of $A^\tau$ lie
+in two classes modulo $2$. This gives the bound $4$.
+\end{proof}
+
+\begin{lemma}[One type]\label{lem:onetype}
+Let $\tau$ be a type and $n=|C_\tau|$.
+\begin{enumerate}
+\item[(a)] We have $n\le9$, and if $n=9$ then $C_\tau$ is an affine plane of $\F_3^3$.
+\item[(b)] If $n\le8$, then $C_\tau$ contains at least $n-4$ lines, and at least $2n-8$ points of $C_\tau$ lie on lines
+contained in $C_\tau$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We may assume that $A^\tau$ is not empty. Fix $b\in A^\tau$ and put $B=A^\tau-b$. This is a lattice-convex set in
+$\Lambda$ with $N_2(B,\Lambda)\le4$, by Lemma~\ref{lem:V}, and with $N_3(B,\Lambda)=n$. We identify $\Lambda/3\Lambda$
+with $\F_3^3$. Then $C_\tau$ is a translate of the set of classes of $B$ modulo $3\Lambda$.
+
+Suppose first that $B$ is not contained in a plane. By Lemma~\ref{lem:N4}, applied in the lattice $\Lambda$, we have
+$n\le8$, the set $B$ meets exactly four classes modulo $2\Lambda$, and each of them contains at most two representatives
+of $B$. Let $k$ be the number of those that contain two, so that $n\le4+k$. If $x$ and $y=x+2h$ are the two
+representatives in such a class, then $h\in\Lambda$ and $x+h\in B$. Since $x\not\equiv y$ modulo $3\Lambda$, we have
+$h\notin3\Lambda$, and the classes of $x$, $x+h$, $x+2h$ form a line contained in the image of $B$. The $2k$
+representatives that occur in this way are pairwise incongruent modulo $3\Lambda$. A line has three points, so the $k$
+lines are pairwise distinct, and at least $2k$ points lie on them. Since $k\ge n-4$, this proves (b), and (a) holds
+because $n\le8$.
+
+Suppose now that $B$ is contained in a plane $\Pi$ through $0$. The lattice $\Lambda\cap\Pi$ is saturated in $\Lambda$,
+so its image in $\Lambda/3\Lambda$ lies in a subspace of dimension two, and $C_\tau$ is contained in an affine plane $E$
+of $\F_3^3$. This proves (a). For (b) let $5\le n\le8$, since for $n\le4$ there is nothing to prove, and let
+$K=E\setminus C_\tau$, a set of $9-n$ points. The plane $E$ has twelve lines, every point of $E$ lies on four of them, and
+two points lie on exactly one. The lines of $E$ contained in $C_\tau$ are those that miss $K$. One point meets four lines
+of $E$, two points meet seven, three points meet nine or ten, and four points meet ten or eleven, the larger number when
+they contain a line. So $C_\tau$ contains at least $8$, $5$, $2$, $1$ lines for $n=8,7,6,5$, which is at least $n-4$. If
+$n\ge6$, then of the four lines of $E$ through a point of $C_\tau$ at most $|K|\le3$ meet $K$, so every point of
+$C_\tau$ lies on a line contained in $C_\tau$. If $n=5$, the three points of one line contained in $C_\tau$ suffice.
+\end{proof}
+
+\begin{lemma}\label{lem:plane}
+If $C_\tau$ is an affine plane of $\F_3^3$ for some type $\tau$, then $N_3(A)\le18$.
+\end{lemma}
+
+\begin{proof}
+Write $C_1,C_2,C_3$ for the three sets, numbered so that $C_1=\{c:\nu(c)=\kappa\}$ for a nonzero linear functional $\nu$
+on $\F_3^3$ and some $\kappa\in\F_3$. Each set has at most nine elements, so the claim is clear if $C_2$ or $C_3$ is
+empty. Otherwise put $V_j=\nu(C_j)\subset\F_3$ for $j=2,3$. If $c_2\in C_2$ and $c_3\in C_3$ had
+$\nu(c_2)+\nu(c_3)=-\kappa$, then $c_1=-c_2-c_3$ would lie in $C_1$, against Lemma~\ref{lem:rainbow}. So
+$-\kappa\notin V_2+V_3$. Two subsets of $\F_3$ with four or more elements in total have sumset $\F_3$, by the pigeonhole
+principle. Hence $|V_2|+|V_3|\le3$, and by symmetry we may assume $V_2=\{a\}$. If $a=\kappa$, then $C_2\subset C_1$ and
+$N_3(A)\le|C_1|+|C_3|\le18$. If $a\ne\kappa$, then $\kappa$, $a$ and $-\kappa-a$ are the three elements of $\F_3$, and
+$-\kappa-a\notin V_3$. So the three sets lie in $\{c:\nu(c)\in\{\kappa,a\}\}$, which has $18$ elements.
+\end{proof}
+
+\section{The finite step and the proof of the theorem in rank three}\label{sec:finite}
+
+By Lemmas~\ref{lem:rainbow}, \ref{lem:onetype} and~\ref{lem:plane}, the bound $N_3(A)\le18$ for sets missing two classes
+modulo $2$ follows from a statement about triples of subsets of $\F_3^3$.
+
+\begin{proposition}\label{prop:finite}
+Let $C_1,C_2,C_3\subset\F_3^3$ be sets with the following properties.
+\begin{enumerate}
+\item[(i)] $c_1+c_2+c_3\ne0$ for all $c_1\in C_1$, $c_2\in C_2$, $c_3\in C_3$.
+\item[(ii)] $|C_i|\le8$ for $i=1,2,3$.
+\item[(iii)] $C_i$ contains at least $|C_i|-4$ lines, for $i=1,2,3$.
+\item[(iv)] At least $2|C_i|-8$ points of $C_i$ lie on lines contained in $C_i$, for $i=1,2,3$.
+\end{enumerate}
+Then $|C_1\cup C_2\cup C_3|\le18$.
+\end{proposition}
+
+\begin{proof}
+This is a finite verification, carried out by two independent programs that accompany this note. Call a subset of
+$\F_3^3$ \emph{admissible} if it satisfies (ii), (iii) and (iv). The hypotheses are invariant under permutations of the
+three sets and under the affine group of $\F_3^3$, of order $303264$, acting on the three sets simultaneously. For the
+condition (i) this uses that an affine map $c\mapsto Mc+v$ sends a sum of three elements $\sigma$ to $M\sigma+3v=M\sigma$.
+
+Suppose that $|C_1\cup C_2\cup C_3|\ge19$, and order the sets so that $|C_1|\ge|C_2|\ge|C_3|$. Then $|C_1|\ge7$ and
+$|C_1|+2|C_2|\ge19$. The program \texttt{classes.c} lists the admissible sets. There are
+$27$, $351$, $2925$, $17550$, $30186$, $45396$, $96174$, $189891$ of them with $1,2,\dots,8$ elements. It takes for $C_1$
+one set from each of the $8$ orbits of the affine group on admissible sets with seven or eight elements, and for $C_2$
+every admissible set with $|C_2|\le|C_1|$ and $|C_1|+2|C_2|\ge19$, which makes $1892124$ pairs. By (i) the set $C_3$ is
+contained in the complement $W$ of $-(C_1+C_2)$. For each pair the program runs through all subsets of $W$ with at most
+$|C_2|$ elements that have at least $19-|C_1\cup C_2|$ elements outside $C_1\cup C_2$, and tests whether one of them is
+admissible. None is. The second program, \texttt{colour.c}, is organized differently. It assigns to the $27$ points, one
+after the other, the set of indices $i$ with $c\in C_i$, it maintains (i) and the bounds on the cardinalities by forward
+checking, and it tests (iii) and (iv) when all points are assigned. It treats the triples of pairwise disjoint sets and the
+other triples separately, and it uses the symmetries only to fix three points. Every $C_i$ has at least $19-16=3$ elements.
+In the first case a point of each of $C_1$, $C_2$, $C_3$ is chosen. These points are distinct and, by (i), not collinear,
+and they are moved to $(0,0,0)$, $(1,0,0)$, $(0,1,0)$. In the second case, after renumbering the sets, a point of
+$C_1\cap C_2$ is moved to $(0,0,0)$, which is not in $C_3$ by (i), and two points of $C_3$ that are not collinear with it are
+moved to $(1,0,0)$ and $(0,1,0)$. This program also finds no triple with $19$ or more points in the union.
+
+Both programs were run with the hypotheses weakened, as a control. Under (i) and (ii) alone the largest union has $21$
+elements. Under (i), (ii) and (iii) it has $19$. Under all four hypotheses unions with $18$ elements occur.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank3}]
+Let $A\subset\Z^3$ be lattice-convex and nonempty.
+
+Suppose first that $A$ misses two classes modulo $2$, and use the notation of Section~\ref{sec:six}. If one of the sets
+$C_\tau$ has nine elements, it is an affine plane by Lemma~\ref{lem:onetype}(a), and $N_3(A)\le18$ by
+Lemma~\ref{lem:plane}. Otherwise the three sets $C_\tau$ satisfy the hypotheses of Proposition~\ref{prop:finite}, by
+Lemmas~\ref{lem:rainbow} and~\ref{lem:onetype}, and $N_3(A)=|C_{01}\cup C_{10}\cup C_{11}|\le18$. For the product
+$A=T\times\{0,1,2\}$ with $T=\{(0,1),(1,3),(3,0),(1,1),(1,2),(2,1)\}$ there is equality. The set $T$ consists of the
+lattice points of the triangle with vertices $(0,1)$, $(1,3)$, $(3,0)$, so $A$ is the set of lattice points of a prism. The
+set $T$ contains no point with two even coordinates,
+and its six points are pairwise incongruent modulo $3$. So $A$ misses the classes $(0,0,0)$ and $(0,0,1)$ modulo $2$ and
+$N_3(A)=18$.
+
+The bound $N_3(A)\le16$ for $N_2(A)=5$ is Proposition~\ref{prop:five}.
+
+It remains to prove $N_3(A)\le27N_2(A)/8$. If $A$ is contained in a plane, let $a\in A$ and let $\Pi$ be the linear span of $A-a$, a rational subspace of
+dimension $i\le2$. Then $A-a$ is lattice-convex in the lattice $\Z^3\cap\Pi$ of rank $i$, with the same residue counts,
+because $q\Z^3\cap\Pi=q(\Z^3\cap\Pi)$. Xue's theorem \cite[Theorem~1.1]{Xue} gives
+$N_3(A)\le(3/2)^iN_2(A)\le27N_2(A)/8$. If $A$ is not contained in a plane, then $N_2(A)\ge4$
+by Lemma~\ref{lem:J}. For $N_2(A)=4,5,6$ we have $N_3(A)\le8,16,18$ by Lemma~\ref{lem:N4}, Proposition~\ref{prop:five}
+and the first part of this proof, and $27N_2(A)/8$ is $13.5$, $16.875$, $20.25$. For $N_2(A)=7$,
+Proposition~\ref{prop:lower} gives $N_3(A)\le23<23.625$. For $N_2(A)=8$ there is nothing to prove.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:dichotomy}]
+Choose a point $z_\xi$ in each coset $\xi$ of $\Gamma$ in $\Lambda$. The sets $A_\xi=(K\cap\xi)-z_\xi$ are lattice-convex
+in $\Gamma$, and $D_\Lambda(K,q\Gamma)=\sum_\xi N_q(A_\xi,\Gamma)$ for every $q$ \cite[Lemma~2.1]{Xue}. For
+$\operatorname{rank}\Gamma=3$ the inequality follows from Theorem~\ref{thm:rank3}, applied to each $A_\xi$ in a basis of
+$\Gamma$. For rank at most two it is part of \cite[Theorem~1.1]{Xue}. For $i\ge4$ the failure is
+Corollary~\ref{cor:fail}, with $\Gamma=\Lambda=\Z^i$ and $K=S_{i,2}$.
+\end{proof}
+
+\begin{remark}[Other moduli]\label{rem:other}
+Lemma~\ref{lem:rainbow} is an instance of a general principle. If $m$ points of a lattice-convex set, repetitions allowed,
+have a sum divisible by $m$, then their centroid belongs to the set. For $m=r+1$ the class of the centroid modulo $r$ is
+the sum of the classes of the $m$ points. So if the set misses the class $u$ modulo $r$, then no $r+1$ of its points have a
+sum that is divisible by $r+1$ and congruent to $u$ modulo $r$. We do not know whether this, together with the structure of the representatives modulo $r+1$, which
+are pairwise incongruent modulo every $k\ge r+1$ by the argument of Lemma~\ref{lem:reps}, leads to a proof of
+\eqref{eq:dmp} in rank three for other pairs of moduli. In \cite{Fang} the first unresolved case of \eqref{eq:bhw} in
+dimension four is the pair $(q_4,q_3)=(3,4)$.
 \end{remark}
 
 \begin{thebibliography}{9}
