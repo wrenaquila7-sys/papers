@@ -1,0 +1,2111 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[letterpaper,textwidth=6.20in,textheight=9.20in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Residue classes of separated convex sets modulo three and four, and the Betke-Henk-Wills inequality for q4 = 3},
+ pdfauthor={Wren Aquila},pdfsubject={Geometry of numbers},
+ pdfkeywords={Successive minima, lattice points, residue classes, discrete monotonicity, Betke-Henk-Wills conjecture}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\inte}{int}
+\DeclareMathOperator{\relint}{relint}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\lin}{lin}
+\newcommand{\ov}[1]{\overline{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\title[Separated convex sets modulo three and four]{Residue classes of separated convex sets modulo three and four,
+and the Betke--Henk--Wills inequality for $q_4=3$}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 11H06, 52C07. Secondary 52B20}
+\keywords{successive minima, lattice points, residue classes, lattice-free sets, Betke--Henk--Wills conjecture}
+
+\begin{document}
+
+\begin{abstract}
+Let $M$ be a lattice of rank three and let $P_1,\dots,P_n$ be compact convex sets in its real span such that no difference
+of a point of $P_i$ and a point of $P_j$, for $i\ne j$, lies in $3M$. We prove that the numbers of residue classes modulo
+$4M$ that the sets $P_i$ meet add up to at most $64$. By a reduction due to Fang, this family bound implies the inequality
+$\#(K\cap\Lambda)\le q_1q_2q_3q_4$ of Betke, Henk and Wills, in the form extended by Malikiosis to all convex bodies, for every
+convex body $K\subset\R^4$ and every lattice $\Lambda$ with $q_4=3$ and $q_3=4$. Here $q_i=\lfloor2/\lambda_i\rfloor+1$, where
+$\lambda_1\le\dots\le\lambda_4$ are the successive minima of $\frac12(K-K)$ with respect to $\Lambda$. For these bodies Fang's
+preprint leaves $598$ pairs $(q_1,q_2)$ open, among them the tuple $(q_1,q_2,q_3,q_4)=(4,4,4,3)$. The proof of this
+application uses nothing beyond the present paper and published results. Where Fang's reduction calls for the monotonicity
+theorem of Xue in rank two, which is available as a preprint, we use a special case of that theorem, a comparison of the
+numbers of residue classes modulo $4$ and modulo $q\ge4$ of planar lattice-convex sets, and we give a new elementary proof
+of this special case. Together with results of Malikiosis and of Fang, the second of which is a preprint that uses results
+of Xue's preprint, the inequality follows for all convex bodies in $\R^4$ with $q_4\le 3$. The proof of the family bound
+combines bounds for the number of classes modulo $4$ of a single lattice-convex set in terms of its number of classes
+modulo $3$, a two-set bound with a strict improvement outside exceptional cases, obtained from Lov\'asz's theorem on maximal
+lattice-free convex sets and Kneser's theorem, and a count over the multisets of at least two positive integers with sum
+at most $27$, the numbers of classes modulo $3$ that the members meet. Two steps of the proof of the family bound are finite
+computations. Programs for them, and for computations that confirm three statements proved by hand, accompany the paper.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For a convex body $K\subset\R^d$ (compact, convex, with nonempty interior) and a lattice $\Lambda\subset\R^d$ let
+$\lambda_i=\lambda_i\bigl(\tfrac12(K-K),\Lambda\bigr)$ be the successive minima of the half-difference body and put
+$q_i=\lfloor 2/\lambda_i\rfloor+1$, so that $q_1\ge q_2\ge\dots\ge q_d$. The conjecture of Betke, Henk and Wills
+\cite[Conjecture~2.1]{BHW}, in the form extended to non-symmetric bodies by Malikiosis \cite{Mal}, asserts that
+\begin{equation}\label{eq:bhw}
+  \#(K\cap\Lambda)\le q_1q_2\cdots q_d .
+\end{equation}
+It is known for $d\le 3$ \cite{BHW,Mal}. In dimension four Malikiosis proved \eqref{eq:bhw} when $q_4$ divides $q_3$
+\cite[Corollary~4.1.1]{Mal}, and Fang \cite[Theorem~1]{Fang} proved it when $q_3>2q_4$ and when $(q_4,q_3)$ is $(2,3)$ or
+$(3,5)$, with no condition on $q_1$ and $q_2$. Together these cover every body with $q_4\le 2$, and every body with $q_4=3$
+except those with $q_3=4$. For $(q_4,q_3)=(3,4)$ the same paper \cite[Section~5]{Fang} proves \eqref{eq:bhw} when
+$q_2\ge12$ and, for $4\le q_2\le11$, when $q_1$ exceeds an explicit bound, namely
+\[
+  q_1>106,\ 134,\ 151,\ 179,\ 23,\ 24,\ 18,\ 15\qquad\text{for}\qquad q_2=4,\ 5,\ 6,\ 7,\ 8,\ 9,\ 10,\ 11 .
+\]
+As $q_1\ge q_2$, this leaves $598$ pairs $(q_1,q_2)$, and Fang names $(q_1,q_2,q_3,q_4)=(4,4,4,3)$ as the first unresolved
+tuple. Fang's paper is a preprint. Its reduction \cite[Section~2]{Fang} cites the monotonicity theorem of Xue
+\cite[Theorem~1.1]{Xue}, also a preprint, in ranks one and two. In this reduction at the original moduli, the rank-one step
+and the rank-two step when $q_3\mid q_2$ are elementary (Lemma~\ref{lem:flagcounts}(b),(c)), so there the theorem is needed
+only when $q_3\nmid q_2$. For $(q_4,q_3)=(3,5)$ the proof of Fang's family bound also uses two lemmas of Xue
+\cite[Lemmas~3.1 and~3.2]{Xue}, in \cite[Section~4.2]{Fang}, whatever the value of $q_2$. The results of
+\cite[Section~5]{Fang} apply the monotonicity inequalities at auxiliary moduli as well.
+
+Fang's approach reduces \eqref{eq:bhw} in dimension four, for given values $r=q_4$ and $s=q_3$, to a statement about
+families of convex sets in a lattice of rank three. For a lattice $M$, an integer $q\ge1$ and a compact convex set $P$ in the
+real span of $M$ let
+\[
+  N_q(P,M)=\#\{x+qM : x\in P\cap M\}
+\]
+be the number of residue classes modulo $qM$ that contain a lattice point of $P$. Differences of sets are always taken
+over all real points, $P-Q=\{x-y : x\in P,\ y\in Q\}$. Fang proves the family statement for $(r,s)=(3,5)$
+\cite[Theorem~2]{Fang}. Our main result is the case $(r,s)=(3,4)$.
+
+\begin{theorem}\label{thm:main}
+Let $M$ be a lattice of rank three and let $P_1,\dots,P_n$ be compact convex sets in the real span of $M$ such that
+$(P_i-P_j)\cap 3M=\emptyset$ for all $i\ne j$. Then
+\[
+  \sum_{i=1}^n N_4(P_i,M)\le 64 .
+\]
+\end{theorem}
+
+The sets $P_i$ may have any dimension, and they need not contain lattice points. For $n=1$ the statement is trivial, and the
+cube $[0,3]^3$ attains $64$. The content of the theorem is that two or more pairwise separated sets cannot together meet more
+classes modulo $4$ than one set can.
+
+\begin{theorem}\label{thm:bhw}
+Let $K\subset\R^4$ be a convex body and $\Lambda\subset\R^4$ a lattice of rank four with $q_4=3$ and $q_3=4$, that is,
+$2/3<\lambda_4\le1$ and $1/2<\lambda_3\le 2/3$. Then $\#(K\cap\Lambda)\le q_1q_2q_3q_4$.
+\end{theorem}
+
+\begin{corollary}\label{cor:q4le3}
+Inequality \eqref{eq:bhw} holds for every convex body $K\subset\R^4$ and every lattice $\Lambda\subset\R^4$ of rank four with
+$q_4\le 3$, that is,
+with $\lambda_4\bigl(\tfrac12(K-K),\Lambda\bigr)>2/3$. In particular the original inequality of Betke, Henk and Wills holds
+for every $0$-symmetric convex body $K\subset\R^4$ with $\lambda_4(K,\Lambda)>2/3$.
+\end{corollary}
+
+Theorem~\ref{thm:bhw} has no condition on $q_1$ and $q_2$. Relative to the results of \cite[Section~5]{Fang} quoted above, it
+covers $598$ additional pairs $(q_1,q_2)$, the first of which is $(4,4)$. For the other pairs $(q_1,q_2)$ the theorem gives a
+proof that does not depend on the preprints \cite{Fang,Xue}.
+
+The proof of Theorem~\ref{thm:bhw} uses nothing beyond the present paper and published results. In particular it does not
+use the preprints \cite{Fang,Xue} as inputs. Section~\ref{sec:bhw} contains Fang's reduction with a proof. For $q_3=4$ the
+reduction calls for Xue's theorem in rank two when $q_2$ is not divisible by $4$, and there we use the following planar
+statement instead (Theorem~\ref{thm:X}). For every integer $q\ge4$ and every finite lattice-convex set $A\subset\Z^2$,
+\[
+  \frac{N_q(A)}{q^2}\le\frac{N_4(A)}{16},
+\]
+where $N_q(A)$ is the number of classes of $\Z^2/q\Z^2$ that meet $A$. This is a special case of Xue's theorem
+\cite[Theorem~1.1]{Xue}, and Section~\ref{sec:planar4q} gives a new proof of it. The proof is elementary for every $q$. It
+uses Pick's theorem and the longest-chord argument of B\'ar\'any and F\"uredi, and neither maximal lattice-free sets nor a
+computation.
+
+The sources of Corollary~\ref{cor:q4le3} for the different pairs $(q_4,q_3)$ are as follows. When $q_4$ divides $q_3$ the
+inequality is due to Malikiosis \cite[Corollary~4.1.1]{Mal}, a refereed paper. When $q_3>2q_4$, or
+$(q_4,q_3)\in\{(2,3),(3,5)\}$, it is due to Fang \cite[Theorem~1]{Fang}, a preprint. Fang's proof uses Xue's preprint,
+namely \cite[Theorem~1.1]{Xue} when $q_3\nmid q_2$, and for $(q_4,q_3)=(3,5)$ also \cite[Lemmas~3.1 and~3.2]{Xue} for
+every $q_2$. The remaining pair $(q_4,q_3)=(3,4)$ is Theorem~\ref{thm:bhw}. So Corollary~\ref{cor:q4le3} rests on the
+present paper, on Malikiosis's paper, and, for the pairs $(q_4,q_3)$ with $q_4\nmid q_3$ other than $(3,4)$, on Fang's
+preprint, which uses Xue's preprint in the cases just named.
+
+\subsection*{Relation to discrete monotonicity}
+Malikiosis \cite[Definition~4.2.1 and Theorem~4.2.1]{Mal} introduced the discrete monotonicity property as a sufficient
+condition for \eqref{eq:bhw}. For lattice-convex sets $A\subset\Z^3$ (finite sets with $A=\conv(A)\cap\Z^3$) and the moduli
+$3$ and $4$ it
+includes the inequality
+\begin{equation}\label{eq:dmp}
+  \frac{N_4(A)}{64}\le\frac{N_3(A)}{27},
+\end{equation}
+where $N_q(A)$ denotes the number of classes of $\Z^3/q\Z^3$ that meet $A$. If \eqref{eq:dmp} held for every lattice-convex
+set, Theorem~\ref{thm:main} would follow at once, because the lattice points of different members of a separated family lie
+in different classes modulo $3$ (Lemma~\ref{lem:partition}), so that the numbers $N_3(P_i\cap M)$ add up to at most $27$.
+The family bound needs much less. A member that meets many classes modulo $3$ leaves few classes for the other members,
+and the single-set bounds that we prove (Table~\ref{tab:T}) exceed $64N_3/27$ when $N_3=10$ and when $14\le N_3\le 23$.
+We do not know whether \eqref{eq:dmp} holds for all lattice-convex sets in $\Z^3$. In a companion preprint \cite{Aqu} we
+show that discrete monotonicity fails from rank four on and holds for the moduli $2$ and $3$ in rank three. Badalov
+\cite{Bad} proves the inequalities between consecutive moduli in rank three for sets of lattice width at most three, and Xue
+\cite{Xue} proved the discrete monotonicity property for all subgroups of rank at most two.
+
+\subsection*{Outline}
+Write $f(k)$ for the largest value of $N_4(A)$ over all lattice-convex sets $A\subset\Z^3$, of any dimension, with
+$N_3(A)=k$. Sections~\ref{sec:prelim}--\ref{sec:holes} prove the upper bounds $f(k)\le T(k)$ of Table~\ref{tab:T}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{l|cccccccc|ccccc|ccc|c|ccc}
+$k$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17--24 & 25 & 26 & 27\\ \hline
+$T(k)$ & 1 & 2 & 4 & 5 & 6 & 9 & 10 & 13 & 20 & 24 & 26 & 28 & 30 & 34 & 39 & 45 & $32+k$ & 58 & 60 & 64
+\end{tabular}
+\medskip
+\caption{Upper bounds $f(k)\le T(k)$ for the number of classes modulo $4$ of a lattice-convex set in $\Z^3$ that meets
+exactly $k$ classes modulo $3$. Sources: Lemma~\ref{lem:small3} ($k\le3$), Theorems~\ref{thm:planar} and~\ref{thm:nonplanar}
+($4\le k\le8$), Theorem~\ref{thm:middle} ($9\le k\le16$), Theorem~\ref{thm:holes} ($17\le k\le26$), and $T(27)=64$
+trivially.}
+\label{tab:T}
+\end{table}
+
+Section~\ref{sec:prelim} collects the tools. Section~\ref{sec:onemissed} proves that a convex set whose lattice points miss
+a class modulo $3$ misses at least $d+1$ classes modulo $4$ in rank $d$. Section~\ref{sec:fibres} describes what a
+two- or three-dimensional set of lattice points inside one class modulo $3$ forces, and computes certain sections of
+pyramids over tripled lattice triangles. Section~\ref{sec:small} treats $k\le 8$, Section~\ref{sec:middle} treats
+$9\le k\le16$ by an accounting of representatives over the affine planes of $\F_3^3$ that contain at least eight occupied
+classes, and Section~\ref{sec:holes} treats $k\ge17$ by counting classes modulo $4$ that the missed classes modulo $3$
+force to be missed. Section~\ref{sec:pairs} proves a strict form of the bound for two separated sets, with an analysis of the
+exceptional cases. Section~\ref{sec:proof} proves Theorem~\ref{thm:main} from these bounds by a count over the multisets of
+numbers of classes modulo $3$ of the members (Proposition~\ref{prop:famcheck}). Section~\ref{sec:planar4q} proves the planar
+comparison of the moduli $4$ and $q$ (Theorem~\ref{thm:X}), and Section~\ref{sec:bhw} deduces Theorem~\ref{thm:bhw} and
+Corollary~\ref{cor:q4le3}. The appendix describes the two computer-assisted steps, the classification of planar
+lattice-convex sets that are injective modulo $4$ (Proposition~\ref{prop:enum}) and a section check
+(Proposition~\ref{prop:sections}). It also describes three computations that confirm statements proved by hand, an
+enumeration of subsets of $\F_3^3$ (Lemma~\ref{lem:census}), the family check (Proposition~\ref{prop:famcheck}) and the
+classification of Remark~\ref{rem:enum5} of planar lattice-convex sets that are injective modulo $5$, which confirms
+Proposition~\ref{prop:enum5}.
+
+Several ingredients are due to Fang \cite{Fang}: the reduction of \eqref{eq:bhw} to the family bound, the representatives
+of Lemma~\ref{lem:reps}(a),(b) and the bound for their number in a class modulo $3$ (Lemma~\ref{lem:footprints}(b)), the
+change of lattice of Lemma~\ref{lem:J}, the chain step of Lemma~\ref{lem:chain}, the use of a lattice point of a maximal
+lattice-free body as a shift between two separated sets (Lemma~\ref{lem:visible}), and the observations that a
+two-dimensional set of points in one class modulo $3$ forces eight classes of an affine plane and a three-dimensional one
+forces seventeen classes (Lemma~\ref{lem:footprints}). The facet arguments of Lemma~\ref{lem:visstruct} follow the proof of
+\cite[Lemma~3]{Fang}, and Fang's two-set count modulo $5$ \cite[Section~4.3]{Fang} already has a strict form, the bound
+$124$ when one of the two sets meets between $1$ and $20$ classes modulo $5$. It is obtained from the invariance of the
+shifted classes under the subgroup generated by the differences of the shifts. Theorem~\ref{thm:sjc} is a quantitative
+form of this idea modulo $4$, by Kneser's theorem.
+Proposition~\ref{prop:onemissed} is due to Badalov \cite[Section~2]{Bad}, whose argument extends Xue's planar one
+\cite[Proposition~2.3]{Xue}, and the same argument appears in Fang's proof of \cite[Lemma~3]{Fang}. The flag of successive
+minima used in Section~\ref{sec:bhw} is Malikiosis's \cite[Lemma~2.1]{Mal}, and the chain of inequalities of
+Lemma~\ref{lem:section} follows the chain in Malikiosis's proof of \cite[Theorem~4.2.1]{Mal}. The other external results are Lov\'asz's theorem on maximal
+lattice-free convex sets \cite{Lov}, in the form proved by Basu, Conforti, Cornu\'ejols and Zambelli \cite{BCCZ} and by
+Averkov \cite{Av}, Kneser's theorem on sumsets \cite{Kn}, White's theorem on empty lattice tetrahedra \cite{Wh}, Pick's
+theorem, and the longest-chord argument of B\'ar\'any and F\"uredi \cite{BF} as used by Xue \cite[Lemma~3.1]{Xue}.
+
+Theorem~\ref{thm:X} is a special case of Xue's theorem \cite[Theorem~1.1]{Xue}, and its proof in Section~\ref{sec:planar4q}
+takes several steps from Xue's paper. The first is the reduction to lattice-convex sets that are injective modulo the larger
+modulus \cite[Lemma~3.1]{Xue}, which is Lemma~\ref{lem:peel}. The second is the comparison of the moduli $2$ and $3$ for planar
+lattice-convex sets \cite[Proposition~2.3]{Xue}, which is Lemma~\ref{lem:twothree}. We give a short proof of it by the same
+reduction and deduce the case $q=6$ from it. The third is the plan of \cite[Section~4]{Xue}, which we follow for $q=5$. Two
+points of a lattice-convex injective set in one class modulo the smaller modulus are joined by a segment whose lattice points
+belong to the set. Two such segments whose directions have determinant $\pm2$ force all classes modulo the smaller modulus
+\cite[Lemma~4.2]{Xue}, two such segments whose directions form a basis meet in a lattice point \cite[Lemma~4.3]{Xue}, and
+our argument for parallel segments is that of \cite[Lemma~4.1]{Xue}. The other steps are different. They use neither the lattice box of
+\cite[Lemma~3.2]{Xue} nor the covering argument of \cite[Section~5]{Xue}. For $q=7$ and $q\ge9$ we bound the number of
+points of the set in one class modulo $4$. For $q=5$ we bound the determinant of two directions by Pick's theorem and count
+the lattice points on the segments directly. Section~\ref{sec:planar4q} does not use maximal lattice-free sets.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+Throughout, $M$ is a lattice of rank three. Choosing a basis we identify $M$ with $\Z^3$. A finite set $A\subset\Z^3$ is
+\emph{lattice-convex} if $A=\conv(A)\cap\Z^3$. For a compact convex set $P$ the set $P\cap\Z^3$ is lattice-convex and
+$N_q(P,\Z^3)=N_q(P\cap\Z^3)$. Two facts are used constantly. Every lattice point of a segment $[x,y]$ with $x,y\in A$ lies in
+$A$, in particular $x+(y-x)/q\in A$ if $y-x\in q\Z^3$. Affine unimodular maps $x\mapsto Ux+t$ ($U\in GL_3(\Z)$, $t\in\Z^3$) preserve
+lattice-convexity, and they permute the classes modulo $q$ for every $q$.
+
+We write $\F_3^3=\Z^3/3\Z^3$ and $\ov x$ for the class of $x\in\Z^3$ modulo $3$, and we use the same letter for a class and
+for the coset of $3\Z^3$ it represents. For a lattice-convex set $A$ let $O(A)\subset\F_3^3$ be the set of \emph{occupied}
+classes, the classes modulo $3$ that meet $A$, so that $N_3(A)=|O(A)|$. Lines and planes of $\F_3^3$ are affine lines and
+planes. The \emph{fibre} of a class $\xi$ is $A_\xi=A\cap\xi$, and $\dim A_\xi$ denotes its affine dimension. A vector
+$h\in\Z^3$ is primitive if the greatest common divisor of its coordinates is $1$. A primitive vector is nonzero modulo every
+prime.
+
+A \emph{lattice plane} is an affine plane $H\subset\R^3$ spanned by lattice points. Its \emph{direction lattice}
+$M_H=(H-h_0)\cap\Z^3$ ($h_0\in H\cap\Z^3$) is saturated of rank two, so $M_H\cap q\Z^3=qM_H$ for every $q$, and $M_H/3M_H$
+maps injectively into $\F_3^3$. Hence the classes modulo $3$ of the lattice points of $H$ form an affine plane $E(H)$ of
+$\F_3^3$, the \emph{class plane} of $H$. Similar statements hold for lattice lines. A lattice triangle in a lattice plane $H$
+is \emph{unimodular} if its edge vectors form a basis of $M_H$. By Pick's theorem a lattice triangle whose only lattice points
+are its vertices is unimodular.
+
+\begin{definition}
+For $1\le k\le 27$ let $f(k)$ be the largest value of $N_4(A)$ over all lattice-convex sets $A\subset\Z^3$, of any dimension,
+with $N_3(A)=k$. Let $f_{\rm pl}(k)$ be the same maximum over sets contained in a plane, for $1\le k\le 9$.
+\end{definition}
+
+\subsection{Representatives}
+Fix a linear form $\varphi\colon\R^3\to\R$ that is injective on $\Z^3$. For a lattice-convex set $A$ the
+\emph{representative} of a class modulo $4$ that meets $A$ is the point of $A$ in that class at which $\varphi$ is least.
+Let $R=R(A)$ be the set of representatives, so that $|R|=N_4(A)$, and for $\xi\in\F_3^3$ let $n_\xi=|R\cap\xi|$. Then
+$N_4(A)=\sum_{\xi}n_\xi$.
+
+\begin{lemma}[Fang for (a) and (b)]\label{lem:reps}
+Let $A$ be lattice-convex.
+\begin{enumerate}
+\item[(a)] Distinct representatives are incongruent modulo $j\Z^3$ for every integer $j\ge4$.
+\item[(b)] If $r\ne r'$ are representatives in the same class modulo $3$, then $r'-r=3h$ with $h$ primitive, and the points
+$r+ih$, $0\le i\le3$, lie in $A$.
+\item[(c)] Every occupied class modulo $3$ contains a representative: $n_\xi\ge1$ for $\xi\in O(A)$.
+\item[(d)] Let $H$ be a lattice plane and $B=A\cap H$, a lattice-convex set, with its own representatives for the same
+$\varphi$, and let $n^B_\zeta$ be the number of them in the class $\zeta$. If $A_\xi\subset H$, then $n_\xi\le n^B_\xi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $r'-r=jw$ with $w\in\Z^3\setminus\{0\}$, $j\ge4$ and, after swapping, $\varphi(w)>0$. The lattice point
+$r'-4w=r+(j-4)w$ lies on $[r,r']$, hence in $A$. It is congruent to $r'$ modulo $4$ and has a smaller value of $\varphi$, which
+contradicts the choice of $r'$.
+(b) Write $r'-r=3ch$ with $h$ primitive and $c\ge1$. If $c\ge2$, then $r\equiv r'$ modulo $3c\ge6$, against (a). The points
+$r+ih$ are lattice points of $[r,r']$.
+(c) Let $y$ be the point of $A\cap\xi$ at which $\varphi$ is least, and let $r$ be the representative of the class of $y$
+modulo $4$. If $r\ne y$, then $y-r=4w$ and $\varphi(w)>0$, and the point $r+w\in A$ lies in $\xi$ (it differs from $y$ by $3w$)
+and satisfies $\varphi(r+w)<\varphi(y)$, a contradiction. So $y\in R$.
+(d) $B$ is lattice-convex because $\conv(B)\cap\Z^3\subset\conv(A)\cap H\cap\Z^3=B$. A representative of $A$ in $\xi$ lies in
+$A_\xi\subset B$, and it is $\varphi$-least in its class modulo $4$ among the points of $A\supset B$, so it is a representative
+of $B$.
+\end{proof}
+
+\subsection{Change of lattice, planar and collinear sets}
+
+\begin{lemma}[Fang]\label{lem:J}
+Let $A$ be lattice-convex, $x_0\in A$, and let $J$ be the subgroup of $\Z^3$ generated by $A-x_0$. For every $q\ge1$ two
+points of $A$ are congruent modulo $q\Z^3$ if and only if they are congruent modulo $qJ$, and $A-x_0$ is lattice-convex in $J$.
+If $A$ is not contained in a plane, then $J$ has rank three, and the classes modulo $3J$ of the points of $A-x_0$ do not lie
+in an affine plane of $J/3J$.
+\end{lemma}
+
+\begin{proof}
+If $x,y\in A$ and $y-x\in q\Z^3$, then $x+(y-x)/q\in A$, so $(y-x)/q\in J$. The converse holds because $qJ\subset q\Z^3$. The set
+$\conv(A-x_0)\cap J$ is contained in $\conv(A-x_0)\cap\Z^3=A-x_0$. If $A$ is not contained in a plane, $A-x_0$ spans $\R^3$
+and $J$ has rank three. The classes of the points of $A-x_0$ generate $J/3J$ and contain $0$, so they do not lie in a plane.
+\end{proof}
+
+By Lemma~\ref{lem:J} the partitions of $A$ into classes modulo $3$ and modulo $4$, the numbers $N_q$ and the representatives do
+not change if $\Z^3$ is replaced by $J$ (with $A-x_0$ in place of $A$). So when $A$ is not contained in a plane we may, and
+shall, assume that $O(A)$ lies in no plane of $\F_3^3$. In particular $N_3(A)\ge4$ for such sets.
+
+\begin{lemma}\label{lem:small3}
+\begin{enumerate}
+\item[(a)] If $A$ lies in a lattice plane $H$, then two points of $A$ are congruent modulo $q\Z^3$ if and only if they are
+congruent modulo $qM_H$, and $A-a_0$ is lattice-convex in $M_H\cong\Z^2$ for $a_0\in A$. Hence $O(A)\subset E(H)$,
+$N_3(A)\le9$ and $N_4(A)\le16$. A lattice-convex set with $N_3\ge10$ is not contained in a plane.
+\item[(b)] A lattice-convex set of $n$ collinear points has $N_q=\min(n,q)$.
+\item[(c)] A lattice-convex set with two distinct points in one class modulo $3$ contains three consecutive lattice points of
+a lattice line, and these lie in three different classes forming a line of $\F_3^3$.
+\item[(d)] $f(1)=1$, $f(2)=2$ and $f(3)=4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) holds because $M_H\cap q\Z^3=qM_H$. (b) The points are $x+jh$, $0\le j<n$, with $h$ primitive, and $x+jh\equiv x+j'h$
+modulo $q$ exactly when $q$ divides $j-j'$. (c) If $y-x=3w$ with $w=ch$, $h$ primitive, then $x,x+h,x+2h\in A$ and their
+classes are $\ov x+i\ov h$, $i=0,1,2$, with $\ov h\ne0$. (d) By (c) a set with $N_3\le2$ is injective modulo $3$, so it has at
+most two points, which gives $f(1)=1$ and $f(2)=2$. Let $N_3(A)=3$. If $A$ is collinear, $N_4(A)\le4$ by (b). Otherwise $A$
+contains three non-collinear points, and among the triangles with vertices in $A$ in their plane one of least area contains
+no further lattice point (such a point would lie in $A$), so it is unimodular. Its vertices $x$, $x+e$, $x+f$ lie in three
+classes that do not form a line of $\F_3^3$, because $e$ and $f$ are independent modulo $3$. If $A$ had two points in one
+class, then by (c) $O(A)$ would contain a line, hence would be that line, which is impossible. So $A$ is injective modulo
+$3$ and $N_4(A)=|A|=3$. Four consecutive lattice points of a line give $N_3=3$ and $N_4=4$.
+\end{proof}
+
+\subsection{External results}
+A closed convex set $C\subset\R^d$ with nonempty interior is \emph{lattice-free} if $\inte C\cap\Z^d=\emptyset$, and
+\emph{maximal lattice-free} if no other lattice-free closed convex set contains it.
+
+\begin{theorem}[Lov\'asz \cite{Lov}, see \cite{BCCZ,Av}]\label{thm:lovasz}
+Let $C\subset\R^d$ be a maximal lattice-free closed convex set with nonempty interior. Then $C$ is a polyhedron of the form
+$C=C_0+L$, where $C_0$ is a polytope and $L$ is a linear subspace spanned by lattice vectors with $\dim L\le d-1$, every facet
+$F$ of $C$ satisfies $F+L=F$, and the relative interior of every facet contains a lattice point. Since $C/L$ is a polytope of
+dimension $d-\dim L$, $C$ has at least $d+1-\dim L$ facets.
+\end{theorem}
+
+Maximality among closed convex sets is the same as maximality among all convex sets whose interior contains no lattice point,
+because the closure of a convex set with nonempty interior has the same interior.
+
+We use Zorn's lemma in the following form, which also applies to translates and finite unions of translates of $\Z^d$.
+
+\begin{lemma}\label{lem:zorn}
+Let $Y\subset\R^d$ be closed and let $D_0$ be a closed convex set with $\inte D_0\cap Y=\emptyset$. Then $D_0$ is contained in a
+closed convex set $D$ that is maximal among the closed convex sets whose interior avoids $Y$. As a consequence, if
+$Y\ne\emptyset$ and $Q\subset\R^d$ is compact, convex and nonempty with $Q\cap Y=\emptyset$, then there is a closed convex set
+$D$ with $Q\subset\inte D$ that is maximal among the closed convex sets whose interior avoids $Y$. In this second statement
+no set $D_0$ is given.
+\end{lemma}
+
+\begin{proof}
+Consider the closed convex sets that contain $D_0$ and whose interior avoids $Y$. The closure $K$ of the union of a chain of
+such sets is convex. If $y\in Y$ were in $\inte K$, choose a simplex $S\subset\inte K$ with $y\in\inte S$. Moving its vertices
+slightly into the union keeps $y$ in the interior of their convex hull, and the moved vertices lie in one member of the chain,
+whose interior then contains $y$. So $K$ is an upper bound, and Zorn's lemma gives a maximal element $D$. A closed convex set
+containing $D$ contains $D_0$, so $D$ is maximal among all closed convex sets whose interior avoids $Y$. For the second
+statement let $\varepsilon>0$ be the distance from $Q$ to $Y$ and apply the first statement to the set $Q+B(\varepsilon/2)$
+in the place of $D_0$, where $B(\rho)$ is the closed ball of radius $\rho$ about the origin. This set is closed and convex
+because $Q$ is compact and convex, and its interior avoids $Y$ and contains $Q$.
+\end{proof}
+
+We also use the following elementary consequence of the facet structure of a polyhedron $C$ with nonempty interior. If $z$
+and $z'$ lie in the relative interiors of two different facets, then the open segment $(z,z')$ lies in $\inte C$. Indeed, $z$
+satisfies every facet inequality of $C$ strictly except that of its own facet, $z'$ does not lie on the facet of $z$, and
+symmetrically, so every point of $(z,z')$ satisfies all facet inequalities strictly. More generally, a convex combination of
+points in the relative interiors of facets, with positive weight on at least two different facets, lies in $\inte C$.
+
+\begin{theorem}[Kneser \cite{Kn}]\label{thm:kneser}
+Let $X,Y$ be nonempty subsets of a finite abelian group $G$ and $S=\{g\in G : g+X+Y=X+Y\}$. Then
+$|X+Y|\ge|X+S|+|Y+S|-|S|$.
+\end{theorem}
+
+\begin{theorem}[White \cite{Wh}]\label{thm:white}
+Every lattice tetrahedron in $\R^3$ whose only lattice points are its vertices is the image under an affine unimodular map of
+$\conv\{0,e_1,e_3,(p,q,1)\}$ for some coprime integers $0\le p<q$.
+\end{theorem}
+
+\section{One missed class}\label{sec:onemissed}
+
+\begin{proposition}[Xue, Badalov]\label{prop:onemissed}
+Let $d\ge1$, $r\ge2$ and $s=r+1$, and let $P\subset\R^d$ be compact and convex. If $P\cap\Z^d$ misses a class modulo $r$,
+then it misses at least $d+1$ classes modulo $s$.
+\end{proposition}
+
+\begin{proof}
+If $P$ is empty, all $s^d\ge d+1$ classes modulo $s$ are missed. Let $P$ be nonempty and let $u+r\Z^d$ be a missed class.
+The compact convex set $Q=(P-u)/r$ is nonempty and contains no lattice point. By Lemma~\ref{lem:zorn} with
+$Y=\Z^d$ there is a maximal lattice-free closed convex set $C$ with $Q\subset\inte C$. If $z\in C\cap\Z^d$ and
+$p\in P\cap\Z^d$ satisfied $p\equiv u-z$ modulo $s$, then
+\[
+  \frac{p-u+z}{s}=\frac rs\cdot\frac{p-u}{r}+\frac1s\,z
+\]
+would be a lattice point of $\inte C$, since $(p-u)/r\in\inte C$ has positive weight. So $P\cap\Z^d$ misses the class of $u-z$
+modulo $s$ for every lattice point $z$ of $C$. By Theorem~\ref{thm:lovasz}, $C=C_0+L$ with $\kappa=\dim L\le d-1$, and $C$ has
+at least $d+1-\kappa$ facets, each containing a lattice point $z_F$ in its relative interior. The points $z_F+w$,
+$w\in L\cap\Z^d$, lie in the same relative interior, and they represent $s^\kappa$ classes modulo $s$ because $L\cap\Z^d$ is
+saturated of rank $\kappa$. Lattice points $z,z'$ in the relative interiors of different facets are incongruent modulo $s$,
+since otherwise $((s-1)z+z')/s$ would be a lattice point of the open segment $(z,z')\subset\inte C$. So at least
+$(d+1-\kappa)s^\kappa\ge(d+1-\kappa)(1+\kappa)\ge d+1$ classes are missed.
+\end{proof}
+
+\begin{corollary}\label{cor:onemissed}
+\begin{enumerate}
+\item[(a)] If $A\subset\Z^3$ is lattice-convex and $N_3(A)\le26$, then $N_4(A)\le 60$.
+\item[(b)] Let $B$ be lattice-convex and contained in a lattice plane $H$. If $B$ misses one of the nine classes of $E(H)$,
+then $N_4(B)\le13$. In particular every planar lattice-convex set with $N_3\le 8$ has $N_4\le13$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) is the case $d=3$, $r=3$. For (b), Lemma~\ref{lem:small3}(a) identifies the classes of $B$ modulo $3\Z^3$ and $4\Z^3$ with
+its classes modulo $3M_H$ and $4M_H$, and the case $d=2$, $r=3$ shows that $B$ misses at least $3$ of the $16$ classes modulo
+$4M_H$. A planar set with $N_3\le8$ either lies in a line, where $N_4\le4$, or lies in a lattice plane $H$ and misses a class
+of $E(H)$.
+\end{proof}
+
+\section{Fibres and sections}\label{sec:fibres}
+
+Let $A\subset\Z^3$ be lattice-convex, $O=O(A)$, and fix $\varphi$, $R$ and $n_\xi$ as in Section~\ref{sec:prelim}.
+
+\begin{definition}
+A \emph{$3$-triangle} is a set $T=w+3\conv\{0,e,f\}$ with $w\in\Z^3$, where $e,f$ form a basis of a saturated sublattice of
+rank two, called the direction lattice $M_T$ of $T$. Its vertices are congruent modulo $3$, and their class is the
+\emph{vertex class} of $T$. The lattice points of $T$ are the ten points $w+ie+jf$ with $i,j\ge0$ and $i+j\le3$. The
+\emph{shape} $\Sigma(T)$ is the translation class of the set $\{0,\ov e,\ov f\}\subset\F_3^3$, and $\sigma(T)=\ov e+\ov f$
+is the sum of the three elements of any translate of $\{0,\ov e,\ov f\}$. Writing $T$ with another vertex as base point
+changes $\{0,\ov e,\ov f\}$ by a translation, so $\Sigma(T)$ and $\sigma(T)$ depend only on $T$.
+\end{definition}
+
+\begin{lemma}\label{lem:footprints}
+Let $\xi\in O$ and $x_\xi\in A_\xi$, and put $B_\xi=(A_\xi-x_\xi)/3\subset\Z^3$.
+\begin{enumerate}
+\item[(a)] $B_\xi=\bigl((\conv A-x_\xi)/3\bigr)\cap\Z^3$ is lattice-convex, and $\xi+\ov y\in O$ for every lattice point $y$
+of $3\conv(B_\xi)$.
+\item[(b)] Differences of distinct elements of $(R\cap\xi-x)/3$, $x\in R\cap\xi$, are primitive. Hence
+$n_\xi\le 2^{\dim A_\xi}$, and three representatives in one class are never collinear. In particular $n_\xi\ge3$ implies
+$\dim A_\xi\ge2$.
+\item[(c)] If $\dim A_\xi\ge1$, then $O$ contains a line through $\xi$.
+\item[(d)] If $\dim A_\xi\ge2$, then $\conv A$ contains a $3$-triangle $T$ with vertex class $\xi$ and with vertices in
+$A_\xi$. If $\dim A_\xi=2$, its direction lattice is the direction lattice of the lattice plane $\aff A_\xi$. Its lattice points
+lie in $A$ and occupy the eight classes $\xi+i\ov e+j\ov f$, $(i,j)\not\equiv(2,2)$, of the plane
+$\xi+\langle\ov e,\ov f\rangle$. The ninth class of that plane is $\xi+2\ov e+2\ov f=\xi-\sigma(T)$.
+\item[(e)] If $\dim A_\xi=2$ and $n_\xi=4$, then $O$ contains the whole class plane $E(\aff A_\xi)$.
+\item[(f)] If $\dim A_\xi=3$, then $|O|\ge17$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $A_\xi=\conv(A)\cap(x_\xi+3\Z^3)$, and $x_\xi+3\conv(B_\xi)=\conv(A_\xi)\subset\conv A$, so for a lattice point $y$ of
+$3\conv(B_\xi)$ the point $x_\xi+y$ lies in $A$ and in the class $\xi+\ov y$.
+
+(b) The first statement is Lemma~\ref{lem:reps}(b). Let $\Lambda=\Z^3\cap\lin(B_\xi-B_\xi)$, a saturated lattice of rank
+$\dim A_\xi$. The set $(R\cap\xi-x)/3$ is contained in $B_\xi-(x-x_\xi)/3\subset\Lambda$, and its elements are pairwise
+incongruent modulo $2\Lambda$ because primitive vectors are nonzero modulo $2$. This gives $n_\xi\le2^{\dim A_\xi}$. Three
+points of a line with pairwise primitive differences would be $q$, $q+ah$, $q+bh$ with $h$ primitive and $a,b,b-a\in\{\pm1\}$,
+which is impossible.
+
+(c) Two points of $B_\xi$ span a segment whose lattice points include $b$ and $b+v$ with $v$ primitive. The lattice points
+$3b+iv$, $0\le i\le3$, of $3\conv\{b,b+v\}$ give by (a) the classes $\xi+i\ov v$, a line.
+
+(d) Take three non-collinear points of $B_\xi$, let $\Pi$ be their plane, and choose among the lattice triangles with
+vertices in $B_\xi\cap\Pi$ one of least area, $\conv\{c,c+e,c+f\}$. A further lattice point of it would lie in $B_\xi$ and give
+a smaller triangle, so it is unimodular, and $e,f$ form a basis of the saturated lattice $\Z^3\cap\lin(\Pi-c)$. Then
+$T=x_\xi+3c+3\conv\{0,e,f\}$ is a $3$-triangle with vertices in $A_\xi$, and $T\subset\conv A$. Since $e,f$ are independent
+modulo $3$, the classes $\xi+i\ov e+j\ov f$ with $i,j\ge0$, $i+j\le3$ are the classes $(i,j)$ modulo $3$ other than $(2,2)$.
+Finally $2\ov e+2\ov f=-(\ov e+\ov f)$.
+
+(e) Let $W\subset\F_3^3$ be the image of the direction lattice of $\aff A_\xi$. By (b) the four elements of
+$Q_\xi=(R\cap\xi-x)/3$ have pairwise primitive differences and are pairwise incongruent modulo $3$, so they form a $4$-subset of
+an affine plane $b_0+W\cong\F_3^2$. For each of the four directions $d$ of $W$ the three lines of $b_0+W$ parallel to $d$
+cover the plane, so two elements $q,q'$ of $Q_\xi$ lie on one of them. Then $q'-q$ is primitive with class in the direction
+$d$, the points $q+(x-x_\xi)/3$ and $q'+(x-x_\xi)/3$ lie in $B_\xi$, and the argument of (c), applied to the segment joining
+them, puts the line $\xi+\F_3\,\ov{(q'-q)}$ into $O$. The four lines through $\xi$ in
+the four directions of $W$ cover $\xi+W=E(\aff A_\xi)$.
+
+(f) Among the tetrahedra with vertices in $B_\xi$ choose one of least positive volume. As in (d) its only lattice points are its
+vertices, so by Theorem~\ref{thm:white} it is the image of $S=\conv\{0,e_1,e_3,v\}$, $v=(p,q,1)$ with $0\le p<q$ coprime,
+under an affine unimodular map. That map permutes the classes modulo $3$, so by (a) it suffices to show that the lattice points
+of $3S$ meet at least $17$ classes modulo $3$. The set $3S$ contains the twenty points $ae_1+be_3+cv$ with $a,b,c\ge0$ and
+$a+b+c\le3$.
+
+If $3\nmid q$, then $\det(e_1,e_3,v)=-q$ is a unit modulo $3$, so $(a,b,c)\mapsto ae_1+be_3+cv$ induces a bijection of
+$\F_3^3$, and the classes reached are the images of the residues $(a,b,c)$ whose representative in $\{0,1,2\}^3$ has sum at most
+$3$. Exactly ten residues have sum at least $4$, namely $(2,2,0)$, $(2,1,1)$, $(2,2,1)$ and their permutations and $(2,2,2)$.
+This leaves $17$.
+
+If $3\mid q$, then $q\ge3$ and $p\not\equiv0$, and $0<p<q$. A point $y=(y_1,m,y_3)\in\Z^3$ lies in $3S$ if and only if, with
+$t=m/q$, $0\le t\le3$, $y_3\ge t$, $y_1\ge pt$ and $y_1+y_3\le3+pt$. The layer $m=0$ contains $(y_1,0,y_3)$ for $y_1,y_3\ge0$,
+$y_1+y_3\le3$, which gives the eight classes with $y_2\equiv0$ other than $(2,0,2)$. The layer $m=q$ contains $(p,q,2)$ and
+$(p+1,q,2)$, one of which lies in the class $(2,0,2)$. The layer $m=1$ contains $(1,1,1)$, $(2,1,1)$ and $(1,1,2)$, and the
+layer $m=q+1$ contains $(p+1,q+1,2)$, whose class $(p+1,1,2)$ is different from these three. With $c=\lceil 2p/q\rceil\in\{1,2\}$
+(note $2p/q\notin\Z$) the layer $m=2$ contains $(c,2,1)$, $(c+1,2,1)$ and $(c,2,2)$, and the layer $m=q+2$ contains
+$(p+c,q+2,2)$, of class $(p+c,2,2)\ne(c,2,2)$. In total at least $9+4+4=17$ classes.
+\end{proof}
+
+\begin{corollary}\label{cor:fibres16}
+Suppose $|O|\le16$. Then every fibre has dimension at most two, and $n_\xi\le4$ for every class. A class with $n_\xi\ge3$ has
+a two-dimensional fibre whose affine hull $H_\xi$ is a lattice plane, and the class plane $E(H_\xi)$ contains at least eight
+classes of $O$, and all nine if $n_\xi=4$. Two different planes of $\F_3^3$ that both contain at least eight classes of $O$
+exist only if $|O|\ge13$.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{lem:footprints}(f), (b), (d), (e). For the last sentence, two parallel planes are disjoint, and two planes meeting in
+a line have at least $8+8-3$ classes of $O$ in their union.
+\end{proof}
+
+The same statements apply to a lattice-convex set $B$ contained in a lattice plane $H$, with its own representatives: a class
+$\zeta$ with $n^B_\zeta\ge3$ forces eight classes of $E(H)$ into $O(B)$, and $n^B_\zeta=4$ forces all nine.
+
+We next compute two sections of a pyramid over a $3$-triangle. Let $T'=w+3\conv\{0,e,f\}$ be a $3$-triangle in a lattice plane
+$H$, so that $M_H=\Z e+\Z f$. Let $\nu$ be a primitive linear form with $\nu(M_H)=0$ and $n_1\in\Z^3$ with $\nu(n_1)=1$, and
+call $\nu(y)-\nu(w)$ the \emph{height} of $y$. A lattice point $y$ at a height divisible by $3$, say $3s$, can be written as
+$y=w+ie+jf+3h$ with $(i,j)\in\{0,1,2\}^2$ and $h\in\Z^3$, $\nu(h)=s$. The pair $(i,j)$ is unique, and we call it the
+\emph{type} of $y$. Its class is $\ov w+i\ov e+j\ov f$, so the type determines the class. We write $\kappa=(1,1)$ and
+$\epsilon=(2,2)$, and call the six types $(1,0),(2,0),(0,1),(0,2),(1,2),(2,1)$ the types $\beta$.
+
+\begin{lemma}\label{lem:sectiontable}
+Let $y$ be a lattice point of height $3s$, $s\ne0$, and type $(i,j)$. The sections of $\conv(T'\cup\{y\})$ at the heights $s$
+and $2s$ are
+\[
+  \Sigma_s=w+h+\tfrac13(ie+jf)+2\conv\{0,e,f\},\qquad \Sigma_{2s}=w+2h+\tfrac23(ie+jf)+\conv\{0,e,f\}.
+\]
+Within each of these two sections the lattice points lie in pairwise different classes modulo $3$. The numbers of lattice
+points of $\Sigma_s$ and $\Sigma_{2s}$ are $6$ and $3$ for the type $(0,0)$,
+$3$ and $1$ for the types $\beta$, $1$ and $1$ for $\kappa$, and $3$ and $0$ for $\epsilon$. For the types $\beta$ and
+$\epsilon$ the three lattice points of $\Sigma_s$ have the form $w+h+a+\{0,e,f\}$ with $a\in M_H$, so their classes form a
+translate of $\{0,\ov e,\ov f\}$.
+\end{lemma}
+
+\begin{proof}
+The formulas for $\Sigma_s$ and $\Sigma_{2s}$ follow from $\Sigma_{\lambda\cdot3s}=(1-\lambda)T'+\lambda y$. The lattice
+points at height $s$ are $w+h+ae+bf$ with $a,b\in\Z$, and such a point lies in $\Sigma_s$ if and only if $a\ge i/3$,
+$b\ge j/3$ and $a+b\le2+(i+j)/3$. This gives $\{(a,b):a,b\ge0,\,a+b\le2\}$ for $(0,0)$, the set $\{(1,0),(2,0),(1,1)\}$ for the
+types $(1,0)$ and $(2,0)$, its mirror image for $(0,1)$ and $(0,2)$, $\{(1,1)\}$ for $\kappa$, and $\{(1,1),(2,1),(1,2)\}$ for
+$(2,1)$, $(1,2)$ and $\epsilon$. At height $2s$ the conditions are $a\ge 2i/3$, $b\ge2j/3$, $a+b\le1+2(i+j)/3$, which give
+three points for $(0,0)$, the single point $(\lceil 2i/3\rceil,\lceil 2j/3\rceil)$ for the types $\beta$ and $\kappa$, and no
+point for $\epsilon$. In each case the pairs $(a,b)$ are pairwise incongruent modulo $3$, and two lattice points $w+h+ae+bf$
+and $w+h+a'e+b'f$ are congruent modulo $3\Z^3$ only if $(a,b)\equiv(a',b')$, because $M_H$ is saturated.
+\end{proof}
+
+If $3\nmid s$, the heights $s$ and $2s$ are congruent to the two nonzero residues modulo $3$. The classes of the lattice points
+at a height $t$ form the plane $E(H)+t\,\ov{n_1}$, which depends only on $t$ modulo $3$, and the three planes obtained in this
+way are $E(H)$ and the two planes parallel to it.
+
+\section{Sets with at most eight classes modulo three}\label{sec:small}
+
+\subsection{Planar sets}
+By Lemma~\ref{lem:small3}(a) a planar lattice-convex set may be regarded as a lattice-convex subset of $\Z^2$, with the same
+classes modulo $3$ and modulo $4$.
+
+\begin{lemma}[Peeling]\label{lem:peel}
+Let $A\subset\Z^2$ be a finite lattice-convex set and let $q\ge2$ be an integer. There is a lattice-convex set $B\subset A$ that
+is injective modulo $q$ (its points lie in pairwise different classes modulo $q$) with $N_q(B)=N_q(A)$. Since $B\subset A$,
+also $N_j(B)\le N_j(A)$ for every $j\ge1$.
+\end{lemma}
+
+\begin{proof}
+This is the longest-chord argument of B\'ar\'any and F\"uredi \cite{BF}, as used by Xue \cite[Lemma~3.1]{Xue}. Suppose two
+points of $A$ differ by $qu$ with $u\ne0$, let $v$ be the primitive vector with $u\in\Z_{>0}v$, and let $g$ be a linear form
+with $\ker g=\R v$. The length of the chord $\conv(A)\cap\{g=t\}$, measured in units of $v$, is a concave function of $t$ that
+is linear between consecutive values of $g$ at the vertices of $\conv A$, so
+its maximum is attained at a value of $t$ where the chord passes through a vertex $w$ of $\conv A$, and a vertex is an endpoint
+of every chord through it. The maximum is at least $q$, so after orienting $v$ the point $w+qv$ lies in $\conv(A)\cap\Z^2=A$.
+The set $A\setminus\{w\}$ is lattice-convex because $w$ is a vertex, and it meets the same classes modulo $q$ because $w+qv$
+remains. Repeat until the set is injective modulo $q$.
+\end{proof}
+
+\begin{lemma}[Chain]\label{lem:chain2}
+If $A\subsetneq A'$ are finite lattice-convex subsets of $\Z^d$, there is $x\in A'\setminus A$ such that $A\cup\{x\}$ is
+lattice-convex.
+\end{lemma}
+
+\begin{proof}
+First, if $x\ne z$ are points outside $\conv A$, then $z\in\conv(A\cup\{x\})$ and $x\in\conv(A\cup\{z\})$ cannot both hold.
+Indeed, $z=\lambda x+(1-\lambda)a$ and $x=\mu z+(1-\mu)b$ with $a,b\in\conv A$ and $\lambda,\mu\in[0,1]$ give
+$(1-\lambda\mu)z=\lambda(1-\mu)b+(1-\lambda)a$, so $z\in\conv A$ unless $\lambda\mu=1$, which forces $z=x$. Now choose
+$x\in A'\setminus A$ such that $\#(\conv(A\cup\{x\})\cap\Z^d)$ is least. If $z\notin A\cup\{x\}$ were a lattice point of
+$\conv(A\cup\{x\})$, then $z\in A'\setminus A$ and $\conv(A\cup\{z\})\subset\conv(A\cup\{x\})$, and by minimality the two hulls
+contain the same lattice points, so $x\in\conv(A\cup\{z\})$, which contradicts the first observation.
+\end{proof}
+
+\begin{proposition}\label{prop:enum}
+Up to affine unimodular maps of $\Z^2$ (maps $x\mapsto Ux+t$ with $U\in GL_2(\Z)$ and $t\in\Z^2$, reflections included) there
+are exactly $377$ two-dimensional lattice-convex sets $B\subset\Z^2$ that are injective modulo $4$. Their numbers by
+$|B|=3,4,\dots,16$ are
+\[
+  1,3,6,12,13,25,33,47,50,62,53,43,20,9,
+\]
+and the largest value of $|B|$ among them with $N_3(B)=j$ is $3,5,6,9,10,13,16$ for $j=3,4,\dots,9$.
+\end{proposition}
+
+This is a finite computation, described in Appendix~\ref{app:enum}. It does not use any bound on the size of the sets beyond
+$|B|\le16$, which holds because $B$ is injective modulo $4$.
+
+\begin{theorem}\label{thm:planar}
+$f_{\rm pl}(k)=1,2,4,5,6,9,10,13,16$ for $k=1,\dots,9$.
+\end{theorem}
+
+\begin{proof}
+Let $A$ be planar with $N_3(A)=k$, and let $B$ be the set of Lemma~\ref{lem:peel} for $q=4$, so that $N_4(A)=|B|$ and
+$j=N_3(B)\le k$. If $B$ is collinear, then $|B|\le4$ and $j=\min(|B|,3)$ by Lemma~\ref{lem:small3}(b). If $B$ is
+two-dimensional, Proposition~\ref{prop:enum} applies. So $N_4(A)\le g(j)$ with $g=1,2,4,5,6,9,10,13,16$ for
+$j=1,\dots,9$, and $g$ is increasing. The sets in Proposition~\ref{prop:enum} that attain the maxima, together with segments of
+one, two and four lattice points, show that the values are attained.
+\end{proof}
+
+\subsection{Non-planar sets}
+\begin{theorem}\label{thm:nonplanar}
+Let $A\subset\Z^3$ be lattice-convex, not contained in a plane, with $N_3(A)=k\le8$. Then $k\ge4$ and $N_4(A)\le 2k-4$,
+that is, $N_4(A)\le 4,6,8,10,12$ for $k=4,5,6,7,8$.
+\end{theorem}
+
+Together with Lemma~\ref{lem:small3}(d) and Theorem~\ref{thm:planar} this gives $f(k)\le T(k)$ for $k\le8$. The rest of this
+section proves Theorem~\ref{thm:nonplanar}. The enumeration of Proposition~\ref{prop:enum} enters the proof through the
+bounds $f_{\rm pl}(6)\le9$ and $f_{\rm pl}(7)\le10$ of Theorem~\ref{thm:planar}. By Lemma~\ref{lem:J} we assume that $O=O(A)$ lies in no plane of $\F_3^3$, so
+$k\ge4$. A class with $n_\xi\ge3$ would put eight classes of $O$ into one plane (Lemma~\ref{lem:footprints}(b),(d)), which is
+impossible for $k\le8$. So every $n_\xi$ is $1$ or $2$. Call $\xi$ a \emph{double} if $n_\xi=2$ and a \emph{single} if
+$n_\xi=1$, and let $D$ and $S$ be the sets of doubles and singles. Then $N_4(A)=k+|D|$.
+
+A \emph{rod} is a set $\rho=\{x+ih:0\le i\le3\}\subset A$ with $h$ primitive. Its \emph{class line} is the line
+$L(\rho)=\{\ov x,\ov x+\ov h,\ov x+2\ov h\}$ of $\F_3^3$, which lies in $O$. By Lemma~\ref{lem:reps}(b) every double $\xi$ has a
+rod $\rho_\xi$ formed by its two representatives and the two lattice points between them, and $\xi\in L(\rho_\xi)$. For a line
+$L$ of $\F_3^3$ let $A_L$ be the set of points of $A$ whose classes lie in $L$. We call the class line of a rod $\rho$
+\emph{tight} if $A_{L(\rho)}$ is contained in the lattice line through $\rho$.
+
+\begin{lemma}[Line lemma]\label{lem:LL}
+Let $\rho=\{x+ih\}$ be a rod, $L=L(\rho)$, and $a\in A_L$ a point off the lattice line $\ell$ of $\rho$. Let $\Pi$ be the
+lattice plane through $\ell$ and $a$, and $h,m$ a basis of $M_\Pi$ with $a=x+\alpha h+\delta m$, $\delta>0$. Then:
+\begin{enumerate}
+\item[(i)] $3\mid\delta$, so $\delta\ge3$.
+\item[(ii)] The triangle $\conv(\rho\cup\{a\})$ contains at least two lattice points of the form $x+m+bh$ and at least one of the
+form $x+2m+bh$, and at least two of the latter form if $\delta\ge6$.
+\item[(iii)] The plane $\pi=\ov x+\langle\ov h,\ov m\rangle$ of $\F_3^3$ contains $L$, at least two classes of $O$ on one of the two
+other lines of $\pi$ parallel to $L$, and at least one class of $O$ on the third, at least two if $\delta\ge6$. In particular
+$|O\cap\pi|\ge6$.
+\end{enumerate}
+If $L(\rho)$ is tight, then $\sum_{\xi\in L(\rho)}n_\xi\le4$, so $L(\rho)$ contains at most one double.
+\end{lemma}
+
+\begin{proof}
+(i) Since $\ov a\in L$, $a-x\equiv th$ modulo $3$ for some $t$, so $(\alpha-t)h+\delta m\equiv0$, and $\ov h,\ov m$ are
+independent because $M_\Pi$ is saturated. (ii) The section of $\conv\{x,x+3h,a\}$ at $m$-height $j$, $0\le j\le\delta$, is
+$x+jm+[j\alpha/\delta,\,j\alpha/\delta+3(1-j/\delta)]\,h$, of length $3(1-j/\delta)$ in units of $h$, which is at least $2$ for
+$j=1$, at least $1$ for $j=2$, and at least $2$ for $j=2$ if $\delta\ge6$. (iii) follows from (ii), since consecutive points
+$x+jm+bh$, $x+jm+(b+1)h$ lie in different classes of the line $\ov x+j\ov m+\F_3\ov h$. For the last statement, all
+representatives in classes of $L$ lie on $\ell$ and are pairwise incongruent modulo $4$, while the lattice points of $\ell$ meet
+only four classes modulo $4$, and each class of $L$ has a representative by Lemma~\ref{lem:reps}(c).
+\end{proof}
+
+\begin{lemma}[Counting]\label{lem:CT}
+If the class line of $\rho_\xi$ is tight for every double $\xi$, then $\xi\mapsto L(\rho_\xi)\setminus\{\xi\}$ is an injective map
+from $D$ to the $2$-subsets of $S$. In particular $|D|\le\binom{|S|}{2}$.
+\end{lemma}
+
+\begin{proof}
+A tight line $L(\rho_\xi)$ contains exactly one double, $\xi$, and two singles. If two doubles had the same pair of singles,
+their lines would share two points, hence coincide, and would contain two doubles.
+\end{proof}
+
+Let $\mu$ be the largest number of classes of $O$ in a plane of $\F_3^3$. Then $\mu\le k-1$.
+
+\emph{The case $\mu\le5$.} By Lemma~\ref{lem:LL}(iii) every class line of a rod is tight, so Lemma~\ref{lem:CT} applies. For
+$k=4$ the set $O$ consists of four affinely independent classes and contains no line, so $D=\emptyset$ and $N_4=4$. For $k=5$,
+$|D|\le\binom{5-|D|}{2}$ gives $|D|\le2$. If $|D|=2$, then $|S|=3$ and the two lines $L(\rho_\xi)$ share exactly one single,
+so they span a plane that contains all five classes, which is impossible. So $N_4\le6$. For $k=6$ (where $\mu\le5$
+automatically) the bound $|D|\le\binom{6-|D|}2$ gives $|D|\le3$. If $|D|=3$, the three lines use the three $2$-subsets of the
+three singles, so they meet pairwise in three different points and lie in one plane, which then contains $O$. So $|D|\le2$ and
+$N_4\le8$. For $k=7$ and $k=8$ the counting bound gives $|D|\le3$ and $|D|\le4$, so $N_4\le10$ and $N_4\le12$.
+
+\emph{The case $\mu\ge6$.} Then $k\in\{7,8\}$. Let $E$ be a plane of $\F_3^3$ with $|O\cap E|=\mu\in\{6,7\}$ and $Q=O\setminus E$,
+so $|Q|=k-\mu\in\{1,2\}$. Let $g$ be an affine function on $\F_3^3$ with $E=\{g=0\}$. We say that $Q$ is \emph{one-sided} if $g$ is
+constant on $Q$ and \emph{two-sided} otherwise. The points of $A$ in classes of $E$ are called \emph{$E$-points}.
+
+\begin{lemma}\label{lem:Q}
+Every line of $O$ through a class of $Q$ contains a second class of $Q$. If $Q$ is one-sided, no line of $O$ meets $Q$, every
+class of $Q$ is a single, and its fibre is one point.
+\end{lemma}
+
+\begin{proof}
+A line not contained in $E$ meets $E$ in at most one class. If $Q=\{q\}$ the first statement leaves no line through $q$. If
+$Q=\{q_1,q_2\}$ with $g(q_1)=g(q_2)$, the line through $q_1,q_2$ lies in $\{g=g(q_1)\}$, so its third class is not in $O$. A double
+lies on the class line of its rod, so the classes of $Q$ are singles. Two points of $A$ in a class $q\in Q$ would give, by
+Lemma~\ref{lem:small3}(c), a line of $O$ through $q$.
+\end{proof}
+
+An \emph{$E$-plane} is a lattice plane $\Pi$ whose lattice points lie in classes of $E$, so that $E(\Pi)=E$. Let $\nu$ be a
+primitive linear form vanishing on $M_\Pi$, $n_1\in\Z^3$ with $\nu(n_1)=1$, and call $\eta(y)=\nu(y)-\nu(\Pi)$ the height of
+$y$ over $\Pi$. The lattice points at height $\eta$ lie in classes of the plane $\{g=\eta\,\ov g(\ov{n_1})\}$, where $\ov g$ is
+the linear part of $g$, and $\ov g(\ov{n_1})\ne0$ because $\ov g$ does not vanish on $\ov{M_\Pi}+\F_3\ov{n_1}=\F_3^3$. So the
+$E$-points have heights divisible by $3$, and points at other heights lie in classes of $Q$.
+
+\begin{lemma}[One-sided planarity]\label{lem:OSP}
+Suppose $Q$ is one-sided, with $g(Q)=\{c\}$. Let $\Pi$ be an $E$-plane such that $A\cap\Pi$ contains the vertices of a
+lattice triangle $T$ for which every translate of $\frac23T$ that lies in a lattice plane parallel to $\Pi$ contains a lattice
+point, and let $C\subset O\cap E$ be the set of classes of $A\cap\Pi$. Then:
+\begin{enumerate}
+\item[(a)] Every point of $A$ in a class of $C$ lies in $\Pi$.
+\item[(b)] Every $E$-point off $\Pi$ lies at height $3$ or at height $-3$, all of them on the same side, and in a class of
+$(O\cap E)\setminus C$.
+\item[(c)] If $\xi\in(O\cap E)\setminus C$ is a double, its rod lies in one layer at height $\pm3$, so
+$L(\rho_\xi)\cap C=\emptyset$.
+\item[(d)] $\sum_{\xi\in O\cap E}n_\xi\le f_{\rm pl}(|C|)+\sum_{\xi\in(O\cap E)\setminus C}n_\xi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+No class of $O$ has $g$-value $-c$, so no point of $A$ lies at a height $\eta$ with $\eta\,\ov g(\ov{n_1})=-c$. So
+one of the two nonzero residues of the height modulo $3$ is excluded, and the other one is allowed. Let $b$ be an $E$-point at height $\eta\ne0$, so $|\eta|\ge3$. For $0<|j|\le|\eta|/3$ with $j$ of
+the sign of $\eta$, the section of $\conv(T\cup\{b\})$ at height $j$ is a translate of $(1-j/\eta)T$ in the lattice plane at
+height $j$. It contains a translate of $\frac23T$ and hence a lattice point, a point of $A$. If $|\eta|\ge6$ this happens at the heights $\pm1$ and
+$\pm2$, which cover both nonzero residues, a contradiction. So $|\eta|=3$. A point $b$ at height $3$ forces a point of $A$ at
+height $1$, and a point at height $-3$ forces one at height $-1$, so all such $b$ lie on the side where the residue of $\pm1$ is
+allowed. If the class of $b$ were in $C$, then some $W\in A\cap\Pi$ satisfies $W\equiv b$ modulo $3$, and
+$(2W+b)/3$ and $(W+2b)/3$ are points of $A$ at the heights $\pm1$ and $\pm2$, again a contradiction. This proves (b), and (a)
+follows because points in classes of $C$ are $E$-points. For (c), both representatives of $\xi$ are $E$-points off $\Pi$, at
+height $3$ or $-3$. If they were at different heights, the two inner points of the rod would lie at heights $-1$ and $1$. So
+the rod lies in one layer, all its points are $E$-points off $\Pi$, and by (a) their classes avoid $C$. For (d), the
+representatives in classes of $C$ lie in $\Pi$ by (a) and are pairwise incongruent modulo $4$, so their number is at most
+$N_4(A\cap\Pi)\le f_{\rm pl}(|C|)$.
+\end{proof}
+
+We say that the class line $L$ of a rod is \emph{loose} if it is not tight, and then we fix $a$, $\Pi$, $\delta$ and $\pi$ as in
+Lemma~\ref{lem:LL}. If $\pi=E$, then $\Pi$ is an $E$-plane, and the triangle $T=\conv(\rho\cup\{a\})$ satisfies the hypothesis
+of Lemma~\ref{lem:OSP}. Indeed, the lattice points of a lattice plane parallel to $\Pi$ are the points with integer coordinates
+in the basis $h,m$ of $M_\Pi$ and a lattice point of that plane as origin. In these coordinates
+$T=\conv\{(0,0),(3,0),(\alpha,\delta)\}$, a translate of $\frac23T$ spans an interval of second coordinates of length
+$\frac23\delta\ge2$, so it contains a row of lattice points at a height $v\in[0,1]$ above its lowest edge, and the section of
+$\frac23T$ at that height has length $2-3v/\delta\ge1$, so it contains a lattice point.
+
+\begin{lemma}[Two-sided sections]\label{lem:twosided}
+Suppose $Q=\{q_1,q_2\}$ is two-sided. Let $\Pi$ be an $E$-plane and $T=\conv\{x,x+3h,x+\alpha h+3m\}\subset\conv A$ with $h,m$ a
+basis of $M_\Pi$, $x\in A\cap\Pi$ and $\alpha\in\{1,2\}$, and suppose that the classes of the lattice points of $T$ cover
+$O\cap E$. Then every $E$-point lies in $\Pi$.
+\end{lemma}
+
+\begin{proof}
+A lattice plane parallel to $\Pi$ at a height not divisible by $3$ has all its lattice points in the classes of one plane
+$\{g=1\}$ or $\{g=2\}$, and $O$ meets each of these planes in a single class. By Lemma~\ref{lem:small3}(c) a lattice-convex set
+inside one class is at most one point, so $A$ has at most one point at each such height. Use the coordinates
+$y=x+y_1h+y_2m+\eta n_1\mapsto(y_1,y_2)$ on the plane at height $\eta$, in which $T=T_\alpha=\conv\{(0,0),(3,0),(\alpha,3)\}$.
+By induction on $|\eta|$, every $E$-point at height $\eta\ne0$ with coordinates $b$ gives an admissible pair $(\eta,b)$ in the
+sense of Proposition~\ref{prop:sections}: the lattice points of $(1-j/\eta)T_\alpha+(j/\eta)b$ are the points of $A$ at height
+$j$ in the section of $\conv(T\cup\{y\})$, there is at most one of them when $3\nmid j$, and when $3\mid j$ each of them is an
+$E$-point at a smaller height. If $|\eta|\le6$, Proposition~\ref{prop:sections} gives $\eta=\pm3$ and $b\equiv(0,1)$ modulo $3$,
+so the class of the point is $\ov x+\ov m$, which is not the class of a lattice point of $T_\alpha$ (these have coordinates
+$(0,0),(1,0),(2,0),(1,1),(2,1)$ and $(1,2)$ or $(2,2)$ modulo $3$) and therefore not in $O$, which is impossible for a point of
+$A$. If $|\eta|\ge9$, the section at height $3\eta/|\eta|$ is a translate of $(1-3/|\eta|)T$, which contains a translate of
+$\frac23T$. By the remark after Lemma~\ref{lem:OSP}, applied with $\delta=3$, this translate contains a lattice point. That
+point lies in $A$ and is an $E$-point at height $\pm3$, which has just been excluded.
+\end{proof}
+
+\begin{proposition}\label{prop:sections}
+For $\alpha\in\{1,2\}$ let $T_\alpha=\conv\{(0,0),(3,0),(\alpha,3)\}$. Call a pair $(\eta,b)$ with $\eta\in3\Z\setminus\{0\}$ and
+$b\in\Z^2$ \emph{admissible} if for every integer $j$ strictly between $0$ and $\eta$ the set
+$S_j=\bigl((1-j/\eta)T_\alpha+(j/\eta)b\bigr)\cap\Z^2$ has at most one element when $3\nmid j$, and $(j,p)$ is admissible for
+every $p\in S_j$ when $3\mid j$. Then admissibility depends only on $b$ modulo $\eta$, and for $0<|\eta|\le30$ the admissible
+pairs are exactly those with $\eta=\pm3$ and $b\equiv(0,1)$ modulo $3$.
+\end{proposition}
+
+This is a finite computation, described in Appendix~\ref{app:sections}. Translating $b$ by $\eta w$ ($w\in\Z^2$) translates
+$S_j$ by $jw$, and $p+jw\equiv p$ modulo $j$, so by induction on $|\eta|$ admissibility depends only on $b$ modulo $\eta$. Only
+$|\eta|\le6$ is used.
+
+\begin{proof}[Proof of Theorem~\ref{thm:nonplanar} in the case $\mu\ge6$]
+The $6$-subsets of the affine plane $E\cong\F_3^2$ are of two kinds. If the complement is a line, $O\cap E$ is the union of the
+two other lines of that parallel class, and no other line lies in $O\cap E$. If the complement consists of three non-collinear
+points, then nine of the twelve lines of $E$ meet these points, so exactly three lines $M_1,M_2,M_3$ lie in $O\cap E$. No two of
+them are parallel, since otherwise the three points would form the third line of that parallel class, and three pairwise
+non-parallel lines through one point would cover seven points. So $M_1,M_2,M_3$ meet pairwise in three different points and
+cover $O\cap E$ (a \emph{triangle}).
+
+Suppose a class line $L\subset E$ of a rod is loose. If $\pi\ne E$, the two lines of $\pi$ parallel to $L$ lie outside $E$,
+and Lemma~\ref{lem:LL}(iii) needs three classes of $Q$, which is impossible. So $\pi=E$, and the lines of $E$ parallel to $L$
+carry at least two classes of $O$ and at least one class of $O$, respectively.
+
+The lines $L_1,L_2$, $M_1,M_2,M_3$ and $l_Q$ of the cases below need not be class lines of rods. When we call lines among
+them tight or loose, we consider only those that are class lines of rods. Every double $\xi$ is counted on the class line
+$L(\rho_\xi)$ of its own rod $\rho_\xi$.
+
+\emph{$k=7$, $\mu=6$.} Here $Q=\{q\}$ is one-sided, and by Lemma~\ref{lem:Q} every rod has its class line in $E$. If $O\cap E$
+is two parallel lines $L_1,L_2$, the third parallel line carries no class of $O$, so $L_1,L_2$ are tight and
+$N_4\le4+4+1=9$. If $O\cap E$ is a triangle and $M_1,M_2,M_3$ are tight, then $|D|\le3$ and $N_4\le10$. If some $M_i$ is loose,
+the lines of $E$ parallel to $M_i$ meet $O$ in two classes and in one class (the point $M_j\cap M_l$ lies on one of them), so
+$\delta=3$ by Lemma~\ref{lem:LL}(iii), and the triangle $T=\conv(\rho\cup\{a\})$ meets all six classes of $O\cap E$: three on
+$\ell$, two at $m$-height $1$ (so the line at $m$-height $1$ is the one with two classes of $O$) and one at $m$-height $2$. Lemma~\ref{lem:OSP}(d) with $C=O\cap E$ gives
+$\sum_{\xi\in E}n_\xi\le f_{\rm pl}(6)=9$, so $N_4\le10$.
+
+\emph{$k=8$, $\mu=7$.} Here $Q=\{q\}$ and all rod lines lie in $E$. If all of them are tight, then every double lies in $E$ with
+its two singles, and $|D|\le\binom{7-|D|}{2}$ gives $|D|\le3$, so $N_4\le11$. If some rod line is loose, then $\pi=E$ as shown
+above, and by the remark after Lemma~\ref{lem:OSP} its triangle $T=\conv(\rho\cup\{a\})$ satisfies the hypothesis of that
+lemma and gives $|C|\ge6$. A double outside $C$ would have a class line in $(O\cap E)\setminus C$, which has at most one
+class, so there is none, and $\sum_{\xi\in E}n_\xi\le\max\bigl(f_{\rm pl}(6)+1,f_{\rm pl}(7)\bigr)=10$, so $N_4\le11$.
+
+\emph{$k=8$, $\mu=6$, $Q$ one-sided.} By Lemma~\ref{lem:Q} the two classes of $Q$ are singles and all rod lines lie in $E$. Two
+parallel lines in $E$ are tight as before, so $N_4\le 4+4+2=10$. For a triangle, if all $M_i$ are tight then $N_4\le8+3=11$, and
+if some $M_i$ is loose, then as for $k=7$ its triangle meets all six classes of $O\cap E$, and Lemma~\ref{lem:OSP}(d) gives
+$N_4\le9+2=11$.
+
+\emph{$k=8$, $\mu=6$, $Q=\{q_1,q_2\}$ two-sided.} Scale $g$ so that $g(q_1)=1$ and $g(q_2)=2$. By Lemma~\ref{lem:Q} the only
+possible line of $O$ through $q_1$ or $q_2$ is $l_Q=\{q_1,q_2,-q_1-q_2\}$, and $-q_1-q_2\in E$. Every plane of $\F_3^3$ through
+$l_Q$ meets $E$ in a line, so it contains at most $2+3=5$ classes of $O$, and by Lemma~\ref{lem:LL} the line $l_Q$, if it is a
+rod line, is tight and contains at most one double. If $O\cap E$ is two parallel lines, these are tight as before, so
+$|D|\le3$ and $N_4\le11$. If $O\cap E$ is a triangle and every rod line is tight, then the rod lines are among $M_1,M_2,M_3$ and
+$l_Q$, each with at most one double, so $N_4\le12$. If some $M_i$ is loose, then $\delta=3$ and its triangle
+$T=\conv\{x,x+3h,x+\alpha h+3m\}$ meets all six classes of $O\cap E$. Here $\alpha\not\equiv0$ modulo $3$, since otherwise
+$a\equiv x$ and the fibre of $\ov x$ would be two-dimensional, which Lemma~\ref{lem:footprints}(d) excludes for $k\le8$. After a
+shear $h\mapsto h$, $m\mapsto m+th$ we may take $\alpha\in\{1,2\}$. By Lemma~\ref{lem:twosided} all $E$-points lie in $\Pi$, so
+$\sum_{\xi\in E}n_\xi\le N_4(A\cap\Pi)\le f_{\rm pl}(6)=9$. Moreover $n_{q_1}+n_{q_2}\le3$. Indeed, if $q_1$ or $q_2$ is a
+double, the class line of its rod is $l_Q$, which then is a tight rod line and contains at most one double. If $l_Q$ is the
+class line of no rod, both $q_1$ and $q_2$ are singles.
+So $N_4\le12$.
+\end{proof}
+
+\section{Sets with nine to sixteen classes modulo three}\label{sec:middle}
+
+\begin{theorem}\label{thm:middle}
+$f(k)\le 20,24,26,28,30,34,39,45$ for $k=9,10,\dots,16$.
+\end{theorem}
+
+Throughout this section $A\subset\Z^3$ is lattice-convex with $9\le k=N_3(A)\le16$, and $O=O(A)$. If $A$ is planar, then
+$k=9$ and $N_4(A)\le16$ by Lemma~\ref{lem:small3}(a). So we assume that $A$ is not planar, and by Lemma~\ref{lem:J} that $O$ lies
+in no plane of $\F_3^3$. By Corollary~\ref{cor:fibres16} every fibre has dimension at most two.
+
+\begin{definition}
+A class $\xi$ is \emph{fat} if $n_\xi\ge3$. Its fibre is two-dimensional, and its affine hull $H_\xi$, a lattice plane, is
+the \emph{fat plane} of $\xi$. A plane $E$ of $\F_3^3$ is \emph{rich} if $|O\cap E|\ge8$, a \emph{$9$-plane} if $E\subset O$ and an
+\emph{$8$-plane} if $|O\cap E|=8$. For a rich plane $E$ put $b_E=k-|O\cap E|$, let $O_1$ and $O_2$ be the intersections of $O$ with
+the two planes parallel to $E$, and let
+\[
+  \sigma_E=\sum\{\,n_\xi-2 : \xi \text{ fat},\ E(H_\xi)=E\,\}.
+\]
+We say that $E$ is \emph{NC} if $O_1$ and $O_2$ both have at least three elements and neither lies in a line.
+\end{definition}
+
+By Corollary~\ref{cor:fibres16} the class plane $E(H_\xi)$ of a fat class is rich. A fat plane $H$ has class plane $E(H)$, and
+we say that $H$ is a fat plane of $E(H)$. We say that a fat class $\xi$ is \emph{assigned} to the rich plane $E(H_\xi)$. So
+$\sigma_E$ is the sum of the numbers $n_\xi-2$ over the fat classes assigned to $E$.
+
+\begin{lemma}[Accounting]\label{lem:accounting}
+$N_4(A)-2k\le\sum_E\sigma_E$, the sum over the rich planes $E$.
+\end{lemma}
+
+\begin{proof}
+$N_4(A)-2k=\sum_{\xi\in O}(n_\xi-2)$. Classes that are not fat contribute at most $0$, and each fat class has exactly one fat
+plane and hence lies in exactly one of the sums $\sigma_E$.
+\end{proof}
+
+For a lattice plane $H$ let $B_H=A\cap H$ with its own representatives, $n^H_\zeta$ the number of them in $\zeta$, $a_H=N_3(B_H)$,
+and $\sigma(B_H)=\sum_\zeta(n^H_\zeta-2)^+$.
+
+\begin{lemma}[Slices]\label{lem:slices}
+\begin{enumerate}
+\item[(a)] $\sum\{n_\xi-2:\xi\text{ fat},\ H_\xi=H\}\le\sigma(B_H)$.
+\item[(b)] $\sigma(B_H)=0$ if $a_H\le7$. If $a_H=8$, then $n^H_\zeta\le3$ for all $\zeta$ and $\sigma(B_H)\le2$. If $a_H=9$, then
+$\sigma(B_H)\le4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For a fat class with $H_\xi=H$ we have $A_\xi\subset H$, so $n_\xi\le n^H_\xi$ by Lemma~\ref{lem:reps}(d). (b) Every class of
+$B_H$ has $n^H_\zeta\ge1$ (Lemma~\ref{lem:reps}(c) for $B_H$). A class with $n^H_\zeta\ge3$ forces eight classes of $E(H)$ into
+$O(B_H)$, and $n^H_\zeta=4$ forces all nine (Corollary~\ref{cor:fibres16} and the remark after it). This gives the case $a_H\le7$
+and $n^H\le3$ for $a_H=8$. If $a_H=8$ and $t$ classes have $n^H=3$, then $8+2t\le N_4(B_H)\le13$ by
+Corollary~\ref{cor:onemissed}(b), so $\sigma(B_H)=t\le2$. If $a_H=9$ and $t_3$, $t_4$ classes have $n^H=3$, $4$, then
+$9+2t_3+3t_4\le N_4(B_H)\le16$, so $\sigma(B_H)=t_3+2t_4\le4$.
+\end{proof}
+
+\begin{definition}
+Two different fat planes $H,H'$ of the same rich plane form a \emph{crossing pair} if they are not parallel and $H\cap H'$
+contains a lattice point, and a \emph{cheap pair} otherwise.
+\end{definition}
+
+\begin{lemma}[Cheap pairs]\label{lem:cheap}
+Let $E$ be a rich plane.
+\begin{enumerate}
+\item[(a)] If $H,H'$ form a cheap pair of fat planes of $E$, then $a_H=a_{H'}=8$, the only fat class with fat plane $H$ is the
+class of $E$ not in $O(B_{H'})$, the only fat class with fat plane $H'$ is the class of $E$ not in $O(B_H)$, and both have $n=3$.
+\item[(b)] If $E$ is an $8$-plane, no two fat planes of $E$ form a cheap pair.
+\item[(c)] If no two fat planes of $E$ form a crossing pair, then $\sigma_E\le4$, and $\sigma_E\le2$ if $E$ is an $8$-plane.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\xi$ be a fat class with $H_\xi=H$. If $\xi\in O(B_{H'})$, a point of $A$ in $\xi$ would lie in $H'$ and in
+$A_\xi\subset H$, hence would be a lattice point of $H\cap H'$, which does not exist. Since $O(B_{H'})$ contains at least eight
+classes of $E$ (a $3$-triangle of a fat class of $H'$ lies in $H'$), we get $O(B_{H'})=E\setminus\{\xi\}$ and $a_{H'}=8$.
+Symmetrically $a_H=8$, and then $n_\xi\le n^H_\xi\le3$ by Lemma~\ref{lem:slices}. (b) In an $8$-plane $O(B_{H'})=O\cap E$, so
+the class of $E$ not in $O(B_{H'})$ is unoccupied and cannot be fat. (c) Three pairwise cheap fat planes $H_1,H_2,H_3$ would
+give, by (a), the same fat class (the class of $E$ not in $O(B_{H_1})$) both for $H_2$ and for $H_3$, but a fat class has only
+one fat plane. So there are at most two fat planes. With two, $\sigma_E=1+1$ by (a). With one, $\sigma_E\le\sigma(B_H)\le4$ by
+Lemma~\ref{lem:slices}. If $E$ is an $8$-plane there is at most one fat plane by (b), and $a_H\le8$, so $\sigma_E\le2$.
+\end{proof}
+
+\begin{lemma}[Crossing pairs]\label{lem:B}
+Let $(H,H')$ be a crossing pair of fat planes of a rich plane $E$, and let $T$ be a $3$-triangle with vertices in $A_\xi$
+for a fat class $\xi$ with $H_\xi\in\{H,H'\}$. Then each of $O_1$ and $O_2$ contains a translate of the shape $\Sigma(T)$. In
+particular $E$ is NC and $b_E\ge6$.
+\end{lemma}
+
+\begin{proof}
+Say $H_\xi=H$, and let $H^*$ be the other plane of the pair. Apply an affine unimodular map so that
+$T=\conv\{0,3e_1,3e_2\}$. Then $H=\{z=0\}$, $E=\{z\equiv0\}$, $\xi=\ov0$, and $\Sigma(T)$ is the class of $U=\{0,e_1,e_2\}$. We
+use the language of Lemma~\ref{lem:sectiontable} with $T'=T$, $\nu=z$ and $n_1=e_3$: points at heights divisible by $3$ have
+types in $\F_3^2$, the type of such a point being $(y_1,y_2)$ modulo $3$. Since $A_\xi\subset H$, no point of $A$ off $H$ has type
+$(0,0)$ at a height divisible by $3$. Call this property (F0).
+
+$H^*$ is a fat plane of $E$, so it contains a $3$-triangle $T^*=V+3\conv\{0,e,f\}\subset\conv A$ of some fat class
+(Lemma~\ref{lem:footprints}(d)). All lattice points of $H^*$ lie in classes of $E$, so $z(M_{H^*})\subset3\Z$, and since $H^*$ is not
+parallel to $H$, $z(M_{H^*})=d\Z$ with $d\ne0$. Write $d=3^vd'$ with $v\ge1$ and $3\nmid d'$. As $H^*$ contains a lattice point of
+$H$, $z(H^*\cap\Z^3)=d\Z$. Here $e,f$ is a basis of $M_{H^*}$, so $z(e)/d$ and $z(f)/d$ are coprime integers, and
+$z(V+ae+bf)=3^v(c+ad_1+bd_2)$ with integers $c$, $d_1=d'z(e)/d$, $d_2=d'z(f)/d$ and $(d_1,d_2)\not\equiv(0,0)$ modulo $3$.
+The function $s(a,b)=c+ad_1+bd_2$ modulo $3$ is a nonconstant affine function on $\F_3^2$, so each of its three level sets is a
+line of $\F_3^2$. The ten lattice points of $T^*$ correspond to the pairs $(a,b)$ with $a,b\ge0$, $a+b\le3$, whose residues are
+all of $\F_3^2$ except $(2,2)$. So each level set contains at least two residues that occur. The type of $V+ae+bf$ is an affine
+bijection of $(a,b)$ modulo $3$, because $\ov e,\ov f$ are independent and both lie in $\{z\equiv0\}$. Hence for $r\in\{1,2\}$ the
+lattice points of $T^*$ at level $r$ have at least two different types. They lie off $H$ (their height is $3^v$ times a number
+prime to $3$), so by (F0) none of these types is $(0,0)$. As $\kappa$ is a single type, one of them is of type $\beta$ or
+$\epsilon$. So $A$ contains a point $y_r$ of type $\beta$ or $\epsilon$ at a height $3^vt$ with $t\equiv r$ modulo $3$.
+
+If $v\ge2$, the section of $\conv(T\cup\{y_r\})$ at height $3^{v-1}t$ contains, by Lemma~\ref{lem:sectiontable}, three lattice
+points of $A$ whose types form a translate of $U$. They lie off $H$ at a height divisible by $3$, so by (F0) their types avoid
+$(0,0)$, and at least two of them are of type $\beta$ or $\epsilon$. Repeating this $v-1$ times we reach a point of type $\beta$
+or $\epsilon$ at height $3t$. Its section at height $t$ consists of three points of $A$ whose classes form a translate of
+$\{0,\ov e_1,\ov e_2\}$ inside the plane $E+t\,\ov e_3$ (Lemma~\ref{lem:sectiontable}). Label the two planes parallel to $E$
+so that $O_r=O\cap\{z\equiv r\}$. As $t\equiv r$ modulo $3$, these three classes lie in $O_r$, and $r$ takes both values $1$
+and $2$.
+\end{proof}
+
+\begin{lemma}[Crossing pairs in $8$-planes]\label{lem:eight}
+Let $E$ be an $8$-plane that has a crossing pair of fat planes. Then $|O_1|\ge4$ and $|O_2|\ge4$, so $b_E\ge8$. Moreover
+$\sigma_E$ is at most the number of $3$-subsets of $O_1$ that do not lie in a line, and the same holds for $O_2$. In particular,
+if $b_E=8$ then $\sigma_E\le4$.
+\end{lemma}
+
+\begin{proof}
+Let $u$ be the unoccupied class of $E$. Let $T=w+3\conv\{0,e,f\}\subset\conv A$ be a $3$-triangle that lies in a lattice
+plane with class plane $E$ and has vertex class $\zeta$. Its ten lattice points $w+ie+jf$ lie in $A$ and occupy the eight
+classes $\zeta+i\ov e+j\ov f$, $(i,j)\not\equiv(2,2)$, of $E=\zeta+\langle\ov e,\ov f\rangle$, as in the proof of
+Lemma~\ref{lem:footprints}(d). These eight classes are occupied, so the ninth class $\zeta+2\ov e+2\ov f=\zeta-\sigma(T)$ is
+$u$. By
+Lemma~\ref{lem:cheap}(b) any two different fat planes of $E$ form a crossing pair, so if there is a crossing pair, every fat
+plane of $E$ belongs to one. Let $\xi$ be a fat class assigned to $E$ and $T_\xi$ a $3$-triangle with vertices in $A_\xi$. By
+Lemma~\ref{lem:B}, $O_r$ contains a translate $\tau_{\xi,r}$ of $\Sigma(T_\xi)$, a $3$-set not contained in a line whose elements add
+up to $\sigma(T_\xi)=\xi-u$. Different fat classes assigned to $E$ give different sums, hence different $3$-subsets of $O_r$. If
+$|O_r|=3$ there would be only one fat class assigned to $E$, but a crossing pair involves two fat planes of $E$ and hence at
+least two fat classes assigned to $E$. So
+$|O_1|,|O_2|\ge4$. Every fat class $\xi$ assigned to $E$ has $n_\xi\le n^{H_\xi}_\xi\le3$ by Lemma~\ref{lem:slices}, because
+$a_{H_\xi}\le|O\cap E|=8$, so $\sigma_E$ is the
+number of fat classes assigned to $E$, which is at most the number of non-collinear $3$-subsets of $O_r$. If $b_E=8$, then
+$|O_1|=|O_2|=4$, and a $4$-set has four $3$-subsets.
+\end{proof}
+
+\begin{lemma}[Adjacent triangles]\label{lem:adjacent}
+Let $D=\conv\{v_0,v_1,v_2\}$ and $D'=\conv\{v_1,v_2,v_3\}$ be unimodular triangles in a lattice plane with $D\cap D'=[v_1,v_2]$.
+Then $\{v_1,v_2,v_3\}$ modulo $3$ is not a translate of $\{v_0,v_1,v_2\}$ modulo $3$. Hence two $3$-triangles $x_0+3D$ and
+$x_0+3D'$ have different shapes.
+\end{lemma}
+
+\begin{proof}
+Put $e=v_1-v_0$ and $f=v_2-v_0$. Unimodularity of $D'$ and the position of $v_3$ beyond the line $v_1v_2$ give
+$v_3=v_0+\alpha e+(2-\alpha)f$ for an integer $\alpha$. In the coordinates of the basis $e,f$ the set $\{v_1,v_2,v_3\}-v_1$ is
+$\{(0,0),(-1,1),(\alpha-1,2-\alpha)\}$. The translates of $\{(0,0),(1,0),(0,1)\}$ have the differences $\pm(1,0)$, $\pm(0,1)$
+and $\pm(1,-1)$, and the difference $(-1,1)$ occurs only between $p+(1,0)$ and $p+(0,1)$. So a translate would have to be
+$\{(2,0),(0,0),(-1,1)\}$, which requires $(\alpha-1,2-\alpha)\equiv(2,0)$, that is, $\alpha\equiv0$ and $\alpha\equiv2$
+modulo $3$.
+\end{proof}
+
+\begin{lemma}[Shapes]\label{lem:shape}
+Let $E$ be a rich plane with a crossing pair of fat planes, and suppose $|O_r|=3$ for some $r$. Then every fat class $\xi$ whose fat
+plane belongs to a crossing pair of fat planes of $E$ has exactly three points in $A$, and $n_\xi=3$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:B}, $O_r$ is a translate of $\Sigma(T)$ for every $3$-triangle $T$ with vertices in $A_\xi$, so all these
+triangles have the same shape. Write $A_\xi=x_0+3W$. Then $W$ is lattice-convex in the plane lattice
+(Lemma~\ref{lem:footprints}(a)). If $|W|\ge4$, triangulate the lattice polygon $\conv W$ using all its lattice points. All
+triangles are unimodular, there are at least two, and two of them share an edge, so Lemma~\ref{lem:adjacent} gives two
+$3$-triangles with vertices in $A_\xi$ and different shapes. Hence $|W|=3$, and $3\le n_\xi\le|A_\xi|=3$.
+\end{proof}
+
+\begin{proposition}\label{prop:G}
+Let $E$ be a $9$-plane with $\min(|O_1|,|O_2|)\le3$. Then $\sigma_E\le9$.
+\end{proposition}
+
+\begin{proof}
+If no two fat planes of $E$ form a crossing pair, $\sigma_E\le4$ by Lemma~\ref{lem:cheap}(c). Otherwise Lemma~\ref{lem:B} gives
+$|O_1|,|O_2|\ge3$, so $|O_r|=3$ for some $r$. A fat plane of $E$ that belongs to a crossing pair has all its fat classes with
+$n=3$ by Lemma~\ref{lem:shape}. A fat plane of $E$ that belongs to no crossing pair forms cheap pairs with the other fat planes
+of $E$, of which there is at least one, so by Lemma~\ref{lem:cheap}(a) its fat class has $n=3$. Hence every fat class assigned
+to $E$ has $n=3$, and $\sigma_E$ is at most the number of classes of $E$.
+\end{proof}
+
+The rich planes of a subset of $\F_3^3$ are described by the following lemma, in which $\rho_9$ and $\rho_8$ denote the
+numbers of $9$-planes and $8$-planes.
+
+\begin{lemma}\label{lem:census}
+Let $O\subset\F_3^3$ with $9\le k=|O|\le16$, not contained in a plane.
+\begin{enumerate}
+\item[(a)] If $k\le12$ there is at most one rich plane, and it is an $8$-plane if $k=9$.
+\item[(b)] If $k=13$, then $(\rho_9,\rho_8)\in\{(0,0),(1,0),(0,1),(0,2)\}$. If $k=14$, then $(\rho_9,\rho_8)$ is one of
+these four pairs or $(1,1)$.
+\item[(c)] If $k=15$, then $(\rho_9,\rho_8)\in\{(0,0),(1,0),(0,1),(1,1),(0,2),(2,0),(0,3)\}$, and a $9$-plane is NC only in
+the case $(1,0)$.
+\item[(d)] If $k=16$, then $(\rho_9,\rho_8)$ is one of the pairs in (c) or $(1,2)$, and in the cases $(2,0)$ and $(1,2)$ no $9$-plane
+is NC.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Two parallel planes are disjoint, so two parallel rich planes $E,E'$ need $k\ge16$, and for $k=16$ we have $O\subset E\cup E'$
+and each of the two planes contains eight classes of $O$. A third rich plane $F$ would then meet $O$ only in the two lines $F\cap E$ and $F\cap E'$, which is at most six
+classes. Two rich planes that meet in a line have at least $8+8-3=13$ classes of $O$ in their union, at least $9+8-3=14$ if one
+of them is a $9$-plane, and $9+9-3=15$ if both are. This proves (a), where for $k=9$ a $9$-plane is excluded because it would
+be all of $O$, which is not contained in a plane. It also gives the lists of profiles with at most two rich planes. Three
+pairwise non-parallel planes either share a line, or meet in exactly one point, or meet
+pairwise in three parallel lines with no common point. Their union has $21$, $19$ or $18$ classes, and each rich plane contains
+at most one class that is not in $O$, so three rich planes need $k\ge18$, $16$ or $15$, respectively. Let $X$ be the set of classes of the union
+that are not in $O$. In the second case with $k=16$, and in the third case with $k=15$, $X$ has three elements and each of the three
+planes contains at most one of them, so each plane contains exactly one and the profile is $(0,3)$. In the third case with $k=16$,
+$|X|\in\{2,3\}$, and the same count shows that the profile is $(0,3)$, or $(1,2)$ when two of the planes contain one class of $X$
+each and the third contains none.
+
+There are no four rich planes. By the above, a fourth rich plane $E_4$ is not parallel to the others and meets each of
+$E_1,E_2,E_3$ in a line. If $E_1,E_2,E_3$ meet in one point ($k=16$), then $O\subset E_1\cup E_2\cup E_3$, so the three lines
+$E_4\cap E_i$ would cover at least eight points of $E_4$. Three lines of a plane over $\F_3$ cover at most seven points unless they
+are parallel. If they are parallel with direction $w$, then $w$ is a direction of $E_1$, $E_2$ and $E_3$, and the three lines
+$E_i\cap E_j$ through the common point all have direction $w$, so they coincide, a contradiction. If $E_1,E_2,E_3$ meet pairwise in
+parallel lines of direction $w$ ($k\ge15$), at most one class of $O$ lies outside their union, so the three lines $E_4\cap E_i$
+cover at least seven points of $E_4$. They are not concurrent, since $E_1\cap E_2\cap E_3=\emptyset$, so two of them are parallel.
+Their direction is a common direction of two of the planes $E_i$, which is $w$, and then all three lines have direction $w$. In
+the quotient $\F_3^3/\F_3w\cong\F_3^2$ the planes with direction $w$ become lines, $E_1,E_2,E_3$ become the three sides of a
+triangle, and $E_4$ becomes a line meeting each side in one point. Such a line meets the union of the sides in two points if it
+passes through a vertex, and otherwise it would contain the three points of the sides that are not vertices. These three points are
+not collinear (their sum is the sum of the three vertices, which is nonzero). So $E_4$ meets $E_1\cup E_2\cup E_3$ in at most six
+classes, a contradiction. This completes the list of profiles.
+
+For the statements about NC let $E$ be a $9$-plane and $E^1,E^2$ the two planes parallel to $E$, so that $O_r=O\cap E^r$. A rich
+plane $F$ that is not parallel to $E$ meets $E^1$ and $E^2$ in lines. In the case $(2,0)$ with $k=15$ let $F$ be the other
+$9$-plane. Then $O=E\cup F$, so $O_1=F\cap E^1$ and $O_2=F\cap E^2$ are lines. With $k=16$ there is one more class, which lies in
+one of $E^1,E^2$, and the other one meets $O$ in a line. So no $9$-plane is NC in the case $(2,0)$. In the case $(1,1)$ with $k=15$
+let $F$ be the $8$-plane. The union $E\cup F$ contains $9+8-3=14$ classes of $O$, because the line $E\cap F$ lies in $E\subset O$.
+So exactly one class $c$ of $O$ lies outside $E\cup F$, and the plane $E^r$ that does not contain $c$ meets $O$ inside the line
+$F\cap E^r$. In the case $(1,2)$ with $k=16$ let $F_1,F_2$ be the $8$-planes. The three planes meet pairwise in parallel lines, by the
+first paragraph. The line $\ell=F_1\cap F_2$ is parallel to $E$ and disjoint from it, so it lies in one of the planes $E^r$, and
+$F_1\cap E^r=F_2\cap E^r=\ell$. As $O\subset E\cup F_1\cup F_2$, the set $O_r$ lies in the line $\ell$.
+\end{proof}
+
+An exhaustive enumeration of all subsets of $\F_3^3$ with $13$ to $16$ elements confirms Lemma~\ref{lem:census}
+(Appendix~\ref{app:census}).
+
+\begin{proof}[Proof of Theorem~\ref{thm:middle}]
+By Lemma~\ref{lem:accounting}, $N_4(A)\le2k+\sum_E\sigma_E$. We bound each $\sigma_E$.
+A $9$-plane $E$ has $b_E=k-9\le7$. If it has no crossing pair, $\sigma_E\le4$ (Lemma~\ref{lem:cheap}(c)). If it has one, then
+$b_E\ge6$ and $E$ is NC (Lemma~\ref{lem:B}), and since $b_E\le7$ we have $\min(|O_1|,|O_2|)\le3$, so $\sigma_E\le9$
+(Proposition~\ref{prop:G}).
+An $8$-plane $E$ has $b_E=k-8\le8$. If it has no crossing pair, $\sigma_E\le2$ (Lemma~\ref{lem:cheap}(c)). If it has one, then
+$b_E=8$, $k=16$ and $\sigma_E\le4$ (Lemma~\ref{lem:eight}).
+
+For $k=9$ there is at most one rich plane, an $8$-plane with $b_E=1$, so $N_4\le18+2=20$. For $10\le k\le12$ there is at most one
+rich plane, with $b_E\le4$, so $N_4\le2k+4=24,26,28$. For $k=13$ every rich plane has $b_E\le5$, and the profiles $(1,0)$, $(0,1)$,
+$(0,2)$ give $\sum\sigma_E\le4$, so $N_4\le30$. For $k=14$ a $9$-plane has $b_E=5$ and an $8$-plane $b_E=6$, so
+$\sum_E\sigma_E\le4\rho_9+2\rho_8\le6$, where $4\rho_9+2\rho_8=6$ only for the profile $(1,1)$, and $N_4\le34$. For $k=15$ an $8$-plane has
+$b_E=7$ and contributes at most $2$, and a $9$-plane contributes at most $9$ if it is NC and at most $4$ otherwise. By
+Lemma~\ref{lem:census}(c) the largest total is $9$, in the profile $(1,0)$ (the profiles $(0,0)$, $(0,1)$, $(0,2)$, $(1,1)$,
+$(2,0)$ and $(0,3)$ give at most $0$, $2$, $2+2$, $4+2$, $4+4$ and $2+2+2$), so $N_4\le39$. For $k=16$ a $9$-plane contributes
+at most $9$, and at most $4$ if it is not NC, and an $8$-plane at most $4$. By Lemma~\ref{lem:census}(d) the totals are at
+most $0$ for $(0,0)$, $4$ for $(0,1)$, $4+4$ for $(0,2)$, $9$ for $(1,0)$, $9+4$ for $(1,1)$, $4+4$ for $(2,0)$, $4+4+4$ for
+$(1,2)$ and $4+4+4$ for $(0,3)$, so $N_4\le32+13=45$.
+\end{proof}
+
+\begin{remark}
+Several of the bounds of Theorem~\ref{thm:middle} can be improved by a finer analysis of the same configurations. We do not pursue
+this, because Table~\ref{tab:T} is what the family check of Section~\ref{sec:proof} needs, with some room to spare
+(Remark~\ref{rem:slack}).
+\end{remark}
+
+\section{Sets with at least seventeen classes modulo three}\label{sec:holes}
+
+For a lattice-convex set $A\subset\Z^3$ let $U(A)$ be the set of classes modulo $3$ that $A$ misses, $m=|U(A)|=27-N_3(A)$, and
+$m_4(A)=64-N_4(A)$. For $1\le m\le26$ let
+\[
+  g(m)=\min\{m_4(A): A\subset\Z^3 \text{ lattice-convex with exactly } m \text{ missed classes modulo } 3\},
+\]
+and put $g(0)=0$. Then $f(k)=64-g(27-k)$ for $1\le k\le 26$, and Corollary~\ref{cor:onemissed}(a) says $g(1)\ge4$.
+
+\begin{theorem}\label{thm:holes}
+$g(2)\ge6$ and $g(m)\ge m+5$ for $3\le m\le26$. Consequently $f(k)\le32+k$ for $17\le k\le24$, $f(25)\le58$ and
+$f(26)\le60$.
+\end{theorem}
+
+Lemma~\ref{lem:chain} below is the step that Fang repeats in the proof of \cite[Lemma~3]{Fang}. It rests on the minimum-hull
+observation of \cite[Section~2]{Fang}, which goes back to the proof of \cite[Lemma~2.3]{Mal}.
+
+\begin{lemma}[Minimum hull]\label{lem:minhull}
+Let $X\subset\R^3$ be compact and convex, and $\mathcal T\subset\Z^3$ nonempty with $X\cap\mathcal T=\emptyset$. Then some
+$v\in\mathcal T$ satisfies $\conv(X\cup\{v\})\cap\mathcal T=\{v\}$.
+\end{lemma}
+
+\begin{proof}
+Choose $v\in\mathcal T$ for which the finite number $\#(\conv(X\cup\{v\})\cap\mathcal T)$ is least. Suppose $v'\ne v$ lies in
+$\conv(X\cup\{v\})\cap\mathcal T$, so $v'=(1-t)x+tv$ with $x\in X$ and $0<t<1$. Then $\conv(X\cup\{v'\})\subset\conv(X\cup\{v\})$.
+If $v=(1-s)x'+sv'$ with $x'\in X$ and $0\le s\le1$, then $(1-st)v=(1-s)x'+s(1-t)x$ with $st<1$, so $v\in X$, which is false. So
+$v\notin\conv(X\cup\{v'\})$, and $v'$ gives a smaller number, a contradiction.
+\end{proof}
+
+\begin{lemma}[Chain step]\label{lem:chain}
+$g(m)\ge g(m-1)+1$ for $2\le m\le26$.
+\end{lemma}
+
+\begin{proof}
+Let $A$ have exactly $m$ missed classes, $P=\conv A$, and $\mathcal T=U(A)+3\Z^3$, the set of lattice points in missed classes.
+Lemma~\ref{lem:minhull} gives $v\in\mathcal T$ with $\conv(P\cup\{v\})\cap\mathcal T=\{v\}$. The set
+$A'=\conv(P\cup\{v\})\cap\Z^3$ is lattice-convex, contains $A\cup\{v\}$, and misses exactly the classes $U(A)\setminus\{\ov v\}$.
+The class of $v$ modulo $4$ is missed by $A$: if $a\in A$ and $a\equiv v$ modulo $4$, then $p=(3a+v)/4$ is a lattice point of
+$\conv(P\cup\{v\})$ with $p\equiv4p=3a+v\equiv v$ modulo $3$, so $p\in\mathcal T$, hence $p=v$ and $a=v\in\mathcal T$, which is
+impossible. So $m_4(A)\ge m_4(A')+1\ge g(m-1)+1$.
+\end{proof}
+
+For the bounds on $g(2)$ and $g(3)$ fix a nonempty lattice-convex set $A$ with exactly $m$ missed classes, $1\le m\le26$,
+and put $P=\conv A$ and $Q=P/3$. As $Q$ is nonempty, every convex set $D$ with $Q\subset\inte D$ has nonempty interior. For
+$u\in U(A)$ let
+$X_u=(u+3\Z^3)/3$, a translate of $\Z^3$, and $X=\bigcup_{u\in U(A)}X_u$. Then $Q\cap X=\emptyset$. For $x\in X$ put $w(x)=3x$, a
+lattice point in a missed class.
+
+\begin{lemma}\label{lem:exposed}
+Let $Y$ be a union of some of the sets $X_u$, and let $D$ be a convex set with $Q\subset\inte D$ and $\inte D\cap Y=\emptyset$.
+\begin{enumerate}
+\item[(a)] For every $x\in D\cap Y$ the class of $w(x)$ modulo $4$ is missed by $A$.
+\item[(b)] If $x\ne x'$ lie in $D\cap Y$ and $w(x)\equiv w(x')$ modulo $4$, then the segment $[x,x']$ lies in the boundary of $D$.
+\item[(c)] If $D$ is a polyhedron and $x,x'\in Y$ lie in the relative interiors of two different facets of $D$, then
+$w(x)\not\equiv w(x')$ modulo $4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $x\in X_u\cap D$, $w=w(x)$, and suppose $a\in A$ satisfies $a\equiv w$ modulo $4$. Then $p=(3a+w)/4\in\Z^3$ and
+$p\equiv4p=3a+w\equiv w$ modulo $3$, so $p/3\in X_u\subset Y$. But $p/3=\frac34\cdot\frac a3+\frac14x$ with $a/3\in Q\subset\inte D$,
+so $p/3\in\inte D$, a contradiction.
+(b) Let $x\in X_u$, $w=w(x)$, $w(x')-w=4h$, and $y=x+\frac34(x'-x)$. Then $3y=w+3h$, so $y\in X_u\subset Y$, and $y$ lies in the
+open segment $(x,x')$. If some point of $(x,x')$ were in $\inte D$, all of $(x,x')$ would be, including $y$. So
+$(x,x')\cap\inte D=\emptyset$ and $[x,x']\subset\partial D$.
+(c) The polyhedron $D$ has nonempty interior, because $Q\subset\inte D$. By the remark after Lemma~\ref{lem:zorn} the open
+segment $(x,x')$ lies in $\inte D$. If $w(x)\equiv w(x')$ modulo $4$, then (b) would put $[x,x']$ into the boundary of $D$,
+which is impossible.
+\end{proof}
+
+\begin{lemma}\label{lem:maxfree}
+Let $Y$ be a finite union of translates of $\Z^3$ with $Q\cap Y=\emptyset$, and let $D$ be a bounded closed convex set with
+$Q\subset\inte D$ that is maximal among the closed convex sets whose interior avoids $Y$. Then $D$ is a polytope, and every facet
+of $D$ contains a point of $Y$ in its relative interior.
+\end{lemma}
+
+\begin{proof}
+The set $N=Y\cap(D+B(1))$ is finite. For $y\in N$ choose a closed halfspace $H_y\supset D$ with $y\notin\inte H_y$ (a supporting
+halfspace at $y$ if $y\in\partial D$, a separating one if $y\notin D$). Choose a polytope $R$ with $D\subset\inte R\subset
+R\subset D+B(1)$, for instance the convex hull of finitely many simplices of diameter less than $1$ that meet $D$ and whose
+interiors cover $D$. The polytope $D'=R\cap\bigcap_{y\in N}H_y$ contains $D$, and its interior avoids $Y$, because a point of
+$Y\cap\inte D'$ would lie in $\inte R$, hence in $N$, but $y\notin\inte H_y$. By maximality $D=D'$, a polytope.
+
+Let $F=D\cap\{\langle n,z\rangle=c\}$ be a facet, with $D\subset\{\langle n,z\rangle\le c\}$, and suppose $\relint F$ contains no
+point of $Y$. Fix $z_0\in\relint F$ and put $D_t=\conv(D\cup\{z_0+tn\})$ for $t>0$. The point $z_0$ satisfies all other facet
+inequalities of $D$ strictly, so for small $t$ the set $D_t$ satisfies them, and $\partial D\cap\inte D_t\subset\relint F$. The
+points of $D_t\setminus D$ satisfy $c<\langle n,z\rangle\le c+t|n|^2$ and lie within distance $t|n|$ of $D$. The finitely many points
+of $N$ with $\langle n,y\rangle>c$ have $\langle n,y\rangle\ge c+\delta$ for some $\delta>0$, so for small $t$ no point of $Y$ lies
+in $D_t\setminus D$. Then $\inte D_t\cap Y\subset\inte D\cup\relint F\cup(D_t\setminus D)$ contains no point of $Y$, and $D_t$
+strictly contains $D$, against maximality.
+\end{proof}
+
+\begin{lemma}\label{lem:unbounded}
+If some closed convex set $D$ with $Q\subset\inte D$ and $\inte D\cap X=\emptyset$ is unbounded, then $m_4(A)\ge12$.
+\end{lemma}
+
+\begin{proof}
+Fix $u\in U(A)$ and choose $u^*\in u$. By Lemma~\ref{lem:zorn} with $Y=X_u$ and $D_0=D$, the set $D$ is contained in a closed
+convex set $C$ that is maximal among those whose interior avoids $X_u$, and $Q\subset\inte C$. Then $C-u^*/3$ is maximal lattice-free and unbounded, so by
+Theorem~\ref{thm:lovasz} $C=C_0+L$ with $\kappa=\dim L\in\{1,2\}$, $C$ has at least $4-\kappa$ facets, and each facet $F$ contains a
+point $x_F\in X_u$ in its relative interior, together with $x_F+(L\cap\Z^3)$. The points $w(x_F+l)=w(x_F)+3l$, $l\in L\cap\Z^3$,
+meet $4^\kappa$ classes modulo $4$, because $L\cap\Z^3$ is saturated and $3$ is invertible modulo $4$. By
+Lemma~\ref{lem:exposed}(a) and (c), with $Y=X_u$ and the set $C$, these classes are missed by $A$ and are different for different
+facets. So $m_4(A)\ge(4-\kappa)4^\kappa\ge12$.
+\end{proof}
+
+\begin{lemma}\label{lem:theorem5}
+Let $D$ be a bounded closed convex set with $Q\subset\inte D$ that is maximal among the closed convex sets whose interior avoids
+$X$. For $u\in U(A)$ let $f_u$ be the number of facets of $D$ whose relative interior contains a point of $X_u$. If $f_u\ge1$,
+then $m_4(A)\ge f_u+g(m-1)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:maxfree}, $D$ is a polytope. For each of the $f_u$ facets $F$ choose $x_F\in X_u\cap\relint F$ and let $W$ be the
+set of the points $w(x_F)$. By Lemma~\ref{lem:exposed}(a),(c) their classes modulo $4$ are missed by $A$ and pairwise different.
+We claim that $\conv(Q\cup W/3)\cap X\subset W/3$. A point of $\conv(Q\cup W/3)$ with positive weight on $Q$ lies in $\inte D$.
+A point $y\in\conv(W/3)\cap X$ lies in $D\cap X\subset\partial D$, so on some facet $F_0$. Writing $y=\sum\mu_Fx_F$ with $\mu_F\ge0$,
+$\sum\mu_F=1$, the inequality of $F_0$ is tight at $y$, hence at every $x_F$ with $\mu_F>0$, and $x_F\in\relint F$ lies on $F_0$
+only if $F=F_0$. So $y=x_{F_0}$. By the claim, the lattice-convex set $A_W=\conv(A\cup W)\cap\Z^3$ meets no class of $U(A)\setminus\{u\}$,
+and it meets $u$, so it misses exactly $m-1$ classes and $m_4(A_W)\ge g(m-1)$. Since $A\subset A_W$ and $A_W$ meets the $f_u$
+classes of $W$ modulo $4$, which $A$ misses, $m_4(A)\ge f_u+m_4(A_W)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:holes}]
+Let $m\in\{2,3\}$. Lemma~\ref{lem:zorn} with $Y=X$ gives a closed convex set $D$ with $Q\subset\inte D$, maximal among those whose
+interior avoids $X$. If $D$ is unbounded, $m_4(A)\ge12$ by Lemma~\ref{lem:unbounded}. Otherwise $D$ is a polytope with nonempty
+interior, so it has at least four facets, and each facet contains a point of some $X_u$ in its relative interior
+(Lemma~\ref{lem:maxfree}). Assigning to each facet such a class $u$, some $u$ is assigned at least $\lceil4/m\rceil=2$ times, so
+$f_u\ge2$, and Lemma~\ref{lem:theorem5} gives $m_4(A)\ge2+g(m-1)$. With $g(1)\ge4$ this proves $g(2)\ge6$ and then $g(3)\ge8$.
+Lemma~\ref{lem:chain} gives $g(m)\ge8+(m-3)$ for $m\ge3$. Finally $f(k)=64-g(27-k)$.
+\end{proof}
+
+\section{Two separated sets}\label{sec:pairs}
+
+In this section $G=\Z^3/4\Z^3\cong(\Z/4)^3$. For a compact convex set $P\subset\R^3$ let $a_P\subset G$ be the set of classes
+modulo $4$ of the points of $P\cap\Z^3$, and $n_P=|a_P|=N_4(P)$. We call $P$ and $Q$ \emph{$3$-separated} if
+$(P-Q)\cap3\Z^3=\emptyset$. Then $K=(P-Q)/3$ is compact, convex, and contains no lattice point. A lattice point $z$ is
+\emph{visible} from $K$ if $\conv(K\cup\{z\})\cap\Z^3=\{z\}$. Let $\ov Z=\ov Z(P,Q)\subset G$ be the set of classes of the visible
+points.
+
+\begin{lemma}[Visible shifts]\label{lem:visible}
+If $P$ and $Q$ are $3$-separated and $z$ is visible from $(P-Q)/3$, then $a_P\cap(a_Q-\ov z)=\emptyset$. Hence
+$a_P\cap(a_Q-\ov Z)=\emptyset$ and $n_P\le64-|a_Q-\ov Z|$.
+\end{lemma}
+
+\begin{proof}
+Let $p\in P\cap\Z^3$ and $q\in Q\cap\Z^3$ with $p\equiv q-z$ modulo $4$. Then $t=(p-q+z)/4\in\Z^3$ and
+$t=\frac34\cdot\frac{p-q}3+\frac14z\in\conv(K\cup\{z\})$, so $t=z$ and $p-q=3z\in(P-Q)\cap3\Z^3$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Visible points]\label{lem:visstruct}
+Let $P,Q$ be $3$-separated and $K=(P-Q)/3$.
+\begin{enumerate}
+\item[(a)] There is a maximal lattice-free closed convex set $C$ with $K\subset\inte C$, and every lattice point of $C$ is visible
+from $K$. Write $C=C_0+L$ as in Theorem~\ref{thm:lovasz} and $\kappa=\dim L\in\{0,1,2\}$.
+\item[(b)] If $\kappa=0$, $C$ has at least four facets, and lattice points $z_1,\dots,z_4$ in the relative interiors of four
+different facets are pairwise incongruent modulo $2$.
+\item[(c)] If $\kappa=1$, let $v$ be a primitive vector spanning $L$ and $z_1,z_2,z_3$ lattice points in the relative interiors of
+three different facets. Then the twelve points $z_i+jv$ ($1\le i\le3$, $0\le j\le3$) are lattice points of $C$ in pairwise different
+classes modulo $4$, and $z_2-z_1$, $z_3-z_1$, $v$ form a basis of $\Z^3$.
+\item[(d)] If $\kappa=2$, let $\Lambda=L\cap\Z^3$ and $z_1,z_2$ lattice points in the relative interiors of the two facets. Then
+$z_1+\Lambda$ and $z_2+\Lambda$ consist of lattice points of $C$, the image $\ov\Lambda$ of $\Lambda$ in $G$ has $16$ elements, and
+$\ov z_1-\ov z_2\notin\ov\Lambda$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $K=\emptyset$, that is, if $P$ or $Q$ is empty, every lattice point is visible from $K$, and any maximal lattice-free
+set will do, for instance $\{x:0\le x_1\le1\}$. Otherwise Lemma~\ref{lem:zorn} with $Y=\Z^3$ gives $C$. If $z\in C\cap\Z^3$, a point of $\conv(K\cup\{z\})$ other than $z$ is
+$\lambda k+(1-\lambda)z$ with $k\in K\subset\inte C$ and $\lambda>0$, so it lies in $\inte C$ and is not a lattice point.
+(b) A bounded polyhedron with nonempty interior in $\R^3$ has at least four facets. If $z_i-z_j=cw$ with $w\in\Z^3$ and
+$c\ge2$, then $z_j+w$ would be a lattice point of the open segment $(z_i,z_j)\subset\inte C$. So $z_i-z_j$ is primitive, hence
+nonzero modulo $2$.
+(c) Since $F+L=F$ for each facet, $z_i+\Z v$ lies in the relative interior of the facet of $z_i$. For a fixed $i$ the four points
+are distinct modulo $4$ because $v$ is primitive. For $i\ne i'$, a congruence $z_i+jv\equiv z_{i'}+j'v$ modulo $4$ would put a
+lattice point on the open segment between them, which lies in $\inte C$. For the basis, let $\pi\colon\R^3\to\R^3/L$. Then
+$\pi(\Z^3)$ is a lattice, $\pi(C)$ is a polygon whose interior contains no point of $\pi(\Z^3)$ (as $\inte C+L=\inte C$), and
+$\pi(z_1),\pi(z_2),\pi(z_3)$ lie in the relative interiors of three different edges. A convex combination of them with at least
+two positive weights lies in the interior of $\pi(C)$. So the three points are not collinear, and the triangle they span has no
+lattice points other than its vertices and is unimodular. Since $\ker\pi\cap\Z^3=\Z v$, the vectors $z_2-z_1$, $z_3-z_1$ and $v$ form a basis of $\Z^3$.
+(d) Here $C/L$ is a segment, so $C$ has two facets, and $z_i+\Lambda$ lies in the relative interior of the facet of $z_i$. The
+lattice $\Lambda$ is saturated of rank two, so $\Lambda\cap4\Z^3=4\Lambda$ and $|\ov\Lambda|=16$. If $z_1-z_2\in\Lambda+4\Z^3$, some
+lattice point $z_2+\lambda$ of the relative interior of the second facet would be congruent to $z_1$ modulo $4$, and the open
+segment between them would contain a lattice point of $\inte C$.
+\end{proof}
+
+\begin{lemma}\label{lem:subgroups}
+For a subgroup $H$ of $G$ let $\ov H$ be its image in $G/2G\cong(\Z/2)^3$. Then $|H\cap2G|\ge|\ov H|$, so $|H|\ge|\ov H|^2$.
+\end{lemma}
+
+\begin{proof}
+$|H|=|\ov H|\,|H\cap2G|$. The map $x\mapsto2x$ sends $H$ into $H\cap2G$, and its kernel is $H\cap2G$, because the elements of $G$
+killed by $2$ are exactly those of $2G$. So $|H\cap2G|\ge|2H|=|H|/|H\cap2G|=|\ov H|$.
+\end{proof}
+
+For $n\ge1$ put $\delta(n)=\min\bigl(3,\,16\lceil n/16\rceil-n\bigr)$. So $\delta(n)=3$ unless $n\equiv14,15,0$ modulo $16$, where
+$\delta(n)=2,1,0$.
+
+\begin{theorem}[Strict joint count]\label{thm:sjc}
+Let $P,Q$ be $3$-separated compact convex sets with $n_Q\ge1$. Then $|a_Q-\ov Z(P,Q)|\ge\min\bigl(n_Q+3,\,16\lceil n_Q/16\rceil\bigr)$,
+and therefore
+\[
+  n_P+n_Q\le64-\delta(n_Q).
+\]
+If also $n_P\ge1$, then $n_P+n_Q\le64-\max(\delta(n_P),\delta(n_Q))$.
+\end{theorem}
+
+\begin{proof}
+Let $X=a_Q$ and $Y=-\ov Z$, and let $S$ be the stabiliser of $X+Y$. Let $c$ be the number of cosets of $S$ that meet $Y$. Then
+$|Y+S|=c|S|$, and Theorem~\ref{thm:kneser} gives $|X+Y|\ge|X+S|+(c-1)|S|\ge n_Q+(c-1)|S|$. Take $C$ as in
+Lemma~\ref{lem:visstruct}.
+
+If $\kappa=0$, then $Y$ contains $-\ov z_1,\dots,-\ov z_4$, which are pairwise different modulo $2$. The images in
+$G/2G$ of the elements of one coset of $S$ lie in one coset of $\ov S$, which has $|\ov S|$ elements, so $c\ge\lceil4/|\ov S|\rceil$. If $|\ov S|=1$, then $c\ge4$
+and $|X+Y|\ge n_Q+3$. If $|\ov S|=2$, then $c\ge2$ and $|S|\ge4$ by Lemma~\ref{lem:subgroups}, so $|X+Y|\ge n_Q+4$. If
+$|\ov S|\ge4$, then $|S|\ge16$. For $c\ge2$ this gives $|X+Y|\ge n_Q+16$. For $c=1$, $X+Y$ is a union of cosets of $S$ that contains a
+translate of $X$, so $|X+Y|\ge|S|\lceil n_Q/|S|\rceil\ge16\lceil n_Q/16\rceil$, because $|S|$ is a multiple of $16$.
+
+If $\kappa=1$, then $Y$ contains the twelve different classes $-(\ov z_i+j\ov v)$, and $Y-Y$ generates $G$ by
+Lemma~\ref{lem:visstruct}(c). If $c=1$, then $Y-Y\subset S$, so $S=G$ and $|X+Y|=64$. If $c\ge2$, then $|X+Y|\ge n_Q+11$,
+$n_Q+10$, $n_Q+8$, $n_Q+8$ or $n_Q+16$ according as $|S|=1,2,4,8$ or $|S|\ge16$, since $c\ge12/|S|$.
+
+If $\kappa=2$, then $X+Y\supset a_Q-\ov z_1-\ov\Lambda$, a union of cosets of the group $\ov\Lambda$ of order $16$ that contains a
+translate of $a_Q$, so $|X+Y|\ge16\lceil n_Q/16\rceil$.
+
+The bound on $n_P+n_Q$ follows from Lemma~\ref{lem:visible}. The pair $(Q,P)$ is also $3$-separated, so if $n_P\ge1$ the same
+argument gives $n_P+n_Q\le64-\delta(n_P)$.
+\end{proof}
+
+For $n_Q=1$ the bound $n_P\le60$ also follows from Corollary~\ref{cor:onemissed}(a), since $P\cap\Z^3$ misses the class
+modulo $3$ of every lattice point of $Q$.
+
+\begin{lemma}[Coset lemma]\label{lem:coset}
+Let $\tau$ be a function on $\{1,\dots,27\}$ with $N_4(B)\le\tau(N_3(B))$ for every nonempty lattice-convex set $B\subset\Z^3$. Put
+$\tau^*(0)=0$, $\tau^*(a)=\min\bigl(16,\max_{1\le j\le a}\tau(j)\bigr)$ for $a\ge1$, and
+\[
+  C_\tau(k)=\min\Bigl(48,\ \max_{a+b\le k}\bigl(\tau^*(a)+2\tau^*(b)\bigr)\Bigr),
+\]
+where $a$ and $b$ run over the nonnegative integers with $a+b\le k$.
+Let $A\subset\Z^3$ be lattice-convex, $\psi\colon\Z^3\to\Z/4$ a surjective homomorphism and $c'\in\Z/4$ with $\psi(A)\not\ni c'$.
+Then $N_4(A)\le C_\tau(N_3(A))$.
+\end{lemma}
+
+\begin{proof}
+For $\rho\in\Z/4$ let $A_\rho=\{x\in A:\psi(x)=\rho\}$. The kernel $\Lambda_4$ of $\psi$ has index $4$ and contains $4\Z^3$.
+
+First, the classes modulo $3$ met by $A_{c'+2}$ are disjoint from those met by $A_{c'+1}\cup A_{c'+3}$. Indeed, let $x\in A_{c'+2}$
+and $y\in A_{c'+1}\cup A_{c'+3}$ with $y-x=3gw_0$, $g\ge1$, $w_0$ primitive. The lattice points $x+tw_0$, $0\le t\le3g$, lie in
+$A$, and $\psi(x+tw_0)=c'+2+t\psi(w_0)$. Since $3g\psi(w_0)=\psi(y)-\psi(x)$ is odd, $\psi(w_0)$ is a unit of $\Z/4$, so the values
+$t=0,1,2,3$ give all residues, including $c'$, a contradiction. Hence $N_3(A)\ge u_2+\max(u_1,u_3)$, where $u_i=N_3(A_{c'+i})$.
+
+Second, $N_4(A_\rho)\le\tau^*(N_3(A_\rho))$ for each $\rho$. The set $A_\rho$ lies in a coset $x_\rho+\Lambda_4$, which contains
+only $16$ classes modulo $4\Z^3$. Let $\Theta$ be a linear map with $\Theta(\Lambda_4)=\Z^3$ and $B=\Theta(A_\rho-x_\rho)$. If
+$y'\in\conv(B)\cap\Z^3$, then $\Theta^{-1}y'+x_\rho$ lies in $(x_\rho+\Lambda_4)\cap\conv(A_\rho)\subset\conv(A)\cap\Z^3=A$, and it
+has $\psi$-value $\rho$, so $B$ is lattice-convex. Since $\Lambda_4\cap3\Z^3=3\Lambda_4$ (if $3\mu\in\Lambda_4$ with $\mu\in\Z^3$,
+then $\mu=4\mu-3\mu\in\Lambda_4$), two points of $A_\rho$ are congruent modulo $3\Z^3$ if and only if their images are, so
+$N_3(B)=N_3(A_\rho)$. Two points whose images are congruent modulo $4\Z^3$ differ by an element of $4\Lambda_4\subset4\Z^3$, so
+$N_4(B)\ge N_4(A_\rho)$. Hence $N_4(A_\rho)\le\min(16,\tau(N_3(A_\rho)))$ if $A_\rho\ne\emptyset$.
+
+The sets $A_\rho$ lie in different classes modulo $4$, so $N_4(A)\le\tau^*(u_2)+\tau^*(u_1)+\tau^*(u_3)\le\tau^*(a)+2\tau^*(b)$
+with $a=u_2$ and $b=\max(u_1,u_3)$, and $a+b\le N_3(A)$. Also $N_4(A)\le48$, since $A$ avoids the $16$ classes of $\psi^{-1}(c')$.
+\end{proof}
+
+\begin{theorem}[Exceptional pairs]\label{thm:exceptional}
+Let $\tau$ be as in Lemma~\ref{lem:coset}, and let $P,Q$ be $3$-separated with $n_P\ge1$ and $1\le n_Q\le29$. Then
+$n_P+n_Q\le61$, unless $n_Q\in\{14,15,16\}$ and $n_P\le C_\tau(N_3(P\cap\Z^3))$.
+\end{theorem}
+
+\begin{proof}
+We go through the proof of Theorem~\ref{thm:sjc}. For $\kappa=1$ it gives $|X+Y|\ge n_Q+8$ or $|X+Y|=64$. For $\kappa=2$ the set
+$-\ov Z$ contains $-\ov z_1-\ov\Lambda$ and $-\ov z_2-\ov\Lambda$, two different cosets of $\ov\Lambda$, so for any $g\in a_Q$ the set
+$X+Y$ contains the two different cosets $g-\ov z_1+\ov\Lambda$ and $g-\ov z_2+\ov\Lambda$, and $|X+Y|\ge32\ge n_Q+3$. For $\kappa=0$ the bound
+$|X+Y|\ge n_Q+3$ holds except when $|\ov S|\ge4$ and $c=1$. In that case $X+Y$ is a union of cosets of $S$, and if $|S|\ge32$, then
+$|X+Y|\ge32\ge n_Q+3$. So suppose $|S|=16$. By Lemma~\ref{lem:subgroups}, $|S\cap2G|\ge|\ov S|\ge4$ and $|\ov S|\,|S\cap2G|=16$,
+so $|S\cap2G|=4$ and $S$ does not contain $2G$. Hence $G/S$, a group of order $4$, is not killed by $2$, so $G/S\cong\Z/4$ and
+$S=\ker\psi$ for a surjective homomorphism $\psi\colon G\to\Z/4$. If $|X+Y|<n_Q+3\le32$, then $X+Y$ is a single coset
+$\psi^{-1}(c')$, so $n_Q\le16<n_Q+3$, that is, $n_Q\in\{14,15,16\}$. By Lemma~\ref{lem:visible}, $a_P$ avoids $\psi^{-1}(c')$, so
+$P\cap\Z^3$ avoids a coset of the kernel of the surjection $\Z^3\to G\to\Z/4$, and Lemma~\ref{lem:coset} gives
+$n_P\le C_\tau(N_3(P\cap\Z^3))$. In all other cases $|X+Y|\ge n_Q+3$ and $n_P+n_Q\le61$ by Lemma~\ref{lem:visible}.
+\end{proof}
+
+\section{Proof of the family bound}\label{sec:proof}
+
+\begin{lemma}\label{lem:partition}
+If $P_1,\dots,P_n$ are pairwise $3$-separated compact convex sets in $\R^3$, the sets $O(P_i\cap\Z^3)$ are pairwise disjoint, so
+$\sum_iN_3(P_i\cap\Z^3)\le27$.
+\end{lemma}
+
+\begin{proof}
+Lattice points $p\in P_i$ and $p'\in P_j$ in one class modulo $3$ would give $p-p'\in(P_i-P_j)\cap3\Z^3$.
+\end{proof}
+
+Let $T$ be the function of Table~\ref{tab:T}. By Lemma~\ref{lem:small3}(d) and Theorems~\ref{thm:planar}, \ref{thm:nonplanar},
+\ref{thm:middle} and~\ref{thm:holes}, and trivially when $N_3(B)=27$, we have $N_4(B)\le T(N_3(B))$ for every nonempty
+lattice-convex set $B\subset\Z^3$. Let $C_T$ be the
+function of Lemma~\ref{lem:coset} for $\tau=T$. Its values for $k=1,\dots,17$ are
+\[
+  2,4,8,10,12,18,20,26,32,33,34,36,37,38,41,42,45,
+\]
+and $C_T(k)=48$ for $k\ge18$. Only the values $T(1),\dots,T(8)$ enter $C_T$, because $T(9)\ge16$.
+
+\begin{proposition}[Family check]\label{prop:famcheck}
+Let $n\ge2$, let $k_1,\dots,k_n$ be positive integers with $\sum_ik_i\le27$, and for $1\le i\le n$ let $n_i$ be an integer with
+$1\le n_i\le T(k_i)$. Suppose that for all $i\ne j$
+\begin{equation}\label{eq:pairrule}
+  n_i+n_j\le 64-\Gamma_{ij},
+\end{equation}
+where $\Gamma_{ij}=\max(\delta(n_i),\delta(n_j))$, except that $\Gamma_{ij}=3$ if for $(a,b)=(i,j)$ or $(a,b)=(j,i)$ one has
+$n_b\le29$ and not both $n_b\in\{14,15,16\}$ and $n_a\le C_T(k_a)$. Then $\sum_in_i\le64$. Equality holds only for $n=2$,
+$\{k_1,k_2\}=\{18,9\}$ and $\{n_1,n_2\}=\{48,16\}$.
+\end{proposition}
+
+\begin{proof}
+The function $T$ is increasing, and we use the following facts from Table~\ref{tab:T} and from the list of values of $C_T$.
+\begin{enumerate}
+\item[(i)] $T(k)\ge14$ only if $k\ge9$, $T(k)\ge30$ only if $k\ge13$, $T(13)=30$, $T(k)\ge32$ only if $k\ge14$, and
+$C_T(k)\ge46$ only if $k\ge18$.
+\item[(ii)] $T(j)\le\frac{13}8j$ for $1\le j\le8$.
+\item[(iii)] $T(j)\le\frac32j$ for $1\le j\le7$, with equality only for $j=6$.
+\item[(iv)] $T(j)\le3j-6$ for $9\le j\le15$.
+\end{enumerate}
+The inequalities (ii), (iii) and (iv) are read off the following values.
+\[
+\begin{array}{l|cccccccc}
+j & 1&2&3&4&5&6&7&8\\ \hline
+8\,T(j) & 8&16&32&40&48&72&80&104\\
+13j & 13&26&39&52&65&78&91&104\\ \hline
+2\,T(j) & 2&4&8&10&12&18&20&\\
+3j & 3&6&9&12&15&18&21&
+\end{array}
+\qquad\qquad
+\begin{array}{l|ccccccc}
+j & 9&10&11&12&13&14&15\\ \hline
+T(j) & 20&24&26&28&30&34&39\\
+3j-6 & 21&24&27&30&33&36&39
+\end{array}
+\]
+We also use that $n_i+n_j\ge62$ forces $\Gamma_{ij}\le2$ by \eqref{eq:pairrule}, so that the exception in the definition of
+$\Gamma_{ij}$ does not apply. In other words, if $n_i+n_j\ge62$, then for $(a,b)=(i,j)$ and for
+$(a,b)=(j,i)$
+\begin{equation}\label{eq:pairrule2}
+  n_b\ge30,\qquad\text{or}\qquad n_b\in\{14,15,16\}\ \text{ and }\ n_a\le C_T(k_a).
+\end{equation}
+
+\emph{Two members.} By \eqref{eq:pairrule}, $n_1+n_2\le64$, and equality forces $\Gamma_{12}=0$, so $\delta(n_1)=\delta(n_2)=0$
+and both numbers are multiples of $16$. If $n_1=n_2=32$, then $k_1,k_2\ge14$ by (i), which contradicts $k_1+k_2\le27$. So
+$\{n_1,n_2\}=\{48,16\}$, say $n_a=48$ and $n_b=16$. Then $k_b\ge9$ by (i), and \eqref{eq:pairrule2} gives $48\le C_T(k_a)$,
+so $k_a\ge18$ by (i). As $k_a+k_b\le27$, we get $k_a=18$ and $k_b=9$.
+
+\emph{At least three members.} We show $\sum_in_i\le63$. First, every pair satisfies $n_i+n_j\le61$. Suppose that
+$n_i+n_j\ge62$. If both numbers are at least $30$, then $k_i,k_j\ge13$ by (i). A third member has $k\ge1$, so $k_i=k_j=13$
+and $n_i+n_j\le2T(13)=60$, a contradiction. Otherwise one of them, say $n_b$, is at most $29$. By \eqref{eq:pairrule2},
+$n_b\in\{14,15,16\}$ and $n_a\le C_T(k_a)$, and $n_a\ge62-16=46$. So $k_b\ge9$ and $k_a\ge18$ by (i), and $k_a+k_b\ge27$
+leaves no room for a third member.
+
+Number the members so that $k_1\ge k_2\ge k_i$ for $i\ge3$, and put $t=27-k_1-k_2$. Then $\sum_{i\ge3}k_i\le t$, and
+$t\ge1$.
+
+If $t\le2$, the members with $i\ge3$ have $k_i\le2$ and $n_i\le T(k_i)=k_i$, so $\sum_{i\ge3}n_i\le2$, and $n_1+n_2\le61$.
+So $\sum_in_i\le63$.
+
+Let $t\ge3$ and $k_2\le8$. If $k_1\le16$, then (ii) applies to all members with $i\ge2$, and
+$\sum_in_i\le T(k_1)+\frac{13}8(27-k_1)$. For $k_1\le8$ this is at most $\frac{13}8\cdot27<44$ by (ii). For $k_1=9,\dots,16$
+we have $8T(k_1)+13(27-k_1)=394,413,416,419,422,441,468,503$, which is less than $512$. So $\sum_in_i<64$. If $k_1\ge17$,
+then $k_2=27-t-k_1\le7$ and $k_1=27-t-k_2\le23$, so $T(k_1)=32+k_1$, and (iii) applies to all members with $i\ge2$. Hence
+\[
+  \sum_in_i\le32+k_1+\tfrac32(27-k_1)=\tfrac{145-k_1}2\le64 .
+\]
+Equality would require $k_1=17$, $\sum_{i\ge2}k_i=10$ and $k_i=6$ for all $i\ge2$, which is impossible. So
+$\sum_in_i\le63$.
+
+Let $t\ge3$ and $k_2\ge9$. If a third member has $k_i\ge9$, then there are exactly three members, each with $k_i=9$, and
+$\sum_in_i\le3T(9)=60$. Otherwise $k_i\le8$ for $i\ge3$, and $9\le k_2\le k_1=27-t-k_2\le15$. By (iv) and (ii),
+\[
+  \sum_in_i\le3(k_1+k_2)-12+\tfrac{13}8t=69-\tfrac{11}8t ,
+\]
+which is less than $64$ for $t\ge4$. For $t=3$ we have $k_1+k_2=24$, so $(k_1,k_2)$ is $(15,9)$, $(14,10)$, $(13,11)$ or
+$(12,12)$, and $T(k_1)+T(k_2)=59,58,56,56$. The members with $i\ge3$ have $\sum_{i\ge3}k_i\le3$, so their numbers $n_i$ add
+up to at most $T(3)=4$, because $T(1)+T(2)=3$ and $3T(1)=3$. So $\sum_in_i\le63$.
+\end{proof}
+
+Two programs confirm Proposition~\ref{prop:famcheck} by an exhaustive computation over the $14714$ multisets
+$\{k_1,\dots,k_n\}$ (Appendix~\ref{app:family}).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose a basis of $M$, so that $M=\Z^3$. Members without lattice points contribute nothing and can be removed, and if at most one
+member remains the bound is trivial. Otherwise let $k_i=N_3(P_i\cap\Z^3)\ge1$ and $n_i=N_4(P_i)\ge1$. By
+Lemma~\ref{lem:partition}, $\sum_ik_i\le27$, and $n_i\le T(k_i)$. For $i\ne j$, Theorem~\ref{thm:sjc} gives
+$n_i+n_j\le64-\max(\delta(n_i),\delta(n_j))$, and Theorem~\ref{thm:exceptional}, applied with $\tau=T$ and $(P,Q)=(P_a,P_b)$ for
+$(a,b)=(i,j)$ and $(j,i)$, gives $n_i+n_j\le61$ unless $n_b\in\{14,15,16\}$ and $n_a\le C_T(k_a)$, or $n_b\ge30$. So
+\eqref{eq:pairrule} holds, and Proposition~\ref{prop:famcheck} gives $\sum_in_i\le64$.
+\end{proof}
+
+\begin{remark}\label{rem:slack}
+The inequality $\sum_in_i\le64$ of Proposition~\ref{prop:famcheck} has some room. With the other entries of Table~\ref{tab:T}
+fixed and $C_T$ recomputed, it remains true if a single value $T(k)$ with $2\le k\le22$, $k\ne3$, is raised to the value
+$T'(k)$ below, and it fails for the value $T'(k)+1$. The inequality also remains true, with
+Table~\ref{tab:T} otherwise unchanged, if no bound at all is used for $k\ge23$, that is, if $T(k)=64$ for $k\ge23$.
+\[
+\begin{array}{c|cccccccccc}
+k & 2&4&5&6&7&8&9&10&11&12\\
+T'(k) & 3&6&7&10&11&15&21&26&29&30\\ \hline
+k & 13&14&15&16&17&18&19&20&21&22\\
+T'(k) & 31&36&40&47&50&51&54&55&56&59
+\end{array}
+\]
+The values $T(1)=1$ and $T(3)=4$ are attained. For instance, raising $T(13)$ to $32$, $T(15)$ to $41$ or $T(16)$ to $48$
+makes the inequality fail, at the multisets $\{13,13,1\}$, $\{15,9,3\}$ and $\{16,8,3\}$. The values for $k=5,6,7$ can be
+raised to $7,10,11$ simultaneously. These statements are not covered by the proof of Proposition~\ref{prop:famcheck}. They
+are computed with the program \texttt{slack.py} of Appendix~\ref{app:family}. They concern the inequality only. The statement on equality in Proposition~\ref{prop:famcheck} need not survive these
+changes. For example, if $T(23)=64$, then the multiset $\{23,1,1,1,1\}$ with $(n_i)=(60,1,1,1,1)$ satisfies
+\eqref{eq:pairrule}, because $\Gamma_{ij}\le3$ and $60+1\le61$, and it has $\sum_in_i=64$.
+\end{remark}
+
+\section{A planar comparison of the moduli four and \texorpdfstring{$q$}{q}}\label{sec:planar4q}
+
+In this section $N_q(A)$ denotes, for a finite set $A\subset\Z^2$, the number of classes of $\Z^2/q\Z^2$ that meet $A$, and $A$ is
+lattice-convex if $A=\conv(A)\cap\Z^2$. Lemma~\ref{lem:small3}(b) on collinear sets is stated for subsets of $\Z^3$, and it
+applies to subsets of $\Z^2$, which we may regard as subsets of the lattice plane $\Z^2\times\{0\}$ of $\Z^3$
+(Lemma~\ref{lem:small3}(a)).
+
+\begin{theorem}\label{thm:X}
+Let $q\ge4$ be an integer and let $A\subset\Z^2$ be a finite lattice-convex set. Then
+\[
+  \frac{N_q(A)}{q^2}\le\frac{N_4(A)}{16}.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:X} is the case of the moduli $4$ and $q$ of Xue's theorem \cite[Theorem~1.1]{Xue} for the full lattice of rank
+two. It is the only rank-two comparison that the proof of Theorem~\ref{thm:bhw} needs, and we give a proof that does not use
+\cite{Xue} as an input. The proof is elementary. It uses the longest-chord argument of Lemma~\ref{lem:peel}, Pick's theorem
+and convexity. Several of its steps are Xue's. The reduction to sets that are injective modulo the larger modulus is
+\cite[Lemma~3.1]{Xue} (Lemma~\ref{lem:peel}). The case $q=6$ is deduced from the comparison of the moduli $2$ and $3$ of
+\cite[Proposition~2.3]{Xue}, which is Lemma~\ref{lem:twothree}. The case $q=5$ follows the plan of \cite[Section~4]{Xue}, as
+explained before Proposition~\ref{prop:enum5}. For $q=7$ and for $q\ge9$ we bound the number of points that a set injective
+modulo $q$ can have in one class modulo $4$.
+
+\subsection{Reduction to injective sets}
+If $4$ divides $q$, every class modulo $4$ is the union of $(q/4)^2$ classes modulo $q$, and the theorem follows. For
+arbitrary $q$ let $B\subset A$ be the lattice-convex set of Lemma~\ref{lem:peel}, so that $B$ is injective modulo $q$ and
+$|B|=N_q(A)$. Since $N_4(B)\le N_4(A)$, Theorem~\ref{thm:X} for the modulus $q$ follows from the statement
+\begin{equation}\label{eq:Tq}
+  16\,|B|\le q^2N_4(B)\quad\text{for every lattice-convex set $B\subset\Z^2$ that is injective modulo $q$.}
+\end{equation}
+Two cases of \eqref{eq:Tq} are immediate. If $N_4(B)=16$, it holds because $|B|\le q^2$. If $B$ consists of $n$ collinear
+points, then $n\le q$ and $N_4(B)=\min(n,4)$ by Lemma~\ref{lem:small3}(b), and $16n\le q^2n$ if $n\le4$, while
+$16n\le16q\le4q^2$ if $n\ge5$. So it remains to prove \eqref{eq:Tq} for two-dimensional sets $B$ with $N_4(B)\le15$.
+
+\subsection{Fibres modulo four}
+For a finite set $C\subset\Z^2$ put
+\[
+  c(C)=N_4\bigl(4\conv(C)\cap\Z^2\bigr).
+\]
+If $\conv(C)\subset\conv(C')$, then $c(C)\le c(C')$. If $\phi(y)=Uy+t$ is an affine unimodular map, then
+$4\conv(\phi(C))\cap\Z^2=U\bigl(4\conv(C)\cap\Z^2\bigr)+4t$, and $U$ permutes the classes modulo $4$, so $c(\phi(C))=c(C)$.
+
+\begin{lemma}\label{lem:fibres4}
+Let $B\subset\Z^2$ be lattice-convex, let $x\in B$, and put $C=\{c\in\Z^2:x+4c\in B\}$, so that $x+4C$ is the set of points of
+$B$ in the class of $x$ modulo $4$.
+\begin{enumerate}
+\item[(a)] $C$ is lattice-convex and $N_4(B)\ge c(C)$.
+\item[(b)] Let $B$ be injective modulo $q$. If $c,c'\in C$ and $c'-c=mv$ with $v$ primitive and $m\ge1$, then $4m\le q-1$. In
+particular, if $C$ is contained in a line, then $|C|\le(q+3)/4$, and if $q\le7$, any two points of $C$ differ by a primitive
+vector.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $C$ is the set of lattice points of the convex set $(\conv(B)-x)/4$, so it is lattice-convex. Since
+$x+4\conv(C)\subset\conv(B)$, every lattice point of $x+4\conv(C)$ lies in $B$, and the translation by $x$ permutes the
+classes modulo $4$.
+(b) The points $x+4c+iv$, $0\le i\le4m$, are lattice points of the segment $[x+4c,x+4c']$, so they lie in $B$. If $4m\ge q$,
+then $x+4c$ and $x+4c+qv$ are two points of $B$ that are congruent modulo $q$. A lattice-convex set of $k\ge2$ collinear points
+consists of the points $c_0+jh$, $0\le j<k$, with $h$ primitive, so that $4(k-1)\le q-1$. If $q\le7$, then $4m\le6$ gives $m=1$.
+\end{proof}
+
+Let $T_0=\{(0,0),(1,0),(0,1)\}$ and
+\[
+  Q_1=T_0\cup\{(1,1)\},\qquad V=T_0\cup\{(-1,0)\},\qquad R=T_0\cup\{(-1,-1)\}.
+\]
+The set $Q_1$ is the unit square, $\conv(V)$ is a triangle with the lattice point $(0,0)$ in the middle of an edge, and
+$\conv(R)$ is a triangle with the lattice point $(0,0)$ in its interior.
+
+\begin{lemma}\label{lem:smallpoly}
+Let $C\subset\Z^2$ be a two-dimensional lattice-convex set.
+\begin{enumerate}
+\item[(a)] If $|C|=4$, an affine unimodular map takes $C$ to $Q_1$, to $V$ or to $R$.
+\item[(b)] $c(Q_1)=c(R)=16$.
+\item[(c)] If $|C|\ge5$, then $c(C)=16$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The set $C$ contains a unimodular triangle (a lattice triangle of least positive area with vertices in $C$), and an affine
+unimodular map takes it to $T_0$. So we may assume $T_0\subset C$. By Lemma~\ref{lem:chain2} there are lattice-convex sets
+$T_0=A_3\subset A_4\subset\dots\subset A_{|C|}=C$ with $|A_i|=i$. We use Lemma~\ref{lem:edge} of the appendix. If $S$ is a
+two-dimensional lattice-convex set and $S\cup\{x\}$ is lattice-convex with $x\notin S$, then $\ell_e(x)\ge-1$ for every edge
+$e$ of $\conv S$, with equality for at least one edge, where $\ell_e$ is the primitive integral affine function that vanishes
+on $e$ and is nonnegative on $S$.
+
+(a) Let $A_4=T_0\cup\{x\}$ with $x=(X,Y)$. The functions $\ell_e$ of $T_0$ are $X$, $Y$ and $1-X-Y$. Their values at $x$ are
+integers with sum $1$ and least value $-1$, so they are $(-1,1,1)$, $(-1,0,2)$ or $(-1,-1,3)$ in some order. The six affine maps
+that permute the points of $T_0$ are unimodular, and they permute the three functions in all possible ways. After applying one
+of them, $(X,Y,1-X-Y)$ is $(1,1,-1)$, $(-1,0,2)$ or $(-1,-1,3)$, that is, $x$ is $(1,1)$, $(-1,0)$ or $(-1,-1)$. If $|C|=4$,
+then $C=A_4$.
+
+(b) The square $4\conv(Q_1)=[0,4]^2$ contains $\{0,1,2,3\}^2$. The triangle $4\conv(R)$ has the vertices $(4,0)$, $(0,4)$ and
+$(-4,-4)$, and it is given by $X+Y\le4$, $2X-Y\ge-4$ and $X-2Y\le4$. Its lattice points with $Y=-2,-1,0,1$ are those with
+$-3\le X\le0$, $-2\le X\le2$, $-2\le X\le4$ and $-1\le X\le3$, respectively. Each of these four rows contains four consecutive
+integers, so $4\conv(R)$ meets all $16$ classes.
+
+(c) By the proof of (a) we may assume, after an affine unimodular map, that $A_4$ is $Q_1$, $V$ or $R$. If $A_4$ is $Q_1$ or
+$R$, then $c(C)\ge c(A_4)=16$ by (b). Let $A_4=V$ and $A_5=V\cup\{x\}$ with $x=(X,Y)$. The functions $\ell_e$ of $V$ are $Y$,
+$1-X-Y$ and $1+X-Y$. So $Y\ge-1$, $X+Y\le2$ and $Y-X\le2$, with equality at least once, and $x$ is one of the twelve points
+$(X,-1)$ with $|X|\le3$, $(\pm2,0)$, $(\pm1,1)$ and $(0,2)$. The reflection $(X,Y)\mapsto(-X,Y)$ maps $V$ to itself, so we may
+assume $X\ge0$. The triangle $4\conv(V)$ has the vertices $(-4,0)$, $(4,0)$ and $(0,4)$, and its lattice points with $Y=0,1,2,3$
+are those with $|X|\le4-Y$. So it meets every class modulo $4$ except the class of $(2,3)$. For each of the seven points $x$
+the set $4\conv(V\cup\{x\})$ contains a lattice point of this class, namely $(2,-1)$ or $(2,3)$, as the following convex
+combinations of points of $4V\cup\{4x\}$ show.
+\[
+\begin{array}{ll}
+x=(0,-1): & (2,-1)=\tfrac12(4,0)+\tfrac14(0,-4)+\tfrac14(0,0)\\[2pt]
+x=(1,-1): & (2,-1)=\tfrac14(4,-4)+\tfrac14(4,0)+\tfrac12(0,0)\\[2pt]
+x=(2,-1): & (2,-1)=\tfrac14(8,-4)+\tfrac34(0,0)\\[2pt]
+x=(3,-1): & (2,-1)=\tfrac14(12,-4)+\tfrac14(-4,0)+\tfrac12(0,0)\\[2pt]
+x=(2,0): & (2,3)=\tfrac14(8,0)+\tfrac34(0,4)\\[2pt]
+x=(1,1): & (2,3)=\tfrac12(4,4)+\tfrac14(0,4)+\tfrac14(0,0)\\[2pt]
+x=(0,2): & (2,3)=\tfrac12(4,0)+\tfrac38(0,8)+\tfrac18(0,0)
+\end{array}
+\]
+Hence $c(C)\ge c(A_5)=16$.
+\end{proof}
+
+\begin{proposition}\label{prop:fibrebound}
+Let $q=7$ or $q\ge9$, and let $B\subset\Z^2$ be a lattice-convex set that is injective modulo $q$ with $N_4(B)\le15$. Then every
+class modulo $4$ contains at most $m(q)$ points of $B$, where $m(7)=3$ and $m(q)=\max\bigl(4,\lfloor(q+3)/4\rfloor\bigr)$ for
+$q\ge9$. Consequently $16\,|B|\le q^2N_4(B)$.
+\end{proposition}
+
+\begin{proof}
+Let $x\in B$ and let $C$ be the set of Lemma~\ref{lem:fibres4}. If $C$ is contained in a line, then $|C|\le(q+3)/4$, which
+is less than $3$ for $q=7$. If $C$ is two-dimensional, then $c(C)\le N_4(B)\le15$, so $|C|\le4$ by
+Lemma~\ref{lem:smallpoly}(c). Let moreover $q=7$ and suppose that $|C|=4$. By Lemma~\ref{lem:smallpoly}(a) and (b), and since
+$c(C)\le15$, the set $C$ is the image of $V$ under an affine unimodular map. But the difference of the points $(-1,0)$ and $(1,0)$ of $V$
+is twice a lattice vector, and so is the difference of their images in $C$, against Lemma~\ref{lem:fibres4}(b). So $|C|\le3$
+for $q=7$. This proves the first
+statement, and summation over the $N_4(B)$ classes modulo $4$ that meet $B$ gives $|B|\le m(q)N_4(B)$. Finally
+$16\,m(q)\le q^2$, because $48\le49$, because $64\le q^2$ for $q\ge9$, and because $q^2-4(q+3)=(q-6)(q+2)\ge0$.
+\end{proof}
+
+For $q=5$ and $q=6$ the number of points in a single class modulo $4$ does not decide the matter. The set
+$4\conv(T_0)\cap\Z^2$ has $15$ points and meets $13$ classes modulo $4$, it is injective modulo $5$ and modulo $6$, and it has
+three points in the class of $(0,0)$ modulo $4$, while $q^2/16<3$.
+
+\subsection{The modulus six}
+
+\begin{lemma}[{Xue \cite[Proposition~2.3]{Xue}}]\label{lem:twothree}
+Every finite lattice-convex set $C\subset\Z^2$ satisfies $4N_3(C)\le9N_2(C)$.
+\end{lemma}
+
+\begin{proof}
+Let $B\subset C$ be the set of Lemma~\ref{lem:peel} for $q=3$. It is lattice-convex and injective modulo $3$, with
+$|B|=N_3(C)\le9$ and $N_2(B)\le N_2(C)$. If $N_2(B)=4$, then $4\,|B|\le36=9N_2(B)$. Let $N_2(B)\le3$. We show that every class
+modulo $2$ contains at most two points of $B$. Let $x\in B$ and $C'=\{c\in\Z^2:x+2c\in B\}$, so that $x+2C'$ is the set of
+points of $B$ in the class of $x$ modulo $2$. The set $C'$ consists of the lattice points of $(\conv(B)-x)/2$, so it is
+lattice-convex, and every lattice point of $x+2\conv(C')$ lies in $B$. If $C'$ were two-dimensional, it would contain a
+unimodular triangle with vertices $c$, $c+e$, $c+f$, where $e,f$ is a basis of $\Z^2$. The points $x+2c$, $x+2c+e$, $x+2c+f$
+and $x+2c+e+f$ are lattice points of the triangle $x+2\conv\{c,c+e,c+f\}$, the last one being the midpoint of two of its
+vertices. They would lie in $B$ in four different classes modulo $2$, against $N_2(B)\le3$. So $C'$ is contained in a line.
+If $C'$ had at least three points, it would contain $c$, $c+h$ and $c+2h$ with $h$ primitive, and the points $x+2c+ih$,
+$0\le i\le4$, would lie in $B$, although those with $i=0$ and $i=3$ are congruent modulo $3$. So $|C'|\le2$. Hence
+$|B|\le2N_2(B)$, and in both cases $4N_3(C)=4\,|B|\le9N_2(B)\le9N_2(C)$.
+\end{proof}
+
+\begin{proposition}\label{prop:six}
+Every finite lattice-convex set $A\subset\Z^2$ satisfies $N_6(A)/36\le N_4(A)/16$.
+\end{proposition}
+
+\begin{proof}
+For each class $\pi$ modulo $2$ that meets $A$ choose $y_\pi\in A\cap\pi$ and put $C_\pi=\{c\in\Z^2:y_\pi+2c\in A\}$. This is
+the set of lattice points of $(\conv(A)-y_\pi)/2$, so it is lattice-convex, and $A\cap\pi=y_\pi+2C_\pi$. Points of $A$ in
+different classes modulo $2$ are incongruent modulo $4$ and modulo $6$. Two points $y_\pi+2c$ and $y_\pi+2c'$ are congruent
+modulo $6$ if and only if $c\equiv c'$ modulo $3$, and congruent modulo $4$ if and only if $c\equiv c'$ modulo $2$. Hence
+\[
+  N_6(A)=\sum_\pi N_3(C_\pi),\qquad N_4(A)=\sum_\pi N_2(C_\pi),
+\]
+and Lemma~\ref{lem:twothree} gives $4N_6(A)\le9N_4(A)$.
+\end{proof}
+
+\subsection{The modulus five}
+
+The proof for the modulus $5$ follows the plan of \cite[Section~4]{Xue} for the moduli $4$ and $5$. It considers the segments
+that join two points of the set in one class modulo $4$. The argument for parallel segments in Step~2 below is that of
+\cite[Lemma~4.1]{Xue}. Step~3 contains \cite[Lemma~4.3]{Xue}, two such segments whose directions form a basis meet in a
+lattice point. Step~4 is the statement of \cite[Lemma~4.2]{Xue} for these moduli, two such segments whose directions have
+determinant $\pm2$ force all $16$ classes modulo $4$, with a different proof. Two further things are different. The
+determinant of two directions is bounded here by Pick's theorem, where \cite{Xue} uses the lattice box of
+\cite[Lemma~3.2]{Xue}, and the final step counts the lattice points on the segments, where \cite[Section~5]{Xue} completes
+their images modulo $4$ to a cover of $(\Z/4)^2$.
+
+\begin{proposition}\label{prop:enum5}
+Let $B\subset\Z^2$ be a two-dimensional lattice-convex set that is injective modulo $5$ and satisfies $N_4(B)\le15$. Then
+$2\,|B|\le3N_4(B)$ and $|B|\le22$.
+\end{proposition}
+
+\begin{proof}
+Put $n=|B|$, $k=N_4(B)$ and $\Delta=n-k$. Since $B$ is injective modulo $5$, $n\le25$. We show that $3\Delta\le n$, which is
+the inequality $2n\le3k$, and that $\Delta\le7$, which gives $n=k+\Delta\le22$.
+
+\emph{Step 1. Full lines.} The points of $B$ on a lattice line are consecutive lattice points of that line, because $B$ is
+lattice-convex. There are at most five of them, because among six consecutive lattice points $x+iv$, $0\le i\le5$, of a line
+two are congruent modulo $5$. We call a lattice line \emph{full} if it contains five points of $B$, and we call these five
+points its \emph{run}. Let $S$ be the number of full lines. If $x\ne x'$ are points of $B$ that are congruent modulo $4$,
+then $x'-x=4mv$ with $v$ primitive and $m\ge1$, and the points $x+iv$, $0\le i\le4m$, lie in $B$. So $m=1$, and the line
+through $x$ and $x'$ is full with the run $x,x+v,\dots,x+4v$. Conversely the first and the last point of a run are congruent
+modulo $4$, and no other two points of a run are, because $v$ is primitive. So the full lines correspond to the pairs of
+distinct points of $B$ that are congruent modulo $4$. A class modulo $4$ that contains $m\ge1$ points of $B$ contributes
+$m-1$ to $\Delta$ and $\binom m2$ to $S$, and $\binom m2-(m-1)=\binom{m-1}2$. Hence
+\begin{equation}\label{eq:DeltaS}
+  \Delta\le S,\qquad\text{and}\qquad\Delta\le S-1\ \text{ if some class modulo $4$ contains three points of $B$.}
+\end{equation}
+
+\emph{Step 2. Parallel full lines.} For a primitive vector $v$ let $\lambda_v$ be a primitive integral linear form with
+$\lambda_v(v)=0$. It is constant on every line with the direction $v$. Suppose that two full lines have the direction $v$
+and that the values of $\lambda_v$ on them differ by $h\ge3$. After an affine unimodular map $v=(1,0)$, $\lambda_v(X,Y)=Y$,
+and the two lines are $Y=0$ and $Y=h$. Their runs span segments of length $4$, so by convexity the section of $\conv B$ at
+every height $Y\in[0,h]$ contains a segment of length $4$. For $Y=0,1,2,3$ such a segment contains four consecutive lattice
+points, and these lie in $B$. So $B$ meets all $16$ classes modulo $4$, against $k\le15$. Hence the values of $\lambda_v$ on
+two parallel full lines differ by at most $2$. In particular there are at most three full lines in each direction, and if
+there are three, the values of $\lambda_v$ on them are consecutive integers.
+
+\emph{Step 3. Full lines in two directions meet.} Let two full lines have the linearly independent primitive directions $v$
+and $w$ and the runs $x+iv$ and $y+jw$, $0\le i,j\le4$, and put $d=|\det(v,w)|$. For $z\in\R^2$ the triangle with the
+vertices $x$, $x+4v$ and $z$ has the area $2\,|\det(v,z-x)|$. The numbers $\det(v,y-x)$ and $\det(v,y+4w-x)$ differ by
+$4\det(v,w)$. If they do not have opposite signs, one of them has absolute value at least $4d$, and the triangle with $z=y$
+or with $z=y+4w$ has area at least $8d$. If they have opposite signs, these two triangles lie on different sides of the line
+through $x$ and $x+4v$, and their areas add up to $8d$. In both cases $\conv B$ has area at least $8d$. By Pick's theorem the
+area of $\conv B$ is $n-\beta/2-1$, where $\beta\ge3$ is the number of lattice points on its boundary, so it is at most
+$n-\frac52\le\frac{45}2$. Hence $d\le2$. In particular $v$ and $w$ are linearly independent modulo $5$. The classes modulo
+$5$ of the five points of a run are the five points of an affine line of $\F_5^2$, and two affine lines of $\F_5^2$ with
+independent directions have a common point. So the two runs contain points in the same class modulo $5$, and these coincide
+because $B$ is injective modulo $5$. This shows the following.
+\begin{equation}\label{eq:meet}
+  \text{Two full lines that are not parallel meet in a point of $B$, which belongs to both runs.}
+\end{equation}
+
+\emph{Step 4. The determinant of two directions is $\pm1$.} Suppose that $d=2$ in Step~3, and translate $B$ so that the
+common point of the two runs is $0$. Replacing $v$ by $-v$ and $w$ by $-w$ if necessary, the runs are
+$\{iv:u-4\le i\le u\}$ and $\{jw:u'-4\le j\le u'\}$ with $2\le u\le4$ and $2\le u'\le4$, and after interchanging the two lines
+$u\ge u'$. The vectors $v$ and $w$ are primitive and $\det(v,w)$ is even, so $v\equiv w$ modulo $2$. Hence $e=(v+w)/2$ and
+$f=(v-w)/2$ are lattice vectors, and $\det(e,f)=-\det(v,w)/2=\pm1$, so they form a basis of $\Z^2$. In the coordinates of
+this basis $v=(1,1)$ and $w=(1,-1)$, and $B$ contains the points $(i,i)$ for $u-4\le i\le u$ and $(j,-j)$ for
+$u'-4\le j\le u'$. If $u'\ge3$, then $(3,3)$ and $(3,-3)$ lie in $B$, and so do the seven lattice points of the segment
+between them, which is impossible by Step~1. If $u'=2$ and $u=4$, then $(-2,2)$, $(4,4)$ and $(2,-2)$ lie in $B$. The point
+$(2,\frac{10}3)$ lies on the segment from $(-2,2)$ to $(4,4)$, so the six points $(2,Y)$, $-2\le Y\le3$, lie in $B$, which is
+again impossible. If $u'=2$ and $u\le3$, then $(-1,-1)$, $(2,2)$, $(-2,2)$ and $(2,-2)$ lie in $B$. Their convex hull
+contains $(-1,2)$ and $(2,-1)$, hence the square $[-1,2]^2$, whose $16$ lattice points lie in $16$ different classes modulo
+$4$, against $k\le15$. So $d=1$ for any two full lines that are not parallel.
+
+\emph{Step 5. Three directions.} By Step~4 any two directions of full lines form a basis of $\Z^2$. If there are full
+lines, we choose coordinates in which a direction with the largest number of full lines is $(1,0)$ and, if there is a second
+direction, one with the largest number among the others is $(0,1)$. A further direction $(a_1,a_2)$ has
+$|a_1|=|a_2|=1$, and the directions $(1,1)$ and $(1,-1)$ do not both occur, because their determinant is $-2$. After the
+reflection $(X,Y)\mapsto(X,-Y)$ if necessary, every full line is horizontal, vertical or \emph{diagonal}, that is, of the
+form $X-Y=c$, and we call $c$ its \emph{offset}. Let $r$, $s$ and $t$ be the numbers of horizontal, vertical and diagonal
+full lines. Then $3\ge r\ge s\ge t\ge0$ by Step~2 and by the choice of the coordinates, and $S=r+s+t$. Each run has five
+points, parallel runs are disjoint, and by \eqref{eq:meet} two runs that are not parallel have exactly one common point. The
+number of points of a union of finite sets is at least the sum of their numbers of points minus the sum of the numbers of
+points of their pairwise intersections. So the union of the runs has at least $5S-(rs+rt+st)$ points. Moreover
+$S^2-3(rs+rt+st)=\frac12\bigl((r-s)^2+(r-t)^2+(s-t)^2\bigr)\ge0$. Hence
+\[
+  n\ge5S-\tfrac13S^2 .
+\]
+If $S\le6$, the right-hand side is at least $3S$, so $3\Delta\le3S\le n$ and $\Delta\le6$ by \eqref{eq:DeltaS}. There remain
+the cases $(r,s,t)=(3,2,2)$, $(3,3,1)$, $(3,3,2)$ and $(3,3,3)$. In these cases there are three horizontal full lines. By
+Step~2 the values of $Y$ on them are consecutive integers, and we translate $B$ so that they are $Y=0,1,2$. By Step~2 with $\lambda_v=X-Y$ the
+offsets of two diagonal full lines differ by at most $2$, and the offsets of three are consecutive integers. The five points
+of a diagonal run have consecutive second coordinates. By \eqref{eq:meet} the diagonal full line with the offset $c$ meets
+a horizontal full line $Y=j$ in the point $(c+j,j)$ and a vertical full line $X=a$ in the point $(a,a-c)$, and these points
+belong to the diagonal run.
+
+\emph{Step 6. The remaining cases.} Let $(r,s,t)=(3,2,2)$. By Step~2 we can translate $B$ so that the vertical full lines are
+$X=0$ and $X=g$ with $g\in\{1,2\}$. The union $U$ of the three horizontal and the two vertical runs has $15+10-6=19$
+points. Consider a diagonal full line with the offset $c$. The points of its run that lie in $U$ are those with the second
+coordinates $0$, $1$, $2$, $-c$ and $g-c$. These five numbers lie among five consecutive integers, so $-c\ge-2$ and
+$g-c\le4$, that is, $g-4\le c\le2$. If $c=2$, the run has the second coordinates $-2,\dots,2$ and contains $(0,-2)$ and
+$(4,2)$. With the common point $(0,2)$ of the lines $X=0$ and $Y=2$ these are three points of $B$ in one class modulo $4$.
+If $c=g-4$, the run has the second coordinates $0,\dots,4$ and contains $(g-4,0)$ and $(g,4)$. With the common point $(g,0)$
+of the lines $X=g$ and $Y=0$ these are again three points of $B$ in one class modulo $4$. So if one of the two diagonal full
+lines has the offset $2$ or $g-4$, then $\Delta\le S-1=6$ by \eqref{eq:DeltaS}, and $n\ge19\ge3\Delta$. Otherwise both have
+$g-3\le c\le1$. If $c\le0$, then $-c\in\{0,1,2\}$, and if $c=1$, then $g-c\in\{0,1\}$. So at most four different second
+coordinates occur among the points of the run in $U$, and the run has a point outside $U$. The two diagonal runs are
+disjoint, so $n\ge21=3S\ge3\Delta$, and $\Delta\le S=7$.
+
+Let $r=s=3$. By Step~2 we can translate $B$ so that the vertical full lines are $X=0,1,2$. The union $U$ of the three
+horizontal and the three vertical runs has $15+15-9=21$ points. A horizontal run consists of five consecutive points, so
+$B$ meets every class modulo $4$ of points $(X,Y)$ with $Y\equiv0,1,2$, and likewise every class with $X\equiv0,1,2$. As
+$k\le15$, the set $B$ contains no point of the class of $(3,3)$ modulo $4$. Consider a diagonal full line with the offset
+$c$. The points of its run that lie in $U$ are those with the second coordinates $0,1,2$ and $-c,1-c,2-c$. These lie among
+five consecutive integers, so $|c|\le2$, and they are $3+|c|$ different numbers, so the run has $2-|c|$ points outside $U$.
+If $c=2$, the run contains $(0,-2)$ and $(4,2)$, which lie in the class of the point $(0,2)$ of $U$. If $c=-2$, the run
+contains $(-2,0)$ and $(2,4)$, which lie in the class of the point $(2,0)$ of $U$. So a diagonal full line with the offset
+$2$ or $-2$ gives three points of $B$ in one class modulo $4$, and then $\Delta\le S-1$ by \eqref{eq:DeltaS}. The offsets $1$
+and $-1$ do not both occur. Indeed, the run with the offset $1$ contains the points $(0,-1)$, $(1,0)$, $(2,1)$, $(3,2)$ and
+one of the points $(4,3)$ and $(-1,-2)$, and the run with the offset $-1$ contains $(-1,0)$ and $(2,3)$. So $B$ would contain
+$(2,3)$ and $(4,3)$, hence $(3,3)$, or $(-1,0)$ and $(-1,-2)$, hence $(-1,-1)$, and both points lie in the class of $(3,3)$
+modulo $4$.
+
+If $t=1$, then $\Delta\le S=7$ and $n\ge21=3S$. Let $t=2$, so that $S=8$. If one of the two offsets is $2$ or $-2$, then
+$\Delta\le7$ and $n\ge21\ge3\Delta$. Otherwise the offsets are $0$ and one of the numbers $1$, $-1$, the two diagonal runs
+have $2+1$ points outside $U$, and $n\ge24$. This contradicts $n=k+\Delta\le15+8$. Let $t=3$, so that $S=9$. The three
+offsets are consecutive integers of absolute value at most $2$, and they are not $-1,0,1$. So they are $0,1,2$ or
+$-2,-1,0$. Then $\Delta\le8$, and the diagonal runs have $2+1+0$ points outside $U$, so that $n\ge24$, which again
+contradicts $n=k+\Delta\le15+8$. So in all cases that occur $3\Delta\le n$ and $\Delta\le7$.
+\end{proof}
+
+\begin{remark}\label{rem:enum5}
+The sets of Proposition~\ref{prop:enum5} can be classified by computer. Up to affine unimodular maps of $\Z^2$ there are
+exactly $3161$ two-dimensional lattice-convex sets $B\subset\Z^2$ that are injective modulo $5$ and satisfy $N_4(B)\le15$.
+They have between $3$ and $22$ points, and the largest value of $|B|$ among them for each value of $N_4(B)$ is as follows.
+\[
+\begin{array}{l|ccccccccccccc}
+N_4(B) & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15\\ \hline
+\max|B| & 3 & 4 & 6 & 7 & 8 & 10 & 11 & 13 & 14 & 16 & 18 & 20 & 22
+\end{array}
+\]
+This is a finite computation with two programs, described in Appendix~\ref{app:enum5}. It confirms
+Proposition~\ref{prop:enum5}, and it shows that the bound $|B|\le22$ is attained. The proofs do not use it.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:X}]
+If $4$ divides $q$ the statement was proved at the beginning of this section, and for $q=6$ it is
+Proposition~\ref{prop:six}. For the other values of $q$ it suffices to prove \eqref{eq:Tq} for two-dimensional sets $B$ with
+$N_4(B)\le15$. For $q=7$ and for $q\ge9$ this is Proposition~\ref{prop:fibrebound}. For $q=5$,
+Proposition~\ref{prop:enum5} gives $16\,|B|\le24N_4(B)\le25N_4(B)$.
+\end{proof}
+
+\section{The inequality of Betke, Henk and Wills}\label{sec:bhw}
+
+Let $K\subset\R^4$ be a convex body, $\Lambda\subset\R^4$ a lattice of rank four, and $B=K-K$, a $0$-symmetric convex body. For
+$1\le i\le4$ let $\lambda_i(B)$ be the least $\lambda>0$ such that $\lambda B\cap\Lambda$ contains $i$ linearly independent
+vectors, and $\beta_i=1/\lambda_i(B)$. Since $\lambda_i\bigl(\tfrac12(K-K)\bigr)=2\lambda_i(B)$, we have $\beta_i=2/\lambda_i$
+and $q_i=\lfloor\beta_i\rfloor+1$, the least integer larger than $\beta_i$. For a lattice $L$, a subgroup $\Gamma\le L$ and a
+compact convex set $P$ in $L\otimes\R$ put $D(P,\Gamma)=\#\{x+\Gamma:x\in P\cap L\}$, so that $N_q(P,L)=D(P,qL)$. The argument of
+this section is Fang's \cite[Section~2]{Fang}. It rests on Malikiosis's flag \cite[Lemma~2.1]{Mal} and follows the chain in
+Malikiosis's proof of \cite[Theorem~4.2.1]{Mal}. We include it, with the precise inputs, because Theorem~\ref{thm:bhw}
+depends on it. There is one change. In the step in rank two,
+Theorem~\ref{thm:X} takes the place of Xue's theorem when the smaller modulus is $4$.
+
+\begin{lemma}[Malikiosis]\label{lem:flag}
+There are linearly independent $v_1,\dots,v_4\in\Lambda$ with $v_i\in\lambda_i(B)B$ such that, with
+$V_j=\lin(v_1,\dots,v_j)$ and $V_0=\{0\}$, every real number $a>\beta_i$ satisfies $B\cap a\Lambda\subset V_{i-1}$.
+\end{lemma}
+
+\begin{proof}
+The set $\lambda_i(B)B\cap\Lambda$ is finite and spans a space of dimension at least $i$, so we can choose $v_1,v_2,\dots$
+inductively with $v_i\in\lambda_i(B)B\cap\Lambda$ outside $V_{i-1}$. Let $a>\beta_i$, so $1/a<\lambda_i(B)$, and let $j$ be the
+number of indices $l$ with $\lambda_l(B)\le1/a$. These are the indices $1,\dots,j$, and $j\le i-1$. For $l\le j$,
+$v_l\in\lambda_l(B)B\subset\frac1aB$. If $\frac1aB\cap\Lambda$ spanned a space of dimension larger than $j$, then
+$\lambda_{j+1}(B)\le1/a$. So $\frac1aB\cap\Lambda$ spans $V_j$, and $B\cap a\Lambda=a\bigl(\tfrac1aB\cap\Lambda\bigr)\subset V_j\subset
+V_{i-1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:flagcounts}
+Let $L$ be a lattice of rank three, $U_0=\{0\}\subset U_1\subset U_2\subset U_3=L\otimes\R$ subspaces spanned by lattice vectors
+with $\dim U_j=j$, $L_j=L\cap U_j$, and $P\subset L\otimes\R$ compact and convex. Let $d$ and $d'$ denote positive integers.
+\begin{enumerate}
+\item[(a)] If $1\le j\le3$ and $(P-P)\cap dL\subset U_{j-1}$, then $D(P,dL_j)=D(P,dL_{j-1})$.
+\item[(b)] (Xue \cite[Lemmas~2.1 and~2.2]{Xue}) If $d'\le d$, then $D(P,dL_1)/d\le D(P,d'L_1)/d'$.
+\item[(c)] If $\Gamma\le L$ has rank $i$ and $d'$ divides $d$, then $D(P,d\Gamma)\le(d/d')^iD(P,d'\Gamma)$.
+\item[(d)] If $d\ge4$, then $D(P,dL_2)/d^2\le D(P,4L_2)/16$.
+\item[(e)] (Xue \cite[Theorem~1.1]{Xue}) If $\Gamma\le L$ has rank two and $d'\le d$, then $D(P,d\Gamma)/d^2\le D(P,d'\Gamma)/d'^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Congruence modulo $dL_{j-1}$ implies congruence modulo $dL_j$. Conversely, if $x,y\in P\cap L$ and $x-y\in dL_j$, then
+$x-y\in(P-P)\cap dL\subset U_{j-1}$, so $x-y\in dL_j\cap U_{j-1}=dL_{j-1}$. (b) Let $g$ generate $L_1$. Each coset $x+L_1$ meets
+$P$ in a set of consecutive points $x_0+tg$, $0\le t<n$, which represent $\min(n,d)$ classes modulo $dL_1$, and different
+cosets of $L_1$ give different cosets of $dL_1$. So $D(P,dL_1)$ is a sum of terms $\min(n,d)$, and $\min(n,d)/d$ does not
+increase with $d$. (c) Each coset of $d'\Gamma$ is the union of $(d/d')^i$ cosets of $d\Gamma$. (d) Points of $P\cap L$ in
+different cosets of $L_2$ are incongruent modulo $dL_2$. For a coset $z+L_2$ that meets $P$, the set $S_z=(P-z)\cap L_2$ is
+finite, and it consists of the points of $L_2$ in the convex set $(P-z)\cap U_2$, so it is lattice-convex in $L_2$. Choosing a
+basis we identify $L_2$ with $\Z^2$. Then $D(P,dL_2)=\sum_zN_d(S_z)$ for every $d$, where the sum is over these cosets, and
+for $d\ge4$ Theorem~\ref{thm:X} gives $N_d(S_z)/d^2\le N_4(S_z)/16$ for each of them. Statement (e) is quoted from \cite{Xue}
+without proof. It is used only in Lemma~\ref{lem:section}, when $d_3$ does not divide $d_2$ and $d_3\ne4$. The proof of
+Theorem~\ref{thm:bhw} applies that lemma only with $d_3=q_3=4$, so it does not use (e).
+\end{proof}
+
+\begin{lemma}[Fang]\label{lem:section}
+In the setting of Lemma~\ref{lem:flagcounts} let $d_1\ge d_2\ge d_3\ge1$ be integers with $(P-P)\cap d_jL\subset U_{j-1}$ for
+$j=1,2,3$. Then
+\[
+  \#(P\cap L)\le\frac{d_1d_2}{d_3^2}\,N_{d_3}(P,L).
+\]
+The proof uses Xue's theorem, in the form of Lemma~\ref{lem:flagcounts}(e), only if $d_3$ does not divide $d_2$ and
+$d_3\ne4$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:flagcounts}(a) with $j=1,2,3$ and (b), and then, for $\Gamma=L_2$, by (c) if $d_3$ divides $d_2$, by (d) if
+$d_3=4$, and by (e) otherwise,
+\[
+  \#(P\cap L)=D(P,d_1L_1)\le\tfrac{d_1}{d_2}D(P,d_2L_1)=\tfrac{d_1}{d_2}D(P,d_2L_2)\le\tfrac{d_1d_2}{d_3^2}D(P,d_3L_2)
+  =\tfrac{d_1d_2}{d_3^2}D(P,d_3L).\qedhere
+\]
+\end{proof}
+
+Now let $v_1,\dots,v_4$ and $V_j$ be as in Lemma~\ref{lem:flag}, $M=\Lambda\cap V_3$, a saturated sublattice of rank three, and
+$\ell$ a linear form with $\ker\ell=V_3$ and $\ell(\Lambda)=\Z$. Choose $e\in\Lambda$ with $\ell(e)=1$, so that $\Lambda=M\oplus\Z e$,
+and for $h\in\Z$ put $P_h=(K\cap\ell^{-1}(h))-he$, a compact convex subset of $V_3$, empty for all but finitely many $h$.
+
+\begin{lemma}[Fang]\label{lem:heights}
+\begin{enumerate}
+\item[(a)] $\#(K\cap\Lambda)=\sum_h\#(P_h\cap M)$.
+\item[(b)] For $j=1,2,3$, $(P_h-P_h)\cap q_jM\subset V_{j-1}$.
+\item[(c)] If $h\ne h'$ and $h\equiv h'$ modulo $q_4$, then $(P_h-P_{h'})\cap q_4M=\emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\Lambda\cap\ell^{-1}(h)=he+M$. (b) $P_h-P_h\subset B$, and $q_j>\beta_j$, so Lemma~\ref{lem:flag} applies. (c) If $x\in P_h$,
+$x'\in P_{h'}$ and $x-x'=q_4m$ with $m\in M$, then $(x+he)-(x'+h'e)=q_4\bigl(m+\tfrac{h-h'}{q_4}e\bigr)$ lies in $B\cap q_4\Lambda$
+but not in $V_3$, against Lemma~\ref{lem:flag} with $i=4$.
+\end{proof}
+
+\begin{theorem}[Fang]\label{thm:A}
+$\#(K\cap\Lambda)\le\dfrac{q_1q_2}{q_3^2}\displaystyle\sum_hN_{q_3}(P_h,M)$.
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:section} to each $P_h$ with $L=M$, $U_j=V_j$ and $(d_1,d_2,d_3)=(q_1,q_2,q_3)$. Its hypotheses are
+Lemma~\ref{lem:heights}(b). Sum over $h$ using Lemma~\ref{lem:heights}(a).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bhw}]
+Let $q_4=3$ and $q_3=4$. For each residue $c$ modulo $3$ the sets $P_h$ with $h\equiv c$ are pairwise $3$-separated by
+Lemma~\ref{lem:heights}(c), so Theorem~\ref{thm:main} gives $\sum_{h\equiv c}N_4(P_h,M)\le64$. Hence $\sum_hN_4(P_h,M)\le192$, and
+Theorem~\ref{thm:A} gives $\#(K\cap\Lambda)\le\frac{q_1q_2}{16}\cdot192=q_1q_2q_3q_4$. Here Lemma~\ref{lem:section} is applied
+with $d_3=q_3=4$, so the proof does not use Xue's theorem.
+\end{proof}
+
+For $0$-symmetric $K$ one has $\tfrac12(K-K)=K$, so the theorem is the original inequality of Betke, Henk and Wills in the range
+$2/3<\lambda_4(K,\Lambda)\le1$, $1/2<\lambda_3(K,\Lambda)\le2/3$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:q4le3}]
+Let $r=q_4\le3$ and $s=q_3\ge r$. If $r$ divides $s$, which covers $r=1$, the inequality is \cite[Corollary~4.1.1]{Mal}. For $r=2$
+and odd $s$, the case $s=3$ is \cite[Theorem~1]{Fang} for $(r,s)=(2,3)$, and $s\ge5>2r$ is Fang's separated range
+\cite[Theorem~1]{Fang}. For $r=3$ and $3\nmid s$, the case $s=4$ is Theorem~\ref{thm:bhw}, $s=5$ is \cite[Theorem~1]{Fang} for
+$(r,s)=(3,5)$, and $s\ge7>2r$ is again the separated range.
+\end{proof}
+
+\appendix
+
+\section{The computations}\label{app:comp}
+
+Two steps of the proofs are finite computations, the classification of planar lattice-convex sets that are injective modulo
+$4$ (Proposition~\ref{prop:enum}, Section~\ref{app:enum}) and the section check (Proposition~\ref{prop:sections},
+Section~\ref{app:sections}). Three further computations confirm statements that are proved by hand. The classification of
+planar lattice-convex sets that are injective modulo $5$ (Section~\ref{app:enum5}) confirms Proposition~\ref{prop:enum5} and
+gives the table of Remark~\ref{rem:enum5}, the enumeration of subsets of $\F_3^3$ (Section~\ref{app:census}) confirms
+Lemma~\ref{lem:census}, and the family check (Section~\ref{app:family}) confirms Proposition~\ref{prop:famcheck}. The
+programs are in the ancillary directory
+\texttt{anc/} of this paper, together with a file \texttt{README} that says how to run each of them and what it prints, and a
+script \texttt{verify.py} that runs the programs of these five computations and checks the numerical results that the paper
+takes from them. It does not run the program for Remark~\ref{rem:slack} or the variant without the condition on $N_4$ at
+the end of Section~\ref{app:enum5}. All programs use exact integer or rational arithmetic.
+
+\subsection{Planar sets injective modulo four}\label{app:enum}
+Every two-dimensional lattice-convex set $B\subset\Z^2$ contains a unimodular triangle (a lattice triangle of least positive area
+with vertices in $B$), and an affine unimodular map takes it to $T_0=\{(0,0),(1,0),(0,1)\}$. By Lemma~\ref{lem:chain2}, every
+two-dimensional lattice-convex set $B\supset T_0$ is reached from $T_0$ by adding one point at a time through lattice-convex
+subsets of $B$, which are injective modulo $4$ if $B$ is. So the classes can be generated level by level, starting from $T_0$, by
+adding to each set $S$ of the current level every point $x$ for which $S\cup\{x\}$ is lattice-convex and injective modulo $4$, and
+reducing the result to a canonical form. This finds every class. If $B'$ is a two-dimensional lattice-convex set, injective
+modulo $4$, with $|B'|=n+1\ge4$, then Lemma~\ref{lem:chain2}, applied repeatedly to a unimodular triangle of $B'$ and to $B'$,
+gives a point $y\in B'$ such that $B'\setminus\{y\}$ is lattice-convex and two-dimensional. If $g$ is the affine unimodular
+map that takes $B'\setminus\{y\}$ to its canonical form, then $g(B')$ arises from that form by adding $g(y)$, a candidate that
+passes the tests below because they are necessary conditions for $g(B')$. Since a set injective modulo $4$ has at most $16$
+points, level $17$ is empty.
+
+\begin{lemma}\label{lem:edge}
+Let $S\subset\Z^2$ be a two-dimensional lattice-convex set and $x\in\Z^2\setminus S$ a point such that $S\cup\{x\}$ is
+lattice-convex. For an edge $e$ of $\conv S$ let $\ell_e$ be the primitive integral affine function that vanishes on $e$ and
+is nonnegative on $S$. Then $\ell_e(x)\ge-1$ for every edge $e$, and $\ell_e(x)=-1$ for at least one edge.
+\end{lemma}
+
+\begin{proof}
+Suppose $\ell_e(x)=-d\le-2$ for an edge $e$ of lattice length $L$. The triangle $\conv(e\cup\{x\})$ lies in
+$\conv(S\cup\{x\})$, and it contains a lattice point with $\ell_e<0$ other than $x$. Indeed, if $L\ge2$, its section at
+$\ell_e=-1$ has lattice length $L(1-1/d)\ge1$ and so contains a lattice point. If $L=1$, the triangle has area $d/2$, and Pick's theorem gives it
+$d/2+b/2-2>0$ lattice points besides its vertices, where $b\ge3$ is the number of its boundary lattice points, and none of
+them lies on $e$. Such a point lies neither in $S$ nor in $\{x\}$, which contradicts the lattice-convexity of $S\cup\{x\}$.
+So $\ell_e(x)\ge-1$ for every edge. Since $x\notin S=\conv(S)\cap\Z^2$, at least one of the integers $\ell_e(x)$ is negative, hence equal to $-1$.
+\end{proof}
+
+The program \texttt{plan\_grow.py} restricts the candidates $x=(X,Y)$ for a set $S\supset T_0$ of size $n$ by two necessary
+conditions. First, $\max(|X|,|Y|,|X+Y-1|)\le2n-3$: by Pick's theorem the area of $\conv(S\cup\{x\})$ is at most $(n+1)-\frac32-1$,
+and this hull contains the triangles spanned by $x$ and the three edges of $T_0$, of areas $|Y|/2$, $|X|/2$ and $|X+Y-1|/2$. Second,
+$\ell_e(x)\ge-1$ for every edge $e$ of $\conv S$ (Lemma~\ref{lem:edge}).
+Lattice-convexity of $S\cup\{x\}$ is tested by Pick's formula (the number of lattice points of $\conv(S\cup\{x\})$ must be $n+1$).
+The canonical form of a set is the lexicographically least sorted list of its images under the affine unimodular maps that send an
+ordered unimodular triple of its points, whose first point is a vertex of the hull, to $(0,0),(1,0),(0,1)$.
+
+The program \texttt{grow3.py} was written independently. It decides lattice-convexity by enumerating the lattice points of the hull
+row by row. It takes as candidates all points of $[-27,27]^2$ in the canonical coordinates of $S$. This suffices because a set
+injective modulo $4$ has a hull of area at most $16-\frac32-1=13.5$ by Pick's theorem, and the canonical image of $S$ contains
+$(0,0)$, $(1,0)$ and a point $(a,b)$ with $0\le a<b$. So a candidate $(X,Y)$ satisfies $|Y|\le27$ and $|bX-aY|\le27$, hence
+$|X|\le27(1+a)/b\le27$. Its canonical form is the least image over the frames given by a vertex of the hull,
+one of its two edges sent to the positive first axis with the set above it, and a shear that puts the primitive direction of the
+other edge into the form $(a,b)$ with $0\le a<b$.
+
+Both programs find exactly the $377$ classes of Proposition~\ref{prop:enum}, with the same numbers per size and the same maxima per
+value of $N_3$. For example, sets that attain the maxima for $N_3=4$, $6$ and $8$ are
+\begin{gather*}
+\{(0,0),(0,1),(0,2),(0,3),(1,0)\},\\
+\{(0,0),(1,1),(1,2),(1,3),(1,4),(2,2),(2,3),(3,3),(4,3)\},\\
+\{(0,0),(0,1),(1,1),(1,2),(1,3),(1,4),(2,2),(2,3),(2,4),(2,5),(3,3),(3,4),(4,3)\}.
+\end{gather*}
+
+\subsection{Planar sets injective modulo five}\label{app:enum5}
+Proposition~\ref{prop:enum5} is proved by hand in Section~\ref{sec:planar4q}. The classification of
+Remark~\ref{rem:enum5} confirms it. Let $\mathcal F_5$ be the family of all two-dimensional lattice-convex sets
+$B\subset\Z^2$ that are injective modulo $5$ and satisfy $N_4(B)\le15$. The classes of $\mathcal F_5$ are generated as in
+Section~\ref{app:enum}, with the modulus $5$ in place of $4$ and with the additional condition $N_4\le15$. The generation is
+complete for the following reason. A two-dimensional lattice-convex subset of a member of $\mathcal F_5$ belongs to
+$\mathcal F_5$, because a subset of $B$ is injective modulo $5$ and meets at most $N_4(B)$ classes modulo $4$. Every
+$B\in\mathcal F_5$ contains a unimodular triangle, which an affine unimodular map takes to $T_0$, and by
+Lemma~\ref{lem:chain2} a set $B\supset T_0$ is reached from $T_0$ by adding one point at a time through lattice-convex
+subsets of $B$. These subsets contain $T_0$, so they belong to $\mathcal F_5$. Hence all classes of $\mathcal F_5$ are obtained
+level by level, starting from $T_0$, by adding to each set $S$ of the current level every point $x$ for which $S\cup\{x\}$ is
+lattice-convex, injective modulo $5$ and meets at most $15$ classes modulo $4$. Since a set that is injective modulo $5$ has
+at most $25$ points, level $26$ would be empty in any case, and the programs find that level $23$ is already empty.
+
+The program \texttt{grow\_frames.py} takes as candidates for a set $S$ the lattice points $x$ with $\ell_e(x)\ge-1$ for every edge
+$e$ of $\conv S$ and $\ell_e(x)=-1$ for at least one edge. These are the lattice points on the boundary of the polygon
+$\{\ell_e\ge-1\text{ for all }e\}$, which is bounded, and the program computes its bounding box exactly from the intersections of
+the lines $\ell_e=-1$. Lattice-convexity of $S\cup\{x\}$ is tested by Pick's formula, and the canonical form is the least image
+over the frames given by a vertex of the hull and an ordering of its two edges, as described for \texttt{grow3.py}. After the
+generation the program goes through the stored classes once more. It lists the lattice points of the hull of each set by a
+direct scan, compares them with the set, tests that the set is injective modulo $5$ with $N_4\le15$, and records the largest
+size for each value of $N_4$.
+
+The program \texttt{grow\_triples.py} is \texttt{plan\_grow.py} with the modulus as a parameter. It uses the candidates of
+\texttt{plan\_grow.py}, whose two conditions do not depend on the modulus, Pick's formula, and the canonical form by unimodular
+triples.
+
+Both programs find the same $3161$ classes. Their numbers by $|B|=3,4,\dots,22$ are
+\[
+  1,3,6,13,20,32,50,78,114,170,223,293,377,446,474,403,277,133,43,5,
+\]
+and the maxima are those stated in Remark~\ref{rem:enum5}. There are five classes with $22$ points. One of them is the
+set of lattice points of the hexagon with the vertices $(0,0)$, $(2,0)$, $(5,2)$, $(5,4)$, $(3,5)$ and $(1,4)$.
+
+The condition $N_4\le15$ shortens the computation and is not essential. Without it both programs find $4961$ classes of
+two-dimensional lattice-convex sets that are injective modulo $5$, the same lists again, with $3$ to $25$ points. The $1800$
+additional classes have $N_4=16$, and $23$ of them have $25$ points.
+
+\subsection{The section check}\label{app:sections}
+The program \texttt{sec3.py} decides admissibility in the order $|\eta|=3,6,9,\dots,30$, for both signs and both values of $\alpha$,
+over all $b$ modulo $\eta$. For $0<|j|<|\eta|$ with $j$ of the sign of $\eta$, a point $p\in\Z^2$ lies in $S_j$ if and only if
+$|\eta|p-|j|b$ lies in $(|\eta|-|j|)T_\alpha$, where $T_\alpha=\{(y_1,y_2):y_2\ge0,\ 3y_1-\alpha y_2\ge0,\ 3y_1+(3-\alpha)y_2\le9\}$.
+The condition for $3\mid j$ refers to the admissibility of $(j,p)$ with $p$ taken modulo $j$, which has already been decided. The
+program reports, for each $\alpha$, exactly one admissible residue of $b$ modulo $3$ for $\eta=3$ and for $\eta=-3$, namely $(0,1)$,
+and no admissible pair with $6\le|\eta|\le30$. The program also runs two variants that are not used in this paper. One adds the
+condition that $b$ and the points $p$ in the recursion lie in classes of lattice points of $T_\alpha$, and then no admissible pair
+remains. The other adds a cap on $|S_j|$ for $3\mid j$ that never binds.
+
+A second program, \texttt{sec\_ref.py}, was written independently. It computes the half-planes of $T_\alpha$ from the vertices,
+and it decides admissibility by a recursion on $|\eta|$ over the residues of $b$ modulo $\eta$ that stores its results. It
+finds the same admissible pairs, namely $\eta=\pm3$ with $b\equiv(0,1)$ modulo $3$ for each $\alpha$, and none with
+$6\le|\eta|\le30$. The script \texttt{verify.py} compares the outputs of the two programs.
+
+\subsection{The rich-plane lemma}\label{app:census}
+The program \texttt{profiles.c} runs through all subsets $O\subset\F_3^3$ of a given size $k$ (Gosper's enumeration of $27$-bit
+masks), determines the planes of $\F_3^3$ that contain at least eight elements of $O$ (there are $39$ planes, three in each of
+thirteen parallel classes), and for each rich plane the intersections $O_1$, $O_2$ of $O$ with the two parallel planes. For each
+$k$ it prints the set of tuples $(\rho_9,\rho_8,\nu_9,\nu_8,\chi_8)$ that occur, where $\nu_9$ and $\nu_8$ are the numbers of
+$9$-planes and $8$-planes that are NC, and $\chi_8$ is the number of $8$-planes with $|O_1|\ge4$ and $|O_2|\ge4$. For
+$k=13,\dots,16$ the profiles $(\rho_9,\rho_8)$ are exactly those of Lemma~\ref{lem:census}, NC $9$-planes occur only in the profile
+$(1,0)$ for $k=15$ and only in the profiles $(1,0)$ and $(1,1)$ for $k=16$, and $\chi_8>0$ occurs only for $k=16$. The bound
+$4\rho_9+5\nu_9+2\rho_8+2\chi_8$ for $\sum_E\sigma_E$ used in the proof of Theorem~\ref{thm:middle} has the maxima $4,6,9,13$ for
+$k=13,14,15,16$ over these tuples.
+
+\subsection{The family check}\label{app:family}
+Proposition~\ref{prop:famcheck} is proved by hand in Section~\ref{sec:proof}. Two programs confirm it. There are $14714$
+multisets of positive integers with at least two elements and sum at most $27$. The program \texttt{fam2.py}
+computes $C_T$ both from the formula of Lemma~\ref{lem:coset} and directly from the three-layer description in its proof, and
+checks that the two agree. For each multiset it maximises $\sum_in_i$ over $1\le n_i\le T(k_i)$ subject to \eqref{eq:pairrule}.
+Since $\Gamma_{ij}\le3$, a pair with $T(k_i)+T(k_j)\le61$ never violates \eqref{eq:pairrule}, so members that lie in no pair with
+$T(k_i)+T(k_j)\ge62$ are set to $n_i=T(k_i)$, and the values of the remaining members are enumerated exhaustively. The program
+\texttt{fam.c}, written independently, enumerates all assignments of all multisets without this reduction. Both find the maximum
+$64$ only for the multiset $\{18,9\}$ at $(48,16)$, and no multiset exceeds $64$.
+
+The program \texttt{slack.py}, which the proofs do not need, uses the functions of \texttt{fam2.py} to compute the statements
+of Remark~\ref{rem:slack} on the inequality.
+
+\begin{thebibliography}{99}
+\bibitem{Aqu} W.~Aquila, \emph{Discrete monotonicity of residue counts: failure from rank four, and the moduli $2$ and $3$ in rank
+three}, preprint (2026), \url{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-discrete-monotonicity}.
+\bibitem{Av} G.~Averkov, \emph{A proof of Lov\'asz's theorem on maximal lattice-free sets}, Beitr. Algebra Geom. \textbf{54}
+(2013), 105--109. arXiv:1110.1014.
+\bibitem{Bad} E.~Badalov, \emph{Discrete monotonicity in rank-three lattice slabs of width at most three}, preprint (2026),
+doi:10.6084/m9.figshare.35199991.v1.
+\bibitem{BF} I.~B\'ar\'any and Z.~F\"uredi, \emph{On the lattice diameter of a convex polygon}, Discrete Math. \textbf{241}
+(2001), 41--50.
+\bibitem{BCCZ} A.~Basu, M.~Conforti, G.~Cornu\'ejols and G.~Zambelli, \emph{Maximal lattice-free convex sets in linear subspaces},
+Math. Oper. Res. \textbf{35} (2010), 704--720.
+\bibitem{BHW} U.~Betke, M.~Henk and J.~M.~Wills, \emph{Successive-minima-type inequalities}, Discrete Comput. Geom. \textbf{9}
+(1993), 165--175.
+\bibitem{Fang} Y.~Fang, \emph{Four-dimensional lattice-point bounds for separated moduli and the pairs $(2,3)$ and $(3,5)$},
+preprint (2026), doi:10.5281/zenodo.24596241.
+\bibitem{Kn} M.~Kneser, \emph{Absch\"atzung der asymptotischen Dichte von Summenmengen}, Math. Z. \textbf{58} (1953), 459--484.
+\bibitem{Lov} L.~Lov\'asz, \emph{Geometry of numbers and integer programming}, in: Mathematical Programming (Tokyo, 1988),
+Math. Appl. (Japanese Ser.) \textbf{6}, SCIPRESS, Tokyo, 1989, 177--201.
+\bibitem{Mal} R.-D.~Malikiosis, \emph{A discrete analogue for Minkowski's second theorem on successive minima}, Adv. Geom.
+\textbf{12} (2012), 365--380. arXiv:1001.3729. Numbered citations follow arXiv:1001.3729v1.
+\bibitem{Wh} G.~K.~White, \emph{Lattice tetrahedra}, Canad. J. Math. \textbf{16} (1964), 389--396.
+\bibitem{Xue} F.~Xue, \emph{The discrete monotonicity property in rank two}, preprint (2026), arXiv:2610.39026.
+\end{thebibliography}
+
+\end{document}

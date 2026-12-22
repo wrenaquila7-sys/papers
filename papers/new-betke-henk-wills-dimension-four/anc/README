@@ -1,0 +1,101 @@
+Ancillary programs for "Residue classes of separated convex sets modulo three and four, and the Betke-Henk-Wills
+inequality for q_4 = 3" (Wren Aquila, December 2026).
+
+All programs use exact integer or rational arithmetic. They need Python 3 (standard library only) and a C compiler.
+The script verify.py runs the programs of the five computations below and checks the numerical results that the paper takes
+from them:
+
+    python3 verify.py          # the fast checks
+    python3 verify.py --all    # also the exhaustive second family checker fam.c (between one and two minutes in total
+                               # on our machine)
+
+The fast checks run both planar classifications (modulo 4 and modulo 5) with two programs each, the section check with two
+programs, the census and the family check with fam2.py. A program that ends with a nonzero exit status counts as a failed
+check. verify.py does not run family/slack.py (Remark 9.3) or the planar5 programs with the arguments 5 16 (Appendix A.2,
+last paragraph) and 4 16 (see planar5/ below), and it compares the printed summaries of the planar classifications, not the
+lists of classes.
+
+The file verify.log is the output of "python3 verify.py --all" on our machine. Each directory also holds the output of
+our run of each program (the .log files).
+
+The paper has two computer-assisted steps: the planar classification modulo 4 (planar/, Proposition 5.3) and the section
+check (sections/, Proposition 5.11). The three other directories hold computations that confirm statements which the paper
+proves by hand: planar5/ (Proposition 10.7, with the classification of Remark 10.8), census/ (Lemma 6.12) and family/
+(Proposition 9.2). All five are described in Appendix A.
+
+planar/   Proposition 5.3 (classification of the two-dimensional lattice-convex subsets of Z^2 that are injective mod 4)
+  plan_grow.py   Growth from the unimodular triangle with Pick-based tests and a canonical form by unimodular triples.
+                 Run:  python3 plan_grow.py out.json
+                 Prints the number of classes per level, then
+                   classes per size: {3: 1, 4: 3, 5: 6, 6: 12, 7: 13, 8: 25, 9: 33, 10: 47, 11: 50, 12: 62, 13: 53, 14: 43, 15: 20, 16: 9}
+                   2-dim: max N4 by N3: {3: 3, 4: 5, 5: 6, 6: 9, 7: 10, 8: 13, 9: 16}
+                   f_pl(k) = max_{j<=k} g(j): {1: 1, 2: 2, 3: 4, 4: 5, 5: 6, 6: 9, 7: 10, 8: 13, 9: 16}
+                 and lists the extremal classes. Output of our run: plan_grow.log.
+  grow3.py       An independently written classification (row-scan lattice-convexity test, box [-27,27]^2 of candidates,
+                 vertex-edge canonical frames). Run:  python3 grow3.py out.json
+                 Prints the same numbers per size (total 377) and the same maxima. Output of our run: grow3.log.
+
+planar5/  Remark 10.8 and Appendix A.2 (classification of the two-dimensional lattice-convex subsets of Z^2 that are injective
+          mod 5 and meet at most 15 classes mod 4. Proposition 10.7 is proved by hand in the paper, and the two programs
+          confirm it)
+  grow_frames.py   Growth from the unimodular triangle with candidates from the edge forms, a Pick-based test, a canonical
+                   form by vertex-edge frames, and a second pass over the stored classes with a direct scan of each hull.
+                   Run:  python3 grow_frames.py 5 15 [out.json]
+                   Prints the number of classes per level, then
+                     classes per size: {3: 1, 4: 3, 5: 6, 6: 13, 7: 20, 8: 32, 9: 50, 10: 78, 11: 114, 12: 170, 13: 223, 14: 293, 15: 377, 16: 446, 17: 474, 18: 403, 19: 277, 20: 133, 21: 43, 22: 5} total 3161
+                     max |B| by N_4: {3: 3, 4: 4, 5: 6, 6: 7, 7: 8, 8: 10, 9: 11, 10: 13, 11: 14, 12: 16, 13: 18, 14: 20, 15: 22}
+                     floor(q^2 N_4/16): {3: 4, 4: 6, 5: 7, 6: 9, 7: 10, 8: 12, 9: 14, 10: 15, 11: 17, 12: 18, 13: 20, 14: 21, 15: 23}
+                     violations of 16 |B| <= q^2 N_4(B): 0
+                   Output of our run: grow_frames.log.
+  grow_triples.py  The program planar/plan_grow.py with the modulus as a parameter (candidates from a box and the edge forms,
+                   Pick-based test, canonical form by unimodular triples). Run:  python3 grow_triples.py 5 15 [out.json]
+                   Prints the same numbers per size (total 3161), the same maxima and no violation.
+                   Output of our run: grow_triples.log.
+                   With the arguments 4 16 (modulus 4, no condition on N_4) both programs print the numbers per size of
+                   Proposition 5.3 (total 377). With the arguments 5 16 (modulus 5, no condition on N_4) both print
+                     classes per size: {3: 1, 4: 3, 5: 6, 6: 13, 7: 20, 8: 32, 9: 50, 10: 78, 11: 114, 12: 170, 13: 223, 14: 293, 15: 377, 16: 455, 17: 518, 18: 549, 19: 557, 20: 517, 21: 428, 22: 295, 23: 167, 24: 72, 25: 23} total 4961
+                   (Appendix A.2, last paragraph). Outputs of our runs: grow_frames_4_16.log, grow_triples_4_16.log,
+                   grow_frames_5_16.log, grow_triples_5_16.log.
+
+sections/ Proposition 5.11 (the section check)
+  sec3.py        Decides admissibility of (eta, b mod eta) for 0 < |eta| <= HMAX (default 30), alpha = 1, 2.
+                 Run:  python3 sec3.py 30
+                 The lines that the paper uses are those beginning with "caps (1,1)": for both alpha the variant [geo noEcap]
+                 reports exactly H=+3 and H=-3, one offset each, of class (0, 1), and the variant [OCC noEcap] reports NONE.
+                 The variant [geo Ecap3] adds a cap that never binds, and the lines for caps (2,1) and (1,2) are printed for
+                 comparison only. Output of our run: sec3.log.
+  sec_ref.py     A second program for the same check, written separately (half-planes of the triangle from its vertices,
+                 a recursion over b modulo eta that stores its results, no condition on the number of points at heights
+                 divisible by 3). Run:  python3 sec_ref.py 30
+                 Prints, for alpha = 1, 2 and each eta = +-3, +-6 and each further eta with an admissible b, the list of the
+                 admissible b modulo |eta|. The list is [(0, 1)] for eta = +-3 and empty for eta = +-6, and no further line
+                 appears up to |eta| = 30. Two controls follow (translation of b by eta w, and the numbers |S_1|, |S_2| for
+                 eta = 3). Output of our run: sec_ref.log. verify.py checks that the two programs give the same
+                 admissible pairs.
+
+census/   Lemma 6.12 (rich planes of subsets of F_3^3. The lemma is proved by hand in the paper, and the program confirms it)
+  profiles.c     Enumerates all k-subsets of F_3^3 for kmin <= k <= kmax.
+                 Compile and run:  cc -O2 -o profiles profiles.c && ./profiles 13 16
+                 For each k it prints the tuples (rho9, rho8, #NC9, #NC8, #X8) that occur (rho_9, rho_8, nu_9, nu_8, chi_8
+                 in the paper). The paper's bound 4 rho9 + 5 #NC9 + 2 rho8 + 2 #X8 for the sum of the sigma_E has maximum
+                 4, 6, 9, 13 for k = 13, 14, 15, 16 (verify.py computes it from the printed tuples). The other printed
+                 quantities (the weighted maxima W, Wt, P, X, Q, T, F, R, R2, R3, the values per tuple, the splits, the masks
+                 and the flags) are not used in the paper. Output of our run: profiles.log.
+
+family/   Proposition 9.2 (the family check. The proposition is proved by hand in the paper, and the two programs confirm it)
+  fam2.py        Run:  python3 fam2.py 1 2 4 5 6 9 10 13 20 24 26 28 30 34 39 45 49 50 51 52 53 54 55 56 58 60 64
+                 (the 27 values T(1), ..., T(27) of Table 1). Prints the coset bound C_T(k), k = 0..27, computed in two ways,
+                 and then
+                   families 14714 | CS fails 0 [] | binding 1 [(64, (18, 9), (48, 16))]
+                 i.e. no multiset exceeds 64, and 64 is reached only by {18, 9} at (48, 16). Output of our run: fam2.log.
+  fam.c          An independently written checker that enumerates every assignment of every multiset.
+                 Compile and run:  cc -O2 -o fam fam.c && ./fam 1 2 4 5 6 9 10 13 20 24 26 28 30 34 39 45 49 50 51 52 53 54 55 56 58 60 64 1 2
+                 (verbose 1, mode 2 = the rule of the paper). The last line reports CS_fail_families=0 and CS_binding_families=1.
+                 Output of our run: fam.log.
+  slack.py       Not needed for the proof. Computes the room in the family check stated in Remark 9.3 (the statements on the
+                 inequality): for each k it raises T(k), with the other entries fixed and C_T recomputed, until the check
+                 fails, and then tests a few joint variants. Run:  python3 slack.py   (less than a minute). Output of our run: slack.log.
+
+The numbers of propositions, lemmas, remarks and appendix sections above refer to the version of the paper dated December 2026
+(the one with eleven sections, in which the planar comparison of the moduli 4 and q is Section 10 and Propositions 9.2 and 10.7
+have proofs by hand).
