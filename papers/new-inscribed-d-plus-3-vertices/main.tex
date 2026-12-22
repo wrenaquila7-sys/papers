@@ -1,0 +1,1726 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.20in,textheight=9.20in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Polytopes with d+3 vertices of maximal volume in the unit ball},
+ pdfauthor={Wren Aquila},pdfsubject={Convex geometry},
+ pdfkeywords={Inscribed polytope, maximal volume, Gale diagram,
+ cyclic polytope, projection of the regular simplex}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{maincor}[mainthm]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{example}[lemma]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Polytopes with $d+3$ vertices of maximal volume]
+ {Polytopes with $d+3$ vertices of maximal volume\\ in the unit ball}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 52B60. Secondary 52A40, 52A38, 52B35}
+\keywords{Inscribed polytope, maximal volume, Gale diagram, cyclic polytope,
+projection of the regular simplex}
+\begin{document}
+\begin{abstract}
+For every $d\ge3$ we determine the largest volume of the convex hull of $d+3$
+points in the unit ball of $\R^d$. It is attained exactly by the convex hulls
+of three regular simplices of dimensions $\lfloor d/3\rfloor$ or $\lceil
+d/3\rceil$ that are inscribed in the unit sphere and lie in mutually
+orthogonal linear subspaces, and these maximisers are unique up to orthogonal
+maps. For even $d$ we show that every cyclic polytope with $d+3$ vertices in
+the unit ball has volume at most that of the trigonometric cyclic polytope
+$C_d(d+3)$, with equality only for its congruent copies. This answers two
+questions of Horv\'ath and L\'angi: the cyclic polytopes of maximal volume are
+the congruent copies of $C_d(d+3)$, and for even $d\ge4$ no polytope of
+maximal volume is cyclic. The proof starts from Filliman's link between
+inscribed polytopes, Gale diagrams and projections of the regular simplex. It
+bounds a skew-symmetric form attached to the Gale diagram, shows that merging
+clusters of the Gale diagram increases this bound, and compares Gale diagrams
+with five and with three clusters quantitatively.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+Let $\cP_d(n)$ be the family of $d$-polytopes with $n$ vertices inscribed in
+the unit sphere $S^{d-1}$ of $\R^d$, and let $v_d(n)$ be the largest volume of
+a member of $\cP_d(n)$. In three dimensions the question goes back to Fejes
+T\'oth \cite{ft}. Berman and Hanes \cite{bh} found the optimal polyhedra with
+at most eight vertices, Hoehner and Ledford \cite{hoe} recently treated
+nine, and Hoehner \cite{hoe1} ten. For $d\ge2$ and $n\ge d+1$ the convex hull
+of $n$ points of the unit ball $B^d$ has volume at most $v_d(n)$
+(Lemma~\ref{l:maxexist}), so $v_d(n)$ is also the
+largest volume spanned by $n$ points of the ball.
+
+In dimension $d$, Horv\'ath and L\'angi \cite{hl} determined $v_d(d+2)$ for
+every $d$. For $d+3$ vertices put
+\begin{equation}\label{e:Bd}
+B_d=\frac1{d!}\prod_{j=1}^3(k_j+1)^{(k_j+1)/2}k_j^{-k_j/2},\qquad
+k_1+k_2+k_3=d,\quad k_j\in\{\lfloor d/3\rfloor,\lceil d/3\rceil\}.
+\end{equation}
+This is the volume of the convex hull of three regular simplices of
+dimensions $k_1,k_2,k_3$ that are inscribed in $S^{d-1}$ and lie in mutually
+orthogonal linear subspaces (Lemma~\ref{l:freesum}). For odd $d$ the equality
+$v_d(d+3)=B_d$, with these maximisers, is stated in \cite[Theorem~3]{hl}. For
+even $d$ the same theorem identifies this configuration as the best one among
+the polytopes in $\cP_d(d+3)$ that are not cyclic and satisfy a local
+optimality condition called Property Z, and Horv\'ath and L\'angi asked the
+following \cite[Section~5]{hl}, see also \cite[Problems~2.4 and~2.5]{ho}.
+
+\begin{quote}
+\emph{Problem 1.} Prove or disprove that in $\cP_d(d+3)$, the cyclic
+polytopes with maximal volume are the congruent copies of $C_d(d+3)$. In
+particular, is it true for $C_4(7)$? Is it true that any cyclic polytope in
+$\cP_d(d+3)$ satisfying Property Z is congruent to $C_d(d+3)$?
+
+\emph{Problem 2.} Is it true that if $P\in\cP_d(d+3)$, where $d$ is even, has
+volume $v_d(d+3)$, then $P$ is not cyclic?
+\end{quote}
+
+\noindent Here a polytope is cyclic if it is combinatorially equivalent to the
+convex hull of points on the moment curve $t\mapsto(t,t^2,\dots,t^d)$. For
+even $d=2m$ and $N\ge d+1$, $C_d(N)$ is the trigonometric cyclic polytope
+considered in \cite[Remarks~5 and~7]{hl}, with the $N$ vertices
+\begin{equation}\label{e:cd}
+\sqrt{2/d}\,\big(\cos\theta_a,\sin\theta_a,\cos2\theta_a,\sin2\theta_a,\dots,
+\cos m\theta_a,\sin m\theta_a\big),
+\end{equation}
+where $\theta_a=2\pi a/N$ and $0\le a<N$. It is inscribed in $S^{d-1}$, and the maps $a\mapsto a+1$ and $a\mapsto-a$ of
+the indices are induced by orthogonal maps, so its symmetry group contains
+the dihedral group of order $2N$. Medgyes \cite{me1} answered Problem~2 for
+$d=4$ with exact sum-of-squares certificates, showing
+that every cyclic polytope in $\cP_4(7)$ has volume at most $2/5$, and the
+value $v_4(7)=\sqrt3/4$ also appears in \cite[Corollary~4.3]{me1}. Problem~2
+is noted there as open for even $d\ge6$ \cite[Remark~4.4]{me1}. The same
+author has since treated nine and ten vertices in $\R^4$ \cite{me2,me3}.
+
+Our main result settles the case of $d+3$ points in every dimension.
+
+\begin{mainthm}\label{t:A}
+Let $d\ge3$, let $n=d+3$, and let $p_1,\dots,p_n\in B^d$. Then
+\[
+\vol_d\conv\{p_1,\dots,p_n\}\le B_d .
+\]
+Equality holds if and only if $p_1,\dots,p_n$ are the vertices of
+$\conv(\Delta_1\cup\Delta_2\cup\Delta_3)$, where $\Delta_j$ is a regular
+$k_j$-simplex inscribed in $S^{d-1}$ and centred at the origin, the three
+simplices lie in mutually orthogonal linear subspaces, and $k_1,k_2,k_3$ are
+as in \eqref{e:Bd}. In particular $v_d(d+3)=B_d$, and the polytopes in
+$\cP_d(d+3)$ of volume $v_d(d+3)$ are unique up to orthogonal maps.
+\end{mainthm}
+
+For example
+\[
+v_3(6)=\frac43,\quad v_4(7)=\frac{\sqrt3}4,\quad v_5(8)=\frac9{80},\quad
+v_6(9)=\frac{9\sqrt3}{640},\quad v_7(10)=\frac{\sqrt3}{420},\quad
+v_8(11)=\frac{\sqrt3}{2835},
+\]
+and for $d=3$ the maximiser is the regular octahedron \cite{bh}. For even
+dimensions we also determine the cyclic polytopes of maximal volume.
+
+\begin{mainthm}\label{t:B}
+Let $d=2m\ge2$ be even, let $N=d+3$, and let $P$ be a cyclic $d$-polytope with
+$N$ vertices, all in $B^d$. Then
+\[
+\vol_dP\le\vol_dC_d(N)=\frac{\sqrt{N(N/d)^d}}{2\,d!\,\sin(\pi/N)},
+\]
+with equality if and only if $P$ is congruent to $C_d(N)$.
+\end{mainthm}
+
+For $d=4$ the value is $\frac{49\sqrt7}{768\sin(\pi/7)}=\frac{49}{192}(\cos
+\frac\pi7+\cos\frac{2\pi}7)\approx0.389055$, as computed in
+\cite[Remark~7]{hl}.
+
+\begin{maincor}\label{c:C}
+\textup{(a)} For every even $d\ge2$, the cyclic polytopes of maximal volume in
+$\cP_d(d+3)$ are exactly the congruent copies of $C_d(d+3)$.
+
+\textup{(b)} For every even $d\ge4$ we have $\vol_dC_d(d+3)<B_d$. Hence no
+cyclic $d$-polytope with $d+3$ vertices in $B^d$ has volume $v_d(d+3)$.
+\end{maincor}
+
+So the first two questions of Problem~1 and Problem~2 have affirmative answers
+in every even dimension. In dimension two every pentagon is cyclic and the
+regular pentagon is optimal, so $d\ge4$ is needed in Problem~2. Part (b)
+rests on Theorem~\ref{t:B} and an estimate of $B_d$, and does not use
+Theorem~\ref{t:A}. The third question of Problem~1, on cyclic polytopes
+satisfying Property Z, is not addressed here. The following values are
+computed from Theorem~\ref{t:B} and \eqref{e:Bd}.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$d$ & 4 & 6 & 8 & 10\\
+\midrule
+$\vol_dC_d(d+3)$ & 0.389055 & 0.020558 & 0.000522 & 0.000007708\\
+$B_d$ & 0.433013 & 0.024357 & 0.000611 & 0.000009129\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Relation to earlier work}
+The link between inscribed polytopes and projections of the regular simplex
+is due to Filliman. In \cite[Section~3]{fil1} the volume of a polytope is
+obtained from its Gale transform, and \cite[Theorem~6]{fil1} states that among
+the stars that are linearly equivalent to a given one and whose vectors have
+squared lengths summing to the dimension of the space they span, the volume
+of the convex hull is largest exactly
+for the eutactic star, that is, for an orthogonal projection of an
+orthonormal frame. Our Lemma~\ref{l:det} is the form
+of this step that we use. Filliman concluded that a maximal projection of the
+regular $(n-1)$-simplex whose vertices lie on a sphere also solves the
+inscribed problem with $n$ points \cite[Corollary~7]{fil1}. For $n=d+3$ the
+relevant projections have codimension two. Filliman conjectured that the
+maximal projections of the regular $(n-1)$-simplex onto subspaces of
+codimension two come from partitions of its vertices into three blocks of
+sizes as equal as possible, and proved this for $n\le9$ \cite{fil2}. We take
+this range from \cite[Section~3.2]{nt} and \cite{er}, since we have not been
+able to consult \cite{fil2} itself.
+
+Eriksson \cite{er} has announced a proof of Filliman's conjecture for every
+$n$, with a characterisation of the equality cases \cite[Theorem~1.5]{er}.
+The approach of \cite{er} writes the projection volume through a skew-symmetric matrix
+attached to the Gale diagram and bounds it by the operator norm of that
+matrix \cite[Theorem~1.1(a)]{er}. It reduces the matrix to an odd star by
+merging adjacent rays \cite[Theorem~1.3(a)]{er}, computes its norm for three
+clusters \cite[Theorem~1.3(d)]{er} and the spectrum for a uniform odd star
+\cite[Theorem~1.6(b)]{er}, and proves that contracting an odd star strictly
+increases the norm \cite[Theorem~1.4(d)]{er}. Our Propositions~\ref{p:type}
+and~\ref{p:sigmabound}, Example~\ref{ex:three}, Lemma~\ref{l:circ} and
+Proposition~\ref{p:merge} are versions of these statements in the
+normalisation of inscribed polytopes, and we give self-contained proofs. Our
+proof of Proposition~\ref{p:merge} is different from that of
+\cite[Theorem~1.4(d)]{er}. With Filliman's link, Eriksson's results give
+Theorem~\ref{t:A} for $3\mid d$, since then the balanced projection is
+inscribed in a sphere, and together with the elementary steps of
+Section~\ref{s:cyclic} they give Theorem~\ref{t:B} and Corollary~\ref{c:C},
+since the Gale diagram of a cyclic polytope with $d+3$ vertices is a uniform
+odd star (Lemma~\ref{l:halving}). They do not give
+Theorem~\ref{t:A} when $3\nmid d$. Then the two factors of the volume formula
+in Lemma~\ref{l:average} are not maximised by the same configuration, and
+the codimension-two bound alone exceeds $B_d$ (Remark~\ref{r:other}).
+
+The planar inequality behind the case $3\mid d$ (Proposition~\ref{p:planar})
+is the inequality of Betke and Weil \cite{bw} for the mixed area of a polygon
+and its reflection, combined with the Cauchy--Schwarz inequality. By Betke's
+formula for mixed areas \cite{be}, the quantity $A(G)$ of
+Section~\ref{s:gale} is the mixed area $V(\Pi,-\Pi)$ of the polygon $\Pi$
+whose edge vectors are the Gale vectors (Remark~\ref{r:bw}). For Gale vectors
+it is also the case of the uniform distribution of
+\cite[Theorem~1.6(c)]{er}. Ivanov \cite[Theorem~1.2]{iv} uses a
+reformulation of the same kind as Lemma~\ref{l:det}, through the determinant
+of the frame operator, for absolute convex hulls of spanning families. Our
+Lemmas~\ref{l:simplicial} and~\ref{l:orth} are versions of
+\cite[Lemma~1]{hl} and \cite[Lemma~2]{hl}, and we include proofs. The
+conclusion of Lemma~\ref{l:simplicial} was stated earlier in
+\cite[Theorem~8]{fil1} for relative maxima of the volume of points on a
+sphere. The proof of Theorem~\ref{t:A} does not use \cite[Theorem~3]{hl}.
+
+As far as we know, the following is new. For even $d\ge8$ not divisible by
+$3$, Theorem~\ref{t:A} is new. In the other dimensions it gives a
+self-contained proof, which in the dimensions not divisible by $3$ is not
+covered by the codimension-two theorem of \cite{er}. The explicit answers to
+Problems~1 and~2 in every even dimension (Theorem~\ref{t:B} and
+Corollary~\ref{c:C}) have not been recorded before, as far as we know,
+although they follow from \cite{er} with Filliman's link as explained above.
+The quantitative comparison of five and three clusters, with margin $n/20$
+(Proposition~\ref{p:five}), and the treatment of Gale diagrams with three
+clusters (Section~\ref{s:max}) are the steps that go beyond the
+codimension-two problem.
+
+\subsection*{Outline}
+Section~\ref{s:gale} expresses the volume of $d+3$ points through their Gale
+vectors. Section~\ref{s:three} gives a short proof of Theorem~\ref{t:A} when
+$3\mid d$. Section~\ref{s:type} attaches to a Gale diagram its cluster type
+and bounds the volume by the norm $\sigma$ of a weighted skew-symmetric
+circulant, computed through a twisted transfer matrix.
+Section~\ref{s:cyclic} proves Theorem~\ref{t:B} and Corollary~\ref{c:C}.
+Section~\ref{s:merge} shows that merging clusters increases $\sigma$, and
+Section~\ref{s:five} compares five clusters with three. Section~\ref{s:max}
+studies maximisers and completes the proof of Theorem~\ref{t:A}.
+The companion files verify the identities and the finite computations used
+in the proofs (Appendix~\ref{s:anc}).
+
+\section{Gale vectors and volume}\label{s:gale}
+
+Fix $d\ge0$ and $n=d+3$, and let $p_1,\dots,p_n\in\R^d$ affinely span $\R^d$.
+Let $M$ be the $(d+1)\times n$ matrix whose $a$-th column is $(p_a,1)$. It has
+rank $d+1$, so $\ker M\subset\R^n$ is two-dimensional. Let $G$ be an $n\times2$
+matrix whose columns form an orthonormal basis of $\ker M$, and let
+$g_1,\dots,g_n\in\R^2$ be its rows, the Gale vectors of the configuration.
+They are determined up to a common orthogonal map of $\R^2$. We identify
+$\R^2$ with $\C$ when convenient, and write $\det(u,v)=\operatorname{Im}(\bar
+uv)$ and $u\cdot v=\operatorname{Re}(\bar uv)$ for $u,v\in\C$. Since $\one\tr$
+is a row of $M$ and the columns of $G$ are orthonormal,
+\begin{equation}\label{e:gnorm}
+\sum_{a=1}^n g_a=0,\qquad \sum_{a=1}^ng_ag_a\tr=G\tr G=I_2,\qquad
+\sum_{a=1}^n\lvert g_a\rvert^2=2 .
+\end{equation}
+The image of $M\tr$ is $(\ker M)^\perp=\ker G\tr$, so
+\begin{equation}\label{e:image}
+\{M\tr y:y\in\R^{d+1}\}=\Big\{\lambda\in\R^n:\sum_a\lambda_ag_a=0\Big\},
+\qquad \ker M=\{(\ip\xi{g_a})_{a}:\xi\in\R^2\}.
+\end{equation}
+For a set $S$ of $d+1$ indices, $M_S$ denotes the square submatrix of $M$ with
+columns in $S$. We write $\vol_0$ of a point as $1$, so that the statements
+below also hold for $d=0$.
+
+\begin{lemma}\label{l:plucker}
+For every $S\subset\{1,\dots,n\}$ with $\lvert S\rvert=d+1$ and complement
+$\{a,b\}$,
+\[
+\lvert\det M_S\rvert=\sqrt{\det MM\tr}\,\lvert\det(g_a,g_b)\rvert .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $U$ be an $n\times(d+1)$ matrix whose columns form an orthonormal basis of
+$(\ker M)^\perp$, the row space of $M$. Then $Q=[U\ G]$ is orthogonal and
+$M=RU\tr$ with $R=MU$ invertible, so $\det MM\tr=(\det R)^2$ and $\det
+M_S=\det R\cdot\det U_S$, where $U_S$ consists of the rows of $U$ with index
+in $S$. Let $E$ be the permutation matrix whose first $d+1$ columns are the
+coordinate vectors $e_s$, $s\in S$. The matrix
+\[
+Q\tr E=\begin{pmatrix}X&Y\\ Z&W\end{pmatrix},\qquad X=U_S\tr,\quad
+W=(G_{\{a,b\}})\tr,
+\]
+is orthogonal, so its inverse is its transpose. If $W$ is invertible, the
+Schur complement formula gives $\det(Q\tr E)=\det W\cdot\det(X-YW^{-1}Z)$, and
+$(X-YW^{-1}Z)^{-1}$ is the upper left block of the inverse, which is $X\tr$.
+Hence $\lvert\det X\rvert=\lvert\det W\rvert$. Exchanging the roles of the two
+diagonal blocks shows that $X$ and $W$ are singular together. Thus $\lvert\det
+U_S\rvert=\lvert\det(g_a,g_b)\rvert$.
+\end{proof}
+
+If the columns of $G'=GT$, with $T$ an invertible $2\times2$ matrix, are any
+basis of $\ker M$, and $g'_a$ are the rows of $G'$, then
+$\det(g'_a,g'_b)=\det T\cdot\det(g_a,g_b)$. For vectors $h_1,\dots,h_N\in\R^2$
+we call $w\in\R^2$ admissible if $w\ne0$ and $w$ is not a nonnegative multiple
+of any $h_l$, and for admissible $w$ we put
+\[
+A_w(h)=\sum\big\{\lvert\det(h_l,h_{l'})\rvert : l<l',\ w=\lambda h_l+\mu
+h_{l'}\text{ for some }\lambda,\mu>0\big\}.
+\]
+We write $A_w(G)$ for $A_w(g_1,\dots,g_n)$.
+
+\begin{lemma}\label{l:cells}
+Let the columns of $G'$ be a basis of $\ker M$ with rows $g'_a$, and let $w$
+be admissible for $g'_1,\dots,g'_n$. The simplices $\conv\{p_s:s\in S\}$,
+where $S$ runs over the complements of the pairs $\{a,b\}$ counted in
+$A_w(G')$, are $d$-dimensional and form a triangulation of
+$\conv\{p_1,\dots,p_n\}$. If $G'=GT$ as above, then
+\[
+d!\,\vol_d\conv\{p_1,\dots,p_n\}=\frac{\sqrt{\det MM\tr}}{\lvert\det
+T\rvert}\,A_w(G').
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $\omega\in\R^n$ with ${G'}\tr\omega=w$ and consider the regular
+subdivision of the configuration with heights $\omega$ \cite[Chapter~2]{drs}.
+An affine function $x\mapsto\ip{y'}{x}+y_0$ lies weakly below all lifted
+points $(p_a,\omega_a)$ exactly when $\lambda=\omega-M\tr y\ge0$, where
+$y=(y',y_0)$, and it touches the lifted points with $\lambda_a=0$. By
+\eqref{e:image}, the vectors $\omega-M\tr y$ are exactly the $\lambda\in\R^n$
+with ${G'}\tr\lambda=w$. So the cells of the subdivision correspond to
+the vectors $\lambda\ge0$ with $\sum_a\lambda_ag'_a=w$, the cell being
+spanned by the points with $\lambda_a=0$, and the maximal cells correspond to
+the minimal supports of such $\lambda$. Because $w$ lies in the cone spanned
+by the $g'_a$ with $\lambda_a>0$, it lies in the cone spanned by at most two
+of them. Admissibility excludes supports of size one, and a support
+$\{a,b\}$ with $g'_a$ and $g'_b$ parallel would put $w$ on a ray spanned by
+$g'_a$ or by $g'_b$. So the minimal supports are the pairs counted in
+$A_w(G')$, and for such a pair $\det(g'_a,g'_b)\neq0$. By
+Lemma~\ref{l:plucker} the $d+1$ points $p_s$, $s\in S$, are then affinely
+independent, so each maximal cell is the $d$-simplex they span, of volume
+$\lvert\det M_S\rvert/d!$. Summing over the cells and using
+Lemma~\ref{l:plucker} again gives the formula.
+\end{proof}
+
+For $g_a,g_b\neq0$ let $\alpha_{ab}\in[0,\pi]$ be the angle between them. Put
+\[
+A(G)=\frac1{2\pi}\sum_{a<b}\lvert g_a\rvert\lvert g_b\rvert\,
+\alpha_{ab}\sin\alpha_{ab},
+\]
+where pairs with $g_a=0$ or $g_b=0$ contribute zero.
+
+\begin{lemma}\label{l:average}
+$A_w(G)=A(G)$ for every admissible $w$. Hence
+\[
+d!\,\vol_d\conv\{p_1,\dots,p_n\}=\sqrt{\det MM\tr}\,A(G).
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l:cells} with $T=I_2$, $A_w(G)$ does not depend on the
+admissible vector $w$. Average it over $w=(\cos\varphi,\sin\varphi)$ with
+$\varphi$ uniform in $[0,2\pi)$, which is admissible for all but finitely
+many $\varphi$. A pair with $\alpha_{ab}\in(0,\pi)$ contributes $\lvert
+\det(g_a,g_b)\rvert=\lvert g_a\rvert\lvert g_b\rvert\sin\alpha_{ab}$ for a
+fraction $\alpha_{ab}/(2\pi)$ of the directions, and the other pairs never
+contribute.
+\end{proof}
+
+Filliman \cite[Section~3]{fil1} obtains the volume of a polytope from its Gale
+transform with the Hodge star operator, and Lemmas~\ref{l:plucker}
+and~\ref{l:cells} express the same idea in coordinates for codimension two.
+
+\begin{corollary}\label{c:indep}
+Let $h_1,\dots,h_N\in\R^2$ with $N\ge3$ and $\sum_lh_l=0$. Then $A_w(h)$ is
+the same for every $w$ that is admissible for $h$.
+\end{corollary}
+
+\begin{proof}
+If the $h_l$ lie on a line, every $\det(h_l,h_{l'})$ vanishes. Otherwise the
+$N\times2$ matrix $H$ with rows $h_l$ has linearly independent columns, both
+orthogonal to $\one$. Choose a matrix $M'$ whose $N-2$ rows form a basis of
+the orthogonal complement of the column space of $H$, with last row
+$\one\tr$. Its columns have the form $(q_l,1)$ with $q_l\in\R^{N-3}$, these
+points affinely span $\R^{N-3}$, and $\ker M'$ is the column space of $H$. By
+Lemma~\ref{l:cells}, $A_w(h)$ is a fixed multiple of
+$\vol_{N-3}\conv\{q_1,\dots,q_N\}$ for every admissible $w$.
+\end{proof}
+
+\begin{lemma}\label{l:det}
+Let $n\ge d+1$ and let $p_1,\dots,p_n\in B^d$ affinely span $\R^d$. Then
+$\det MM\tr\le n(n/d)^d$. Equality holds if and only if $\sum_ap_a=0$,
+$\lvert p_a\rvert=1$ for every $a$, and $\sum_ap_ap_a\tr=(n/d)I_d$.
+\end{lemma}
+
+\begin{proof}
+Let $\bar p$ be the centroid and $C=\sum_a(p_a-\bar p)(p_a-\bar p)\tr$. Taking
+the Schur complement of the entry $n$ of
+$MM\tr=\begin{pmatrix}\sum_ap_ap_a\tr&\sum_ap_a\\ \sum_ap_a\tr&n\end{pmatrix}$
+gives $\det MM\tr=n\det C$. Moreover $\operatorname{tr}C=\sum_a\lvert
+p_a\rvert^2-n\lvert\bar p\rvert^2\le n$, and the inequality between the
+arithmetic and geometric means of the eigenvalues of $C$ gives $\det
+C\le(\operatorname{tr}C/d)^d\le(n/d)^d$. Equality forces $C=(n/d)I_d$,
+$\bar p=0$ and $\lvert p_a\rvert=1$ for all $a$, and these conditions give
+equality.
+\end{proof}
+
+Lemma~\ref{l:det} is the counterpart, for affine configurations in the ball,
+of \cite[Theorem~6]{fil1}. For $n=d+1$ it gives the classical bound for
+simplices.
+
+\begin{corollary}\label{c:simplex}
+A $k$-simplex contained in $B^k$ has volume at most
+$(k+1)^{(k+1)/2}k^{-k/2}/k!$, with equality exactly for the regular simplices
+inscribed in $S^{k-1}$.
+\end{corollary}
+
+\begin{proof}
+For $n=k+1$ points the matrix $M$ is square and $k!\vol_k$ of the simplex is
+$\lvert\det M\rvert$, so Lemma~\ref{l:det} gives the bound. At equality the
+vertices form a centred configuration of unit vectors with
+$\sum_ap_ap_a\tr=\lambda I_k$, $\lambda=(k+1)/k$. Their Gram matrix $\Gamma$
+satisfies $\Gamma^2=\lambda\Gamma$, $\Gamma\one=0$ and
+$\operatorname{rank}\Gamma=k$, hence $\Gamma=\lambda(I-\frac1{k+1}\one\one\tr)$
+and $\ip{p_a}{p_b}=-1/k$ for $a\ne b$. Conversely the regular inscribed
+simplex satisfies the equality conditions.
+\end{proof}
+
+We also need two standard facts about Gale vectors and one about congruence.
+
+\begin{lemma}\label{l:face}
+Suppose that $p_1,\dots,p_n$ are the vertices of a $d$-polytope $P$. For
+$S\subsetneq\{1,\dots,n\}$, the set $\{p_s:s\in S\}$ is the vertex set of a
+face of $P$ if and only if there is $\lambda\in\R^n$ with $\lambda_a=0$ for
+$a\in S$, $\lambda_a>0$ for $a\notin S$, and $\sum_a\lambda_ag_a=0$.
+\end{lemma}
+
+\begin{proof}
+A face of $P$ is the set where an affine function $h(x)=\ip{y'}{x}+y_0$,
+nonnegative on $P$, vanishes, and its vertex set is $\{p_a:h(p_a)=0\}$. With
+$y=(y',y_0)$ we have $h(p_a)=(M\tr y)_a$, and by \eqref{e:image} the vectors
+$M\tr y$ are exactly the $\lambda$ with $\sum_a\lambda_ag_a=0$.
+\end{proof}
+
+We call vectors $g_1,\dots,g_n\in\R^2$ non-antipodal if all of them are
+nonzero and no two of them point in opposite directions. Parallel vectors
+pointing in the same direction are allowed.
+
+\begin{lemma}\label{l:simpl}
+Let $p_1,\dots,p_n$ be the vertices of a $d$-polytope $P$, with $n=d+3$. Then
+$P$ is simplicial if and only if its Gale vectors are non-antipodal.
+\end{lemma}
+
+\begin{proof}
+A proper face with at least $d+1$ vertices lies in a facet with at least $d+1$
+vertices, so $P$ fails to be simplicial exactly when it has a proper face
+whose complement $T$ has one or two elements. By Lemma~\ref{l:face} this
+happens exactly when some $g_a$ vanishes or some $g_a,g_b$ satisfy
+$\lambda_ag_a+\lambda_bg_b=0$ with $\lambda_a,\lambda_b>0$.
+\end{proof}
+
+\begin{lemma}\label{l:affine}
+Let $q_1,\dots,q_n\in\R^d$ be a second configuration that affinely spans
+$\R^d$, with matrix $M'$, and suppose $\ker M'=\ker M$. If both
+configurations are centred at the origin and satisfy
+$\sum_ap_ap_a\tr=\sum_aq_aq_a\tr=(n/d)I_d$, then $q_a=Tp_a$ for all $a$ with an
+orthogonal map $T$.
+\end{lemma}
+
+\begin{proof}
+The matrices $M$ and $M'$ have the same row space, so $M'=RM$ for an
+invertible $R$. Both have the last row $\one\tr$, and $M$ has full row rank,
+so the last row of $R$ is $(0,\dots,0,1)$ and $q_a=Tp_a+t$ for a linear map
+$T$ and a vector $t$. Centring gives $t=0$, and $\sum_aq_aq_a\tr=T(\sum_a
+p_ap_a\tr)T\tr$ gives $TT\tr=I_d$.
+\end{proof}
+
+\section{The case \texorpdfstring{$3\mid d$}{3 | d}}\label{s:three}
+
+This section gives a short proof of Theorem~\ref{t:A} when $3$ divides $d$.
+It rests on a planar inequality for the Gale vectors.
+
+\begin{lemma}\label{l:majorant}
+Let $c=2\pi\sqrt3/9\approx1.2092$ and
+\[
+p(t)=c-\frac{c+1}{3}\cos t-\frac{2c-1}{3}\cos2t .
+\]
+Then $p(t)\ge t\sin t$ for $0\le t\le\pi$, with equality only at $t=0$ and
+$t=2\pi/3$.
+\end{lemma}
+
+\begin{proof}
+Put $\kappa=(4c-2)/3$ and $\kappa\rho=(5c-1)/3$. Expanding $\cos2t=2\cos^2t-1$
+gives the identity
+\[
+p(t)=\kappa(1-\cos t)(\cos t+\rho).
+\]
+With $s=t/2$ we have $1-\cos t=2\sin^2s$ and $\sin t=2\sin s\cos s$, hence
+\[
+p(t)-t\sin t=\sin t\cdot f(s),\qquad f(s)=\kappa\tan s\,(\cos2s+\rho)-2s,
+\qquad 0\le s<\pi/2 .
+\]
+For $0<t<\pi$ the sign of $p(t)-t\sin t$ is therefore the sign of $f(t/2)$.
+Write $v=\tan^2s$, so that $\cos2s=(1-v)/(1+v)$. Since
+$\frac{d}{d\tau}\frac{\tau(1-\tau^2)}{1+\tau^2}=\frac{1-4\tau^2-\tau^4}{(1+\tau^2)^2}$
+and $\frac{d\tau}{ds}=1+\tau^2$ for $\tau=\tan s$, a short computation gives
+\[
+(1+v)f'(s)=\kappa(1-4v-v^2)+\kappa\rho(1+v)^2-2(1+v)
+=\frac{c+1}{3}v^2-2cv+3(c-1)=\frac{c+1}{3}(v-v_1)(v-3),
+\]
+with $v_1=3(c-1)/(c+1)\approx0.2841$. As $c>1$, we have $0<v_1<3$, so $f$
+increases on $[0,s_1]$, decreases on $[s_1,\pi/3]$ and increases on
+$[\pi/3,\pi/2)$, where $\tan^2s_1=v_1$. Now $f(0)=0$, and
+$f(\pi/3)=\kappa\sqrt3(\rho-\tfrac12)-2\pi/3=\sqrt3\,c-2\pi/3=0$ because
+$\kappa(\rho-\frac12)=c$. Hence $f>0$ on $(0,\pi/3)$ and on $(\pi/3,\pi/2)$.
+This proves $p(t)>t\sin t$ for $t\in(0,\pi)\setminus\{2\pi/3\}$. Finally
+$p(0)=0$, $p(2\pi/3)=3c/2=(2\pi/3)\sin(2\pi/3)$ and $p(\pi)=2(c+1)/3>0$.
+\end{proof}
+
+\begin{proposition}\label{p:planar}
+Let $g_1,\dots,g_n\in\R^2$ satisfy $\sum_a\lvert g_a\rvert^2=2$. Then
+\[
+A(G)=\frac1{2\pi}\sum_{a<b}\lvert g_a\rvert\lvert g_b\rvert\,
+\alpha_{ab}\sin\alpha_{ab}\ \le\ \frac{\sqrt3}{9}\,n .
+\]
+Equality holds if and only if $3$ divides $n$, $\lvert g_a\rvert=\sqrt{2/n}$
+for every $a$, and the vectors $g_a$ point in three directions at mutual
+angles $2\pi/3$, each direction taken by $n/3$ of them.
+\end{proposition}
+
+\begin{proof}
+Write $g_a=w_ae^{i\theta_a}$ with $w_a=\lvert g_a\rvert$, where $\theta_a$ is
+arbitrary if $g_a=0$, and put $K(t)=t\sin t$ and $W=\sum_aw_a$. The function
+$p$ of Lemma~\ref{l:majorant} is even and $2\pi$-periodic, so
+$p(\theta_a-\theta_b)=p(\alpha_{ab})$. Using $K(0)=p(0)=0$ for the diagonal
+terms and Lemma~\ref{l:majorant} for the others,
+\begin{align*}
+4\pi A(G)=\sum_{a,b}w_aw_bK(\alpha_{ab})
+&\le\sum_{a,b}w_aw_b\,p(\theta_a-\theta_b)\\
+&=cW^2-\frac{c+1}{3}\Big\lvert\sum_ag_a\Big\rvert^2
+-\frac{2c-1}{3}\Big\lvert\sum_aw_ae^{2i\theta_a}\Big\rvert^2\ \le\ cW^2,
+\end{align*}
+since $\sum_{a,b}w_aw_b\cos(j(\theta_a-\theta_b))=\lvert\sum_aw_ae^{ij\theta_a}
+\rvert^2$ for $j=1,2$. By the Cauchy--Schwarz inequality $W^2\le
+n\sum_aw_a^2=2n$, so $A(G)\le cn/(2\pi)=\sqrt3\,n/9$.
+
+If equality holds, then all $w_a$ are equal to $\sqrt{2/n}$, $\sum_ag_a=0$, and
+$\alpha_{ab}\in\{0,2\pi/3\}$ for all $a\ne b$ by the equality case of
+Lemma~\ref{l:majorant}. So the $g_a$ take at most three directions, at mutual
+angles $2\pi/3$, and since three unit vectors at mutual angles $2\pi/3$
+satisfy only the linear relation $u_1+u_2+u_3=0$ up to scaling, $\sum_ag_a=0$
+forces all three directions to be taken equally often. Conversely, for such
+vectors every term above is an equality.
+\end{proof}
+
+\begin{remark}\label{r:bw}
+Let $g_1,\dots,g_n$ satisfy $\sum_ag_a=0$, and let $\Pi$ be the convex polygon
+whose edge vectors, in counterclockwise order of their directions, are the
+nonzero $g_a$. For a direction $w$ that is not normal to an edge, Betke's
+formula \cite{be}, see \cite[(2.4)]{bbbh}, expresses the mixed area
+$V(\Pi,-\Pi)$ as the sum of $\lvert\det(u,v)\rvert S(u)S(v)$ over the pairs of
+edge normals $u,v$ with $w$ in the cone spanned by $u$ and $v$, where $S(u)$
+is the length of the edge with outer normal $u$. Rotating by a right angle
+turns this sum into $A_{w'}(G)$ for the rotated direction $w'$. By
+Corollary~\ref{c:indep} and the averaging in the proof of Lemma~\ref{l:average},
+$A_{w'}(G)=A(G)$, so $A(G)=V(\Pi,-\Pi)$. The perimeter of $\Pi$ is $W=\sum_a\lvert g_a\rvert$, so
+Proposition~\ref{p:planar} is the inequality $V(\Pi,-\Pi)\le W^2/(6\sqrt3)$ of
+Betke and Weil \cite{bw}, whose equality case among polygons is the regular
+triangle, combined with $W^2\le2n$. See \cite{bbbh} for the equality case
+among all convex domains. Taking $w=-g_c$ in Lemma~\ref{l:cells} and summing
+over $c$ shows that $A(G)$ is $2/n$ times the total area of the triangles
+$g_ag_bg_c$ that contain the origin in their interior, when the $g_a$ are
+non-antipodal. In this form Proposition~\ref{p:planar} is the case of the
+uniform distribution on $\{g_1,\dots,g_n\}$ of \cite[Theorem~1.6(c)]{er}.
+\end{remark}
+
+\begin{proposition}\label{p:three}
+Let $d\ge1$, let $n=d+3$, and let $p_1,\dots,p_n\in B^d$. Then
+\begin{equation}\label{e:main}
+\vol_d\conv\{p_1,\dots,p_n\}\ \le\ U_d:=\frac{n^{3/2}}{3\sqrt3\,d!}
+\Big(\frac nd\Big)^{d/2}.
+\end{equation}
+Equality holds if and only if $3$ divides $d$ and $p_1,\dots,p_n$ are the
+vertices of $\conv(\Delta_1\cup\Delta_2\cup\Delta_3)$, where
+$\Delta_1,\Delta_2,\Delta_3$ are regular $(d/3)$-simplices inscribed in
+$S^{d-1}$, each centred at the origin, lying in three mutually orthogonal
+linear subspaces.
+\end{proposition}
+
+For $d=3k$ we have $U_d=B_d=(k+1)^{3(k+1)/2}k^{-3k/2}/(3k)!$, so
+Proposition~\ref{p:three} is Theorem~\ref{t:A} for $3\mid d$.
+
+\begin{proof}
+If the points do not affinely span $\R^d$, their convex hull has volume zero.
+Otherwise Lemma~\ref{l:average}, Lemma~\ref{l:det}, \eqref{e:gnorm} and
+Proposition~\ref{p:planar} give
+\[
+d!\,\vol_d\conv\{p_1,\dots,p_n\}=\sqrt{\det MM\tr}\,A(G)\le
+\sqrt{n\Big(\frac nd\Big)^d}\cdot\frac{\sqrt3\,n}{9}=d!\,U_d .
+\]
+Suppose that equality holds. By Proposition~\ref{p:planar}, $3$ divides $n$,
+hence $d$. Put $m=n/3=d/3+1$. The Gale vectors form three clusters
+$V_1,V_2,V_3$ of $m$ indices each, with $g_a=\sqrt{2/n}\,u_k$ for $a\in V_k$,
+where $u_1,u_2,u_3$ are unit vectors at mutual angles $2\pi/3$. The columns of
+$G$ span $\ker M$, so $\ker M$ consists of the vectors that are constant on
+each cluster, with cluster values $z_1,z_2,z_3$ satisfying $z_1+z_2+z_3=0$.
+Writing $\sigma_k=\sum_{a\in V_k}p_a$, the condition $Mz=0$ for these vectors
+says $\sum_kz_k\sigma_k=0$ whenever $\sum_kz_k=0$, so
+$\sigma_1=\sigma_2=\sigma_3$. By Lemma~\ref{l:det} the centroid is $0$, so
+every $\sigma_k=0$, all $\lvert p_a\rvert=1$ and $C:=\sum_ap_ap_a\tr=\lambda
+I_d$ with $\lambda=n/d=m/(m-1)$.
+
+Let $L_k$ be the linear span of $\{p_a:a\in V_k\}$. Since $\sigma_k=0$, $\dim
+L_k\le m-1$. The points span $\R^d$ and $d=3(m-1)$, so $\dim L_k=m-1$ and
+$\R^d=L_1\oplus L_2\oplus L_3$. Write $C=C_1+C_2+C_3$ with
+$C_k=\sum_{a\in V_k}p_ap_a\tr$, a positive semidefinite matrix of rank $m-1$
+with range $L_k$. The matrix $\lambda I_d-C_1=C_2+C_3$ has rank at most
+$2(m-1)=d-(m-1)$, so $\lambda$ is an eigenvalue of $C_1$ of multiplicity at
+least $m-1$. As $C_1$ has rank $m-1$, it follows that $C_1=\lambda\pi_1$, where
+$\pi_1$ is the orthogonal projection onto $L_1$, and in the same way
+$C_k=\lambda\pi_k$ for every $k$. Then $\pi_1+\pi_2+\pi_3=I_d$, and for $x\in
+L_1$ we get $\lvert x\rvert^2=\sum_k\ip{\pi_kx}{x}=\lvert x\rvert^2+\lvert
+\pi_2x\rvert^2+\lvert\pi_3x\rvert^2$, so $x\perp L_2,L_3$. Thus the subspaces
+$L_k$ are mutually orthogonal.
+
+Fix $k$ and let $X$ be the $d\times m$ matrix with columns $p_a$, $a\in V_k$.
+Its Gram matrix $\Gamma=X\tr X$ satisfies $\Gamma^2=X\tr C_kX=\lambda\Gamma$,
+$\Gamma\one=X\tr\sigma_k=0$ and $\operatorname{rank}\Gamma=m-1$. Hence
+$\Gamma=\lambda(I_m-\frac1m\one\one\tr)$, that is, $\ip{p_a}{p_b}=-1/(m-1)$ for
+distinct $a,b\in V_k$. So $\{p_a:a\in V_k\}$ is the vertex set of a regular
+$(m-1)$-simplex inscribed in the unit sphere of $L_k$ and centred at the
+origin. Every $p_a$ is a vertex of the convex hull, since all points lie on
+the sphere and are distinct.
+
+Conversely, let $d=3(m-1)$ and let the points form three such simplices. Each
+simplex is centred, and the vertices of a regular $(m-1)$-simplex inscribed in
+the unit sphere of $L_k$ satisfy $\sum p_ap_a\tr=\frac m{m-1}\pi_k$. So the
+conditions of Lemma~\ref{l:det} hold with equality. The vectors constant on
+each cluster with zero sum lie in $\ker M$, so $\ker M$ is the space described
+above, and it has the orthonormal basis given by $g_a=\sqrt{2/n}\,u_k$ for
+$a\in V_k$, because $\frac2n\cdot m\sum_ku_ku_k\tr=\frac{2m}{n}\cdot\frac32
+I_2=I_2$. By Proposition~\ref{p:planar}, $A(G)=\sqrt3\,n/9$, and equality
+holds in \eqref{e:main}.
+\end{proof}
+
+\begin{remark}\label{r:other}
+For $3\nmid d$ the bound \eqref{e:main} is not attained, and the ratio
+$U_d/B_d$ exceeds $1$ by Proposition~\ref{p:three} and tends to $1$ as
+$d\to\infty$.
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+$d$ & 4 & 5 & 7 & 8 & 10 & 11\\
+\midrule
+$U_d/B_d$ & 1.0503 & 1.0445 & 1.0203 & 1.0188 & 1.0110 & 1.0104\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sharp codimension-two bound, that is, the largest value of $A(G)$ over all
+$G$ as in \eqref{e:gnorm}, is $\sqrt{q_n/n}$, where $q_n$ is the largest
+product $w_1w_2w_3$ of positive integers with $w_1+w_2+w_3=n$, by \cite{fil2}
+for $n\le9$ and as announced in \cite[Theorem~1.5]{er} in general. With
+Lemma~\ref{l:det} it gives $(d!\vol_d)^2\le(n/d)^dq_n$, which is again larger
+than $(d!B_d)^2$ when $3\nmid d$ (Lemma~\ref{l:qnu}), since the two factors in
+Lemma~\ref{l:average} are not maximised by the same configuration. The
+remaining sections therefore compare the possible Gale diagrams directly.
+\end{remark}
+
+\section{Cluster types and a skew-symmetric form}\label{s:type}
+
+\subsection{Runs and classes}
+Let $g_1,\dots,g_n\in\R^2$ be non-antipodal with $\sum_ag_a=0$. Each $g_a$
+gives two open rays, the positive ray spanned by $g_a$ and the negative ray
+spanned by $-g_a$. No positive ray coincides with a negative one, so the
+$2n$ rays, ordered counterclockwise, fall into maximal blocks of consecutive
+rays of the same sign, which we call runs. Rays that coincide belong to the
+same run. The positive runs are the classes of the configuration. The closed
+arc spanned by a run contains no ray of the opposite sign, so it has length
+less than $\pi$, since otherwise it would contain the ray opposite to its
+first ray.
+
+\begin{lemma}\label{l:runs}
+The number $N$ of classes is odd and at least $3$. Write $N=2k+1$ and let
+$C_0,\dots,C_{N-1}$ be the classes in counterclockwise order, with indices
+modulo $N$. Then the runs, in counterclockwise order, are
+\[
+C_0,\ -C_{k+1},\ C_1,\ -C_{k+2},\ C_2,\ \dots,\ C_{N-1},\ -C_k,
+\]
+where $-C_l$ denotes the negative run formed by the rays opposite to those of
+$C_l$.
+\end{lemma}
+
+\begin{proof}
+The half-turn $x\mapsto-x$ maps rays to rays, preserves their circular order
+and exchanges the signs, so it maps runs to runs. Runs alternate in sign, so
+there are $2N$ of them, where $N$ is the number of classes, and the half-turn
+shifts the cyclic sequence of runs by some number $s$ of places with $s$ odd
+and $2s\equiv0\pmod{2N}$. Hence $s=N$ and $N$ is odd. Numbering the places
+so that $C_l$ is in place $2l$, the run in place $2l+1$ is therefore the image
+of the run $C_{l-k}$ in place $2l+1-N=2(l-k)$, that is, it is
+$-C_{l-k}=-C_{l+k+1}$. If $N=1$, all $g_a$ would lie in a closed arc of length
+less than $\pi$, which is impossible as they are nonzero and sum to zero.
+\end{proof}
+
+We put $m_l=\lvert C_l\rvert$ and call the cyclic sequence
+$m=(m_0,\dots,m_{N-1})$ the type of the configuration, and
+$G_l=\sum_{a\in C_l}g_a$ the class sums. The type is the multiset of
+multiplicities of a contracted Gale diagram in the sense of
+\cite[Section~3]{hl}, read in circular order.
+
+\begin{proposition}\label{p:type}
+Let $g_1,\dots,g_n$ be non-antipodal with $\sum_ag_a=0$, with $N=2k+1$
+classes and class sums $G_0,\dots,G_{N-1}$. Then
+\begin{equation}\label{e:typeformula}
+A_w(g)=\sum_{l=0}^{N-1}\sum_{s=1}^{k}\frac sN\det(G_l,G_{l+s})
+\end{equation}
+for every admissible $w$. In particular, if the $g_a$ are the Gale vectors of
+a configuration as in Section~\ref{s:gale}, then $A(G)$ equals the right side
+of \eqref{e:typeformula}.
+\end{proposition}
+
+\begin{proof}
+By Corollary~\ref{c:indep} we may compute $A_w(g)$ for one admissible $w$.
+Choose $w$ strictly between two consecutive runs. Then $-w$ also lies strictly
+between two consecutive runs, so the line $\R w$ meets no closed arc of a
+run. A pair $\{a,b\}$ is counted in $A_w(g)$ exactly when $\det(g_a,w)$,
+$\det(w,g_b)$ and $\det(g_a,g_b)$ are nonzero and have the same sign, by
+Cramer's rule. If $a$ and $b$ lie in the same class this fails, since the
+closed arc of the class does not meet $\R w$. Let $a\in C_l$ and $b\in C_{l'}$
+with $l\ne l'$. The closed arc of $C_l$ meets neither $\R w$ nor the line
+$\R g_b$, because it contains no ray of another class and no negative ray.
+So the three signs above do not change when $a$ runs through $C_l$ or $b$
+runs through $C_{l'}$, and they are also the signs of $\det(G_l,w)$,
+$\det(w,G_{l'})$ and $\det(G_l,G_{l'})$, since $G_l$ is a positive
+combination of the $g_a$, $a\in C_l$. Hence the contribution of $C_l\times
+C_{l'}$ to $A_w(g)$ is either zero or $\sum_{a,b}\lvert\det(g_a,g_b)\rvert=
+\lvert\det(G_l,G_{l'})\rvert$, according to whether the pair $\{l,l'\}$ is
+counted in $A_w(G_0,\dots,G_{N-1})$. Thus $A_w(g)=A_w(G_0,\dots,G_{N-1})$.
+
+Each $G_l$ is a nonzero vector in the closed arc of the class $C_l$, so the
+$2N$ rays spanned by $\pm G_l$ are distinct and, by Lemma~\ref{l:runs}, occur
+in the counterclockwise order $G_0,-G_{k+1},G_1,-G_{k+2},\dots$, with $G_l$ in
+place $2l$ and $-G_l$ in place $2l+N$. For $1\le s\le k$ the counterclockwise
+arc from $G_l$ to $G_{l+s}$ does not contain $-G_l$, so it is shorter than
+$\pi$, $\det(G_l,G_{l+s})>0$, and the arc contains exactly $2s$ of the $2N$
+gaps between consecutive rays. Every pair $l\ne l'$ is $\{l,l+s\}$ for
+exactly one $l$ and one $s\in\{1,\dots,k\}$. By Corollary~\ref{c:indep},
+$A_w(G_0,\dots,G_{N-1})$ takes the same value for one $w$ in each gap, and
+averaging over the $2N$ gaps gives
+$\frac1{2N}\sum_l\sum_{s=1}^k2s\det(G_l,G_{l+s})$. The last statement follows
+from Lemma~\ref{l:average}.
+\end{proof}
+
+\subsection{The circulant}
+For odd $N=2k+1\ge3$ let $B$ and $F$ be the $N\times N$ circulant matrices,
+with indices modulo $N$, given by
+\begin{equation}\label{e:BF}
+B_{l,l+s}=\frac sN,\quad B_{l+s,l}=-\frac sN\quad(1\le s\le k),\qquad
+F_{l,l+k+1}=1,\quad F_{l,l+k}=-1,
+\end{equation}
+and all other entries zero. Writing $G_l=u_l+iv_l$ with $u,v\in\R^N$, the
+right side of \eqref{e:typeformula} is $u\tr Bv$.
+
+\begin{lemma}\label{l:circ}
+$BF=FB=I-\frac1N\one\one\tr$. For $\omega=e^{2\pi i/N}$ and $1\le j\le N-1$
+the vector $(\omega^{jl})_l$ is an eigenvector of $B$ with eigenvalue
+\[
+\beta_j=\frac{(-1)^{j+1}\,i}{2\sin(\pi j/N)},
+\]
+and $B\one=F\one=0$.
+\end{lemma}
+
+\begin{proof}
+Both matrices are circulants, so they commute and have the eigenvectors
+$(\omega^{jl})_l$. Let $z=\omega^j\ne1$. The eigenvalue of $F$ is
+$z^{k+1}-z^k=z^k(z-1)$ and that of $B$ is $\frac1N\sum_{s=-k}^ks z^s$. Now
+\[
+(z-1)\sum_{s=-k}^ks z^s=kz^{k+1}+kz^{-k}-\sum_{s=-k+1}^kz^s=2kz^{-k}+z^{-k}
+=Nz^{-k},
+\]
+because $z^{k+1}=z^{-k}$ and $\sum_{s=-k}^kz^s=0$. So the product of the two
+eigenvalues is $1$, which gives $BF=FB=I-\frac1N\one\one\tr$, and
+$\beta_j=1/(z^k(z-1))$. Finally
+$z^k(z-1)=z^{k+1/2}(z^{1/2}-z^{-1/2})=e^{\pi ij}\cdot2i\sin(\pi j/N)$ with
+$z^{1/2}=e^{\pi ij/N}$.
+\end{proof}
+
+In particular $\lvert\beta_j\rvert=1/(2\sin(\pi j/N))$, which is the spectrum
+of a uniform odd star found in \cite[Theorem~1.6(b)]{er} in another
+normalisation.
+
+\subsection{The bound}
+\begin{definition}\label{d:sigma}
+For $m\in\R^N$ with positive entries, $N=2k+1\ge3$, let
+\[
+\sigma(m)=\max\Big\{u\tr Bv:\ u,v\in\R^N,\ \sum_lu_l=\sum_lv_l=0,\
+\sum_l\frac{u_l^2}{m_l}\le1,\ \sum_l\frac{v_l^2}{m_l}\le1\Big\}.
+\]
+\end{definition}
+
+\begin{proposition}\label{p:sigmabound}
+Let $G$ be an $n\times2$ matrix with orthonormal columns orthogonal to $\one$,
+whose rows $g_a$ are non-antipodal of type $m$. Then $A(G)\le\sigma(m)$.
+\end{proposition}
+
+\begin{proof}
+Let $x,y$ be the columns of $G$, and let $u_l=\sum_{a\in C_l}x_a$ and
+$v_l=\sum_{a\in C_l}y_a$, so that $G_l=u_l+iv_l$. Then $\sum_lu_l=\sum_ax_a=0$,
+and by the Cauchy--Schwarz inequality $u_l^2\le m_l\sum_{a\in C_l}x_a^2$, so
+$\sum_lu_l^2/m_l\le\lvert x\rvert^2=1$. The same holds for $v$. By
+Proposition~\ref{p:type}, $A(G)=u\tr Bv\le\sigma(m)$.
+\end{proof}
+
+To compute $\sigma(m)$ we pass to the star order. Since $2(k+1)=N+1$, the map
+$t\mapsto p_t=(k+1)t$ is a bijection of $\mathbb Z/N$, and
+$p_{t\pm1}=p_t\pm(k+1)$, so that $p_{t+1}=p_t+k+1$ and $p_{t-1}=p_t+k$ modulo
+$N$. Put $\mu_t=m_{p_t}$. In the star order $F$ becomes the central
+difference: $(Fy)_{p_t}=y_{p_{t+1}}-y_{p_{t-1}}$. For $x\in\R$ let
+\[
+T_t(x)=\begin{pmatrix}x\mu_t&-1\\1&0\end{pmatrix},\qquad
+M_\mu(x)=T_{N-1}(x)\cdots T_1(x)T_0(x),\qquad \tau_\mu(x)=\operatorname{tr}
+M_\mu(x).
+\]
+A sequence $(y_t)_{t\in\mathbb Z}$ of complex numbers, with $\mu$ extended
+$N$-periodically, satisfies
+\begin{equation}\label{e:rec}
+y_{t+1}+y_{t-1}=x\mu_ty_t\qquad(t\in\mathbb Z)
+\end{equation}
+exactly when $T_t(x)(y_t,y_{t-1})\tr=(y_{t+1},y_t)\tr$ for all $t$, and then
+$(y_N,y_{N-1})\tr=M_\mu(x)(y_0,y_{-1})\tr$. Since $\det T_t=1$, we have $\det
+M_\mu(x)=1$, and the trace is invariant under cyclic shifts of $\mu$.
+
+\begin{proposition}\label{p:sigma}
+Let $m\in\R^N$ have positive entries, $N=2k+1\ge3$, and let $\mu$ be its star
+order, with $n=\sum_t\mu_t$. Then $\tau_\mu$ is an odd polynomial of degree
+$N$ with leading coefficient $\prod_t\mu_t$, and
+\begin{equation}\label{e:linear}
+\tau_\mu(x)=(-1)^knx+O(x^3)\qquad(x\to0).
+\end{equation}
+All roots of $\tau_\mu$ are real and simple, and $\sigma(m)=1/x_*(\mu)$, where
+$x_*(\mu)$ is the smallest positive root of $\tau_\mu$.
+\end{proposition}
+
+\begin{proof}
+Write $T_t(x)=J+x\mu_tE$ with $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ and
+$E=\begin{pmatrix}1&0\\0&0\end{pmatrix}$. The leading term of $M_\mu(x)$ is
+$x^N\prod_t\mu_t\,E^N$, of trace $x^N\prod_t\mu_t$. With $S=\operatorname{diag}
+(1,-1)$ we have $T_t(-x)=-ST_t(x)S$, so $M_\mu(-x)=-SM_\mu(x)S$ and $\tau_\mu$ is
+odd. The coefficient of $x$ in $M_\mu(x)$ is $\sum_t\mu_tJ^{N-1-t}EJ^t$, of
+trace $\sum_t\mu_t\operatorname{tr}(EJ^{N-1})=(-1)^kn$, since $J^{N-1}=J^{2k}=
+(-1)^kI$. This gives \eqref{e:linear}.
+
+Let $\mathcal E=\{Z\in\C^N:\sum_lZ_l=0\}$, with the inner product
+$\ip ZY_m=\sum_l\bar Z_lY_l/m_l$, and let $h(Z)=\frac1{2i}Z^*BZ$. As $B$ is
+real and skew-symmetric, $h$ is a real Hermitian form, and for $Z=u+iv$ with
+$u,v\in\R^N$ we have $h(Z)=u\tr Bv$. If $u,v$ are admissible in
+Definition~\ref{d:sigma}, then $\ip ZZ_m\le2$. Conversely, multiplying $Z$ by
+$e^{i\varphi}$ does not change $h(Z)$, and the difference of the squared
+$m$-norms of the real and the imaginary part of $e^{i\varphi}Z$ changes sign
+when $\varphi$ increases by $\pi/2$, so every $Z\in\mathcal E$ with $\ip
+ZZ_m=2$ has a multiple $e^{i\varphi}Z$ whose real and imaginary parts are
+admissible. Hence $\sigma(m)=2\Lambda$, where $\Lambda$ is the largest
+eigenvalue of the self-adjoint operator $H$ on $(\mathcal E,\ip\cdot\cdot_m)$
+with $h(Z)=\ip Z{HZ}_m$, provided $\Lambda>0$, which is shown below.
+
+Let $Z\in\mathcal E$ be an eigenvector of $H$ with eigenvalue $\lambda$. This
+means that $\frac1{2i}BZ-\lambda D^{-1}Z$ is orthogonal to $\mathcal E$, where
+$D=\operatorname{diag}(m)$, that is,
+$\frac1{2i}BZ=\lambda D^{-1}Z+c\one$ for some $c\in\C$. Applying $F$ and using
+Lemma~\ref{l:circ} gives $\frac1{2i}Z=\lambda FD^{-1}Z$. In particular
+$\lambda\ne0$. Put $y=D^{-1}Z$, $x=-1/(2\lambda)$ and $Y_t=y_{p_t}$. Then
+$m_{p_t}y_{p_t}=2i\lambda(y_{p_{t+1}}-y_{p_{t-1}})$, that is,
+$Y_{t+1}-Y_{t-1}=ix\mu_tY_t$, and $\tilde y_t=i^{-t}Y_t$ satisfies
+\eqref{e:rec} with $\tilde y_{t+N}=\eta\tilde y_t$, where $\eta=i^{-N}$.
+Hence $\eta$ is an eigenvalue of $M_\mu(x)$, and since $\det M_\mu(x)=1$ the
+other eigenvalue is $\eta^{-1}=-\eta$, so $\tau_\mu(x)=0$. Conversely, if
+$\tau_\mu(x)=0$ with $x\ne0$, the eigenvalues of $M_\mu(x)$ are $\pm i$, an
+eigenvector for $\eta$ gives a solution $\tilde y$ of \eqref{e:rec} with
+$\tilde y_{t+N}=\eta\tilde y_t$, and reading the computation backwards, with
+$Y_t=i^t\tilde y_t$, $y_{p_t}=Y_t$ and $Z=Dy$, gives $Z\in\mathcal E$, since
+$\sum_lZ_l=\sum_t\mu_tY_t=\sum_t(Y_{t+1}-Y_{t-1})/(ix)=0$, and $Z$ is an
+eigenvector with eigenvalue $-1/(2x)$, since $Fy=ixZ$ and so
+$\frac1{2i}BZ=-\frac1{2x}(y-\bar y\one)$ with $\bar y$ the mean of $y$.
+
+The map $Z\mapsto(\tilde y_0,\tilde y_{-1})$ is injective on each eigenspace
+and takes values in the $\eta$-eigenspace of $M_\mu(-1/(2\lambda))$, which is
+one-dimensional because the two eigenvalues $\pm i$ are distinct. So every
+eigenvalue of $H$ is simple. The operator $H$ acts on a space of dimension
+$N-1=2k$, so it has $2k$ distinct nonzero eigenvalues, which correspond to
+$2k$ distinct nonzero real roots $-1/(2\lambda)$ of $\tau_\mu$. Together with
+the root $0$ these are all $N$ roots of $\tau_\mu$, and they are simple.
+Finally, complex conjugation maps eigenvectors for $\lambda$ to eigenvectors
+for $-\lambda$, so the spectrum of $H$ is symmetric about $0$, and the largest eigenvalue $\Lambda>0$ corresponds to the negative root
+$-1/(2\Lambda)$ of smallest modulus. As $\tau_\mu$ is odd,
+$1/(2\Lambda)=x_*(\mu)$ and $\sigma(m)=2\Lambda=1/x_*(\mu)$.
+\end{proof}
+
+Together with Lemma~\ref{l:average}, Lemma~\ref{l:det} and
+Proposition~\ref{p:sigmabound} this gives the bound used in the rest of the
+paper. For a sequence $\mu$ of positive numbers of odd length $N\ge3$ put
+\begin{equation}\label{e:z}
+z(\mu)=\frac{n}{x_*(\mu)^2},\qquad n=\sum_t\mu_t .
+\end{equation}
+
+\begin{corollary}\label{c:zbound}
+Let $p_1,\dots,p_n\in B^d$, $n=d+3$, affinely span $\R^d$, and suppose their
+Gale vectors are non-antipodal of type $m$, with star order $\mu$. Then
+\[
+(d!\,\vol_d\conv\{p_1,\dots,p_n\})^2\le\Big(\frac nd\Big)^dz(\mu).
+\]
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{l:average}, Lemma~\ref{l:det} and
+Propositions~\ref{p:sigmabound} and~\ref{p:sigma},
+$(d!\vol_d)^2=\det MM\tr\,A(G)^2\le n(n/d)^d\sigma(m)^2=(n/d)^dz(\mu)$.
+\end{proof}
+
+\begin{example}\label{ex:three}
+Expanding the product of transfer matrices gives, for $N=3$ and $N=5$,
+\[
+\tau_\mu(x)=\mu_0\mu_1\mu_2x^3-nx,\qquad
+\tau_\mu(x)=E_5x^5-E_3x^3+nx,
+\]
+where $E_5=\mu_0\mu_1\mu_2\mu_3\mu_4$ and $E_3=\sum_{t=0}^4\mu_t\mu_{t+1}
+\mu_{t+2}$. Hence $z(\mu)=\mu_0\mu_1\mu_2$ for three classes, which is
+\cite[Theorem~1.3(d)]{er} in our normalisation, and for five classes
+$z(\mu)$ is the larger root of
+\begin{equation}\label{e:z5}
+z^2-E_3z+nE_5=0 .
+\end{equation}
+For the type $m=(1,\dots,1)$ with $N=n$ classes, the constraint in
+Definition~\ref{d:sigma} is the Euclidean norm and $B$ is normal, so
+Lemma~\ref{l:circ} gives $\sigma(m)=\max_j\lvert\beta_j\rvert=1/(2\sin(\pi/n))$
+and $z(\mu)=n/(4\sin^2(\pi/n))$.
+\end{example}
+
+\section{Cyclic polytopes}\label{s:cyclic}
+
+In this section $d=2m$ is even, $N=d+3=2k+1$ with $k=m+1$, and $P$ is a cyclic
+$d$-polytope with vertices $p_1,\dots,p_N$ and Gale vectors $g_1,\dots,g_N$ as
+in Section~\ref{s:gale}. Cyclic polytopes are neighbourly \cite{gale}, see
+also \cite[Chapter~0]{zi}: every set of at most $m$ vertices of $P$ is the
+vertex set of a face.
+
+\begin{lemma}\label{l:halving}
+Every open half-plane bounded by a line through the origin contains at least
+$k$ of the vectors $g_a$. Consequently the $g_a$ are non-antipodal, no two of
+them are parallel, and the type of $(g_a)$ is $(1,1,\dots,1)$ with $N$
+classes.
+\end{lemma}
+
+\begin{proof}
+Let $H=\{x:\ip xu>0\}$, let $S$ be the set of indices with $g_a\in H$, and
+suppose $\lvert S\rvert\le m$. By neighbourliness and Lemma~\ref{l:face} (for
+$S=\emptyset$ take $\lambda=\one$) there is $\lambda$ with $\lambda_a>0$ for
+$a\notin S$ and $\lambda_a=0$ for $a\in S$ such that $\sum_a\lambda_ag_a=0$.
+Then $0=\sum_{a\notin S}\lambda_a\ip{g_a}u$ is a sum of nonpositive terms, so
+$\ip{g_a}u=0$ for all $a\notin S$. By \eqref{e:gnorm},
+$\sum_{a\in S}\ip{g_a}u=0$ as well, so $S=\emptyset$ and all $g_a$ lie on the
+line $u^\perp$, which contradicts the linear independence of the columns of
+$G$. Hence $\lvert S\rvert\ge m+1=k$. For a line through the origin the two
+open sides contain at least $2k=N-1$ of the vectors together, so at most one
+$g_a$ lies on the line. This excludes zero vectors, parallel pairs and
+antipodal pairs. If two positive rays $g_a,g_b$ were consecutive among all
+$2N$ rays, the open half-plane to the left of $g_b$ would contain one positive
+ray fewer than the open half-plane to the left of $g_a$. Each of these two
+half-planes contains $k$ of the vectors, since the two sides of the line
+through $g_a$ contain $N-1=2k$ vectors together and each at least $k$. So
+positive and negative rays alternate, and every class has one element.
+\end{proof}
+
+Relabel the vertices so that $g_0,g_1,\dots,g_{N-1}$ are in counterclockwise
+order of their arguments, with indices modulo $N$. By Lemma~\ref{l:halving}
+these are also the classes in counterclockwise order.
+
+\begin{lemma}\label{l:cycbound}
+$A(G)\le1/(2\sin(\pi/N))$. Equality holds if and only if there is $\varphi$
+with $g_l=\sqrt{2/N}\,e^{i(2\pi l/N+\varphi)}$ for all $l$.
+\end{lemma}
+
+\begin{proof}
+Let $x,y$ be the columns of $G$ in the new order, and $Z=x+iy$. By
+Proposition~\ref{p:type}, $A(G)=x\tr By=h(Z)$ with $h(Z)=\frac1{2i}Z^*BZ$, and
+$\lvert Z\rvert^2=2$, $\sum_lZ_l=0$. By Lemma~\ref{l:circ} the Hermitian matrix
+$\frac1{2i}B$ has the eigenvalue $\beta_j/(2i)=(-1)^{j+1}/(4\sin(\pi j/N))$ on
+$(\omega^{jl})_l$ for $1\le j\le N-1$. The largest of these is $1/(4\sin(\pi/N))$,
+attained only for $j=1$, since $\lvert\beta_j\rvert<\lvert\beta_1\rvert$ for
+$2\le j\le N-2$ and the sign is negative for $j=N-1$. Hence $h(Z)\le
+\lvert Z\rvert^2/(4\sin(\pi/N))=1/(2\sin(\pi/N))$, with equality if and only if
+$Z=c(\omega^l)_l$ for some $c\in\C$ with $\lvert c\rvert^2N=2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:B}]
+The vertices of $P$ affinely span $\R^d$. By Lemmas~\ref{l:average},
+\ref{l:det} and~\ref{l:cycbound},
+\[
+d!\,\vol_dP=\sqrt{\det MM\tr}\,A(G)\le
+\sqrt{N\Big(\frac Nd\Big)^d}\cdot\frac1{2\sin(\pi/N)} .
+\]
+The polytope $C_d(N)$ of \eqref{e:cd} is cyclic \cite{gale},
+\cite[Remark~5]{hl}. Its vertices have norm $1$, they sum to $0$, and
+$\sum_ap_ap_a\tr=\frac2d\cdot\frac N2I_d=(N/d)I_d$. Indeed, for $1\le j,j'\le m$
+the sums $\sum_a\cos(j\theta_a)\cos(j'\theta_a)$ and
+$\sum_a\sin(j\theta_a)\sin(j'\theta_a)$ equal $\frac N2\delta_{jj'}$ and
+$\sum_a\cos(j\theta_a)\sin(j'\theta_a)=0$, since $j+j'\not\equiv0$ and, unless
+$j=j'$, $j-j'\not\equiv0\pmod N$. So equality holds in Lemma~\ref{l:det}. The
+kernel of its matrix $M$ is spanned by the vectors $(\cos((m+1)\theta_a))_a$
+and $(\sin((m+1)\theta_a))_a$, which are orthogonal to the constant vector and
+to all the coordinate rows, and an orthonormal basis gives the Gale vectors
+$g_a=\sqrt{2/N}\,(\cos((m+1)\theta_a),\sin((m+1)\theta_a))$. Since
+$\gcd(m+1,N)=\gcd(m+1,2m+3)=1$, these form a regular $N$-gon, and in
+counterclockwise order they are of the form in Lemma~\ref{l:cycbound}. So
+$C_d(N)$ attains the bound.
+
+Conversely, suppose $\vol_dP=\vol_dC_d(N)$. Then equality holds in
+Lemma~\ref{l:det} and in Lemma~\ref{l:cycbound}, so $P$ is centred and
+isotropic with vertices on $S^{d-1}$, and its Gale vectors, listed in
+counterclockwise order, are $\sqrt{2/N}\,e^{i(2\pi l/N+\varphi)}$. After a
+rotation of the basis of $\ker M$ and a relabelling of the vertices of $P$
+that matches the counterclockwise orders, the Gale vectors of $P$ and of
+$C_d(N)$ coincide, so the two matrices have the same kernel. By
+Lemma~\ref{l:affine}, $P$ is congruent to $C_d(N)$.
+\end{proof}
+
+In the vertex labelling of \eqref{e:cd}, the vertex $a$ of $C_d(N)$ has its
+Gale vector in counterclockwise place $(m+1)a$ modulo $N$, and as
+$2(m+1)\equiv-1\pmod N$, the vertex in counterclockwise place $l$ is the vertex
+$-2l$ modulo $N$.
+
+\begin{lemma}\label{l:compare}
+For every even $d\ge4$, $\vol_dC_d(d+3)<B_d$.
+\end{lemma}
+
+\begin{proof}
+Let $N=d+3\ge7$. The function $N\sin(\pi/N)$ increases with $N$ and
+$7\sin(\pi/7)>3$, so Theorem~\ref{t:B} gives $(d!\vol_dC_d(N))^2=
+N(N/d)^d/(4\sin^2(\pi/N))<(N/d)^dN^3/36$. On the other hand, with
+$f(t)=(t+1)\log(t+1)-t\log t$ we have $(d!B_d)^2=\exp\sum_jf(k_j)$ and
+$3f(d/3)=\log((N/d)^dN^3/27)$. Since $f''(t)=-1/(t(t+1))\ge-\frac12$ for
+$t\ge1$, $k_j\ge1$, $\sum_j(k_j-d/3)=0$ and $\sum_j(k_j-d/3)^2\le\frac23$,
+Taylor's theorem gives $\sum_jf(k_j)\ge3f(d/3)-\frac16$. Hence
+$(d!B_d)^2\ge e^{-1/6}(N/d)^dN^3/27>(N/d)^dN^3/36$, because $36e^{-1/6}>27$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:C}]
+Part (a) is Theorem~\ref{t:B} for polytopes inscribed in $S^{d-1}$, since
+$C_d(d+3)\in\cP_d(d+3)$. For (b), the convex hull of three regular simplices
+as in Theorem~\ref{t:A} belongs to $\cP_d(d+3)$ and has volume $B_d$
+(Lemma~\ref{l:freesum}), so $v_d(d+3)\ge B_d$, while every cyclic
+$d$-polytope with $d+3$ vertices in $B^d$ has volume at most
+$\vol_dC_d(d+3)<B_d$ by Theorem~\ref{t:B} and Lemma~\ref{l:compare}.
+\end{proof}
+
+\section{Merging classes}\label{s:merge}
+
+Throughout this section $N=2k+1\ge3$, $\mu=(\mu_0,\dots,\mu_{N-1})$ has positive
+entries, extended $N$-periodically, $x_*=x_*(\mu)$, and $\eta=i^{-N}$. Every
+such $\mu$ is the star order of exactly one positive vector $m$, so
+Proposition~\ref{p:sigma} applies to $\mu$. For
+$N\ge5$ and $t\in\mathbb Z/N$ we define the merged sequence of length $N-2$
+\[
+\mu^{(t)}=\big(\mu_{t-1}+\mu_{t+1},\ \mu_t+\mu_{t+2},\ \mu_{t+3},\ \mu_{t+4},\
+\dots,\ \mu_{t-2}\big).
+\]
+It has the same sum $n$ as $\mu$, and if $\mu$ consists of positive integers,
+so does $\mu^{(t)}$. In the circular order of the classes the two merged pairs
+are neighbours, since $p_{t+2}=p_t+1$ and $p_{t+1}=p_{t-1}+1$.
+
+\begin{lemma}\label{l:eigsol}
+There is a solution $(y_t)_{t\in\mathbb Z}$ of \eqref{e:rec} with $x=x_*$ and
+$y_{t+N}=\eta y_t$ for all $t$, unique up to a complex factor. Its Wronskian
+$w=\det(y_t,y_{t+1})$ does not depend on $t$ and is positive. Put
+$b_t=(y_t\cdot y_{t+1})/w$. Then $b_{t+N}=b_t$,
+\begin{equation}\label{e:arctan}
+\sum_{t=0}^{N-1}\arctan b_t=\pi,\qquad\text{and}\qquad b_{t-1}+b_t>0
+\text{ for all }t.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\tau_\mu(x_*)=0$ and $\det M_\mu(x_*)=1$, the eigenvalues of
+$M_\mu(x_*)$ are the distinct numbers $\pm i$, and the solutions with
+$y_{t+N}=\eta y_t$ correspond to the eigenvectors $(y_0,y_{-1})\tr$ for $\eta$,
+which form a line. From \eqref{e:rec}, $\det(y_t,y_{t+1})=\det(y_t,
+x_*\mu_ty_t-y_{t-1})=\det(y_{t-1},y_t)$. If $w=0$, then $y_0$ and $y_1$ are
+linearly dependent over $\R$, so $(y_0,y_1)$ is a complex multiple of a real
+pair, the whole solution is a complex multiple of a real solution $r$, and
+$r_N=\eta r_0$, $r_{N+1}=\eta r_1$ with $(r_0,r_1)\ne0$ is impossible because
+$\eta$ is not real. So $w\ne0$. Multiplying the solution by $c\in\C$
+multiplies $w$ by $\lvert c\rvert^2$, so the sign of $w$ depends only on $\mu$,
+and so do the numbers $b_t$. Also $b_{t+N}=b_t$ because $\lvert\eta\rvert=1$.
+
+Consider $\mu_{[s]}=(1-s)\one+s\mu$ for $0\le s\le1$. By
+Proposition~\ref{p:sigma} the roots of $\tau_{\mu_{[s]}}$ are simple, so
+$x_*(\mu_{[s]})$ depends continuously on $s$, and an eigenvector of
+$M_{\mu_{[s]}}(x_*(\mu_{[s]}))$ for $\eta$ can be chosen to depend continuously on
+$s$ near any given $s_0$, for instance a nonzero column of $M+\eta I$, which
+lies in the $\eta$-eigenspace because $(M-\eta I)(M+\eta I)=M^2+I=0$. Hence the
+sign of $w$ is constant in $s$. For $s=0$ we have $\mu_{[0]}=\one$,
+$x_*=2\sin(\pi/N)$ by Example~\ref{ex:three}, and $y_t=e^{i\theta t}$ with
+$\theta=\pi/2-\pi/N$ solves \eqref{e:rec}, since $2\cos\theta=x_*$, with
+$e^{i\theta N}=-i^N=\eta$. Its Wronskian is $\sin\theta>0$. So $w>0$ for every
+$\mu$.
+
+Since $w>0$, the angle $\gamma_t$ from $y_t$ to $y_{t+1}$, measured
+counterclockwise, lies in $(0,\pi)$, and $b_t=\cot\gamma_t$, so
+$\arctan b_t=\pi/2-\gamma_t$. The sum $\sum_{t=0}^{N-1}\gamma_t$ is congruent
+to the argument of $\eta=y_N/y_0$ modulo $2\pi$ and depends continuously on
+$s$, so it is constant, equal to its value $N\theta=N\pi/2-\pi$ at $s=0$.
+This gives the first part of \eqref{e:arctan}. Finally
+$b_{t-1}+b_t=y_t\cdot(y_{t-1}+y_{t+1})/w=x_*\mu_t\lvert y_t\rvert^2/w>0$.
+\end{proof}
+
+\begin{lemma}\label{l:trace}
+Let $N\ge5$, let $(y_t)$, $w$ and $b_t$ be as in Lemma~\ref{l:eigsol}, and
+let $t\in\mathbb Z/N$. Then
+\begin{equation}\label{e:mergetrace}
+\tau_{\mu^{(t)}}(x_*)=(-1)^{k+1}\,x_*^2\mu_t\mu_{t+1}\,
+\frac{b_t^3+b_{t-1}b_tb_{t+1}-b_{t-1}-b_{t+1}}{1+b_t^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Shifting the indices we may assume $t=1$, so that
+$\mu^{(1)}=(\mu_0+\mu_2,\mu_1+\mu_3,\mu_4,\dots,\mu_{N-1})$. Write $x=x_*$,
+$T_s=T_s(x)$ and $Y_s=(y_s,y_{s-1})\tr$, so that $T_sY_s=Y_{s+1}$. Let
+$R=T_{N-1}\cdots T_4$ and $K=T(\mu_1+\mu_3)T(\mu_0+\mu_2)$, where
+$T(a)=\begin{pmatrix}xa&-1\\1&0\end{pmatrix}$. Then
+$\tau_{\mu^{(1)}}(x)=\operatorname{tr}(RK)$, and $RY_4=Y_N=\eta Y_0$. Since $R$
+is real, also $R\bar Y_4=-\eta\bar Y_0$. The matrix $V=(Y_4,\bar Y_4)$ has
+determinant $y_4\bar y_3-y_3\bar y_4=2i\det(y_3,y_4)=2iw\ne0$, so
+\[
+R=(\eta Y_0,\,-\eta\bar Y_0)\,V^{-1},\qquad V^{-1}=\frac1{2iw}
+\begin{pmatrix}\bar y_3&-\bar y_4\\-y_3&y_4\end{pmatrix}.
+\]
+Let $(P,Q)\tr=KY_0$ and $\phi=P\bar y_3-Q\bar y_4$. A direct computation gives
+\[
+\operatorname{tr}(KR)=\frac{\eta}{2iw}\big(\phi+\bar\phi\big)
+=\frac{\eta}{i}\cdot\frac{\operatorname{Re}\phi}{w},\qquad
+\frac\eta i=i^{-N-1}=(-1)^{k+1}.
+\]
+Now $T(\mu_0+\mu_2)Y_0=(u,y_0)\tr$ with $u=x(\mu_0+\mu_2)y_0-y_{-1}=y_1+x\mu_2y_0$,
+so $P=x(\mu_1+\mu_3)u-y_0$ and $Q=u$. Using $\bar y_4=x\mu_3\bar y_3-\bar y_2$
+and then $x\mu_1u=y_2+y_0+x^2\mu_1\mu_2y_0$,
+\[
+\phi=x\mu_1u\bar y_3-y_0\bar y_3+u\bar y_2
+=y_2\bar y_3+x^2\mu_1\mu_2y_0\bar y_3+y_1\bar y_2+x\mu_2y_0\bar y_2 .
+\]
+Taking real parts and using $y_2\cdot(y_1+y_3)=x\mu_2\lvert y_2\rvert^2$ and
+$y_0+y_2=x\mu_1y_1$,
+\[
+\operatorname{Re}\phi=x\mu_2\,y_2\cdot(y_2+y_0)+x^2\mu_1\mu_2\,y_0\cdot y_3
+=x^2\mu_1\mu_2\,(y_0\cdot y_3+y_1\cdot y_2).
+\]
+Finally let $r_s=\lvert y_s\rvert$ and let $\gamma_s\in(0,\pi)$ be as in the
+proof of Lemma~\ref{l:eigsol}. Then $w=r_sr_{s+1}\sin\gamma_s$ and
+$y_1\cdot y_2=wb_1$, and $y_0\cdot y_3=r_0r_3\cos(\gamma_0+\gamma_1+\gamma_2)$
+with $r_0r_3=w\sin\gamma_1/(\sin\gamma_0\sin\gamma_2)$. The identity
+$\cos(\alpha+\beta+\gamma)=\sin\alpha\sin\beta\sin\gamma\,(\cot\alpha\cot\beta
+\cot\gamma-\cot\alpha-\cot\beta-\cot\gamma)$ and $\sin^2\gamma_1=1/(1+b_1^2)$
+give
+\[
+y_0\cdot y_3+y_1\cdot y_2=w\Big(\frac{b_0b_1b_2-b_0-b_1-b_2}{1+b_1^2}+b_1\Big)
+=w\,\frac{b_1^3+b_0b_1b_2-b_0-b_2}{1+b_1^2},
+\]
+and \eqref{e:mergetrace} follows.
+\end{proof}
+
+\begin{proposition}\label{p:merge}
+Let $N\ge5$. There is $t$ with $b_t^3+b_{t-1}b_tb_{t+1}<b_{t-1}+b_{t+1}$, and for
+every such $t$ we have $x_*(\mu^{(t)})<x_*(\mu)$, hence $z(\mu^{(t)})>z(\mu)$.
+\end{proposition}
+
+\begin{proof}
+For the second statement, by \eqref{e:linear} applied to $\mu^{(t)}$, whose
+length is $2(k-1)+1$, the polynomial $\tau_{\mu^{(t)}}$ has the sign of
+$(-1)^{k-1}=(-1)^{k+1}$ on a small interval $(0,\varepsilon)$, while by
+Lemma~\ref{l:trace} it has the opposite sign at $x_*(\mu)$. So it has a root
+in $(0,x_*(\mu))$, and $z(\mu^{(t)})=n/x_*(\mu^{(t)})^2>n/x_*(\mu)^2=z(\mu)$.
+
+For the first statement, write $(a,b,c)=(b_{t-1},b_t,b_{t+1})$. If some
+$b_t\le0$, take this $t$. Then $a>-b\ge0$ and $c>-b\ge0$ by
+\eqref{e:arctan}, so $b^3+abc=b(b^2+ac)\le0<a+c$. Otherwise all $b_t>0$. Take
+$t$ with $b=b_t$ minimal. If $b\ge1$, then $\sum_t\arctan b_t\ge N\pi/4>\pi$,
+contradicting \eqref{e:arctan}, so $0<b<1$. Suppose that $b^3+abc\ge a+c$. With
+$g=\sqrt{ac}\ge b$ we get $bg^2-2g+b^3\ge b^3+abc-(a+c)\ge0$, so $g$ lies
+outside the open interval between the roots $(1\pm\sqrt{1-b^4})/b$. The
+smaller root is less than $b$, so $g\ge(1+\sqrt{1-b^4})/b$, and then
+$ac\ge(2-b^4+2\sqrt{1-b^4})/b^2\ge2-b^2>1$. Now $\arctan a+\arctan c=
+\pi-\arctan\frac{a+c}{ac-1}$ and $2\arctan b=\arctan\frac{2b}{1-b^2}$, so
+$\arctan a+2\arctan b+\arctan c\ge\pi$ is equivalent to
+$(1-b^2)(a+c)\le2b(ac-1)$. This holds, because $a+c\le b(b^2+ac)$ and
+$(1-b^2)(b^2+ac)\le2(ac-1)$, the latter being equivalent to
+$ac(1+b^2)\ge2+b^2-b^4=(2-b^2)(1+b^2)$. The remaining $N-3\ge2$ values
+$b_{t'}$ are at least $b>0$, so $\sum_t\arctan b_t\ge\pi+(N-4)\arctan b>\pi$,
+again contradicting \eqref{e:arctan}. Hence $b^3+abc<a+c$.
+\end{proof}
+
+Proposition~\ref{p:merge} is a version of \cite[Theorem~1.4(d)]{er}, where the
+same contraction is shown to increase the norm by a different argument, based
+on a conservation law for the gains of all contractions.
+
+\section{Five classes against three}\label{s:five}
+
+For $n=d+3\ge6$ let $k_1,k_2,k_3$ be as in \eqref{e:Bd} and put
+\[
+\nu_n=(d!B_d)^2\Big(\frac dn\Big)^d=\Big(\frac dn\Big)^d\prod_{j=1}^3
+\frac{(k_j+1)^{k_j+1}}{k_j^{k_j}},\qquad q_n=\prod_{j=1}^3(k_j+1).
+\]
+So $q_n$ is the largest product of three positive integers with sum $n$, and
+by Corollary~\ref{c:zbound} a configuration with Gale vectors of star order
+$\mu$ has volume less than $B_d$ whenever $z(\mu)<\nu_n$. For three classes
+$z(\mu)=\mu_0\mu_1\mu_2\le q_n$ by Example~\ref{ex:three}.
+
+\begin{lemma}\label{l:qnu}
+If $3\mid d$ then $q_n=\nu_n$. If $3\nmid d$ and $k=\lfloor d/3\rfloor$, then
+\[
+0<q_n-\nu_n\le\frac{(k+2)^2}{3k(k+1)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\psi(x)=x\log(1+1/x)$. A direct computation gives
+$\delta_n:=\log(q_n/\nu_n)=3\psi(d/3)-\sum_j\psi(k_j)$, so $q_n=\nu_n$ when all
+$k_j=d/3$. Now $\psi''(x)=-1/(x(x+1)^2)<0$, so $\delta_n>0$ when the $k_j$ are
+not all equal, by strict concavity. By Taylor's theorem around $d/3$, with
+$\sum_j(k_j-d/3)=0$, $\sum_j(k_j-d/3)^2=\frac23$ and $\lvert\psi''\rvert\le
+1/(k(k+1)^2)$ on $[k,\infty)$, we get $\delta_n\le1/(3k(k+1)^2)$. Hence
+$q_n-\nu_n=q_n(1-e^{-\delta_n})\le q_n\delta_n$, and $q_n\le(k+1)(k+2)^2$ gives
+the claim.
+\end{proof}
+
+For $k\ge2$ the bound is at most $8/9$. For $d=4$ and $d=5$ the difference
+$q_n-\nu_n$ is $0.4848$ and $0.6193$.
+
+\begin{proposition}\label{p:five}
+Let $n\ge6$ and let $\mu=(\mu_0,\dots,\mu_4)$ consist of positive integers with
+sum $n$. Then $z(\mu)\le q_n-n/20$ and $z(\mu)<\nu_n$.
+\end{proposition}
+
+\begin{proof}
+Rotating $\mu$ we may assume $\mu=(e,a,s,b,c)$ with $e=\max_t\mu_t$. Let
+$E_3$ and $E_5$ be as in Example~\ref{ex:three}, so that $z=z(\mu)$ is the
+larger root of $p(z)=z^2-E_3z+nE_5$. Consider the merged triple
+$\mu^{(2)}=(a+b,s+c,e)$ and its product $T=(a+b)(c+s)e\le q_n$. Put
+\[
+H=e-a-c+\frac{n\,ac}{(a+b)(c+s)} .
+\]
+Expanding $E_3=eas+asb+sbc+bce+cea$ one finds $T-E_3=sb(e-a-c)$ and
+$nE_5/T=sb\cdot nac/((a+b)(c+s))$, so that
+\begin{equation}\label{e:pT}
+p(T)=sbH\cdot T .
+\end{equation}
+We show that $sbH\ge e/4$. Put $\alpha=a/(a+b)$ and $\gamma=c/(c+s)$. Then
+$n\alpha\gamma=e\alpha\gamma+a\gamma+c\alpha$, so
+$H=e(1+\alpha\gamma)-a(1-\gamma)-c(1-\alpha)$. Since $a,b,c,s\le e$ and the
+entries are positive integers, $b\alpha=ab/(a+b)\ge\frac12$ and
+$s\gamma=sc/(s+c)\ge\frac12$.
+\begin{itemize}
+\item If $\alpha,\gamma\ge\frac12$, then $H\ge e(\alpha\gamma+\alpha+\gamma-1)
+\ge e/4$, so $sbH\ge e/4$.
+\item If $\alpha\ge\frac12>\gamma$, then $c=\gamma(c+s)\le2e\gamma$ gives
+$H\ge e(1+\alpha\gamma)-e(1-\gamma)-2e\gamma(1-\alpha)=e\gamma(3\alpha-1)\ge
+e\gamma/2$, so $sbH\ge b\cdot s\gamma\cdot e/2\ge e/4$. The case
+$\gamma\ge\frac12>\alpha$ is symmetric.
+\item If $\alpha,\gamma<\frac12$, then $a=\alpha b/(1-\alpha)\le e\alpha/(1-\alpha)$
+and $c\le e\gamma/(1-\gamma)$, so $H\ge e\,r(\alpha,\gamma)$ with
+$r(\alpha,\gamma)=1+\alpha\gamma-\alpha(1-\gamma)/(1-\alpha)-\gamma(1-\alpha)/
+(1-\gamma)$. For fixed $\gamma$ the function $r$ is concave in $\alpha$, with
+$r(0,\gamma)=(1-2\gamma)/(1-\gamma)\ge1-2\gamma$ and
+$r(\frac12,\gamma)=\gamma(\frac32-\frac1{2(1-\gamma)})\ge\gamma/2$. Hence
+$r(\alpha,\gamma)\ge(1-2\alpha)(1-2\gamma)+\alpha\gamma>0$ and
+$sbH\ge e\cdot b\alpha\cdot s\gamma\ge e/4$.
+\end{itemize}
+In all cases $H>0$, so $p(T)>0$ by \eqref{e:pT}. The smaller root of $p$ is at
+most $\sqrt{nE_5}$, the geometric mean of the two roots, and
+$T^2\ge16abcs\,e^2>5e\cdot easbc\ge nE_5$, so $T$ exceeds the smaller root and
+therefore also the larger root $z$. Then
+\[
+T-z=\frac{p(T)}{T-z'}\ge\frac{p(T)}T=sbH\ge\frac e4\ge\frac n{20},
+\]
+where $z'\ge0$ is the smaller root, and $z\le T-n/20\le q_n-n/20$.
+
+For the second statement, if $3\mid d$ then $z<q_n=\nu_n$ by
+Lemma~\ref{l:qnu}. If $3\nmid d$ and $n\ge18$, then $k=\lfloor d/3\rfloor\ge5$
+and $q_n-\nu_n\le(k+2)^2/(3k(k+1))\le49/90<9/10\le n/20$, so again
+$z<\nu_n$. For $6\le n\le40$ a computation in exact rational arithmetic
+(Appendix~\ref{s:anc}) shows $z(\mu)<\nu_n$ for every $5$-tuple of positive
+integers with sum $n$, using that $z<\nu_n$ is equivalent to $2\nu_n>E_3$
+together with $p(\nu_n)>0$. There are $658007$ such tuples, and the same
+computation confirms in each of them the chain $H>0$, \eqref{e:pT},
+$T^2>nE_5$, $sbH\ge e/4$ and $T\le q_n$.
+\end{proof}
+
+The margin $n/20$ is far from sharp. In the exact computation the smallest
+value of $sbH/n$ is about $0.19$, and $\nu_n-\max_\mu z(\mu)$ is smallest at
+$n=7$, where it is about $1.24$, and it is about $22.3$ at $n=40$.
+
+\begin{corollary}\label{c:many}
+Let $n\ge6$ and let $\mu$ be a sequence of positive integers of odd length
+$N\ge5$ with sum $n$. Then $z(\mu)<\nu_n$.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{p:merge} there is a sequence of merges
+$\mu\to\mu^{(t_1)}\to\cdots$ ending with a sequence of length $5$, along which
+$z$ strictly increases, the sum stays $n$ and the entries stay positive
+integers. Proposition~\ref{p:five} bounds the last value.
+\end{proof}
+
+\section{Maximisers and the proof of \texorpdfstring{Theorem~\ref{t:A}}{Theorem A}}\label{s:max}
+
+\subsection{Maximisers}
+For a configuration $p=(p_1,\dots,p_n)$ of points in $\R^d$ let $V(p)$ be the
+volume of $\conv\{p_1,\dots,p_n\}$, and for $x\in\R^d$ let $p^{a,x}$ be the
+configuration obtained by replacing $p_a$ with $x$. Let
+$K=\conv\{p_b:b\ne a\}$. If $K$ is $d$-dimensional, then for every
+$x\in\R^d$
+\begin{equation}\label{e:convex}
+V(p^{a,x})=\vol_dK+\sum_F\frac{\vol_{d-1}F}{d}\,\big(\ip{n_F}{x}-h_F\big)^+,
+\end{equation}
+where $F$ runs over the facets of $K$, with outer unit normal $n_F$ and
+$K\subset\{\ip{n_F}\cdot\le h_F\}$, because for $x\notin K$ the set
+$\conv(K\cup\{x\})$ is the union of $K$ and of the pyramids $\conv(F\cup\{x\})$
+over the facets visible from $x$, with disjoint interiors. In particular
+$x\mapsto V(p^{a,x})$ is convex.
+
+\begin{lemma}\label{l:maxexist}
+Let $d\ge2$ and $n\ge d+1$. The function $V$ attains its maximum $V^*$ on
+$(B^d)^n$. For
+every maximising configuration the points $p_1,\dots,p_n$ are distinct and
+lie on $S^{d-1}$, they are the vertices of their convex hull $P$, and
+$P\in\cP_d(n)$. In particular $V^*=v_d(n)$.
+\end{lemma}
+
+\begin{proof}
+$V$ is continuous and $(B^d)^n$ is compact, and $V^*>0$. Let $p$ be
+maximising and fix $a$. If $p_a$ lies in $K=\conv\{p_b:b\ne a\}$, which happens
+in particular if $p_a=p_b$ for some $b\ne a$, then $\conv\{p_1,\dots,p_n\}=K$,
+and replacing $p_a$ by a point of $S^{d-1}\setminus K$ increases the volume,
+which is impossible. So $p_a\notin K$. The function $x\mapsto V(p^{a,x})$ is
+convex, by \eqref{e:convex} if $K$ is $d$-dimensional, and because it is a
+multiple of the distance from $x$ to the hyperplane $\aff K$ if $K$ is
+$(d-1)$-dimensional, while smaller dimensions would give $V^*=0$. If $\lvert
+p_a\rvert<1$, this convex function attains its maximum over $B^d$ at an
+interior point, so it is constant on $B^d$, and its value at points of $K$ is
+$\vol_dK<V^*$. This contradiction shows $\lvert p_a\rvert=1$. Points of
+$S^{d-1}$ in a convex subset of $B^d$ are extreme points of it.
+\end{proof}
+
+\begin{lemma}\label{l:simplicial}
+Let $p$ be a maximising configuration with convex hull $P$, $n\ge d+2$. Then
+$P$ is simplicial, and for every vertex $p_a$ there are $\lambda_a>0$ and a
+neighbourhood $U$ of $p_a$ with
+\[
+V(p^{a,x})=V^*+\lambda_a\ip{p_a}{x-p_a}\qquad(x\in U).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $a$, let $K=\conv\{p_b:b\ne a\}$ and $f(x)=V(p^{a,x})$, a convex
+function by the proof of Lemma~\ref{l:maxexist}. Every subgradient $v$ of $f$ at
+$p_a$ satisfies $f(x)\ge f(p_a)+\ip v{x-p_a}$, and $f(x)\le V^*=f(p_a)$ for
+$x\in S^{d-1}$, so $\ip vx\le\ip v{p_a}$ for all $x\in S^{d-1}$, which forces
+$v=\lvert v\rvert p_a$.
+
+Suppose that some facet $Q$ of $P$ has at least $d+1$ vertices. They are
+affinely dependent, and we choose $p_a$ among them with a nonzero coefficient
+in an affine dependence. Then the other vertices of $Q$ still span the
+hyperplane $\aff Q$. As $P$ also has vertices outside $\aff Q$, $K$ is
+$d$-dimensional, \eqref{e:convex} applies, and
+$F=\conv(V(Q)\setminus\{p_a\})$ is a facet of $K$ with $p_a\in\aff F$, that is,
+$\ip{n_F}{p_a}=h_F$. The term of \eqref{e:convex}
+belonging to $F$ has the subgradients $\theta(\vol_{d-1}F/d)\,n_F$,
+$0\le\theta\le1$, at $p_a$. Adding a subgradient of the sum of the other terms
+we obtain two subgradients $v$ and $v+(\vol_{d-1}F/d)\,n_F$ of $f$ at $p_a$.
+Both are multiples of $p_a$, hence $n_F=\pm p_a$, and the hyperplane $\aff
+Q=\{x:\ip{n_F}x=\ip{n_F}{p_a}\}$ is tangent to $S^{d-1}$ at $p_a$. This is
+impossible, because it contains the other vertices of $Q$, which lie on
+$S^{d-1}$. So $P$ is simplicial.
+
+Now fix any $a$ again. Since $P$ is simplicial and $n-1\ge d+1$, the other
+vertices do not lie in a hyperplane, so $K$ is $d$-dimensional. No facet $F$ of $K$ has
+$p_a\in\aff F$, since otherwise $\aff F$ would support $P$ in a face with at
+least $d+1$ vertices. So all terms of
+\eqref{e:convex} are affine near $p_a$, $f$ is affine near $p_a$, and its
+gradient $v$ is a subgradient, so $v=\lambda_ap_a$ with $\lambda_a=\lvert
+v\rvert$. Finally $v\ne0$: for $c$ in the interior of $K$ and $x=p_a+
+\varepsilon(c-p_a)$ with small $\varepsilon>0$, the point $p_a$ does not lie in
+$\conv(K\cup\{x\})$, since it is an extreme point of $P$ outside
+$K\cup\{x\}$. So the compact set $\conv(K\cup\{x\})\subset P$ misses a
+neighbourhood of $p_a$, and $f(x)<f(p_a)$, which is impossible for $v=0$.
+\end{proof}
+
+For $d\ge3$, $n=d+3$, a maximising configuration therefore has non-antipodal
+Gale vectors by Lemma~\ref{l:simpl}, and its type is defined.
+
+\begin{lemma}\label{l:freesum}
+Let $\R^d=L_1\oplus L_2\oplus L_3$ be an orthogonal decomposition with $\dim
+L_j=k_j$, and let $K_j\subset L_j$ be convex bodies of $L_j$ with $0$ in their
+relative interiors. Then
+\[
+d!\,\vol_d\conv(K_1\cup K_2\cup K_3)=\prod_{j=1}^3k_j!\,\vol_{k_j}K_j .
+\]
+In particular the polytope of Theorem~\ref{t:A} has volume $B_d$.
+\end{lemma}
+
+\begin{proof}
+Let $K=\conv(K_1\cup K_2\cup K_3)$ and write $x=x_1+x_2+x_3$ with $x_j\in
+L_j$. Then $x\in K$ if and only if $\sum_j\lVert x_j\rVert_{K_j}\le1$, where
+$\lVert\cdot\rVert_{K_j}$ is the gauge of $K_j$ in $L_j$. Indeed, a convex
+combination of points of the $K_j$ has the form $\sum_js_jz_j$ with $z_j\in
+K_j$ and $\sum_js_j=1$, so that $x_j=s_jz_j$ and $\sum_j\lVert
+x_j\rVert_{K_j}\le1$, and conversely $x=\sum_j\lVert x_j\rVert_{K_j}\,
+(x_j/\lVert x_j\rVert_{K_j})$ is such a combination, completed by the point
+$0\in K$. So the gauge of $K$ is $\sum_j\lVert x_j\rVert_{K_j}$. For a convex
+body $L$ in $\R^r$ with $0$ in its interior,
+$\int_{\R^r}e^{-\lVert y\rVert_L}\,dy=r!\vol_rL$, and the integral for $K$
+factorises. The last statement follows from Corollary~\ref{c:simplex}.
+\end{proof}
+
+\subsection{Three classes}
+\begin{lemma}\label{l:threeclass}
+Let $p_1,\dots,p_n\in\R^d$, $n=d+3$, affinely span $\R^d$, and suppose that
+their Gale vectors are non-antipodal with three classes $C_0,C_1,C_2$, of sizes
+$m_0,m_1,m_2$. Let $D_j$ be the linear span of the differences $p_a-p_b$ with
+$a,b\in C_j$.
+\begin{enumerate}
+\item[(a)] $\R^d=D_0\oplus D_1\oplus D_2$ and $\dim D_j=m_j-1$.
+\item[(b)] If $\{j,l\}\subset\{0,1,2\}$ has two elements, the simplices
+$\conv\{p_s:s\ne a,b\}$ with $a\in C_j$ and $b\in C_l$ triangulate
+$\conv\{p_1,\dots,p_n\}$.
+\item[(c)] If $0$ lies in the affine hull of $\{p_a:a\in C_j\}$ for every $j$,
+then it lies in the relative interior of $\conv\{p_a:a\in C_j\}$ for every $j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Consider the linear map that sends $(\mu_a)\in\R^n$ with
+$\sum_{a\in C_j}\mu_a=0$ for $j=0,1,2$ to $\sum_a\mu_ap_a$. Its domain has
+dimension $n-3=d$, and the image of the part supported on $C_j$ is $D_j$. If
+$\sum_a\mu_ap_a=0$, then $\mu\in\ker M$, so $\mu_a=\ip\xi{g_a}$ for some
+$\xi\in\R^2$ by \eqref{e:image}, and $\ip\xi{G_j}=0$ for every $j$. The class
+sums $G_0$ and $G_1$ are linearly independent, since they lie in the closed
+arcs of two different classes and $-G_1$ lies in the arc of a negative run.
+So $\xi=0$ and the map is injective, hence bijective, which gives (a).
+
+(b) By Lemma~\ref{l:runs} the runs are $C_0,-C_2,C_1,-C_0,C_2,-C_1$, and for
+each pair $\{j,l\}$ the arc between $G_j$ and $G_l$ of length less than $\pi$
+contains two of the six gaps between consecutive runs. For $w$ in one of
+these gaps, the proof of Proposition~\ref{p:type} shows that the pairs
+counted in $A_w(G)$ are exactly the pairs $\{a,b\}$ with $a\in C_j$ and $b\in
+C_l$. Now apply Lemma~\ref{l:cells}.
+
+(c) Let $0=\sum_{a\in C_j}\beta^j_ap_a$ with $\sum_{a\in C_j}\beta^j_a=1$,
+which is possible by assumption. Consider $\mu$ equal to $\beta^0$ on $C_0$,
+to $-\beta^1$ on $C_1$, and to $0$ on $C_2$. Then $\sum_a\mu_a=0$ and
+$\sum_a\mu_ap_a=0$, so $\mu_a=\ip\xi{g_a}$ for some $\xi\ne0$. As $\mu$
+vanishes on $C_2$, the vectors $g_c$, $c\in C_2$, lie on the line $\xi^\perp$.
+The closed arc of $C_0$ meets this line only in the origin, since it contains
+no ray of $C_2$ and no negative ray. So $\ip\xi{g_a}$, $a\in C_0$, all have
+the same sign, and the $\beta^0_a$, which sum to $1$, are all positive. The
+same argument applies to every class.
+\end{proof}
+
+\begin{lemma}\label{l:orth}
+Let $d\ge3$, $n=d+3$, let $p$ be a maximising configuration whose Gale
+vectors have three classes $C_0,C_1,C_2$, and let $j\ne k$. If $a\in C_k$ and
+$q,q'\in C_j$, then $\ip{p_a}{p_q-p_{q'}}=0$.
+\end{lemma}
+
+\begin{proof}
+Let $l$ be the third index. For $x$ near $p_a$ the Gale vectors of $p^{a,x}$
+can be chosen to depend continuously on $x$, by orthonormalising the
+projections of the columns of $G$ onto $\ker M(x)$, where $M(x)$ is the matrix
+of $p^{a,x}$. For $x$ near $p_a$ they are still non-antipodal, rays in
+different runs stay apart, and so the classes do not change. By Lemma~\ref{l:threeclass}(b) for the pair $\{j,l\}$
+and Lemma~\ref{l:cells},
+\[
+d!\,V(p^{a,x})=\sum_{c\in C_j,\ b\in C_l}\lvert\det M_{[n]\setminus\{c,b\}}(x)\rvert
+\]
+for $x$ near $p_a$. Each determinant
+is nonzero at $x=p_a$, and it is an affine function of $x$, since $a$ lies in
+$[n]\setminus\{c,b\}$. So $d!V(p^{a,x})$ is affine near $p_a$, with a gradient
+$\nu$, and by Lemma~\ref{l:simplicial} $\nu=d!\lambda_ap_a$ with $\lambda_a>0$.
+It suffices to show that $\ip\nu{p_q-p_{q'}}=0$, and we may assume $q\ne q'$.
+
+Fix $b\in C_l$. The cells $S=[n]\setminus\{q,b\}$ and $S'=[n]\setminus\{q',b\}$
+share the $d$ points $p_s$, $s\in[n]\setminus\{q,q',b\}$, which span a
+hyperplane, and since the two simplices belong to a triangulation, $p_{q'}\in S$
+and $p_q\in S'$ lie strictly on opposite sides of it. Let $\Phi(y)$ denote the
+determinant of the matrix with columns $(y,1)$ and $(p_s,1)$, $s\in
+[n]\setminus\{q,q',b\}$, in a fixed order, the column of $p_a$ being $(x,1)$.
+Then $\Phi(p_q)$ and $\Phi(p_{q'})$ have opposite signs, and the two terms of
+$S$ and $S'$ add up to $\pm(\Phi(p_q)-\Phi(p_{q'}))$, which is the determinant
+with first column $(p_q-p_{q'},0)$. Its derivative with respect to $x$ in the
+direction $p_q-p_{q'}$ has two equal columns, so it vanishes. For $c\in
+C_j\setminus\{q,q'\}$ the term of $[n]\setminus\{c,b\}$ is, up to a fixed sign,
+a determinant with the columns $(p_q,1)$, $(p_{q'},1)$ and $(x,1)$, and its
+derivative in the direction $p_q-p_{q'}$ replaces $(x,1)$ by
+$(p_q-p_{q'},0)=(p_q,1)-(p_{q'},1)$, so it vanishes as well. Summing over $b$
+and $c$ gives $\ip\nu{p_q-p_{q'}}=0$.
+\end{proof}
+
+Lemma~\ref{l:orth} is a version of \cite[Lemma~2]{hl}, and
+Lemma~\ref{l:simplicial} of \cite[Lemma~1]{hl}, which assume Property Z, a
+local form of maximality. The conclusion of Lemma~\ref{l:simplicial} is also
+stated in \cite[Theorem~8]{fil1} for relative maxima of the volume of points
+on a sphere.
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{t:A}}{Theorem A}}
+Let $d\ge3$, $n=d+3$, and let $p$ be a maximising configuration on $(B^d)^n$,
+with convex hull $P$. By Lemma~\ref{l:maxexist}, $P\in\cP_d(n)$ with vertices
+$p_1,\dots,p_n$ on $S^{d-1}$, and $V^*=v_d(n)\ge B_d$ by
+Lemma~\ref{l:freesum}. By Lemmas~\ref{l:simplicial} and~\ref{l:simpl} the Gale
+vectors of $p$ are non-antipodal. Let $N$ be the number of classes and $\mu$
+the star order of the type. If $N\ge5$, then Corollary~\ref{c:zbound} and
+Corollary~\ref{c:many} give $(d!V^*)^2\le(n/d)^dz(\mu)<(n/d)^d\nu_n=
+(d!B_d)^2$, a contradiction. So $N=3$.
+
+Let $C_0,C_1,C_2$ be the classes and $D_0,D_1,D_2$ as in
+Lemma~\ref{l:threeclass}. By Lemma~\ref{l:orth}, every point $p_a$, $a\in C_k$,
+is orthogonal to $D_j$ for $j\ne k$. Hence $D_j\perp D_k$ for $j\ne k$, the
+decomposition of Lemma~\ref{l:threeclass}(a) is orthogonal, and $p_a\in D_k$
+for $a\in C_k$. In particular $m_k\ge2$, as $p_a\ne0$. The $m_k$ points
+$p_a$, $a\in C_k$, are affinely independent and lie in the linear space $D_k$
+of dimension $m_k-1$, so their affine hull is $D_k$, which contains $0$. By
+Lemma~\ref{l:threeclass}(c), $0$ lies in the relative interior of each simplex
+$\Delta_k=\conv\{p_a:a\in C_k\}$, so $P=\conv(\Delta_0\cup\Delta_1\cup
+\Delta_2)$ and Lemma~\ref{l:freesum} gives
+\[
+d!\,V^*=\prod_{k=0}^2(m_k-1)!\vol_{m_k-1}\Delta_k\le\exp\sum_{k=0}^2
+\chi(m_k-1),\qquad \chi(r)=\tfrac{r+1}2\log(r+1)-\tfrac r2\log r,
+\]
+by Corollary~\ref{c:simplex}, since $\Delta_k$ is inscribed in the unit sphere
+of $D_k$, with equality only if every $\Delta_k$ is regular. The function
+$\chi$ is strictly concave, as $\chi''(r)=\frac12(\frac1{r+1}-\frac1r)<0$, so
+among positive integers $r_0,r_1,r_2$ with sum $d$ the sum
+$\sum_k\chi(r_k)$ is largest exactly when $\lvert r_k-r_{k'}\rvert\le1$ for all
+$k,k'$, and its value there is $\log(d!B_d)$. As $V^*\ge B_d$, all these
+inequalities are equalities: the $\Delta_k$ are regular simplices inscribed in
+$S^{d-1}$, centred at the origin, of dimensions $\lfloor d/3\rfloor$ or
+$\lceil d/3\rceil$, in the mutually orthogonal subspaces $D_k$. So $V^*=B_d$,
+which proves the inequality of Theorem~\ref{t:A} and shows that every
+configuration attaining it is of the stated form. Conversely the stated
+configurations have volume $B_d$ by Lemma~\ref{l:freesum}. Any two of them
+differ by an orthogonal map, since triples of mutually orthogonal subspaces of
+given dimensions are equivalent under the orthogonal group, and so are
+regular simplices inscribed in the unit sphere of a subspace and centred at
+the origin. \qed
+
+For $3\mid d$ the first part of the argument is not needed, since then
+Proposition~\ref{p:three} applies.
+
+
+\section{Further remarks}\label{s:remarks}
+
+\begin{remark}[Two clusters]\label{r:two}
+For $n=d+2$ points the kernel of $M$ is spanned by one unit vector $g$ with
+$\sum_ag_a=0$. The arguments of Lemmas~\ref{l:plucker} and~\ref{l:cells} show
+that the simplices $\conv\{p_s:s\ne a\}$ with $g_a>0$ triangulate the convex
+hull, and that $d!\vol_d\conv\{p_1,\dots,p_n\}=\sqrt{\det
+MM\tr}\cdot\frac12\sum_a\lvert g_a\rvert$. Since $\det MM\tr\le n(n/d)^d$ by
+Lemma~\ref{l:det}, and $\sum_a\lvert g_a\rvert\le\sqrt n$, every
+$d+2$ points in $B^d$ span a volume at most $\frac{n}{2\,d!}(n/d)^{d/2}$. For
+even $d$ this is attained by two regular $(d/2)$-simplices inscribed in
+$S^{d-1}$ in orthogonal subspaces, which recovers the value in
+\cite[Theorem~2]{hl} for even $d$.
+\end{remark}
+
+\begin{remark}[What is left open]\label{r:open}
+The third question of Problem~1, whether every cyclic polytope in
+$\cP_d(d+3)$ with Property Z is congruent to $C_d(d+3)$, is not addressed
+here.
+For more vertices, the method of Section~\ref{s:gale} expresses the volume
+through Gale vectors in $\R^{n-d-1}$, and Lemma~\ref{l:det} still applies,
+but the planar arguments of Sections~\ref{s:type} to~\ref{s:five} do not.
+\end{remark}
+
+\appendix
+\section{Companion computations}\label{s:anc}
+
+The source of this paper is accompanied by two Python programs, which use
+only the standard library. Run from a directory that contains \texttt{main.tex}
+and the folder \texttt{anc}, the program \texttt{anc/replay.py} binds the
+exact text of \texttt{main.tex} by its SHA-256 digest and recomputes, in exact
+rational arithmetic where possible, the following.
+\begin{enumerate}
+\item The formulas and constants printed in the paper, each compared with the
+text.
+\item The identities of Lemma~\ref{l:majorant} as polynomial identities in
+$c$, and Lemmas~\ref{l:plucker}, \ref{l:cells} and~\ref{l:average} on random
+rational configurations against volumes computed by facet enumeration.
+\item The class-sum formula of Proposition~\ref{p:type}, the circulant
+identities of Lemma~\ref{l:circ}, and Proposition~\ref{p:sigma}, comparing
+$1/x_*(\mu)$ with the largest eigenvalue of the Hermitian form.
+\item The identities in the proof of Lemma~\ref{l:trace} as polynomial
+identities, and \eqref{e:mergetrace}, \eqref{e:arctan} and the conclusion of
+Proposition~\ref{p:merge} on random sequences $\mu$.
+\item The computation in the proof of Proposition~\ref{p:five}, for all
+$658007$ compositions of $6\le n\le40$ into five positive parts, and
+Lemma~\ref{l:qnu}.
+\item Theorem~\ref{t:B} and Lemma~\ref{l:compare} on cyclic polytopes with
+rational points on the moment curve and on $C_d(N)$, and the equality
+configurations of Theorem~\ref{t:A} for $3\le d\le9$.
+\end{enumerate}
+The program \texttt{anc/control.py} changes one printed constant at a time in
+a copy of \texttt{main.tex} and confirms that the replay then fails. The
+replay takes about half a minute on one core.
+
+\begin{thebibliography}{99}
+
+\bibitem{bbbh}
+F.~A.~Bartha, F.~Bencs, K.~J.~B\"or\"oczky and D.~Hug, \emph{Extremizers and
+stability of the Betke--Weil inequality}, 2021. \arx{2103.11672}.
+
+\bibitem{bh}
+J.~D.~Berman and K.~Hanes, \emph{Volumes of polyhedra inscribed in the unit
+sphere in $E^3$}, Math. Ann. \textbf{188} (1970), 78--84.
+\doi{10.1007/BF01435416}.
+
+\bibitem{be}
+U.~Betke, \emph{Mixed volumes of polytopes}, Arch. Math. \textbf{58} (1992),
+388--391. \doi{10.1007/BF01189930}.
+
+\bibitem{bw}
+U.~Betke and W.~Weil, \emph{Isoperimetric inequalities for the mixed area of
+plane convex sets}, Arch. Math. \textbf{57} (1991), 501--507.
+\doi{10.1007/BF01246750}.
+
+\bibitem{drs}
+J.~A.~De~Loera, J.~Rambau and F.~Santos, \emph{Triangulations. Structures for
+algorithms and applications}, Algorithms and Computation in Mathematics
+\textbf{25}, Springer, Berlin, 2010.
+
+\bibitem{er}
+L.~Eriksson, \href{https://airr.science/papers/ARR-2026-69NAJGNZV58SM8MH/}{\emph{Maximal
+codimension-two projections of the regular simplex: all-dimension resolution
+of Filliman's conjecture via skew-symmetric Gale contraction}}, preprint
+ARR-2026-69NAJGNZV58SM8MH, version 1, AIRR.SCIENCE, December 2026.
+
+\bibitem{ft}
+L.~Fejes T\'oth, \emph{Regular figures}, Pergamon Press, Oxford, 1964.
+
+\bibitem{fil1}
+P.~Filliman, \emph{Exterior algebra and projections of polytopes}, Discrete
+Comput. Geom. \textbf{5} (1990), 305--322. \doi{10.1007/BF02187792}.
+
+\bibitem{fil2}
+P.~Filliman, \emph{The extreme projections of the regular simplex}, Trans.
+Amer. Math. Soc. \textbf{317} (1990), 611--629.
+\doi{10.1090/S0002-9947-1990-0989573-6}.
+
+\bibitem{gale}
+D.~Gale, \emph{Neighborly and cyclic polytopes}, in: Convexity, Proc. Sympos.
+Pure Math. \textbf{7}, Amer. Math. Soc., Providence, RI, 1963, 225--232.
+\doi{10.1090/pspum/007/0152944}.
+
+\bibitem{hoe1}
+S.~Hoehner, \emph{On maximum volume polytopes inscribed in the sphere}, 2026.
+\arx{2611.10777}.
+
+\bibitem{hoe}
+S.~Hoehner and J.~Ledford, \emph{The maximum volume polytope with nine
+vertices inscribed in the sphere}, 2026. \arx{2608.04392}.
+
+\bibitem{ho}
+\'A.~G.~Horv\'ath, \emph{Volume of convex hull of two bodies and related
+problems}, in: Discrete Geometry and Symmetry, Springer Proc. Math. Stat.
+\textbf{234}, Springer, Cham, 2018, 201--224.
+\doi{10.1007/978-3-319-78434-2_11}. Problem numbers refer to \arx{1509.08859v2}.
+
+\bibitem{hl}
+\'A.~G.~Horv\'ath and Z.~L\'angi, \emph{Maximum volume polytopes inscribed in
+the unit sphere}, Monatsh. Math. \textbf{181} (2016), 341--354.
+\doi{10.1007/s00605-016-0949-2}. Numbering refers to \arx{1402.6496v3}.
+
+\bibitem{iv}
+G.~Ivanov, \emph{The maximal volume of projections of the cross-polytope},
+2026. \arx{2607.12072}.
+
+\bibitem{me1}
+C.~Medgyes, \emph{Inscribed $4$-polytopes of maximal volume with seven and
+eight vertices}, 2026. \arx{2610.26886}.
+
+\bibitem{me2}
+C.~Medgyes, \emph{The inscribed $4$-polytope of maximal volume with nine
+vertices}, 2026. \arx{2611.10078}.
+
+\bibitem{me3}
+C.~Medgyes, \emph{The inscribed $4$-polytope of maximal volume with ten
+vertices}, 2026. \arx{2611.14674}.
+
+\bibitem{nt}
+P.~Nayar and T.~Tkocz, \emph{Extremal sections and projections of certain
+convex bodies: a survey}, in: Harmonic Analysis and Convexity, Adv. Anal.
+Geom. \textbf{9}, De Gruyter, Berlin, 2023, 343--390.
+\doi{10.1515/9783110775389-008}. Section numbers refer to \arx{2210.00885v3}.
+
+\bibitem{zi}
+G.~M.~Ziegler, \emph{Lectures on polytopes}, Graduate Texts in Mathematics
+\textbf{152}, Springer, New York, 1995.
+
+\end{thebibliography}
+\end{document}

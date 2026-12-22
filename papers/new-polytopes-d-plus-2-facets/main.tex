@@ -1,0 +1,1005 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.20in,textheight=9.20in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Isoperimetry for polytopes with d+2 facets},
+ pdfauthor={Wren Aquila},pdfsubject={Convex geometry},
+ pdfkeywords={Facet number, isoperimetric inequality, simplex section,
+ Gaussian maximum}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Isoperimetry for polytopes with $d+2$ facets]
+ {Isoperimetry for polytopes with $d+2$ facets}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 52B60. Secondary 52A40, 52A38, 60E15}
+\keywords{Isoperimetric inequality, facet centroid, circumscribed polytope,
+simplex section, Gaussian maximum}
+\begin{document}
+\begin{abstract}
+Among convex $d$-polytopes of given volume with at most $d+2$ facets,
+the least surface area is attained precisely by orthogonal products of
+two regular simplices of equal inradius whose dimensions differ by at
+most one. We classify all polytopes with $d+2$ facets circumscribed
+about a ball with each contact point at the centroid of its facet.
+The facet slacks give a section of a simplex by one linear equation.
+Conditional means of independent exponentials and a bound on sign
+changes force the coefficients of this equation to take just one
+distinct value of each sign. For each fixed $d\ge3$ and every
+sufficiently small positive threshold, the facet normals of the
+minimising product also minimise the distribution function of the
+maximum of $d+2$ standard Gaussian projections in $\R^d$, uniquely up
+to orthogonal maps and relabelling.
+\end{abstract}
+\maketitle
+
+\section{The facet problem}
+
+How small can the surface area of a polytope of prescribed volume be
+if we allow one facet more than a simplex? We solve this case of the
+Lindel\"of problem in every dimension. The key is to determine all the
+possible shapes satisfying the classical necessary condition on the
+facet centroids.
+
+Throughout, polytopes are convex and full-dimensional in their
+ambient spaces. Write $V$ for volume, $S$ for surface area and $B^d$
+for the closed unit ball centred at the origin of $\R^d$. Let
+$\Delta_j$ be a regular $j$-simplex centred at the origin with
+inradius one, including $\Delta_1=[-1,1]$. Put
+\[
+ T_j=\vol_j(\Delta_j)=\frac{j^{j/2}(j+1)^{(j+1)/2}}{j!},\qquad
+ a=\lfloor d/2\rfloor,\quad b=\lceil d/2\rceil,\quad M_d=T_aT_b .
+\]
+Indeed, the unit facet normals of $\Delta_j$ have mutual inner
+products $-1/j$, and multiplying each by $-j$ gives its opposite
+vertex. The Gram matrix of the edges at a vertex is
+$j(j+1)(I_j+\one\one\tr)$, of determinant $[j(j+1)]^j(j+1)$.
+All products below are in orthogonal subspaces.
+
+\begin{theorem}\label{main}
+For $d\ge2$, let $K\subset\R^d$ be a polytope with at most $d+2$ facets.
+Then
+\begin{equation}\label{bound}
+ Q(K):=\frac{S(K)^d}{d^d V(K)^{d-1}}\ge M_d .
+\end{equation}
+Equality holds precisely for similarities of $\Delta_a\times\Delta_b$.
+If $K$ contains $B^d$, then $V(K)\ge M_d$, with equality precisely
+for orthogonal images of the centred product.
+\end{theorem}
+
+In particular, a four-polytope with at most six facets satisfies
+$S^4/V^3\ge6912$. The minimiser is a product of two congruent
+equilateral triangles. Its volume at unit inradius is $27$.
+
+\newpage
+\subsection{Classical cases and related problems}
+The square is the classical polygon case \cite[Theorem~7.7.2]{bfr}.
+For five faces in three dimensions, Sucksdorff
+\cite[pp.~91 and 109]{suck} obtained the
+regular triangular prism of height twice the inradius of its base,
+giving $M_3=6\sqrt3$. Catalan's note on p.~109 already records the
+sphere and face-centroid principle, with a tentative attribution to
+Steiner. The prism result is also stated by Gallagher, Ghang, Hu,
+Martin, Miller, Perpetua and Waruhiu \cite[Theorem~5.10]{gall}.
+For the classical three-dimensional problem see Steinitz \cite{ste}
+and the historical references in \cite[p.~4]{abr}.
+With just $d+1$ facets the
+stronger bound $Q\ge T_d$ is the classical simplex inequality
+\cite[Theorem~6]{bez}.
+
+Ball, B\"or\"oczky and Naor \cite[Theorem~1 and p.~4]{bbn}
+give bounds up to absolute factors for the minimum of
+$S/V^{(d-1)/d}$ at general facet counts and discuss several exact
+cases. In dimension four the minima at eight and at $120$ facets are
+attained by the cube and the regular $120$-cell, respectively
+\cite[Theorem~1]{aquila}. In 2019 Bezdek and L\'angi \cite[p.~7]{bez}
+recorded the exact minimum as still open for every number of facets
+above $d+1$ when $d>3$. We are unaware of a previous solution at
+$d+2$ facets for $d\ge4$.
+
+The theorem of B\"or\"oczky and B\"or\"oczky \cite{bb} concerns
+isoperimetry with $d+2$ \emph{vertices}, as recorded in
+\cite[p.~4]{bbn} and \cite[p.~1]{basit}. Kind and Kleinschmidt
+\cite{kk} maximised the volume spanned by $d+2$ points of unit
+diameter. For minimum volume around a ball with at most $d+2$
+vertices see Basit and L\'angi \cite[Theorem~3]{basit}.
+The inscribed problem of Horv\'ath and L\'angi
+\cite[Theorem~2]{hl} is especially close.
+The polar of our centred product is the convex hull of two regular
+simplices of unit circumradius in orthogonal subspaces, precisely
+the maximum-volume inscribed polytope with $d+2$ vertices found by
+Horv\'ath and L\'angi.
+For the circumscribed problem one must minimise the volume of the
+\emph{polar} of the hull. Maximising the volume of the hull alone
+does not give this comparison.
+
+One restricted case follows from Petty's theorem \cite{petty}
+as stated by Ball, B\"or\"oczky and Naor \cite[(22)]{bbn}.
+A body minimises surface area under
+volume-preserving affine maps exactly when its surface area measure
+is isotropic. For $P=\Delta_j\times\Delta_l$, $j+l=d$, the facets
+from the first factor contribute $V(P)I_j$ on its span to
+$\sum_F |F|u_Fu_F\tr$, where $u_F$ is the outer unit normal.
+Indeed their total area is $jV(P)$ and the normals form a regular
+simplex. The other factor contributes $V(P)I_l$ on the complementary
+span. Thus $Q\ge T_jT_l$ on the whole affine class of this product,
+with equality only up to similarity by the uniqueness in
+\cite[p.~9]{bbn}.
+This covers affine images of products of arbitrary simplices of
+these dimensions. The facet count also admits realisations outside
+these affine classes.
+
+\subsection{The metric classification}
+Call a polytope \emph{tangential} if it contains the unit ball and
+every facet is tangent to that ball. The condition we use is
+\begin{equation}\label{contact}
+ \text{the centroid of each facet is its point of tangency.}
+\end{equation}
+For a polytope $P'$ in an $(n-1)$-space and a unit vector $e$
+perpendicular to that space define
+\begin{equation}\label{pyr}
+ \mathcal P_n(P')=\conv\big(\{-ne\}\cup(e+\gamma_n P')\big),
+ \qquad \gamma_n=\sqrt{\frac{n+1}{n-1}} .
+\end{equation}
+The choice of $e$ matters only up to an orthogonal map.
+
+\begin{theorem}\label{class}
+A tangential $d$-polytope with exactly $d+2$ facets satisfies
+\eqref{contact} if and only if, up to an orthogonal map, it is obtained
+as follows. Start with $\Delta_j\times\Delta_l$ for integers $j,l\ge1$
+with $j+l\le d$. Apply $\mathcal P_n$ successively for
+$n=j+l+1,\ldots,d$, allowing no steps. Each step multiplies volume by
+\[
+ R_n=\frac{n+1}{n}\left(\frac{n+1}{n-1}\right)^{(n-1)/2}
+     =\frac{T_n}{T_{n-1}} .
+\]
+The final volume is $T_jT_l T_d/T_{j+l}$.
+\end{theorem}
+
+The combinatorial types are classical. The simple types are the
+products of two simplices by Przes\l awski and Yost
+\cite[Lemma~10(i)]{py}. A nonsimple vertex lies on all but one of
+the facets. Every other vertex lies on the remaining facet, since
+otherwise its incident planes would also meet at the first vertex.
+Thus the polytope is a pyramid. Condition \eqref{contact} determines
+the metric data as well, including the relative position of the
+factors and the precise geometry of each pyramid.
+
+We first derive the condition at a minimum. The classification turns
+on a feature of $d+2$ normals. After normalisation their linear
+relations form a plane, and the facet areas supply one distinguished
+line in that plane. A vector along the remaining direction describes
+the polytope as a hyperplane section of a simplex. In
+Sections~\ref{sec:slack}--\ref{sec:count} we show how the centroid
+condition restricts that vector. Section~\ref{sec:shapes} proves
+Theorems~\ref{class} and \ref{main}. In Section~\ref{sec:gauss}
+we use the same equations to prove rigidity to first order and
+deduce the Gaussian result.
+
+\section{Reduction and first variation}\label{sec:reduce}
+
+Let $u_1,\ldots,u_m$ be the distinct outer unit facet normals of
+$K$. They positively span $\R^d$, since otherwise $K$ contains a
+ray. Hence the intersection
+\[
+ P=P(u)=\{y\in\R^d:\ip{u_i}{y}\le1,\ 1\le i\le m\}
+\]
+is bounded. Each plane carries a facet, since at $u_i$ all other
+inequalities are strict.
+
+The reduction to $P$ goes back to Lindel\"of \cite{lind} in
+dimension three. For arbitrary dimension see
+\cite[Theorems~4--5]{bez} and \cite[Theorem~8]{bbn}.
+Indeed the support function of $P$ is one at the $u_i$, so the
+mixed volume formula and Minkowski's first inequality give
+\begin{equation}\label{red}
+ S(K)=d V(K[d-1],P)\ge d V(K)^{(d-1)/d}V(P)^{1/d}.
+\end{equation}
+Here $K[d-1]$ denotes $d-1$ copies of $K$. See Minkowski
+\cite{mink} and Schneider \cite[Chapters~5 and~7]{schneider}.
+Equality holds if and only if $K$ is a translate of a positive
+dilate of $P$, see also \cite[Theorem~7.7.1]{bfr}.
+As $S(P)=dV(P)$ by decomposition into pyramids,
+\eqref{red} gives $Q(K)\ge Q(P)=V(P)$. Also $B^d\subseteq K$
+implies $P\subseteq K$, with strict volume inequality for proper
+inclusion.
+
+\subsection{Existence}
+Take a minimising sequence of such tangent intersections with at
+most $d+2$ facets, repeating entries to give lists of length $d+2$.
+Volumes are bounded, so all intersections lie in a common ball
+of radius $R$. In fact a point $y\ne0$ in one of them gives a cone
+in it of volume $\vol_{d-1}(B^{d-1})|y|/d$, with base the central
+unit ball perpendicular to $y$. Pass to a subsequence on which
+the lists converge. On the unit sphere $\max_i\ip{u_i}{w}\ge1/R$
+and these maxima converge uniformly as functions of $w$. Their
+reciprocals, the radial functions, thus converge uniformly as well.
+Integration gives convergence of volumes and hence a minimiser.
+Any new unit direction is strictly inside all the old half-spaces
+at its contact point. Its tangent plane would cut off positive
+volume. Thus every minimiser has exactly $d+2$ distinct normals.
+
+\subsection{Facet centroids}
+For a local volume minimum with a prescribed number of facets
+containing a convex body, Klee \cite[p.~143, Corollary~(i)]{klee}
+places each facet centroid in the contained body. For the ball
+this gives \eqref{contact}. We give the derivative since we need
+it again.
+
+Write $F_i$ for a facet of $P$, $c_i$ for its centroid and $|F_i|$
+for its area. Vary only $u_i$ on the unit sphere with initial
+velocity $v\perp u_i$. The derivative of volume is
+\begin{equation}\label{first}
+ -\int_{F_i}\ip{v}{y}\dd S(y)=-|F_i|\ip{v}{c_i-u_i}.
+\end{equation}
+To see this, slice along the lines $z+\R u_i$, $z\in u_i^\perp$,
+using the initial normal. On a smooth curve of normals the moving
+upper cut has height $1-s\ip{v}{z}+O(s^2)$ uniformly on bounded
+sets. The other constraints give a fixed interval on each line.
+The length left by the cut changes by at most the change of height.
+Nearby intersections are uniformly bounded by openness of positive
+spanning. Except on the null boundary of the projected facet, the
+cut contributes its height derivative on that projection and zero
+elsewhere. Dominated convergence proves \eqref{first}, including
+at a nonsimple polytope. Both signs of $v$ are feasible, and
+$c_i-u_i$ is tangent to the sphere at $u_i$. This proves
+\eqref{contact} at a minimum.
+
+Put $p_i=|F_i|/(dV(P))$ and let $\bar y$ be the centroid of $P$.
+For any such tangent intersection,
+\begin{equation}\label{flux}
+ \sum_i p_i=1,\qquad \sum_i p_i u_i=0,\qquad
+ d\sum_i p_i c_i u_i\tr=I_d,\qquad
+ \bar y=\frac d{d+1}\sum_i p_i c_i .
+\end{equation}
+The two middle identities follow by divergence applied to constants
+and linear functions. The pyramid over $F_i$ from the origin has
+volume fraction $p_i$ and centroid $dc_i/(d+1)$, giving the others.
+Under \eqref{contact} we therefore have
+\begin{equation}\label{iso}
+ d\sum_i p_i u_i u_i\tr=I_d,\qquad \bar y=0 .
+\end{equation}
+
+\section{A simplex section and its conditional means}\label{sec:slack}
+
+Assume for now only that $P$ is tangential with $m=d+2$ facets and
+satisfies \eqref{contact}. Let $U$ have columns $\sqrt{dp_i}\,u_i$.
+By \eqref{iso} its rows are orthonormal. Its two-dimensional
+kernel contains the unit vector $v=(\sqrt{p_i})_i$ by \eqref{flux}.
+Complete $v$ to an orthonormal basis of the kernel with
+$q=(\sqrt{(d+1)p_i}\,x_i)_i$. The diagonal and off-diagonal
+entries of $U\tr U+vv\tr+qq\tr=I_m$ give
+\begin{equation}\label{gram}
+ p_i=\frac1{(d+1)(1+x_i^2)},\qquad
+ \ip{u_i}{u_j}=-\frac{1+(d+1)x_ix_j}{d}\quad(i\ne j).
+\end{equation}
+The equations $v\tr q=0$, $q\tr q=1$ and $Uq=0$ give
+\begin{equation}\label{balance}
+ \sum_i\frac{x_i}{1+x_i^2}=0,\qquad
+ \sum_i\frac{x_i^2}{1+x_i^2}=1,\qquad
+ \sum_i p_i x_i u_i=0 .
+\end{equation}
+Both signs occur, each at least twice. Otherwise, since
+$\sum_i p_i x_i=0$, the last identity would express one unit
+normal as a convex combination of distinct others, all of which
+have inner product strictly less than one with it.
+
+\subsection{The section}
+The normalised slacks $z_i=p_i(1-\ip{u_i}{y})$ map $P$ affinely onto
+\begin{equation}\label{slack}
+ \Sigma=\{z\in\R^m:z\ge0,\ \one\tr z=1,\ x\tr z=0\}.
+\end{equation}
+Indeed the two equations follow from \eqref{flux} and the kernel
+relations. The map has rank $d$, equal to the dimension of the
+affine plane. It takes the uniform law to the uniform law on
+$\Sigma$, whose centroid is $p$ by \eqref{iso}. The same normalised
+slacks in dimension four and the exponential density of the
+six-facet section occur in the reverse Loomis--Whitney paper
+\cite[Lemma~3.1 and Section~4.1]{fangslack}. For general volume
+formulas for simplex sections see Dirksen \cite[Theorem~1]{dirk}.
+
+Let $Y_i$ be independent exponentials of mean one. Condition on
+$x\tr Y=0$ by taking density proportional to $\exp(-\one\tr Y)$ on
+the nonnegative part of this hyperplane with respect to hyperplane
+area. Slicing again by $r=\one\tr Y$, the section at $r>0$ is
+$r\Sigma$. The coarea factors $1/|x|$ and
+$1/|\operatorname{proj}_{x^\perp}\one|$ are constant and finite.
+Section volume scales as $r^d$. Thus $Y/r$ is uniform on $\Sigma$
+and independent of $r$, whose density is $r^d e^{-r}/d!$.
+In particular
+\begin{equation}\label{mean}
+ \E[Y_i\mid x\tr Y=0]=(d+1)p_i=\frac1{1+x_i^2}.
+\end{equation}
+This is the first-moment density at zero divided by the ordinary
+density there. Both slice integrals are continuous at zero. Eliminate
+a coordinate with nonzero coefficient. Its factor at value $s$ is
+$\mathbf 1_{\{s\ge0\}}e^{-s}$ or $\mathbf 1_{\{s\ge0\}}s e^{-s}$,
+both bounded. The remaining exponential density times at most one
+linear factor gives domination, and the boundary $s=0$ is null in
+the remaining variables. The denominator is positive as both signs
+occur.
+
+\section{Zeros and their slopes}\label{sec:slope}
+
+We use \eqref{mean} to put all the nonzero coefficients among the
+zeros of one function. What will matter is that every one of these
+zeros has positive derivative, even when several coefficients agree.
+
+There are close precedents in the study of sections of a regular
+simplex. Brazitikos and Pandis \cite[(4.3)--(4.6)]{bp} use integration
+by parts and obtain the factor $r+1$ for a value of multiplicity $r$.
+Ambrus and G\'argy\'an \cite[Theorem~2 and Lemmas~6--9]{ag} bound
+the number of distinct nonzero coordinates of a critical central
+section by three, using exponential densities, Laplace transforms and
+sign changes. Here the section need not be central. In place of the
+quadratic expression in \cite[(2.4)]{ag}, the right side of
+\eqref{mean} gives a rational function.
+
+Let $h$ be the density of $x\tr Y$ and $H$ its characteristic
+function. Put $D_z(u)=1-\ii uz$ for a real test argument $z$. Then
+\[
+ H(u)=\prod_i D_{x_i}(u)^{-1}.
+\]
+There are at least four nonzero coefficients, so
+$(1+u^2)|H(u)|$ is integrable and $h$ is $C^2$ by Fourier inversion.
+On each open half-line it is a finite sum of polynomials times
+decaying exponentials, by partial fractions.
+
+For $g$ of at most quadratic growth put
+\[
+ [g]=\frac{1}{2\pi h(0)}\int_{\R}g(u)H(u)\dd u,\qquad
+ L_z(u)=\frac{z+\ii u}{D_z(u)},\qquad F(z)=[L_z].
+\]
+The brackets are linear and $[1]=1$. By conjugate symmetry $F$ is
+real. With the list $x$ held fixed we have
+\begin{equation}\label{der}
+ \partial_z L_z=\frac{1-u^2}{D_z^2},\qquad
+ |\partial_z L_z|=\frac{|1-u^2|}{1+u^2z^2}\le 1+u^2 .
+\end{equation}
+Dominated convergence gives $F\in C^1(\R)$, including at zero.
+
+Weighting the law by $Y_j$ replaces $H$ by $H/D_{x_j}$, since it
+squares the exponential transform factor for that coordinate.
+Fourier inversion and \eqref{mean} give
+\begin{equation}\label{zeros}
+ [D_{x_j}^{-1}]=\frac{1}{1+x_j^2},\qquad
+ 1+zL_z=\frac{1+z^2}{D_z},\qquad F(x_j)=0\quad(x_j\ne0).
+\end{equation}
+
+\begin{lemma}\label{slope}
+We have $F(0)=0$. If $z\ne0$ occurs $r$ times among the $x_i$, then
+\begin{equation}\label{slopeeq}
+ (1+z^2)F'(z)=\frac{2}{r+1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $v=\ii u$ in the following calculations and let $\nu$ be the
+number of nonzero entries, counted with repetitions. Since
+$H'/(\ii H)=\sum_i x_i/D_{x_i}$, integrating
+$(v^2 H)'/\ii$ over the real line yields
+\[
+ 0=2[v]+\sum_{x_i\ne0}\left[\frac{x_i v^2}{D_{x_i}}\right]
+   =(2-\nu)F(0)+\sum_{x_i\ne0}\left[\frac{v}{D_{x_i}}\right].
+\]
+Indeed $x_i v^2/D_{x_i}=v/D_{x_i}-v$ and $L_0=v$.
+For each term of the last sum \eqref{zeros} gives
+$[v/D_{x_i}]=-x_i/(1+x_i^2)$. The sum vanishes by \eqref{balance}
+and $\nu\ge4$, proving the first assertion.
+
+For the second assertion write $\ell_i=L_{x_i}$. The identities
+\begin{equation}\label{cross}
+ 1+L_zL_y=\frac{1+zy}{z-y}(L_z-L_y)\quad(z\ne y),\qquad
+ (1+z^2)\partial_z L_z=1+L_z^2
+\end{equation}
+give $[\ell_i\ell_j]=-1$ for distinct nonzero values and
+$\lambda:=(1+z^2)F'(z)=1+[L_z^2]$.
+Put $w_i=x_i^2/(1+x_i^2)$ and $w=z^2/(1+z^2)$. By \eqref{balance},
+\[
+ \frac{H'}{\ii H}
+   =\sum_i\left(\frac{x_i}{1+x_i^2}+w_i\ell_i\right)
+   =\sum_i w_i\ell_i,\qquad
+ \frac{\partial_u L_z}{\ii}=\frac{(1+zL_z)^2}{1+z^2}.
+\]
+Integrate $(L_z H)'/\ii$ over the line. As in the first part,
+the boundary term vanishes by the decay of $H$. The $r$ occurrences
+of $z$ have total weight $rw$, and zero entries have weight zero.
+Using \eqref{zeros}, \eqref{cross} and $\sum_i w_i=1$, we obtain
+\[
+ 0=\frac{1+z^2(\lambda-1)}{1+z^2}
+       +rw(\lambda-1)-(1-rw)=w\big((r+1)\lambda-2\big).
+\]
+Since $w>0$ this proves \eqref{slopeeq}.
+\end{proof}
+
+\section{Counting the distinct values}\label{sec:count}
+
+Count sign changes by the supremum of the number of alternations
+on finite increasing lists of points with nonzero values.
+
+\begin{lemma}\label{var}
+The function $k=h+h''$ has at most two sign changes on $\R$.
+It is positive sufficiently far out on both sides.
+\end{lemma}
+\begin{proof}
+We use the elementary one-sided exponential case of the
+variation-diminishing property of P\'olya frequency functions
+\cite{schoenberg}. For scale $c>0$, convolution with the exponential
+density takes a signed measure $\sigma$ to
+\[
+ c^{-1}e^{-t/c}\int_{(-\infty,t]}e^{z/c}\dd\sigma(z).
+\]
+For finitely many atoms the partial sums have at most the sign
+changes of the ordered masses. Indeed the first nonzero sum in an
+alternating list needs a mass of that sign at or before its endpoint.
+Each subsequent alternation needs a mass of the new sign in the
+intervening interval. The same argument for integrals of signed
+densities selects points of the corresponding signs. Reflection
+handles the other orientation.
+
+Take $0<\epsilon<1$ and start with the three masses
+\[
+ \epsilon^{-2}\delta_{-\epsilon}
+ +(1-2\epsilon^{-2})\delta_0+\epsilon^{-2}\delta_{\epsilon}.
+\]
+Convolving successively with the laws of $x_iY_i$ for $x_i\ne0$
+gives
+\[
+ h(t)+\frac{h(t-\epsilon)-2h(t)+h(t+\epsilon)}{\epsilon^2}.
+\]
+The pointwise limit $k$ has at most two sign changes, since strict
+alternating signs on any fixed finite list would persist.
+On each tail the slowest decaying nonzero term of $h$ has positive
+leading coefficient in $|t|$, as $h>0$ on the line by convolution
+of the positive and negative sums. Applying $1+\partial_t^2$
+multiplies this coefficient by $1+\beta^2$ for decay rate $\beta$.
+\end{proof}
+
+We recall Descartes' rule of signs for Laplace transforms, in the
+form of the Laguerre--P\'olya lemma \cite[pp.~996--997]{polya},
+\cite[Lemma~6]{ag}. If a continuous function $g$ on $[0,\infty)$
+is nonzero somewhere, decays exponentially and has $s$ sign changes,
+then its Laplace transform has at most $s$ distinct positive zeros.
+For completeness, induct on the actual number of sign changes.
+When $s=0$ the integral has constant strict sign. Otherwise choose
+a point $a$ separating two consecutive runs of opposite signs,
+allowing any point of an intervening zero interval. Multiplication
+by $a-t$ removes one sign change. The derivative of
+\[
+ e^{az}\int_0^\infty e^{-zt}g(t)\dd t
+\]
+is $e^{az}$ times the transform of $(a-t)g(t)$. Rolle's theorem
+applied to any finite list of zeros proves the induction step.
+
+\pagebreak[3]
+\begin{proposition}\label{two}
+The $x_i$ take exactly one distinct positive value and one distinct
+negative value, with zero also possible.
+\end{proposition}
+\begin{proof}
+Use $D_z(u)^{-2}=\int_0^\infty s e^{-s}e^{\ii uzs}\dd s$ in
+\eqref{der}. Fourier inversion gives
+\begin{align}
+ h(0)F'(z)
+ &=\frac1{2\pi}\int_\R (1-u^2)H(u)D_z(u)^{-2}\dd u
+   =\int_0^\infty s e^{-s} k(-zs)\dd s \notag\\
+ &=\frac1{z^2}\int_0^\infty t e^{-t/|z|}
+              k(-\operatorname{sgn}(z)t)\dd t\qquad(z\ne0).
+ \label{lap}
+\end{align}
+Fubini applies by integrability of $(1+u^2)|H|$. The two signs of
+$z$ use opposite half-lines of $k$. Their sign-change counts sum to
+at most two by Lemma~\ref{var}, since the two lists witnessing the
+counts can be concatenated. Neither restriction vanishes identically.
+The Laplace rule therefore allows at most two distinct nonzero zeros
+of $F'$ in total.
+
+Suppose $0<a<b$ are two coefficient values. Both are zeros of $F$
+with positive derivative. Between them $F'$ must be negative
+somewhere, by the mean value theorem, so it has two distinct zeros
+in $(a,b)$. Since $F(0)=F(a)=0$, Rolle's theorem gives a third in
+$(0,a)$. This is impossible. The same argument applies on the
+negative side, and both signs occur.
+\end{proof}
+
+\subsection{Relation to sections at prescribed distance}
+There is another way to see the role of \eqref{mean}. The paper
+\cite[Section~4.1, equations (24)--(26)]{fangoffset} uses a homogeneous
+divided-difference identity and an integrating factor for sections
+at prescribed distance from the centroid. We give the specialisation,
+since the right side takes a particularly simple form here.
+
+Put $E(z)=[\ii u/D_z]$, $\eta(z)=z/(1+z^2)$ and
+$G(z)=E(z)+\eta(z)=F(z)/(1+z^2)$. Sum over the $\nu$ nonzero entries
+with repetitions. For $z\ne0$ away from these entries, the identity
+between (24) and (25) of \cite{fangoffset}, with the Fourier sign
+reversed, reads
+\[
+ zE'(z)+\sum_i x_i\frac{E(z)-E(x_i)}{z-x_i}=-2E(z).
+\]
+Indeed $h(0)E(z)$ is homogeneous of degree $-2$ in $x,z$ under
+positive dilations by change of integration variable. Its derivative
+in $x_i$ is $h(0)$ times the indicated divided difference, by
+differentiation under the integral. The additional factor
+$\ii u/D_{x_i}$ is locally uniformly bounded for $x_i\ne0$.
+Apply Euler's identity before dividing by $h(0)$. By \eqref{balance},
+\[
+ \sum_i x_i\frac{\eta(z)-\eta(x_i)}{z-x_i}
+   =\sum_i\frac{x_i(1-zx_i)}{(1+z^2)(1+x_i^2)}=-\eta(z).
+\]
+Since $G(x_i)=0$, this gives
+\[
+ zG'(z)+\left(2+\sum_i\frac{x_i}{z-x_i}\right)G(z)
+    =\frac{2z}{(1+z^2)^2}.
+\]
+For $I(z)=|z|^{2-\nu}\prod_i|z-x_i|$ we obtain
+$(IG)'=2I/(1+z^2)^2>0$ between consecutive values of the same
+sign. Yet $IG$ would vanish at both ends. This also proves
+Proposition~\ref{two}.
+
+\section{Products and pyramids}\label{sec:shapes}
+
+\begin{proof}[Proof of Theorem~\ref{class}]
+First suppose all $x_i$ are nonzero. By \eqref{gram} and
+Proposition~\ref{two}, the two basis vectors $v,q$ of the kernel of
+$U$ are constant on each of two groups. They therefore span the
+whole space of vectors constant on each group. Thus $U\tr U$ is
+the direct sum of the projections
+$I_r-\one\one\tr/r$ for the two group sizes $r$. The unscaled
+normals in a group have inner product $-1/(r-1)$ for every pair
+of distinct members, and the spans of the groups are perpendicular.
+Writing $j,l$ for the group sizes minus one gives
+$P=\Delta_j\times\Delta_l$ up to an orthogonal map.
+
+Suppose next that $x_i=0$. Since at least four entries are nonzero
+we have $d\ge3$. By \eqref{gram}, $\ip{u_i}{u_j}=-1/d$ for all
+$j\ne i$. Write
+\[
+ e=u_i,\qquad u_j=-e/d+\sqrt{1-d^{-2}}\,v_j,\qquad
+ P'=\{z\in e^\perp:\ip{v_j}{z}\le1\text{ for }j\ne i\}.
+\]
+The $v_j$ are distinct unit vectors and positively span $e^\perp$
+by projection. At height $t$ in the $e$ direction the section is
+\[
+ te+\frac{1+t/d}{\sqrt{1-d^{-2}}}P',
+       \qquad -d\le t\le1 .
+\]
+Indeed the upper bound comes from the $i$th facet, and a common
+negative support for the $v_j$ is impossible by positive spanning.
+At $t=-d$ only the apex remains. At $t=1$ the factor equals
+$\gamma_d$. Thus $P=\mathcal P_d(P')$.
+
+Write $b_j$ for the centroid of the facet of $P'$ with normal $v_j$.
+The corresponding side facet is a $(d-1)$-dimensional pyramid with
+centroid
+\[
+ \frac{-de+(d-1)(e+\gamma_d b_j)}{d}=u_j .
+\]
+As $(d-1)\gamma_d/d=\sqrt{1-d^{-2}}$, this gives $b_j=v_j$.
+Hence $P'$ is tangential with $(d-1)+2$ facets and satisfies
+\eqref{contact}. Repeating the descent ends at a product, since
+a zero entry is impossible in dimension two.
+
+Conversely a product as stated satisfies \eqref{contact} by simplex
+symmetry and the product formula for centroids. Given such a
+tangential $P'$ satisfying \eqref{contact}, the section formula gives
+the displayed unit side normals with supports one for
+$\mathcal P_d(P')$. Each side centroid is its contact point by
+the same computation. The base centroid is $e$ since $P'$ is
+centred by \eqref{iso}. This proves the converse. The height $d+1$
+and base dilation $\gamma_d$ give the volume factor
+$(d+1)\gamma_d^{d-1}/d=T_d/T_{d-1}$. Multiplication over the
+successive dimensions gives the stated volume.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Extend $R_n$ to real $x>1$ by its displayed elementary formula.
+Then
+\begin{equation}\label{ratio}
+ \frac{\dd}{\dd x}\log R_x
+ =\frac12\log\frac{x+1}{x-1}-\frac1x
+ =\int_0^{1/x}\frac{t^2}{1-t^2}\dd t>0 .
+\end{equation}
+For positive integers $j,l$ with $j+1<l$ we have
+\[
+ \frac{T_{j+1}T_{l-1}}{T_jT_l}=\frac{R_{j+1}}{R_l}<1 .
+\]
+Repeated transfers therefore minimise the product precisely at a
+balanced split, up to interchange.
+
+We prove by induction that every polytope in Theorem~\ref{class}
+in dimension $d$ has volume at least $M_d$, with equality just for
+the balanced product. In dimension two the only possibility is the
+square of area $4$. Suppose the assertion holds in dimension $d-1$,
+where $d\ge3$. The product case has just been proved. For a pyramid
+the induction hypothesis bounds the volume below by
+$R_d M_{d-1}$. This is strictly larger than $M_d$ since
+\[
+ M_d/M_{d-1}=R_{\lceil d/2\rceil}<R_d .
+\]
+Indeed the balanced split grows in one factor, from dimension
+$\lceil d/2\rceil-1$ to $\lceil d/2\rceil$. This proves the
+induction step. Section~\ref{sec:reduce} places every minimiser
+in the classification, and the balanced product attains the bound.
+The equality cases in \eqref{red} and in the inclusion $P\subseteq K$
+when $B^d\subseteq K$ give the two assertions.
+\end{proof}
+
+For example, these are all the six-facet polytopes in
+Theorem~\ref{class} for $d=4$, up to orthogonal maps.
+The volumes are squared to keep the entries rational.
+\[
+ \begin{array}{ccc}
+ \toprule
+ (j,l)&\text{Number of pyramid steps}&V^2\\
+ \midrule
+ (2,2)&0&729\\
+ (1,3)&0&768\\
+ (1,2)&1&3125/4\\
+ (1,1)&2&200000/243\\
+ \bottomrule
+ \end{array}
+\]
+
+\section{Small positive Gaussian thresholds}\label{sec:gauss}
+
+Let $Z$ be standard Gaussian in $\R^d$. For a list $u$ of $N$ unit
+vectors put
+\[
+ A_t(u)=\Prob\{\max_{1\le i\le N}\ip{u_i}{Z}\le t\},
+ \qquad m_{d,N}(t)=\min_u A_t(u).
+\]
+This allows repetitions and arbitrary rank up to $d$. The Gram
+matrices are precisely the correlation matrices of order $N$ and
+rank at most $d$. Mulgund \cite[Problem~7.2 and footnote~4]{mulgund}
+asks for the minimum and all minimising matrices at fixed $t>0$,
+$d\ge3$, $N\ge d+2$. The footnote mentions partial results without
+specifying their range. For $d=2$ the circle argument following
+that problem gives equally spaced directions for every $t>0$.
+
+The SCOPE result \cite{scope} identifies
+$\lim_{t\downarrow0}m_{d,N}(t)/t^d$ for $N\ge d+1$ as
+$(2\pi)^{-d/2}$ times the least volume around the unit ball with
+at most $N$ facets and evaluates the limit at $(d,N)=(3,5)$.
+Theorem~\ref{main} therefore gives
+\begin{equation}\label{lead}
+ \lim_{t\downarrow0}t^{-d}m_{d,d+2}(t)=(2\pi)^{-d/2}T_aT_b .
+\end{equation}
+We now identify the minimisers at each sufficiently small positive
+$t$. For $(4,8)$ and $(4,120)$ see \cite[Corollary~9]{aquila} for
+small thresholds and \cite[Corollary~2]{caps} for every $t>0$.
+
+Write $C_r=(rI_r-\one\one\tr)/(r-1)$ for $r\ge2$, and let
+$D_r(t)$ be the probability that all coordinates of a centred
+Gaussian with covariance $C_r$ are at most $t$.
+
+\begin{theorem}\label{small}
+For every fixed $d\ge3$ there exists $t_0(d)>0$ such that for
+$0<t<t_0(d)$,
+\[
+ m_{d,d+2}(t)=D_{a+1}(t)D_{b+1}(t).
+\]
+The minimising matrices are precisely the simultaneous row and
+column permutations of $C_{a+1}\oplus C_{b+1}$. Equivalently,
+the lists are the unit facet normals of $\Delta_a\times\Delta_b$
+up to orthogonal maps and relabelling. The threshold $t_0(d)$ is
+ineffective.
+\end{theorem}
+
+\subsection{Infinitesimal rigidity}
+
+Fix an ordered list $u^*$ of the product normals and set
+$V(u)=V(P(u))$ near $u^*$. The product is simple, so the vertices
+and their incidences persist smoothly. Indeed an old vertex is the
+intersection of $d$ independent planes with all other constraints
+strict. Any new vertex along a convergent sequence approaching
+$u^*$ has a bounded subsequence with a fixed $d$-tuple of incident
+facets. In the limit their common face contains a vertex. Simplicity
+there makes these planes independent and their intersection an old
+vertex, a contradiction. Triangulation by the barycentres of the
+vertex sets of faces now gives smooth dependence of volume, facet
+centroids and integrals of smooth functions.
+
+\begin{proposition}\label{rigid}
+On the product of unit spheres with its usual metric, the Riemannian
+Hessian of $V$ at $u^*$ has kernel precisely the infinitesimal
+rotations. It is positive definite on every complement of this
+kernel.
+\end{proposition}
+
+\begin{proof}
+The Hessian is positive semidefinite by Theorem~\ref{main} and
+vanishes on the tangent space of the orthogonal orbit by invariance.
+Take a smooth curve $u(s)$ through $u^*$ with velocity in the
+kernel. Since the gradient is zero at $s=0$, Taylor expansion in a
+smooth local frame gives $\operatorname{grad} V(u(s))=O(s^2)$.
+By \eqref{first} its $i$th tangent component is
+$-|F_i|(c_i-u_i)$. The areas stay bounded away from zero, so
+$c_i=u_i+O(s^2)$. The exact identities \eqref{flux} give
+\[
+ UU\tr=I_d+O(s^2),\qquad \bar y=O(s^2).
+\]
+
+The unit vector $v=(\sqrt{p_i})_i$ remains in the kernel of $U$.
+The row projection is
+\[
+ \Pi=U\tr(UU\tr)^{-1}U=U\tr U+O(s^2).
+\]
+Project $q(0)$ by $I_m-\Pi-vv\tr$ and normalise to choose $q(s)$
+smoothly. Define $x_i(s)$ from $q(s)$ as in Section~\ref{sec:slack}.
+Thus \eqref{gram} holds up to $O(s^2)$, as do the two scalar
+balances in \eqref{balance}. The kernel equations
+$\sum_i p_i x_i=0$ and $\sum_i p_i x_i u_i=0$ remain exact.
+
+The section \eqref{slack} is still exact, with centroid entries
+$p_i(1-\ip{u_i}{\bar y})$. For $F_s$ formed from the moving list,
+conditioning and Fourier inversion now give
+\begin{equation}\label{mov}
+ x_i F_s(x_i)=(1+x_i^2)(d+1)p_i(1-\ip{u_i}{\bar y})-1=O(s^2).
+\end{equation}
+At $s=0$ the kernel consists of blockwise constant vectors by
+simplex symmetry. Since $q(0)$ is orthogonal to the strictly
+positive $v(0)$, it has no zero entries.
+The $x_i$ stay away from zero and $F_s(x_i)=O(s^2)$.
+Uniformly near this list, $|H_s(u)|\le C(1+|u|)^{-d-2}$
+and $h_s(0)$ stays positive by continuity. By \eqref{der},
+$F_s'(z)$ is jointly continuous in $s,z$. Lemma~\ref{slope}
+at the original list gives a uniform positive lower bound on
+$F_s'$ in neighbourhoods of the two original values for small $s$.
+The mean value theorem makes all coefficients within each block
+equal up to $O(s^2)$.
+
+Choose one representative from each block, of sizes $a+1$ and
+$b+1$, and write them as $\tan\theta,\tan\psi$, with angles in
+$(-\pi/2,\pi/2)$. The scalar balances read
+\[
+ \frac{(a+1)\sin 2\theta+(b+1)\sin 2\psi}{2}=O(s^2),\qquad
+ (a+1)\sin^2\theta+(b+1)\sin^2\psi=1+O(s^2).
+\]
+The Jacobian determinant is $(a+1)(b+1)\sin(2\psi-2\theta)$. At
+$s=0$ the tangents are distinct and their product is $-1/(d+1)$ by
+orthogonality of the two spans and \eqref{gram}. Thus the
+determinant is nonzero. Local inversion shows that both angles,
+hence all $x_i$, have zero velocity.
+
+By \eqref{gram} the Gram matrix of the normals also has zero
+velocity. The linear map sending a basis of normals to their
+velocities is skew-symmetric by differentiation of their inner
+products. Differentiating the products of any other normal with
+this basis shows that the same map gives its velocity.
+\end{proof}
+
+\subsection{Exact attainment}
+\begin{proof}[Proof of Theorem~\ref{small}]
+For $t>0$ rescale the event by writing
+\[
+ A_t(u)=\frac{t^d}{(2\pi)^{d/2}}J_t(u),\qquad
+ J_t(u)=\int_{P(u)} e^{-t^2|y|^2/2}\dd y .
+\]
+Near $u^*$ the integral is smooth in $u,t$ down to $t=0$, with
+$J_0=V$. The product is critical for every $J_t$. Fix one normal.
+Its stabiliser allows every permutation of the other normals in
+its simplex and independently every permutation in the other simplex.
+Each span is the zero-sum subspace of the coordinate permutation
+representation, even for an interval. Thus the common fixed space
+is the line of the chosen normal. The corresponding component of
+the gradient is fixed and tangent to the sphere, hence zero.
+
+By QR decomposition put a fixed labelled basis of normals in upper
+triangular form with positive diagonal, starting at $u^*$. This gives
+a smooth local slice of codimension $d(d-1)/2$, the orbit dimension.
+Its tangent space is complementary to the infinitesimal rotations.
+Indeed if $B$ is the triangular basis matrix and $AB$ is upper
+triangular with $A$ skew-symmetric, then $A$ is upper triangular,
+hence zero. By Proposition~\ref{rigid} the restricted Hessian of
+$J_0$ is positive definite. The implicit function theorem for the
+gradient on this slice gives a fixed neighbourhood in which $u^*$
+is the unique critical point for all sufficiently small $t$.
+
+Finally $A_t$ is continuous on the compact space of lists for
+each $t>0$, since the boundary hyperplanes are Gaussian-null.
+If the asserted uniqueness fails for arbitrarily small $t>0$,
+take a sequence $t_i\downarrow0$ and minimising lists $u^{(i)}$
+outside the stated class. Pass to a subsequence converging to $w$.
+The formula for $J_t$ applies even to unbounded intersections.
+Fatou's lemma away from the limiting hyperplanes and comparison
+with $u^*$ give
+\[
+ V(P(w))\le\liminf_i J_{t_i}(u^{(i)})
+ \le\limsup_i J_{t_i}(u^{(i)})\le V(P(u^*))=M_d .
+\]
+The cone bound in Section~\ref{sec:reduce} forces $P(w)$ to be
+bounded. Theorem~\ref{main} forces the product and hence all $d+2$
+distinct normals. After an orthogonal map and relabelling of the
+limit, the subsequence falls under local uniqueness, a contradiction.
+The projections of $Z$ onto the two simplex spans are independent,
+so the two distribution functions multiply as stated.
+\end{proof}
+
+\subsection{Larger thresholds}
+The restriction to small thresholds cannot be removed. Take $d=4$,
+write $\bar\Phi(x)=\Prob\{Z_1>x\}$ and let $\varphi$ be the standard
+normal density. The facet normals of $\Delta_1\times\Delta_3$ give
+$A_t=D_2(t)D_4(t)$ by the last step of the proof above. At $t=3$ the
+union bound and Bonferroni's inequality give
+\begin{gather*}
+ D_3(3)^2\ge\big(1-3\bar\Phi(3)\big)^2,\\
+ D_2(3)D_4(3)\le\big(1-2\bar\Phi(3)\big)
+ \big(1-4\bar\Phi(3)+6\bar\Phi(3\sqrt3)\big).
+\end{gather*}
+Here two coordinates under $C_4$ both exceed $3$ only if their sum,
+of variance $4/3$, exceeds $6$. The first right side minus the second
+is at least $\bar\Phi(3)^2-6\bar\Phi(3\sqrt3)$. This is positive by the
+bounds $x\varphi(x)/(1+x^2)<\bar\Phi(x)<\varphi(x)/x$ for $x>0$, since
+$9e^{9/2}\sqrt{6\pi}>400\pi$. Hence $m_{4,6}(3)<D_3(3)^2$, and every
+admissible $t_0(4)$ in Theorem~\ref{small} is at most $3$.
+
+\begin{thebibliography}{99}
+
+\bibitem{abr}
+N.~V.~Abrosimov, E.~Makai, Jr., A.~D.~Mednykh, Yu.~G.~Nikonorov and
+G.~Rote, \emph{The infimum of the volumes of convex polytopes of any
+given facet areas is 0}, Studia Sci. Math. Hungar. \textbf{51} (2014),
+466--519. \doi{10.1556/sscmath.51.2014.4.1292}. Citations refer to
+\arx{1304.6579v3}.
+
+\bibitem{ag}
+G.~Ambrus and B.~G\'argy\'an, \emph{Minimal central slices of the
+regular simplex}, 2026. \arx{2609.12714v2}.
+
+\bibitem{aquila}
+W.~Aquila, \href{https://github.com/wrenaquila7-sys/papers/blob/149f293052f59654ac2da72cece687a0efa4037a/papers/new-four-polytope-isoperimetry/main.pdf}{\emph{Isoperimetry
+for four-polytopes and the volume of the $600$-cell}},
+preprint, December 2026.
+
+\bibitem{caps}
+W.~Aquila, \href{https://github.com/wrenaquila7-sys/papers/blob/510cdf6b0b0c4510e6f8142dde6a7dbf2d40527b/papers/new-equal-caps-three-sphere/main.pdf}{\emph{Equal caps
+on the three-sphere and rank-constrained Gaussian maxima}},
+preprint, December 2026.
+
+\bibitem{bbn}
+K.~Ball, K.~J.~B\"or\"oczky and A.~Naor, \emph{Approximate isoperimetry
+for convex polytopes}, Mathematika \textbf{72} (2026), e70070.
+\doi{10.1112/mtk.70070}. Citations refer to \arx{2509.13898v1}.
+
+\bibitem{basit}
+B.~Basit and Z.~L\'angi, \emph{Discrete isoperimetric problems in
+spaces of constant curvature}, Mathematika \textbf{69} (2023), 33--50.
+\doi{10.1112/mtk.12175}. \arx{2206.04323v2}.
+
+\bibitem{bez}
+K.~Bezdek and Z.~L\'angi, \emph{Volumetric Discrete Geometry},
+CRC Press, Boca Raton, 2019, Chapter~1. \doi{10.1201/9780429274572-1}.
+
+\bibitem{bb}
+K.~B\"or\"oczky and K.~B\"or\"oczky, Jr.,
+\emph{Isoperimetric problems for polytopes with a given number of
+vertices}, Mathematika \textbf{43} (1996), 237--254.
+\doi{10.1112/S0025579300011748}.
+
+\bibitem{bfr}
+K.~J.~B\"or\"oczky, A.~Figalli and J.~P.~G.~Ramos,
+\href{https://www.renyi.hu/~carlos/Book-Brunn-Minkowski.pdf}{\emph{Isoperimetric
+inequalities, Brunn--Minkowski theory and Minkowski-type Monge--Amp\`ere
+equations on the sphere}}, book manuscript, 13 May 2026.
+
+\bibitem{bp}
+S.~Brazitikos and C.~Pandis, \emph{Restricted hyperplane sections of
+the cross-polytope and the simplex}, 2026. \arx{2606.07163v1}.
+
+\bibitem{dirk}
+H.~Dirksen, \emph{Sections of the regular simplex -- volume formulas
+and estimates}, Math. Nachr. \textbf{290} (2017), 2567--2584.
+\doi{10.1002/mana.201600109}. \arx{1509.06408}.
+
+\bibitem{fangoffset}
+Y.~Fang, \emph{Largest hyperplane sections of a regular simplex at a
+prescribed distance from its centroid}, Zenodo, 27 November 2026.
+\doi{10.5281/zenodo.24591315}.
+
+\bibitem{fangslack}
+Y.~Fang, \emph{The sharp reverse Loomis--Whitney bound for
+four-polytopes with at most six facets}, Zenodo, 27 November 2026.
+\doi{10.5281/zenodo.24596411}.
+
+\bibitem{gall}
+P.~Gallagher, W.~Ghang, D.~Hu, Z.~Martin, M.~Miller, B.~Perpetua and
+S.~Waruhiu, \href{https://scholar.rose-hulman.edu/rhumj/vol15/iss1/13/}{\emph{Surface-area-minimizing
+$n$-hedral tiles}}, Rose-Hulman Undergrad. Math. J. \textbf{15}
+(2014), no.~1, Article~13.
+
+\bibitem{hl}
+\'A.~G.~Horv\'ath and Z.~L\'angi, \emph{Maximum volume polytopes
+inscribed in the unit sphere}, Monatsh. Math. \textbf{181} (2016),
+341--354. \doi{10.1007/s00605-016-0949-2}. \arx{1402.6496}.
+
+\bibitem{kk}
+B.~Kind and P.~Kleinschmidt, \emph{On the maximal volume of convex
+bodies with few vertices}, J. Combin. Theory Ser. A \textbf{21}
+(1976), 124--128. \doi{10.1016/0097-3165(76)90056-X}.
+
+\bibitem{klee}
+V.~Klee, \href{https://real-j.mtak.hu/5463/1/StudScientMath_21.pdf\#page=149}{\emph{Facet-centroids
+and volume minimization}}, Studia Sci. Math. Hungar. \textbf{21}
+(1986), 143--147.
+
+\bibitem{lind}
+L.~Lindel\"of, \emph{Propri\'et\'es g\'en\'erales des poly\`edres
+qui, sous une \'etendue superficielle donn\'ee, renferment le plus grand
+volume}, Math. Ann. \textbf{2} (1869/70), 150--159.
+\doi{10.1007/BF01443919}.
+
+\bibitem{mink}
+H.~Minkowski, \emph{Volumen und Oberfl\"ache}, Math. Ann.
+\textbf{57} (1903), 447--495. \doi{10.1007/BF01445180}.
+
+\bibitem{mulgund}
+A.~Mulgund, \emph{Stochastic domination of Gaussian maxima by the
+regular simplex}, 2026. \arx{2609.28452v2}.
+
+\bibitem{petty}
+C.~M.~Petty, \emph{Surface area of a convex body under affine
+transformations}, Proc. Amer. Math. Soc. \textbf{12} (1961),
+824--828. \doi{10.1090/S0002-9939-1961-0130618-0}.
+
+\bibitem{polya}
+G.~P\'olya, \href{https://www.biodiversitylibrary.org/item/31588\#page/1002/mode/1up}{\emph{Sur un th\'eor\`eme
+de Laguerre}}, C. R. Acad. Sci. Paris \textbf{156} (1913), 996--999.
+
+\bibitem{py}
+K.~Przes\l awski and D.~Yost,
+\href{https://matematicas.unex.es/~extracta/Vol-31-2/31J2Przeslawski\%28color\%29.pdf}{\emph{More indecomposable
+polyhedra}}, Extracta Math. \textbf{31} (2016), 169--188.
+
+\bibitem{schneider}
+R.~Schneider, \emph{Convex Bodies, the Brunn--Minkowski Theory},
+2nd expanded ed., Encyclopedia of Mathematics and its Applications,
+vol.~151, Cambridge University Press, Cambridge, 2014.
+\doi{10.1017/CBO9781139003858}.
+
+\bibitem{schoenberg}
+I.~J.~Schoenberg, \emph{On variation-diminishing integral operators
+of the convolution type}, Proc. Natl. Acad. Sci. USA \textbf{34}
+(1948), 164--169. \doi{10.1073/pnas.34.4.164}.
+
+\bibitem{scope}
+SCOPE, \href{https://github.com/SCOPE-Science/SCOPE2026/blob/0f62f804e87c7a112e8c322dc0c32e2c67aba268/2026/10/04/small-threshold-rank-constrained-gaussian-maxima-are-governed-by--d208eae303a2/RESULT.md}{\emph{Small-threshold
+rank-constrained Gaussian maxima are governed by circumscribed-polytope
+volume}}, SCOPE-20261004-d208eae303a2, 4 October 2026.
+
+\bibitem{ste}
+E.~Steinitz, \emph{\"Uber isoperimetrische Probleme bei konvexen
+Polyedern}, J. Reine Angew. Math. \textbf{158} (1927), 129--153,
+and \textbf{159} (1928), 133--143. \doi{10.1515/crll.1927.158.129}
+and \doi{10.1515/crll.1928.159.133}.
+
+\bibitem{suck}
+C.-G.~Sucksdorff, \href{https://www.numdam.org/item/JMPA_1857_2_2__91_0.pdf}{\emph{D\'etermination du
+penta\`edre de volume donn\'e, dont la surface est un minimum}},
+J. Math. Pures Appl. (2) \textbf{2} (1857), 91--109, with a note
+by E.~Catalan on p.~109.
+
+\end{thebibliography}
+\end{document}

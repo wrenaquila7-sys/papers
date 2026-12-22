@@ -1,0 +1,777 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[letterpaper,textwidth=6.20in,textheight=9.20in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Bounded gaps between Goldbach numbers, or two primes in every admissible 25-tuple},
+ pdfauthor={Wren Aquila},pdfsubject={Number theory},
+ pdfkeywords={Goldbach numbers, small gaps between primes, Selberg sieve,
+ Bombieri-Vinogradov theorem}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\DHL}{\mathrm{DHL}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Sing}{\mathfrak S}
+\newcommand{\Bad}{\mathcal E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Goldbach numbers and admissible 25-tuples]
+ {Bounded gaps between Goldbach numbers, or two primes in every admissible 25-tuple}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 11N05. Secondary 11P32, 11N36}
+\keywords{Goldbach numbers, small gaps between primes, Selberg sieve,
+Bombieri-Vinogradov theorem}
+\begin{document}
+\begin{abstract}
+A Goldbach number is an even integer that is a sum of two primes. We
+prove unconditionally that the gaps between consecutive Goldbach
+numbers are bounded, or every admissible $25$-tuple has infinitely many
+translates containing two primes. Moreover, either infinitely
+many pairs of consecutive primes differ by at most $110$, or every
+sufficiently late interval of length $900928$ contains a Goldbach
+number. The proof runs the sieve of Maynard, in the form given by the
+Polymath project with the Bombieri-Vinogradov theorem as its only
+distributional input, on fifty linear forms, some of the shape $n+h$
+and the others of the shape $N-n-g$. Two such forms can share a prime
+factor that is not small. We show that the local factor this produces
+is the same in the two sums which the sieve compares.
+\end{abstract}
+\maketitle
+
+\section{Results}
+
+Throughout, $p$ and $q$ denote primes. A \emph{Goldbach number} is an
+even positive integer of the form $p+q$. A tuple $H=(h_1<\dots<h_k)$ of
+integers is \emph{admissible} if for every prime $p$ it omits a residue
+class modulo $p$. Write $\diam H=h_k-h_1$. We call $H$ \emph{good} if
+for infinitely many integers $n$ the translate $n+H$ contains at least
+two primes. Following \cite{P8b}, $\DHL[k,2]$ is the
+statement that every admissible $k$-tuple is good. It implies
+$H_1\le H(k)$, where $H_1=\liminf_n(p_{n+1}-p_n)$ for the sequence
+$p_n$ of primes and $H(k)$ is the least diameter of an admissible
+$k$-tuple. The Polymath project \cite{P8b} proved $\DHL[50,2]$, and
+hence $H_1\le H(50)=246$, from the Bombieri-Vinogradov theorem alone.
+
+\begin{theorem}\label{T1}
+Let $H=(h_1<\dots<h_a)$ and $H'=(h'_1<\dots<h'_b)$ be admissible tuples
+with $a,b\ge1$ and $a+b=50$. Put $P=\prod_{p\le47}p=614889782588491410$
+and $R=P+\diam H+\diam H'$. Then at least one of the following holds.
+\begin{itemize}
+\item[(i)] $H$ is good.
+\item[(ii)] $H'$ is good.
+\item[(iii)] There is $y_0$ such that every interval $[y,y+R]$ with
+$y\ge y_0$ contains a Goldbach number.
+\end{itemize}
+\end{theorem}
+
+\begin{corollary}\label{C2}
+Suppose that the gaps between consecutive Goldbach numbers are
+unbounded. Then $\DHL[25,2]$ holds, and in particular $H_1\le110$.
+More precisely, let
+$H$ be an admissible $25$-tuple that is not good. Then every interval
+of length $P+2\diam H$ beyond some point contains a Goldbach number.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem \ref{T1} with $H'=H$. The $25$ primes from $29$ to $139$
+form an admissible tuple of diameter $110$, since none of them is
+divisible by a prime below $25$. Two primes in one translate of it
+enclose a pair of consecutive primes at distance at most $110$.
+\end{proof}
+
+For the numerical alternative the window can be made much shorter by
+using several tuples and all admissible residue classes.
+
+\begin{proposition}\label{P3}
+If $H_1>110$, then there is $y_0$ such that every interval
+$[y,y+900928]$ with $y\ge y_0$ contains a Goldbach number.
+\end{proposition}
+
+Both alternatives are expected to hold. Neither $\DHL[25,2]$ nor the
+boundedness of the gaps between Goldbach numbers is known.
+The gaps $g_{n+1}-g_n$ between consecutive Goldbach numbers are
+$O(g_n^{21/800})$, by results of Jia and of Baker, Harman and Pintz
+recorded in \cite{Pintz}, and no bounded gap result is
+known, even under the Riemann hypothesis.
+
+\subsection*{Earlier work}
+The statement has the shape of a theorem of Pintz
+\cite[Theorem 1.6$'$]{Pintz}: for any fixed $c>4$ and all sufficiently small $\epsilon>0$, either
+the gaps
+$g_{n+1}-g_n$ between consecutive Goldbach numbers are
+$O(g_n^{\epsilon})$, or every admissible $k$-tuple with
+$k>c\,\epsilon^{-2}$ is good. Since the work of Zhang \cite{Zhang} and of Maynard
+\cite{Maynard} the second alternative is known to hold for all large $k$,
+hence for all small $\epsilon$. Tao \cite{Tao13} observed in 2013
+that under the Elliott-Halberstam conjecture the five forms
+$n,n+2,n+6,N-n,N-n-2$ give the alternative that $H_1\le6$ or every
+large even number is within $6$ of a Goldbach number. In reply de Grey \cite{deGrey} asked whether
+analogous statements can be made for $k$ large enough to need only the
+Bombieri-Vinogradov theorem, and more generally for which $a,b,c$ one
+can pass from $\DHL[a,2]$ to the alternative of $\DHL[b,2]$ or every
+even number being within $c$ of a Goldbach number. We have not found an
+answer in print. Corollary \ref{C2} is a statement of this kind for
+all sufficiently large even numbers, with $a=50$ and $b=25$. In it $c$
+depends on a tuple that is not good, and it uses the proof of
+$\DHL[50,2]$ and not the statement alone. The Polymath project
+\cite[Theorem 1.5]{P8b} proved,
+under the generalised Elliott-Halberstam conjecture, that the twin prime
+conjecture holds or, for every large multiple $x$ of six, one of $x$
+and $x-2$ is a sum of two primes, with a sketch \cite[Section 9]{P8b}
+in which a singular series stands on every right-hand side and the
+moduli that are not coprime are said to require a standard modification
+of the main asymptotic. The need for a result uniform in the
+coefficients, and for this singular series, was pointed out by Maynard
+\cite{MaynardBlog}. Benatar \cite{Benatar} studies the tuples
+$n+h_i$, $2N-n-h_i$. The first version of \cite{Benatar} stated without
+hypothesis that Goldbach numbers have bounded gaps or the even numbers
+that are infinitely often a difference of two primes have full
+density. The second version withdrew this, saying that a level of
+distribution above $1/2$ has to be assumed, and the third version
+assumes it. Its appendix proves asymptotics for such tuples. Maynard
+\cite[Proposition 6.1]{MaynardDC} gives an asymptotic for the first
+sum of the sieve and a lower bound for the second, with one common
+singular series, for linear forms $a_in+b_i$ with $a_i\ne0$ and
+coefficients as large as a power of $x$, for a particular weight and
+all large $k$. For an unspecified $k$ this does not give an alternative
+of the kind discussed above, since every admissible tuple with at least
+$50$ entries is good. Akeno \cite[Section 5]{Akeno} uses weights on
+$H\cup(H-N)$ for almost all $N$. A local computation for translates
+with coinciding roots close to Lemma \ref{L6} below is in
+\cite[Section 2.3]{Tin}.
+
+What is added here is the application: the criterion of \cite{P8b}
+with its value $M_{50,1/25}>4.0043$ holds for fifty mixed forms and
+every admissible large $N$ (Theorem \ref{T4}), which gives the number
+$25$. Recent preprints announce two primes in admissible $k$-tuples for
+values of $k$ below $50$, for instance $k=49$ in \cite{Stadlmann}.
+None of them reaches $k=25$ to our knowledge, and we use none of them. The
+argument does not decide which alternative holds. Tao's discussion
+\cite{Tao14} of the parity obstruction for Goldbach's problem with
+bounded error explains why a sieve of this kind is not expected to
+force one prime on each side.
+
+\section{The mixed sieve and the proofs of the main statements}
+
+Let $M_{k,\epsilon}$ be the quantity of \cite[Theorem 3.12]{P8b}: with
+$\mathcal R_j=\{t\in[0,\infty)^j:t_1+\dots+t_j\le1\}$,
+\[
+M_{k,\epsilon}=\sup_F
+\frac{\sum_{i=1}^k\int_{(1-\epsilon)\mathcal R_{k-1}}
+\bigl(\int_0^\infty F(t)\dd t_i\bigr)^2\prod_{u\ne i}\dd t_u}
+{\int F(t)^2\dd t},
+\]
+the supremum being over square-integrable $F$ supported on
+$(1+\epsilon)\mathcal R_k$ and not almost everywhere zero.
+
+\begin{theorem}\label{T4}
+Let $k\ge2$, $m\ge1$ and $0<\epsilon<1$ with $M_{k,\epsilon}>4m$. Let
+$a,b\ge0$ with $a+b=k$ and let $h_1<\dots<h_a$ and $g_1<\dots<g_b$ be
+integers. For an integer $N$ put
+\[
+L_i(n)=n+h_i\quad(1\le i\le a),\qquad
+L_{a+j}(n)=N-n-g_j\quad(1\le j\le b).
+\]
+Call $N$ admissible if for every prime $p\le k$ there is $n$ with
+$p\nmid L_1(n)\cdots L_k(n)$. Then there is $N_0$ such that for every
+admissible $N\ge N_0$ there is an integer $n\in[N/4,N/2]$ for which
+$L_u(n)$ is prime for at least $m+1$ indices $u$.
+\end{theorem}
+
+By \cite[Theorem 3.13(i)]{P8b}, $M_{50,1/25}>4.0043$. So Theorem
+\ref{T4} applies with $k=50$, $m=1$ and $\epsilon=1/25$. For $b=0$ it gives $\DHL[50,2]$ of \cite{P8b}, and its
+proof follows theirs except in the step of Proposition \ref{P10}. As proved here $N_0$ is
+not effective, because the Bombieri-Vinogradov theorem is not.
+
+\begin{proof}[Proof of Theorem \ref{T1}]
+Put $g_j=h'_b-h'_{b+1-j}$ for $1\le j\le b$. Then
+$0=g_1<\dots<g_b$ and
+\begin{equation}\label{refl}
+N-n-g_j=(N-h'_b-n)+h'_{b+1-j},
+\end{equation}
+so the forms $L_{a+j}$ run through the translate of $H'$ by
+$n'=N-h'_b-n$. For each prime $p\le47$ choose classes $r_p$ and $r'_p$
+omitted modulo $p$ by $H$ and by $H'$, and let $c_0$ modulo $P$ be
+given by $c_0\equiv h'_b-r_p-r'_p\pmod p$ for all $p\le47$. Let
+$N\equiv c_0\pmod P$. For $n\equiv-r_p\pmod p$ we get
+$n+h_i\equiv h_i-r_p\not\equiv0$ and, by \eqref{refl},
+$N-n-g_j\equiv h'_{b+1-j}-r'_p\not\equiv0\pmod p$. Hence every such
+$N$ is admissible. For $1\le i\le a$ and $1\le l\le b$,
+\begin{equation}\label{cross}
+(n+h_i)+(n'+h'_l)=N-h'_b+h_i+h'_l,
+\end{equation}
+which lies in $[N-h'_b+h_1+h'_1,\,N+h_a]$, an interval of length
+$\diam H+\diam H'$.
+
+Suppose (iii) fails. Then there are arbitrarily large real $y$ such
+that $[y,y+R]$ contains no Goldbach number. Let $Y$ be the least
+integer with $Y\ge y$ and choose $N\equiv c_0\pmod P$ with
+$0\le N-(Y+h'_b-h_1-h'_1)\le P-1$. The interval in \eqref{cross} is
+then contained in $[Y,Y+R-1]$, hence in $[y,y+R]$. If $y$ is large,
+Theorem \ref{T4} gives $n\in[N/4,N/2]$ and two indices at which the
+forms are prime. These primes are odd. If the two indices were on
+different sides, the sum \eqref{cross} would be a Goldbach number in
+$[y,y+R]$. So they are on the same side, and $n+H$ or $n'+H'$ contains
+two primes, where $n\ge N/4$ and $n'\ge N/2-h'_b$. As $N$ takes
+arbitrarily large values, one of the two cases occurs for infinitely
+many distinct translates.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{P3}]
+Let $\mathcal T$ be the set of admissible $25$-tuples contained in
+$\{0,2,\dots,110\}$. There are $18$ of them, each containing $0$ and
+$110$. For $A,B\in\mathcal T$, possibly equal, and a prime $p$ let
+$Z_p(A,B)$ be the set
+of classes $z$ modulo $p$ for which $(-A)\cup(z+B)$ is not all of
+$\mathbb Z/p$. The condition is symmetric in $A$ and $B$. If $z$
+lies in $Z_p(A,B)$ for every $p\le47$, then the fifty forms $n+\alpha$
+with $\alpha\in A$ and $z-n+\beta$ with $\beta\in B$ are admissible.
+They are the forms of Theorem \ref{T4} with $N=z+110$ and the $g_j$
+the elements $110-\beta$. Every sum of a form of the first kind and a
+form of the second kind lies in $[z,z+220]$.
+
+Of the $171$ unordered pairs $\{A,B\}$, exactly $165$ have
+$Z_p(A,B)=\mathbb Z/p$ for $p=37,41,43,47$. For these pairs the
+classes $z$ modulo $Q=\prod_{p\le31}p=200560490130$ lying in
+$Z_p(A,B)$ for all $p\le31$ form, in total, a set of $2842025$
+residues, and the largest cyclic distance between consecutive members
+of this set is $900708$. Hence every run of $900708$ consecutive
+integers contains some $z$ for which one of these pairs gives an
+admissible system.
+
+Assume $H_1>110$. Then no member of $\mathcal T$ is good. Let $y$ be
+large and choose such a $z$ among the integers from $Y$ to $Y+900707$,
+where $Y$ is the least integer with $Y\ge y$. By Theorem \ref{T4}, applied to each of the finitely many pairs,
+there are two prime values among the fifty forms. As in the proof of Theorem
+\ref{T1} they cannot both come from $n+A$, nor both from $z-n+B$, once
+$y$ is large. Their sum is a Goldbach number in $[z,z+220]$, which is
+contained in $[y,y+900928]$.
+\end{proof}
+
+The three counts and the distance $900708$ are produced by the
+companion program described in Section \ref{anc}.
+
+\section{Proof of Theorem \ref{T4}}
+
+\subsection{Set-up}
+Fix $k,a,b$, the $h_i$ and the $g_j$. Let $D$ be the largest of $1$,
+$h_a-h_1$ if $a\ge1$, and $g_b-g_1$ if $b\ge1$. The large parameter is
+$N$. A quantity is fixed if it does not depend on $N$, and $o(1)$ and
+$O(\cdot)$ refer to $N\to\infty$ through admissible values, uniformly
+in everything that is not fixed. As in \cite{P8b}, with $N$ in the
+role of $x$, put
+\[
+w=\log\log\log N,\qquad W=\prod_{p\le w}p,\qquad
+B=\frac{\phi(W)}{W}\log N,
+\]
+and for a smooth compactly supported $F\colon[0,\infty)\to\mathbb R$,
+\[
+\lambda_F(n)=\sum_{d\mid n}\mu(d)F\Bigl(\frac{\log d}{\log N}\Bigr),
+\qquad S(F)=\sup\{t:F(t)\ne0\},
+\]
+with $S(F)=0$ if $F$ vanishes identically. Let $I$ be the set of
+integers in $[N/4,N/2]$ and let $\theta(q)=\log q$ for $q$ prime and
+$\theta(q)=0$ otherwise. We have $W\le(\log\log N)^2$, and we assume
+$N$ so large that $w>\max(D,12k)$.
+
+For $1\le i\le a$ and $1\le j\le b$ the sum
+\[
+c_{ij}=L_i(n)+L_{a+j}(n)=N-g_j+h_i
+\]
+does not depend on $n$. Let $\Bad$ be the set of primes $p>w$ dividing
+some $c_{ij}$. For $p\in\Bad$ let $M_p$ be the set of pairs
+$\{i,a+j\}$ with $p\mid c_{ij}$, and $m_p=|M_p|$. As
+$0<c_{ij}\le2N$, we have $|\Bad|\le ab\log(2N)/\log2$.
+
+\smallskip\noindent
+(F1) $M_p$ is a matching. If $p$ divides $c_{ij}$ and $c_{ij'}$ with
+$j\ne j'$, then $p$ divides $g_j-g_{j'}$, which is impossible as
+$0<|g_j-g_{j'}|\le D<p$. The same holds in $i$.
+
+\smallskip\noindent
+(F2) If $p>w$ divides $L_u(n)$ and $L_v(n)$ with $u\ne v$, then
+$\{u,v\}\in M_p$. Two forms on the same side differ by a non-zero
+integer of absolute value at most $D<p$, and for forms on different
+sides $p$ divides their sum.
+
+\smallskip
+Put
+\[
+\Sing=\Sing(N)=\prod_{p\in\Bad}\frac{p-k+m_p}{p-k}\ \ge1.
+\]
+Let $N$ be admissible. For $k<p\le w$ the $k$ forms have at most $k<p$
+roots modulo $p$. So there is a class $v$ modulo $W$ with
+$(L_u(v),W)=1$ for all $u$. We fix it. Then $L_u(n)$ is coprime to $W$
+whenever $n\equiv v\pmod W$.
+
+\begin{lemma}\label{L5}
+Suppose that for all large admissible $N$ there is a function
+$\nu\ge0$ on $I$, and that there are fixed real numbers $\alpha>0$ and
+$\beta_1,\dots,\beta_k$ with $\beta_1+\dots+\beta_k>m\alpha$, such that
+\begin{align}
+\sum_{n\in I,\ n\equiv v\,(W)}\nu(n)
+ &\le(\alpha+o(1))\,\Sing B^{-k}\frac{|I|}{W},\label{up}\\
+\sum_{n\in I,\ n\equiv v\,(W)}\nu(n)\theta(L_u(n))
+ &\ge(\beta_u-o(1))\,\Sing B^{1-k}\frac{|I|}{\phi(W)}
+ \qquad(1\le u\le k).\label{low}
+\end{align}
+Then for all large admissible $N$ some $n\in I$ has $L_u(n)$ prime for
+at least $m+1$ indices $u$.
+\end{lemma}
+
+\begin{proof}
+For $n\in I$ we have $0<L_u(n)\le N$, so $\theta(L_u(n))\le\log N$ and
+$\sum_u\theta(L_u(n))-m\log N$ is positive only if $m+1$ of the
+$L_u(n)$ are prime. Since $BW/\phi(W)=\log N$, the sum of
+$\nu(n)(\sum_u\theta(L_u(n))-m\log N)$ over $n\in I$ with
+$n\equiv v\pmod W$ is at least
+$(\sum_u\beta_u-m\alpha-o(1))\Sing B^{1-k}|I|/\phi(W)>0$.
+\end{proof}
+
+\subsection{An Euler product with matched primes}
+
+\begin{lemma}\label{L6}
+Let $r\ge1$ be fixed and let $F_u,G_u\colon[0,\infty)\to\mathbb R$
+$(1\le u\le r)$ be fixed smooth compactly supported functions. For
+each $N$ let $\Bad$ be a set of primes $p>w$ with
+$|\Bad|\le C_0\log N$, $C_0$ fixed, and for $p\in\Bad$ let
+$T_p\subseteq\{1,\dots,r\}$ and let $M_p$ be a set of pairwise
+disjoint two-element subsets of $T_p$. For primes $p>w$ outside $\Bad$
+put $T_p=\{1,\dots,r\}$ and $M_p=\emptyset$. Call a tuple
+$(d,d')=(d_1,\dots,d_r,d'_1,\dots,d'_r)$ of squarefree positive
+integers compatible if every $d_ud'_u$ is coprime to $W$ and for each
+prime $p$ the set $U_p=\{u:p\mid d_ud'_u\}$ is empty, or is $\{u\}$
+with $u\in T_p$, or belongs to $M_p$. Let $\ell(d,d')$ be the product
+of the primes $p$ with $U_p\ne\emptyset$. Let $\gamma$ be the
+multiplicative function with $\gamma(p)=p$ for all $p$, or the one with
+$\gamma(p)=p-1$ for all $p$. Then
+\[
+\sum_{(d,d')\ \mathrm{compatible}}\frac{1}{\gamma(\ell(d,d'))}
+\prod_{u=1}^r\mu(d_u)\mu(d'_u)
+F_u\Bigl(\frac{\log d_u}{\log N}\Bigr)
+G_u\Bigl(\frac{\log d'_u}{\log N}\Bigr)
+=(c+o(1))\,\Sing_\gamma B^{-r},
+\]
+where $c=\prod_u\int_0^\infty F'_u(t)G'_u(t)\dd t$ and
+\[
+\Sing_\gamma=\prod_{p\in\Bad}\frac{\gamma(p)-|T_p|+|M_p|}{\gamma(p)-r}\ \ge1.
+\]
+\end{lemma}
+
+For $\Bad=\emptyset$ this is \cite[Lemma 4.1]{P8b} with its auxiliary
+modulus equal to $1$. In that case compatibility says that the
+$[d_u,d'_u]$ are coprime to $W$ and to each other. Euler products with
+primes shared between forms are also computed in the appendix of
+\cite{Benatar} and in \cite[Section 2.3]{Tin}, and a common singular
+series for general linear forms is in \cite[Proposition 6.1]{MaynardDC}.
+
+\begin{proof}
+We follow the proof of \cite[Lemma 4.1]{P8b}. Write
+$e^tF_u(t)=\int_{\mathbb R}e^{-\ii t\xi}f_u(\xi)\dd\xi$ and likewise
+for $G_u$ and $g_u$, with $f_u,g_u$ rapidly decreasing. Then
+$F_u(\log d/\log N)=\int f_u(\xi)d^{-s}\dd\xi$ with
+$s=(1+\ii\xi)/\log N$. With absolute values, and with $F_u,G_u$
+replaced by $d^{-1/\log N}$, the sum over compatible tuples is a
+product over $p$ of factors at most $1+8rp^{-1/\log N}/(p-1)$, which
+is $O((\log N)^{16r})$. So the left side equals
+$\int K(\xi,\xi')\prod_uf_u(\xi_u)g_u(\xi'_u)\dd\xi\dd\xi'$, where $K$
+is the sum over compatible tuples of
+$\prod_u\mu(d_u)\mu(d'_u)d_u^{-s_u}{d'_u}^{-s'_u}/\gamma(\ell(d,d'))$.
+Compatibility is a condition at each prime separately, so
+$K=\prod_{p\nmid W}K_p$ with
+\[
+K_p=1+\frac1{\gamma(p)}\Bigl(\sum_{u\in T_p}E_u(p)
++\sum_{\{u,v\}\in M_p}E_u(p)E_v(p)\Bigr),\qquad
+E_u(p)=-p^{-s_u}-p^{-s'_u}+p^{-s_u-s'_u}.
+\]
+The three terms of $E_u(p)$ come from the three ways in which $p$ can
+divide $d_ud'_u$. Put $K^0_p=1+\gamma(p)^{-1}\sum_{u=1}^rE_u(p)$ and
+$K^0=\prod_{p\nmid W}K^0_p$. This is the kernel treated in the proof of
+\cite[Lemma 4.1]{P8b}, where the following is shown, the case
+$\gamma(p)=p-1$ being covered by the last paragraph of that proof.
+\begin{itemize}
+\item[(a)] $|K^0|=O((\log N)^{3r})$ for all real $\xi,\xi'$.
+\item[(b)] Uniformly for
+$\max_u(|\xi_u|,|\xi'_u|)\le(\log N)^{1/2}$,
+\[
+K^0=(1+o(1))B^{-r}\prod_{u=1}^r
+\frac{(1+\ii\xi_u)(1+\ii\xi'_u)}{2+\ii\xi_u+\ii\xi'_u}.
+\]
+\item[(c)] The integral of
+$\prod_u\frac{(1+\ii\xi_u)(1+\ii\xi'_u)}{2+\ii\xi_u+\ii\xi'_u}
+f_u(\xi_u)g_u(\xi'_u)$ over $\mathbb R^{2r}$ equals $c$.
+\end{itemize}
+We compare $K$ with $K^0$. As the real parts of $s_u,s'_u$ are
+positive, $|E_u(p)|\le3$. For $p>w>12r$ this gives $|K^0_p|\ge1/2$
+and $|K_p-K^0_p|\le(3r+9r/2)/\gamma(p)\le8r/(p-1)$. So
+$\rho_p=K_p/K^0_p$ satisfies $|\rho_p-1|\le32r/p$, and $\rho_p=1$ for
+$p\notin\Bad$.
+
+The sum of $1/p$ over $p\in\Bad$ is at most
+$\sum_{p\le\log N}1/p+|\Bad|/\log N=\log\log\log N+O(1)$. Hence
+$\prod_p|\rho_p|=O((\log\log N)^{32r})$ and, by (a),
+$|K|=O((\log N)^{4r})$ for all real $\xi,\xi'$.
+
+Now let $\max_u(|\xi_u|,|\xi'_u|)\le(\log N)^{1/2}$ and let
+$p\in\Bad$ with $p\le(\log N)^2$. Then
+$|s_u|\log p\le\delta_N:=4(\log\log N)(\log N)^{-1/2}$, which tends to
+$0$, so $E_u(p)=-1+O(\delta_N)$. Therefore
+$K_p=1-(|T_p|-|M_p|)/\gamma(p)+O(r\delta_N/p)$ and
+$K^0_p=1-r/\gamma(p)+O(r\delta_N/p)$, whence
+$\rho_p=\sigma_p(1+O(r\delta_N/p))$ with
+$\sigma_p=(\gamma(p)-|T_p|+|M_p|)/(\gamma(p)-r)$. The product of the factors
+$1+O(r\delta_N/p)$ over these $p$ is
+$\exp(O(r\delta_N\log\log\log N))=1+o(1)$. For $p\in\Bad$ with
+$p>(\log N)^2$ both $\rho_p$ and $\sigma_p$ are $1+O(r/p)$, and there
+are at most $C_0\log N$ such primes, so both products over them are
+$1+o(1)$. Thus $K=(1+o(1))\Sing_\gamma K^0$ on this cube.
+
+Outside the cube the integrand is $O((\log N)^{4r})$ times a rapidly
+decreasing function, and contributes $O((\log N)^{-A})$ for every
+fixed $A$, which is $o(B^{-r})$. On the cube, by (b), the integral of
+$(K-\Sing_\gamma K^0)\prod f_ug_u$ is $o(\Sing_\gamma B^{-r})$, and by (b), (c)
+and the rapid decrease, $\Sing_\gamma$ times the integral of
+$K^0\prod f_ug_u$ is $\Sing_\gamma(c+o(1))B^{-r}$. Since $\Sing_\gamma\ge1$ the
+lemma follows.
+\end{proof}
+
+\subsection{Sums without a prime}
+
+\begin{proposition}\label{P7}
+Let $F_u,G_u$ $(1\le u\le k)$ be fixed smooth compactly supported
+functions on $[0,\infty)$ with $\sum_u(S(F_u)+S(G_u))<1$. Then
+\[
+\sum_{n\in I,\ n\equiv v\,(W)}\ \prod_{u=1}^k
+\lambda_{F_u}(L_u(n))\lambda_{G_u}(L_u(n))
+=(c+o(1))\,\Sing B^{-k}\frac{|I|}{W},
+\qquad c=\prod_{u=1}^k\int_0^\infty F'_uG'_u.
+\]
+\end{proposition}
+
+\begin{proof}
+Expanding, the left side is the sum over $(d,d')$ of
+\[
+C(d,d')\prod_{u=1}^k\mu(d_u)\mu(d'_u)
+F_u\Bigl(\frac{\log d_u}{\log N}\Bigr)
+G_u\Bigl(\frac{\log d'_u}{\log N}\Bigr),
+\]
+where $C(d,d')$ is the number of $n\in I$ with $n\equiv v\pmod W$ and
+$[d_u,d'_u]\mid L_u(n)$ for all $u$. Suppose $C(d,d')>0$ and take such
+an $n$. Each $[d_u,d'_u]$ divides $L_u(n)$ and so is coprime to $W$.
+If a prime $p$ divides $[d_u,d'_u]$ and $[d_v,d'_v]$ with $u\ne v$,
+then $p>w$ and $\{u,v\}\in M_p$ by (F2), and by (F1) no third index is
+involved. So $(d,d')$ is compatible in the sense of Lemma \ref{L6}
+with $r=k$, with $T_p=\{1,\dots,k\}$ and with the matchings $M_p$ of
+the set-up. Conversely let $(d,d')$ be compatible. For each
+$p\mid\ell(d,d')$ the conditions $p\mid L_u(n)$, $u\in U_p$, put $n$
+in one class modulo $p$. For a single form this is clear as its slope
+is $\pm1$, and for a pair $\{i,a+j\}\in M_p$ the conditions
+$n\equiv-h_i$ and $n\equiv N-g_j$ agree because $p\mid c_{ij}$.
+Together with $n\equiv v\pmod W$ this is one class modulo
+$W\ell(d,d')$, and $C(d,d')=|I|/(W\ell(d,d'))+O(1)$.
+
+By Lemma \ref{L6} with $\gamma(p)=p$ the main terms sum to
+$(c+o(1))\Sing_\gamma B^{-k}|I|/W$, and $\Sing_\gamma=\Sing$. The terms $O(1)$
+contribute at most a constant times the number of $(d,d')$ with
+$d_u\le N^{S(F_u)}$ and $d'_u\le N^{S(G_u)}$, which is at most
+$N^{1-\eta}$ for some fixed $\eta>0$.
+\end{proof}
+
+\subsection{Sums with one prime}
+
+\begin{lemma}\label{L8}
+Let $0<\vartheta'<1/2$ and $A>0$ be fixed. For $q\le N^{\vartheta'}$
+let $\Delta^*(q)$ be the maximum, over $a$ coprime to $q$ and over
+intervals $J\subseteq[N^{1/2},N]$, of
+\[
+\Bigl|\sum_{z\in J,\ z\equiv a\,(q)}\theta(z)
+-\frac1{\phi(q)}\sum_{z\in J}\theta(z)\Bigr|.
+\]
+Then $\sum_{q\le N^{\vartheta'}}\Delta^*(q)=O(N(\log N)^{-A})$.
+\end{lemma}
+
+\begin{proof}
+By the Bombieri-Vinogradov theorem in the form
+\cite[Chapter 28]{Davenport},
+\[
+\sum_{q\le Q}\max_{y\le N}\max_{(a,q)=1}
+\Bigl|\psi(y,q,a)-\frac{y}{\phi(q)}\Bigr|=O(N(\log N)^{-A-1})
+\]
+for $Q=N^{1/2}(\log N)^{-A-6}$, which exceeds $N^{\vartheta'}$ for
+large $N$. Replacing $\psi$ by the corresponding sum of $\theta$ costs
+$O(N^{1/2})$ for each $q$, hence $O(N^{1/2+\vartheta'})$ in all. An
+interval is a difference of two initial segments, and
+$\sum_{z\in J}\theta(z)=|J|+O(N(\log N)^{-A-2})$ by the prime number
+theorem. Since $\sum_{q\le N}1/\phi(q)=O(\log N)$, replacing
+$|J|/\phi(q)$ by $\phi(q)^{-1}\sum_{z\in J}\theta(z)$ costs
+$O(N(\log N)^{-A-1})$ in all. This gives the claim.
+\end{proof}
+
+\begin{proposition}\label{P9}
+Fix $i_0\in\{1,\dots,k\}$ and fixed smooth compactly supported
+$F_u,G_u$ $(u\ne i_0)$ on $[0,\infty)$ with
+$\sum_{u\ne i_0}(S(F_u)+S(G_u))<1/2$. Then
+\[
+\sum_{n\in I,\ n\equiv v\,(W)}\theta(L_{i_0}(n))\prod_{u\ne i_0}
+\lambda_{F_u}(L_u(n))\lambda_{G_u}(L_u(n))
+=(c+o(1))\,\Sing B^{1-k}\frac{|I|}{\phi(W)},
+\]
+where $c=\prod_{u\ne i_0}\int_0^\infty F'_uG'_u$.
+\end{proposition}
+
+\begin{proof}
+Let $\vartheta_0$ be the sum in the hypothesis and fix $\vartheta'$
+with $\vartheta_0<\vartheta'<1/2$. Expanding, the left side is the sum
+over $(d_u,d'_u)_{u\ne i_0}$ of the product of the
+$\mu(d_u)\mu(d'_u)F_uG_u$ times the sum $\Sigma(d,d')$ of
+$\theta(L_{i_0}(n))$ over $n\in I$ with $n\equiv v\pmod W$ and
+$[d_u,d'_u]\mid L_u(n)$ for $u\ne i_0$. We keep only tuples at which
+no $F_u$ or $G_u$ vanishes, so that $\prod_u d_ud'_u\le N^{\vartheta_0}$.
+The map $n\mapsto z=L_{i_0}(n)$ is a bijection from $I$ onto an
+interval $J\subseteq[N/5,N]$ of integers which respects residue
+classes.
+
+Suppose $\Sigma(d,d')\ne0$ and take $n$ with $z$ prime. As in the
+proof of Proposition \ref{P7} the $[d_u,d'_u]$ are coprime to $W$ and
+share primes only along the $M_p$. If $p\mid[d_u,d'_u]$ with
+$\{u,i_0\}\in M_p$, then $p$ divides $L_u(n)$ and
+$L_u(n)+L_{i_0}(n)$, hence $p\mid z$ and $z=p\le N^{1/2}<N/5\le z$,
+which is absurd. So $(d,d')$ is compatible in the sense of Lemma
+\ref{L6} for the index set $\{u\ne i_0\}$, with $r=k-1$, with
+$T_p=\{u\ne i_0:\{u,i_0\}\notin M_p\}$ and with the matching $M'_p$ of
+the pairs of $M_p$ not containing $i_0$. These pairs lie in $T_p$
+because $M_p$ is a matching.
+
+Conversely, for compatible $(d,d')$ the conditions put $z$ in one
+class $a$ modulo $q=W\ell(d,d')$. The class is primitive. Modulo
+$p\mid W$ this holds because $(L_{i_0}(v),W)=1$. Modulo
+$p\mid\ell(d,d')$ with $u\in U_p$ on the side of $i_0$ it holds
+because $z$ differs from $L_u(n)$ by a non-zero integer of absolute
+value at most $D<p$. With $u$ on the other side it holds because $z$
+is congruent to the sum of the two forms, which $p$ does not divide
+since $\{u,i_0\}\notin M_p$. Since $q\le WN^{\vartheta_0}\le
+N^{\vartheta'}$ for large $N$,
+\[
+\Sigma(d,d')=\frac{1}{\phi(W)\phi(\ell(d,d'))}\sum_{z\in J}\theta(z)
++O(\Delta^*(q)).
+\]
+By the prime number theorem $\sum_{z\in J}\theta(z)=(1+o(1))|I|$. By
+Lemma \ref{L6} with $\gamma(p)=p-1$ the main terms sum to
+$(c+o(1))\Sing_\gamma B^{1-k}|I|/\phi(W)$. Let $\mu_p=1$ if $i_0$ lies in a
+pair of $M_p$ and $\mu_p=0$ otherwise. Then $|T_p|=k-1-\mu_p$ and
+$|M'_p|=m_p-\mu_p$, so each factor of $\Sing_\gamma$ equals
+\[
+\frac{(p-1)-(k-1-\mu_p)+(m_p-\mu_p)}{(p-1)-(k-1)}=\frac{p-k+m_p}{p-k},
+\]
+and $\Sing_\gamma=\Sing$.
+
+A squarefree $q=W\ell$ arises from at most $(15k/2)^{\omega(\ell)}\le
+\tau(q)^{C_1}$ tuples, with $C_1$ fixed, and the products of the
+$F_u,G_u$ are bounded. So the error is
+$O(\sum_{q\le N^{\vartheta'}}\tau(q)^{C_1}\Delta^*(q))$. Trivially
+$\Delta^*(q)\le3N\log N/\phi(q)$, and
+$\sum_{q\le N}\tau(q)^{2C_1}/\phi(q)=O((\log N)^{C_2})$ with $C_2$
+fixed. By the Cauchy-Schwarz inequality and Lemma \ref{L8} the error
+is $O(N(\log N)^{(C_2+1-A)/2})$, which is $o(B^{1-k}|I|/\phi(W))$ when
+$A$ is large. As $\Sing\ge1$ this suffices.
+\end{proof}
+
+\subsection{Test functions}
+The next statement replaces the corresponding step of
+\cite[Section 5.3]{P8b}. It is proved directly from the definition of
+$M_{k,\epsilon}$.
+
+\begin{proposition}\label{P10}
+Let $k\ge2$, $m\ge1$, $0<\epsilon<1$ and $0<\vartheta<1$ with
+$M_{k,\epsilon}>2m/\vartheta$. Put $a_*=(1+\epsilon)\vartheta/2$ and
+$d_*=(1-\epsilon)\vartheta/2$. Then there are a finite set $\mathcal J$, real numbers $c_j$ and
+smooth compactly supported functions
+$f_{u,j}\colon[0,\infty)\to\mathbb R$ $(1\le u\le k,\ j\in\mathcal J)$
+such that $\sum_{u=1}^kS(f_{u,j})<a_*$ for every $j$ and such that,
+with
+\[
+\mathcal J(i)=\Bigl\{j:\sum_{u\ne i}S(f_{u,j})<d_*\Bigr\},\qquad
+\kappa_j(i)=\begin{cases}1,&j\in\mathcal J(i),\\2,&j\notin\mathcal J(i),
+\end{cases}
+\]
+the numbers
+\begin{align*}
+\alpha&=\sum_{j,j'}c_jc_{j'}\prod_{u=1}^k\int_0^\infty
+f'_{u,j}f'_{u,j'},\\
+\beta_i&=\sum_{j}\sum_{j'\in\mathcal J(i)}\kappa_j(i)c_jc_{j'}
+f_{i,j}(0)f_{i,j'}(0)\prod_{u\ne i}\int_0^\infty f'_{u,j}f'_{u,j'}
+\end{align*}
+satisfy $\alpha>0$ and $\beta_1+\dots+\beta_k>m\alpha$.
+\end{proposition}
+
+\begin{proof}
+Let $X=\{t\in[0,\infty)^k:\sum_ut_u\le a_*\}$. For
+$G\in L^2(X)$, extended by zero, let
+$P_iG(t_{\hat\imath})=\int_0^\infty G(t)\dd t_i$, a function of the
+other $k-1$ variables, and let $D_i$ be the set of $t_{\hat\imath}$
+with non-negative entries and $\sum_{u\ne i}t_u<d_*$. By the
+Cauchy-Schwarz inequality on each fibre, $\|P_iG\|_2^2\le a_*\|G\|_2^2$.
+Take $F$ supported on $(1+\epsilon)\mathcal R_k$ for which the ratio
+defining $M_{k,\epsilon}$ exceeds $2m/\vartheta$, and put
+$G(t)=F(2t/\vartheta)$. The numerator scales by
+$(\vartheta/2)^{k+1}$ and the denominator by $(\vartheta/2)^k$, so
+\begin{equation}\label{Gineq}
+\sum_{i=1}^k\|\mathbf 1_{D_i}P_iG\|_2^2>m\|G\|_2^2>0.
+\end{equation}
+The two sides of \eqref{Gineq} are continuous on $L^2(X)$, so
+\eqref{Gineq} persists for every $G_0$ close enough to $G$ in
+$L^2(X)$.
+
+Let $\Omega$ be the interior of $X$ with the $k$ hyperplanes
+$\sum_{u\ne i}t_u=d_*$ removed. Its complement in $X$ has measure
+zero. Hence $G$ is a limit in $L^2$ of continuous functions with
+compact support in $\Omega$, each of these is a uniform limit of step
+functions on small closed boxes contained in $\Omega$, and the
+indicator of an interval is a limit in $L^2$ of smooth functions which
+are positive on the interior of a slightly smaller interval and vanish
+outside it. So we may take
+\[
+G_0(t)=\sum_{j\in\mathcal J}c_j\prod_{u=1}^k\psi_{u,j}(t_u),
+\]
+where $\psi_{u,j}$ is smooth, positive on an interval
+$(x_{u,j},y_{u,j})$ and zero elsewhere, and the closed box
+$\prod_u[x_{u,j},y_{u,j}]$ lies in $\Omega$. Put
+$f_{u,j}(t)=\int_t^\infty\psi_{u,j}$. Then $f'_{u,j}=-\psi_{u,j}$,
+$f_{u,j}(0)=\int\psi_{u,j}$ and $S(f_{u,j})=y_{u,j}$. Since the corner
+$(y_{1,j},\dots,y_{k,j})$ lies in the interior of $X$, we get
+$\sum_uS(f_{u,j})<a_*$.
+
+Fix $i$. The projection of the $j$th box to the coordinates $u\ne i$
+is connected and avoids the hyperplane $\sum_{u\ne i}t_u=d_*$. It lies
+in $D_i$ if $j\in\mathcal J(i)$, and is disjoint from $D_i$ otherwise.
+Consequently
+$\prod_{u\ne i}\int\psi_{u,j}\psi_{u,j'}=0$ when $j\notin\mathcal J(i)$
+and $j'\in\mathcal J(i)$, and
+$\mathbf 1_{D_i}P_iG_0=\sum_{j\in\mathcal J(i)}c_j
+(\int\psi_{i,j})\prod_{u\ne i}\psi_{u,j}$. Therefore
+\[
+\alpha=\|G_0\|_2^2,\qquad
+\beta_i=\|\mathbf 1_{D_i}P_iG_0\|_2^2,
+\]
+and the claim is \eqref{Gineq} for $G_0$.
+\end{proof}
+
+\subsection{Conclusion of the proof}
+Since $M_{k,\epsilon}>4m$ we can fix $\vartheta<1/2$ with
+$M_{k,\epsilon}>2m/\vartheta$. Take the data of Proposition \ref{P10}
+and put
+\[
+\nu(n)=\Bigl(\sum_{j\in\mathcal J}c_j\prod_{u=1}^k
+\lambda_{f_{u,j}}(L_u(n))\Bigr)^2.
+\]
+Expanding the square, each term is a sum as in Proposition \ref{P7}
+with $F_u=f_{u,j}$ and $G_u=f_{u,j'}$, and
+$\sum_u(S(f_{u,j})+S(f_{u,j'}))<2a_*<1$. So \eqref{up} holds with the
+$\alpha$ of Proposition \ref{P10}.
+
+Fix $i$ and let $A_1(n)$ and $A_2(n)$ be the parts of the sum over $j$
+with $j\in\mathcal J(i)$ and with $j\notin\mathcal J(i)$. Then
+$\nu=(A_1+A_2)^2\ge(A_1+2A_2)A_1$, the difference being $A_2^2$. If
+$L_i(n)$ is prime, its only divisor exceeding $1$ is at least $N/5$,
+which is larger than $N^{S(f_{i,j})}$ for large $N$ because
+$S(f_{i,j})<1$. So $\lambda_{f_{i,j}}(L_i(n))=f_{i,j}(0)$, and
+$\nu(n)\theta(L_i(n))$ is at least $\theta(L_i(n))$ times
+\[
+\sum_j\sum_{j'\in\mathcal J(i)}\kappa_j(i)c_jc_{j'}
+f_{i,j}(0)f_{i,j'}(0)\prod_{u\ne i}
+\lambda_{f_{u,j}}(L_u(n))\lambda_{f_{u,j'}}(L_u(n)).
+\]
+For each pair $(j,j')$ occurring here,
+$\sum_{u\ne i}(S(f_{u,j})+S(f_{u,j'}))<a_*+d_*=\vartheta<1/2$. So
+Proposition \ref{P9} applies to each term and gives \eqref{low} with
+the $\beta_i$ of Proposition \ref{P10}. Lemma \ref{L5} now gives
+Theorem \ref{T4}.
+
+\section{The companion program}\label{anc}
+
+The file \texttt{anc/check.py} uses exact integer and rational
+arithmetic, except for one block of floating-point sampling, and the
+Python standard library only. It checks the following elementary
+steps. It does not check the analysis in Lemma \ref{L6}, the use of
+the Bombieri-Vinogradov theorem, or the value $M_{50,1/25}>4.0043$.
+\begin{itemize}
+\item The value of $P$, the tuple of the primes from $29$ to $139$,
+and $H(25)=110$ by exhaustive search. Only $H(25)\le110$ is used.
+\item For that tuple and for $240$ random pairs of admissible tuples
+with $a+b=50$: the class $c_0$, admissibility at every $p\le47$,
+identity \eqref{refl}, the parity and location of the sums
+\eqref{cross}, and the inclusion of the window in $[y,y+R]$. A system
+with $N$ outside its class modulo $3$ is rejected.
+\item Statement (F1) for sample values of $N$, the formula for $K_p$
+in Lemma \ref{L6} against direct enumeration, the inequalities for
+$K_p$, $K^0_p$ and $\rho_p$ at random complex arguments, the count of
+tuples for a given modulus, and the equality of the two singular
+factors in Proposition \ref{P9}.
+\item The alternative ``one class or none'' in the proof of
+Proposition \ref{P7}, for all $4096$ choices of four moduli in a model
+with two forms on each side.
+\item For Proposition \ref{P3}: there are $18$ tuples and $165$
+pairs, the residues modulo $200560490130$ number $2842025$, and the
+largest cyclic distance is $900708$. Sampled residues are tested
+against the definition.
+\end{itemize}
+The program first verifies a digest of this source file and that the
+constants above occur in it.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Akeno} M. Akeno, Small gaps between Goldbach primes,
+\arx{2508.02769}.
+\bibitem{Benatar} J. Benatar, Goldbach versus de Polignac numbers,
+\arx{1505.03104}, versions 1 (2015), 2 (2019) and 3 (2021).
+\bibitem{Davenport} H. Davenport, Multiplicative number theory, third
+edition, Springer, 2000.
+\bibitem{deGrey} A. de Grey, comments of 28 November 2013 on
+\cite{Tao13},
+\url{https://terrytao.wordpress.com/2013/11/22/polymath8b-ii-optimising-the-variational-problem-and-the-sieve/comment-page-1/#comment-253700}
+and \texttt{\#comment-253731}.
+\bibitem{Maynard} J. Maynard, Small gaps between primes, Ann. of Math.
+181 (2015), 383--413.
+\bibitem{MaynardDC} J. Maynard, Dense clusters of primes in subsets,
+Compos. Math. 152 (2016), 1517--1554. \arx{1405.2593}.
+\bibitem{MaynardBlog} J. Maynard, comments of 13 May 2014 on
+``Polymath8b, X: writing the paper, and chasing down loose ends'',
+\url{https://terrytao.wordpress.com/2014/04/14/polymath8b-x-writing-the-paper-and-chasing-down-loose-ends/comment-page-1/#comment-338382},
+and of 20 May 2014 on ``Polymath 8b, XI: Finishing up the paper'',
+\url{https://terrytao.wordpress.com/2014/05/17/polymath-8b-xi-finishing-up-the-paper/comment-page-1/#comment-347649}.
+\bibitem{Pintz} J. Pintz, The bounded gap conjecture and bounds
+between consecutive Goldbach numbers, Acta Arith. 155 (2012),
+397--405.
+\bibitem{P8b} D. H. J. Polymath, Variants of the Selberg sieve, and
+bounded intervals containing many primes, Res. Math. Sci. 1 (2014),
+Art. 12. \arx{1407.4897}.
+\bibitem{Stadlmann} J. Stadlmann, Bounded gaps between primes,
+\arx{2608.31126}.
+\bibitem{Tao13} T. Tao, comment of 27 November 2013 on ``Polymath8b,
+II: Optimising the variational problem and the sieve'',
+\url{https://terrytao.wordpress.com/2013/11/22/polymath8b-ii-optimising-the-variational-problem-and-the-sieve/comment-page-1/#comment-253452}.
+\bibitem{Tao14} T. Tao, The parity problem obstruction for the binary
+Goldbach problem with bounded error, 9 July 2014,
+\url{https://terrytao.wordpress.com/2014/07/09/the-parity-problem-obstruction-for-the-binary-goldbach-problem-with-bounded-error/}.
+\bibitem{Tin} l-tinuviel, Non-smooth four-block prime clusters, sharp
+binary cut packing, bounded-error midpoint prime pairs,
+triangle-sieve reductions, and full-circle residual obstructions for
+$D=\{2^f-2^e\}$, version 1.2.0, Zenodo, 2026,
+\url{https://doi.org/10.5281/zenodo.24875011}.
+\bibitem{Zhang} Y. Zhang, Bounded gaps between primes, Ann. of Math.
+179 (2014), 1121--1174.
+\end{thebibliography}
+\end{document}

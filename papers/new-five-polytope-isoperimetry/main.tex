@@ -1,0 +1,1596 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.06in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,66,101}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Isoperimetry for five-polytopes and the biorthogonal code in dimension five},
+pdfauthor={Wren Aquila},pdfsubject={Convex geometry and Gaussian probability}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\dd}{\,d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\FT}{Fejes T\'oth}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title[The five-cube and the biorthogonal code]{Isoperimetry for five-polytopes and the\\
+biorthogonal code in dimension five}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 52B60, 60E15. Secondary 52A40, 52C17, 94B70}
+\keywords{Isoperimetry, facet number, Gaussian maximum, biorthogonal code,
+cross-polytope, mean width, spherical caps}
+\begin{document}
+\begin{abstract}
+The cube uniquely maximises volume at fixed surface area among convex
+five-polytopes with at most ten facets. We give an affine lower bound
+for the isoperimetric quotient as a function of the facet count, sharp
+at ten. For ten standard Gaussian coordinates with covariance of rank
+at most five, the maximum is stochastically largest on the five pairs
+of opposite coordinate directions. This gives the unique optimal
+equal-energy code at every positive signal strength. Both proofs
+compare integrals over polytopes tangent to a ball. A signed divergence
+formula and an interval certificate give the comparison for a family
+of radial weights. A separate Gaussian argument supplies explicit
+large-parameter bounds for the biorthogonal code in every dimension
+from three onwards. A pair-intersection
+estimate gives a range of radii for unions of spherical caps.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Two extremal problems}\label{sec:intro}
+
+The facet normals \(\pm e_1,\ldots,\pm e_5\) of the cube
+\([-1,1]^5\) are extremal both for volume and for Gaussian measure
+at every scale.
+
+\begin{theorem}[Facet number]\label{th:cube}
+Let \(K\) be a full-dimensional convex polytope in \(\R^5\) with \(f\)
+facets, surface area \(S\) and volume \(V\). Then
+\begin{equation}\label{eq:line}
+       \frac{S^5}{5^5 V^4}\ \ge\ 32+4(\pi-2)(10-f).
+\end{equation}
+Equality holds precisely for cubes. If \(K\) contains the Euclidean unit
+ball, its volume is at least the right hand side of \eqref{eq:line},
+with equality precisely for cubes circumscribed about that ball.
+\end{theorem}
+
+Thus \(S^5/V^4\ge100000\) for \(f\le10\). This solves Lindel\"of's
+facet problem in dimension five at ten facets, without symmetry or
+combinatorial restrictions.
+
+For a correlation matrix \(G\) of order \(n\), let \(X\) be a centred
+Gaussian vector of covariance \(G\) and set
+\[
+ M_G=\max_{i\le n} X_i,\qquad F_G(z)=\Prob\{M_G\le z\}.
+\]
+Write \(\phi,\Phi\) for the density and distribution function of a standard
+normal variable. Let \(C_d\) denote the list of \(2d\) signed coordinate
+vectors in \(\R^d\), and \(G_d\) its Gram matrix.
+
+\begin{theorem}[Ten Gaussian coordinates]\label{th:gauss}
+If \(n=10\) and \(\rank G\le5\), then for all \(z,\lambda>0\),
+\begin{align}
+ F_G(z)&\ge (2\Phi(z)-1)^5,\label{eq:cdf}\\
+ \E e^{\lambda M_G}&\le
+ 10\int_0^\infty e^{\lambda t}\phi(t)(2\Phi(t)-1)^4\dd t .
+ \label{eq:moment}
+\end{align}
+Equality at any one positive parameter holds precisely for simultaneous
+row and column permutations of \(G_5\).
+\end{theorem}
+
+These are the \((d,n)=(5,10)\) cases of Mulgund's Problem~7.2
+\cite[p.~24]{mulgund} and Open problem~8.2
+\cite[pp.~22--23]{weak}. The former asks for the least distribution
+function at a positive threshold for \(d\ge3,\ n\ge d+2\).
+The latter asks for the largest exponential moment for
+\(n\ge3,\ 1\le d<n-1\), and whether the maximiser depends on the
+positive parameter. Both ask for all extremising matrices with rank
+at most \(d\). A Gram representation by unit vectors \(u_i\in\R^d\)
+gives \(X_i=u_i\cdot g\) for a standard Gaussian \(g\in\R^d\).
+It allows repeated sites and lower-dimensional spans. Equal Gram
+matrices determine the lists up to an orthogonal map.
+
+\begin{corollary}[Biorthogonal code]\label{cor:code}
+For ten equiprobable signals of common length \(\lambda>0\) in
+\(\R^5\) with standard additive Gaussian noise, the unique optimal
+code for maximum-likelihood decoding is \(\lambda C_5\), up to
+orthogonal maps and relabelling.
+\end{corollary}
+
+Indeed the integral of the largest of the \(n\) translated normal
+densities, divided by \(n\), is the probability of correct decoding
+even in the presence of ties. Factoring out the standard density gives
+\begin{equation}\label{eq:ml}
+              n^{-1}e^{-\lambda^2/2}\E e^{\lambda M_G}.
+\end{equation}
+The optimiser is independent of signal strength. We make no claim
+for a constraint on the average of the energies. Positivity matters
+for uniqueness in Theorem~\ref{th:gauss}. At zero strength every
+list ties. At zero threshold any list containing an opposite pair
+already attains the minimum zero.
+
+\begin{corollary}[Mean width]\label{cor:width}
+Of the convex hulls of at most ten points in the closed unit ball
+in \(\R^5\), the regular inscribed cross-polytope uniquely maximises
+mean width, up to orthogonal maps.
+\end{corollary}
+
+\subsection{Background}
+Ball, B\"or\"oczky and Naor \cite[Theorem~8]{bbn} give a
+general-dimensional proof of Lindel\"of's reduction \cite{lind}
+to tangent planes. They give order estimates
+in terms of dimension and facet count and note
+\cite[\S1.1]{bbn} that Petty's theorem \cite{petty} gives the cube
+among parallelepipeds. Those are exactly the centrally symmetric
+polytopes with \(2d\) facets in dimension \(d\). L.~\FT{}
+\cite[\S51, p.~324]{ftbook} proposed the four-dimensional comparisons
+for the \(8\)-cell and \(120\)-cell proved in \cite{four}.
+Theorem~\ref{th:cube} treats the next cube in this sequence.
+
+Landau and Slepian \cite[pp.~1256--1257]{ls} obtained the
+three-dimensional biorthogonal optimum and proposed the optimum for
+\(2d\) points in general. They credit Weber with local optimality
+\cite[p.~1249]{ls}. See also \cite{su} for the biorthogonal conjecture.
+Corollary~\ref{cor:code} is its case \(d=5\). The cases \(d=3\) and
+\(d=4\) are in \cite{ls} and \cite[\S1.1]{equal}.
+For \(d\) given opposite pairs the distribution comparison follows
+from the \v{S}id\'ak--Khatri rectangle inequality \cite{sidak,khatri}
+as stated in \cite[Lemma~B.1]{weak}. Balitskiy,
+Karasev and Tsigler \cite[Theorem~3.2]{bkt} give the decoding result
+for up to \(d\) such pairs even with prescribed lengths.
+For mean width in the class of linear images of a cross-polytope
+see Litvak \cite[Theorem~1.5]{litvak}. Here the competing directions
+need have no opposite pairs.
+
+On the two-sphere the moment theorem of L.~\FT{}
+\cite[p.~27, (4)]{ft50} gives the cap-union comparison for the
+octahedron and icosahedron by approximating a step in the nearest-site
+distance by increasing functions. On the three-sphere \cite{equal} gives the
+corresponding comparison for eight and \(120\) centres. Conditioning
+on \(|g|\) then gives Gaussian comparisons at all thresholds. For
+\(3\le n\le d+1\), Jin, Li, Tan and Wang \cite[Theorem~1.1]{jin}
+give the all-radius comparison for the regular simplex. The proof
+here goes directly to radial averages. It leaves open the comparison
+at every fixed radius for ten caps on \(\Sph^4\).
+
+\subsection{The large-parameter range}
+For \(n=d+k,\ 2\le k\le d\), Koide \cite[(1.1), Theorems~1.1--1.2]{koide}
+already determines the unique optimisers of both Gaussian objectives
+at all sufficiently large finite parameters. In particular the
+answer is \(C_d\) when \(k=d\). Koide also treats small thresholds
+and a transition for five directions in dimension three
+\cite[Theorem~1.3]{koide}. The proof in \cite[\S\S2--4]{koide}
+uses weights from a projection onto a subspace of the Gram kernel,
+identifies the limiting pairs and controls the contribution of
+higher intersections.
+
+We recall the distinction between a pair energy and the full
+probabilities. For the ordered sum of \(\exp(p\,u_i\cdot u_j)\)
+over \(i\ne j\), the limiting minimum as \(p\to\infty\) is
+\(4k(k-1)\). Zlatanov \cite[Theorem~2, Propositions~4--5,
+Theorems~4--5]{zlat} related this limit to decoding, obtained the
+endpoint values and constructed the moving family for \(k<d\)
+by displacing \(k\) opposite pairs away from \(d-k\) further sites.
+The resulting coefficient \(4k(k-1)\) beats the best fixed-code
+coefficient \(4d(k-1)\) in that range. Zlatanov conjectured equality
+of the limiting minimum with the former value for \(2<k<d\). At \(k=d\) the exact pair-energy
+comparison also follows from Cohn and Kumar \cite[Theorem~1.2]{ck}.
+Zeng \cite{zeng} obtained the limit \(24\) for \((d,n)=(4,7)\).
+Tanaka \cite{tanaka} gave the full energy limit before Koide's
+paper. Fan \cite{fan} gave a further formalisation in the intermediate
+range, with Zlatanov's comparison as a hypothesis for the decoding
+conclusion, and a one-sided rate for the energy.
+Eriksson \cite[Theorem~1, \S\S2--4]{riesz} gives a quantitative
+pairing and force argument for the exponential and Riesz pair
+energies. For \(d<n\le2d\) and the logarithmic and Riesz energies
+with \(0<s\le2\), Eriksson \cite[Theorem~1]{rieszlow} determines the
+minimisers. We use a separate estimate for \(k=d\), since the
+five-dimensional proof needs a specific point at which to join
+the two threshold ranges.
+
+\begin{proposition}[Explicit cutoffs]\label{prop:large}
+Let \(d\ge3,\ n=2d,\ \rank G\le d\), and \(U=\sqrt{48\log n}\).
+Then
+\[
+ F_G(z)\ge F_{G_d}(z)\quad(z\ge U),\qquad
+ \E e^{\lambda M_G}\le\E e^{\lambda M_{G_d}}\quad(\lambda\ge8U).
+\]
+For \(d=5\) the distribution comparison holds already for \(z^2\ge32\),
+\(z>0\). In each comparison equality requires a permutation of \(G_d\).
+\end{proposition}
+
+\subsection{Plan of proof}
+Section~\ref{sec:radial} reduces the two main theorems to a common
+weighted volume inequality. Sections~\ref{sec:flux}--\ref{sec:sign}
+prove that inequality subject to finite scalar bounds, supplied in
+Section~\ref{sec:cert}. The signed circumcentre formula follows the
+spherical argument of \cite[\S\S3--6]{four}, based on Ling's signed
+transfer \cite[Lemma~3.1]{ling}. In dimension five the affine field
+gives a negative lower bound at one corner of the triangle calculation.
+A quadratic edge term from Ling's nonlinear transfer \cite[\S\S4.9--4.10]{lingq}
+repairs it. Related divergence arguments for quantisation appear
+in Eriksson \cite[\S\S3--4]{simplex}.
+Section~\ref{sec:conclude} proves rigidity and treats arbitrary lists.
+Section~\ref{sec:large} proves Proposition~\ref{prop:large}.
+Section~\ref{sec:cap} gives an explicit interval of radii on which
+\(C_d\) maximises the union of \(2d\) caps.
+
+\section{The common volume comparison}\label{sec:radial}
+
+For a finite list \(X\) on \(\Sph^4\) set
+\[
+ P=\conv X,\quad Q=P^\circ=\{x\in\R^5:u\cdot x\le1\ (u\in X)\},
+ \qquad Q_*=[-1,1]^5 .
+\]
+Write \(f\) for the number of distinct sites. For now suppose
+\(0\in\operatorname{int}P\), so \(Q\) is bounded. Every site is
+exposed in \(P\) by its own direction and supplies a tangent facet of
+\(Q\).
+
+\subsection{Ordinary volume}
+Take for \(X\) the outer unit normals of \(K\) in
+Theorem~\ref{th:cube}. Boundedness gives the required interior
+condition. Since the support function of \(Q\) is one on \(X\), the
+first variation of volume gives \(5V(K[4],Q)=S\). Here the mixed
+volume has four arguments equal to \(K\). Minkowski's first inequality
+with its equality condition \cite[Chapters~5 and~7]{schneider} gives
+\begin{equation}\label{eq:reduce}
+ \frac{S^5}{5^5 V^4}\ge \vol_5(Q),
+\end{equation}
+with equality precisely when \(K\) is a translate of a positive
+dilate of \(Q\). If \(K\) contains the unit ball then \(Q\subseteq K\),
+with strictly smaller volume for proper inclusion.
+
+It is useful to see which counts require attention. For uniform
+\(x\in\Sph^4\), put \(q(x)=\max_{u\in X}u\cdot x\). Then
+\(\Prob(q(x)\ge s)\le\min(1,f(2-3s+s^3)/4)\) for \(0\le s\le1\),
+by the one-coordinate density \(3(1-s^2)/4\) and the union bound.
+Since \(f\ge6\), there is a unique solution \(t\) to
+\(f(2-3t+t^3)=4\) in \((0,1)\).
+The upper bound is the survival function of a variable with density
+\(3f(1-s^2)/4\) on \([t,1]\). Since \(q^{-1}\) is the radial function
+of \(Q\), stochastic comparison for the decreasing function \(s^{-5}\)
+gives
+\[
+ \vol_5(Q)=\frac{8\pi^2}{15}\E q^{-5}
+ \ \ge\ \frac{8\pi^2}{15}\frac{3f}{4}
+          \int_t^1 (1-s^2)s^{-5}\dd s
+ =\frac{f\pi^2}{10}(t^{-2}-1)^2.
+\]
+The following upper bounds on \(t\), by substitution, already give
+strict inequality in \eqref{eq:line}.
+\[
+\begin{array}{c|rrrrrr}
+ f &6&7&12&13&14&15\\
+ 10^4 t\text{ is less than}&4818&5243&6451&6599&6731&6849
+\end{array}
+\]
+For \(f\ge16\) the ball volume \(8\pi^2/15\) suffices. Thus only
+\(8\le f\le11\) remain. The argument below works uniformly in \(f\).
+
+\subsection{Gaussian measure}
+For \(w\ge0\) put \(V_w(Q)=\int_Q w(|x|^2)\dd x\).
+Taking the sites to be the ten Gram vectors and scaling gives
+\begin{equation}\label{eq:scale}
+ F_G(z)=\frac{z^5}{(2\pi)^{5/2}}\int_Q e^{-t|x|^2}\dd x,
+ \qquad t=z^2/2,\quad z>0 .
+\end{equation}
+The relation between small thresholds and least circumscribed volume
+is studied in \cite{scope}. Here we need the whole interval
+\(0\le t\le16\), since Proposition~\ref{prop:large} applies from
+\(z^2=32\) onwards.
+
+The reference \(Q_*\) lies in the ball of radius \(\sqrt5\).
+Discarding the integral outside that ball can only decrease the
+competitor's value. Put \(w_j(s)=(1-s/5)^j\) on \(0\le s\le5\) and
+zero beyond, with \(w_0(5)=1\). On the ball we have the positive expansion
+\begin{align}
+ e^{5t-ts}&=\widetilde w_0(s)+\sum_{j=1}^{259}\frac{(5t)^j}{j!}w_j(s),
+ \label{eq:expansion}\\
+ \widetilde w_0&=w_0+\sum_{j\ge260}\frac{(5t)^j}{j!}w_j .
+ \nonumber
+\end{align}
+The sum of coefficients of the terms with \(j\ge260\) is at most
+\begin{equation}\label{eq:mass}
+ \epsilon_0=\frac{80^{260}}{260!}\frac{1}{1-80/261}<10^{-21}.
+\end{equation}
+Thus we can retain the entire tail in a perturbation of the constant
+profile. No discretisation of \(t\) is involved.
+
+\begin{proposition}[Radial comparison]\label{prop:profiles}
+Suppose \(0\in\operatorname{int}P\). For each of the following
+profiles there is a constant \(F=F(w)>0\) such that, with
+\(\beta=\pi^2/8\),
+\begin{equation}\label{eq:weighted}
+ 5\big(V_w(Q)-V_w(Q_*)\big)\ge\beta F(10-f).
+\end{equation}
+The profiles are the uncut constant \(w\equiv1\), the truncated
+\(\widetilde w_0\) for any \(0\le t\le16\), and
+\(w_j,\ 1\le j\le259\). For the uncut constant
+\(F=160(\pi-2)/\pi^2\). Equality requires every edge of \(P\)
+to have orthogonal endpoints and every full simplex of a triangulated
+facet to have its centroid at its circumcentre.
+\end{proposition}
+
+\section{Signed transfer on the normal cells}\label{sec:flux}
+
+We use unnormalised spherical area in this section.
+Triangulate the boundary of \(P\) compatibly by pulling its vertices
+in one fixed order. For an actual \(i\)-face, let \(T\) run over the
+full \(i\)-simplices of this subdivision and let \(T^*\subset\Sph^4\)
+be the spherical normal cell of the face. Thus all sites of the face
+maximise the scalar product with \(x\) on \(T^*\). Write
+\[
+ E_i H=\binom4i^{-1}\sum_T |T|_i
+             \int_{T^*} H(T,x)\dd\cH^{4-i}(x).
+\]
+Here \(|T|_i\) denotes Euclidean \(i\)-volume and point masses have
+weight one. We use the variables
+\[
+ q=q(x)>0,\quad y=2(1-q^2),\qquad q(y)=\sqrt{1-y/2}.
+\]
+The meaning of \(q\) will be clear from its argument.
+
+For \(i\ge1\), let \(o\) be the point of \(\operatorname{aff}T\)
+nearest zero, hence the circumcentre of \(T\). Let \(g_T\) be the
+vertex mean, \(s\) the average of \(|u-v|^2/2\) over its edges,
+and \(e=2|o-g_T|^2\). Set
+\[
+ a_i=\frac{2i}{i+1},\qquad h_i=\frac{2}{4-i}\ (i<4),\qquad
+ r_i=\frac{i+1}{i(i-1)}\ (i>1),\qquad b=a_4=\frac85 .
+\]
+The variance identity for the vertices and \(o\cdot x=q\) give
+\begin{equation}\label{eq:domain}
+       a_i s+e=2(1-|o|^2)\le y.
+\end{equation}
+For an edge \(e=0\), and for \(i=4\) equality holds in
+\eqref{eq:domain} since the normal direction is parallel to \(o\).
+
+On a simplex of dimension \(i\) let \(D_i\) sum a function of its
+opposite faces with weights the corresponding barycentric coordinates
+of \(o\). These weights may be negative. Keep \(y\) fixed under
+deletion. We have \(D_i1=1\) and
+\begin{equation}\label{eq:delete}
+ D_i s=s-r_i e\qquad(i\ge2).
+\end{equation}
+Indeed, for each vertex \(u\) the circumcentric coordinates
+\(\lambda_v\) satisfy
+\(\sum_v\lambda_v |u-v|^2=2(1-|o|^2)\). Sum over \(u\) and divide
+by two to get the weighted sum of the lost normalised edge lengths.
+Subtract it from \(\binom{i+1}2s\) and divide by \(\binom i2\).
+
+\begin{lemma}[Flux identity]\label{lem:flux}
+For \(1\le i\le3\) and a field \(G_i(y,s)\) continuous and piecewise
+smooth in \(y\) with finitely many cuts,
+\begin{equation}\label{eq:flux}
+ E_i\{q[G_i+h_i(y-a_i s-e)\partial_y G_i]\}
+                =E_{i+1}D_{i+1}G_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the great sphere perpendicular to the difference space of \(T\),
+the field \(qx-o\) is the negative spherical gradient of \(o\cdot x\).
+Its divergence is \((4-i)q\) and
+\[
+ \nabla y\cdot(qx-o)=4q(|o|^2-q^2)=2q(y-a_i s-e).
+\]
+At a boundary obtained by adjoining \(v\), let \(\nu\) be the unit
+vector from the foot of \(v\) on the old affine span towards \(v\).
+This is the outward conormal, since the old sites dominate \(v\)
+inside the cell. The new circumcentre is
+\(o-(o\cdot\nu)\nu\). Thus the conormal component \(-o\cdot\nu\)
+is the altitude times the new circumcentre's signed barycentric
+coordinate at \(v\). Multiplying by the old volume gives \(i+1\)
+times the new volume times this coordinate. The normalisation follows
+from \((4-i)\binom4i=(i+1)\binom4{i+1}\).
+
+To see this also for a nonsimplicial larger face, sum the simplex
+boundary expressions over its triangulation. All full simplices
+share its affine span and circumcentre. An internal facet has opposite
+conormals on the two sides and identical field values, so its two
+terms cancel. On the exterior one obtains exactly the subdivisions
+of the old faces. Applying the divergence theorem to \(G_i(qx-o)\)
+now gives \eqref{eq:flux}. The fluxes at cuts cancel by continuity.
+On each positive-dimensional cell the nonzero supporting linear
+function is nonconstant on every open patch, so individual levels
+have measure zero there.
+\end{proof}
+
+We also need a quadratic deletion, a special case of the nonlinear
+statistics in \cite[\S\S4.9--4.10]{lingq}. For a triangle let
+\(u,v,w\) denote its three normalised squared lengths and let \(s\)
+be their mean. For any fixed scale \(\rho\),
+\begin{equation}\label{eq:triangle}
+\begin{split}
+ D_2(\rho s-1)^2={}&(\rho s-1)^2+\rho e(3-5\rho s/a_2)\\
+ &+\tfrac12\rho^2\big((u-s)^2+(v-s)^2+(w-s)^2\big).
+\end{split}
+\end{equation}
+Indeed, for \(\Delta=2(uv+uw+vw)-u^2-v^2-w^2\), the barycentric
+weight opposite \(u\) is \(u(v+w-u)/\Delta\) and
+\(a_2s+e=4uvw/\Delta\) by the area and circumradius formulas.
+Substitution gives \eqref{eq:triangle}. We discard the nonnegative
+variance only after the signed sum has been evaluated.
+
+\subsection{The initial field and the sum of defects}
+Given \(w\), put
+\begin{equation}\label{eq:initial}
+\begin{split}
+ L(y)&=5\int_0^{1/q(y)} r^4 w(r^2)\dd r,\\
+ G_0(y)&=\frac1{y^2}\left(F+\int_0^y\frac{2v(L(v)+c)}{q(v)}\dd v\right),
+ \qquad \cP(y)=\frac{G_0(y)}{q(y)}.
+\end{split}
+\end{equation}
+We choose \(F,c\) below. Then \(q(G_0+yG_0'/2)=L+c\).
+The flux calculation at the sites gives
+\begin{equation}\label{eq:excise}
+ E_1G_0=5V_w(Q)+\frac{8\pi^2}{3}c+\beta F f .
+\end{equation}
+Indeed the radial integral of \(L\) on the sphere is \(5V_w(Q)\).
+Excise an angular ball of radius \(\epsilon\) around each site.
+Its boundary has conormal factor \(-\sin\epsilon\), area
+\(2\pi^2\sin^3\epsilon\) and \(y=2\sin^2\epsilon\). The term
+\(F/y^2\) thus contributes \(-\beta F\) after division by four.
+The remaining part of \(G_0\) is bounded there. At each edge the
+two site contributions each use half its length. This proves
+\eqref{eq:excise}, including the sign of its last term.
+
+Set \(D_1G_0=G_0\). For fields \(G_1,G_2,G_3\) define
+\begin{align}
+ R_i&=\frac{D_iG_{i-1}}q-G_i-h_i(y-a_i s-e)\partial_yG_i
+            \quad(1\le i\le3),\label{eq:res}\\
+ R_4&=D_4G_3 .\nonumber
+\end{align}
+By \eqref{eq:flux} the right hand side of \eqref{eq:excise} is
+\begin{equation}\label{eq:sum}
+               \sum_{i=1}^3 E_i(q R_i)+E_4 R_4 .
+\end{equation}
+Our aim is to make this sum vanish on \(C_5\) and all its summands
+nonnegative on every list under consideration.
+
+\section{Contact at an orthonormal basis}\label{sec:contact}
+
+For the moment use the analytic expression for each weight without
+the cutoff at \(5\). This gives the same \(L\) up to \(b\), since
+\(q(b)^{-2}=5\). Let \(\ell=2/5\). On \(\ell\le y\le b\) start with
+\(U_1=\cP,\ W_1=0\), and for \(i=2,3\) set
+\(U_i=A_{i-1}/q,\ W_i=B_{i-1}/q\). In order of increasing \(i\)
+define, with \(t\) of probability density \(t^{1/h_i-1}/h_i\)
+on \((0,1)\) and \(v=a_i+(y-a_i)t\),
+\begin{equation}\label{eq:fields}
+ \begin{split}
+ A_i(y)&=\E U_i(v),\\
+ B_i(y)&=\E\{W_i(v)+a_i(1-t)U_i'(v)\},\\
+ G_i(y,s)&=A_i(y)+(s-1)B_i(y)+\ind_{i=1}\kappa(s-1)^2 .
+ \end{split}
+\end{equation}
+Here \(\kappa=1\) for the uncut constant and for \(\widetilde w_0\),
+and \(\kappa=0\) for the other profiles. These formulas extend
+analytically to a neighbourhood of the interval. Integration of
+the derivative of \(t^{1/h_i}U_i(v)\) gives the first identity below.
+Differentiating that identity in the interpolation base \(a_i\)
+with the input held fixed, and adding the transform of \(W_i\), gives
+the second.
+\begin{equation}\label{eq:ode}
+ \begin{split}
+ A_i+h_i(y-a_i)A_i'&=U_i,\\
+ B_i+h_i(y-a_i)B_i'&=W_i+h_i a_i A_i'.
+ \end{split}
+\end{equation}
+On a regular simplex with all normalised squared edges equal to \(s\)
+we have \(e=0\), and deletion preserves \(s\). Substituting
+\eqref{eq:ode} into \eqref{eq:res} shows that the first three
+defects are \(O((s-1)^2)\), uniformly on compact subintervals of
+the analytic domain.
+
+\begin{lemma}[Contact]\label{lem:contact}
+There is a choice of \(c,F\) such that
+\begin{align}
+ 5V_w(Q_*)+\frac{8\pi^2}{3}c+10\beta F&=0,\label{eq:ref}\\
+ A_3(b)=0,\qquad bA_3'(b)+B_3(b)&=0.\label{eq:contact}
+\end{align}
+For a truncated profile the derivatives use the analytic expression
+from the left.
+\end{lemma}
+\begin{proof}
+Take five unit columns with common off-diagonal product \(p\) close
+to zero. Restrict the flux argument to the spherical sector of their
+positive cone. Use the analytic expressions before making any cuts.
+The support is bounded away from zero there, and all \(y\) occurring
+at positive face levels are in the analytic neighbourhood for \(p\)
+sufficiently small. Indeed at \(p=0\) they lie in \([1,b]\).
+
+For a point with nonnegative generating coordinates, the difference
+of any two scores is \(1-p\) times the corresponding coordinate
+difference. On an exterior wall every active generator therefore
+belongs to the wall. Its linear span contains the associated affine
+circumcentre as well, so the exterior flux vanishes. Let \(J(p)\)
+be the spherical sector area, \(D(p)\) the solid angle fraction of
+\(\Sph^3\) at a single generator, and \(V(p)\) the weighted volume
+inside the cone subject to the five inequalities \(u_i\cdot x\le1\).
+The sector version of \eqref{eq:excise} has right hand side
+\[
+        5V(p)+cJ(p)+5\beta F D(p).
+\]
+In particular the limiting excision flux at a generator has fraction
+\(D(p)\) of its value on the full sphere.
+
+At \(p=0\),
+\[
+ J=J(0)=\pi^2/12,\quad D(0)=1/16,\quad
+ \frac{J'(0)}J=-20/\pi,\qquad \frac{D'(0)}{D(0)}=-12/\pi.
+\]
+To see the derivatives, the sector fraction is the positive orthant
+probability for a normal with covariance the inverse Gram matrix.
+At zero the derivative of this covariance has diagonal zero and
+off-diagonals \(-1\). The density derivative is the standard
+density times \(-\sum_{j<k} x_jx_k\), so each pair contributes
+\(-2/\pi\) to the logarithmic derivative. The link has four
+generators obtained by projection off the given column and
+normalisation. Their mutual product \(p/(1+p)\) has derivative one
+at zero, giving the other formula.
+
+Put \(V_0=V(0)\) and \(H=V'(0)\). Choose the constants by
+\begin{equation}\label{eq:constants}
+ Z=\frac{-100V_0-5\pi H}{8},\qquad
+ c=-\frac{5V_0+Z}{J},\qquad F=\frac{16Z}{5\beta}.
+\end{equation}
+Thus \(5V_0+cJ+Z=0\) and \(5H-20cJ/\pi-12Z/\pi=0\).
+Since \(32V_0=V_w(Q_*)\), multiplying the first equation by 32
+gives \eqref{eq:ref}.
+
+The sector expression vanishes to first order at zero. In
+\eqref{eq:sum} the first three terms are \(O(p^2)\) by regularity
+of the faces, \(s=1-p\), and boundedness of their weights. The
+last term is the positive four-volume of the simplex of generators
+times \(A_3(bs)+(s-1)B_3(bs)\). Indeed its normal is the direction
+of the generator sum and \(y=bs\) there. The value and derivative
+at \(p=0\) yield \eqref{eq:contact}.
+\end{proof}
+
+\subsection{Computing the constants}
+Use generating coordinates \(t_1,\ldots,t_5\), with
+\(s=\sum_{j=1}^4 t_j^2\). The Jacobian has zero derivative at zero.
+The inequality for generator \(j\) is \(t_j+p\sum_{i\ne j}t_i\le1\).
+Each upper face moves with normal speed \(-\sum_{i\ne j}t_i\)
+at zero. The coordinates stay bounded, so pairwise overlaps of
+the swept strips have volume \(O(p^2)\). The boundary contribution
+to \(H\) is \(-20\int_{[0,1]^4}t_1 w(1+s)\dd t\).
+The derivative of the squared norm contributes
+\(20\int_{[0,1]^5}t_1t_5 w'(s+t_5^2)\dd t\).
+Integrating in \(t_5\) gives
+\begin{equation}\label{eq:sectorH}
+ H=-10\int_{[0,1]^4}t_1\big(w(1+s)+w(s)\big)\dd t .
+\end{equation}
+For the uncut constant \(V_0=1,\ H=-10\), hence
+\begin{equation}\label{eq:cubeconstants}
+ c=-\frac{12}{\pi^2}\left(5+\frac{25(\pi-2)}4\right),\qquad
+ F=\frac{160(\pi-2)}{\pi^2}.
+\end{equation}
+
+For an unperturbed power \(w_k\), define
+\[
+ M_{d,p,k}=\int_{[0,1]^d}w_k(p+|x|^2)\dd x
+      \qquad (d,p\text{ nonnegative integers},\ d+p\le5).
+\]
+Integration in \(t_1\) in \eqref{eq:sectorH} gives
+\[
+ V_0=M_{5,0,k},\qquad
+ H=-\frac{25}{k+1}\big(M_{3,0,k+1}-M_{3,2,k+1}\big).
+\]
+Apply the divergence theorem to \(x w_k(p+|x|^2)\) to obtain
+\begin{equation}\label{eq:moments}
+ (d+2k)M_{d,p,k}=dM_{d-1,p+1,k}+2k(1-p/5)M_{d,p,k-1}
+\end{equation}
+for \(d,k\ge1\), with \(M_{d,p,0}=1,\ M_{0,p,k}=(1-p/5)^k\).
+Since \(|V_0|\le1,\ |H|\le10\), \eqref{eq:constants} gives
+\(|c|<50,\ |F|<250\). By linearity the perturbation of \(w_0\)
+changes \(c,F\) by at most \(50\epsilon_0,250\epsilon_0\), respectively.
+
+\section{Positivity of the defects}\label{sec:sign}
+
+We give the scalar inequalities used in the proof in three groups.
+Their interval certificates are described in Section~\ref{sec:cert}.
+In all cases \(F>0\). As the weights vary we use the corresponding
+fields and constants of Section~\ref{sec:contact}.
+
+\subsection{The middle interval}
+Suppose \(\ell\le y\le b\).
+The first group of strict bounds is
+\begin{equation}\label{eq:mid}
+ h_1 B_1'>\kappa,\qquad B_2'>0,\qquad B_3'>0,\qquad
+ B_3<0,\qquad A_3''>0.
+\end{equation}
+For edges, \eqref{eq:ode} gives
+\[
+               R_1=(h_1 B_1'-\kappa)(s-1)^2 .
+\]
+For \(i=2,3\), substitute \eqref{eq:delete}, \eqref{eq:triangle}
+with \(\rho=1\), and \eqref{eq:ode} in \eqref{eq:res}. We get
+\begin{equation}\label{eq:middefect}
+\begin{split}
+ R_i\ \ge{}&h_i a_i B_i'(s-1)^2
+ +e\big[h_i(A_i'+(s-1)B_i')-r_iW_i\big]\\
+ &+\frac{\ind_{i=2}\kappa}{q}\big[(s-1)^2+e(3-5s/a_2)\big].
+\end{split}
+\end{equation}
+This lower bound is affine in \(e\). At \(e=0\) it is nonnegative.
+At \(e=y-a_i s\) put \(x=a_i s/y,\ \omega=y/a_i\), so \(s=\omega x\).
+The first line of \eqref{eq:middefect} is then affine in \(x\),
+since the derivative term in \eqref{eq:res} vanishes. Its values at
+\(x=0,1\) are respectively
+\[
+ E=U_i-(1+r_i y)W_i-A_i+B_i,\qquad
+ T=h_i a_i B_i'(\omega-1)^2 .
+\]
+Here \(E>0\) at level 3 and also at level 2 when \(\kappa=0\).
+For the uncut constant the level 2 value of \(E\) at \(b\) is
+between \(-3.842\) and \(-3.841\). This explains the need for the
+quadratic field in this argument.
+
+At level 2 with \(\kappa=1\), the two lines together are
+\(\mathcal L(1-x)^2+2\mathcal H x(1-x)+\mathcal M x^2\), where
+\begin{equation}\label{eq:bern}
+ \begin{split}
+ \mathcal L&=E+(1+3y)/q,\qquad
+ \mathcal M=T+(\omega-1)^2/q,\\
+ \mathcal H&=(E+T)/2+
+             \big[1-\omega+y(3-5\omega/a_2)/2\big]/q .
+ \end{split}
+\end{equation}
+The finite bounds are \(\mathcal L>0\) and either \(\mathcal H>0\)
+or both \(\mathcal M>0\) and
+\(\mathcal L\mathcal M>\mathcal H^2\). These imply nonnegativity,
+including \(\omega=1\), where \(\mathcal M=0\).
+
+For the terminal cell, \(bs+e=y\), so
+\begin{equation}\label{eq:terminal}
+ R_4=A_3+(y/b-1)B_3-(1/b+r_4)eB_3 .
+\end{equation}
+The tangent to \(A_3\) at \(b\) and \eqref{eq:contact} bound the sum
+of the first two terms below by
+\((y/b-1)(B_3(y)-B_3(b))\ge0\). Equality in \(R_4\ge0\)
+requires \(y=b\) and \(e=0\).
+
+\subsection{The lower continuation}
+Suppose \(0<y<\ell\).
+Keep \(G_i\) fixed at \(G_i(\ell,s)\) for \(1\le i\le3\).
+The bounds at \(\ell\) are \(A_i>0,\ B_i<0\) for these three indices
+and, for \(i=2,3\),
+\begin{equation}\label{eq:low}
+ A_{i-1}+(s-1)B_{i-1}>A_i+(s-1)B_i
+                 \qquad (s=0,\ \ell/a_i).
+\end{equation}
+They suffice for these two defects. Indeed \(s\le\ell/a_i<1\),
+the affine parts are positive, deletion shifts \(s\) down in
+\eqref{eq:delete}, and division by \(q\) can only increase a positive
+quantity. The incoming quadratic in \eqref{eq:triangle} is nonnegative
+since \(3-5\ell/a_2^2=15/8>0\). Affinity gives
+\eqref{eq:low} throughout the interval in \(s\).
+The terminal field after deletion is positive by the same sign of \(B_3\).
+
+For the first defect put \(D_1^*=A_1(\ell)-B_1(\ell)+\kappa\).
+Then \(0<qG_1\le D_1^*\). For a truncated profile we use the bounds
+\begin{equation}\label{eq:lowweight}
+ q(\ell)G_0(\ell)> L(\ell)+c,\qquad G_0(\ell)>D_1^* .
+\end{equation}
+Since \(L\) is nondecreasing, \((L(v)+c)/q(v)\le G_0(\ell)\)
+for \(v\le\ell\), by separating off a negative numerator if necessary.
+Integrating \eqref{eq:initial} backwards gives
+\(y^2G_0(y)\ge y^2G_0(\ell)\).
+
+For the uncut constant we obtain by integration of \eqref{eq:initial}
+\begin{equation}\label{eq:Gplain}
+ G_0=q^{-4}+cC+F/y^2,\qquad
+ C=4\int_0^1 \frac{u^3\dd u}{\sqrt{1-yu^2/2}}
+ =\frac{16}{y^2}(2/3-q+q^3/3).
+\end{equation}
+Here \(C\le1/q(\ell)\) and \(c<0\). The finite bound in this case is
+\(1+c/q(\ell)+F/\ell^2>D_1^*\). Thus \(G_0>qG_1\) in both cases.
+
+\subsection{The upper continuation}
+Suppose \(b<y<2\).
+Write \(q_b=q(b)\), \(\rho=b/y,\ v=\rho s,\ u=\rho e\), and let
+\[
+ \gamma=-b B_3'(b)/B_3(b)-1,\qquad J_i(v)=G_i(b,v).
+\]
+The finite bounds are \(\gamma>0\) and
+\begin{equation}\label{eq:upperstart}
+                     L(b)+c> q_b G_0(b)>0 .
+\end{equation}
+Use the following continuation at the three levels.
+\begin{equation}\label{eq:extension}
+ G_i(y,s)=\rho^\gamma J_i(v)\quad(i=1,3),\qquad
+ G_2(y,s)=\rho^\gamma (q/q_b)J_2(v).
+\end{equation}
+The extra factor at level 2 cancels the incoming division by \(q\)
+at level 3. More precisely, \(J_3(v)=(v-1)B_3(b)\) and
+\begin{equation}\label{eq:match}
+ -\frac{\gamma J_3(v)+vJ_3'(v)}{b}
+ =-\frac{B_3(b)}b-(v-1)\frac{(\gamma+1)B_3(b)}b
+ =A_3'(b)+(v-1)B_3'(b).
+\end{equation}
+Here we used both contact identities and the definition of \(\gamma\).
+Consequently the last two defects are \(\rho^\gamma\) times their
+middle expressions at \((b,v,u)\), with the left derivatives there.
+The rescaled variables satisfy \(a_i v+u\le b\), with equality at
+level 4. In particular \(R_4=0\) still requires \(e=0\). For clarity, the product
+\((y-a_3s-e)\partial_y G_3\) equals
+\(\rho^\gamma(b-a_3v-u)(A_3'(b)+(v-1)B_3'(b))\)
+by \eqref{eq:match}. This uses the derivative at fixed \(s\).
+
+Put \(\Psi=(L+c)/q\). For truncated profiles \(L\) is constant
+above \(b\), and for the uncut constant \(L=q^{-5}\).
+Thus \(\Psi\) is positive and increasing there. Since
+\((y^2(\Psi-G_0))'=y^2\Psi'\), \eqref{eq:upperstart} gives
+\(\Psi>G_0>0\) and \(G_0'>0\). Hence \(\cP(y)\ge\cP(b)>0\).
+For \(0\le x\le1,\ v=bx\), the first upper test is
+\begin{equation}\label{eq:upperone}
+ \cP(b)>J_1(v)-h_1(1-x)\big(\gamma J_1(v)+vJ_1'(v)\big).
+\end{equation}
+This implies \(R_1>0\) because \(\rho^\gamma\le1\), also if the
+right hand side is negative.
+
+For \(R_2\) multiply by \(q/(q_b\rho^\gamma)\) and use
+\eqref{eq:triangle}. Set \(v=bx/a_2,\ w=1-y/2\). It suffices that
+\begin{equation}\label{eq:uppertwo}
+\begin{split}
+ &\frac{A_1(b)+(v-1-r_2u)B_1(b)
+             +\kappa\big[(v-1)^2+u(3-5v/a_2)\big]}{q_b}\\
+ &\quad >
+ \frac{wJ_2(v)-(1-x-u/b)
+          \big[(w\gamma+y/4)J_2(v)+wvJ_2'(v)\big]}{q_b^2}.
+\end{split}
+\end{equation}
+The \(y/4\) comes from \(q'=-1/(4q)\). This last test uses
+\(0\le x\le1\), both \(u=0,b(1-x)\) and both \(y=b,2\).
+They suffice by separate affinity in \(u,y\), including the limiting
+endpoint after multiplication.
+
+\begin{proof}[Conclusion of Proposition~\ref{prop:profiles}]
+The fields are continuous at both cuts. The inequalities above,
+certified in Section~\ref{sec:cert}, give nonnegativity in
+\eqref{eq:sum}. Subtract \eqref{eq:ref} from \eqref{eq:excise}.
+This gives \eqref{eq:weighted}. Every actual edge has a normal cell
+of positive relative area. Its contribution is strictly positive if
+\(s\ne1\), and a terminal simplex contributes strictly if \(e\ne0\).
+These are the two equality conditions.
+\end{proof}
+
+\section{Rigidity and arbitrary lists}\label{sec:conclude}
+
+\begin{proof}[Proof of Theorem~\ref{th:cube}]
+For \(w\equiv1\), \(V_w(Q_*)=32\) and
+\(\beta F/5=4(\pi-2)\) by \eqref{eq:cubeconstants}. The bound
+follows from \eqref{eq:weighted} and \eqref{eq:reduce}.
+
+In equality every edge of \(P\) joins orthogonal unit vectors.
+Fix a vertex \(v\). From any other vertex there is an edge path
+strictly increasing \(v\cdot x\) up to \(v\), since the tangent cone
+is generated by the incident edges and \(v\) is the unique maximiser.
+The penultimate value is zero. Thus all distinct products are
+nonpositive. For their Gram matrix \(G\),
+\[
+ f^2/5\le\tr G^2\le 2f-\Big|\sum_{u\in X}u\Big|^2\le2f
+\]
+by Cauchy's inequality on the eigenvalues and \(t^2\le-t\) on
+\([-1,0]\). In particular \(f\le10\).
+
+Every facet is a simplex. Otherwise all full simplices of a facet
+would have the same centroid, since their circumcentres are the
+projection of zero on the same affine span. This contradicts
+disjointness of their relative interiors. A facet thus consists of five
+orthonormal vertices. Across each of its ridges the new vertex is
+perpendicular to the four shared ones and must be the negative of
+the omitted vertex. All ten signed basis vectors occur. The Gram
+bound excludes any others. Hence \(Q\) is a circumscribed cube.
+The equality conditions in the reduction give the two conclusions
+for \(K\), and direct substitution gives the converses.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:gauss}]
+For \(z\ge\sqrt{32}\) apply Proposition~\ref{prop:large}. Fix
+\(0<z\le\sqrt{32}\). We shall minimise the truncated integral on
+the right of \eqref{eq:scale}, restricting to \(|x|^2\le5\).
+Its value at the reference is unchanged. For lists positively
+spanning \(\R^5\), \eqref{eq:expansion} and \eqref{eq:weighted}
+give the comparison and a strictly positive gap for \(f<10\).
+The integral is continuous in the sites by dominated convergence,
+since each bounding plane has measure zero.
+
+Suppose first that zero is in the hull. For \(f\ge6\) approximate
+the distinct sites by lists of full affine dimension. Take the old
+convex combination giving zero, now evaluated on the perturbed sites,
+and mix it with a vanishing positive fraction of their centroid.
+This gives an interior point tending to zero. Translate by its
+negative and normalise the vectors to unit length. They still
+positively span, since each nonzero linear functional takes both
+signs. Their count is unchanged for small perturbations. Passage
+to the limit proves the comparison, including the gap for
+\(6\le f\le9\). For \(f<6\) add sites to reach nine distinct ones.
+Apply \eqref{eq:weighted} with \emph{nine} to the augmented list
+by the same limit. Its weighted volume gap is at least \(\beta F/5\)
+per profile. Removing the added constraints only increases volume.
+
+For ten distinct sites in this case we must retain strictness in
+the limit. Take a closest pair. Its distance is less than \(\pi\).
+The short-arc midpoint has positive support and precisely this pair
+active, by equality in the spherical triangle inequality. This remains
+true on a relatively open patch of its bisector. Take a compact patch
+of positive relative measure there, away from \(q=0\) and the two cut
+levels, which are null sets in the bisector. If \(s\ne1\), the edge
+contribution of \(\widetilde w_0\) on this patch stays bounded below
+by a positive constant for the approximating lists. Indeed small
+rotations carry the patch to their bisectors, preserving a uniform
+gap to the other sites, and the edge integrand and length converge
+uniformly there. Thus equality forces the largest pair product to be
+zero. Equality in the Gram bound in the preceding proof then forces
+all products between distinct sites to be \(0\) or \(-1\). The list
+must be \(C_5\) up to isometry, and zero is in the interior.
+
+It remains to exclude a minimiser with zero outside its hull.
+We give the reflection argument as in \cite[\S11]{equal}. If such
+minimisers exist, their set is compact. Indeed the interior condition
+is open and a boundary minimiser has just been excluded. Choose one
+minimising the norm of the site sum. There is an open set of unit
+vectors \(v\) with \(v\cdot u_i>0\) for all \(i\). Reflect one
+site \(u_j\) in \(v^\perp\). On a pair of reflected integration
+points, each old constraint violated at just one of the two points
+was violated on the positive side. Flipping one site's two violation
+indicators cannot decrease the number of points violating at least
+one constraint. The weight and truncation are reflection invariant,
+so the reflected list is still a minimiser. Its squared sum norm
+decreases by
+\[
+                 4(v\cdot u_j)\sum_{i\ne j}v\cdot u_i>0 .
+\]
+We can choose \(v\) so that one new pair product avoids both \(0\)
+and \(-1\). Indeed \((v\cdot u_j)(v\cdot u_i)\) cannot be constant
+on any open spherical patch, since its symmetric matrix is nonzero
+of rank at most two. The new minimiser must therefore still have
+zero outside its hull, a contradiction.
+
+This proves the comparison for the truncated integral and hence
+for the full one. The reference maximum has law
+\(\max_{j\le5}|g_j|\), with independent standard normal \(g_j\).
+Its distribution function is zero for \(z\le0\) and equals the
+right hand side of \eqref{eq:cdf} for \(z>0\). Integrating the
+distribution comparison against \(\lambda e^{\lambda z}\dd z\)
+gives the strict comparison of moments off the reference list.
+Differentiating the reference distribution gives \eqref{eq:moment}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:width}]
+For sites on the sphere pad by repetitions. The mean width is
+\(2\E M_G/\E|g|\) by polar integration of the support function.
+Integrating the distribution comparison gives the result and strictness.
+If an extreme point lies in the open ball, extend the segment from
+another vertex through it to the sphere and replace it by that
+endpoint. The enlarged hull contains the old one strictly, so its
+support improves on an open set and its mean width increases.
+Iterate, treating a singleton separately by its zero width.
+\end{proof}
+
+\section{Explicit Gaussian thresholds}\label{sec:large}
+
+We give quantitative cutoffs for the \(k=d\) case of Koide's
+Theorem~1.2 \cite{koide}, proving Proposition~\ref{prop:large}
+independently of the weighted volume argument. Use \(n=2d\), \(F_*=F_{G_d}\)
+and \(u_{ij}=G_{ij}\). Sums over pairs are unordered. Squaring
+the resultant of the unit sites and using \(\tr G^2\ge n^2/d\) gives
+\begin{equation}\label{eq:gram}
+                \sum u_{ij}\ge-n/2,\qquad \sum u_{ij}^2\ge n/2.
+\end{equation}
+For \(a=z^2,\ z>0\), set \(p=1-\Phi(z)\), \(h=e^{-a}/(2\pi)\).
+Thus \(p^2\le h/a\) by integrating \(x\phi(x)/z\) on \([z,\infty)\).
+For two scores of correlation \(u\), let \(H(u)\) be the probability
+that both exceed \(z\). Then
+\begin{equation}\label{eq:normalpair}
+ H(0)=p^2,\qquad H'(u)=
+ \frac{h}{\sqrt{1-u^2}}\exp\left(\frac{au}{1+u}\right)
+ \quad(-1<u<1).
+\end{equation}
+
+We use covariance differentiation in the conditional form of
+\cite[\S3.1, (3.4)--(3.6)]{mulgund}. For Plackett's formula
+\cite{plackett} see also the discussion following Proposition~4.1
+in \cite{mulgund}. In the positive definite
+interior the derivative of a Gaussian lower orthant probability
+in one off-diagonal pair is the bivariate density at those two
+thresholds times the conditional probability of the remaining
+inequalities given the pair at threshold. Indeed differentiating
+the Gaussian Fourier transform in the two symmetric entries together
+has multiplier \(-\xi_i\xi_j\), thus gives the mixed spatial derivative
+of the density. Integrate by parts twice. The same argument applies
+to a joint upper tail and gives \eqref{eq:normalpair}. We pass
+comparisons to singular matrices by mixing with the identity and
+taking limits. Orthant boundaries are null because each coordinate
+has a continuous marginal.
+
+\subsection{Forcing opposite pairs}
+Consider either the general range \(a\ge48\log n\) or the ten-site
+range \(n=10,\ a\ge32\). In both \(a\ge32\). Put
+\[
+ L(u)=p^2+hu+(h-p^2)u^2,\qquad r=1/7,\qquad\eta=1/25 .
+\]
+By \eqref{eq:gram}, \(\sum L(u_{ij})\ge n(n-2)p^2/2\), the
+reference pair sum. The loss \(F_G-1+np\) is the expected excess
+multiplicity of exceedances, namely \(\E(N-1)_+\) if \(N\)
+coordinates exceed \(z\). It is at most the pair sum and at least
+any single pair probability.
+
+If some \(u\ge r\), integrate \eqref{eq:normalpair} on \([0,r]\)
+using \(u/(1+u)\ge u/(1+r)\) on this interval. Then
+\[
+                H(u)\ge(1+r)(e^{a/8}-1)h/a.
+\]
+For ten sites the multiplier exceeds 56, while the reference loss
+is at most \(40h/a\). In the general range \(e^{a/8}-1>n^2+a\)
+by monotonicity from \(48\log n\) and \(n^6>1+n^2+48n\).
+Thus the gap \(F_G-F_*\) is positive, and at least \(h\) in the
+general range.
+
+Now suppose all \(u<r\). Interpolate each triple to the matrix
+with all three correlations \(r\). The differentiation formula
+shows that the joint upper tail can only increase. In the translated
+positive octant discard the negative quadratic term in the log
+density. The determinant is \(D=(1-r)^2(1+2r)\) and the linear
+decay rates are \(z/(1+2r)\). Since \(3/(2(1+2r))-1=1/6\),
+each triple probability is at most
+\begin{equation}\label{eq:triple}
+ \frac{h}{a}\frac{(1+2r)^3}{\sqrt{2\pi aD}}e^{-a/6}.
+\end{equation}
+The sum \(\mathcal T\) over triples is at most \(h/(10a)\)
+for ten sites, by substitution at \(a=32\). In the general range
+it is at most \(h/(6an^5)\), using \(e^{-a/6}\le n^{-8}\)
+and a prefactor below one after removing \(h/a\).
+The first two Bonferroni bounds now give
+\begin{equation}\label{eq:bon}
+            F_G-F_*\ge\sum (H-L)(u_{ij})-\mathcal T .
+\end{equation}
+
+For \(0\le u\le r\), \eqref{eq:normalpair} and \(e^x\ge1+x\)
+give \(H(u)\ge p^2+h(u+7u^2)\), since \(a/(2(1+r))\ge7\).
+For \(0\le v\le\eta\),
+\[
+ -\tfrac12\log(1-v^2)\le\frac{v^2}{2(1-v^2)}
+ \le\frac{av^2}{1-v},\qquad H'(-v)\le h\,e^{-av}.
+\]
+Integrate \(1-e^{-aw}\ge aw/(1+av)\) on \(0\le w\le v\).
+Since \(a/(2(1+a\eta))\ge7\), the same lower bound for \(H\)
+holds down to \(-\eta\). In particular
+\[
+ H(u)-L(u)\ge
+ \begin{cases}
+  6hu^2 & -\eta\le u\le r,\\
+  h[\eta(1-\eta)-1/a]>h/160 & -1+\eta\le u\le-\eta,\\
+  0 & -1\le u\le-1+\eta.
+ \end{cases}
+\]
+For the middle interval discard \(H\) and use
+\(L=p^2(1-u^2)+hu(1+u)\). For the last one use
+\(L=(1+u)(p^2+(h-p^2)u)\le0\).
+
+Set \(\theta=\eta\) for the ten-site argument and
+\(\theta=n^{-2}\) for the general argument. If any pair lies outside
+\[
+              [-1,-1+\eta]\ \cup\ [-\theta,\theta],
+\]
+\eqref{eq:bon} proves strictness. In the general case the gap is at
+least \(h/(2n^4)\) since \(n^4>160\).
+Otherwise the first interval defines a matching. Two such pairs
+sharing a site force the third product to be at least
+\(2(1-\eta)^2-1>r\), by projecting off that site.
+A missing pair would give
+\(\sum u_{ij}^2\le n/2-1+\binom n2\theta^2<n/2\).
+Thus the matching is perfect.
+
+\subsection{A uniform estimate near the signed axes}
+Label the matched pairs as the reference opposites. Call the others
+ordinary. Put \(\epsilon=\max_{\rm ordinary}|u_{ij}|\),
+\(B=\sum_{\rm ordinary}u_{ij}^2\), and write a matched product as
+\(-1+\delta\). By \eqref{eq:gram},
+\begin{equation}\label{eq:deficits}
+ \sum_{\rm matched}\delta(2-\delta)\le B,\qquad
+ \sum_{\rm ordinary}u_{ij}\ge-\sum_{\rm matched}\delta\ge-B .
+\end{equation}
+If \(\epsilon=0\) we have the reference. Otherwise each
+\(\delta<\epsilon\) and \(\delta<n^2\epsilon^2\). Indeed
+\(B\le n(n-2)\epsilon^2/2\), with \(40\eta<2-\eta\) for
+ten sites and \(n^2\theta=1\) in the general range.
+
+Interpolate linearly from the reference to \(G\), first replacing
+both endpoints by \((1-\xi)G_{\rm end}+\xi I\). For sufficiently
+small \(\xi>0\), the matched deficits along the path remain bounded
+by both \(\epsilon\) and \(n^2\epsilon^2\).
+Their contributions to the derivative of \(F\) are nonnegative.
+Fix an ordinary pair, with current correlation \(v\),
+\(|v|\le\epsilon\). Let \(P\) be the conditional probability of
+the remaining lower inequalities given that both scores equal \(z\),
+and \(P_0=(1-2p)^{d-2}\) its value for the unperturbed reference.
+We claim
+\begin{equation}\label{eq:condition}
+           P_0\ge0.99,\qquad |P-P_0|\le\epsilon/n^2 .
+\end{equation}
+
+First remove the partners of the two fixed sites. Each has
+nonpositive conditional mean, since the mean is the sum of its
+two correlations to the fixed pair times \(z/(1+v)\).
+Its conditional variance is at most \(2\delta\), using just its
+partner for regression. The total probability of either partner
+exceeding \(z\) is at most \(2e^{-a/(4\epsilon)}\).
+
+For every other score the absolute mean is at most \(C\epsilon z\),
+\(C=2/(1-\eta)\). The variance reduction and the absolute change
+of any covariance are at most \(C\epsilon^2\) by the operator norm
+of the inverse pair matrix. Since \(C\eta^2<1/250\) and
+\((1-x)^{-1/2}\le1+x\) on \([0,1/250]\), standardising gives a
+threshold at least \(0.9z\) with error at most
+\([C+(1+C\eta)C\eta]\epsilon z<3\epsilon z\).
+The correlation changes by at most
+\(2C\epsilon^2/(1-C\eta^2)<5\epsilon^2\). Hence every remaining
+correlation differs from its reference by at most \(2\epsilon\).
+
+Changing thresholds costs at most \(3n\epsilon z e^{-0.405a}\).
+At fixed thresholds interpolate the remaining correlation matrix
+to its reference. All correlations \(w\) are at most \(0.1\).
+For two arguments at least \(0.9z\), the sum and difference
+coordinates bound their bivariate density above by
+\[
+ \frac{\exp(-0.81a/(1+w))}{2\pi\sqrt{1-w^2}}\le e^{-0.7a}.
+\]
+Indeed \(1-w\ge0.9\), and \(s^{-1/2}\exp(-0.81a/s)\) increases
+up to \(s=1.1\) on the interval in question. Thus this interpolation
+costs at most \(n^2\epsilon e^{-0.7a}\), also in the limit at singular
+endpoints. Now
+\[
+ 2e^{-a/(4\epsilon)}\le\epsilon e^{-a},\qquad
+ z e^{-0.405a}\le e^{-0.32a},\qquad
+ 3n e^{-0.32a}+n^2e^{-0.7a}+e^{-a}<n^{-2}.
+\]
+For the first inequality maximise the ratio to \(\epsilon\) at
+\(\eta\). For the second use \(a\le e^{0.17a}\) from \(a=32\)
+onwards. The last inequality and \(np<0.01\) follow at ten sites
+from \(a=32\) and in general by substitution of \(48\log n\).
+This proves \eqref{eq:condition}.
+
+Integrate the derivative for each ordinary pair. Use the lower bound
+on \(P\) for positive \(u\) and the upper bound for negative \(u\).
+Let \(\xi\downarrow0\). The signed integral of the bivariate density
+alone tends to \(H(u)-H(0)\). By the quadratic lower estimate and
+\(7(0.99-\eta/n^2)>6\), the contribution is at least
+\[
+             h\big[P_0u+6u^2-|u|\epsilon/n^2\big].
+\]
+Since \(\sum_{\rm ordinary}|u|\epsilon/n^2\le\epsilon^2/2\le B/2\),
+\eqref{eq:deficits} gives \(F_G-F_*\ge hB\).
+No rank condition on the interpolating path is needed.
+
+\subsection{From high thresholds to high signal strength}
+Use the general range only. Call a matrix near if it admits the
+matching and ordinary bounds with \(\theta=n^{-2}\). This class is
+independent of \(z\). Set \(D_G=\epsilon^2\) for near matrices and
+\(D_G=1/(2n^4)\) otherwise. We have proved
+\begin{equation}\label{eq:gap}
+ F_G(z)-F_*(z)\ge D_G e^{-z^2}/(2\pi)\quad(z\ge U).
+\end{equation}
+To integrate, we also need
+\begin{equation}\label{eq:lowcost}
+       \int_0^U(F_*-F_G)_+\dd z\le10n^4(1+U)^2D_G .
+\end{equation}
+Outside the near class the unit bound suffices. For a near matrix
+with \(\epsilon>0\), repeat the conditional comparison for \(z>0\).
+Removing the partners now costs at most
+\(2\exp(-z^2/(4n^2\epsilon^2))\). Changes of thresholds cost at most
+\(3n\epsilon z\). For ordinary pairs of the remaining scores use
+the bound one on the bivariate density for \(|w|\le0.1\), at total
+cost at most \(n^2\epsilon\). For remaining matched pairs the new
+standardised correlation differs from \(-1\) by at most
+\(2n^2\epsilon^2\). Integrating \(1/(2\pi\sqrt{1-w^2})\) over
+that interval costs at most \(n\epsilon\) per pair since
+\(\arccos(1-x)\le\pi\sqrt{x/2}\) by concavity of sine on
+\([0,\pi/2]\). We obtain
+\[
+ |P-P_0|\le E(z)=5n^2(1+z)\epsilon+
+                       2\exp(-z^2/(4n^2\epsilon^2)).
+\]
+For \(v\ge0\) the bivariate derivative in \eqref{eq:normalpair}
+is at least \(h\), and for \(v\le0\) at most \(h(1+\epsilon^2)\).
+An ordinary contribution is therefore at least
+\(h[P_0u-|u|(E(z)+\epsilon^2)]\), using \(P\le1\) on the extra
+term for negative \(u\) and \(P\ge0\) for positive \(u\).
+Use \eqref{eq:deficits}, \(h\le1\), and integrate the last term of
+\(E\) up to infinity, obtaining \(2\sqrt\pi n\epsilon<4n\epsilon\).
+The left side of \eqref{eq:lowcost} is at most
+\[
+ \frac{n^2\epsilon^2}2\big[U+5n^2(U+U^2/2)+4n+U\epsilon\big],
+\]
+which gives the claim.
+
+Finally \(F_*(z)=0\) for \(z\le0\). The moment difference in the
+desired order is \(\lambda\int_{\R}e^{\lambda z}(F_G-F_*)\dd z\).
+For \(\lambda\ge8U\), use \eqref{eq:gap} on
+\([\lambda/2,\lambda/2+1]\) and \eqref{eq:lowcost} below \(U\).
+Completing the square gives the lower bound
+\[
+ \lambda D_G\left[e^{\lambda^2/4}/50-10n^4(1+U)^2 e^{\lambda U}\right].
+\]
+Indeed \(2\pi e<50\). The bracket is positive since
+\(\lambda^2/4-\lambda U\ge8U^2=384\log n\) and
+\((1+U)^2\le192n\). This proves Proposition~\ref{prop:large}.
+
+\section{An interval of cap radii}\label{sec:cap}
+
+For caps on \(\Sph^{d-1}\) of angular radius \(\alpha\) write
+\(\delta=2\sin^2\alpha-1\). Use normalised area in this section.
+
+\begin{proposition}\label{prop:caps}
+Suppose \(d\ge5,\ \pi/4<\alpha<\pi/2\) and
+\begin{equation}\label{eq:band}
+ 0<\delta<1/3,\qquad
+ \left(\frac{1+\delta}{\delta(5-3\delta)}\right)^{d/2}\ge 2d(d-1).
+\end{equation}
+Among \(2d\) equal caps the union has greatest area precisely for
+centres \(C_d\), up to orthogonal maps and permutations.
+The conclusion holds in particular for \(0<\delta\le1/21\),
+and it holds also at \(\alpha=\pi/4\). For each fixed
+\(\pi/4<\alpha<\arccos(1/\sqrt3)\), \eqref{eq:band} holds in all
+sufficiently large dimensions.
+\end{proposition}
+
+At \(\pi/4\) this is the classical right-angle packing theorem.
+For the solutions of Acz\'el and Szele \cite{aczel,szele} and
+independently Rankin \cite{rankin}, see the historical account
+after Theorem~A in \cite{bbgk}. At the covering end the radius
+bound for \(2d\) supporting half-spaces is due to Ivanov
+\cite[Theorem~1.1]{ivanov}. We need a comparison of union areas
+between these endpoints.
+
+\begin{proof}
+Let \(t=\cos\alpha,\ r=(1-3\delta)/4,\ \nu=(d-2)/2\).
+If all pair products are at most \(r\), triple intersections have
+measure zero. Indeed a point in three open caps would have scalar
+product greater than \(3t\) with the sum of their centres, of squared
+norm at most \(3+6r=9t^2\). In particular the reference loss from
+the sum of individual areas is \(2d(d-1)p\), where \(p=H(0)\)
+and \(H(u)\) now denotes the lens area for a pair of product \(u\).
+
+The two-coordinate integral of Arman, Kaire and Prymak
+\cite[Lemma~5, (4)]{akp} gives
+\begin{equation}\label{eq:lens}
+ H'(u)=\frac{1}{2\pi\sqrt{1-u^2}}
+             \left(\frac{\delta+u}{1+u}\right)_+^\nu
+             \qquad(-1<u<1).
+\end{equation}
+See also Garc\'ia-Portugu\'es, Navarro-Esteban and Cuesta-Albertos
+\cite[Proposition~2]{gp} for a general lens formula, and
+\cite[\S2]{equal}. Indeed the squared length \(R^2\) of the projection
+onto the pair plane has the beta distribution with parameters
+\(1,\nu\) by the Gaussian representation of uniform measure.
+For \(R\ge t\) the angular length in the lens is
+\((2\arccos(t/R)-\arccos u)_+\), and it is zero otherwise.
+Differentiating the conditional fraction and using
+\(\Prob(R^2>s)=(1-s)^\nu\) for \(0\le s\le1\) gives
+\eqref{eq:lens}. We have \(H(u)=0\) for \(u\le-\delta\).
+
+For \(u>-\delta\) substitute \(w=(\delta+u)/(1+u)\), obtaining
+\[
+ 2\pi H(u)=\sqrt{1-\delta}\int_0^w
+           \frac{x^\nu\dd x}{(1-x)\sqrt{1+\delta-2x}}.
+\]
+The factor multiplying \(x^\nu\) increases strictly. Scaling to
+unit length gives
+\[
+ \frac{H(r)}p>
+ \left(\frac{\delta+r}{(1+r)\delta}\right)^{\nu+1}
+ =\left(\frac{1+\delta}{\delta(5-3\delta)}\right)^{d/2}.
+\]
+Consequently a single pair with product at least \(r\) forces a loss
+larger than the entire reference loss, even allowing multiple
+intersections.
+
+In the remaining case loss equals the sum of pair intersections.
+Set \(h=H'(0)\). We claim
+\begin{equation}\label{eq:caplower}
+ H(u)\ge p+hu+(h-p)u^2\qquad(-1\le u\le r)
+\end{equation}
+with equality only at \(-1,0\).
+For \(0<u\le r\), Bernoulli's inequality gives
+\(H'(u)/h\ge1+3u/(1+u)>1+2u\), since
+\(\nu(1/\delta-1)\ge3\).
+For \(0<v\le\delta\), use \(\nu\ge1,\ 1/\delta\ge3\) to get
+\[
+ H'(-v)/h\le\frac{1-3v}{(1-v)(1-v^2)}\le1-2v .
+\]
+The numerator of the last difference is \(v^2(1+3v-2v^2)\).
+The last bound holds also for \(\delta<v\le1/2\) since the derivative
+is then zero. Integration proves strict comparison off zero on
+\([-1/2,r]\) and gives \(p\le\delta h<h/3\). On \([-1,-1/2)\)
+factor the quadratic as \((1+u)[p+(h-p)u]\). This proves the claim.
+
+Sum \eqref{eq:caplower} and use \eqref{eq:gram}. The result is at
+least \(2d(d-1)p\), and equality forces just the products \(-1,0\)
+between distinct indices. At packing, disjoint interiors imply
+nonpositive products, so \(\sum u^2\le-\sum u\) and
+\eqref{eq:gram} give the same conclusion. In both cases there must
+be \(d\) opposite pairs on orthogonal axes.
+
+The base in \eqref{eq:band} decreases to one on \((0,1/3]\), its
+derivative having numerator \(-5+6\delta+3\delta^2\). At
+\(\delta=1/21\) it is \(77/17\), whose power \(5/2\) exceeds 40.
+Each increase of dimension multiplies the left side by at least
+\(\sqrt{77/17}\) for \(0<\delta\le1/21\), and the right side by at
+most \(3/2\). At any fixed \(0<\delta<1/3\) the exponential
+eventually exceeds the quadratic. This proves both consequences.
+\end{proof}
+
+\section{Interval certificates}\label{sec:cert}
+
+This section supplies the finite inequalities used in
+Section~\ref{sec:sign}. We describe the enclosures, including the
+infinite tail in \eqref{eq:expansion}, so that the numerical part
+can be reproduced separately from the geometry. The zero identities
+\eqref{eq:contact} and \eqref{eq:match} were proved analytically.
+Numerical enclosures of their residuals serve only as consistency
+tests.
+
+\subsection{Analytic bounds}
+Expand in \(X=y-1\), taking the square root branch positive at
+\(X=0\). For the uncut constant use \eqref{eq:Gplain}. On
+\(|X|\le9/10\), \(|1/y|\le10,\ |q|\le1,\ |1/q|<5\),
+so \(|\cP|<10^6\). For each interpolation in \eqref{eq:fields}
+shrink the radius by \(1/50\). The segment from \(a_i\) to \(y\)
+stays in the smaller disk since \(|a_i-1|\le1/2\).
+If \(m,w\) bound the preceding pair of fields on the larger disk,
+the next pair is bounded on the smaller disk by
+\[
+              5m,\qquad 5(w+50a_i m).
+\]
+Indeed division by \(q\) costs at most five, and Cauchy's derivative
+estimate costs 50 on the whole input \(U_i\). Start with
+\((10^6,0)\), allowing the extra factor five also at the first step.
+After three steps all bounds are below \(10^{12}\) on
+\(|X|\le4/5\).
+
+For the truncated profiles use their analytic expressions without
+cutoff to compute the series on the middle interval. On \(|X|\le4/5\)
+and for \(v=uy,\ 0\le u\le1\), set \(z=1-v/2\). We have
+\(\Re z\ge1/10,\ |1/q(v)|\le\sqrt{10}<4\). Moreover
+\[
+ \left|1-\frac{s^2}{5z}\right|\le1\qquad(0\le s\le1)
+\]
+by \(s^2/5\le2\Re z\). Parametrising the radial integral in
+\eqref{eq:initial} by \(r=s/q(v)\) gives \(|L(v)|\le4^5\)
+per power. The tail series converges normally here, so the bound
+for the perturbed constant is \(2\cdot4^5\).
+Since \(|1/y|\le5\), use
+\[
+ \cP(y)=\frac1{q(y)}\left(\frac F{y^2}
+       +2\int_0^1 u\,\frac{L(uy)+c}{q(uy)}\dd u\right)
+\]
+to bound \(|\cP|\) by \(4[500\cdot25+4(2\cdot4^5+100)]\).
+Here \(|F|<500\) and \(|c|<100\) by the bounds at the end of
+Section~\ref{sec:contact}.
+For the perturbation alone the bound is
+\begin{equation}\label{eq:pert}
+                  4[250\cdot25+4(4^5+50)]\epsilon_0 .
+\end{equation}
+Shrink the radius by \(1/100\) at each step. The update is
+\((m,w)\mapsto(4m,4(w+100a_i m))\), leaving all bounds below
+\(10^{12}\) at radius \(77/100\).
+At the real endpoints \(\ell,b\), the perturbation of \(L\) is
+at most \(64\epsilon_0\) since \(5^{5/2}<64\).
+
+\subsection{Initial series}
+For the uncut constant the identity is
+\[
+ \cP=q^{-5}+y^{-2}\big[(F+32c/3)/q-16c+16cq^2/3\big].
+\]
+Use the binomial series for \(q^{-1}=\sqrt2(1-X)^{-1/2}\)
+and \(q^{-5}\).
+For the power \(w_k\) let \(Q=1/q(y)\) in this subsection and
+write \(T_k=L(y)/Q^5\). Integrate the derivative of
+\(s^5(1-Q^2s^2/5)^k\) from zero to one to get
+\[
+ T_0=1,\qquad (2k+5)T_k=5(1-Q^2/5)^k+2kT_{k-1}.
+\]
+For \(q_1=1/\sqrt2\), change variables from \(v\) to \(q(v)\)
+in \(G_0(1)\) and integrate by parts. This gives
+\begin{align*}
+ q_1\cP(1)&=F+16\big[(2/3-q_1+q_1^3/3)c
+        +(2/3)L(0)-(q_1-q_1^3/3)L(1)+5I\big],\\
+ I&=\int_1^{\sqrt2}(r^3-r/3)w_k(r^2)\dd r
+       =\frac52\big[(14/3)f(1)-5f(2)\big],\\
+ f(j)&=\frac{(4/5)^{k+j}-(3/5)^{k+j}}{k+j}.
+\end{align*}
+The other coefficients follow from
+\begin{align*}
+ L'(y)&=10\sqrt2\,(3/5-X)^k(1-X)^{-k-7/2},\\
+ (3-5X)\cP+2(1-X^2)\cP'&=8(L+c).
+\end{align*}
+Taking the logarithmic derivative of the first expression gives,
+for the coefficients \(d_j\) of \(L'\), with \(d_{-1}=0\),
+\[
+ 6(j+1)d_{j+1}=(16j+21-4k)d_j-(10j+25)d_{j-1}.
+\]
+For the perturbed constant start with the unperturbed \(k=0\)
+series and add to each coefficient of degree \(j\) a symmetric
+error given by \eqref{eq:pert} divided by \((4/5)^j\).
+This includes the perturbation of both contact constants.
+
+\subsection{Backward solution and evaluation}
+Use the radii \(R\) and degrees \(N\) below. The two right columns
+give the total numbers of accepted subintervals.
+\[
+\begin{array}{lrrrr}
+\toprule
+ \text{Profile}& R & N & \text{Middle} & \text{Upper}\\
+\midrule
+ \text{Uncut constant}&4/5&200&13&24\\
+ \text{Truncated family}&77/100&890&26\,237&2\,675\\
+\bottomrule
+\end{array}
+\]
+Cauchy's estimate bounds the coefficient of degree \(j\) of each
+field by \(10^{12}/R^j\). Use this bound with both signs for the
+first omitted coefficient. The backward recurrence from \eqref{eq:ode} for
+\(j=N,\ldots,0\) is
+\begin{align*}
+ (1+jh_i)A_{i,j}&=U_{i,j}+h_i(a_i-1)(j+1)A_{i,j+1},\\
+ (1+jh_i)B_{i,j}&=W_{i,j}+h_i a_i(j+1)A_{i,j+1}
+                          +h_i(a_i-1)(j+1)B_{i,j+1}.
+\end{align*}
+In particular the second line includes \(A_{i,N+1}\) at the start.
+Only coefficients through \(N\) are needed in multiplication by
+\(1/q\) between steps. For derivative order \(j=0,1,2\) on
+\(|X|\le3/5\), add the symmetric error
+\[
+ 5\cdot10^{12}\left(\frac{3/5}{R}\right)^m
+          \frac{m^j}{(3/5)^j},\qquad m=N+1 .
+\]
+The ratio of consecutive falling-factorial majorants is at most
+\(((3/5)/R)(m+1)/(m+1-j)<4/5\), giving the factor five.
+
+For the uncut constant the interval endpoints lie on the grid
+\(10^{-70}\mathbb Z\). Integer division with outward rounding and
+integer square roots suffice. Machin's formula for \(\pi\) uses
+60 terms of each alternating arctangent series and a one-sided
+first-omitted-term enclosure. The truncated family uses real balls
+in FLINT via python-flint 0.9.0 \cite{arb}, with 3800 bits for the
+\(d_j\) recurrence and 512 bits elsewhere. The precisions affect
+the widths only. On \(1\le y\le b\) this calculation translates
+the finite polynomials to centre \(y=1.3\) before evaluation.
+All remainder estimates use the original \(X\).
+
+In each calculation test the lower bounds at \(\ell\)
+directly, then bisect the middle \(y\)-intervals and the upper
+\(x\)-interval until the stated strict inequalities follow on every
+closed subinterval. In \eqref{eq:bern} the second alternative is used
+when the first is inconclusive. For the upper tests use
+\eqref{eq:upperone} and the four endpoint choices of
+\eqref{eq:uppertwo}. A depth limit is a failure condition.
+These operations prove the inequalities for the whole intervals.
+
+\subsection{Reproduction}
+With Python, SymPy and python-flint installed, run
+\texttt{python3 -IBu anc/replay.py} in the directory containing
+\texttt{main.tex}. The source archive includes the two interval
+calculations in \texttt{cube.py} and \texttt{profiles.py}, symbolic
+identities in \texttt{algebra.py} and rational estimates in
+\texttt{estimates.py}. The moments in \eqref{eq:moments} are also
+computed independently as \(k!\) times the coefficient of \(x^k\) in
+\[
+ e^{(1-p/5)x}\left(\sum_{i\ge0}
+             \frac{(-x/5)^i}{(2i+1)i!}\right)^d .
+\]
+This follows by integrating the exponential generating function
+coordinate by coordinate. The script requires the accompanying
+text and programs in their distributed form. A byte comparison
+using SHA-256 binds all printed constants to this version of the
+calculations.
+
+\begin{thebibliography}{99}
+
+\bibitem{aczel}
+J.~Acz\'el, \emph{Solution to Problem 35, I} (Hungarian),
+Mat. Lapok \textbf{3} (1952), 94--95.
+
+\bibitem{equal}
+W.~Aquila, \href{https://github.com/wrenaquila7-sys/papers/blob/510cdf6b0b0c4510e6f8142dde6a7dbf2d40527b/papers/new-equal-caps-three-sphere/main.pdf}{\emph{Equal caps on the three-sphere
+and rank-constrained Gaussian maxima}}, preprint, December 2026.
+
+\bibitem{four}
+W.~Aquila, \href{https://github.com/wrenaquila7-sys/papers/blob/149f293052f59654ac2da72cece687a0efa4037a/papers/new-four-polytope-isoperimetry/main.pdf}{\emph{Isoperimetry for four-polytopes and the volume
+of the $600$-cell}}, preprint, December 2026.
+
+\bibitem{akp}
+A.~Arman, J.~S.~Kaire and A.~Prymak, \emph{Hadwiger's conjecture
+for cap bodies}, 2026. \arx{2510.25968v3}.
+
+\bibitem{bkt}
+A.~Balitskiy, R.~Karasev and A.~Tsigler, \emph{Optimality of
+codes with respect to error probability in Gaussian noise}, 2017.
+\arx{1701.07986}.
+
+\bibitem{bbn}
+K.~Ball, K.~J.~B\"or\"oczky and A.~Naor, \emph{Approximate
+isoperimetry for convex polytopes}, September 2025.
+\arx{2509.13898}.
+
+\bibitem{bbgk}
+K.~B\"or\"oczky, K.~J.~B\"or\"oczky, A.~Glazyrin and
+\'A.~Kov\'acs, \emph{Stability of the simplex bound for packings by
+equal spherical caps determined by simplicial regular polytopes},
+2017. \arx{1711.00211}.
+
+\bibitem{ck}
+H.~Cohn and A.~Kumar, \emph{Universally optimal distribution of
+points on spheres}, J. Amer. Math. Soc. \textbf{20} (2007),
+99--148. \arx{math/0607446}.
+
+\bibitem{riesz}
+L.~Eriksson, \href{https://airr.science/papers/ARR-2026-4NX4A4PSCR8WFB7G/ARR-2026-4NX4A4PSCR8WFB7G-v1.pdf}{\emph{Riesz energy at large exponents
+in the orthoplex range}}, 20 December 2026.
+
+\bibitem{rieszlow}
+L.~Eriksson, \href{https://airr.science/papers/ARR-2026-1KYX8TJ6XK9EP82M/ARR-2026-1KYX8TJ6XK9EP82M-v1.pdf}{\emph{Spherical Riesz energy between
+the simplex and the cross-polytope}}, 21 December 2026.
+
+\bibitem{simplex}
+L.~Eriksson, \href{https://airr.science/papers/ARR-2026-532BS1Y3QV9P7VQ8/ARR-2026-532BS1Y3QV9P7VQ8-v1.pdf}{\emph{The Conway--Sloane simplex bound
+for vector quantization through dimension six}}, 21 December 2026.
+
+\bibitem{fan}
+J.~Fan,
+\href{https://github.com/study8677/obscure-conjectures/tree/9dbf51779078c70137f0ac60740ca216d994a1c0/awgn-orthoplex-intermediate-conjecture}{\emph{AWGN orthoplex codes, intermediate range}},
+\href{https://github.com/study8677/obscure-conjectures/blob/9dbf51779078c70137f0ac60740ca216d994a1c0/awgn-orthoplex-intermediate-conjecture/lean/AWGNConjectureOneExactRange.lean}{theorem statement}
+and \href{https://github.com/study8677/obscure-conjectures/tree/0f90a89d561b8ab1a93008bdd4e523d505ed38e6/awgn-orthoplex-dyadic-rate}{one-sided rate}, December 2026.
+
+\bibitem{ft50}
+L.~\FT, \emph{Extremum properties of the regular polyhedra},
+Canad. J. Math. \textbf{2} (1950), 22--31.
+\doi{10.4153/CJM-1950-003-X}.
+
+\bibitem{ftbook}
+L.~\FT, \emph{Regular Figures},
+International Series of Monographs on Pure and Applied Mathematics,
+vol.~48, Pergamon Press, Oxford, 1964.
+\href{https://real-eod.mtak.hu/17987/1/AkademiaiKiado_007404.pdf\#page=346}{\S51, p.~324}.
+
+\bibitem{arb}
+FLINT, \href{https://flintlib.org/doc/arb/arithmetic.html}{\emph{Arithmetic and precision}}, Arb documentation.
+
+\bibitem{gp}
+E.~Garc\'ia-Portugu\'es, P.~Navarro-Esteban and J.~A.~Cuesta-Albertos,
+\emph{On a projection-based class of uniformity tests on the hypersphere},
+2020. \arx{2008.09897v2}.
+
+\bibitem{ivanov}
+G.~Ivanov, \emph{Zong's problem on $2d$ half-spaces containing the
+unit ball}, 2026. \arx{2609.38394v3}.
+
+\bibitem{jin}
+J.~Jin, J.~Li, H.~Tan and J.~Wang, \emph{A proof and some
+consequences of the spherical cap conjecture}, 9 December 2026.
+\arx{2612.06442v2}.
+
+\bibitem{khatri}
+C.~G.~Khatri, \emph{On certain inequalities for normal distributions
+and their applications to simultaneous confidence bounds}, Ann.
+Math. Statist. \textbf{38} (1967), 1853--1867.
+\doi{10.1214/aoms/1177698618}.
+
+\bibitem{koide}
+A.~Koide, \emph{Optimal spherical codes in the orthoplex range:
+error constants and Gaussian thresholds}, Figshare, 4 December 2026.
+\doi{10.6084/m9.figshare.35222833.v1}.
+
+\bibitem{ls}
+H.~J.~Landau and D.~Slepian, \emph{On the optimality of the
+regular simplex code}, Bell System Tech. J. \textbf{45} (1966),
+1247--1272. \doi{10.1002/j.1538-7305.1966.tb01696.x}.
+
+\bibitem{lind}
+L.~Lindel\"of, \emph{Propri\'et\'es g\'en\'erales des
+poly\`edres qui, sous une \'etendue superficielle donn\'ee,
+renferment le plus grand volume}, Math. Ann. \textbf{2}
+(1869), 150--159. \doi{10.1007/BF01443919}.
+
+\bibitem{ling}
+C.~W.~Ling, \href{https://github.com/cwling22/Conway-and-Sloane-Conjectural-Lower-Bound/blob/a29403770714962cfda5eb9c3f716a4e3b1a0b6a/Proof\%20for\%20Conway-Sloane-at\%20n\%3D3/Proof\%201\%20-\%20A\%20local\%20proof\%20of\%20the\%20Conway\%E2\%80\%93Sloane\%20bound\%20in\%20three\%20dimensions/ConwaySloaneLB_n\%3D3_1stproof.pdf}{\emph{A local proof of the Conway--Sloane
+bound in three dimensions}}, working draft, 17 December 2026.
+
+\bibitem{lingq}
+C.~W.~Ling, \href{https://github.com/cwling22/Conway-and-Sloane-Conjectural-Lower-Bound/blob/a29403770714962cfda5eb9c3f716a4e3b1a0b6a/Proof\%20of\%20the\%20Conway\%E2\%80\%93Sloane\%20lower\%20bound\%20in\%20dimensions\%20four\%20through\%20fifteen/Conway_Sloane_Dimensions_4_to_15.pdf}{\emph{The Conway--Sloane quantization
+bound in dimensions four through fifteen}}, working draft,
+18 December 2026.
+
+\bibitem{litvak}
+A.~E.~Litvak, \href{https://www.math.ualberta.ca/~alexandr/OrganizedPapers/AL-simp-wv.pdf}{\emph{Around the simplex mean width conjecture}},
+2018.
+
+\bibitem{weak}
+A.~Mulgund, \emph{Stochastic domination of Gaussian maxima:
+a resolution of the weak simplex conjecture}, 2026.
+\arx{2607.14087v4}.
+
+\bibitem{mulgund}
+A.~Mulgund, \emph{Stochastic domination of Gaussian maxima by the
+regular simplex}, 2026. \arx{2609.28452v2}.
+
+\bibitem{petty}
+C.~M.~Petty, \emph{Surface area of a convex body under affine
+transformations}, Proc. Amer. Math. Soc. \textbf{12} (1961),
+824--828. \doi{10.1090/S0002-9939-1961-0130618-0}.
+
+\bibitem{plackett}
+R.~L.~Plackett, \emph{A reduction formula for normal multivariate
+integrals}, Biometrika \textbf{41} (1954), 351--360.
+\doi{10.1093/biomet/41.3-4.351}.
+
+\bibitem{rankin}
+R.~A.~Rankin, \emph{The closest packing of spherical caps in $n$
+dimensions}, Proc. Glasgow Math. Assoc. \textbf{2} (1955),
+139--144. \doi{10.1017/S2040618500033219}.
+
+\bibitem{schneider}
+R.~Schneider, \emph{Convex Bodies, the Brunn--Minkowski Theory},
+2nd expanded ed., Encyclopedia of Mathematics and its Applications,
+vol.~151, Cambridge University Press, Cambridge, 2014.
+\doi{10.1017/CBO9781139003858}.
+
+\bibitem{scope}
+SCOPE, \href{https://github.com/SCOPE-Science/SCOPE2026/blob/0f62f804e87c7a112e8c322dc0c32e2c67aba268/2026/10/04/small-threshold-rank-constrained-gaussian-maxima-are-governed-by--d208eae303a2/RESULT.md}{\emph{Small-threshold rank-constrained Gaussian maxima are
+governed by circumscribed-polytope volume}}, 4 October 2026.
+
+\bibitem{sidak}
+Z.~\v{S}id\'ak, \emph{Rectangular confidence regions for the means
+of multivariate normal distributions}, J. Amer. Statist. Assoc.
+\textbf{62} (1967), 626--633. \doi{10.1080/01621459.1967.10482935}.
+
+\bibitem{su}
+M.~Su, K.~Yang, H.~Xu and C.-L.~I, \emph{The equality cases of
+the weak simplex conjecture}, 2026. \arx{2608.19093}.
+
+\bibitem{szele}
+T.~Szele, \emph{Solution to Problem 35, II} (Hungarian),
+Mat. Lapok \textbf{3} (1952), 95.
+
+\bibitem{tanaka}
+T.~Tanaka, \href{https://github.com/truth-mines/zlatanov-spherical-soft-packing/tree/5875e6d24f78fed2c807779e35691f0eb0243330}{\emph{Spherical soft-packing energy in the
+orthoplex-bound range}}, 30 November 2026. Archive, 1 December 2026.
+\doi{10.5281/zenodo.24704708}.
+
+\bibitem{zeng}
+X.~Zeng, \href{https://github.com/ArtificialZeng/\%41\%49-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-B40-P04/source/manuscript/main.tex}{\emph{The optimal high-SNR leading coefficient for seven
+spherical codewords in four dimensions}}, September 2026.
+
+\bibitem{zlat}
+N.~Zlatanov, \emph{Beyond minimum distance: the optimal leading
+coefficient in the high-SNR error-probability expansion for AWGN
+spherical codes}, 2026. \arx{2608.25805v1}.
+
+\end{thebibliography}
+\end{document}

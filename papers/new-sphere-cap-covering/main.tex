@@ -16,6 +16,8 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{theoremA}{Theorem}
+\renewcommand{\thetheoremA}{A}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\Sph}{\mathbb S}
 \newcommand{\EE}{\mathbb E}
@@ -30,6 +32,7 @@
 \newcommand{\ft}{Fejes T\'oth}
 \newcommand{\bor}{B\"or\"oczky}
 \newcommand{\disp}{\operatorname{disp}_{\mathcal C}}
+\newcommand{\Gap}{\operatorname{Gap}}
 \hypersetup{pdftitle={Coverings by equal spherical caps and the simplex bound},
  pdfauthor={Wren Aquila},pdfsubject={Discrete geometry},
  pdfkeywords={Spherical covering, cap dispersion, simplex bound, solid angle}}
@@ -45,12 +48,15 @@ average multiplicity of the vertex caps in a regular spherical simplex,
 proving the linear growth conjectured by Jones and McPartlon.
 We obtain both estimates by
 integrating the coefficients of a point in the basis of the simplex
-vertices. For angular radii $0<r<\pi/2$ with $\sin^2r\le5/12$ we
-prove L.~\ft's spherical covering simplex bound in every dimension.
-In this range a regular simplex inscribed in the cap uniquely minimises
-the sum of the vertex solid angles per unit volume. The proof writes
-angle and volume as integrals in barycentric coordinates and bounds the
-change of each by two variances of the vertex inner products.
+vertices. For angular radii $0<r\le\pi/4$ and spheres of dimension at
+least three, a regular simplex inscribed in the cap uniquely minimises
+the sum of the vertex solid angles per unit volume. With the classical
+case of the two-sphere this proves L.~\ft's spherical covering simplex
+bound for these radii in every dimension. The proof writes angle and
+volume as integrals in barycentric coordinates and bounds the change of
+each by two variances of the vertex inner products. Near the hemisphere
+the local comparison fails on every sphere of dimension at least five,
+contrary to a conjecture of Dalla, Larman, Mani-Levitska and Zong.
 \end{abstract}
 \maketitle
 
@@ -97,7 +103,7 @@ is strictly between $2\pi/5$ and $\pi/2$.
 
 \newpage
 \begin{theorem}[Simplex bound]\label{th:sharp}
-Suppose $0<r<\pi/2$ and $\sin^2r\le5/12$. Every covering of
+Suppose $0<r<\pi/2$ and $\sin^2r\le1/2$. Every covering of
 $\Sph^d$ by $m$ caps of radius $r$ satisfies
 \begin{equation}\label{e:sharp}
                          m\delta\ge\tau_{n,\delta}.
@@ -120,14 +126,41 @@ centres with $r=\pi/m$.
 \end{theorem}
 
 This proves L.~\ft's spherical covering simplex conjecture in the
-stated range. In \cite[p.~34]{ft60} he takes the regular simplex of
-circumradius $r$ in constant curvature and proposes its vertex-ball
+stated range. In \cite[p.~34]{ft60} L.~\ft\ takes the regular simplex
+of circumradius $r$ in constant curvature and proposes its vertex-ball
 density as a lower bound for coverings by balls of radius $r$.
 See also \cite{ft59,ft64} and Conjecture~2 of \cite{jm}. The radius
 cutoff does not depend on $d$. At the cutoff the cap
 fraction decays exponentially with $d$, as is clear from the area
-integral in Section~\ref{s:local}. The comparison for all radii in
-dimensions $d\ge4$ remains open here.
+integral in Section~\ref{s:local}. On $\Sph^2$ and $\Sph^3$ the bound
+holds for every radius below $\pi/2$ \cite[p.~114]{ft53}, \cite{s3}.
+For $d\ge4$ and $\pi/4<r<\pi/2$ it remains open here, except for radii
+close to $\pi/2$, where it follows from the Lusternik--Schnirelmann
+theorem. In dimensions five and higher the local comparison behind
+Theorem~\ref{th:sharp} fails near the hemisphere.
+
+\begin{theoremA}[Failure near the hemisphere]\label{th:fail}
+Let $d\ge5$. There is $r_d<\pi/2$ such that for every $r$ with
+$r_d<r<\pi/2$ some spherical $d$-simplex with all vertices on the
+boundary of a cap of radius $r$ and the centre of the cap in its
+interior has a smaller sum of vertex solid angles per unit volume than
+the regular simplex inscribed in that cap.
+\end{theoremA}
+
+Section~\ref{s:fail} proves Theorem~\ref{th:fail}, gives an explicit
+example on $\Sph^5$ with $\cot r=5\cdot10^{-7}$, and explains why the
+theorem has no consequence for coverings. It disproves, for $n\ge6$, the
+conjecture of Dalla, Larman, Mani-Levitska and Zong that among
+simplices inscribed in a cap the regular one minimises this ratio
+\cite[p.~277, Remark~2]{dalla}. We know of no earlier counterexample.
+Their conjecture has no restriction on
+the radius or the dimension, and their $n$ is our $d+1$. Their
+application, Zong's problem on $2n$ half-spaces \cite[Problem~4]{dalla},
+concerns caps with $\cos r=1/\sqrt n$, and Ivanov solved it with a
+different local inequality, see Section~\ref{s:local}. The proof of
+Theorem~\ref{th:fail} does not extend to $d=4$. The local
+comparison remains open for $d=4$ and $r>\pi/4$, and for $d\ge5$ and
+radii between $\pi/4$ and those of Theorem~\ref{th:fail}.
 
 \subsection{Spherical cap dispersion}
 Let $\disp(m,d)$ be the infimum, over $m$ points of $\Sph^d$, of the
@@ -216,13 +249,22 @@ under perturbations of a regular simplex. Sections~\ref{s:volume}
 and~\ref{s:link} bound that increase and show that the relative
 increase in the angle integral is larger. Section~\ref{s:finish}
 compares the constants. Section~\ref{s:equality} determines when the
-local equality cases can fit together.
+local equality cases can fit together. Section~\ref{s:half} extends the
+comparison to $\sin^2r\le1/2$ when $d\ge3$, by four changes to the
+estimates of Sections~\ref{s:volume}--\ref{s:finish}. Section~\ref{s:fail}
+writes the ratio of angle to volume through the signs of the
+coefficients of a Gaussian vector in the vertex basis and proves
+Theorem~\ref{th:fail}.
 
 \subsection{Formalisation}
 Theorems~\ref{th:linear}, \ref{th:sharp} and~\ref{th:local},
 Corollary~\ref{c:disp} and identity~\eqref{e:regular} have been
 formally verified in Lean~4 with Mathlib, in every dimension, with
-both equality statements proved as equivalences. The formal statements
+both equality statements proved as equivalences. For
+Theorem~\ref{th:sharp} and inequality~\eqref{e:local} the formal
+statements assume $\sin^2r\le5/12$. The extension to
+$5/12<\sin^2r\le1/2$ in Section~\ref{s:half} and the results of
+Section~\ref{s:fail} are not formalised. The formal statements
 use the surface measure on $\Sph^d$, count repeated caps and take
 $\tau_{n,\delta}$ to be~\eqref{e:tau} for the regular simplex with
 vertex inner products $1-n\sin^2r/d$. It is shown that these simplices
@@ -268,7 +310,7 @@ For every such simplex,
 \begin{equation}\label{e:linear}
                      I(r)\frac{\Omega}{V}\ge\frac{n}{e^2}.
 \end{equation}
-If $\sin^2r\le 5/12$, then
+If $\sin^2r\le 5/12$, or if $d\ge3$ and $\sin^2r\le1/2$, then
 \begin{equation}\label{e:local}
                   \frac{\Omega}{V}\ge\frac{\Omega_*}{V_*},
 \end{equation}
@@ -278,9 +320,12 @@ Equality in \eqref{e:local} holds exactly for such a regular simplex.
 
 For vertices on the rim of a fixed cap, Dalla, Larman, Mani-Levitska
 and Zong \cite[p.~277, Remark~2]{dalla} conjectured that the
-regular simplex minimises $\Omega/V$.
-Theorem~\ref{th:local} proves this for $\sin^2r\le5/12$, with equality
-only for the regular simplex, and allows vertices in the interior as well.
+regular simplex minimises $\Omega/V$, for every radius.
+Theorem~\ref{th:local} proves this for $\sin^2r\le5/12$, and for
+$\sin^2r\le1/2$ when $d\ge3$, with equality only for the regular
+simplex, and allows vertices in the interior as well. On $\Sph^3$ it
+holds for every radius below $\pi/2$ \cite{s3}. By
+Theorem~\ref{th:fail} it fails for $d\ge5$ near the hemisphere.
 
 For the Gram matrix $G=(p_i\cdot p_j)$, Ivanov's ratio
 \cite[(1.3)--(1.4)]{ivanov} and inequality take the form
@@ -584,8 +629,11 @@ as claimed since $a=\cos^2r-s/d$. The error estimate depends on
 $R$ and need not be uniform as $R$ approaches a right angle.
 
 \section{The two simplex integrals}\label{s:gram}
-For the rest of the proof suppose $s=\sin^2r\le5/12$. Our aim is
-\eqref{e:local}. Let $P$ have columns $p_i$, let $G=P^\top P$
+Until the end of Section~\ref{s:finish} suppose $s=\sin^2r\le5/12$.
+Our aim is~\eqref{e:local}. Lemmas~\ref{l:cap} and~\ref{l:volume} and
+the identities of Section~\ref{s:link} hold for every $s$, and
+Section~\ref{s:half} uses them for $s\le1/2$.
+Let $P$ have columns $p_i$, let $G=P^\top P$
 and put $J_0=|\det P|$. Write $G(u)$ for the matrix with ones on
 the diagonal and constant off-diagonal entry $u$. The regular
 reference matrix is $G(a)$ with $a=1-ns/d$.
@@ -917,14 +965,21 @@ bound $e^u$ for $u=s/(2(1-s))$ by its sum through degree five
 from below and add $u^6/(6!(1-u/7))$ for an upper bound, using
 the successive term ratios. Thus this particular coefficient
 comparison fails in high dimension already at $s=0.4258$.
-The inequality for simplices could hold further.
+The inequality for simplices holds further. Section~\ref{s:half}
+proves it for $s\le1/2$ when $d\ge3$.
 
 \section{Equality in the covering bound}\label{s:equality}
 \begin{proof}[Proof of Theorem~\ref{th:sharp}]
 By Section~\ref{s:local} it remains to determine equality when
-$d\ge2$. In that case the centres are distinct and the radial
-triangulation is a face-to-face tiling by regular simplices with
-pairwise inner product $a=1-ns/d$. Conversely the vertex caps of
+$d\ge2$. For $d=2$ and $5/12<\sin^2r\le1/2$, where
+Theorem~\ref{th:local} is not stated, \eqref{e:sharp} is the classical
+bound of L.~\ft\ \cite[p.~114]{ft53}, which holds for every radius
+below $\pi/2$. Its equality cases, the vertex sets of the regular
+tetrahedron, octahedron and icosahedron \cite[pp.~435--436]{barany}, have
+$\sin^2r=8/9$, $2/3$ and $2(1-1/\sqrt5)/3$. In the remaining cases
+equality forces the centres to be distinct and the radial triangulation
+to be a face-to-face tiling by regular simplices with pairwise inner
+product $a=1-ns/d$. Conversely the vertex caps of
 any such tiling cover by \eqref{e:coeff}, and summing their links
 gives equality.
 
@@ -943,7 +998,7 @@ The interior angle is supplementary to the angle of the normals.
 Around a codimension-two face the interiors in a normal two-plane
 partition a full turn. Thus $\theta=2\pi/k$ for an integer $k$.
 
-We have $0<a<1$ throughout this interval of radii. Hence
+We have $0<a<1$, since $a\ge(d-1)/(2d)$ for $\sin^2r\le1/2$. Hence
 $0<\cos\theta<1/d$, so $\pi/3<\theta<\pi/2$ and $k=5$.
 For $d\ge4$ this is impossible since
 $\cos(2\pi/5)=(\sqrt5-1)/4>1/4$. For $d=2,3$,
@@ -973,6 +1028,595 @@ connectedness, join two interior points by a path and perturb it to
 cross facets transversally and miss the faces of codimension at
 least two. This proves uniqueness.
 \end{proof}
+
+\section{The comparison up to half a right angle}\label{s:half}
+In this section $d\ge3$ and $s=\sin^2r\le1/2$, that is, $r\le\pi/4$.
+We prove~\eqref{e:joint}, with equality only for $G=G(a)$. Compared
+with Sections~\ref{s:volume}--\ref{s:finish} there are four changes.
+The volume integral is expanded at $G(M)$ in place of $G(a)$, with a
+finer remainder. Its decrease when $M>a$ is kept. The row means obey a
+sharper bound. The normalising integral in the angle estimate is bounded
+more tightly. As in the proof of Lemma~\ref{l:cap} let $v$ be the mean
+of the vertices and $\mu=|v|^2$, so that $\mu-\ell=(d/n)(M-a)\ge0$.
+Put $\psi=(\ell/\mu)^p$. Thus $0<\psi\le1$, with $\psi=1$ exactly when
+$M=a$.
+
+\subsection{Row means}
+\begin{lemma}\label{l:rows}
+$\rho^2\le(s+1/9)(n/d)(M-a)$.
+\end{lemma}
+\begin{proof}
+For uniform $i$ the proof of Lemma~\ref{l:cap} shows
+$\rho^2=(n/d)^2\Var_i(p_i\cdot v)$. Write $h_i=q\cdot p_i$, so that
+$\sqrt\ell\le h_i\le1$, let $c$ be the mean of the $h_i$ and write
+$v=c\,q+w$ with $w\perp q$. Then $p_i\cdot v=c\,h_i+p_i\cdot w$.
+Averaging $(1-h_i)(h_i-\sqrt\ell)\ge0$ gives
+$\Var_i(h_i)\le(1-c)(c-\sqrt\ell)$. The function $y^2(1-y)/(y+\sqrt\ell)$
+decreases on $[\sqrt\ell,1]$, since its derivative has the sign of
+$y+2\sqrt\ell-2y^2-3\sqrt\ell\,y$. This expression decreases in $y$ and
+is negative at $y=\sqrt\ell$, because $\sqrt\ell\ge1/\sqrt2>3/5$. The
+value at $y=\sqrt\ell$ is $\sqrt\ell(1-\sqrt\ell)/2\le(\sqrt2-1)/4<1/9$.
+Hence $c^2\Var_i(h_i)\le(c^2-\ell)/9$. The component of $p_i$
+orthogonal to $q$ has squared length $1-h_i^2\le s$, so
+$(p_i\cdot w)^2\le s|w|^2$. By the triangle inequality for standard
+deviations and Cauchy's inequality,
+\[
+ \Var_i(p_i\cdot v)\le\left(\frac19+s\right)\left(c^2-\ell+|w|^2\right)
+                  =\left(s+\frac19\right)(\mu-\ell).
+\]
+Multiplying by $(n/d)^2$ proves the lemma.
+\end{proof}
+
+\subsection{The volume integral}
+Put
+\[
+ e_1=\frac{n^2+15n-20}{d(n+4)(n+5)},\qquad
+ e_2=\frac{n^2+11n-20}{d(n+4)(n+5)},\qquad
+ \vartheta=1-e_1\left(1-\ell^{p+2}\right),
+\]
+\[
+ \vartheta_0=\frac{n\ell}{n\ell+1},\qquad
+ \kappa_1=\frac{nd}{4(n+1)(n+3)\ell^2}\left(1+\frac{s}{\ell(n+1)}\right)^p .
+\]
+Both $e_1$ and $e_2$ lie in $(0,1)$. The constant $\kappa_1$ is the
+constant $\kappa$ of Lemma~\ref{l:volume} before the power is bounded
+by an exponential.
+
+\begin{lemma}\label{l:vol2}
+\[
+ \frac{B(G)}{B_*}\le1-\vartheta_0(1-\psi)
+   +\frac{2\vartheta+1}3\,\kappa_1\sigma^2
+   +\frac{2\psi+1}3\,2d\kappa_1\rho^2 .
+\]
+\end{lemma}
+\begin{proof}
+Write $c_2=|\lambda|^2$ and $X=\lambda^\top U\lambda$ as in
+Section~\ref{s:volume}, and put $T_M=\lambda^\top G(M)\lambda=M+(1-M)c_2$,
+so that $T_\lambda=T_M+X$. Since $1/n\le c_2\le1$ and $(1+dM)/n=\mu$,
+the values of $T_M$ lie in $[\mu,1]$. By Lemma~\ref{l:cap} also
+$T_\lambda\ge\ell$. For $f(y)=y^{-p}$ the second derivative
+$f''(y)=p(p+1)y^{-p-2}$ is convex and decreasing. At the point
+$T_M+tX$ of the segment from $T_M$ to $T_\lambda$ it is therefore at
+most $(1-t)f''(T_M)+tf''(\ell)$. Taylor's formula with integral
+remainder gives
+\begin{equation}\label{e:taylor2}
+ f(T_\lambda)\le f(T_M)+f'(T_M)X
+      +p(p+1)X^2\left(\frac{T_M^{-p-2}}3+\frac{\ell^{-p-2}}6\right).
+\end{equation}
+The linear term has mean zero. Indeed $T_M$ depends on $\lambda$ only
+through $c_2$, the law of $\lambda$ is exchangeable, and $U$ has zero
+diagonal and zero sum.
+
+The remainder needs a sixth moment. With $Y$, $S$ and $\lambda=Y/S$ as
+in Section~\ref{s:volume} put $Q=Y^\top UY=S^2X$. For each $k$ write
+$Q=Q_k+2Y_kt_k$ with $t_k=(UY)_k$, where $Q_k$ and $t_k$ do not depend
+on $Y_k$. Squaring, and using $\EE Y_k^j=j!$ in $\EE Q^2$ and in
+$\EE[Q^2Y_k^2]$, gives
+\[
+ \EE[Q^2Y_k^2]=2\EE Q^2+16\EE[Q_kt_k]+80\EE t_k^2 .
+\]
+Expanding and using $U_{kk}=0$ and $\one^\top U\one=0$ one finds
+$\sum_k\EE t_k^2=\|U\|_F^2+|U\one|^2$ and
+$\sum_k\EE[Q_kt_k]=-2\|U\|_F^2$. As $S^6X^2c_2=Q^2\sum_kY_k^2$, with
+$\EE S^6=n(n+1)\cdots(n+5)$ and $\EE Q^2=4|U\one|^2+2\|U\|_F^2$ as in
+the proof of~\eqref{e:moment}, it follows that
+\begin{equation}\label{e:sixth}
+ \EE[X^2c_2]=\frac{2n(4|U\one|^2+2\|U\|_F^2)+48\|U\|_F^2+80|U\one|^2}
+                  {n(n+1)\cdots(n+5)} .
+\end{equation}
+
+As $T_M-\mu=(1-M)(c_2-1/n)$ and $1-\mu=(1-M)d/n$, convexity of
+$y^{-p-2}$ on $[\mu,1]$ gives
+\[
+ T_M^{-p-2}\le\mu^{-p-2}-\left(\mu^{-p-2}-1\right)\frac{nc_2-1}d .
+\]
+Multiply by $X^2$ and take expectations. By~\eqref{e:moment}
+and~\eqref{e:sixth},
+\[
+ \EE[X^2(nc_2-1)]=\frac{2(n^2+15n-20)\|U\|_F^2+4(n^2+11n-20)|U\one|^2}
+        {n(n+1)\cdots(n+5)} .
+\]
+So the parts $2\|U\|_F^2$ and $4|U\one|^2$ of the numerator
+in~\eqref{e:moment} receive the weights $e_1$ and $e_2$ at the
+endpoint $1$. Since $\ell\le\mu\le1$,
+\[
+ (1-e_1)\mu^{-p-2}+e_1\le\vartheta\,\ell^{-p-2},\qquad
+ (1-e_2)\mu^{-p-2}+e_2\le\mu^{-p-2}\le\psi\,\ell^{-p-2} .
+\]
+The two parts give the terms $\sigma^2$ and $2d\rho^2$ in
+$\EE X^2=2d(\sigma^2+2d\rho^2)/((n+1)(n+2)(n+3))$. Hence
+\[
+ \EE[X^2T_M^{-p-2}]\le\frac{2d\,\ell^{-p-2}(\vartheta\sigma^2+2d\psi\rho^2)}
+          {(n+1)(n+2)(n+3)} .
+\]
+Take expectations in~\eqref{e:taylor2}, divide by $B_*$ and use
+$\ell^{-p}/B_*\le(1+s/(\ell(n+1)))^p$ from the proof of
+Lemma~\ref{l:volume}. This gives the lemma with $1-\vartheta_0(1-\psi)$
+replaced by $\beta_M=B(G(M))/B_*$.
+
+It remains to show $\beta_M\le1-\vartheta_0(1-\psi)$. Write
+$T_*=\lambda^\top G(a)\lambda=a+(1-a)c_2$. Then $T_M=T_*(1+(M-a)u)$
+with $u=(1-c_2)/T_*$. As a function of $c_2$, $u$ is convex, since
+$du/dc_2=-T_*^{-2}$, and it decreases from $u_0=d/(n\ell)$ to $0$.
+Moreover $(1+(M-a)u_0)^{-p}=\psi$. Let $\EE_*$ denote the expectation
+weighted by $T_*^{-p}/B_*$. Convexity of $(1+(M-a)u)^{-p}$ in $u$ gives
+\[
+ \beta_M=\EE_*\left(1+(M-a)u\right)^{-p}\le1-(1-\psi)\,\EE_*u/u_0 .
+\]
+Both $T_*^{-p}$ and $u$ decrease with $c_2$, so $\EE_*u\ge\EE u$ by the
+two-copy covariance inequality, and $\EE u\ge d/(n\ell+1)$ by Jensen's
+inequality at $\EE c_2=2/(n+1)$. Thus $\EE_*u/u_0\ge\vartheta_0$.
+\end{proof}
+
+\subsection{The angle integral}
+\begin{lemma}\label{l:ang2}
+Put $x_1=\EE z^2/(\eta\,\EE z)$ and $w_1=(\EE z)^2/\EE z^2$. With $C$
+from~\eqref{e:parameters},
+\[
+ \frac{A(G)}{A_*}\ge1+\Gamma_\sigma\sigma^2+\Gamma_\rho\rho^2,
+\]
+where
+\[
+ \Gamma_\sigma=\frac{C}{(1-w_1)(1+x_1)^{\nu+1}+w_1(1+x_1)},\qquad
+ \Gamma_\rho=\frac{Cd}{1+(d-1)/(\ell n^2)} .
+\]
+\end{lemma}
+\begin{proof}
+Since $M\ge a$ and $b\ge1/d$, the factor $M+a+b-1$ in~\eqref{e:gain} is
+at least $(1-2s)n/d\ge0$. So the first product in~\eqref{e:gain} is
+nonnegative, and the tangent line argument of Section~\ref{s:link}
+gives~\eqref{e:tilt} without the term $1/12$. Its coefficient of
+$\rho^2$ is at least $\Gamma_\rho$ by the proof of
+Lemma~\ref{l:links}, again without $1/12$. For the coefficient of
+$\sigma^2$ we bound $N/D$ as in that proof, which gives
+$N\ge(1+x_1)^{-\nu-1}/n$. For $D$ write $D=1-\EE[z\,k(z)]$ with
+\[
+ k(z)=\frac{1-(1+z/\eta)^{-\nu}}z
+     =\frac\nu\eta\int_0^1\left(1+\frac{tz}\eta\right)^{-\nu-1}\dd t .
+\]
+This function is convex. Jensen's inequality under the law weighted by
+$z$ gives $\EE[z\,k(z)]\ge\EE z\cdot k(\EE z^2/\EE z)
+=w_1\left(1-(1+x_1)^{-\nu}\right)$. Hence
+$D\le1-w_1+w_1(1+x_1)^{-\nu}$, and the coefficient of $\sigma^2$
+in~\eqref{e:tilt} is at least $nC\cdot N/D\ge\Gamma_\sigma$.
+\end{proof}
+
+\subsection{Conclusion}
+Define
+\[
+ \Lambda_1=\frac{3\Gamma_\sigma}{(2\vartheta+1)\kappa_1},\qquad
+ \Lambda_2=\frac{2(s+1/9)(n\ell+1)(2d\kappa_1-\Gamma_\rho)}{d^2},\qquad
+ \Lambda_3=\frac{3\Gamma_\rho}{2d\kappa_1}.
+\]
+\begin{lemma}\label{l:scalars}
+For $n\ge4$ and $0<s\le1/2$ one has $\Lambda_1>1$, $\Lambda_2<1$ and
+$\Lambda_3>1$.
+\end{lemma}
+The proof is given in Section~\ref{s:scalars}.
+
+\begin{proof}[Proof of~\eqref{e:joint} for $d\ge3$ and $s\le1/2$]
+By Lemmas~\ref{l:vol2} and~\ref{l:ang2},
+\[
+ \frac{A(G)}{A_*}-\frac{B(G)}{B_*}\ge
+  \left(\Gamma_\sigma-\frac{2\vartheta+1}3\kappa_1\right)\sigma^2
+  +\vartheta_0(1-\psi)-(\zeta_1\psi-\zeta_2)\rho^2,
+\]
+where $\zeta_1=4d\kappa_1/3$ and $\zeta_2=\Gamma_\rho-2d\kappa_1/3$.
+Here $\zeta_2>0$ by $\Lambda_3>1$, and the coefficient of $\sigma^2$ is
+positive by $\Lambda_1>1$. If $\zeta_1\psi\le\zeta_2$ the last term is
+nonnegative. Otherwise Lemma~\ref{l:rows} and
+$M-a=(n\ell/d)(\psi^{-1/p}-1)$ give $\rho^2\le K_1(\psi^{-1/p}-1)$ with
+$K_1=(s+1/9)n^2\ell/d^2$. For $y\ge1$ one has $y-1\le y\log y$, and
+$\log(1/\psi)\le(1-\psi)/\sqrt\psi$ since $t\le2\sinh(t/2)$ for
+$t\ge0$. With $y=\psi^{-1/p}$ these give
+$p(\psi^{-1/p}-1)\le\psi^{-1/p-1/2}(1-\psi)$. Hence
+\[
+ (\zeta_1\psi-\zeta_2)\rho^2\le\frac{K_1}p(1-\psi)
+   \left(\zeta_1\psi^{1/2-1/p}-\zeta_2\psi^{-1/2-1/p}\right)
+   \le\frac{K_1}p(\zeta_1-\zeta_2)(1-\psi),
+\]
+because $p\ge2$ and $\zeta_2>0$ make the bracket increase with $\psi$.
+Here $(K_1/p)(\zeta_1-\zeta_2)=\vartheta_0\Lambda_2$, and $\Lambda_2>0$
+in this case. With $c_0=\vartheta_0\min\{1,1-\Lambda_2\}>0$ both cases
+give
+\[
+ \frac{A(G)}{A_*}-\frac{B(G)}{B_*}\ge
+ \left(\Gamma_\sigma-\frac{2\vartheta+1}3\kappa_1\right)\sigma^2
+ +c_0(1-\psi)\ge0 .
+\]
+Equality forces $\sigma=0$ and $\psi=1$, so $U=0$ and $M=a$, that is,
+$G=G(a)$. The last paragraph of Section~\ref{s:finish} identifies the
+regular inscribed simplex, which gives equality.
+\end{proof}
+
+Both the sign of the first product in~\eqref{e:gain} and the constant
+$1/9$ in Lemma~\ref{l:rows} use $s\le1/2$. The first inequality of
+Lemma~\ref{l:scalars} has the least room. With $\vartheta$ replaced by
+$1$, that is, without the sixth moment, one would get
+$\Lambda_1=0.9530\ldots$ at $n=12$ and $s=1/2$. At $s=0.504$ the
+inequality $\Lambda_1>1$ fails for $10\le n\le14$.
+
+\subsection{The three scalar inequalities}\label{s:scalars}
+\begin{proof}[Proof of Lemma~\ref{l:scalars}]
+Fix $n\ge4$ and consider the dependence on $s$. The moments $\EE z$ and
+$\EE z^2$, and so $w_1$, do not depend on $s$, while $\eta=n\ell/d$
+decreases and $x_1$ increases with $s$. The ratio
+\[
+ \frac C{\kappa_1}=\frac{2d^2(n+1)(n+3)}{n^4}\,\frac\ell s
+     \left(1+\frac s{\ell(n+1)}\right)^{-p}
+\]
+decreases with $s$, with logarithmic derivative at most
+$-1/(s\ell)\le-4$. The denominator in $\Gamma_\sigma/C$ increases with
+$x_1$. The factor $1/(2\vartheta+1)$ has logarithmic derivative
+$2e_1(p+2)\ell^{p+1}/(2\vartheta+1)\le2e_1(p+2)$, and
+\[
+ 2e_1(p+2)=\frac{n^2+15n-20}{(n-1)(n+5)}\le\frac{56}{27},
+\]
+since $56(n-1)(n+5)-27(n^2+15n-20)=(n-4)(29n-65)$. Thus $\Lambda_1$
+decreases with $s$, and so does
+$\Lambda_3=(3/2)(C/\kappa_1)/(1+(d-1)/(\ell n^2))$. Next
+$\Lambda_2=2(P_+-P_-)/d^2$ with $P_+=2d(s+1/9)(n\ell+1)\kappa_1$ and
+$P_-=(s+1/9)(n\ell+1)\Gamma_\rho$. Here $P_+$ increases with $s$, since
+$(n\ell+1)/\ell^2$ has logarithmic derivative
+$(n\ell+2)/(\ell(n\ell+1))>0$. With $h_0=(n-2)/n^2$ one has
+$\Gamma_\rho=d^4/(2n^3s(\ell+h_0))$, and the logarithmic derivative of
+$P_-$ is
+\[
+ -\frac1{s(9s+1)}+\frac{2/n}{(n\ell+1)(\ell+h_0)}
+ \le-\frac4{11}+\frac8{n(n+2)}<0 .
+\]
+So $\Lambda_2$ increases with $s$. It suffices to take $s=1/2$.
+
+At $s=1/2$ put $\Delta=n^2+5n-12$. Then
+\[
+ C=\frac{2d^3}{n^3},\qquad
+ \kappa_1=\frac{nd}{(n+1)(n+3)}\left(\frac{n+2}{n+1}\right)^{n/2},\qquad
+ x_1=\frac{2\Delta}{n(n+1)(n+2)},
+\]
+\[
+ 1-w_1=\frac{4d^2}{n\Delta},\qquad
+ \Gamma_\rho=\frac{2d^4}{n(n^2+2n-4)},\qquad
+ \vartheta=1-e_1\left(1-2^{-(n+4)/2}\right).
+\]
+For $4\le n\le200$ an exact computation with rational bounds for the
+half-integer powers (\texttt{anc/replay.py}) gives the three
+inequalities. The least value of $\Lambda_1$ is $1.0219\ldots$, at
+$n=12$. The largest value of $\Lambda_2$ is $0.7776\ldots$ and the
+least value of $\Lambda_3$ is $1.8263\ldots$, both at $n=200$.
+
+For $n\ge200$ we use $\vartheta\le1$ and $w_1\le1$, together with
+$\kappa_1<(1+1/(n+1))^{(n+1)/2}<\sqrt e$, $1-w_1\le4/n$ since
+$\Delta>d^2$, $x_1\le2(n+5)/n^2$ and
+$(1+x_1)^{(n+1)/2}\le\exp(\Delta/(n(n+2)))\le\exp(1+3/(n+2))$. They
+reduce $\Lambda_1>1$ to
+\[
+ 2\left(1-\frac1n\right)^3>\sqrt e\left(\frac4n\exp\left(1+\frac3{n+2}\right)
+   +1+\frac{2(n+5)}{n^2}\right).
+\]
+The left side increases and the right side decreases with $n$, and at
+$n=200$ they are $1.9701\ldots$ and $1.7565\ldots$. Finally
+$u_n=\Gamma_\rho/(2d)=(n-1)^3/(n(n^2+2n-4))$ increases with $n$, as
+$u_n=(1-1/n)^3/(1+2/n-4/n^2)$ shows, and
+\[
+ \Lambda_2\le\frac{11}9\,\frac{n+2}{n-1}\left(\sqrt e-u_n\right)
+   \le\frac{11}9\,\frac{202}{199}\left(\sqrt e-u_{200}\right)<0.836,
+ \qquad
+ \Lambda_3\ge\frac{3u_n}{\sqrt e}\ge\frac{3u_{200}}{\sqrt e}>1.77 .
+\]
+\end{proof}
+
+\section{Failure near the hemisphere}\label{s:fail}
+\subsection{Signs of Gaussian coefficients}
+Let $p_1,\ldots,p_n$ be linearly independent unit vectors with
+spherical simplex $T$ and Gram matrix $G$. Expand a standard Gaussian
+vector $g$ of $\RR^n$ as $g=\sum_ia_ip_i$, and let $Q_j$ be the
+probability that exactly $j$ of the coefficients $a_i$ are negative.
+The next lemma rewrites Ivanov's ratio $\Psi_G$ of
+Section~\ref{s:local}.
+\begin{lemma}\label{l:signs}
+$\Psi_G=n+Q_1/Q_0$.
+\end{lemma}
+\begin{proof}
+The cone $\{a\ge0\}$ on $T$ has Gaussian measure $Q_0=V/\omega_d$. The
+tangent cone of $T$ at $p_i$ is $\{a_j\ge0\text{ for }j\ne i\}$. It is
+the inverse image, under the orthogonal projection onto $p_i^\perp$, of
+the cone over the link at $p_i$, so its Gaussian measure is
+$\Omega_i/\omega_{d-1}$. It is also $Q_0$ plus the probability that
+$a_i$ is the only negative coefficient. Summing over $i$ gives
+$\Omega/\omega_{d-1}=nQ_0+Q_1$.
+\end{proof}
+
+\subsection{Vertices on the rim}
+In the rest of this section the vertices lie on the boundary of
+$C(q,r)$. Thus $p_i=\cos r\,q+\sin r\,u_i$ with unit vectors $u_i$ in
+$q^\perp$, which we identify with $\RR^d$. Suppose that $0$ is interior
+to the simplex with vertices $u_i$. Then $q$ is interior to $T$, and
+\[
+ P=\{y\in\RR^d:u_i\cdot y\le1\text{ for all }i\}
+\]
+is a simplex whose facets touch the unit sphere. Its vertex $v_i$ is
+determined by $u_k\cdot v_i=1$ for $k\ne i$. Writing $0=\sum_kc_ku_k$
+with positive weights of sum one gives $u_i\cdot v_i=1-1/c_i<1$. Put
+$\kappa=\cot r$ and $g=g_0q+\gamma$ with $\gamma\in q^\perp$. Since
+$g_0=\cos r\sum_ka_k$ and $\gamma=\sin r\sum_ka_ku_k$,
+\[
+ g_0-\kappa\,v_i\cdot\gamma=\cos r\,(1-u_i\cdot v_i)\,a_i .
+\]
+So $a_i<0$ exactly when $g_0<\kappa\,v_i\cdot\gamma$. Let $M_1\ge M_2$
+be the two largest of the scores $v_i\cdot\gamma$. As $g_0$ is a
+standard normal variable independent of $\gamma$,
+\begin{equation}\label{e:QQ}
+ Q_0=\EE\bar\Phi(\kappa M_1),\qquad
+ Q_1=\EE\left(\Phi(\kappa M_1)-\Phi(\kappa M_2)\right),
+\end{equation}
+where $\Phi$ is the standard normal distribution function,
+$\bar\Phi=1-\Phi$ and $\phi=\Phi'$. Here $\gamma$ is a standard
+Gaussian vector of $\RR^d$. Define the gap of $P$ by
+$\Gap(P)=\sqrt{2\pi}\,\EE(M_1-M_2)$.
+
+\begin{lemma}\label{l:limit}
+For fixed $u_1,\ldots,u_n$ as above, $(\pi/\kappa)(\Psi_G-n)\to\Gap(P)$
+as $r\to\pi/2$. If $2\kappa\phi(0)\EE M_1^+<1$, then
+\begin{equation}\label{e:upper}
+ \frac\pi\kappa(\Psi_G-n)\le\frac{\Gap(P)}{1-2\kappa\phi(0)\EE M_1^+} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{l:signs} and~\eqref{e:QQ},
+$(\pi/\kappa)(\Psi_G-n)=(2\pi Q_1/\kappa)/(2Q_0)$. The integrand of
+$Q_1$ lies between $0$ and $\kappa\phi(0)(M_1-M_2)$, which is
+integrable. By dominated convergence
+$Q_1/\kappa\to\phi(0)\EE(M_1-M_2)$, and $Q_0\to1/2$. Since
+$2\pi\phi(0)=\sqrt{2\pi}$, the limit follows. For~\eqref{e:upper} use
+in addition $\bar\Phi(t)\ge1/2-\phi(0)t^+$.
+\end{proof}
+
+\subsection{The regular simplex}
+\begin{lemma}\label{l:regular}
+For the regular inscribed simplex the polar $P$ is regular and
+\[
+ \Gap(P)=\Gap_n=n\sqrt{2\pi n(n-1)}\int_\RR\Phi(x)^{n-1}\bar\Phi(x)\dd x .
+\]
+The numbers $\Gap_n$ increase strictly with $n$. One has $\Gap_2=4$,
+$\Gap_3=3\sqrt3$, $7.48765<\Gap_5<7.48766$ and
+$8.58704<\Gap_6<8.58706$. For every $r$,
+\[
+ \frac\pi\kappa(\Psi_*-n)\ge\Gap_n-\sqrt{2\pi}\,d^3\left(1+d(d+2)\right)\kappa^2 .
+\]
+\end{lemma}
+\begin{proof}
+For the regular inscribed simplex $u_i\cdot u_k=-1/d$ for $i\ne k$.
+So $v_i=-du_i$, and the scores $v_i\cdot\gamma$ have variance $d^2$ and
+covariance $-d$. These are the covariances of $\sqrt{nd}(X_i-\bar X)$
+for independent standard normal variables $X_1,\ldots,X_n$ with mean
+$\bar X$. Hence $M_1-M_2$ has the law of $\sqrt{nd}$ times the gap
+between the two largest $X_i$, whose mean is the integral over $x$ of
+the probability $n\Phi(x)^{n-1}\bar\Phi(x)$ that exactly one $X_i$
+exceeds $x$. This gives the formula. Write $I_n$ for the integral in
+it. Then $I_2=1/\sqrt\pi$ is half the mean of $|X_1-X_2|$, and
+$I_3=I_2/2$, since the integrals of $\Phi^2\bar\Phi$ and
+$\Phi\bar\Phi^2$ agree by symmetry and add up to $I_2$.
+
+For the monotonicity substitute $y=\Phi(x)$. Then
+$I_n=\int_0^1y^{n-1}(1-y)\varpi(y)\dd y$ with $\varpi=1/\phi(\Phi^{-1})$,
+which is symmetric about $1/2$ and increases with $|y-1/2|$. Thus
+$I_{n+1}/I_n$ is the mean of $y$ under the beta law with density
+proportional to $y^{n-1}(1-y)$, reweighted by $\varpi$. Under the beta
+law the conditional mean of $y$ given $|y-1/2|=h$ is
+$1/2+h(\xi^{n-2}-1)/(\xi^{n-2}+1)$ with $\xi=(1+2h)/(1-2h)$, which does
+not decrease with $h$. As $\varpi$ is a nondecreasing function of $h$,
+the two-copy covariance inequality bounds $I_{n+1}/I_n$ from below by
+the beta mean $n/(n+2)$. Therefore
+\[
+ \left(\frac{\Gap_{n+1}}{\Gap_n}\right)^2
+  \ge\frac{(n+1)^3}{(n-1)(n+2)^2}=1+\frac{3n+5}{(n-1)(n+2)^2} .
+\]
+The bounds for $\Gap_5$ and $\Gap_6$ come from trapezoid sums with step
+$2^{-13}$ on $[-4.5,6.5]$ (\texttt{anc/failure.py}). They use rational
+bounds for $\Phi$ at the nodes, the bound $1/4+5/\pi<2$ for the second
+derivatives of $\Phi^4\bar\Phi$ and $\Phi^5\bar\Phi$, and
+$\Phi(-x)\le\phi(x)/x$ and $\int_x^\infty\bar\Phi\le\phi(x)/x^2$ for
+$x>0$ in the tails.
+
+Finally, the regular scores satisfy $|v_i\cdot\gamma|\le d|\gamma|$, and
+$M_1\ge0$ as $\sum_iv_i=0$. Hence $2Q_0\le1$ and
+$(\pi/\kappa)(\Psi_*-n)\ge2\pi Q_1/\kappa=\sqrt{2\pi}\,Q_1/(\kappa\phi(0))$.
+Using $\phi(0)-\phi(t)\le\phi(0)t^2/2$ in~\eqref{e:QQ},
+\[
+ \frac{\Gap_n}{\sqrt{2\pi}}-\frac{Q_1}{\kappa\phi(0)}
+ \le\frac{\kappa^2}2\,\EE\left((M_1-M_2)\max\{M_1^2,M_2^2\}\right)
+ \le\kappa^2d^3\,\EE|\gamma|^3 ,
+\]
+and $\EE|\gamma|^3\le1+\EE|\gamma|^4=1+d(d+2)$.
+\end{proof}
+
+\subsection{Separated groups}
+Let $k\ge2$ and let $y_1,\ldots,y_k$ be the vertices of a simplex in
+$\RR^{k-1}$ with $0=\sum_jc_jy_j$ for positive weights $c_j$ of sum one.
+Let
+$f_j\in\RR^{k-1}$ be determined by $f_j\cdot y_{j'}=1$ for $j'\ne j$.
+Then $f_j\cdot y_j=1-1/c_j$ and $\sum_jc_jf_j=0$. Let
+$n=n_1+\cdots+n_k$ with integers $n_j\ge2$, and let
+$W_1,\ldots,W_k$ be mutually orthogonal spaces of dimensions $n_j-1$,
+orthogonal to $\RR^{k-1}$, so that
+$\RR^{k-1}\oplus W_1\oplus\cdots\oplus W_k=\RR^d$. In $W_j$ let
+$w_{j1},\ldots,w_{jn_j}$ be the vertices of a regular simplex with
+centroid $0$ and circumradius $1$. For $L>\max_j|f_j|$ put
+\[
+ s_j=\left(1-\frac{|f_j|^2}{L^2}\right)^{1/2},\qquad
+ R_j=\frac{n_j-1}{c_js_j},\qquad
+ u_{ji}=\frac{f_j}L-s_jw_{ji},\qquad v_{ji}=Ly_j+R_jw_{ji} .
+\]
+
+\begin{lemma}\label{l:groups}
+The $u_{ji}$ are unit vectors, $0$ is interior to their convex hull, and
+the $v_{ji}$ are the vertices of its polar $P_L$. As $L\to\infty$,
+\[
+ \Gap(P_L)\to\sum_j\nu_j\frac{\Gap_{n_j}}{c_j},
+\]
+where $\nu_j$ is the probability that $y_j\cdot\gamma_0$ is the largest
+of the $y_{j'}\cdot\gamma_0$, for a standard Gaussian vector $\gamma_0$
+of $\RR^{k-1}$.
+\end{lemma}
+\begin{proof}
+Since $w_{ji}\cdot w_{ji'}=-1/(n_j-1)$ for $i\ne i'$ and
+$s_jR_j=(n_j-1)/c_j$, one finds $|u_{ji}|=1$, $u_{ji}\cdot v_{j'i'}=1$
+for $(j',i')\ne(j,i)$ and $u_{ji}\cdot v_{ji}=1-n_j/c_j$. Pairing a
+vanishing affine combination of the $u_{ji}$ with each $v_{j'i'}$ shows
+that its coefficients vanish. So the $u_{ji}$ are affinely independent,
+and the $v_{ji}$ are the vertices of $P_L$. The weights $c_j/n_j$
+represent $0$ as a convex combination of the $u_{ji}$, since
+$\sum_jc_jf_j=0$ and $\sum_iw_{ji}=0$.
+
+Write $\gamma=\gamma_0+\sum_j\gamma_j$ with $\gamma_j\in W_j$. The
+scores are $v_{ji}\cdot\gamma=Ly_j\cdot\gamma_0+R_jw_{ji}\cdot\gamma_j$,
+and $\gamma_0,\gamma_1,\ldots,\gamma_k$ are independent. As
+$L\to\infty$, $R_j$ decreases to $(n_j-1)/c_j$. Almost surely a single
+index $J$ maximises $y_j\cdot\gamma_0$, and then for large $L$ the two
+largest scores lie in group $J$, which has at least two members. So
+$M_1-M_2$ tends to $((n_J-1)/c_J)\Delta_J$, where $\Delta_j$ is the gap
+between the two largest of the $w_{ji}\cdot\gamma_j$. In general
+$M_1-M_2$ is at most the gap within the group of the largest score,
+hence at most $\sum_j2R_j|\gamma_j|$. Dominated convergence and
+independence give
+$\Gap(P_L)\to\sqrt{2\pi}\sum_j\nu_j((n_j-1)/c_j)\EE\Delta_j$. Finally
+the points $(n_j-1)w_{ji}$ are the vertices of a regular simplex with
+inradius one, the polar of a regular simplex with $n_j$ unit vertices.
+So $\sqrt{2\pi}(n_j-1)\EE\Delta_j=\Gap_{n_j}$ by Lemma~\ref{l:regular}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:fail}]
+Let $n\ge6$, $0<t<1$ and $h>0$. Take $k=3$, $n_1=n_2=2$, $n_3=n-4$,
+\[
+ y_1=(-1,-th),\quad y_2=(1,-th),\quad y_3=(0,(1-t)h),\quad
+ (c_1,c_2,c_3)=\left(\frac{1-t}2,\frac{1-t}2,t\right).
+\]
+The triangle has the angle $\arctan h$ at $y_1$ and at $y_2$, and
+$\nu_j$ is its exterior angle at $y_j$ divided by $2\pi$. So
+$\nu_1=\nu_2=1/2-\arctan(h)/(2\pi)$ and $\nu_3=\arctan(h)/\pi$. Since
+$\Gap_2=4$, the limit in Lemma~\ref{l:groups} is
+\[
+ \frac8{1-t}\left(1-\frac{\arctan h}\pi\right)
+   +\frac{\arctan h}{\pi t}\,\Gap_{n-4} ,
+\]
+which tends to $8/(1-t)$ as $h\to0$. By Lemma~\ref{l:regular},
+$\Gap_n\ge\Gap_6>8$. Choose $t$, then $h$, then $L$ with
+$\Gap(P_L)<\Gap_n$, and keep this $P_L$ fixed. Lemma~\ref{l:limit},
+applied to its vectors $u_{ji}$ and to the regular simplex, gives
+$\Psi_G<\Psi_*$, that is $\Omega/V<\Omega_*/V_*$, for all $r$ close
+enough to $\pi/2$.
+\end{proof}
+
+\subsection{An example in dimension five}
+For $n=6$ all three groups are pairs. Then $w_{j1}=e_j$ and
+$w_{j2}=-e_j$ for unit vectors $e_j$, and $R_j=1/(c_js_j)$.
+\begin{lemma}\label{l:pairs}
+If $k=3$ and $n_1=n_2=n_3=2$, then for every $L>\max_j|f_j|$
+\[
+ \Gap(P_L)\le4\sum_j\nu_jR_j+\sum_j\sum_{j'\ne j}\frac{R_j^2}{2L|y_{j'}-y_j|},
+ \qquad
+ \EE M_1^+\le L\phi(0)\sum_j|y_j|+2\phi(0)\sum_jR_j .
+\]
+\end{lemma}
+\begin{proof}
+Condition on $\gamma_0$ and write $x_j=Ly_j\cdot\gamma_0$. The scores
+of group $j$ are $x_j\pm R_jg_j$ with $g_j=e_j\cdot\gamma_j$, and
+$g_1,g_2,g_3$ are independent standard normal variables. Let $N_j(t)$
+be the number of scores of group $j$ above $t$. Then
+$\EE(M_1-M_2\mid\gamma_0)$ is the integral over $t$ of the probability
+that exactly one score exceeds $t$, that is, of
+$\sum_j\PP(N_j(t)=1)\prod_{j'\ne j}\PP(N_{j'}(t)=0)$, and
+$\PP(N_j(t)=1)=2\bar\Phi(|t-x_j|/R_j)$. Let $J$ maximise $x_j$. Bound
+the products by one, except that for $j\ne J$ the factor
+$\PP(N_J(t)=0)$ vanishes for $t<x_J$. With
+$\chi(z)=\int_z^\infty\bar\Phi$ this gives
+\[
+ \EE(M_1-M_2\mid\gamma_0)\le4\phi(0)R_J
+   +\sum_{j\ne J}2R_j\,\chi\left(\frac{x_J-x_j}{R_j}\right).
+\]
+Here $\PP(J=j)=\nu_j$. For $j'\ne j$ the variable $x_{j'}-x_j$ is
+centred normal with density at most $1/(\sqrt{2\pi}\,L|y_{j'}-y_j|)$,
+and $\int_0^\infty\chi=1/4$. Restricting to the events $x_{j'}>x_j$, the
+mean of the $j$th term of the sum is therefore at most
+\[
+ \sum_{j'\ne j}\frac{2R_j\cdot R_j/4}{\sqrt{2\pi}\,L|y_{j'}-y_j|}
+ =\sum_{j'\ne j}\frac{R_j^2}{2\sqrt{2\pi}\,L|y_{j'}-y_j|} .
+\]
+Multiplying by $\sqrt{2\pi}$ gives the first bound. The second follows
+from $M_1\le\max_jx_j^++\max_jR_j|g_j|$.
+\end{proof}
+
+\begin{proposition}\label{p:s5}
+Let $n=6$, $h=1.46\cdot10^{-3}$, $t=0.028$, $L=4.4\cdot10^4$ and
+$\cot r=5\cdot10^{-7}$ in the construction above. Then
+\[
+ f_1=\frac{(1,1/h)}{1-t},\qquad f_2=\frac{(-1,1/h)}{1-t},\qquad
+ f_3=\left(0,-\frac1{th}\right),
+\]
+and in coordinates of $\RR\oplus\RR^2\oplus\RR^3$ with $q=(1,0,0)$ the
+six points
+\[
+ \left(\cos r,\ \frac{\sin r}L\,f_j,\ \pm\sin r\,s_j\,e_j\right),\qquad
+ s_j=\left(1-\frac{|f_j|^2}{L^2}\right)^{1/2},\qquad j=1,2,3,
+\]
+where $e_1,e_2,e_3$ is the standard basis of $\RR^3$, lie on the
+boundary of $C(q,r)$ and are the vertices of a spherical simplex with
+$\Omega/V<\Omega_*/V_*$. More precisely,
+\[
+ \frac\pi\kappa(\Psi_G-6)<8.4685<8.587<\frac\pi\kappa(\Psi_*-6).
+\]
+\end{proposition}
+\begin{proof}
+For this triangle the $f_j$ are as stated, $R_1=R_2=2.0578\ldots$ and
+$R_3=42.966\ldots$. Lemma~\ref{l:pairs} gives $\Gap(P_L)<8.34966$ and
+$\EE M_1^+<35169.4$, and~\eqref{e:upper} gives the first inequality.
+The last one follows from Lemma~\ref{l:regular} with $d=5$, since
+$\sqrt{2\pi}\cdot125\cdot36\,\kappa^2<10^{-8}$. The arithmetic is done
+with rational bounds in \texttt{anc/failure.py}.
+\end{proof}
+
+\subsection{Coverings and the open cases}
+Theorem~\ref{th:fail} does not affect the covering bound. By the
+definition of $\delta$ and~\eqref{e:regular},
+$\tau_{n,\delta}/\delta=\Psi_*$, so~\eqref{e:sharp} says $m\ge\Psi_*$.
+By Lemmas~\ref{l:limit} and~\ref{l:regular}, $\Psi_*<n+1$ for $r$ close
+to $\pi/2$. The Lusternik--Schnirelmann theorem gives $m\ge n+1$, since
+a cap of radius below $\pi/2$ contains no antipodal pair.
+Hence~\eqref{e:sharp} holds strictly for $r$ close to $\pi/2$, in every
+dimension.
+
+On $\Sph^4$ the only splitting of five vertices into groups of at least
+two is $2+3$. Then $k=2$, $\nu_1=\nu_2=1/2$, and by Cauchy's inequality
+the limit in Lemma~\ref{l:groups} is
+\[
+ \frac12\left(\frac4{c_1}+\frac{3\sqrt3}{c_2}\right)
+   \ge\frac{(2+3^{3/4})^2}2>9.15>\Gap_5 .
+\]
+So for $d=4$ the limit in Lemma~\ref{l:groups} exceeds $\Gap_5$ for all
+weights, and the proof of Theorem~\ref{th:fail} does not extend to
+$d=4$. Whether~\eqref{e:local} holds
+on $\Sph^4$ for $\pi/4<r<\pi/2$, and for $d\ge5$ between $\pi/4$ and
+the radii of Theorem~\ref{th:fail}, remains open.
 
 \newpage
 \begin{thebibliography}{99}

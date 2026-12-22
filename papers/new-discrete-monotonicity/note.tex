@@ -1,0 +1,362 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[letterpaper,textwidth=6.20in,textheight=9.20in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={The discrete monotonicity property fails from rank four},
+ pdfauthor={Wren Aquila},pdfsubject={Geometry of numbers},
+ pdfkeywords={Successive minima, lattice points, residue classes, discrete monotonicity}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\inte}{int}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+
+\title{The discrete monotonicity property fails from rank four}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 11H06, 52C07. Secondary 52B20}
+\keywords{successive minima, lattice points, residue classes, discrete monotonicity, Betke--Henk--Wills conjecture}
+
+\begin{document}
+
+\begin{abstract}
+Malikiosis introduced the discrete monotonicity property of a convex body as a sufficient condition for the conjecture of
+Betke, Henk and Wills on lattice points and successive minima, and Xue proved it for subgroups of rank at most two. We show that
+it fails in every rank $d\ge 4$. For all $d\ge1$ and $r\ge2$ we construct a $d$-simplex whose lattice points miss exactly one
+residue class modulo $r$ and exactly $d+1$ classes modulo $r+1$. By a known argument $d+1$ is the least possible number. Hence
+the normalized number of occupied residue classes increases from modulus $r$ to modulus $r+1$ as soon as $d+1<(1+1/r)^d$, and in
+particular from $2$ to $3$ for every $d\ge4$. In $\R^4$ an explicit simplex with $125$ lattice points occupies $15$ of the $16$
+classes modulo $2$ and $76$ of the $81$ classes modulo $3$. The failure persists for $0$-symmetric bodies and for subgroups of
+rank four in every dimension above four. It does not touch the conjecture itself, and it leaves rank three, the case that
+matters for dimension four, open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a convex body $K\subset\R^d$ (compact, convex, with nonempty interior) and a lattice $\Lambda\subset\R^d$ let
+$\lambda_i=\lambda_i\bigl(\tfrac12(K-K),\Lambda\bigr)$ be the successive minima of the half-difference body and put
+$q_i=\lfloor 2/\lambda_i\rfloor+1$. The conjecture of Betke, Henk and Wills \cite{BHW}, in the form extended to
+non-symmetric bodies by Malikiosis \cite{Mal}, asserts that
+\begin{equation}\label{eq:bhw}
+  \#(K\cap\Lambda)\le q_1q_2\cdots q_d .
+\end{equation}
+It is known for $d\le 3$ \cite{BHW,Mal}. As a sufficient condition for \eqref{eq:bhw}, Malikiosis introduced the
+following property. For a subgroup $\Gamma\le\Lambda$ and a positive integer $r$ let
+\[
+  D_\Lambda(K,r\Gamma)=\#\{x+r\Gamma : x\in K\cap\Lambda\}
+\]
+be the number of cosets of $r\Gamma$ that contain a lattice point of $K$. The body $K$ has the \emph{discrete monotonicity
+property} with respect to $\Lambda$ if, for every subgroup $\Gamma\le\Lambda$, the sequence
+\begin{equation}\label{eq:dmp}
+  r\longmapsto \frac{D_\Lambda(K,r\Gamma)}{r^{\operatorname{rank}\Gamma}}\qquad(r=1,2,3,\dots)
+\end{equation}
+is nonincreasing \cite[Definition~4.2.1]{Mal}. It is the discrete counterpart of the monotonicity of quotient volumes in the
+classical proofs of Minkowski's second theorem \cite[Section~4.2]{Mal}, and it implies \eqref{eq:bhw} for $K$ \cite[Theorem~4.2.1]{Mal}. Malikiosis
+states it as a property, not as a conjecture, and remarks that it may be very difficult to prove for all convex bodies and
+all lattices. Xue \cite{Xue} proved \eqref{eq:dmp} for all subgroups of rank at most two, in every dimension, which recovers
+\eqref{eq:bhw} for $d\le3$. Rank three would give dimension four, and partial results in that direction are due to Fang
+\cite{Fang} and Badalov \cite{Bad}.
+
+The purpose of this note is to record that the property does not hold in general from rank four on. For a finite set
+$A\subset\Z^d$ and an integer $q\ge1$ write $N_q(A)$ for the number of residue classes of $\Z^d/q\Z^d$ that meet $A$, so that
+$D_{\Z^d}(K,q\Z^d)=N_q(K\cap\Z^d)$.
+
+\begin{theorem}\label{thm:family}
+For all integers $d\ge1$ and $r\ge2$ there is a $d$-simplex $S_{d,r}\subset\R^d$ whose set of lattice points
+$A=S_{d,r}\cap\Z^d$ satisfies
+\[
+  N_r(A)=r^d-1\qquad\text{and}\qquad N_{r+1}(A)=(r+1)^d-(d+1).
+\]
+\end{theorem}
+
+By an argument that goes back to Xue's planar case \cite[Proposition~2.3]{Xue} and is carried out in rank three by Fang
+\cite[Lemma~3]{Fang} and in every rank by Badalov \cite[Section~2]{Bad}, a convex body whose lattice points miss a class modulo
+$r$ misses at least $d+1$ classes modulo $r+1$ (Proposition~\ref{prop:lower} below). So the simplices of
+Theorem~\ref{thm:family} are extremal, and the bound $d+1$ is sharp for all $d$ and $r$.
+
+\begin{corollary}\label{cor:fail}
+Let $r\ge2$ and $d\ge1$ with $d+1<(1+1/r)^d$. Then
+\[
+  \frac{N_{r+1}(A)}{(r+1)^d}>\frac{N_r(A)}{r^d}\qquad\text{for } A=S_{d,r}\cap\Z^d ,
+\]
+so $S_{d,r}$ does not have the discrete monotonicity property with respect to $\Z^d$ (take $\Gamma=\Z^d$). For $r=2$ the
+condition holds exactly for $d\ge4$, and for every $r\ge 2$ it holds for all sufficiently large $d$.
+\end{corollary}
+
+In the smallest case $d=4$, $r=2$ the counts are $N_2=15$ and $N_3=76$, and $76/81-15/16=1/1296$. Section~\ref{sec:K}
+gives a second simplex in $\R^4$ with the same counts and small integer coefficients. Further consequences are collected in
+Section~\ref{sec:cons}. The failure occurs for subgroups of rank four in every dimension $d\ge5$, which is the rank that
+\cite[Theorem~4.2.1]{Mal} would use in dimension five. The ratio of the two normalized counts is unbounded as the rank grows,
+and there are $0$-symmetric examples (a subgroup of rank four in $\R^5$, and the full lattice in $\R^7$).
+
+None of this contradicts \eqref{eq:bhw}. The proof of \cite[Theorem~4.2.1]{Mal} applies \eqref{eq:dmp} only to the subgroups
+of the flag defined by the successive minima of $K$, and only between the moduli $q_{i+1}\le q_i$. The simplex $K$ of
+Section~\ref{sec:K}, for instance, has a large difference body and satisfies \eqref{eq:bhw} with room (Remark~\ref{rem:bhw}).
+What the examples show is that \eqref{eq:dmp} is not a property of all convex bodies in rank four or more. The
+proof of \cite[Theorem~4.2.1]{Mal} uses rank four as soon as $d\ge5$. For $d\le3$ one has $(1+1/r)^d\le d+1$ for all $r\ge2$, so the simplices of
+Theorem~\ref{thm:family} give no violation of \eqref{eq:dmp} for $\Gamma=\Z^d$ between the moduli $r$ and $r+1$ there.
+Whether the property holds in rank three is open.
+
+\section{Residue counts and the lower bound}\label{sec:lower}
+
+A finite set $A\subset\Z^d$ is \emph{lattice-convex} if $A=\conv(A)\cap\Z^d$. These are exactly the sets $P\cap\Z^d$ with $P$
+compact and convex. For such a set put $m_q(A)=q^d-N_q(A)$, the number of classes modulo $q$ that $A$ misses. In this
+notation \eqref{eq:dmp} for $\Gamma=\Lambda=\Z^d$ between consecutive moduli $r$ and $s=r+1$ reads
+\begin{equation}\label{eq:missed}
+  m_{s}(A)\ \ge\ \Bigl(\frac{s}{r}\Bigr)^{d} m_r(A).
+\end{equation}
+
+\begin{proposition}[\cite{Xue,Fang,Bad}]\label{prop:lower}
+Let $P\subset\R^d$ be compact and convex, let $r\ge 2$ and $s=r+1$. If $P\cap\Z^d$ misses a class modulo $r$, then it misses
+at least $d+1$ classes modulo $s$.
+\end{proposition}
+
+\begin{proof}
+We repeat the argument of \cite[Section~2]{Bad}. Let $u+r\Z^d$ be a missed class. Then $Q=(P-u)/r$ is compact and contains
+no lattice point. Thicken $Q$ by less than its distance to $\Z^d$ and extend the result, by Zorn's lemma, to a maximal
+lattice-free closed convex set $C$ (a closed convex set whose interior contains no lattice point and which is maximal with this
+property). Then $Q\subset\inte C$. If $z\in C\cap\Z^d$ and $p\in P\cap\Z^d$
+satisfied $p\equiv u-z \pmod s$, then
+\[
+  \frac{p-u+z}{s}=\frac rs\cdot\frac{p-u}{r}+\frac1s\,z
+\]
+would be a lattice point in the interior of $C$. Hence $P\cap\Z^d$ misses the class of $u-z$ modulo $s$ for every lattice point
+$z$ of $C$. By Lov\'asz's theorem \cite{Av}, $C$ is a polyhedron whose lineality space $W$ is rational, of some dimension
+$k\le d-1$, and every facet of $C$ contains a lattice point in its relative interior. There are at least $d-k+1$ facets. The
+lattice points $z+w$, $w\in W\cap\Z^d$, of one facet represent $s^k$ classes modulo $s$, and two lattice points $z,z'$ in the
+relative interiors of different facets are incongruent modulo $s$, because otherwise $((s-1)z+z')/s$ would be a lattice point
+in the interior of $C$. So at least $(d-k+1)s^k\ge d+1$ classes are missed.
+\end{proof}
+
+With one missed class modulo $r$, inequality \eqref{eq:missed} asks for $(1+1/r)^d$ missed classes modulo $r+1$, and
+Proposition~\ref{prop:lower} supplies $d+1$. These two numbers cross between $d=3$ and $d=4$ when $r=2$. The point of
+Theorem~\ref{thm:family} is that $d+1$ is attained, with a single missed class modulo $r$.
+
+\section{The simplices \texorpdfstring{$S_{d,r}$}{S(d,r)}}\label{sec:family}
+
+Fix $d\ge1$ and $r\ge 2$, and put $n=d+1$ and $B=rd+2$. We work in the hyperplane
+\[
+  H=\{y\in\R^n : y_1+\dots+y_n=rd\},
+\]
+with indices read modulo $n$. The projection $y\mapsto(y_1,\dots,y_d)$ identifies $H$ with $\R^d$ and $H\cap\Z^n$ with $\Z^d$,
+and two points of $H\cap\Z^n$ are congruent modulo $q$ in $\Z^n$ if and only if their images are congruent modulo $q$ in
+$\Z^d$. Define the linear forms and the threshold
+\[
+  W_i(y)=\sum_{j=0}^{d}B^{\,d-j}\,y_{i+j}\quad(i\in\Z/n),\qquad T=1+r\sum_{j=0}^{d-1}B^{\,j},
+\]
+and let
+\[
+  S_{d,r}=\{y\in H : W_i(y)\ge T \text{ for all } i\in\Z/n\}.
+\]
+
+\begin{lemma}\label{lem:lex}
+The set $S_{d,r}$ is a $d$-simplex. Its lattice points are exactly the $y\in\Z^n$ with nonnegative entries and sum $rd$ such
+that every cyclic rotation $(y_i,y_{i+1},\dots,y_{i+d})$ is lexicographically larger than $(0,r,r,\dots,r)$. Equivalently:
+whenever $y_i=0$, the entries $y_{i+1},y_{i+2},\dots,y_{i+d}$ are not all equal to $r$, and the first of them that differs
+from $r$ is larger than $r$.
+\end{lemma}
+
+\begin{proof}
+From the definition, $BW_i-W_{i+1}=(B^n-1)\,y_i$ and $\sum_iW_i=rd\,(B^n-1)/(B-1)$ on $H$. So $y\mapsto (W_i(y))_i$ maps $H$
+bijectively onto the hyperplane $\{\sum_i W_i=rd(B^n-1)/(B-1)\}$ of $\R^n$, and $S_{d,r}$ corresponds to the part of that
+hyperplane where all coordinates are at least $T$. At the point with all $y_i=rd/n\ge1$ every $W_i$ is at least
+$(B^n-1)/(B-1)>B^d>T$, the last inequality because $B^d-1=(B-1)\sum_{j<d}B^j$ and $B-1>r$. Hence $S_{d,r}$ is a simplex with
+nonempty interior in $H$.
+
+On $S_{d,r}$ all $W_i$ are positive, so $W_{i+1}<rd(B^n-1)/(B-1)$ and
+$y_i=(BW_i-W_{i+1})/(B^n-1)>-rd/(B-1)>-1$. A lattice point of $S_{d,r}$ therefore has entries in $\{0,1,\dots,rd\}$, all
+smaller than $B$, and $W_i(y)$ is the integer with base-$B$ digits $y_i,y_{i+1},\dots,y_{i+d}$. Since $T-1$ has the digits
+$0,r,\dots,r$, the condition $W_i(y)\ge T$ says that $(y_i,\dots,y_{i+d})$ is lexicographically larger than $(0,r,\dots,r)$.
+Conversely every $y\in\Z^n$ with nonnegative entries and sum $rd$ that satisfies these $n$ conditions lies in $S_{d,r}$. The
+last sentence of the lemma is a restatement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:family}]
+Let $A$ be the set of lattice points of $S_{d,r}$, described by Lemma~\ref{lem:lex}.
+
+\emph{Modulo $r$.} The classes of $H\cap\Z^n$ modulo $r$ are the vectors in $(\Z/r)^n$ with sum zero. Represent a class by
+entries $a_i\in\{1,\dots,r\}$. The sum of the $a_i$ is a multiple of $r$, at most $nr$, and equal to $nr$ only for the zero
+class. For a nonzero class it is at most $rd$, and adding the difference, a nonnegative multiple of $r$, to one entry gives a
+point of sum $rd$ with all entries positive, which lies in $A$. Now let $y\in A$ be in the zero class, so that all entries are
+multiples of $r$. Delete the entries equal to $r$ from the cyclic word $y$. By Lemma~\ref{lem:lex} every zero is then followed
+by an entry that is at least $2r$, and different zeros have different successors. If there are $z$ zeros and $k$ entries equal
+to $r$, there are $n-z-k\ge z$ entries that are at least $2r$, and the sum of $y$ is at least
+$kr+2r(n-z-k)\ge kr+r(n-k)=nr>rd$, a contradiction. So exactly
+one class is missed and $N_r(A)=r^d-1$.
+
+\emph{Modulo $s=r+1$.} The classes of $H\cap\Z^n$ modulo $s$ are the vectors with sum $rd$ in $(\Z/s)^n$. Represent a class by
+entries $a_i\in\{0,\dots,r\}$ and put $D=\sum_i(r-a_i)$. Then $D\equiv rn-rd=r\pmod s$, so $t=(D-r)/s=\lfloor D/s\rfloor$ is a
+nonnegative integer, and the points of $H\cap\Z^n$ with nonnegative entries in this class are obtained from $a$ by adding $s$
+to entries $t$ times in total. If $a$ is a rotation of $(0,r,\dots,r)$, then $t=0$ and the only such point is $a$ itself, which
+is not in $A$. These are $n=d+1$ classes. We show that every other class meets $A$. Note that raising entries by $s$
+preserves the conditions of Lemma~\ref{lem:lex}: a raised entry exceeds $r$, and each rotation only becomes lexicographically
+larger. So it suffices to raise at most $t$ entries in such a way that every entry that stays zero is followed, after deleting
+the entries equal to $r$, by a raised entry. The remaining additions can be spent anywhere.
+
+Delete the entries equal to $r$ from the cyclic word $a$. The remaining entries lie in $\{0,\dots,r-1\}$. Suppose first that
+one of them is positive. Then the zeros form runs, each followed by a positive entry. In each run pair the first zero with the
+second, the third with the fourth, and so on. If the run has odd length, pair its last zero with the positive entry after it.
+Raise the second entry of every pair. Each zero that is not raised is then followed by a raised entry. The pairs are disjoint,
+and the two entries of a pair contribute at least $r+1=s$ to $D$ (a zero contributes $r$, a positive entry at least $1$). So
+the number of pairs is at most $\lfloor D/s\rfloor=t$.
+
+Suppose now that only zeros remain, $z$ of them. Then $D=rz\equiv r\pmod s$ gives $z\equiv1\pmod s$, and $z=1$ is the excluded
+case, so $z=(r+1)k+1$ with $k\ge1$, and $t=rk$. Raise every second zero, and also the last one if $z$ is odd. Every zero that
+is not raised is followed by a raised one, and the number of raised entries is $\lceil z/2\rceil\le rk=t$: for $r\ge3$ because
+$(r+1)k+2\le 2rk$, and for $r=2$ because $\lceil(3k+1)/2\rceil\le 2k$.
+
+Hence exactly the $d+1$ rotations of $(0,r,\dots,r)$ are missed, and \mbox{$N_{r+1}(A)=(r+1)^d-(d+1)$}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fail}]
+By Theorem~\ref{thm:family}, the inequality $N_{r+1}(A)/(r+1)^d>N_r(A)/r^d$ is $(d+1)/(r+1)^d<1/r^d$. For $r=2$ one has
+$(3/2)^4=81/16>5$, and $(3/2)^{d}>d+1$ implies $(3/2)^{d+1}>\tfrac32(d+1)\ge d+2$, while $(3/2)^d\le d+1$ for $d\le 3$.
+\end{proof}
+
+\begin{example}\label{ex:small}
+For $d=4$, $r=2$ the lattice points of $S_{4,2}$ are the $y\in\Z^5_{\ge0}$ with $y_1+\dots+y_5=8$ all of whose rotations are
+lexicographically larger than $(0,2,2,2,2)$. There are $125$ of them. They miss the class of $(0,0,0,0,0)$ modulo $2$ and the
+five rotations of $(0,2,2,2,2)$ modulo $3$. For $d=5$, $r=2$ there are $561$ lattice points, with $N_2=31$ and $N_3=237$, and
+$237/243-31/32=17/2592$. For $d=3$ one gets $N_2=7$ and $N_3=23$, the largest value of $N_3$ compatible with \eqref{eq:dmp}
+when $N_2=7$.
+\end{example}
+
+\section{An explicit simplex in dimension four}\label{sec:K}
+
+The same residue counts occur for simplices with much smaller coefficients. Let $K\subset\R^4$ be defined by
+\begin{equation}\label{eq:K}
+\begin{aligned}
+ -5x_1-7x_2-8x_3-9x_4&\ge -57, &\qquad 9x_1+4x_2+2x_3+x_4&\ge 15,\\
+ -x_1+8x_2+3x_3+x_4&\ge 7, &\qquad -x_1-2x_2+7x_3+2x_4&\ge -1,\\
+ -2x_1-3x_2-4x_3+5x_4&\ge -17. &&
+\end{aligned}
+\end{equation}
+In the coordinates $y=(x_1,x_2,x_3,x_4,8-x_1-x_2-x_3-x_4)$ these are the five cyclic shifts of
+$9y_1+4y_2+2y_3+y_4\ge 15$.
+
+\begin{proposition}\label{prop:K}
+$K$ is a $4$-simplex with vertices the cyclic shifts, in the coordinates $y$, of
+$\tfrac1{341}(429,323,270,-578,2284)$. It has $125$ lattice points, all in $\{-1,0,\dots,6\}^4$. They occupy $15$ classes
+modulo $2$, all except that of $(0,0,0,0)$, and $76$ classes modulo $3$, all except those of $(2,2,2,2)$ and of the four
+permutations of $(0,2,2,2)$. Consequently
+\[
+  \frac{D_{\Z^4}(K,3\Z^4)}{3^4}-\frac{D_{\Z^4}(K,2\Z^4)}{2^4}=\frac{76}{81}-\frac{15}{16}=\frac{1}{1296}>0 .
+\]
+\end{proposition}
+
+\begin{proof}
+The five linear forms in \eqref{eq:K} sum to zero and the right-hand sides sum to $-53$, so the five slacks are nonnegative on
+$K$ and sum to $53$. This exhibits $K$ as a simplex, and solving four of the equalities gives the vertices. Their coordinates
+lie strictly between $-2$ and $7$. The remaining statements are a finite computation over the $4096$ points of
+$\{-1,\dots,6\}^4$, and the script \texttt{verify.py} accompanying this note carries it out in exact integer arithmetic.
+\end{proof}
+
+The simplex $K$ is not one of the $S_{d,r}$, but it is built in the same way. The lattice-free simplex
+$\{y\ge0,\ y_1+\dots+y_5=4\}$ has exactly one lattice point in the relative interior of each facet. Rotating each facet
+about that point, in a cyclically symmetric fashion, gives $C=\{y_1+\dots+y_5=4,\ 9y_i+4y_{i+1}+2y_{i+2}+y_{i+3}\ge7\}$
+(indices modulo $5$). A finite computation, which \texttt{verify.py} also carries out, shows that the only lattice points
+of $C$ are the five rotations of $(0,1,1,1,1)$, one on each facet. The five forms take integer values at lattice points, so the lattice
+points of $K$ are exactly the lattice points in the relative interior of $2C$.
+The map $x\mapsto(8-x_1-x_2-x_3-x_4,\,x_1,x_2,x_3)$ is a unimodular symmetry of $K$ of order five.
+
+\section{Consequences}\label{sec:cons}
+
+\begin{corollary}\label{cor:rank}
+\begin{enumerate}
+\item[(a)] For every $d\ge5$ and every $4\le i\le d$ there are a convex body $K'\subset\R^d$ and a subgroup $\Gamma\le\Z^d$ of
+rank $i$ with $D_{\Z^d}(K',3\Gamma)/3^i>D_{\Z^d}(K',2\Gamma)/2^i$.
+\item[(b)] The supremum over lattice-convex sets $A\subset\Z^d$ of the ratio
+$\bigl(N_3(A)/3^d\bigr)\big/\bigl(N_2(A)/2^d\bigr)$ tends to infinity with $d$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Take $K'=S_{i,2}\times[0,1]^{d-i}$ and $\Gamma=\Z^i\times\{0\}$. The lattice points of $K'$ lie in $2^{d-i}$ cosets of
+$\Z^i\times\{0\}$, each containing a copy of $A=S_{i,2}\cap\Z^i$, so $D_{\Z^d}(K',q\Gamma)=2^{d-i}N_q(A)$, and
+Corollary~\ref{cor:fail} applies.
+
+(b) Residue counts are multiplicative for products, $N_q(A_1\times A_2)=N_q(A_1)N_q(A_2)$, and products of lattice-convex sets
+are lattice-convex. With $A=S_{5,2}\cap\Z^5$ the ratio for $A^k\subset\Z^{5k}$ is $(1+17/2511)^k$. Multiplying by
+$\{0,1,2\}\subset\Z$ multiplies $N_2$ by $2$ and $N_3$ by $3$, so it keeps the ratio, and the supremum is nondecreasing in $d$.
+\end{proof}
+
+\begin{corollary}\label{cor:sym}
+Let $d\ge1$, let $P=S_{d,2}\subset\R^d$, and let
+\[
+  K_d=\conv\bigl((P\times\{1\})\cup(-P\times\{-1\})\cup([-1,1]^d\times\{0\})\bigr)\subset\R^{d+1},
+\]
+a $0$-symmetric convex body. For $\Gamma=\Z^d\times\{0\}$ and for $\Gamma'=\Z^{d+1}$,
+\begin{align*}
+\frac{D(K_d,2\Gamma)}{2^d}&=3-\frac{2}{2^d}, & \frac{D(K_d,3\Gamma)}{3^d}&=3-\frac{2(d+1)}{3^d},\\
+\frac{D(K_d,2\Gamma')}{2^{d+1}}&=1-\frac{1}{2^{d+1}}, & \frac{D(K_d,3\Gamma')}{3^{d+1}}&=1-\frac{2(d+1)}{3^{d+1}},
+\end{align*}
+where $D=D_{\Z^{d+1}}$. Hence $K_4\subset\R^5$ violates \eqref{eq:dmp} for a subgroup of rank four ($46/16<233/81$), and
+$K_6\subset\R^7$ violates it for the full lattice ($127/128<2173/2187$).
+\end{corollary}
+
+\begin{proof}
+The lattice points of $K_d$ have last coordinate $-1$, $0$ or $1$. The sections at heights $1$ and $-1$ are $P$ and $-P$,
+and the section at height $0$ contains $\{-1,0,1\}^d$, which meets every class modulo $2$ and modulo $3$. The sets $P\cap\Z^d$
+and $-P\cap\Z^d$ occupy the same $2^d-1$ classes modulo $2$, and $3^d-d-1$ classes each modulo $3$, by
+Theorem~\ref{thm:family}. For $\Gamma$ the three heights are different cosets, which gives $2(2^d-1)+2^d$ and
+$2(3^d-d-1)+3^d$. For $\Gamma'$ the heights $1$ and $-1$ agree modulo $2$ and differ modulo $3$, which gives
+$(2^d-1)+2^d$ and $2(3^d-d-1)+3^d$.
+\end{proof}
+
+\begin{remark}[What this says about \eqref{eq:bhw}]\label{rem:bhw}
+For the simplex $K$ of Section~\ref{sec:K} the difference body is $\{x:\sum_j|\ell_j(x)|\le106\}$, where $\ell_1,\dots,\ell_5$
+are the linear forms in \eqref{eq:K}. The shortest nonzero lattice vectors for the norm $\sum_j|\ell_j(x)|$ have norm $18$ and
+span $\R^4$, so $2/\lambda_i=106/18$ and $q_i=6$ for $i=1,\dots,4$: the bound \eqref{eq:bhw} is $1296$, against $125$ lattice
+points. In the proof of \cite[Theorem~4.2.1]{Mal} the property \eqref{eq:dmp} is used only for the subgroups
+$\Lambda^{i}(K)=\Lambda\cap\operatorname{lin}(a_1,\dots,a_i)$, $1\le i\le d-1$, where $a_1,\dots,a_d$ are linearly independent
+lattice vectors realizing the successive minima, and only to pass from the modulus $q_{i+1}$ to the modulus $q_i$. In that
+situation two lattice points of $K$ that are congruent modulo $q_i\Lambda$ differ by an element of $q_i\Lambda^{i-1}(K)$, a
+strong restriction. For $K$ the violation of \eqref{eq:dmp} is of another kind. It concerns the subgroup $\Z^4$ of full rank
+and the moduli $2$ and $3$, while all four $q_i$ equal $6$. So $K$ is not a counterexample to \eqref{eq:bhw}, nor, as a
+single body, to the conjecture on families of convex bodies \cite[Conjecture~3.2.1]{Mal}, whose first condition forces each
+$q_i$ there to be at least $\lfloor 2/\lambda_i\rfloor+1$. The examples show that \eqref{eq:dmp} itself cannot be
+a property of all convex bodies once the rank reaches four.
+\end{remark}
+
+\begin{remark}[Rank three]
+For $d=3$ the simplices $S_{3,r}$ have $m_r=1$ and $m_{r+1}=4\ge(1+1/r)^3$, in agreement with \eqref{eq:missed}. For $r=2$
+there is no room to spare, since \eqref{eq:missed} then asks for $\lceil 27/8\rceil=4$ missed classes. Badalov \cite{Bad} proves \eqref{eq:dmp} for $\Gamma=\Lambda$ of rank three when the lattice
+width of the set is at most three, and Fang \cite{Fang} obtains \eqref{eq:bhw} in dimension four when $q_3>2q_4$ or
+$(q_4,q_3)\in\{(2,3),(3,5)\}$. We do not know whether \eqref{eq:dmp} holds in rank three in general. A non-exhaustive computer
+search over random and structured families of lattice polytopes in $\Z^3$, for the pairs of moduli $(2,3)$, $(3,4)$, $(3,5)$,
+$(4,5)$, $(4,6)$, $(4,7)$ and $(5,6)$, found no violation, and the sets that came closest were those missing a single class.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Av} G.~Averkov, \emph{A proof of Lov\'asz's theorem on maximal lattice-free sets}, Beitr. Algebra Geom. \textbf{54}
+(2013), 105--109. arXiv:1110.1014.
+\bibitem{Bad} E.~Badalov, \emph{Discrete monotonicity in rank-three lattice slabs of width at most three}, preprint (2026),
+doi:10.6084/m9.figshare.35199991.v1.
+\bibitem{BHW} U.~Betke, M.~Henk and J.~M.~Wills, \emph{Successive-minima-type inequalities}, Discrete Comput. Geom. \textbf{9}
+(1993), 165--175.
+\bibitem{Fang} Y.~Fang, \emph{Four-dimensional lattice-point bounds for separated moduli and the pairs $(2,3)$ and $(3,5)$},
+preprint (2026), doi:10.5281/zenodo.24596241.
+\bibitem{Mal} R.-D.~Malikiosis, \emph{A discrete analogue for Minkowski's second theorem on successive minima}, Adv. Geom.
+\textbf{12} (2012), 365--380. arXiv:1001.3729. Numbered citations follow arXiv:1001.3729v1.
+\bibitem{Xue} F.~Xue, \emph{The discrete monotonicity property in rank two}, preprint (2026), arXiv:2610.39026.
+\end{thebibliography}
+
+\end{document}
