@@ -1,0 +1,517 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.05in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A second verification that the simplicial density of hyperbolic ball packings increases with the radius},
+ pdfauthor={Wren Aquila},pdfsubject={Discrete geometry},
+ pdfkeywords={Hyperbolic space, ball packing, simplicial density function, regular simplex}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\pr}[2]{\langle #1,#2\rangle}
+\newcommand{\ft}{Fejes T\'oth}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[A second verification]
+ {A second verification that the simplicial density\\ of hyperbolic ball packings increases with the radius}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 52C17. Secondary 51M09, 51M25, 52A55}
+\begin{document}
+\begin{abstract}
+This note accompanies the paper \cite{main}. It proves the inequality
+$M>0$ of that paper a second time, for every dimension $d\ge4$, by
+bounds and a computation that differ from those of the paper. The
+result is $M>\frac3{50}$.
+\end{abstract}
+\maketitle
+
+\section{Setting}\label{s:setting}
+We use Sections~2 and~3 of \cite{main} and their notation, which is
+recalled here. The other symbols of this note are defined below and are
+independent of the later sections of \cite{main}. Throughout
+$n=d+1$ and $k=(d-1)/n$. For $j\ge1$ let $Y_j\in[0,1]$ be the squared
+norm of a uniform point of the regular simplex in $\RR^j$ with vertices
+$u_0,\ldots,u_j$, centre $0$ and circumradius one. In uniform barycentric coordinates $\lambda$,
+\[
+ Y_j=\frac{(j+1)\sum_a\lambda_a^2-1}{j}.
+\]
+Let $\tau$ have density $\frac d2(1-t)^{d/2-1}$ on $(0,1)$, and for
+$0\le x\le1$ let
+\[
+ \cA(x)=\EE(1-x\tau)^{-1/2},\qquad
+ \cL(x)=\EE\big(1+(1-x)kY_{d-1}\big)^{-d/2},\qquad
+ \cB(x)=\EE(1-xY_d)^{-n/2}.
+\]
+With $m=m(x)=2d-(d-1)x$ and $y=y(x)=nx/m$ put, for $0\le x<1$,
+\[
+ T_1=\frac{d-1}{m},\qquad
+ T_2=\frac{2\cA'(y)}{\cA(y)}\cdot\frac{2dn}{m^2},\qquad
+ T_3=\frac{2\cL'(x)}{\cL(x)},\qquad
+ G=\frac{2\cB'(x)}{\cB(x)},
+\]
+and $M=T_1+T_2+T_3-G$. In \cite[Lemmas~4 and~5]{main} it is shown that
+$M$ is twice the derivative of $\log\delta_d$ with respect to
+$x=\tanh^2r$, where $\delta_d$ is the simplicial density function and $r$
+the circumradius of the regular simplex, and that the following holds.
+
+\begin{lemma}\label{l:mono}
+Each of $T_1,T_2,T_3,G$ is positive and strictly increasing on $[0,1)$.
+\end{lemma}
+
+\begin{corollary}\label{step}
+Let $d\ge4$ and $0\le x_0<x_1\le1$. Put $G(1)=\lim_{x\to1}G(x)$, which
+is finite by Lemma~\ref{tails} below. Then
+\[
+ M(x)\ \ge\ T_1(x_0)+T_2(x_0)+T_3(x_0)-G(x_1)
+ \qquad\text{for }x_0\le x\le x_1,\ x<1.
+\]
+\end{corollary}
+
+The result of this note is the following.
+
+\begin{theorem}\label{second}
+For every $d\ge4$ and $0\le x<1$ we have $M(x)>\frac3{50}$.
+\end{theorem}
+
+For $4\le d\le60$ this is Proposition~\ref{finite}, and for $d\ge61$ it
+follows from Proposition~\ref{large}. The paper \cite{main} proves
+$M>\frac3{125}$ by other bounds: there $T_3$ is replaced by a constant,
+the remainder of the series of $\cB'$ is bounded through a closed-form
+beta integral, the arithmetic is exact rational arithmetic, with finer
+grids in the dimensions up to $13$, and the dimensions from $64$ on are
+treated through one polynomial. The two arguments share the recursion \eqref{rec},
+Lemma~\ref{l:mom}(b) and (c), and the series \eqref{sA} and \eqref{sB}.
+
+\section{Moments and series}\label{s:series}
+\subsection{Moments of \texorpdfstring{$Y_j$}{Y\_j}}
+Write $\mu_{j,i}=\EE Y_j^i$, with $Y_0=0$.
+\begin{lemma}\label{l:mom}
+Let $j\ge1$ and $i\ge0$.
+\begin{enumerate}
+\item[(a)] $Y_j$ has the law of $s^2\big(1+(j^2-1)Y_{j-1}\big)/j^2$, where $s$
+is independent of $Y_{j-1}$ with density $js^{j-1}$ on $(0,1)$. Hence
+\begin{equation}\label{rec}
+ \mu_{j,i}=\frac j{j+2i}\sum_{l=0}^i\binom il
+ \Big(1-\frac1{j^2}\Big)^l\Big(\frac1{j^2}\Big)^{i-l}\mu_{j-1,l}.
+\end{equation}
+\item[(b)] $\EE Y_j=\dfrac1{j+2}$ and
+$\Var Y_j=\dfrac{4(j+1)^2}{j(j+2)^2(j+3)(j+4)}$.
+\item[(c)] $\mu_{j,i}\le\dfrac{(i+1)!}{(j+2)_i}$, where
+$(a)_i=a(a+1)\cdots(a+i-1)$.
+\item[(d)] $\mu_{j,i}\ge(j+2)^{-i}$.
+\item[(e)] Let $\nu=j+1$, $\kappa=2\nu/j$, $g_0=1-9\kappa/100$ and
+$q_0=(j-1)/(2j)$. Then
+\[
+ \mu_{j,i}\le\nu\,j!\Big(\frac{5j}{9\nu}\Big)^{j}i^{-j}
+ +\frac\nu{2^j}\,g_0^{\,i}+q_0^{\,i}\qquad(i\ge1).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The simplex is the union of $j+1$ congruent pyramids with apex $0$
+over its facets. A uniform point is $sf$ with $f$ uniform on a
+uniformly chosen facet and $s$ independent with density $js^{j-1}$, by
+the volumes of similar pyramids. The facet opposite $u_0$ is a regular
+$(j-1)$-simplex with centre $-u_0/j$ and circumradius
+$(1-j^{-2})^{1/2}$. Thus $|f|^2$ has the law of
+$j^{-2}+(1-j^{-2})Y_{j-1}$. Take $i$th moments, with
+$\EE s^{2i}=j/(j+2i)$.
+
+(b) Let $\nu=j+1$ and $S=\sum_a\lambda_a^2$. The Dirichlet moments
+\[
+ \EE\lambda_0^2=\frac{2}{\nu(\nu+1)},\qquad
+ \EE\lambda_0^4=\frac{24}{\nu(\nu+1)(\nu+2)(\nu+3)},\qquad
+ \EE\lambda_0^2\lambda_1^2=\frac{4}{\nu(\nu+1)(\nu+2)(\nu+3)}
+\]
+give $\EE S=\frac2{\nu+1}$ and
+$\Var S=\frac{4(\nu-1)}{(\nu+1)^2(\nu+2)(\nu+3)}$. Now $Y_j=(\nu S-1)/j$.
+
+(c) As $S\le1$ we have $Y_j=S-(1-S)/j\le S$. By Jensen's inequality
+with weights $\lambda_a$,
+$S^i=(\sum_a\lambda_a\lambda_a)^i\le\sum_a\lambda_a^{i+1}$, and
+$\EE\lambda_0^{i+1}=(i+1)!\,(\nu-1)!/(\nu+i)!$,
+and there are $\nu$ coordinates.
+
+(d) Jensen's inequality and (b).
+
+(e) Let $\epsilon=1-\max_a\lambda_a$. For $e\le\frac12$ the events
+$\lambda_a\ge1-e$ are disjoint up to a null set and each has
+probability $e^{j}$, so $\epsilon$ has density $\nu je^{j-1}$ on
+$(0,\frac12)$. Since $S\le(1-\epsilon)^2+\epsilon^2$,
+\[
+ Y_j=1-\frac\nu j(1-S)\le1-\kappa\epsilon(1-\epsilon)=:g(\epsilon),
+\]
+and $g$ decreases on $[0,\frac12]$. If $\epsilon>\frac12$ then
+$S\le\max_a\lambda_a<\frac12$ and $Y_j<q_0$. On
+$\epsilon\le\frac1{10}$ use
+$g(\epsilon)\le\exp(-\frac9{10}\kappa\epsilon)$ and
+$\int_0^\infty\exp(-\frac9{10}i\kappa e)\,e^{j-1}\dd e
+=(j-1)!\,(10/(9\kappa i))^j$. On $\frac1{10}\le\epsilon\le\frac12$ use
+$g\le g_0$ and $\int_0^{1/2}\nu je^{j-1}\dd e=\nu2^{-j}$.
+\end{proof}
+
+\subsection{Series}
+For $0\le y\le1$, $0\le x\le1$ and $c=(1-x)k\in[0,k]$, the binomial
+series give
+\begin{align}
+ \cA(y)&=\sum_{i\ge0}a_iy^i,& a_0&=1,\quad a_i=a_{i-1}\frac{2i-1}{d+2i},
+ \label{sA}\\
+ \cB(x)&=\sum_{i\ge0}b_ix^i,& b_i&=\frac{(n/2)_i}{i!}\,\mu_{d,i},
+ \label{sB}\\
+ \cL(x)&=\sum_{i\ge0}(-1)^it_ic^i,& t_i&=\frac{(d/2)_i}{i!}\,\mu_{d-1,i},
+ \label{sL}\\
+ \frac{2\cL'(x)}{dk}&=\sum_{i\ge0}(-1)^iv_ic^i,&
+ v_i&=\frac{(d/2+1)_i}{i!}\,\mu_{d-1,i+1}.\label{sLp}
+\end{align}
+Indeed $\EE\tau^i=i!/(1+d/2)_i$, and
+$\cL'(x)=\frac{dk}2\EE\,Y_{d-1}(1+cY_{d-1})^{-d/2-1}$. In \eqref{sL} and
+\eqref{sLp} the expansion variable satisfies $cY_{d-1}\le k<1$.
+All $a_i,b_i,t_i,v_i$ are positive.
+
+\begin{lemma}\label{tails}
+Let $d\ge4$ and $K\ge1$.
+\begin{enumerate}
+\item[(a)] $\cA'(y)\ge\sum_{i=1}^Kia_iy^{i-1}$ and
+$\cA(y)\le\sum_{i=0}^Ka_iy^i+\big(\frac d{d-1}-\sum_{i=0}^Ka_i\big)y^{K+1}$.
+\item[(b)] $\cB(x)\ge\sum_{i=0}^Kb_ix^i$ and
+$\cB'(x)\le\sum_{i=1}^Kib_ix^{i-1}+x^K\theta$ for every
+$\theta\ge\sum_{i>K}ib_i$. This sum is finite, and admissible values are
+\begin{align*}
+ \theta_1&=\frac{8n(n-1)}{(n-2)(n-4)}-\sum_{i=1}^Ki(i+1)\frac{(n/2)_i}{(n+1)_i},\\
+ \theta_2&=\frac{\eta}{\Gamma(n/2)}\bigg(
+ n\,d!\Big(\frac{5d}{9n}\Big)^d\frac{2K^{-(d-3)/2}}{d-3}
+ +\frac n{2^d}\,\frac{(K+1)^{\lceil n/2\rceil}g_0^{K+1}}{1-\zeta g_0}
+ +\frac{(K+1)^{\lceil n/2\rceil}q_0^{K+1}}{1-\zeta q_0}\bigg),
+\end{align*}
+where $\eta=(1+\frac{n-2}{2K})^{\lceil(n-2)/2\rceil}$,
+$\zeta=(1+\frac1K)^{\lceil n/2\rceil}$, and $g_0,q_0$ are as in
+Lemma~\ref{l:mom}(e) with $j=d$. The second is admissible when
+$\zeta g_0<1$.
+\item[(c)] The remainders after the terms of index $K$ in \eqref{sL} and
+\eqref{sLp} are at most $c^{K+1}\sigma$ and $c^{K+1}\sigma'$ in absolute
+value, for each of the following choices that is defined:
+\begin{align*}
+ \sigma&=\frac{4(d-1)}{d-2}-\sum_{i=0}^K(i+1)\frac{(d/2)_i}{(d+1)_i}
+ &&\text{or}&\sigma&=\frac{t_{K+1}}{1-r},\ \
+ r=c\,\tfrac{d/2+K+1}{K+2}<1,\\
+ \sigma'&=\frac{16(d-1)}{(d-2)(d-4)}
+ -\sum_{i=0}^K\frac{(i+1)(i+2)(d/2+1)_i}{(d+1)_{i+1}}
+ &&\text{or}&\sigma'&=\frac{v_{K+1}}{1-r'},\ \
+ r'=c\,\tfrac{d/2+K+2}{K+2}<1 .
+\end{align*}
+The first choice of $\sigma'$ requires $d>4$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The coefficients are positive and $\sum_ia_i=\cA(1)=d/(d-1)$, so
+the tail is at most $y^{K+1}\sum_{i>K}a_i$.
+
+(b) The first two assertions follow from positivity. By
+Lemma~\ref{l:mom}(c), $ib_i\le i(i+1)(n/2)_i/(n+1)_i$. Gauss's
+theorem gives
+\[
+ \sum_{i\ge1}i(i+1)\frac{(\alpha)_i}{(\omega)_i}
+ =\frac{2\alpha}\omega\,{}_2F_1\!\left(\begin{matrix}3,\ \alpha+1\\\omega+1\end{matrix}\,\middle|\,1\right)
+ =\frac{2\alpha(\omega-1)(\omega-2)}
+ {(\omega-\alpha-1)(\omega-\alpha-2)(\omega-\alpha-3)}
+\]
+for $\omega-\alpha>3$. With $\alpha=n/2$, $\omega=n+1$ this is
+$8n(n-1)/((n-2)(n-4))$, which proves that $\theta_1$ is admissible,
+as $n>4$.
+For $\theta_2$ write $p=n/2\ge\frac52$ and $p-1=h+s$ with an integer
+$h$ and $0\le s<1$. Wendel's inequality
+$\Gamma(z+s)\le z^s\Gamma(z)$ \cite{wendel} gives
+$\Gamma(i+p)=\Gamma(i+1+s)\prod_{a=1}^{h}(i+s+a)
+\le(i+1)^s(i+p-1)^h\,\Gamma(i+1)\le(i+p-1)^{p-1}\Gamma(i+1)$, hence
+for $i>K$
+\[
+ \frac{(p)_i}{i!}\le\frac{(i+p-1)^{p-1}}{\Gamma(p)}
+ \le\frac{\eta\,i^{p-1}}{\Gamma(p)} .
+\]
+Insert Lemma~\ref{l:mom}(e). The first term contributes
+$\sum_{i>K}i^{p-d}=\sum_{i>K}i^{-(d-1)/2}\le2K^{-(d-3)/2}/(d-3)$. For
+$g\in\{g_0,q_0\}$ the terms $i^pg^i$ with $i>K$ have successive ratios
+at most $\zeta g$, so their sum is at most
+$(K+1)^{\lceil p\rceil}g^{K+1}/(1-\zeta g)$. Note $\zeta q_0<1$ whenever
+$\zeta g_0<1$, as $q_0<g_0$. This also shows that $\cB'(1)$ and
+$G(1)=2\cB'(1)/\cB(1)$ are finite, the latter being the limit of $G$
+at $1$ by monotone convergence.
+
+(c) By Lemma~\ref{l:mom}(c) with $j=d-1$ we have
+$t_i\le(i+1)(d/2)_i/(d+1)_i$ and
+$v_i\le(i+1)(i+2)(d/2+1)_i/(d+1)_{i+1}$. Gauss's theorem gives, for
+$\omega-\alpha>2$,
+\begin{align*}
+ \sum_{i\ge0}(i+1)\frac{(\alpha)_i}{(\omega)_i}
+ &=\frac{(\omega-1)(\omega-2)}{(\omega-\alpha-1)(\omega-\alpha-2)},\\
+ \sum_{i\ge0}(i+1)(i+2)\frac{(\alpha)_i}{(\omega)_{i+1}}
+ &=\frac{2(\omega-1)(\omega-2)}
+ {(\omega-\alpha)(\omega-\alpha-1)(\omega-\alpha-2)}.
+\end{align*}
+Take $\omega=d+1$ and $\alpha=d/2$, respectively $\alpha=d/2+1$, and
+bound the powers of $c\le1$ beyond $c^{K+1}$ by one. For the geometric choices note that
+$\mu_{d-1,i}$ decreases in $i$, so
+$t_{i+1}c^{i+1}/(t_ic^i)\le c(d/2+i)/(i+1)\le r$ for $i\ge K+1$, and
+similarly for $v_i$ with $r'$.
+\end{proof}
+
+\section{Dimensions four to sixty}\label{s:finite}
+Throughout this section $d\ge4$.
+For a rational $x\in[0,1]$ and an integer $K\ge1$ let
+$\underline S_{d,K}(x)$ be the lower bound for $T_1+T_2+T_3$ obtained
+from Lemma~\ref{tails}(a) and (c): the lower bound for $\cA'$ and the
+upper bound for $\cA$, and for the series \eqref{sLp} and \eqref{sL}
+the partial sums through index $K$ minus, respectively plus, the
+smallest of the remainders in Lemma~\ref{tails}(c) that are defined
+at $x$. We use it only when a remainder of each kind is defined. Let $\overline G_{d,K}(x)$ be the upper
+bound for $G$ from Lemma~\ref{tails}(b) with the smaller of the
+admissible values among $\theta_1$ and $\theta_2$. At $K=96$ the value
+$\theta_2$ is not admissible for $d\ge38$, and for $d=4$ only the
+geometric choice of $\sigma'$ is defined.
+
+\begin{proposition}\label{finite}
+For each $4\le d\le60$ there are an integer $K$ and rational numbers
+$0=x_0<x_1<\cdots<x_N=1$ with
+\[
+ \underline S_{d,K}(x_{s-1})-\overline G_{d,K}(x_s)\ >\ \frac3{50}
+ \qquad(1\le s\le N).
+\]
+Consequently $M>\frac3{50}$ on $[0,1)$ in these dimensions.
+\end{proposition}
+\begin{proof}
+The second statement follows from the first by Corollary~\ref{step}.
+The first is a finite computation, summarised in the table. We take
+$K=2048,512,256,128,128$ for $d=4,\ldots,8$ and $K=96$ for $d\ge9$.
+The grids have dyadic points with denominators dividing $4096$.
+
+\smallskip
+\begin{center}
+\begin{tabular}{rrrcc}
+\toprule
+$d$&$K$&$N$&smallest difference&upper bound for $G(1)$\\
+\midrule
+4&2048&15&0.0626&3.4027\\
+5&512&8&0.0775&2.1202\\
+6&256&6&0.0902&1.7209\\
+7&128&4&0.1012&1.5297\\
+8&128&4&0.1108&1.4178\\
+9, 10&96&3&0.1192&1.3690\\
+11--19&96&2&0.1332&1.2638\\
+20--60&96&1&0.1781&1.1184\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip
+
+\noindent The last two columns give the worst computed bounds in each
+row, rounding the difference down and the bound for $G(1)$ up to four
+decimal places. For $d=4$ the grid is
+\begin{gather*}
+ 0,\ \tfrac{325}{2048},\ \tfrac{1245}{4096},\ \tfrac{891}{2048},\
+ \tfrac{2259}{4096},\ \tfrac{2675}{4096},\ \tfrac{3029}{4096},\
+ \tfrac{831}{1024},\ \tfrac{1781}{2048},\ \tfrac{937}{1024},\
+ \tfrac{3887}{4096},\ \tfrac{1993}{2048},\ \tfrac{2025}{2048},\
+ \tfrac{1021}{1024},\ \tfrac{4095}{4096},\ 1,
+\end{gather*}
+and its first step reads $\underline S(0)\ge0.9584$,
+$\overline G(\frac{325}{2048})\le0.8959$. All grids are in the ancillary
+file \texttt{certificate\_d4\_60.json}.
+
+\emph{Arithmetic.} We use exact rationals and intervals of the form
+$[\underline z,\overline z]\,2^{-384}$ with integers
+$\underline z\le\overline z$. Sums, differences, products and quotients
+round the lower end down and the upper end up, in exact integer
+arithmetic. Only diagnostics use floating point. The moments
+$\mu_{j,i}$ are enclosed by running \eqref{rec} for $j=1,\ldots,d$.
+Its weights are the probabilities of a binomial law, generated by
+Pascal's rule, so all intermediate quantities lie in $[0,1]$. The
+coefficients in \eqref{sA}--\eqref{sLp} are enclosed by their
+recurrences. Irrational constants enter only through
+$\Gamma(n/2)$ for even $d$, where we use $\sqrt\pi\ge1.7724$, and through
+$K^{-1/2}$, replaced by $1/\lfloor\sqrt K\rfloor$. The file
+\texttt{mcert.py} contains the arithmetic, the moments and the bound
+$\theta_2$, and \texttt{cert.py} the functions $\underline S$ and
+$\overline G$. The program \texttt{verify\_certificate.py} checks every
+step of every grid. Running \texttt{python3 run\_all.py 4 60}
+regenerates the grids and the data for the table. Each takes less than
+a minute. The checks are assert statements, and the programs refuse to
+run with assertions disabled.
+\end{proof}
+
+The choice of grid is immaterial for the proof. The grids listed were
+produced by taking each step as long as possible subject to keeping half
+of the difference available at its left end. With the listed $K$ and
+grids for $d=4$ and $d=5$, the bound $\theta_1$ alone fails on the last
+interval. At $d=4$ and $K=2048$ the two bounds are at most $3.99$ and
+$0.157$.
+
+\section{Dimensions above sixty}\label{s:large}
+For $d\ge20$ the table shows that the single interval $[0,1]$ suffices.
+We prove this for all $d\ge61$. Put $z_{j,i}=(j+2)^i\mu_{j,i}$, so
+$z_{j,0}=z_{j,1}=1$.
+
+\begin{lemma}\label{l:ind}
+Let $\gamma_2,\ldots,\gamma_{14}$ be the integers
+\[
+ 4,\ 13,\ 28,\ 56,\ 108,\ 211,\ 440,\ 1026,\ 2777,\ 8948,\ 34502,\
+ 157180,\ 828913 .
+\]
+For all $j\ge60$ and $2\le i\le14$,
+\[
+ z_{j,i}\le1+\frac{\gamma_i}{j}.
+\]
+\end{lemma}
+\begin{proof}
+For $j=60$ this is checked from the exact rational values of
+$\mu_{60,i}$ given by \eqref{rec}. In fact $\gamma_i$ is the least
+integer for which it holds. Let $j\ge61$ and assume the claim for
+$j-1$. Multiply \eqref{rec} by $(j+2)^i$ and use
+$(j^2-1)^l\mu_{j-1,l}=(j-1)^lz_{j-1,l}$:
+\[
+ z_{j,i}=\frac j{j+2i}\,\frac{(j+2)^i}{j^{2i}}
+ \sum_{l=0}^i\binom il(j-1)^lz_{j-1,l}
+ \le\frac j{j+2i}\,\frac{(j+2)^i}{j^{2i}}\big(j^i+S_i(j)\big),
+\]
+where $S_i(j)=\sum_{l=2}^i\binom il(j-1)^{l-1}\gamma_l$. It suffices
+that the polynomial
+\[
+ Q_i(j)=(j+\gamma_i)(j+2i)j^{2i-2}-(j+2)^i\big(j^i+S_i(j)\big)
+\]
+is nonnegative for $j\ge61$. For each $2\le i\le14$ all coefficients
+of $Q_i(61+s)$ as a polynomial in $s$ are nonnegative integers.
+\end{proof}
+
+The coefficients of $j^{2i}$ and $j^{2i-1}$ in $Q_i$ cancel, and that of
+$j^{2i-2}$ is $(i-1)\gamma_i-2i(i-1)-i\gamma_{i-1}$, with $\gamma_1=0$.
+Thus the argument requires
+$\gamma_i\ge2i+\frac i{i-1}\gamma_{i-1}$. The sequence $2i(i-1)$
+satisfies this with equality. The base case gives $\gamma_2=4$ and
+$\gamma_i>2i(i-1)$ for $3\le i\le14$.
+
+\begin{lemma}\label{l:G1}
+For $d\ge61$,
+\[
+ G(1)\le1+\frac{2.854}{d}+0.0888 .
+\]
+\end{lemma}
+\begin{proof}
+Put $p=n/2$ and $q=1/(d+2)$, so $\mu_{d,i}=z_{d,i}q^i$. By
+Lemma~\ref{l:mom}(d), $\cB(1)\ge\sum_i\frac{(p)_i}{i!}q^i=(1-q)^{-p}$.
+By Lemmas~\ref{l:ind} and~\ref{l:mom}(c),
+\[
+ \cB'(1)=\sum_{i\ge1}ib_i\le
+ \sum_{i\ge1}i\frac{(p)_i}{i!}q^i
+ +\frac1d\sum_{i=2}^{14}\gamma_i\,i\,\frac{(p)_i}{i!}q^i
+ +\sum_{i>14}i(i+1)\frac{(p)_i}{(n+1)_i}.
+\]
+The first sum is $pq(1-q)^{-p-1}$, and $2pq/(1-q)=n/(d+1)=1$. Hence
+\[
+ G(1)\le1+2(1-q)^{p}\Big(\frac{C_*}d+R_*\Big)
+\]
+whenever $C_*$ and $R_*$ bound the second sum times $d$ and the third
+sum. Now $(p+a)q=\frac12\big(1+\frac{2a-1}{d+2}\big)$, which is at most
+$\frac12$ for $a=0$ and at most $\frac12(1+\frac{2a-1}{63})$ for
+$a\ge1$. So we may take
+\[
+ C_*=\sum_{i=2}^{14}\frac{\gamma_i\,i}{2^i\,i!}
+ \prod_{a=1}^{i-1}\Big(1+\frac{2a-1}{63}\Big)=2.33398\ldots .
+\]
+For the third sum write $c_i(n)=(n/2)_i/(n+1)_i=\prod_{a=0}^{i-1}
+\frac{n+2a}{2(n+1+a)}$. The factor with $a=0$ is at most $\frac12$,
+that with $a=1$ equals $\frac12$, and for $a\ge2$ the factor
+$\frac12(1+\frac{a-1}{n+1+a})$ decreases in $n$. Hence
+$c_i(n)\le\frac{63}{62}c_i(62)$ for $n\ge62$, and by the closed form in
+the proof of Lemma~\ref{tails}(b) we may take
+\[
+ R_*=\frac{63}{62}\Big(\frac{8\cdot62\cdot61}{60\cdot58}
+ -\sum_{i=1}^{14}i(i+1)c_i(62)\Big)=0.072545\ldots .
+\]
+Finally $(1-q)^p\le\exp(-pq)=\exp(-\frac12+\frac1{2(d+2)})
+\le0.60654\cdot\frac{126}{125}$, using $e^{-1/2}<0.60654$ and
+$e^t\le1/(1-t)$.
+\end{proof}
+
+\begin{lemma}\label{l:T3}
+For $d\ge40$, $T_3(0)\ge1-7.4/d$.
+\end{lemma}
+\begin{proof}
+At $x=0$ we have $T_3=dk\,\EE_w\,Y/(1+kY)$ with $Y=Y_{d-1}$ and
+$\EE_w$ the law tilted by $w=(1+kY)^{-d/2}$. First
+$Y/(1+kY)\ge Y-kY^2$. Since $w$ is decreasing in $Y$ and $Y^2$ is
+increasing, $\EE_wY^2\le\EE Y^2$. The function $w$ of $Y$ has Lipschitz
+constant at most $dk/2$, so $\Var w\le(dk/2)^2\Var Y$ and
+$\Cov(Y,w)\ge-\frac{dk}2\Var Y$. By Jensen's inequality
+$\EE w\ge(1+k\EE Y)^{-d/2}\ge e^{-1/2}$, as
+$\frac d2k\EE Y=\frac{d(d-1)}{2(d+1)^2}<\frac12$. Therefore
+\[
+ \EE_wY=\EE Y+\frac{\Cov(Y,w)}{\EE w}\ge\EE Y-\frac{dk}2\sqrt e\,\Var Y .
+\]
+With $\EE Y=\frac1{d+1}$ and
+$v=\Var Y=\frac{4d^2}{(d-1)(d+1)^2(d+2)(d+3)}$ from
+Lemma~\ref{l:mom}(b),
+\[
+ T_3(0)\ge dk\Big(\frac1{d+1}-\frac k{(d+1)^2}\Big)
+ -dk^2v\Big(\frac{d\sqrt e}2+1\Big).
+\]
+The first term equals $d(d-1)(d^2+d+2)/(d+1)^4
+=1-(4d^3+5d^2+6d+1)/(d+1)^4\ge1-4/d$. Also
+$dk^2v=4d^3(d-1)/((d+1)^4(d+2)(d+3))\le4/d^2$, and
+$\sqrt e<1.6488$. Thus $T_3(0)\ge1-4/d-3.2976/d-4/d^2$, and
+$4/d^2\le0.1024/d$ for $d\ge40$.
+\end{proof}
+
+\begin{proposition}\label{large}
+For $d\ge61$ and $0\le x<1$,
+\[
+ M(x)\ge0.4112-\frac{10.754}{d}\ \ge\ 0.2349 .
+\]
+\end{proposition}
+\begin{proof}
+By Corollary~\ref{step} and $T_2>0$, $M(x)\ge T_1(0)+T_3(0)-G(1)$. Here
+$T_1(0)=\frac12-\frac1{2d}$. Insert Lemmas~\ref{l:G1} and~\ref{l:T3}.
+\end{proof}
+
+The numerical statements in this section are verified in exact rational
+arithmetic by the ancillary file \texttt{partB.py}: the base case and
+the coefficients of $Q_i(61+s)$ in Lemma~\ref{l:ind}, the constants
+$C_*$ and $R_*$, and the polynomial inequalities in the proof of
+Lemma~\ref{l:T3} for $40\le d\le20000$ as a safeguard.
+
+\begin{proof}[Proof of Theorem~\ref{second}]
+Propositions~\ref{finite} and~\ref{large}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{main}
+W.~Aquila, \emph{The simplicial density of hyperbolic ball packings
+increases with the radius}, December 2026.
+
+\bibitem{wendel}
+J.~G.~Wendel, \emph{Note on the gamma function},
+Amer. Math. Monthly \textbf{55} (1948), 563--564.
+\doi{10.2307/2304460}.
+\end{thebibliography}
+\end{document}

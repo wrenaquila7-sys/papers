@@ -1,0 +1,880 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.05in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={The simplicial density of hyperbolic ball packings increases with the radius},
+ pdfauthor={Wren Aquila},pdfsubject={Discrete geometry},
+ pdfkeywords={Hyperbolic space, ball packing, simplicial density function, regular simplex}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\pr}[2]{\langle #1,#2\rangle}
+\newcommand{\ft}{Fejes T\'oth}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[The simplicial density of hyperbolic ball packings]
+ {The simplicial density of hyperbolic ball packings\\ increases with the radius}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 52C17. Secondary 51M09, 51M25, 52A55}
+\keywords{Hyperbolic geometry, ball packing, simplicial density function, regular simplex}
+\begin{document}
+\begin{abstract}
+Place $d+1$ mutually tangent balls of radius $\rho$ at the vertices of a
+regular simplex in hyperbolic $d$-space. B\"or\"oczky proved that the
+fraction $\delta_d(\rho)$ of the simplex they occupy bounds the local
+density of every packing of balls of radius $\rho$. We prove that
+$\delta_d$ is strictly increasing in $\rho$ for every $d\ge4$. This was
+known in dimensions two and three and in all sufficiently large
+dimensions. Marshall conjectured it in every dimension.
+Consequently the local density of any packing of equal balls in
+hyperbolic $d$-space is less than $\delta_d(\infty)$, whatever the radius.
+We write the density as a quotient of three one-parameter integrals and
+split its logarithmic derivative into four monotone terms.
+For $4\le d\le63$ a finite computation in exact rational arithmetic
+then suffices. For $d\ge64$ the main step is the positivity of one
+polynomial of degree $40$. A second computation with different bounds
+confirms both steps.
+\end{abstract}
+\maketitle
+
+\section{The result}\label{s:intro}
+Let $\HH^d$ be hyperbolic space of dimension $d\ge2$ and curvature $-1$.
+For $\rho>0$ let $T$ be a regular simplex of edge length $2\rho$ in
+$\HH^d$ and let $B_0,\ldots,B_d$ be the closed balls of radius $\rho$
+about its vertices. They are mutually tangent. Put
+\[
+ \delta_d(\rho)=\frac{\vol\big(T\cap(B_0\cup\cdots\cup B_d)\big)}{\vol(T)} .
+\]
+For a packing of balls of radius $\rho$, the local density of a ball
+$B$ is $\vol(B)$ divided by the volume of its Dirichlet cell, the set of
+points at least as close to the centre of $B$ as to any other centre.
+B\"or\"oczky \cite[Theorem~1]{bor} proved that every local
+density is at most $\delta_d(\rho)$. In Euclidean space the corresponding
+number does not depend on the radius and the bound is that of Rogers
+\cite{rogers}. For $d=3$ B\"or\"oczky had proved the bound earlier
+\cite[Satz~1]{bf}. In the plane a corresponding bound, for the density
+in the triangles of a suitable decomposition, is due to L.~\ft\
+\cite{ft53}.
+
+The function $\delta_d$ is called the simplicial density function. In the
+notation of Marshall \cite{marshall}, whose argument is the edge
+length, $\delta_d(\rho)=d_d(2\rho)$. That $\delta_2$ is strictly
+increasing was stated by L.~\ft\ \cite[p.~105]{ft53} and proved by
+Krammer \cite{krammer} (see also \cite[\S\S37 and~40]{ft64}). That
+$\delta_3$ is strictly increasing was proved by Florian
+\cite[p.~237 and \S3]{bf}.
+Kellerhals \cite{kel95} proved $\delta_{d+1}(\rho)<\delta_d(\rho)$ and
+raised the question of monotonicity in the radius for $d>3$.
+Marshall \cite[Theorem~2]{marshall} proved it for all sufficiently large
+$d$, with no explicit threshold, and conjectured it for every $d\ge2$.
+He remarks that his method allows a test in a given dimension only
+``through lengthy and tedious calculations''. The survey \cite[p.~2]{hyp}
+records the conjecture and Marshall's partial verification.
+
+\begin{theorem}\label{main}
+For every $d\ge4$ the function $\delta_d$ is strictly increasing on
+$(0,\infty)$. Together with the known cases $d=2$ and $d=3$ this proves
+Marshall's conjecture.
+\end{theorem}
+
+The balls do not reach the circumcentre of $T$, so $\delta_d<1$. Since
+$\delta_d$ is increasing, the limit
+$\delta_d(\infty)=\lim_{\rho\to\infty}\delta_d(\rho)$ exists. It is the
+density, in the regular ideal simplex, of the $d+1$ mutually tangent
+horoballs at its vertices that are permuted by its symmetries
+(see Section~\ref{s:rem} and \cite[pp.~1--2]{hyp}).
+
+\begin{corollary}\label{cor}
+Let $d\ge2$. In every packing of balls of a common radius in $\HH^d$
+each local density is less than $\delta_d(\infty)$.
+\end{corollary}
+\begin{proof}
+By B\"or\"oczky's theorem the local density is at most $\delta_d(\rho)$,
+and $\delta_d(\rho)<\delta_d(\infty)$ by Theorem~\ref{main} and the
+cases $d=2,3$.
+\end{proof}
+
+For $d=3$ this is \cite[Satz~3]{bf}, with
+$\delta_3(\infty)=0.853\ldots$, and in the plane the bound
+$\delta_2(\infty)=3/\pi$ for such a decomposition is that of L.~\ft\
+\cite{ft53}. The bound by
+$\delta_d(\infty)$ was stated for $d=2,3$ and all sufficiently large $d$
+by Kellerhals \cite{kel98}, with a closed formula for
+$\delta_d(\infty)$ (Section~\ref{s:rem}), and for all sufficiently large
+$d$ by Marshall \cite[pp.~32--33]{marshall}.
+
+The proof gives more than the sign. Let $r$ be the circumradius of $T$
+and $x=\tanh^2r\in(0,1)$, an increasing function of $\rho$.
+For every $d\ge4$ and $0<x<1$ we obtain
+\begin{equation}\label{quant}
+ \frac{\mathrm d}{\mathrm dx}\log\delta_d\ \ge\ \frac3{250}.
+\end{equation}
+The second verification of Section~\ref{s:second} improves the constant
+to $\frac3{100}$. At the Euclidean end the derivative is explicit up to
+one expectation (Section~\ref{s:rem}).
+
+\subsection*{Method}
+In \cite{aquila} the volume and the vertex angles of a regular hyperbolic
+simplex were written as expectations over a uniform point of a Euclidean
+simplex. Section~\ref{s:three} recalls this and expresses $\delta_d$ by
+three functions $\cA,\cL,\cB$ of one variable. Twice the logarithmic
+derivative of $\delta_d$ is then
+\[
+ M=T_1+T_2+T_3-G ,
+\]
+where each of the four terms is positive and increasing in $x$
+(Section~\ref{s:mono}). Hence on an interval $[x_0,x_1]$ we have
+$M\ge T_1(x_0)+T_2(x_0)+T_3(x_0)-G(x_1)$. Three bounds make the right
+side computable (Section~\ref{s:bounds}). The term $T_3$ is at least an
+explicit constant $\Lambda_d$, by Jensen's inequality under a
+size-biased law. The term $T_2$ is bounded below by truncating a power
+series, with no remainder. For $G$ an upper bound is needed, and the
+tilted law in $G$ has heavy tails near the vertices of the simplex. The
+remainder of its series is controlled by the probability that a uniform
+point of a simplex lies close to a vertex. The coefficients of the
+series are moments of the squared norm $Y_j$ of a uniform point of the
+regular $j$-simplex, which satisfy a recursion in $j$
+(Section~\ref{s:series}). For $4\le d\le63$ we verify the inequality on
+finitely many intervals covering $[0,1]$, in exact rational arithmetic
+(Section~\ref{s:finite}). For $d\ge64$ the single interval $[0,1]$
+suffices. The required bound for $G(1)$ then holds in all these
+dimensions at once. Its main part is, after clearing denominators, the
+positivity of one polynomial of degree $40$ in $n=d+1$
+(Section~\ref{s:large}). Section~\ref{s:second} describes a second
+verification by different bounds.
+
+The monotonicity of the comparison density for \emph{coverings} in
+\cite[Theorem~3]{aquila} needed a lower bound for $G$. Here an upper
+bound is needed. This is why the argument is different.
+
+\section{Three integrals}\label{s:three}
+Throughout $n=d+1$ and $k=(d-1)/n$. Expectations over a simplex use the
+uniform probability on the barycentric coordinates.
+
+Let $u_0,\ldots,u_j$ be the vertices of a regular simplex in $\RR^j$
+with centre $0$ and circumradius one, so $u_a\cdot u_b=-1/j$ for
+$a\ne b$. For uniform barycentric coordinates $\lambda$ put
+\[
+ Y_j=\Big|\sum_a\lambda_au_a\Big|^2
+ =\frac{(j+1)\sum_a\lambda_a^2-1}{j}\in[0,1].
+\]
+Let $\tau$ have density $\frac d2(1-t)^{d/2-1}$ on $(0,1)$. For
+$0\le x\le1$ define
+\[
+ \cA(x)=\EE(1-x\tau)^{-1/2},\qquad
+ \cL(x)=\EE\big(1+(1-x)kY_{d-1}\big)^{-d/2},\qquad
+ \cB(x)=\EE(1-xY_d)^{-n/2}.
+\]
+At $x=1$ the first is $d/(d-1)$, and for $d\ge4$ the last is finite
+together with its derivative, by Lemma~\ref{l:G} below. Write $I_d(\rho)=\int_0^\rho\sinh^{d-1}t\dd t$.
+
+\begin{lemma}\label{l:three}
+Let $T_r$ be the regular simplex of circumradius $r$ in $\HH^d$, with
+$x=\tanh^2r$. Let $V$ be its volume, $\Omega$ the solid angle at a
+vertex and $\ell$ its edge length. There is a constant $J_0>0$
+depending only on $d$ such that
+\begin{gather*}
+ V=\frac{J_0}{d!}x^{d/2}\cB(x),\qquad
+ \Omega=\frac{J_0}{(d-1)!}\Big(\frac dn\Big)^d(1-x)^{(d-1)/2}\cL(x),\\
+ I_d(\rho)=\frac1d\,y^{d/2}(1-y)^{-(d-1)/2}\cA(y)\quad(y=\tanh^2\rho),
+ \qquad \cosh\ell=1+\frac nd\cdot\frac{x}{1-x}.
+\end{gather*}
+\end{lemma}
+\begin{proof}
+These are the formulas of \cite[Lemma~5, equation~(4) and \S9]{aquila}.
+We repeat the derivation. Use the form $\pr zw=z_0w_0-z'\cdot w'$ on $\RR^{d+1}$ and
+the hyperboloid $\pr zz=1$, $z_0>0$, with distance
+$\operatorname{arcosh}\pr zw$. The vertices are
+$p_a=(1,\sqrt x\,u_a)/\sqrt{1-x}$, so
+$\pr{p_a}{p_b}=(1+x/d)/(1-x)$ for $a\ne b$, which is the last formula.
+
+\emph{Volume.} Let $P$ have columns $p_a$, $J=|\det P|$ and
+$H=P^\top\!\operatorname{diag}(1,-1,\ldots,-1)P$. Integrate
+$\exp(-\pr zz/2)$ over the cone $\{P\mu:\mu\ge0\}$. In coordinates
+$z=t\zeta$ with $\zeta\in\HH^d$ the volume element is
+$t^d\dd t\dd\vol(\zeta)$,
+which gives $R_n\vol(T_r)$ with $R_n=\int_0^\infty t^{n-1}e^{-t^2/2}\dd t$.
+In coordinates $z=tP\lambda$ with $\lambda$ in the simplex it is
+$Jt^d\dd t\dd\lambda_1\cdots\dd\lambda_d$, and
+$\pr zz=t^2\lambda^\top H\lambda$. Uniform probability has density $d!$.
+Hence $V=\frac J{d!}\EE(\lambda^\top H\lambda)^{-n/2}$. Here
+$J=J_0x^{d/2}(1-x)^{-n/2}$ with $J_0=|\det[(1,u_a)]|$ and
+$\lambda^\top H\lambda=\pr{P\lambda}{P\lambda}=(1-xY_d)/(1-x)$.
+
+\emph{Angle.} Put $\chi=\cosh\ell$. The tangent cone at $p_0$ is generated
+in $p_0^\perp$ by $g_a=p_a-\chi p_0$, $a\ne0$. On $p_0^\perp$ the form
+$-\pr\cdot\cdot$ is Euclidean. A Lorentz map taking $p_0$ to
+$(1,0,\ldots,0)$ shows that the absolute determinant of the $g_a$ in
+$p_0^\perp$ equals $J$. The same radial integration in dimension $d$
+gives $\Omega=\frac J{(d-1)!}\EE_\beta|\sum_a\beta_ag_a|^{-d}$ with
+$\beta$ uniform on the simplex with $d$ entries. As
+$-\pr{g_a}{g_a}=\chi^2-1$ and $-\pr{g_a}{g_b}=\chi^2-\chi$,
+\[
+ \Big|\sum_a\beta_ag_a\Big|^2=(\chi-1)\Big(\chi+\sum_a\beta_a^2\Big)
+ =\frac{n^2x}{d^2(1-x)^2}\big(1+(1-x)kY_{d-1}\big),
+\]
+using $\sum_a\beta_a^2=(1+(d-1)Y_{d-1})/d$ and
+$\chi-1=nx/(d(1-x))$. Substitution gives the formula for $\Omega$.
+
+\emph{Ball.} Substitute $t=1-(\sinh v/\sinh\rho)^2$ in $I_d(\rho)$. Then
+$\cosh v=\cosh\rho\sqrt{1-yt}$ and
+$I_d(\rho)=\frac{\sinh^d\rho}{d\cosh\rho}\,\EE(1-y\tau)^{-1/2}$.
+\end{proof}
+
+\begin{lemma}\label{l:delta}
+Let $2\rho=\ell$ be the edge length of $T_r$ and $x=\tanh^2r$. With
+\begin{equation}\label{my}
+ m=m(x)=2d-(d-1)x,\qquad y=y(x)=\tanh^2\rho=\frac{nx}{m},
+\end{equation}
+and $C_d=n(d/n)^dn^{d/2}(2d)^{-(d-1)/2}$ we have
+\begin{equation}\label{delta}
+ \delta_d(\rho)=C_d\,m^{-1/2}\,\frac{\cA(y)\,\cL(x)}{\cB(x)} .
+\end{equation}
+The map $\rho\mapsto x$ is an increasing bijection of $(0,\infty)$ onto $(0,1)$.
+\end{lemma}
+\begin{proof}
+Let $w$ be a point of the facet opposite to $p_0$, a normalised convex
+combination with coefficients $\beta$ of the other vertices, and
+$\chi=\cosh\ell$. Then
+$\cosh\operatorname{dist}(p_0,w)=\chi/(\chi-(\chi-1)\sum\beta_a^2)^{1/2}
+\ge\chi^{1/2}$. This exceeds $\cosh\rho=((\chi+1)/2)^{1/2}$, as $\chi>1$.
+Thus every ray from $p_0$ into $T_r$ leaves $T_r$ only at a distance
+greater than $\rho$. Hence $B_0$ cuts out a sector of volume
+$\Omega I_d(\rho)$
+and $\delta_d(\rho)=n\Omega I_d(\rho)/V$. Moreover
+$\tanh^2\rho=(\chi-1)/(\chi+1)=nx/(2d(1-x)+nx)$, which is \eqref{my}, and
+$1-y=2d(1-x)/m$, $y/x=n/m$. Insert Lemma~\ref{l:three}. The last
+assertion holds because $y$ increases from $0$ to $1$ with $x$.
+\end{proof}
+
+\section{Four monotone terms}\label{s:mono}
+Define, for $0\le x<1$ and with $m,y$ as in \eqref{my},
+\[
+ T_1=\frac{d-1}{m},\qquad
+ T_2=\frac{2\cA'(y)}{\cA(y)}\cdot\frac{2dn}{m^2},\qquad
+ T_3=\frac{2\cL'(x)}{\cL(x)},\qquad
+ G=\frac{2\cB'(x)}{\cB(x)} .
+\]
+Put $M=T_1+T_2+T_3-G$ on $[0,1)$.
+\begin{lemma}\label{l:mono}
+On $(0,1)$,
+\[
+ M(x)=2\frac{\mathrm d}{\mathrm dx}\log\delta_d .
+\]
+Each of $T_1,T_2,T_3,G$ is positive and strictly increasing on $[0,1)$.
+\end{lemma}
+\begin{proof}
+Differentiate \eqref{delta}, with $m'=-(d-1)$ and
+$y'=n(m-xm')/m^2=2dn/m^2$. Clearly $T_1$ and $y'$ are positive and
+increasing.
+
+Let $W\in[0,1]$ be a random variable, $q>0$, and
+$f(s)=\EE(1-sW)^{-q}$ for $0\le s<1$. Put $U=W/(1-sW)$ and write
+$\EE_s$ for expectation under the law tilted by $(1-sW)^{-q}$. Then
+$f'/f=q\EE_sU$, and since $\partial_sU=U^2$ and
+$\partial_s(1-sW)^{-q}=qU(1-sW)^{-q}$,
+\[
+ \frac{\mathrm d}{\mathrm ds}\EE_sU
+ =\EE_sU^2+q\big(\EE_sU^2-(\EE_sU)^2\big)\ \ge\ \EE_sU^2>0
+\]
+unless $W=0$ almost surely. With $(W,q)=(Y_d,n/2)$ this shows that $G$
+is positive and increasing. With $(W,q)=(\tau,1/2)$ it shows that
+$2\cA'/\cA$ is positive and increasing, hence so is $T_2$, a product
+of two such functions of $x$.
+
+For $T_3$ put $c=(1-x)k$ and $\varphi=kY_{d-1}/(1+cY_{d-1})$. The
+derivative of $(1+cY_{d-1})^{-d/2}$ in $x$ is $\frac d2\varphi$ times
+itself, and $\partial_x\varphi=\varphi^2$. With $\EE_x$ the law tilted by
+$(1+cY_{d-1})^{-d/2}$ we get $T_3=d\,\EE_x\varphi>0$ and
+\[
+ \frac{\mathrm d}{\mathrm dx}\EE_x\varphi
+ =\EE_x\varphi^2+\frac d2\big(\EE_x\varphi^2-(\EE_x\varphi)^2\big)>0 .
+\]
+Differentiation under the expectation is justified by boundedness for $x<1$.
+\end{proof}
+
+The monotonicity is used in the following form.
+
+\begin{corollary}\label{step}
+Let $d\ge4$ and $0\le x_0<x_1\le1$. Put $G(1)=\lim_{x\to1}G(x)$, which
+is finite by Lemma~\ref{l:G} below. Then
+\[
+ M(x)\ \ge\ T_1(x_0)+T_2(x_0)+T_3(x_0)-G(x_1)
+ \qquad\text{for }x_0\le x\le x_1,\ x<1.
+\]
+\end{corollary}
+
+\section{Moments and series}\label{s:series}
+Write $\mu_{j,i}=\EE Y_j^i$, with $Y_0=0$, and
+$(a)_i=a(a+1)\cdots(a+i-1)$.
+\begin{lemma}\label{l:mom}
+Let $j\ge1$, $i\ge0$ and $\nu=j+1$.
+\begin{enumerate}
+\item[(a)] $Y_j$ has the law of $t^2\big(1+(j^2-1)Y_{j-1}\big)/j^2$, where $t$
+is independent of $Y_{j-1}$ with density $jt^{j-1}$ on $(0,1)$. Hence
+\begin{equation}\label{rec}
+ \mu_{j,i}=\frac j{j+2i}\sum_{l=0}^i\binom il
+ \Big(1-\frac1{j^2}\Big)^l\Big(\frac1{j^2}\Big)^{i-l}\mu_{j-1,l}.
+\end{equation}
+\item[(b)] $\EE Y_j=\dfrac1{j+2}$ and
+$\Var Y_j=\dfrac{4(j+1)^2}{j(j+2)^2(j+3)(j+4)}$.
+\item[(c)] $\mu_{j,i}\le\dfrac{(i+1)!}{(j+2)_i}$.
+\item[(d)] For $0\le z\le1$ we have
+$\PP(Y_j>z)\le\nu\,(j/\nu)^j(1-z)^j$. If moreover $0\le s\le z$, then
+\[
+ \PP(Y_j>z)\le\nu\Big(\frac{j}{2(1+js)}\Big)^j(1-z)^j .
+\]
+\item[(e)] For $i\ge1$ and every $0\le s\le1$,
+\[
+ \mu_{j,i}\le\nu\Big(\frac j\nu\Big)^j\frac{i!}{(\nu)_i}
+ \qquad\text{and}\qquad
+ \mu_{j,i}\le s^i+\nu\Big(\frac{j}{2(1+js)}\Big)^j\frac{i!}{(\nu)_i}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The simplex is the union of $j+1$ congruent pyramids with apex $0$
+over its facets. A uniform point is $tf$ with $f$ uniform on a
+uniformly chosen facet and $t$ independent with density $jt^{j-1}$, by
+the volumes of similar pyramids. The facet opposite $u_0$ is a regular
+$(j-1)$-simplex with centre $-u_0/j$ and circumradius
+$(1-j^{-2})^{1/2}$. Thus $|f|^2$ has the law of
+$j^{-2}+(1-j^{-2})Y_{j-1}$. Take $i$th moments, with
+$\EE t^{2i}=j/(j+2i)$.
+
+(b) Let $S=\sum_a\lambda_a^2$. The Dirichlet moments
+\[
+ \EE\lambda_0^2=\frac{2}{\nu(\nu+1)},\qquad
+ \EE\lambda_0^4=\frac{24}{\nu(\nu+1)(\nu+2)(\nu+3)},\qquad
+ \EE\lambda_0^2\lambda_1^2=\frac{4}{\nu(\nu+1)(\nu+2)(\nu+3)}
+\]
+give $\EE S=\frac2{\nu+1}$ and
+$\Var S=\frac{4(\nu-1)}{(\nu+1)^2(\nu+2)(\nu+3)}$. Now $Y_j=(\nu S-1)/j$.
+
+(c) As $S\le1$ we have $Y_j=S-(1-S)/j\le S$. By Jensen's inequality
+with weights $\lambda_a$,
+$S^i=(\sum_a\lambda_a\lambda_a)^i\le\sum_a\lambda_a^{i+1}$, and
+$\EE\lambda_0^{i+1}=(i+1)!\,(\nu-1)!/(\nu+i)!$,
+and there are $\nu$ coordinates.
+
+(d) Let $\lambda^*=\max_a\lambda_a$. Each coordinate satisfies
+$\PP(\lambda_a>e)=(1-e)^j$ for $0\le e\le1$. Since $S\le\lambda^*$, the
+event $Y_j>z$ implies $\lambda^*>(1+jz)/\nu$, which has probability at
+most $\nu(1-(1+jz)/\nu)^j=\nu(j/\nu)^j(1-z)^j$. Next,
+$S\le\lambda^{*2}+(1-\lambda^*)^2$ gives
+\[
+ 1-Y_j=\frac\nu j(1-S)\ge\frac{2\nu}j\,\lambda^*(1-\lambda^*).
+\]
+If $Y_j>z\ge s$, then $\lambda^*>(1+js)/\nu$ and therefore
+$1-z>2(1+js)(1-\lambda^*)/j$. Thus $\lambda^*>1-e$ with
+$e=j(1-z)/(2(1+js))$. This has probability at most $\nu e^j$ if
+$e\le1$, and for $e>1$ the asserted bound exceeds one.
+
+(e) We have $\mu_{j,i}=\int_0^1iz^{i-1}\PP(Y_j>z)\dd z$ and
+$\int_0^1iz^{i-1}(1-z)^j\dd z=i!\,j!/(i+j)!=i!/(\nu)_i$. For the second
+bound use $\PP(Y_j>z)\le1$ on $[0,s]$ and (d) on $[s,1]$.
+\end{proof}
+
+For $0\le y\le1$ and $0\le x\le1$ the binomial series give
+\begin{align}
+ \cA(y)&=\sum_{i\ge0}a_iy^i,& a_0&=1,\quad a_i=a_{i-1}\frac{2i-1}{d+2i},
+ \label{sA}\\
+ \cB(x)&=\sum_{i\ge0}b_ix^i,& b_i&=\frac{(n/2)_i}{i!}\,\mu_{d,i}.
+ \label{sB}
+\end{align}
+Indeed $\EE\tau^i=i!/(1+d/2)_i$. All $a_i$ and $b_i$ are positive. Write
+$\cA_K$ and $\cB_K$ for the partial sums through degree $K$.
+
+\begin{lemma}\label{l:beta}
+Let $0<\alpha<\omega$ and $i\ge1$. If $\omega-\alpha>2$, then
+\[
+ \sum_{l\ge i}l\,\frac{(\alpha)_l}{(\omega)_l}
+ =\frac{(\alpha)_i}{(\omega)_i}\cdot\frac{\omega+i-1}{\omega-\alpha-1}
+ \Big(i+\frac{\alpha+i}{\omega-\alpha-2}\Big).
+\]
+If $\omega-\alpha>3$, then
+\[
+ \sum_{l\ge i}l(l+1)\frac{(\alpha)_l}{(\omega)_l}
+ =\frac{(\alpha)_i}{(\omega)_i}\cdot\frac{\omega+i-1}{\omega-\alpha-1}
+ \Big(i(i+1)+\frac{2(i+1)(\alpha+i)}{\omega-\alpha-2}
+ +\frac{2(\alpha+i)(\alpha+i+1)}{(\omega-\alpha-2)(\omega-\alpha-3)}\Big).
+\]
+\end{lemma}
+\begin{proof}
+Let $\beta$ have the beta law with parameters $\alpha$ and
+$\omega-\alpha$. Then $\EE\beta^l=(\alpha)_l/(\omega)_l$, and for an
+integer $1\le r<\omega-\alpha$,
+\[
+ \EE\,\beta^{i+r-1}(1-\beta)^{-r}
+ =\frac{(\alpha)_{i+r-1}}
+ {(\omega-\alpha-1)\cdots(\omega-\alpha-r)\,(\omega)_{i-1}} .
+\]
+For $0\le\beta<1$,
+\begin{align*}
+ \sum_{l\ge i}l\beta^l&=\frac{i\beta^i}{1-\beta}+\frac{\beta^{i+1}}{(1-\beta)^2},\\
+ \sum_{l\ge i}l(l+1)\beta^l&=\frac{i(i+1)\beta^i}{1-\beta}
+ +\frac{2(i+1)\beta^{i+1}}{(1-\beta)^2}+\frac{2\beta^{i+2}}{(1-\beta)^3}.
+\end{align*}
+Take expectations term by term, with $(\omega)_{i-1}=(\omega)_i/(\omega+i-1)$.
+\end{proof}
+
+\section{Three bounds}\label{s:bounds}
+The term $T_1$ is explicit. This section bounds $T_2$ and $T_3$ from
+below and $G$ from above.
+
+\begin{lemma}\label{l:A}
+For $K\ge1$ and $0\le y<1$,
+\[
+ \frac{\cA'(y)}{\cA(y)}\ge\frac{\cA_K'(y)}{\cA_K(y)} .
+\]
+\end{lemma}
+\begin{proof}
+At $y=0$ both sides equal $a_1$. For $y>0$ the number $y\cA'(y)/\cA(y)$
+is the mean of the index $i\ge0$ under the weights $a_iy^i$. Deleting
+the indices $i>K$ does not increase it, since each of them exceeds the
+mean over the indices $i\le K$.
+\end{proof}
+
+\begin{lemma}\label{l:T3}
+Let $d\ge2$ and
+\[
+ z_1=\frac{d-1}{n^2},\qquad
+ z_2=z_1\Big(1+\frac{4d^2}{(d-1)(d+2)(d+3)}\Big).
+\]
+For $0\le x<1$,
+\[
+ T_3(x)\ \ge\ \Lambda_d:=\frac{d\,z_1}
+ {(1+z_2)\big(1+(1-z_1/z_2)\big((1+z_2)^{d/2}-1\big)\big)} .
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{l:mono}, $T_3(x)\ge T_3(0)$. Put $Z=kY_{d-1}$ and $p=d/2$,
+so $\cL(0)=\EE(1+Z)^{-p}$ and $\cL'(0)=p\,\EE Z(1+Z)^{-p-1}$. By
+Lemma~\ref{l:mom}(b) with $j=d-1$ we have $\EE Z=z_1$ and
+$\EE Z^2=z_1z_2$. Let $\EE^*$ be the expectation under the law weighted
+by $Z/z_1$, so that $\EE^*Z=z_2$. The functions $(1+z)^{-p-1}$ and
+\[
+ \psi(z)=\frac{1-(1+z)^{-p}}z=\int_0^1p\,(1+tz)^{-p-1}\dd t
+\]
+are convex on $[0,\infty)$. By Jensen's inequality
+\begin{align*}
+ \cL'(0)&=p\,z_1\EE^*(1+Z)^{-p-1}\ \ge\ p\,z_1(1+z_2)^{-p-1},\\
+ \cL(0)&=1-z_1\EE^*\psi(Z)\ \le\ 1-z_1\psi(z_2)
+ =1-\frac{z_1}{z_2}\big(1-(1+z_2)^{-p}\big).
+\end{align*}
+Divide, and multiply numerator and denominator by $(1+z_2)^{p}$.
+\end{proof}
+
+Since $z_1\le z_2$, replacing $(1+z_2)^{d/2}$ by a larger number
+decreases the right side. We write $\underline\Lambda_d$ for the rational
+number obtained from $\Lambda_d$ when $(1+z_2)^{d/2}$ is replaced by
+$10^{-12}\big(1+\lfloor(10^{24}(1+z_2)^d)^{1/2}\rfloor\big)$. Thus
+$\underline\Lambda_d\le\Lambda_d$.
+
+\begin{lemma}\label{l:G}
+Let $d\ge4$, $K\ge1$ and $0\le x\le1$. Then $\cB(x)\ge\cB_K(x)$ and
+\[
+ 2\cB'(x)\le2\cB_K'(x)+\theta\,x^K\qquad
+ \text{for every }\theta\ge\sum_{i>K}2i\,b_i .
+\]
+This sum is finite. With
+\[
+ U_i=\sum_{l\ge i}2l\,\frac{(n/2)_l}{(n)_l}
+ =\frac{4(n/2)_i}{(n)_i}\cdot\frac{n+i-1}{n-2}\Big(i+\frac{n+2i}{n-4}\Big),
+\]
+admissible values are
+\[
+ \theta'=n\Big(\frac dn\Big)^dU_{K+1},\qquad
+ \theta''(s)=n\Big(\frac{d}{2(1+ds)}\Big)^dU_{K+1}
+ +\frac{(2K+n)\,(n/2)_K\,s^{K+1}}{K!\,(1-\kappa)},
+\]
+the second for each $0<s<1$ with $\kappa=s(2K+2+n)/(2K+2)<1$. In
+particular $\cB'(1)$ is finite, and the limit $G(1)$ of $G$ at $1$ equals
+$2\cB'(1)/\cB(1)$.
+\end{lemma}
+\begin{proof}
+The first two assertions hold because $b_i>0$ and $x^{i-1}\le x^K$ for
+$i>K$. The closed form of $U_i$ is Lemma~\ref{l:beta} with
+$\alpha=n/2$ and $\omega=n$, where $\omega-\alpha=n/2>2$. By
+Lemma~\ref{l:mom}(e) with $j=d$,
+\[
+ b_i\le n\Big(\frac dn\Big)^d\frac{(n/2)_i}{(n)_i}\qquad\text{and}\qquad
+ b_i\le n\Big(\frac{d}{2(1+ds)}\Big)^d\frac{(n/2)_i}{(n)_i}
+ +\frac{(n/2)_i}{i!}s^i .
+\]
+The first gives $\theta'$. In the second the terms $2i(n/2)_is^i/i!$
+have successive ratios $s(n/2+i)/i\le\kappa$ for $i\ge K+1$, and the term
+with $i=K+1$ is $(2K+n)(n/2)_Ks^{K+1}/K!$. Summing the geometric
+majorant gives $\theta''(s)$. The last assertion follows by monotone
+convergence.
+\end{proof}
+
+\section{Dimensions four to sixty-three}\label{s:finite}
+For rational numbers $0\le v<w\le1$, an integer $K\ge1$ and an
+admissible $\theta$ put
+\[
+ D(v,w)=\underline\Lambda_d+\frac{d-1}{m(v)}
+ +\frac{2dn}{m(v)^2}\cdot\frac{2\cA_K'(y(v))}{\cA_K(y(v))}
+ -\frac{2\cB_K'(w)+\theta\,w^K}{\cB_K(w)},
+\]
+with $m$ and $y$ as in \eqref{my} and the same $K$ in $\cA_K$ and
+$\cB_K$. By Lemmas~\ref{l:A}, \ref{l:T3} and~\ref{l:G}, the first three
+terms are at most $T_3(v)+T_1(v)+T_2(v)$ and the fraction subtracted is
+at least $G(w)$. Hence $M\ge D(v,w)$ on $[v,w]\cap[0,1)$ by
+Corollary~\ref{step}.
+
+Let $\mathcal G$ be the set of $53$ points that divide each of the
+intervals $[1-2^{-j},1-2^{-j-1}]$, $0\le j\le11$, and $[1-2^{-12},1]$
+into four equal parts.
+
+\begin{proposition}\label{finite}
+Let $4\le d\le63$, and choose $K$, $\theta$ and the grid according to the
+table. Then
+\[
+ D(v,w)>\frac3{125}
+\]
+for every two consecutive points $v<w$ of the grid. Consequently
+$M>\frac3{125}$ on $[0,1)$ in these dimensions.
+\end{proposition}
+\begin{proof}
+The parameters and the outcome are as follows.
+\begin{center}
+\begin{tabular}{rrcccc}
+\toprule
+$d$&$K$&$\theta$&grid&smallest $D(v,w)$&upper bound for $G(1)$\\
+\midrule
+4&192&$\theta''(\frac{17}{20})$&$\mathcal G$&0.0371&3.5786\\
+5&192&$\theta''(\frac{17}{20})$&$\mathcal G$&0.0862&2.1369\\
+6&192&$\theta''(\frac{17}{20})$&$\mathcal G$&0.1187&1.7224\\
+7--13&64&$\theta''(\frac35)$&$\mathcal G$&0.1425&1.5730\\
+14--63&64&$\theta'$&$\{0,1\}$&0.0246&1.1866\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip
+
+\noindent In a row with several dimensions the last two entries are the
+worst in the row, attained at $d=7$ and $d=14$. The smallest value
+occurs on $[\frac38,\frac12]$ for $d=4,5$ and on the first interval
+otherwise. The last two columns round the minimum of $D$ down and
+$(2\cB_K'(1)+\theta)/\cB_K(1)$ up to four decimal places.
+
+Every quantity in $D(v,w)$ is a rational number. The moments
+$\mu_{d,i}$ with $i\le K$ are computed from \eqref{rec} for
+$j=1,\ldots,d$, the coefficients by \eqref{sA} and \eqref{sB}, and
+$U_{K+1}$, $\theta$ and $\underline\Lambda_d$ from their definitions.
+The inequalities are comparisons of rational numbers. The ancillary
+program \texttt{replay.py} evaluates them in a few seconds with integer
+arithmetic only.
+\end{proof}
+
+The parameters in the table are not optimal, but they cannot be relaxed
+much. For $d=13$ the single interval $[0,1]$ with $\theta'$ gives a
+negative value. For $d=4$ each of three changes alone gives a negative
+value. The three changes are $K=64$ in place of $192$, the bound
+$\theta'$ in place of $\theta''(\frac{17}{20})$, and the grid of the
+$14$ points $1-2^{-j}$, $0\le j\le12$, and $1$ in place of $\mathcal G$.
+
+\section{Dimensions from sixty-four on}\label{s:large}
+For $d\ge14$ the single interval $[0,1]$ suffices in the table. We prove
+this for all $d\ge64$ at once.
+
+\begin{lemma}\label{l:P}
+For every integer $n\ge65$,
+\[
+ \sum_{i=1}^{20}2i\,b_i<\frac{19}{10}.
+\]
+\end{lemma}
+\begin{proof}
+Let $S=\sum_a\lambda_a^2$ for uniform barycentric coordinates
+$\lambda_0,\ldots,\lambda_d$, so that $Y_d=(nS-1)/(n-1)$. For positive
+integers $e_1,\ldots,e_r$ with sum $h$ the Dirichlet integral gives
+\[
+ \EE\,\lambda_1^{2e_1}\cdots\lambda_r^{2e_r}
+ =\frac{(2e_1)!\cdots(2e_r)!}{(n)_{2h}} .
+\]
+Expand $S^h$ and collect the monomials according to the number
+$r\le h$ of distinct indices they involve. The number of monomials with a
+given pattern is a constant multiple of $n(n-1)\cdots(n-r+1)$. Hence
+$(n)_{2h}\EE S^h$ is a polynomial in $n$ of degree at most $h$, and
+\[
+ N_i(n):=(n)_{2i}\,\EE(nS-1)^i=\sum_{h=0}^i\binom ih(-1)^{i-h}
+ n^h\cdot(n)_{2h}\EE S^h\cdot(n+2h)_{2i-2h}
+\]
+is a polynomial of degree at most $2i$. Now
+$(n)_{2i}=2^i(n/2)_i\prod_{l=0}^{i-1}(n+1+2l)$, so by \eqref{sB}
+\[
+ b_i=\frac{(n/2)_i}{i!}\cdot\frac{\EE(nS-1)^i}{(n-1)^i}
+ =\frac{N_i(n)}{2^i\,i!\,(n-1)^i\prod_{l=0}^{i-1}(n+1+2l)} .
+\]
+Therefore
+\[
+ F(n)=\Big(\frac{19}{10}-\sum_{i=1}^{20}2i\,b_i\Big)(n-1)^{20}
+ \prod_{l=0}^{19}(n+1+2l)
+\]
+is a polynomial in $n$ of degree at most $40$. It is therefore
+determined by its values at $n=65,\ldots,105$, which are computed
+exactly from \eqref{rec}. All $41$ coefficients of $F(65+s)$ in powers
+of $s$ turn out to be positive. Hence $F(n)>0$ for every $n\ge65$. The
+factor multiplying the bracket in $F(n)$ is positive, and the lemma
+follows.
+\end{proof}
+
+The polynomial $F$ has degree $40$ with leading coefficient
+$\frac{19}{10}-\sum_{t=0}^{19}2^{-t}/t!=0.2512\ldots$. Its forward
+differences $\Delta^jF(65)$ of orders $j=0,\ldots,40$ are positive as
+well, which by Newton's formula
+$F(65+t)=\sum_{j=0}^{40}\binom tj\Delta^jF(65)$ for integers $t\ge0$
+proves the lemma a second time. The sum in Lemma~\ref{l:P} equals $1.7097\ldots$ at $n=65$
+and tends to $\sum_{t=0}^{19}2^{-t}/t!=1.6487\ldots$ as $n\to\infty$.
+
+\begin{lemma}\label{l:tail}
+For every integer $n\ge65$,
+\[
+ \sum_{i>20}2i\,b_i<\frac1{50}.
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{l:mom}(c),
+\[
+ b_i\le(i+1)\frac{(n/2)_i}{(n+1)_i}
+ =(i+1)\prod_{a=0}^{i-1}\frac{n+2a}{2(n+1+a)} .
+\]
+The factor with $a=0$ is less than $\frac12$, which is $\frac{66}{65}$
+times its value at $n=65$. The factor with $a\ge1$ equals
+$\frac12(1+\frac{a-1}{n+1+a})$ and does not increase with $n$. Hence the
+product is at most $\frac{66}{65}$ times its value at $n=65$. By
+Lemma~\ref{l:beta} with $\alpha=\frac{65}2$, $\omega=66$ and $i=21$,
+\[
+ \sum_{i>20}2i\,b_i\le\frac{66}{65}\sum_{i\ge21}2i(i+1)
+ \frac{(65/2)_i}{(66)_i}<0.01256 .\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{large}
+For $d\ge64$ and $0\le x<1$ we have $M(x)>\frac7{100}$.
+\end{proposition}
+\begin{proof}
+By Corollary~\ref{step} and $T_2>0$, $M(x)\ge T_1(0)+T_3(0)-G(1)$. Here
+$T_1(0)=\frac{d-1}{2d}\ge\frac{63}{128}$. By Lemmas~\ref{l:P}
+and~\ref{l:tail}, $2\cB'(1)<1.92$, and
+$\cB(1)\ge1+b_1=1+\frac n{2(n+1)}\ge1+\frac{65}{132}$. Thus
+$G(1)<1.2865$.
+
+For $T_3(0)$ we use Lemma~\ref{l:T3}. Let
+$\varepsilon=4d^2/((d-1)(d+2)(d+3))$. Then $\varepsilon\le4/d$, because
+$(d-1)(d+2)(d+3)=d^3+4d^2+d-6\ge d^3$. Also $z_1\le1/d$. Hence
+$z_2\le(1+4/d)/d$ and
+$1-z_1/z_2=\varepsilon/(1+\varepsilon)\le4/d$, and
+$(1+z_2)^{d/2}\le\exp(\frac12+\frac2d)<2$. Therefore
+\[
+ \Lambda_d\ \ge\ \frac{d(d-1)}{(d+1)^2}\cdot
+ \frac1{\big(1+\frac1d(1+\frac4d)\big)\big(1+\frac4d\big)} .
+\]
+Each of the three factors on the right increases with $d$, and the
+right side exceeds $0.8835$ at $d=64$. Altogether
+$M(x)>0.4921+0.8835-1.2865>\frac7{100}$.
+\end{proof}
+
+The program \texttt{replay.py} also evaluates the numerical statements
+of this section, including the degree, the leading coefficient and the
+coefficients of $F(65+s)$.
+
+\section{A second verification}\label{s:second}
+The inequality $M>0$ can be proved a second time with other bounds. This
+second argument shares with the first the reduction of
+Sections~\ref{s:three} and~\ref{s:mono}, the recursion \eqref{rec},
+Lemma~\ref{l:mom}(b) and (c), and the series \eqref{sA} and \eqref{sB}.
+The differences are these.
+\begin{itemize}
+\item For $4\le d\le60$ the term $T_3$ is not replaced by the constant
+$\Lambda_d$. It is bounded below at each left endpoint using the
+alternating power series of $\cL$ and $\cL'$ in the variable $(1-x)k$,
+with rigorous remainders. For $d\ge61$ it is bounded by a covariance
+inequality, which gives $T_3(0)\ge1-7.4/d$.
+\item For $4\le d\le60$ the computation uses the smaller of two bounds
+for the remainder of the series of $\cB'$ when both apply. The first
+comes from Lemma~\ref{l:mom}(c) and Gauss's summation theorem. The other
+uses the law of $1-\max_a\lambda_a$ and Wendel's inequality for the
+gamma function \cite{wendel}. The second is decisive for $d=4$ and
+$d=5$.
+\item For $4\le d\le60$ the computation uses exact rationals and
+intervals with integer endpoints scaled by $2^{-384}$, rounded outwards.
+\item The grids are coarse. For $4\le d\le60$ they have $102$ intervals
+in all, with $K$ up to $2048$. On each interval the lower bound for
+$T_1+T_2+T_3$ at the left end exceeds the upper bound for $G$ at the
+right end by more than $\frac3{50}$. At $d=4$ the bound for $G(1)$ is
+$3.4027$, against $3.5786$ in the table above. Numerically
+$G(1)=3.343\ldots$.
+\item For $d\ge61$ it uses the inequalities
+$(j+2)^i\mu_{j,i}\le1+\gamma_i/j$ for $j\ge60$ and $2\le i\le14$, with
+explicit integers $\gamma_i$, proved by induction on $j$ from
+\eqref{rec}. They give $M\ge0.4112-10.754/d$.
+\end{itemize}
+The outcome is $M>\frac3{50}$ on $[0,1)$ for every $d\ge4$, which
+improves the constant in \eqref{quant} to $\frac3{100}$. The statements
+and proofs are in the ancillary note \texttt{second\_verification.pdf}
+(Propositions~6 and~10 there), together with its programs and grids.
+
+\section{Proof of the theorem and remarks}\label{s:rem}
+\begin{proof}[Proof of Theorem~\ref{main} and of \eqref{quant}]
+By Propositions~\ref{finite} and~\ref{large}, $M>\frac3{125}$ on
+$(0,1)$ for every $d\ge4$. By Lemma~\ref{l:mono} this is
+\eqref{quant}, and by Lemma~\ref{l:delta} the density $\delta_d$ is a
+strictly increasing function of $\rho$.
+\end{proof}
+
+\subsection*{The Euclidean end}
+At $x=0$ the terms $T_1,T_2,G$ are explicit:
+$T_1=\frac{d-1}{2d}$, $T_2=\frac{2}{d+2}\cdot\frac n{2d}$ and
+$G=n\EE Y_d=\frac n{d+2}$. Hence $T_1+T_2-G=-\frac{d-1}{2(d+2)}$ and
+\[
+ M(0)=d\,k\,\frac{\EE\,Y_{d-1}(1+kY_{d-1})^{-d/2-1}}
+ {\EE\,(1+kY_{d-1})^{-d/2}}-\frac{d-1}{2(d+2)} .
+\]
+This is the first-order effect of curvature on Rogers's simplex
+density. Numerically $M(0)\approx0.125,\ 0.155,\ 0.181$ for $d=4,5,6$.
+As $d\to\infty$ we have $M(0)\to\frac12$. Indeed $\Lambda_d\to1$ by the
+bounds in the proof of Proposition~\ref{large}, and
+$\Lambda_d\le T_3(0)\le\lim_{x\to1}T_3(x)=dk\,\EE Y_{d-1}=d(d-1)/n^2$ by
+Lemmas~\ref{l:T3} and~\ref{l:mono}. At all the points where we computed
+it, in dimensions $4$ to $60$, the value of $M$ increased with $x$.
+This suggests that $\log\delta_d$ is convex in $x$. We did not pursue
+this.
+
+\subsection*{Dimensions two and three}
+Lemmas~\ref{l:delta} and~\ref{l:mono} hold for $d\ge2$. When $d\le3$
+both $T_2$ and $G$ are unbounded at the ideal end, Lemma~\ref{l:G} is
+not available, and the difference of the two terms would have to be
+handled separately. As these cases are known
+\cite{krammer,bf}, we did not do so. Here is a short version of
+Krammer's planar argument \cite[p.~122]{krammer}. Let $2\pi/a$ be the
+angle of the triangle $T$. The
+law of cosines gives $2\cosh\rho=1/\sin(\pi/a)$, so $a>6$ increases with
+$\rho$. The three sectors have total area $\frac{6\pi}a(\cosh\rho-1)$
+and $T$ has area $\pi(a-6)/a$. Hence
+\[
+ \delta_2=\frac{f(a)}{a-6},\qquad f(a)=\frac3{\sin(\pi/a)}-6,\qquad f(6)=0 .
+\]
+With $t=\pi/a$ one finds
+$f''(a)=\frac{3\pi^2}{a^4\sin^3t}\big(1+\cos^2t-2\cos t\,\frac{\sin t}t\big)
+>\frac{3\pi^2}{a^4\sin^3t}(1-\cos t)^2$. Thus $f$ is strictly convex on
+$(6,\infty)$ and the slope $f(a)/(a-6)$ increases.
+
+\subsection*{Values at infinity}
+From \eqref{delta}, $m(1)=n$, $\cA(1)=d/(d-1)$ and $\cL(1)=1$,
+\[
+ \delta_d(\infty)=\frac{C_d\,d}{(d-1)\sqrt n\,\cB(1)},\qquad
+ \cB(1)=\EE(1-Y_d)^{-n/2}=\frac{d!\,v_d}{J_0},
+\]
+where $v_d$ is the volume of the regular ideal simplex. Since
+$J_0=\sqrt n\,(n/d)^{d/2}$, this is
+\[
+ \delta_d(\infty)=\frac{n\,d^{3/2}}{2^{(d-1)/2}\,(d-1)\,d!\,v_d},
+\]
+which is $3/\pi$ for $d=2$ (compare \cite{kel98}). By
+Corollary~\ref{cor} this number bounds the local density of every
+packing of equal balls in $\HH^d$.
+
+The limit is a density of horoballs. In the model of
+Lemma~\ref{l:three}, a point $z$ of the hyperboloid lies in the ball
+$B_a$ if and only if $\pr z{(1,\sqrt x\,u_a)}\le(m/(2d))^{1/2}$, because
+$\cosh^2\rho=1/(1-y)=m/(2d(1-x))$. At $x=1$ these inequalities read
+$\pr z{\eta_a}\le(n/(2d))^{1/2}$ with the null vectors $\eta_a=(1,u_a)$. They
+define horoballs centred at the vertices of the regular ideal simplex,
+permuted by its symmetries. Since $\pr{\eta_a}{\eta_b}=n/d$ for $a\ne b$, the
+reversed Cauchy--Schwarz inequality gives
+$\pr z{\eta_a}+\pr z{\eta_b}\ge(2n/d)^{1/2}$, with equality only at
+$z=(\eta_a+\eta_b)/(2n/d)^{1/2}$, where
+$\pr z{\eta_a}=\pr z{\eta_b}=(n/(2d))^{1/2}$. So any two of the horoballs have
+disjoint interiors and touch at one point. The ideal simplex has finite
+volume. In the Klein model $T_r$ is the ideal simplex scaled about $0$
+by $\sqrt x$. Its indicator and those of the balls converge off the
+limiting boundaries, which have measure zero. The indicator of the
+ideal simplex dominates those of the intersections, so by dominated
+convergence $\delta_d(\infty)$ is the fraction of the ideal simplex
+covered by these horoballs.
+
+\begin{thebibliography}{99}
+\bibitem{aquila}
+W.~Aquila, \emph{The simplex bound for coverings of hyperbolic space},
+December 2026.
+\url{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-hyperbolic-covering}.
+
+\bibitem{bor}
+K.~B\"or\"oczky, \emph{Packing of spheres in spaces of constant curvature},
+Acta Math. Acad. Sci. Hungar. \textbf{32} (1978), 243--261.
+\doi{10.1007/BF01902361}.
+
+\bibitem{bf}
+K.~B\"or\"oczky and A.~Florian, \emph{\"Uber die dichteste
+Kugelpackung im hyperbolischen Raum}, Acta Math. Acad. Sci. Hungar.
+\textbf{15} (1964), 237--245. \doi{10.1007/BF01897041}.
+
+\bibitem{hyp}
+G.~\ft, L.~\ft\ and W.~Kuperberg, \emph{Ball packings in hyperbolic space},
+2022. \arx{2202.10797}.
+
+\bibitem{ft53}
+L.~\ft, \emph{Kreisausf\"ullungen der hyperbolischen Ebene},
+Acta Math. Acad. Sci. Hungar. \textbf{4} (1953), 103--110.
+\doi{10.1007/BF02020354}.
+
+\bibitem{ft64}
+L.~\ft, \emph{Regular Figures}, Pergamon Press, Oxford, 1964.
+
+\bibitem{kel95}
+R.~Kellerhals, \emph{Regular simplices and lower volume bounds for
+hyperbolic $n$-manifolds}, Ann. Global Anal. Geom. \textbf{13} (1995),
+377--392. \doi{10.1007/BF00773406}.
+
+\bibitem{kel98}
+R.~Kellerhals, \emph{Ball packings in spaces of constant curvature and
+the simplicial density function}, J. Reine Angew. Math. \textbf{494}
+(1998), 189--203. \doi{10.1515/crll.1998.006}. Zbl~0884.52017.
+
+\bibitem{krammer}
+G.~Krammer, \emph{Megjegyz\'es a g\"ombnek k\"or\"okkel val\'o
+kit\"olt\'es\'ehez \'es lefed\'es\'ehez}, Mat. Lapok \textbf{11} (1960),
+120--123.
+
+\bibitem{marshall}
+T.~H.~Marshall,
+\href{https://www.acadsci.fi/mathematica/Vol24/marshall.pdf}{\emph{Asymptotic
+volume formulae and hyperbolic ball packing}},
+Ann. Acad. Sci. Fenn. Math. \textbf{24} (1999), 31--43.
+
+\bibitem{rogers}
+C.~A.~Rogers, \emph{The packing of equal spheres},
+Proc. London Math. Soc. (3) \textbf{8} (1958), 609--620.
+\doi{10.1112/plms/s3-8.4.609}.
+
+\bibitem{wendel}
+J.~G.~Wendel, \emph{Note on the gamma function},
+Amer. Math. Monthly \textbf{55} (1948), 563--564.
+\doi{10.2307/2304460}.
+\end{thebibliography}
+\end{document}

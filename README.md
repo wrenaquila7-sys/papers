@@ -4,6 +4,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
+| The simplicial density of hyperbolic ball packings increases with the radius | deposit pending | 2026-12-22 | [papers/new-hyperbolic-simplicial-density](papers/new-hyperbolic-simplicial-density) |
 | Polytopes with d+3 vertices of maximal volume in the unit ball | deposit pending | 2026-12-22 | [papers/new-inscribed-d-plus-3-vertices](papers/new-inscribed-d-plus-3-vertices) |
 | Bounded gaps between Goldbach numbers, or two primes in every admissible 25-tuple | deposit pending | 2026-12-22 | [papers/new-goldbach-gaps-dichotomy](papers/new-goldbach-gaps-dichotomy) |
 | Chen's theorem with a prime below N^0.908 (version 2 of 2612.01170) | revision pending | 2026-12-22 | [papers/2612.01170/v2](papers/2612.01170/v2) |
