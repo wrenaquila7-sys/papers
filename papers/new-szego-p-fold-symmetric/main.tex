@@ -1,0 +1,1181 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.05in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\e}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Bb}{B_{\mathrm b}(1)}
+\newcommand{\hD}{h_{\DD}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Sz}{Szeg\H{o}}
+\author{Wren Aquila}
+\date{December 2026}
+\hypersetup{pdftitle={Szego's coefficient conjecture for p-fold symmetric univalent functions holds exactly for p <= 8},
+ pdfauthor={Wren Aquila},pdfsubject={Complex analysis},
+ pdfkeywords={Univalent functions, symmetric functions, coefficient estimates, integral means spectrum, Hardy spaces}}
+\title[Szeg\H{o}'s conjecture holds exactly for $p\le8$]{Szeg\H{o}'s coefficient conjecture for $p$-fold
+symmetric univalent functions holds exactly for $p\le8$}
+\subjclass[2020]{Primary 30C50. Secondary 30C55, 30C85, 30H10}
+\keywords{Univalent functions, symmetric functions, coefficient estimates, integral means spectrum, Hardy spaces}
+\begin{document}
+\begin{abstract}
+Let $p$ be a positive integer and let $F(z)=z+\sum_{n\ge1}c_nz^{pn+1}$ be univalent in the unit
+disc. \Sz\ conjectured that
+$c_n=O(n^{2/p-1})$. This is classical for $p\le3$, was proved by Baernstein for $p=4$, and fails
+for all large $p$. Its failure for $p\ge9$ was observed by Beliaev and Smirnov, from a theorem of
+Makarov and a bound of Beliaev. We prove the conjecture for
+$p=5,6,7,8$, in the form $|c_n|\le K_pn^{2/p-1}$ with $K_p$ depending only on $p$. The decisive input
+is the recent bound $\Bb<1/4$ of Binder, Ivrii, Prause and Smirnov for the integral means spectrum
+of bounded univalent functions. With an extra factor $n^{\e}$ the four cases follow from that bound
+and a theorem of Makarov. Our contribution is the removal of $n^{\e}$, which is what the
+conjecture asks for. It comes from a transfer theorem. If a univalent function satisfies
+$\max_{|z|=r}|f(z)|\le Q(1-r)^{-\alpha}$ for some $\alpha>\Bb$, then the arc length of the image of
+$|z|=r$ is at most $K(\alpha)Q(1-r)^{-\alpha}$ and the coefficients of $f(z)=\sum a_nz^n$ satisfy
+$|a_n|\le K(\alpha)Qn^{\alpha-1}$. For $0\le\alpha<\Bb$ this fails, which answers a question of
+Baernstein: the greatest lower bound of the admissible exponents is $\Bb$. The same theorem
+extends the arc-length characterisation of the univalent functions in the Hardy space $H^q$ from
+$q<2+2/157$ to $q<1/\Bb$, in particular to all $0<q\le4$.
+In the last section we give a self-contained proof that the conjecture fails for every $p\ge9$,
+with an exact integer certificate for the bound $\Bb>2/9$. So, granted the bound $\Bb<1/4$, the
+conjecture holds exactly for $p\le8$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{s:intro}
+\subsection{\Sz's conjecture}
+Let $\DD=\{z:|z|<1\}$ and let $\cS$ be the class of functions $f(z)=z+a_2z^2+\cdots$ that are
+analytic and univalent in $\DD$. For $p=1,2,3,\dots$ let $\cS^{(p)}$ be the class of univalent
+functions in $\DD$ of the form
+\[
+ F(z)=z+\sum_{n\ge1}c_nz^{pn+1}.
+\]
+These are the functions in $\cS$ with $p$-fold symmetry, $F(\omega z)=\omega F(z)$ for
+$\omega=e^{2\pi i/p}$, and $F\in\cS^{(p)}$ if and only if $F(z)=f(z^p)^{1/p}$ for some $f\in\cS$
+(see \eqref{root} below). \Sz\ conjectured that for every $F\in\cS^{(p)}$
+\begin{equation}\label{szego}
+ c_n=O\bigl(n^{2/p-1}\bigr)\qquad(n\to\infty).
+\end{equation}
+See \cite{levin}, \cite[\S11]{duren77}, \cite[p.~226]{baern} and \cite[\S1.5]{hayman02}. The
+function $z(1-z^p)^{-2/p}$, the $p$-th root transform of the Koebe function, belongs to
+$\cS^{(p)}$ and has $c_n\sim n^{2/p-1}/\Gamma(2/p)$, so the exponent in \eqref{szego} cannot be
+lowered.
+
+The conjecture is true for $p=1$ (Littlewood \cite{littlewood25}), for $p=2$ (Littlewood and Paley
+\cite{lp}), for $p=3$ (Levin \cite{levin}) and for $p=4$ (Baernstein \cite{baern}). For $p=4$ Levin
+had obtained $c_n=O(n^{-1/2}\log n)$. In the other direction, Littlewood \cite{littlewood38} showed
+that the conjecture fails for all sufficiently large $p$, and Pommerenke \cite{pom67} that it fails
+for $p\ge12$. For $p\ge5$ Levin had obtained $c_n=O(n^{-1/2}(\log n)^{1/2})$, Clunie and Pommerenke
+\cite{cp} improved this to $c_n=O(n^{-1/2-\kappa})$ for some $\kappa>0$, and \cite[Theorem~1]{baern} gives $\kappa=1/320$. This history is taken from \cite[\S11]{duren77}, \cite[p.~227]{baern} and
+\cite[\S1.5]{hayman02}. The survey \cite[p.~9]{hayman02} and the problem collection
+\cite[Problem~6.84 and its Update, arXiv version]{hl} record the cases $5\le p\le11$ as open. Beliaev and
+Smirnov \cite[p.~47]{bs05} state that the conjecture fails for $p\ge9$, see
+Section~\ref{ss:known}.
+
+\subsection{The integral means spectrum at \texorpdfstring{$t=1$}{t = 1}}
+For $f$ analytic in $\DD$ and $0<\e<1$ put
+\[
+ I(f,\e)=\int_0^{2\pi}\bigl|f'\bigl((1-\e)e^{it}\bigr)\bigr|\dd t ,\qquad
+ \beta_f=\limsup_{\e\to0}\frac{\log I(f,\e)}{\log(1/\e)},
+\]
+and
+\begin{equation}\label{defB}
+ B=\Bb=\sup\{\beta_f: f\text{ univalent and bounded in }\DD\}.
+\end{equation}
+This is the value at $t=1$ of the universal integral means spectrum of bounded univalent
+functions, as defined in \cite[(1.1), (1.2)]{bips}. Carleson and Jones \cite{cj} showed that
+$B-1$ is the optimal exponent for the coefficients of bounded univalent functions,
+\begin{equation}\label{cj}
+ \sup\Bigl\{\limsup_{n\to\infty}\frac{\log|a_n|}{\log n}:
+ f(z)=\sum a_nz^n\text{ univalent and bounded in }\DD\Bigr\}=B-1,
+\end{equation}
+and conjectured that $B=1/4$. We quote \eqref{cj} in the form given in
+\cite[Theorem~1.1]{bs05} and \cite[\S1.4]{bips}. Before 2026 the known bounds included
+$B>0.23$, proved by Beliaev \cite{beliaev} with the random snowflakes of Beliaev and Smirnov
+\cite{bs10} and announced in \cite[Theorem~2.4]{bs05}, and $B<0.46$, due to Hedenmalm and
+Shimorin \cite{hs} (see \cite[\S1.4]{bs05}).
+
+In October 2026 Binder, Ivrii, Prause and Smirnov \cite{bips} proved that the spectrum of bounded
+univalent functions satisfies $B_{\mathrm b}(t)\le t^2/4$ for $-2\le t\le2$. The first version
+of \cite{bips}, of 16 October 2026, proves this inequality and announces the strict inequality. The
+second version, of 4 December 2026, adds a complete proof that the inequality is strict for
+$0<|t|<2$ \cite[Theorem~1.1]{bips}. At $t=1$ this gives
+\begin{equation}\label{bips}
+ B\le\tfrac14\quad\text{\cite[Section 2]{bips}},\qquad\qquad
+ B<\tfrac14\quad\text{\cite[Section 3]{bips}}.
+\end{equation}
+The paper \cite{bips} builds on ideas of two preprints of OpenAI \cite{openai1,openai2} on
+Brennan's conjecture, as explained in its introduction. In the present paper we use
+\eqref{bips} and nothing else from \cite{bips}, and no statement from \cite{openai1,openai2}. We
+always refer to the version of 4 December 2026 of \cite{bips}.
+
+\subsection{Results}
+Write $M(r,f)=\max_{|z|=r}|f(z)|$.
+
+\begin{theorem}\label{t:shell}
+For every $\beta>B$ there is a constant $K=K(\beta)$ such that for every zero-free univalent
+function $f$ in $\DD$ and every $0<\e\le1/2$
+\begin{equation}\label{shell}
+ \int_0^{2\pi}\bigl|f'\bigl((1-\e)e^{it}\bigr)\bigr|\dd t
+ \ \le\ K\sum_{i\ge0,\ 2^i\e\le1}2^{i\beta}\,M(1-2^i\e,f).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{c:transfer}
+Let $\alpha>B$. There is a constant $K(\alpha)$ such that every univalent function
+$f(z)=\sum_{n\ge0}a_nz^n$ in $\DD$ with
+\begin{equation}\label{growth}
+ M(r,f)\le Q(1-r)^{-\alpha}\qquad(0\le r<1)
+\end{equation}
+satisfies
+\begin{equation}\label{transfer}
+ \int_0^{2\pi}|f'(re^{it})|\dd t\le K(\alpha)\,Q\,(1-r)^{-\alpha}\quad(0\le r<1),
+ \qquad |a_n|\le K(\alpha)\,Q\,n^{\alpha-1}\quad(n\ge1).
+\end{equation}
+For $0\le\alpha<B$ there is a bounded univalent function in $\DD$, which satisfies \eqref{growth}
+for some $Q$, for which neither of the two estimates in \eqref{transfer} holds with any constant
+in place of $K(\alpha)Q$.
+\end{corollary}
+
+\begin{corollary}\label{c:szego}
+Let $p$ be a positive integer with $2/p>B$. Then there is a constant $K_p$ such that
+\[
+ |c_n|\le K_p\,n^{2/p-1}\qquad(n\ge1)
+\]
+for every $F(z)=z+\sum_{n\ge1}c_nz^{pn+1}$ in $\cS^{(p)}$. By \eqref{bips} this holds for every
+$p\le8$. In particular \Sz's conjecture \eqref{szego} is true for $p=5,6,7,8$, with the exponents
+$-3/5$, $-2/3$, $-5/7$ and $-3/4$. For $p=5,6,7$ only the first inequality in \eqref{bips} is used.
+For $p=8$ the strict inequality is used.
+\end{corollary}
+
+For $0<q<\infty$ let $H^q$ be the Hardy space of the unit disc, with
+\[
+ \|f\|_{H^q}^q=\sup_{0<r<1}\frac1{2\pi}\int_0^{2\pi}|f(re^{it})|^q\dd t .
+\]
+
+\begin{corollary}\label{c:hardy}
+Let $0<q<1/B$. There is a constant $C=C(q)$ such that for every univalent function $f$ in $\DD$
+\begin{equation}\label{hardy}
+ C^{-1}\|f\|_{H^q}^q\ \le\ |f(0)|^q+\int_0^1\Bigl(\int_0^{2\pi}|f'(re^{it})|\dd t\Bigr)^{q}\dd r
+ \ \le\ C\,\|f\|_{H^q}^q .
+\end{equation}
+By \eqref{bips} this holds for all $0<q\le4$, where $q=4$ uses the strict inequality. For every
+$q>1/B$ there is a bounded univalent function for which the integral in \eqref{hardy} is infinite.
+\end{corollary}
+
+\subsection{What was known, and what is new}\label{ss:known}
+\emph{The exponent.} For $f(z)=\sum a_nz^n$ put
+\[
+ \gamma(f)=\limsup_{n\to\infty}\frac{\log|a_n|}{\log n},
+\]
+with $\log0=-\infty$.
+Makarov \cite[Theorem~5.5]{makarov} proved that the supremum of $\gamma(f)$ over the univalent functions
+with $f(z)=O((1-|z|)^{-\alpha})$ equals $\max(\alpha,B)-1$ for $0\le\alpha\le2$, and
+\cite[Theorem~5.6]{makarov} states that the supremum of $\gamma$ over the $p$-fold symmetric
+univalent functions is $2/p-1$ for $p<2/B$ and $B-1$ for $p>2/B$. Pommerenke
+\cite[p.~124]{pom97} lists, for $k$-fold symmetric univalent functions and every $\e>0$, the
+consequences $a_n=O(n^{2/k-1+\e})$ for $5\le k\le8$ under the assumption $B\le0.25$, and
+$a_n=O(n^{B-1+\e})$ for $k\ge9$ under a lower bound for $B$. Beliaev and
+Smirnov \cite[p.~47]{bs05} write that Makarov's theorem together with the conjecture of Carleson
+and Jones ``suggests that Szeg\"o conjecture holds for $k\le8$ and fails for $k\ge9$'', and that
+the bound $B>0.23$ of \cite[Theorem~2.4]{bs05}, proved in \cite{beliaev,bs10}, implies that the
+conjecture is wrong for $k\ge9$. With
+\eqref{bips} the assumption $B\le0.25$ of \cite{pom97} is now a theorem, so that
+\[
+ c_n=O\bigl(n^{2/p-1+\e}\bigr)\quad\text{for every }\e>0\qquad(5\le p\le8)
+\]
+follows from \cite{makarov} and \cite{bips}. A statement about $\gamma(f)$ does not give
+\eqref{szego}. It allows, for instance, a factor $\log n$, as in Levin's bound for $p=4$, which
+stood until \cite{baern}. \emph{The new point of the present paper is the removal of the factor
+$n^{\e}$}, in Corollary~\ref{c:transfer} for all $\alpha>B$ and hence in Corollary~\ref{c:szego}
+for $p=5,6,7,8$. We do not know of an earlier proof of \eqref{szego} for any $p\ge5$, or of
+\eqref{transfer} for any $\alpha\le1/2-1/316$. Baernstein states \eqref{transfer} for
+$\alpha\ge1/2-1/320$. The equivalence of Gonz\'alez and Pel\'aez quoted below, applied to
+$f(sz)$ with $s$ close to $1$, also gives \eqref{transfer} with a constant depending on $\alpha$
+for every $\alpha>1/(2+2/157)=1/2-1/316$. Corollary~\ref{c:szego} gives \eqref{szego} with a
+constant that depends on $p$ only, which is the form in which the conjecture is stated in
+\cite[(1.18)]{hayman02}.
+
+\emph{Baernstein's question.} Baernstein \cite[Theorem~1]{baern} proved \eqref{transfer} for
+$1/2-1/320\le\alpha\le2$, with an absolute constant, and asks \cite[p.~226]{baern} for ``the
+smallest $\alpha$ (or maybe the greatest lower bound of such)'' for which \eqref{growth} implies
+$a_n=O(n^{\alpha-1})$, adding that possibly it is the same as for bounded functions, ``but we do
+not know how to prove this''. Corollary~\ref{c:transfer} answers the question in the second
+form. The greatest lower bound is $\Bb$, and by \eqref{cj} this is also the greatest lower bound
+of the $\alpha$ for which $a_n=O(n^{\alpha-1})$ for all bounded univalent functions. We leave
+open whether the implication holds at the endpoint $\alpha=\Bb$.
+
+\emph{A statement in the Handbook.} Theorem~1.5 of Hayman's survey \cite[p.~8]{hayman02} states
+that $M(r,f)<C(1-r)^{-\beta}$ with $\beta>1/2$ implies $|a_n|<A_1(\beta)Cn^{\beta-1}$, and that
+$M(r,f)=o((1-r)^{-\beta})$ implies $a_n=o(n^{\beta-1})$. The survey adds that by \cite{baern} the
+theorem ``remains valid for $\beta>\beta_0$, where $\beta_0<1/2$'' \cite[p.~9]{hayman02}, and in
+its Section~1.6 that ``Makarov [58] has shown that $\beta_0=1-\gamma$'' \cite[p.~10]{hayman02}.
+Here $\gamma$ is the Clunie constant of Carleson and Jones, with the usual logarithmic
+normalisation, not to be confused with $\gamma(f)$, and $1-\gamma=\Bb$. Read with Theorem~1.5,
+this sentence would give the coefficient estimates of Corollary~\ref{c:transfer} and of its form
+with $o$ (see the remark after the proof of Corollary~\ref{c:transfer}). The result
+of \cite{makarov} on this question is Theorem~5.5 quoted above, which determines the exponent
+$\gamma(f)$ and so gives the bound $O(n^{\beta-1+\e})$ for every $\e>0$. We have not found a proof
+of the sharp form in the literature. On the same page \cite{hayman02} notes that if the method of
+Carleson and Jones gave $k$-symmetric functions with large coefficients, the conjecture
+$\gamma=3/4$ of Carleson and Jones
+``might imply that $k=8$ is the critical case for Szeg\"o's conjecture and that the conjecture
+holds for $k\le7$ but not for $k\ge9$''. The case $p=8$ is the one that needs the strict
+inequality in \eqref{bips}.
+
+\emph{Hardy spaces.} The equivalence \eqref{hardy} is due to Pommerenke \cite{pom62} for $0<q<2$
+and to Gonz\'alez and Pel\'aez \cite{gp} for $0<q<2+2/157$, who also showed that it fails for
+$q\ge100/17$. We quote these facts from \cite[p.~2]{prv}. Corollary~\ref{c:hardy} gives the range
+$0<q<1/B$, which contains $(0,4]$ by \eqref{bips} and is the largest possible up to the endpoint.
+The negative half of Corollary~\ref{c:hardy} is elementary, and we do not claim it as new. The
+number $100/17$ is $1/0.17$, and $0.17$ is a classical lower bound for $B$ (see \cite[(1.4)]{mp}
+and \eqref{cj}). By the bound $B>0.23$ of \cite{beliaev} the equivalence fails for $q\ge4.35$.
+
+\emph{What does not depend on \cite{bips}.} Theorem~\ref{t:shell}, Corollary~\ref{c:transfer},
+Corollaries~\ref{c:szego} and~\ref{c:hardy} up to the words ``By \eqref{bips}'', and the last
+sentence of Corollary~\ref{c:hardy} are statements in terms of $B$ and do not use \eqref{bips}.
+With the older bound $B<0.46$ of \cite{hs} they already extend the range of \eqref{transfer}
+from $\alpha>1/2-1/316$ to $\alpha\ge0.46$ and the range of \eqref{hardy} from $q<2+2/157$ to
+$q\le2.17$. With that bound Corollary~\ref{c:szego} gives \eqref{szego} for $p\le4$, which
+includes Baernstein's case $p=4$.
+
+\emph{The second half of Problem 6.84.} Problem~6.84 of \cite{hl}, due to Duren, recalls
+\Sz's conjecture and asks whether the converse of a theorem of Milin \cite{milin} holds. That
+question was answered in the negative by Ferudun \cite{ferudun} in October 2026, for the
+hypothesis with constants depending on $p$ (Milin proved a converse under a hypothesis that is
+uniform in $p$, see \cite[\S4]{ferudun}). We do not treat it here.
+
+\emph{The cases $p\ge9$.} As recalled above, the failure of the conjecture for $p\ge9$ is a
+consequence of \cite[Theorem~5.6]{makarov} and of the bound $B>0.23$ of \cite{beliaev},
+stated in \cite{bs05}. The proof of \cite[Theorem~5.6]{makarov} is indicated there by reference
+to the argument of \cite{cj}, and the bound in \cite{beliaev} rests on the theory of random
+conformal snowflakes of \cite{bs10} and on a numerical integration with error estimates.
+Since the statement that \eqref{szego} holds exactly for $p\le8$ draws on all of these, we give
+in Section~\ref{s:fail} a short self-contained proof of its negative half
+(Theorems~\ref{t:lower} and~\ref{t:fail}). It uses the slit map and the test function of
+\cite{beliaev,bs10}, a perturbation of Carleson and Jones, the uniformity Lemma~\ref{l:unif}, and a
+computation in exact integer arithmetic. The failure for $p\ge9$ and the bound $B>0.23$ were
+known, and we claim no priority for Section~\ref{s:fail}. Together with Corollary~\ref{c:szego},
+Theorems~\ref{t:lower} and~\ref{t:fail} show that, granted \eqref{bips}, \Sz's conjecture holds for
+$p\le8$ and fails for every $p\ge9$, already for bounded functions.
+
+\subsection{Method}
+The scheme is Baernstein's \cite{baern}. It has two parts. The first is a local estimate for the
+arc length of the image of a short arc of $|z|=1-\e$ on which $|f|$ is not large. The second is
+a theorem of Hayman \cite[p.~32]{hayman58}, by which a univalent function cannot be large at many
+well separated places. With it Baernstein shows that each dyadic level of $|f|$ is carried by a
+controlled number of short arcs at a suitable scale \cite[\S2]{baern}. The local estimate of
+\cite[Theorem~3]{baern} is a localized form of the inequality of Clunie and Pommerenke \cite{cp}
+for bounded functions, with exponent $1/2-1/316$, and this is why the method of \cite{baern}
+stops near $1/2$.
+
+Our local estimate is Corollary~\ref{c:local}, which follows from Proposition~\ref{p:trunc} by a
+M\"obius map, as in the proof of \cite[Theorem~3]{baern}. Proposition~\ref{p:trunc} says that
+for a zero-free univalent $g$ with $|g(0)|=1$,
+the part of the integral $I(g,\e)$ over the set where $|g|\le M$ is at most $AM\e^{-\beta}$,
+for every $\beta>B$. Its proof transfers the estimate for bounded univalent functions to unbounded
+ones by a root transform of fixed high order $N$. After a dilation and a normalisation, $g$
+becomes a univalent map $\psi$ of $\DD$ into $\DD$ which is not smaller than $\e^2/32$ on the
+relevant circle. The $N$-th root transform of $\psi$ is again a univalent map of $\DD$ into
+$\DD$, and on the part of the circle where $|g|\le M$ its derivative is at least
+$\e^{2/N}/(C M)$ times $|g'|$ at the corresponding point. The bounded estimate for the root
+transform therefore gives the truncated estimate with the loss of a factor $\e^{-2/N}$, whose
+exponent is small when $N$ is large. The estimate for bounded functions is needed with a constant that is uniform over all
+univalent maps of $\DD$ into $\DD$. This follows from the definition \eqref{defB} alone
+(Lemma~\ref{l:unif}), whose proof uses root transforms of unbounded order. Makarov's proofs of
+\cite[Theorems~5.4 and~5.5]{makarov} also pass from bounded to unbounded functions by a rescaling
+argument, at the level of exponents. Since Lemma~\ref{l:unif} is proved by contradiction, the
+constants $K(\beta)$, $K(\alpha)$, $K_p$ and $C(q)$ in the results above are not explicit.
+
+Section~\ref{s:prelim} contains the notation and the uniformity lemma, Section~\ref{s:lemmas}
+two lemmas (nets and Hayman's theorem), Section~\ref{s:trunc} the truncated estimate and its
+local form, Section~\ref{s:shell} the proof of Theorem~\ref{t:shell} and Section~\ref{s:cor} the
+proofs of the corollaries.
+Section~\ref{s:fail} treats the cases $p\ge9$.
+The few numerical inequalities used in the proofs, such as $2\operatorname{arsinh}(\tan\frac14)<0.506$,
+are collected with rigorous checks in the ancillary file \texttt{constants.py}.
+The integer certificate of Section~\ref{s:fail} is the ancillary file \texttt{certificate.py}.
+
+\section{Notation, standard facts and uniformity}\label{s:prelim}
+Let $\cU$ be the class of all analytic univalent functions in $\DD$, let $\cU_0$ be the class of
+those without zeros, and let
+\[
+ \cB=\{\varphi\in\cU:\varphi(\DD)\subset\DD\}.
+\]
+No normalisation is imposed in these classes. For $g$ analytic in $\DD$, $0<\e<1$ and $M>0$ let
+$I(g,\e)$ be as in Section~\ref{s:intro} and put
+\[
+ I_M(g,\e)=\int_{\{t\in[0,2\pi)\,:\,|g((1-\e)e^{it})|\le M\}}\bigl|g'\bigl((1-\e)e^{it}\bigr)\bigr|\dd t .
+\]
+We write $\hD$ for the hyperbolic distance in $\DD$ with density $2|\mathrm dz|/(1-|z|^2)$. The letters $C,C_1,C_2,\dots$ denote positive absolute constants unless a
+dependence is shown.
+
+We use the following standard facts, which all follow from Koebe's theorems and the lemma of
+Schwarz and Pick.
+\begin{align}
+ &g\in\cU:&&\Bigl|\frac{g''(z)}{g'(z)}\Bigr|\le\frac6{1-|z|^2},\quad\text{hence}\quad
+   |g'(z)|\le e^{3\hD(z,w)}|g'(w)|.\label{K1}\\
+ &g\in\cU_0:&&\Bigl|\frac{g'(z)}{g(z)}\Bigr|\le\frac4{1-|z|^2},\quad\text{hence}\quad
+   |g(z)|\le e^{2\hD(z,w)}|g(w)|.\label{K2}\\
+ &g\in\cU_0:&&|g(z)|\le\frac{4|g(0)|}{(1-|z|)^{2}},\qquad|g'(z)|\le\frac{16|g(0)|}{(1-|z|)^{3}}.\label{K2b}\\
+ &g\in\cU:&&|g'(z)|\le\frac{2|g'(0)|}{(1-|z|)^{3}},\qquad\frac{|g'(0)|\,|z|}{4}\le|g(z)-g(0)|\le\frac{|g'(0)|\,|z|}{(1-|z|)^{2}}.\label{K3}\\
+ &\varphi\in\cB:&&|\varphi'(z)|\le\frac1{1-|z|^2},\quad\text{hence}\quad I(\varphi,\e)\le\frac{2\pi}{\e}.\label{SP}
+\end{align}
+For \eqref{K2} note that $g(\DD)$ contains the disc of radius $\frac14(1-|z|^2)|g'(z)|$ about
+$g(z)$ and does not contain $0$. The estimates \eqref{K2b} follow from \eqref{K2} with $w=0$.
+If $g\in\cU_0$ then $1/g\in\cU_0$, and $g\circ T\in\cU_0$ for every conformal map $T$ of $\DD$
+into $\DD$. Since $|g'|$ is subharmonic, $I(g,\e)$ is a non-increasing function of $\e$.
+The identity map and the estimate $I(\varphi,\e)^2\le2\pi\int_0^{2\pi}|\varphi'|^2\dd t$ together
+with the finiteness of the area of $\varphi(\DD)$ give $0\le B\le1/2$.
+
+\emph{Root transforms.} Let $\psi\in\cU$ with $\psi(0)=0$ and let $N$ be a positive integer. The
+function $\psi(w)/w$ has no zeros in $\DD$. With any analytic $N$-th root of it,
+\begin{equation}\label{root}
+ \Psi(z)=z\Bigl(\frac{\psi(z^N)}{z^N}\Bigr)^{1/N}\quad\text{satisfies}\quad
+ \Psi\in\cU,\qquad\Psi(z)^N=\psi(z^N),\qquad
+ \frac{z\Psi'(z)}{\Psi(z)}=\frac{z^N\psi'(z^N)}{\psi(z^N)},
+\end{equation}
+and $\Psi(\omega z)=\omega\Psi(z)$ whenever $\omega^N=1$. Indeed, if $\Psi(z_1)=\Psi(z_2)$ then
+$\psi(z_1^N)=\psi(z_2^N)$, so $z_2=\omega z_1$ with $\omega^N=1$ and $(\omega-1)\Psi(z_1)=0$. So
+either $\omega=1$, or $\Psi(z_1)=0$, and then $z_1=0=z_2$. Conversely, if $F\in\cU$, $F(0)=0$ and $F(\omega z)=\omega F(z)$ for
+$\omega=e^{2\pi i/N}$, then $F(z)^N=\psi(z^N)$ with $\psi$ analytic in $\DD$, and $\psi$ is
+univalent: if $\psi(z_1^N)=\psi(z_2^N)$ then $F(z_1)=\omega^kF(z_2)=F(\omega^kz_2)$ for some $k$,
+so $z_1^N=z_2^N$. Hence, as stated in the introduction, $\cS^{(p)}=\{f(z^p)^{1/p}:f\in\cS\}$, where $f(z^p)^{1/p}$ stands for
+$z(f(z^p)/z^p)^{1/p}$ with the root equal to $1$ at $z=0$ (see also \cite[(4)]{baern}).
+
+\begin{lemma}[Uniformity]\label{l:unif}
+For every $b>B$ there is a constant $C_b$ such that
+\[
+ I(\varphi,\e)\le C_b\,\e^{-b}\qquad\text{for all }\varphi\in\cB\text{ and all }0<\e\le\tfrac12 .
+\]
+\end{lemma}
+
+The lemma is probably known. Carleson and Jones \cite{cj} work with the largest $n$-th
+coefficient over the class of univalent maps $f$ of $\DD$ into $\DD$ with $f(0)=0$ (see
+\cite[p.~10]{hayman02}). The device used below is a root transform of high order. It moves a
+bounded univalent map close to the identity while retaining a fixed fraction of its integral mean
+at the selected radii. Root transforms are classical (they are the building blocks of the
+snowflakes of \cite{beliaev,bs10}), and one of high order appears as the cylindrical root
+transform in Hedenmalm \cite{hed}. The insertion of root transforms of high order into an
+infinite composition, with later changes kept summably small, is also used by Ferudun
+\cite[Lemma~3 and \S3]{ferudun} for logarithmic coefficients. We have not found the statement in the form needed here and
+include a proof.
+
+\begin{proof}
+If $b\ge1$ the claim holds with $C_b=2\pi$ by \eqref{SP}. Let $B<b<1$ and suppose that the claim
+fails. Fix $\eta>0$ with $b-2\eta>B$. For every $n$ there are $\varphi_n\in\cB$ and
+$0<\e_n\le1/2$ with $I(\varphi_n,\e_n)\ge n\,\e_n^{-b}$. By \eqref{SP}, $n\,\e_n^{-b}\le2\pi/\e_n$, so
+$\e_n\to0$. Replacing $\varphi_n(z)$ by $\varphi_n(e^{i\theta}z)$ we may assume that
+$\sigma_n=\varphi_n'(0)>0$. By \eqref{K3}, $n\,\e_n^{-b}\le I(\varphi_n,\e_n)\le4\pi\sigma_n\e_n^{-3}$,
+so $\sigma_n\ge\e_n^3$ for $n\ge13$.
+
+Let $N=N_n$ be the least integer with $N\ge\log^2(1/\e_n)$ and let $\Psi_n$ be the root
+transform \eqref{root} of order $N$ of $\psi_n=(\varphi_n-\varphi_n(0))/2$, with
+$\Psi_n'(0)=(\sigma_n/2)^{1/N}>0$. Then $\Psi_n\in\cB$, $\Psi_n(0)=0$, and $\Psi_n'(0)\to1$
+because $N_n/\log(1/\e_n)\to\infty$. By normality and the lemma of Schwarz, $\Psi_n\to\mathrm{id}$
+locally uniformly in $\DD$. Define $\delta_n$ by $(1-\delta_n)^N=1-\e_n$. Then
+\begin{equation}\label{deltan}
+ \e_n/N\le\delta_n\le2\e_n/N .
+\end{equation}
+Let $|z|=1-\delta_n$, so that $|z^N|=1-\e_n\ge1/2$. By \eqref{root},
+\[
+ |\Psi_n'(z)|=|\Psi_n(z)|\,|z|^{N-1}\,\frac{|\varphi_n'(z^N)|}{|\varphi_n(z^N)-\varphi_n(0)|}.
+\]
+Here the denominator is less than $2$, $|z|^{N-1}\ge1/2$, and by \eqref{K3}
+$|\Psi_n(z)|=|\psi_n(z^N)|^{1/N}\ge(\sigma_n/16)^{1/N}\ge(\e_n^3/16)^{1/N}$, which exceeds $1/2$
+for large $n$. Hence $|\Psi_n'(z)|\ge|\varphi_n'(z^N)|/8$. The map $t\mapsto Nt$ preserves the
+mean over the circle, so for large $n$
+\begin{equation}\label{Psin}
+ I(\Psi_n,\delta_n)\ge\tfrac18I(\varphi_n,\e_n)\ge\tfrac n8\,\e_n^{-b}
+ \ge\tfrac n8\,N^{-b}\delta_n^{-b}\ge\delta_n^{-b+\eta},
+\end{equation}
+where we used \eqref{deltan} and the fact that $N^b\delta_n^{\eta}\to0$.
+
+We now compose. Let $\Phi_0=\mathrm{id}$ and $\Phi_k=\Phi_{k-1}\circ\Psi_{n_k}(\rho_kz)$ with
+$n_1<n_2<\cdots$ and $0<\rho_k<1$ to be chosen. Each $\Phi_k$ belongs to $\cB$ and is univalent
+in $|z|<1/\rho_k$, so $m_k=\min_{|z|\le1}|\Phi_k'(z)|>0$. Given $\Phi_{k-1}$, we choose $n_k$ so
+large and then $\rho_k$ so close to $1$ that the following hold, with $\delta=\delta_{n_k}$.
+\begin{itemize}
+\item[(i)] $\delta^{\eta}\le m_{k-1}/4$ and
+ $I\bigl(\Psi_{n_k}(\rho_k\,\cdot\,),\delta\bigr)\ge\frac12I(\Psi_{n_k},\delta)$.
+\item[(ii)] $|I(\Phi_k,\delta_{n_i})-I(\Phi_{k-1},\delta_{n_i})|\le2^{-k}$ for $i<k$,
+ $\sup_{|z|\le1-1/k}|\Phi_k-\Phi_{k-1}|\le2^{-k}$, and $\Phi_k'(0)\ge(1-2^{-k-1})\Phi_{k-1}'(0)$.
+\end{itemize}
+This is possible. The requirements in (ii) hold as soon as $\Psi_{n_k}(\rho_kz)$ is close enough
+to $z$ on a compact subset of $\DD$, together with its derivative, which is the case for all
+large $n_k$ and all $\rho_k$ close to $1$. The first part of (i) holds for large $n_k$, and the
+second part for $\rho_k$ close to $1$ once $n_k$ is fixed. By (i) and \eqref{Psin},
+\[
+ I(\Phi_k,\delta_{n_k})\ge m_{k-1}\,I\bigl(\Psi_{n_k}(\rho_k\,\cdot\,),\delta_{n_k}\bigr)
+ \ge\tfrac12m_{k-1}\delta_{n_k}^{-b+\eta}\ge2\,\delta_{n_k}^{-b+2\eta}.
+\]
+By (ii) the $\Phi_k$ converge locally uniformly to a function $\Phi$ with $|\Phi|\le1$ and
+$\Phi'(0)>0$. By Hurwitz's theorem and the maximum principle $\Phi\in\cB$, and by (ii) again
+$I(\Phi,\delta_{n_k})\ge2\,\delta_{n_k}^{-b+2\eta}-1$ for every $k$. Since $\delta_{n_k}\to0$ this
+gives $\beta_\Phi\ge b-2\eta>B$, which contradicts \eqref{defB}.
+\end{proof}
+
+\section{Two lemmas}\label{s:lemmas}
+\begin{lemma}[Nets]\label{l:nets}
+Let $0<\e\le1/2$.
+
+\textup{(a)} Let $0<c_1\le1\le c_2$ and $d_0>0$, and let $Z\subset\DD$ be a finite set with
+$c_1\e\le1-|z|\le c_2\e$ for $z\in Z$ and $\hD(z,z')\ge d_0$ for distinct $z,z'\in Z$. Then for
+every $g\in\cU$
+\[
+ \sum_{z\in Z}\e\,|g'(z)|\le C\,I(g,\e),\qquad C=C(c_1,c_2,d_0).
+\]
+If moreover $g\in\cU_0$ and $|g|\le M$ on $Z$, then $\sum_{z\in Z}\e|g'(z)|\le C\,I_{C'M}(g,\e)$
+with $C'=C'(c_1,c_2)$.
+
+\textup{(b)} There is an absolute constant $d_0>0$ with the following property. For every
+measurable set $E\subset[0,2\pi)$ there is a finite set $T\subset E$ such that the points of
+$Z=\{(1-\e)e^{i\tau}:\tau\in T\}$ have mutual hyperbolic distances at least $d_0$ and
+\[
+ \int_E\bigl|g'\bigl((1-\e)e^{it}\bigr)\bigr|\dd t\le2e^3\sum_{z\in Z}\e\,|g'(z)|
+ \qquad\text{for every }g\in\cU .
+\]
+\end{lemma}
+\begin{proof}
+(a) For $z\in Z$ let $J_z$ be the arc $\{(1-\e)e^{it}:|t-\arg z|\le\e/2\}$, with any choice of
+$\arg z$ if $z=0$. Every $w\in J_z$ satisfies $\hD(w,z)\le d_1=1+\log(2c_2/c_1)$: the radial
+segment from $z$ to the circle $|w|=1-\e$ has hyperbolic length at most $\log(2c_2/c_1)$ and
+half of the arc has hyperbolic length at most $1/2$. By \eqref{K1},
+\[
+ \e\,|g'(z)|\le e^{3d_1}\int_{|t-\arg z|\le\e/2}\bigl|g'\bigl((1-\e)e^{it}\bigr)\bigr|\dd t .
+\]
+A point $w$ of the circle lies in $J_z$ only if $\hD(z,w)\le d_1$. The hyperbolic discs of radius
+$d_0/2$ about these $z\in Z$ are disjoint and lie in the hyperbolic disc of radius $d_1+d_0/2$
+about $w$, so there are at most $N_0=\sinh^2\bigl((2d_1+d_0)/4\bigr)/\sinh^2(d_0/4)$ of them.
+Summation over $z$ gives the first claim with $C=e^{3d_1}N_0$. If $g\in\cU_0$ and $|g|\le M$ on
+$Z$, then $|g|\le e^{2d_1}M$ on every $J_z$ by \eqref{K2}, which gives the second claim.
+
+(b) Let $T$ be a maximal subset of $E$ whose points have mutual distances at least $\e$ on
+$\mathbb R/2\pi\mathbb Z$. Then $T$ is finite and every $t\in E$ lies within $\e$ of some
+$\tau\in T$. The arc of $|z|=1-\e$ between $(1-\e)e^{it}$ and $(1-\e)e^{i\tau}$ has hyperbolic
+length at most $1$, so $|g'((1-\e)e^{it})|\le e^3|g'((1-\e)e^{i\tau})|$ by \eqref{K1}, and the
+inequality follows by integration. For distinct $\tau,\tau'\in T$ at angular distance
+$\theta\in[\e,\pi]$ the corresponding points $z,z'$ satisfy
+\[
+ \sinh^2\frac{\hD(z,z')}2=\frac{|z-z'|^2}{(1-|z|^2)(1-|z'|^2)}
+ =\frac{4(1-\e)^2\sin^2(\theta/2)}{\e^2(2-\e)^2}\ge\frac1{4\pi^2},
+\]
+so we may take $d_0=2\operatorname{arsinh}(1/(2\pi))$.
+\end{proof}
+
+The next lemma is a form of Hayman's theorem \cite[p.~32]{hayman58}, which Baernstein uses in the
+same way \cite[(2.11)--(2.14)]{baern}. We include a short proof of the version we need.
+
+\begin{lemma}[Hayman's theorem]\label{l:hayman}
+Let $g$ be univalent and zero-free in a domain $\Omega$, and let $D_1,\dots,D_n$ be pairwise
+disjoint open discs in $\Omega$ with centres $c_1,\dots,c_n$. Let $z_k\in D_k$ and suppose that
+\[
+ |g(c_k)|\le R_1,\qquad|g(z_k)|\ge R_2\qquad(1\le k\le n),\qquad L=\log\frac{R_2}{R_1}>1.012 .
+\]
+Let $d_k$ be the hyperbolic distance from $c_k$ to $z_k$ in $D_k$, for the metric of curvature $-1$,
+that is, $\hD$ transported to $D_k$ by an affine map. Then
+\[
+ \sum_{k=1}^n\frac1{d_k}\le\frac{4\pi}{L-1.012}.
+\]
+\end{lemma}
+\begin{proof}
+Map $D_k$ conformally onto the strip $\{w:|\operatorname{Im}w|<\pi/2\}$, whose hyperbolic density
+is $1/\cos(\operatorname{Im}w)$, so that $c_k$ goes to $0$ and $z_k$ to $d_k>0$. Let $u=\log|g|$,
+regarded as a function on the strip. By \eqref{K2}, applied in the disc $D_k$,
+$|\nabla u|\le2/\cos(\operatorname{Im}w)$. Hence on a vertical segment from the real axis to
+height $y$ with $|y|\le1/4$ the function $u$ changes by at most
+$2\int_0^{1/4}\sec y\dd y=2\operatorname{arsinh}(\tan\frac14)<0.506$. Let
+\[
+ v=\min\bigl\{\max\{u,\ \log R_1+0.506\},\ \log R_2-0.506\bigr\}.
+\]
+On each horizontal segment $\{x+iy:0\le x\le d_k\}$ with $|y|\le1/4$ the function $v$ equals
+$\log R_1+0.506$ at $x=0$ and $\log R_2-0.506$ at $x=d_k$. By the Cauchy--Schwarz inequality
+$\int_0^{d_k}|\partial_xv|^2\dd x\ge(L-1.012)^2/d_k$, and integration over $|y|\le1/4$ shows that
+the Dirichlet integral of $v$ over $D_k$ is at least $\frac12(L-1.012)^2/d_k$. On the other hand
+the Dirichlet integral is conformally invariant, $|\nabla u|=|g'/g|$ in the original variable,
+and the sets $g(D_k)$ are disjoint. So the sum over $k$ of the Dirichlet integrals of $v$ is at
+most
+\[
+ \int_{\{e^{0.506}R_1<|w|<e^{-0.506}R_2\}}\frac{\dd A(w)}{|w|^2}=2\pi(L-1.012),
+\]
+where $\dd A$ is Euclidean area. Here we used that $v$ is locally Lipschitz, with gradient $0$
+almost everywhere outside the set where $v=u$. Comparing the two bounds gives the lemma.
+\end{proof}
+
+\section{The truncated estimate}\label{s:trunc}
+\begin{proposition}\label{p:trunc}
+Let $\beta>B$. There is a constant $A=A(\beta)$ such that for every $g\in\cU_0$ with
+$|g(0)|=1$, every $0<\e\le1/2$ and every $M>0$
+\begin{equation}\label{trunc}
+ I_M(g,\e)\le A\,M\,\e^{-\beta}.
+\end{equation}
+\end{proposition}
+
+The point of \eqref{trunc} is that the bound does not depend on how large $|g|$ is elsewhere on
+the circle. By \eqref{K2b} the function $|g|$ is at most $4\e^{-2}$ there, and this order is attained,
+for instance by $g(z)=(1-z)^{-2}$.
+
+\begin{proof}
+\emph{Step 1. The case $M\ge1$.} Fix $b$ with $B<b<\beta$ and an integer $N\ge2/(\beta-b)$, and
+let $C_b$ be the constant of Lemma~\ref{l:unif}. Let $g\in\cU_0$ with $|g(0)|=1$, let
+$0<\e\le1/2$ and $M\ge1$. Put
+\[
+ r=1-\frac\e2,\qquad t=\frac{1-\e}r,\qquad\rho=t^{1/N},\qquad\delta=1-\rho,\qquad
+ \psi(w)=\frac{\e^2}{4|g'(0)|}\bigl(g(rw)-g(0)\bigr).
+\]
+The function $\psi$ is univalent in $\DD$ and $\psi(0)=0$. For $|w|<1$ we have $|rw|<r$, so
+\eqref{K3} gives $|g(rw)-g(0)|\le|g'(0)|\,r(1-r)^{-2}=4r|g'(0)|\e^{-2}$ and hence $|\psi(w)|<1$.
+Thus $\psi\in\cB$. For $|w|=t$ we have $|rw|=1-\e$, and \eqref{K3} gives
+$|\psi(w)|\ge\e^2(1-\e)/16\ge\e^2/32$.
+
+Let $\Psi$ be the root transform \eqref{root} of $\psi$ of order $N$. Then $\Psi\in\cB$, because
+$|\Psi(z)|^N=|\psi(z^N)|<1$. Let $|z|=\rho$, so that $|z^N|=t$ and $|rz^N|=1-\e$. By \eqref{root}
+\[
+ |\Psi'(z)|=|\Psi(z)|\,|z|^{N-1}\,\frac{|\psi'(z^N)|}{|\psi(z^N)|}
+ =|\psi(z^N)|^{1/N}\,\rho^{N-1}\,\frac{r\,|g'(rz^N)|}{|g(rz^N)-g(0)|}.
+\]
+Here $|\psi(z^N)|^{1/N}\ge(\e^2/32)^{1/N}$ and $r\rho^{N-1}\ge rt=1-\e\ge1/2$. If moreover
+$|g(rz^N)|\le M$, then $|g(rz^N)-g(0)|\le M+1\le2M$, and therefore
+\[
+ |\Psi'(z)|\ge\frac{(\e^2/32)^{1/N}}{4M}\,|g'(rz^N)| .
+\]
+For $z=\rho e^{i\theta}$ we have $rz^N=(1-\e)e^{iN\theta}$, and the map $\theta\mapsto N\theta$
+preserves the mean over the circle. Integrating over the set of $\theta$ with
+$|g((1-\e)e^{iN\theta})|\le M$ we obtain
+\[
+ I_M(g,\e)\le4M\Bigl(\frac{32}{\e^2}\Bigr)^{1/N}I(\Psi,\delta).
+\]
+Since $1-t=\frac{\e/2}{1-\e/2}$, we have $\e/2\le1-t\le\e$, and Bernoulli's inequality gives
+$(1-t)/N\le\delta\le1-t$. So $\e/(2N)\le\delta\le1/2$, and Lemma~\ref{l:unif} gives
+$I(\Psi,\delta)\le C_b\delta^{-b}\le C_b(2N)^b\e^{-b}$. Hence
+\[
+ I_M(g,\e)\le A_1\,M\,\e^{-b-2/N}\le A_1\,M\,\e^{-\beta},\qquad A_1=4\cdot32^{1/N}(2N)^bC_b,
+\]
+because $b+2/N\le\beta$ and $\e\le1$. The constant $A_1$ depends on $\beta$ only.
+
+\emph{Step 2. The case $M<1$.} Let $G=1/g$, so that $G\in\cU_0$ and $|G(0)|=1$. On the set where
+$2^{-j-1}M<|g|\le2^{-j}M$, $j\ge0$, we have $|g'|=|G'||g|^2\le(2^{-j}M)^2|G'|$ and
+$|G|<2^{j+1}/M$, where $2^{j+1}/M\ge1$. These sets cover $\{|g|\le M\}$, so Step~1 for $G$ gives
+\[
+ I_M(g,\e)\le\sum_{j\ge0}(2^{-j}M)^2\,A_1\,\frac{2^{j+1}}M\,\e^{-\beta}=4A_1M\e^{-\beta}.
+\]
+So \eqref{trunc} holds with $A=4A_1$.
+\end{proof}
+
+\begin{corollary}[Local form]\label{c:local}
+Let $B<\beta\le1$ and let $A=A(\beta)$ be as in Proposition~\ref{p:trunc}. Let $f\in\cU_0$,
+$0<\e\le\ell\le1/10$, $m>0$, and let $\Gamma$ be an arc of $\mathbb R/2\pi\mathbb Z$ of length at
+most $\ell$. Then
+\[
+ \int_{\{t\in\Gamma\,:\,|f((1-\e)e^{it})|\le m\}}\bigl|f'\bigl((1-\e)e^{it}\bigr)\bigr|\dd t
+ \le C\,A\,m\,(\ell/\e)^{\beta}.
+\]
+\end{corollary}
+\begin{proof}
+Let $\tau$ be the midpoint of $\Gamma$, $\xi=e^{i\tau}$ and $z^*=(1-\ell)\xi$. Put
+\[
+ T(\zeta)=\frac{\zeta+z^*}{1+\overline{z^*}\zeta},\qquad G=\frac{f\circ T}{|f(z^*)|},
+\]
+so that $G\in\cU_0$ and $|G(0)|=1$. Let $E$ be the set of $t\in\Gamma$ with
+$|f((1-\e)e^{it})|\le m$, and let $Z$ be the set given by Lemma~\ref{l:nets}(b) for $E$ at depth
+$\e$. For $z\in Z$ we have $|z-\xi|\le\e+\ell/2<2\ell$, hence $\ell\le|1-\overline{z^*}z|\le3\ell$,
+and also $\ell\le1-|z^*|^2\le2\ell$ and $\e\le1-|z|^2\le2\e$. With $\zeta=T^{-1}(z)$ and
+\[
+ \e_1=\frac{\e}{18\ell},\qquad
+ 1-|\zeta|^2=\frac{(1-|z|^2)(1-|z^*|^2)}{|1-\overline{z^*}z|^2},\qquad
+ |(T^{-1})'(z)|=\frac{1-|z^*|^2}{|1-\overline{z^*}z|^2},
+\]
+this gives
+\[
+ \e_1\le1-|\zeta|\le72\,\e_1,\qquad|(T^{-1})'(z)|\le\frac2\ell,\qquad
+ |G(\zeta)|\le\frac{m}{|f(z^*)|},
+\]
+and $\e_1\le1/18$. The points $\zeta=T^{-1}(z)$, $z\in Z$, have mutual hyperbolic distances at
+least $d_0$, since $T$ is a hyperbolic isometry. Since $f'(z)=|f(z^*)|\,G'(\zeta)\,(T^{-1})'(z)$, we
+get from Lemma~\ref{l:nets}(b), then Lemma~\ref{l:nets}(a) with $c_1=1$, $c_2=72$ at depth $\e_1$,
+and \eqref{trunc} for $G$ at $\e_1$,
+\begin{align*}
+ \int_E\bigl|f'\bigl((1-\e)e^{it}\bigr)\bigr|\dd t&\le2e^3\sum_{z\in Z}\e\,|f'(z)|
+ \le72e^3\,|f(z^*)|\sum_{z\in Z}\e_1|G'(\zeta)|\\
+ &\le C_2\,|f(z^*)|\,I_{C_2'm/|f(z^*)|}(G,\e_1)
+ \le C_2C_2'\,A\,m\,\e_1^{-\beta}.
+\end{align*}
+Here $C_2$ and $C_2'$ are absolute, and $\e_1^{-\beta}=(18\ell/\e)^{\beta}\le18(\ell/\e)^{\beta}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{t:shell}}\label{s:shell}
+It is enough to prove \eqref{shell} for $B<\beta\le1$, because the right side of \eqref{shell}
+increases with $\beta$. Fix $\beta_0$ with $B<\beta_0<\beta$ and let $A=A(\beta_0)$ be the
+constant of Proposition~\ref{p:trunc}. Let $f\in\cU_0$ and $0<\e\le1/2$. Let $i_0$ be the
+largest $i$ with $2^i\e\le1$ and put
+\[
+ \mu_i=M(1-2^i\e,f)\qquad(0\le i\le i_0),
+\]
+a non-increasing sequence. For $m=2^{-j}\mu_0$, $j=0,1,2,\dots$, let
+\[
+ E_m=\bigl\{t\in[0,2\pi):m/2<|f((1-\e)e^{it})|\le m\bigr\}.
+\]
+These sets cover $[0,2\pi)$ because $f$ has no zeros. For each such $m$ let $i=i(m)$ be the
+largest $i\le i_0$ with $\mu_i\ge e^{-4}m$, which exists because $\mu_0\ge m$. We claim that
+\begin{equation}\label{Em}
+ \int_{E_m}\bigl|f'\bigl((1-\e)e^{it}\bigr)\bigr|\dd t\le C\,A\,(1+i)\,2^{i\beta_0}\,m,\qquad i=i(m).
+\end{equation}
+
+\emph{Case 1: $i<i_0$ and $\ell=2^{i+1}\e\le1/10$.} Then $|f|\le\mu_{i+1}<e^{-4}m$ in
+$|z|\le1-\ell$. Divide the unit circle into equal arcs of length between $\ell/2$ and $\ell$, and
+consider the arcs $\Gamma$ that contain a point $e^{it}$ with $t\in E_m$. Let $q_m$ be their
+number. Number them in cyclic order and keep those with numbers $8,16,\dots,8\lfloor q_m/8\rfloor$.
+Between two kept arcs there are at least seven arcs in either direction. Choose $t_k\in E_m$ with
+$e^{it_k}$ in the $k$-th kept arc, and let $D_k$ be the disc with centre $c_k=(1-\ell)e^{it_k}$ and
+radius $\ell$. The discs $D_k$ lie in $\DD$ and are pairwise disjoint, because their centres are
+at distance at least $2(1-\ell)\sin(7\ell/4)>3.1\,\ell$, as $\ell\le1/10$. We have
+$|f(c_k)|\le R_1=e^{-4}m$ and $|f(z_k)|>R_2=m/2$ at $z_k=(1-\e)e^{it_k}$, and the hyperbolic
+distance from $c_k$ to $z_k$ in $D_k$ is $\log((2\ell-\e)/\e)\le(i+2)\log2$.
+Lemma~\ref{l:hayman} with $L=4-\log2>3.3$ shows that the number of kept arcs is at most
+$4\pi(i+2)\log2/2.29$. Hence $q_m\le8\cdot4\pi(i+2)\log2/2.29+7\le C(1+i)$. By Corollary~\ref{c:local}
+(with $\beta_0$) each of them contributes at most $CAm(\ell/\e)^{\beta_0}\le2CAm2^{i\beta_0}$,
+which gives \eqref{Em}.
+
+\emph{Case 2: $i=i_0$ or $2^{i+1}\e>1/10$.} In both cases $\e^{-1}<20\cdot2^i$.
+Proposition~\ref{p:trunc} for $f/|f(0)|$ gives
+\[
+ \int_{E_m}|f'|\dd t\le I_m(f,\e)=|f(0)|\,I_{m/|f(0)|}\bigl(f/|f(0)|,\e\bigr)\le A\,m\,\e^{-\beta_0}
+ \le20\,A\,m\,2^{i\beta_0},
+\]
+which again gives \eqref{Em}.
+
+The numbers $m=2^{-j}\mu_0$ with $i(m)=i$ satisfy $m\le e^4\mu_i$, so their sum is at most
+$2e^4\mu_i$. Summing \eqref{Em} over $m$ we get
+\[
+ \int_0^{2\pi}\bigl|f'\bigl((1-\e)e^{it}\bigr)\bigr|\dd t
+ \le2e^4CA\sum_{i=0}^{i_0}(1+i)\,2^{i\beta_0}\mu_i
+ \le K\sum_{i=0}^{i_0}2^{i\beta}\mu_i,
+\]
+since $(1+i)2^{-i(\beta-\beta_0)}$ is bounded. This is \eqref{shell}. \qed
+
+\section{Proofs of the corollaries}\label{s:cor}
+\subsection{Proof of Corollary~\ref{c:transfer}}
+Let $\alpha>B$ and let $f$ satisfy \eqref{growth}. By Cauchy's inequality on $|z|=1/2$,
+$|f'(0)|\le2^{\alpha+1}Q$. The image $f(\DD)$ does not contain the closed disc of radius
+$|f'(0)|$ about $f(0)$. Otherwise it would contain a larger concentric disc, and the lemma of
+Schwarz for the inverse function would give a contradiction. Hence, as in \cite[\S2]{baern}, there
+is $w_0\notin f(\DD)$
+with $|w_0-f(0)|\le|f'(0)|$, and $g=f-w_0$ belongs to $\cU_0$ and satisfies
+\[
+ M(r,g)\le M(r,f)+|f(0)|+|f'(0)|\le(2+2^{\alpha+1})\,Q\,(1-r)^{-\alpha}\qquad(0\le r<1).
+\]
+Fix $\beta$ with $B<\beta<\alpha$. Theorem~\ref{t:shell} for $g$ gives, for $0<\e\le1/2$,
+\[
+ I(f,\e)=I(g,\e)\le K(\beta)\,(2+2^{\alpha+1})\,Q\sum_{i\ge0}2^{i\beta}(2^i\e)^{-\alpha}
+ =\frac{K(\beta)\,(2+2^{\alpha+1})}{1-2^{\beta-\alpha}}\,Q\,\e^{-\alpha}.
+\]
+The series is geometric because $\beta<\alpha$. This is the reason why no power of $\log(1/\e)$
+appears. For $r<1/2$ the integral in \eqref{transfer} is at most its value at $r=1/2$, because it
+is non-decreasing in $r$. This proves the first estimate in \eqref{transfer}. For $n\ge2$ and
+$r=1-1/n$ Cauchy's formula for $f'$ gives
+\[
+ n|a_n|\le\frac{r^{1-n}}{2\pi}\int_0^{2\pi}|f'(re^{it})|\dd t\le\frac e{2\pi}\,I(f,1/n),
+\]
+and $|a_1|=|f'(0)|\le2^{\alpha+1}Q$. This proves the second estimate.
+
+Now let $0\le\alpha<B$. By \eqref{cj} there is a bounded univalent function
+$f(z)=\sum a_nz^n$ with $\gamma(f)>\alpha-1$, in the notation of Section~\ref{ss:known}, so that
+$a_n\ne O(n^{\alpha-1})$. By the estimate
+$n|a_n|\le\frac e{2\pi}I(f,1/n)$ just used, $I(f,\e)\,\e^{\alpha}$ is unbounded as well. So both
+estimates in \eqref{transfer} fail for $f$, with any constant.
+Theorem~\ref{t:fail} with $p=1$ and some $a\in(\alpha,B)$ gives such a function without using
+\eqref{cj}.
+\qed
+
+\emph{Remark.} The proof also gives the form of Corollary~\ref{c:transfer} with $o$. Let $\alpha>B$, fix $\beta$
+with $B<\beta<\alpha$ as above,
+and let $f$ be univalent in $\DD$ with $M(r,f)=o((1-r)^{-\alpha})$ as $r\to1$. Then
+$\int_0^{2\pi}|f'(re^{it})|\dd t=o((1-r)^{-\alpha})$ and $a_n=o(n^{\alpha-1})$. Indeed $f$ satisfies
+\eqref{growth} for some $Q$, and since $\alpha>0$ the function $g=f-w_0$ above satisfies
+$M(r,g)=o((1-r)^{-\alpha})$. Given $\delta>0$ choose $\rho_0\in(0,1]$ with
+$M(r,g)\le\delta(1-r)^{-\alpha}$ for $1-r\le\rho_0$. In \eqref{shell} for $g$ the terms with
+$2^i\e\le\rho_0$ contribute at most $K\delta\e^{-\alpha}/(1-2^{\beta-\alpha})$. The terms with
+$2^i\e>\rho_0$ contribute at most $K(2+2^{\alpha+1})Q\,\rho_0^{\beta-\alpha}\e^{-\beta}/(1-2^{\beta-\alpha})$,
+which is $o(\e^{-\alpha})$ as $\e\to0$. Hence $\limsup_{\e\to0}\e^{\alpha}I(f,\e)\le K\delta/(1-2^{\beta-\alpha})$
+for every $\delta>0$, and the coefficient estimate follows from $n|a_n|\le\frac e{2\pi}I(f,1/n)$.
+Together with Corollary~\ref{c:transfer} this gives the coefficient conclusions of Theorem~1.5 of
+\cite{hayman02} for every growth exponent larger than $\Bb$, not only for exponents larger than $1/2$.
+
+\subsection{Proof of Corollary~\ref{c:szego}}
+Let $F\in\cS^{(p)}$. By \eqref{root}, $F(z)=f(z^p)^{1/p}$ with $f\in\cS$. The growth theorem
+$|f(w)|\le|w|(1-|w|)^{-2}$ gives
+\[
+ |F(z)|\le|z|\,(1-|z|^p)^{-2/p}\le(1-|z|)^{-2/p}\qquad(z\in\DD).
+\]
+So $F$ satisfies \eqref{growth} with $\alpha=2/p$ and $Q=1$. If $2/p>B$,
+Corollary~\ref{c:transfer} gives $|c_n|\le K(2/p)\,(pn+1)^{2/p-1}\le2K(2/p)\,n^{2/p-1}$, because
+$c_n$ is the Taylor coefficient of $F$ of index $pn+1$. By \eqref{bips}, $B<1/4\le2/p$ for
+$p\le8$. For $p\le7$ we have $2/p\ge2/7>1/4$, so that $B\le1/4$ suffices. \qed
+
+\subsection{Proof of Corollary~\ref{c:hardy}}
+We use two classical facts, which we quote from \cite[(1.3), (1.4)]{prv}. In this proof $C(q)$
+denotes a constant depending only on $q$, not always the same. For every $0<q<\infty$
+\begin{equation}\label{HL}
+ C(q)^{-1}\|f\|_{H^q}^q\le\int_0^1M(r,f)^q\dd r\le C(q)\,\|f\|_{H^q}^q\qquad(f\in\cU),
+\end{equation}
+and $M(r,f-f(0))\le\frac r2\int_0^{2\pi}|f'(re^{it})|\dd t$ for every analytic $f$. Together
+they give the left inequality in \eqref{hardy} for all $q>0$.
+
+For the right inequality let $0<q<1/B$ and fix $\beta$ with $B<\beta<1/q$. Let $f\in\cU$ with
+$\|f\|_{H^q}<\infty$. As in the proof of Corollary~\ref{c:transfer} there is $w_0\notin f(\DD)$
+with $|w_0-f(0)|\le|f'(0)|\le2M(1/2,f)$, and $g=f-w_0\in\cU_0$ satisfies
+$M(r,g)\le4M(\max\{r,1/2\},f)$. By Theorem~\ref{t:shell}, for $0<\e\le1/2$,
+\[
+ I(f,\e)\le K\sum_{i\ge0}2^{i\beta}\,m_i(\e),
+\]
+where $m_i(\e)=M(1-2^i\e,g)$ for $0<\e\le2^{-i}$ and $m_i(\e)=0$ for $\e>2^{-i}$. The
+substitution $u=2^i\e$ gives $\int_0^1m_i(\e)^q\dd\e=2^{-i}\int_0^1M(r,g)^q\dd r$. If $q\ge1$, Minkowski's
+inequality in $L^q(\mathrm d\e)$ yields
+\[
+ \Bigl(\int_0^{1/2}I(f,\e)^q\dd\e\Bigr)^{1/q}\le K\sum_{i\ge0}2^{i(\beta-1/q)}
+ \Bigl(\int_0^1M(r,g)^q\dd r\Bigr)^{1/q},
+\]
+and the series converges because $\beta<1/q$. If $q<1$ we use $(\sum x_i)^q\le\sum x_i^q$
+instead and obtain the convergent series $\sum_i2^{i(q\beta-1)}$. In both cases, with
+\eqref{HL},
+\[
+ \int_0^{1/2}I(f,\e)^q\dd\e\le C(q)\int_0^1M(r,g)^q\dd r\le C(q)\int_{1/2}^1M(r,f)^q\dd r
+ \le C(q)\,\|f\|_{H^q}^q .
+\]
+For $r\le1/2$ the integral $\int_0^{2\pi}|f'(re^{it})|\dd t$ is at most $I(f,1/2)$, which is at most
+$8\pi M(3/4,f)$ by Cauchy's inequality, and $M(3/4,f)^q\le4\int_{3/4}^1M(r,f)^q\dd r$. Finally
+$|f(0)|\le\|f\|_{H^q}$. This proves \eqref{hardy}.
+
+Let $q>1/B$ and fix $\beta'$ with $1/q<\beta'<B$. By \eqref{defB} there are a bounded univalent
+function $f$ and a sequence $\e_n\to0$ with $I(f,\e_n)\ge\e_n^{-\beta'}$. Since $I(f,\e)$ is
+non-increasing in $\e$,
+\[
+ \int_{\e_n/2}^{\e_n}I(f,\e)^q\dd\e\ge\tfrac12\e_n^{1-q\beta'}\to\infty,
+\]
+so the integral in \eqref{hardy} is infinite, although $f$ is bounded. \qed
+
+\section{The cases \texorpdfstring{$p\ge9$}{p >= 9}}\label{s:fail}
+This section is independent of \eqref{bips}, and nothing in Sections~\ref{s:trunc}
+to~\ref{s:cor} depends on it. The proofs of Theorems~\ref{t:lower} and~\ref{t:fail} use
+Section~\ref{s:prelim}, including Lemma~\ref{l:unif}, whose proof needs no lower bound for $B$,
+and nothing from Sections~\ref{s:lemmas} to~\ref{s:cor}. The failure for $p\ge9$ and the lower
+bound $\Bb>0.23$ were known. The bound is due to Beliaev \cite{beliaev}, with the snowflakes of
+Beliaev and Smirnov \cite{bs10}, and was announced in \cite[Theorem~2.4]{bs05}. The failure of
+\Sz's conjecture for $p\ge9$ was stated in \cite[p.~47]{bs05} as a consequence of that bound and of
+\cite[Theorem~5.6]{makarov}. We give an independent proof, with bounded symmetric functions
+witnessing the failure and an integer verification of a numerical inequality slightly stronger
+than the one in \cite{beliaev}. From \cite{beliaev,bs10} we take
+the slit map, the rational test function, and the idea of composing root transforms of one slit
+map with rotations. In place of random rotations and the spectral theory of \cite{bs10} we choose the
+rotations one at a time and use Lemma~\ref{l:unif}. Apart from the boundedness of $F$,
+Theorem~\ref{t:fail} follows from the $p$-th root of the Koebe function when $a<2/p$, and from
+\cite[Theorem~5.6]{makarov} when $2/p\le a<B$. For $p=1$ it is part of \eqref{cj}. For its proof we use the perturbation by Fej\'er means of Carleson and Jones
+\cite{cj}, in the form given by Makarov and Pommerenke \cite[Proposition~4]{mp}. We perturb the
+variable, $z\mapsto r_nz+(\tau/n)P_n(z)$, where \cite{cj,mp} perturb the function, and we add a
+category argument.
+
+\begin{theorem}\label{t:lower}
+The constant $B=\Bb$ defined in \eqref{defB} satisfies
+\[
+ \Bb\ \ge\ \frac{\log(226/125)}{\log13}\ >\ 0.2308\ >\ \frac29 .
+\]
+\end{theorem}
+
+\begin{theorem}\label{t:fail}
+Let $p$ be a positive integer and let $0\le a<B$. Then there is a bounded function
+$F(z)=\sum_{n\ge1}a_nz^n$ in $\cS^{(p)}$ with $a_n\ne O(n^{a-1})$.
+\end{theorem}
+
+\begin{corollary}\label{c:fail}
+For every $p\ge9$ there is a bounded function $f\in\cS$ such that the coefficients of
+$f(z^p)^{1/p}=z+\sum_{n\ge1}c_nz^{pn+1}$ are not $O(n^{2/p-1})$. Hence, granted \eqref{bips},
+\Sz's conjecture \eqref{szego} holds for $p\le8$ and fails for every $p\ge9$.
+\end{corollary}
+\begin{proof}
+Let $p\ge9$. By Theorem~\ref{t:lower}, $2/p\le2/9<B$. Theorem~\ref{t:fail} with $a=2/p$ gives a
+bounded $F\in\cS^{(p)}$ whose coefficients $c_n$ of index $pn+1$ are not $O((pn+1)^{2/p-1})$, hence
+not $O(n^{2/p-1})$. By \eqref{root}, $F(z)=f(z^p)^{1/p}$ with $f\in\cS$, and $f$ is bounded. The last statement follows
+with Corollary~\ref{c:szego}.
+\end{proof}
+
+Corollary~\ref{c:szego} gives the bound \eqref{szego} with a constant depending on $p$ only, and
+Corollary~\ref{c:fail} gives, for each fixed $p\ge9$, a single bounded function for which
+\eqref{szego} fails. So the
+dividing line between $p=8$ and $p=9$ is the same whether the conjecture is read for each $F$
+separately or uniformly in $F$. By Theorem~\ref{t:fail} the failure for $p\ge9$ is by a power of
+$n$: for every $a$ with $2/p<a<B$ there is a bounded function in $\cS^{(p)}$ whose coefficients
+are not $O(n^{a-1})$. In the other direction, for $p\ge9$ and every $\alpha$ with $B<\alpha\le1$
+(so that $2/p<B<\alpha$) Corollary~\ref{c:transfer} still gives $|c_n|\le K(\alpha)n^{\alpha-1}$,
+uniformly in $F\in\cS^{(p)}$. This is the bound $O(n^{B-1+\e})$ listed in \cite[p.~124]{pom97},
+with a constant depending on $\alpha$ only, and by Theorem~\ref{t:fail} the exponent $B-1$ cannot
+be lowered. Corollary~\ref{c:fail} needs only $B>2/9$, that is, any factor larger than
+$13^{2/9}$, which is less than $1.7683$, in place of $226/125=1.808$ in Lemma~\ref{l:cert}(c)
+below.
+
+\subsection{The slit map and the test function}
+Let $\Delta=\{w:|w|>1\}\cup\{\infty\}$ on the Riemann sphere and $J(w)=\frac12(w+1/w)$, which maps
+$\Delta$ conformally onto the complement of $[-1,1]$ in the sphere. Put
+\[
+ q=\frac{296}{5625}=\frac{4\cdot74}{75^2},\qquad c=1-2q=\frac{5033}{5625},\qquad s=\frac{501}{500},
+ \qquad R=\Bigl(\frac75\Bigr)^{13},
+\]
+so that $77<R<80$. The affine map $\zeta\mapsto(\zeta+1)/q-1$ fixes $-1$ and maps $[-1,-c]$ onto
+$[-1,1]$, and $J(74)=2/q-1$. Hence
+\begin{equation}\label{slit}
+ J(\varphi(w))=\frac{J(sw)+1}q-1,\qquad|\varphi(w)|>1,
+\end{equation}
+defines a univalent map $\varphi$ of $\Delta$ into $\Delta$ with $\varphi(\infty)=\infty$. It is
+$\varphi(w)=\varphi_0(sw)$, where $\varphi_0$ maps $\Delta$ conformally onto
+$\Delta\setminus(1,74]$. This is the slit map with a slit of length $73$, composed with the
+dilation by $s=1.002$, as in \cite[\S3]{beliaev} (see also \cite{bs10}). The map $\varphi$ extends
+conformally to $|w|>1/s$, so it is analytic on the unit circle. Only the moduli of
+$\varphi$ and of $w\varphi'(w)/\varphi(w)$ enter below. Let
+\[
+ \nu(x)=\frac{7.1479+8.9280\,x-0.07765\,x^2+1.733\cdot10^{-3}x^3-2.0598\cdot10^{-5}x^4+9.5353\cdot10^{-8}x^5}
+ {2.7154+13.2845\,x},
+\]
+the test function of \cite[\S3]{beliaev}, and for $1\le r\le R$ let
+\begin{equation}\label{Pnu}
+ (P\nu)(r)=\frac1{2\pi}\int_0^{2\pi}\nu\bigl(|\varphi(w)|\bigr)\,\Bigl|\frac{w\varphi'(w)}{\varphi(w)}\Bigr|\dd\theta,
+ \qquad w=r^{1/13}e^{i\theta}.
+\end{equation}
+This is the operator (1) of \cite{beliaev} for $t=1$ and $k=13$.
+
+\begin{lemma}\label{l:cert}
+\textup{(a)} The function $\nu$ is positive and strictly decreasing on $[0,80]$.
+
+\textup{(b)} $1<|\varphi(w)|<77$ for $1\le|w|\le7/5$.
+
+\textup{(c)} $(P\nu)(r)\ge\frac{226}{125}\,\nu(r)$ for $1\le r\le R$.
+\end{lemma}
+
+Beliaev \cite[\S3]{beliaev} reports that the minimum of $P\nu/\nu$ on $[1,76.2]$ is at least
+$1.8079$, from a numerical integration with estimates of the error. Part~(c) is this inequality
+with $226/125=1.808$ on the interval $[1,R]$, proved in exact integer arithmetic.
+
+\begin{proof}
+Let $w=ve^{i\theta}$ with $1\le v\le7/5$ and put
+\[
+ u=sv,\qquad H=\tfrac12(u+1/u),\qquad x=\cos\theta,\qquad
+ V=\sqrt{(x+cH)^2+(1-c^2)(H^2-1)} .
+\]
+The point $J(sw)$ lies on the ellipse with foci $\pm1$ and semi-axis $H$, and one finds
+$|J(sw)-1|=H-x$, $|J(sw)+1|=H+x$ and $|J(sw)+c|=V$. By \eqref{slit},
+$J(\varphi)+1=(J(sw)+1)/q$ and $J(\varphi)-1=(J(sw)+c)/q$. Since
+$|J(\zeta)-1|+|J(\zeta)+1|=|\zeta|+1/|\zeta|$ for $\zeta\in\Delta$, the number $Y=|\varphi(w)|$ is
+given by
+\begin{equation}\label{YZ}
+ Y=Z+\sqrt{Z^2-1},\qquad Z=\frac{H+x+V}{2q}.
+\end{equation}
+Differentiating \eqref{slit} and using $(\zeta J'(\zeta))^2=(J(\zeta)-1)(J(\zeta)+1)$ we get
+\begin{equation}\label{W}
+ \Bigl|\frac{w\varphi'(w)}{\varphi(w)}\Bigr|=W:=\sqrt{\frac{H-x}{V}} .
+\end{equation}
+We have $\partial V/\partial H=(H+cx)/V>0$ and $|\partial V/\partial x|=|x+cH|/V<1$, so $Z$ and $Y$
+increase with $H$ and with $x$. At $x=1$ we have $V=H+c$ and $Z=(H+1)/q-1$. Since $H<1.06$ for
+$v\le7/5$, this gives $Y<2Z\le2(2.06/q-1)<77$, which is (b).
+
+By \eqref{YZ}, \eqref{W} and the symmetry $\theta\mapsto-\theta$,
+$(P\nu)(r)=\frac1\pi\int_0^\pi W\nu(Y)\dd\theta$ with $v=r^{1/13}$. Parts (a) and (c) are proved
+by a computation in integer arithmetic, carried out by the ancillary program
+\texttt{certificate.py}. For (a), the numerator of $\nu'$ is a polynomial of degree $5$. After
+each of the substitutions $x=40t/(1+t)$ and $x=40+40t/(1+t)$ and multiplication by $(1+t)^5$ all
+its coefficients are negative, so $\nu'<0$ on $[0,80]$, and $\nu(80)>0$. For (c), the program
+divides $1\le v\le7/5$ into $512$ equal intervals and $0\le\theta\le\pi$ into $2048$ equal
+intervals. On each of the resulting boxes it bounds $W\nu(Y)$ from below, using the following
+facts. $Y$ is largest at the corner with the largest $H$ and $x$. $V$ increases with $H$, and
+$V^2$ is convex in $x$, so that $V$ is largest at one of two corners. $W^2=(H-x)/V$, and $\nu$ is
+decreasing. The values of $\cos\theta$ at the grid angles are enclosed by repeated use of the
+half-angle formula. The function $\nu$ is tabulated on a grid of mesh $1/4096$. In the numerator
+$\nu(Y)$ is replaced by the table value at a grid point above an upper bound for $Y$, rounded down,
+and in the denominator $\nu(r)$ by the table value at a grid point below $r$, rounded up. This is
+safe because $\nu$ is decreasing. All square roots are integer square roots, rounded in the safe
+direction. No floating point arithmetic is used. On every one of the $512$
+intervals of $v$ the resulting lower bound for $(P\nu)(r)/\nu(r)$ is at least $1.808399$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:lower}}
+For a univalent map $F$ of $\Delta$ into $\Delta$ with $F(\infty)=\infty$ let
+\[
+ \mathcal KF(z)=z\Bigl(\frac{F(z^{13})}{z^{13}}\Bigr)^{1/13}\qquad(z\in\Delta).
+\]
+By \eqref{root}, applied to $1/F(1/z)$, this is again a univalent map of $\Delta$ into $\Delta$
+fixing $\infty$, and
+\begin{equation}\label{Kroot}
+ \frac{z\,(\mathcal KF)'(z)}{\mathcal KF(z)}=\frac{z^{13}F'(z^{13})}{F(z^{13})} .
+\end{equation}
+For real $\theta$ let $\varphi_\theta(w)=e^{i\theta}\varphi(e^{-i\theta}w)$. Let $F_0(z)=z$ and
+$F_{j+1}=\varphi_{\theta_j}\circ\mathcal KF_j$, where the angles $\theta_j$ are chosen below. Put
+$a_j=2^{13^{-j}}$ and
+\[
+ L_j=\frac1{2\pi}\int_0^{2\pi}\nu\bigl(|F_j(z)|\bigr)\,\Bigl|\frac{zF_j'(z)}{F_j(z)}\Bigr|\dd t,
+ \qquad z=a_je^{it}.
+\]
+We claim that the $\theta_j$ can be chosen so that for all $j\ge0$
+\begin{equation}\label{induct}
+ 1<|F_j(z)|\le R\ \text{ on }|z|=a_j,\qquad\text{and}\qquad L_j\ge\Bigl(\frac{226}{125}\Bigr)^{j}\nu(2).
+\end{equation}
+For $j=0$ this is clear, since $|F_0|=2$ on $|z|=a_0=2$ and $L_0=\nu(2)$. Suppose that
+\eqref{induct} holds for $j$. Let $|z|=a_{j+1}$, and put $\zeta=z^{13}$ and $w=\mathcal KF_j(z)$,
+so that $|\zeta|=a_j$ and $|w|=|F_j(\zeta)|^{1/13}\in(1,7/5]$. By Lemma~\ref{l:cert}(b),
+$1<|\varphi_\theta(w)|<77<R$ for every $\theta$, which gives the first part of \eqref{induct} for
+$j+1$ and any choice of $\theta_j$. By \eqref{Kroot},
+\[
+ \nu\bigl(|\varphi_\theta(w)|\bigr)\Bigl|\frac{z(\varphi_\theta\circ\mathcal KF_j)'(z)}{\varphi_\theta(w)}\Bigr|
+ =\nu\bigl(|\varphi(e^{-i\theta}w)|\bigr)\,
+ \Bigl|\frac{e^{-i\theta}w\,\varphi'(e^{-i\theta}w)}{\varphi(e^{-i\theta}w)}\Bigr|\cdot
+ \Bigl|\frac{\zeta F_j'(\zeta)}{F_j(\zeta)}\Bigr| .
+\]
+The mean over $\theta\in[0,2\pi)$ of the product of the first two factors on the right is
+$(P\nu)(|F_j(\zeta)|)$, which is at least $\frac{226}{125}\nu(|F_j(\zeta)|)$ by
+Lemma~\ref{l:cert}(c). The map $z\mapsto z^{13}$ carries the normalised arc length of
+$|z|=a_{j+1}$ to that of $|\zeta|=a_j$. Hence the mean over $\theta$ of the quantity $L_{j+1}$
+formed with $\varphi_\theta\circ\mathcal KF_j$ is at least $\frac{226}{125}L_j$, and we can
+choose $\theta_j$ so that $L_{j+1}\ge\frac{226}{125}L_j$. This proves \eqref{induct}.
+
+The functions $h_j(z)=1/F_j(1/z)$, with $h_j(0)=0$, belong to $\cB$. On $|z|=1/a_j$ we have
+$|h_j(z)|\ge1/R$ and $|zh_j'(z)/h_j(z)|=|\zeta F_j'(\zeta)/F_j(\zeta)|$ with $\zeta=1/z$. Since
+$\nu(|F_j|)\le\nu(1)$ by Lemma~\ref{l:cert}(a), we get with $\e_j=1-1/a_j$
+\[
+ I(h_j,\e_j)\ \ge\ \frac1R\int_0^{2\pi}\Bigl|\frac{\zeta F_j'(\zeta)}{F_j(\zeta)}\Bigr|\dd t
+ \ \ge\ \frac{2\pi L_j}{R\,\nu(1)}\ \ge\ \frac{2\pi\,\nu(2)}{R\,\nu(1)}\Bigl(\frac{226}{125}\Bigr)^{j}.
+\]
+Let $\lambda=\log(226/125)/\log13$, so that $(226/125)^j=13^{j\lambda}$. Since
+$\frac12(\log2)\,13^{-j}\le\e_j\le\frac12$, this shows that $I(h_j,\e_j)\ge c_*\,\e_j^{-\lambda}$ with a
+constant $c_*>0$ that does not depend on $j$, while $\e_j\to0$. If $b>B$, Lemma~\ref{l:unif} gives
+$I(h_j,\e_j)\le C_b\e_j^{-b}$ for all $j$, so $\lambda\le b$. Hence $\lambda\le B$. Finally
+$226^{2500}>125^{2500}\cdot13^{577}$, that is $\lambda>577/2500=0.2308$. \qed
+
+\subsection{Proof of Theorem~\ref{t:fail}}
+Let $\omega=e^{2\pi i/p}$. Let $\cX$ be the set of all analytic functions $H$ in $\DD$ which
+either vanish identically or are univalent with $H(\DD)\subset\DD$, $H(0)=0$ and
+$H(\omega z)=\omega H(z)$, with the topology of locally uniform convergence. By the theorems of
+Montel and Hurwitz and the maximum principle, $\cX$ is a compact metric space. Write
+$a_n(H)$ for the Taylor coefficients of $H$.
+
+\emph{Step A. The functions $H\in\cX$ with $\beta_H>a$ are dense in $\cX$.} Since $a<B$, there is
+a bounded univalent $\psi$ with $\beta_\psi>a$, and we may assume that $\psi\in\cB$, $\psi(0)=0$
+and $\psi'(0)>0$. For a multiple $m$ of $p$ let $\Psi_m$ be the root transform \eqref{root} of
+$\psi$ of order $m$, with $\Psi_m'(0)>0$. Then $\Psi_m\in\cX$, and $\Psi_m\to\mathrm{id}$ locally
+uniformly as $m\to\infty$, as in the proof of Lemma~\ref{l:unif}. If $|z|=1-\delta$ and
+$|z^m|=1-\e\ge1/2$, then by \eqref{root} and \eqref{K3}
+\[
+ |\Psi_m'(z)|=|\Psi_m(z)|\,|z|^{m-1}\frac{|\psi'(z^m)|}{|\psi(z^m)|}
+ \ge\tfrac12\bigl(\psi'(0)/8\bigr)^{1/m}\,|\psi'(z^m)| ,
+\]
+so $I(\Psi_m,\delta)\ge\frac12(\psi'(0)/8)^{1/m}I(\psi,\e)$, where $\e/m\le\delta\le\e$. Hence
+$\beta_{\Psi_m}\ge\beta_\psi>a$. Now let $H\in\cX$ be univalent and $0<t<1$. The function
+$H(t\Psi_m(z))$ belongs to $\cX$, and its derivative is at least
+$t\min_{|w|\le t}|H'(w)|\cdot|\Psi_m'(z)|$ in modulus, so its exponent is at least
+$\beta_{\Psi_m}>a$.
+It tends to $H(tz)$ as $m\to\infty$, and $H(tz)\to H(z)$ as $t\to1$. The zero function is the
+limit of $t\Psi_p$ as $t\to0$. This proves Step A.
+
+\emph{Step B. A category argument.} Suppose that the theorem is false. Then for every
+$H\in\cX$ there is $K$ with $|a_n(H)|\le Kn^{a-1}$ for all $n\ge1$: for univalent $H$ this holds
+because $H/H'(0)$ is a bounded function in $\cS^{(p)}$. The sets
+\[
+ \cX_K=\{H\in\cX:|a_n(H)|\le Kn^{a-1}\text{ for all }n\ge1\}\qquad(K=1,2,3,\dots)
+\]
+are closed and cover $\cX$. By Baire's theorem one of them, say $\cX_K$, contains a non-empty
+open subset $\cO$ of $\cX$. By Step~A there is $H\in\cO$ with $\beta_H>a$. This $H$ is univalent.
+We shall show that $\beta_H\le a$, which is a contradiction.
+
+\emph{Step C. The perturbation.} Let $n\equiv1\pmod p$ with $n>2\cdot10^4$, and put $r_n=1-10^4/n$,
+so that $r_n>1/2$. Let
+\[
+ D_n(t)=H'(r_ne^{it}),\qquad u(t)=\frac{|D_n(t)|}{D_n(t)},\qquad
+ P_n(e^{it})=e^{int}\,(\Phi_{n-1}*u)(t),
+\]
+where $\Phi_{n-1}(\sigma)=\sum_{|k|<n}(1-|k|/n)e^{ik\sigma}=\frac1n\bigl(\sin\frac{n\sigma}2/\sin\frac\sigma2\bigr)^2$
+is the Fej\'er kernel and $(\Phi*u)(t)=\frac1{2\pi}\int_{-\pi}^{\pi}\Phi(\sigma)u(t-\sigma)\dd\sigma$.
+Since $H'(\omega z)=H'(z)$, the function $u$ has period $2\pi/p$. Hence $P_n$ is a polynomial
+$\sum_{k=1}^{2n-1}b_kz^k$ with $b_k=0$ unless $k\equiv1\pmod p$, and $|P_n|\le1$ in
+$\overline\DD$. By Bernstein's inequality $|P_n'|\le2n-1$ in $\overline\DD$. For complex $\tau$
+with $|\tau|\le1/16$ let
+\[
+ T_\tau(z)=r_nz+\frac\tau nP_n(z).
+\]
+Then $|T_\tau|\le r_n+\frac1{16n}<1$ and $\operatorname{Re}T_\tau'\ge r_n-\frac18>0$ in $\DD$. Integrating
+$T_\tau'$ along the segment between two points of $\DD$ shows that $T_\tau$ is injective, so $T_\tau$ is a
+univalent map of $\DD$ into $\DD$, and $T_\tau(0)=0$, $T_\tau(\omega z)=\omega T_\tau(z)$. Hence
+$H\circ T_\tau\in\cX$. Moreover $|T_\tau(z)-z|\le(10^4+1)/n$, so $H\circ T_\tau\to H$ locally
+uniformly as $n\to\infty$, uniformly in $\tau$. Therefore $H\circ T_\tau\in\cO\subset\cX_K$ for
+all $|\tau|\le1/16$ if $n$ is large enough, that is
+\[
+ |a_n(H\circ T_\tau)|\le Kn^{a-1}\qquad(|\tau|\le1/16).
+\]
+Since $T_\tau(0)=0$, the coefficient $a_n(H\circ T_\tau)$ depends only on the first $n$ Taylor
+coefficients of $H$ and of $T_\tau$, so it is a polynomial in $\tau$. Its derivative at $\tau=0$ is
+the $n$-th Taylor coefficient of $H'(r_nz)P_n(z)/n$. By Cauchy's inequality for this polynomial
+\begin{equation}\label{cauchytau}
+ \Bigl|\frac1{2\pi}\int_0^{2\pi}D_n(t)\,(\Phi_{n-1}*u)(t)\dd t\Bigr|\le16\,K\,n^{a}.
+\end{equation}
+Write $\|\cdot\|_1$ for the norm of $L^1(\mathrm dt/2\pi)$. Since $\Phi_{n-1}$ is even and
+$uD_n=|D_n|$, the integral in \eqref{cauchytau} equals $\|D_n\|_1$ up to an error of at most
+$\|\Phi_{n-1}*D_n-D_n\|_1$. By \eqref{K1}, $|D_n'(t)|\le6n\,10^{-4}|D_n(t)|$, so a translation by
+$\sigma$ changes $D_n$ by at most $6n\,10^{-4}|\sigma|\,\|D_n\|_1$ in norm, and trivially by at
+most $2\|D_n\|_1$. Using the first bound for $|\sigma|\le100/n$ and the second bound together
+with $\Phi_{n-1}(\sigma)\le\pi^2/(n\sigma^2)$ for $100/n\le|\sigma|\le\pi$, we get
+\[
+ \|\Phi_{n-1}*D_n-D_n\|_1\le\Bigl(\frac{6\cdot100}{10^4}+\frac{2\pi}{100}\Bigr)\|D_n\|_1<\frac12\|D_n\|_1 .
+\]
+With \eqref{cauchytau} and $\|D_n\|_1=I(H,10^4/n)/(2\pi)$ this gives
+\begin{equation}\label{In}
+ I(H,10^4/n)\le64\pi\,K\,n^{a}\qquad\text{for all large }n\equiv1\pmod p .
+\end{equation}
+
+\emph{Step D. Conclusion.} For small $\e>0$ choose $n\equiv1\pmod p$ with
+$10^4/n\le\e<10^4/(n-p)$. Since $I(H,\cdot)$ is non-increasing, \eqref{In} gives
+$I(H,\e)\le64\pi Kn^a\le64\pi K(10^4/\e+p)^a$. Hence $\beta_H\le a$, which contradicts the choice
+of $H$. So the theorem holds. \qed
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{baern}
+A.~Baernstein~II, \emph{Coefficients of univalent functions with restricted maximum modulus},
+Complex Variables Theory Appl.\ 5 (1986), 225--236. \doi{10.1080/17476938608814143}.
+
+\bibitem{beliaev}
+D.~Beliaev, \emph{Integral means spectrum of random conformal snowflakes},
+Nonlinearity 21 (2008), 1435--1442. \arx{0710.4175}.
+
+\bibitem{bs05}
+D.~Beliaev and S.~Smirnov, \emph{Harmonic measure on fractal sets},
+in \emph{European Congress of Mathematics (Stockholm, 2004)}, European Mathematical Society,
+Z\"urich, 2005, 41--59.
+
+\bibitem{bs10}
+D.~Beliaev and S.~Smirnov, \emph{Random conformal snowflakes},
+Ann.\ of Math.\ (2) 172 (2010), 597--615. \doi{10.4007/annals.2010.172.597}.
+\arx{math/0701463}.
+
+\bibitem{bips}
+I.~Binder, O.~Ivrii, I.~Prause and S.~Smirnov,
+\emph{Brennan's conjecture and the universal integral means spectrum},
+version~2, 4 December 2026. \arx{2610.23853v2}.
+
+\bibitem{cj}
+L.~Carleson and P.~W.~Jones,
+\emph{On coefficient problems for univalent functions and conformal dimension},
+Duke Math.\ J.\ 66 (1992), 169--206. \doi{10.1215/S0012-7094-92-06605-1}.
+
+\bibitem{cp}
+J.~Clunie and Ch.~Pommerenke, \emph{On the coefficients of univalent functions},
+Michigan Math.\ J.\ 14 (1967), 71--78.
+
+\bibitem{duren77}
+P.~L.~Duren, \emph{Coefficients of univalent functions},
+Bull.\ Amer.\ Math.\ Soc.\ 83 (1977), 891--911.
+
+\bibitem{ferudun}
+A.~Ferudun, \emph{Root-transform bounds do not force logarithmic coefficient bounds},
+preprint, 26 October 2026. \doi{10.5281/zenodo.23655569}.
+
+\bibitem{gp}
+C.~Gonz\'alez and J.~\'A.~Pel\'aez,
+\emph{Univalent functions in Hardy spaces in terms of the growth of arc-length},
+J.\ Geom.\ Anal.\ 19 (2009), 755--771.
+
+\bibitem{hayman58}
+W.~K.~Hayman, \emph{Multivalent Functions}, Cambridge University Press, Cambridge, 1958.
+
+\bibitem{hayman02}
+W.~K.~Hayman, \emph{Univalent and multivalent functions},
+in \emph{Handbook of Complex Analysis: Geometric Function Theory}, vol.~1,
+North-Holland, Amsterdam, 2002, 1--36.
+
+\bibitem{hl}
+W.~K.~Hayman and E.~F.~Lingham, \emph{Research Problems in Function Theory},
+Fiftieth Anniversary Edition, Springer, Cham, 2019. \arx{1809.07200}.
+
+\bibitem{hed}
+H.~Hedenmalm, \emph{Geometric folding and maximal asymptotic variance}, 2026.
+\arx{2611.09697}.
+
+\bibitem{hs}
+H.~Hedenmalm and S.~Shimorin,
+\emph{Weighted Bergman spaces and the integral means spectrum of conformal mappings},
+Duke Math.\ J.\ 127 (2005), 341--393. \doi{10.1215/S0012-7094-04-12725-3}.
+
+\bibitem{levin}
+V.~Levin, \emph{Ein Beitrag zum Koeffizientenproblem der schlichten Funktionen},
+Math.\ Z.\ 38 (1934), 306--311. \doi{10.1007/BF01170638}.
+
+\bibitem{littlewood25}
+J.~E.~Littlewood, \emph{On inequalities in the theory of functions},
+Proc.\ London Math.\ Soc.\ (2) 23 (1925), 481--519.
+
+\bibitem{littlewood38}
+J.~E.~Littlewood, \emph{On the coefficients of schlicht functions},
+Quart.\ J.\ Math.\ Oxford Ser.\ 9 (1938), 14--20.
+
+\bibitem{lp}
+J.~E.~Littlewood and R.~E.~A.~C.~Paley,
+\emph{A proof that an odd schlicht function has bounded coefficients},
+J.\ London Math.\ Soc.\ 7 (1932), 167--169.
+
+\bibitem{makarov}
+N.~G.~Makarov, \emph{Fine structure of harmonic measure},
+Algebra i Analiz 10 (1998), no.~2, 1--62.
+St.\ Petersburg Math.\ J.\ 10 (1999), 217--268.
+
+\bibitem{mp}
+N.~G.~Makarov and Ch.~Pommerenke,
+\emph{On coefficients, boundary size and H\"older domains},
+Ann.\ Acad.\ Sci.\ Fenn.\ Math.\ 22 (1997), 305--312.
+
+\bibitem{milin}
+I.~M.~Milin, \emph{A problem for the coefficients of $p$-fold symmetric univalent functions},
+Mat.\ Zametki 38 (1985), 66--73. English translation in Math.\ Notes 38 (1985), 549--553.
+\doi{10.1007/BF01137466}.
+
+\bibitem{openai1}
+OpenAI, \emph{Brennan's conjecture and sharp inverse-square integral means},
+preprint, October 2026.
+
+\bibitem{openai2}
+OpenAI, \emph{A strict inverse-first-power bound for univalent functions},
+preprint, October 2026.
+
+\bibitem{prv}
+F.~P\'erez-Gonz\'alez, J.~R\"atty\"a and T.~Vesikko,
+\emph{Integral means of derivatives of univalent functions in Hardy spaces}, 2022.
+\arx{2201.06122}.
+
+\bibitem{pom62}
+Ch.~Pommerenke, \emph{\"Uber die Mittelwerte und Koeffizienten multivalenter Funktionen},
+Math.\ Ann.\ 145 (1961/62), 285--296.
+
+\bibitem{pom67}
+Ch.~Pommerenke, \emph{Relations between the coefficients of a univalent function},
+Invent.\ Math.\ 3 (1967), 1--15.
+
+\bibitem{pom97}
+Ch.~Pommerenke, \emph{The integral means spectrum of univalent functions},
+Zap.\ Nauchn.\ Sem.\ POMI 237 (1997), 119--128.
+J.\ Math.\ Sci.\ (New York) 95 (1999), 2249--2255.
+\end{thebibliography}
+\end{document}

@@ -4,6 +4,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
+| Szego's coefficient conjecture for p-fold symmetric univalent functions holds exactly for p <= 8 | deposit pending | 2026-12-23 | [papers/new-szego-p-fold-symmetric](papers/new-szego-p-fold-symmetric) |
 | Discrete monotonicity in rank three for the moduli three and four | deposit pending | 2026-12-22 | [papers/new-discrete-monotonicity-rank-three](papers/new-discrete-monotonicity-rank-three) |
 | The simplex bound for coverings of the four-sphere | deposit pending | 2026-12-22 | [papers/new-four-sphere-covering](papers/new-four-sphere-covering) |
 | Residue classes of separated convex sets modulo three and four, and the Betke-Henk-Wills inequality for q_4 = 3 (version 2) | deposit pending | 2026-12-22 | [papers/new-betke-henk-wills-dimension-four](papers/new-betke-henk-wills-dimension-four) |
