@@ -1,0 +1,86 @@
+Ancillary files for the paper
+
+    A missed residue class costs a dimension: residue counts of lattice-convex sets in ranks two and three
+
+    Folder papers/new-missed-residue-class of the repository https://github.com/wrenaquila7-sys/papers
+
+Contents
+
+    README       this file
+    missed.py    the program
+    missed.log   the output of missed.py
+    verify.py    runs missed.py again and compares its output with missed.log
+    verify.log   the output of verify.py
+
+Requirements
+
+    Python 3.8 or later. Only the standard library is used. There is nothing to compile.
+    All arithmetic is exact, with integers and rational numbers. The pseudo-random sets of Part 5 come from a
+    linear congruential generator written in the program, so every run produces the same sets.
+
+Commands, run in this directory
+
+    python3 missed.py > missed.out
+        Prints five parts and ends with the line  ALL CHECKS PASSED (267 checks)  and the exit status 0.
+        The file missed.out then equals missed.log. Running time on one core: about one minute.
+
+    python3 verify.py > verify.out
+        Runs missed.py and compares its output with missed.log. It prints 11 lines that begin with PASS
+        and ends with the line  ALL TESTS PASSED  and the exit status 0. The file verify.out then equals verify.log.
+
+What missed.py prints, and where the numbers appear in the paper
+
+    Part 1  The numbers L_r, the two facts used in the proof of Theorem 1.5 (the identity for (j - 1)^3 - j^2
+            and the two descriptions of its pairs for s <= 300), the pairs (12, s) with s >= 20, the table and the
+            bound of Proposition 12.4, the formula of Remark 3.10 for small groups, and the cube
+            roots quoted in the introduction.
+
+    Part 2  The finite facts of Section 8: the dilates t K_0, the table in the proof of
+            Lemma 8.3, the classes of the lattice points of 3 K_0, the bounds (C1), the set R,
+            Table 2, the final count, the two examples of Remark 8.4, the first example
+            of Remark 7.6 for r = 5 and r = 7, the sets Psi_7 and Psi_9 and the sets Omega_1, ..., Omega_6
+            of that remark, and the lattice points and the volume vector of K_0.
+
+    Part 3  Section 12. The generators are taken from one list of named families, each with a predicate on
+            (r, s) and a kind. The families of kind base generate the base set B: the pairs with r dividing s, the
+            pairs (2, 3) and (3, 4), the powers of two and of three, the caps of one fibre (the cap 7 for s <= 2 r,
+            and for the pairs with s^3 >= 13 r^3 the cap 13 for s <= 3 r and the caps floor(3 j^2 / 2) for j >= 4),
+            and the step from the modulus 3 with the constant 32/7 of Proposition 12.4, which all follow easily
+            from statements that were public before this paper, some of them in preprints. For s <= 60 the program
+            checks that the pairs with s^3 >= 13 r^3 are the pairs that Lemma 2.22 gives with the caps
+            floor(3 j^2 / 2) for j >= 3. The other families are those of the theorems of this paper, and they
+            generate with B the set B+. The
+            closure under composition and multiples is computed for s <= 30 and s <= 60 in two ways, once by
+            repeating the two rules until nothing changes and once in a single pass in the order of increasing s
+            and decreasing r. The output has the counts, the pairs of B+ minus B, the pairs among them with
+            r < s < 2 r, the result without the pairs (2, 3) and
+            (3, 4), the pairs (r, r + 1), the check that each pair of B+ minus B is a pair of Theorem 1.5,
+            the values of q_2 for q_3 = 12 and q_3 = 8, and the pairs outside B+ (the rows r <= 12 for s <= 30 are
+            Table 4).
+
+    Part 4  The examples: the boxes and prisms of Example 3.2, the triangle after
+            Proposition 3.4, the simplices of Example 3.6 for 2 <= r <= 8, the lattice points of
+            S_(3,r) for 2 <= r <= 30 from the inequalities W_i(y) >= T and from the description quoted before
+            Proposition 3.5 with N_r = r^3 - 1 and N_2r = 4 (r^3 - 1), the sets of
+            Remark 4.3, the sets of equality of Example 3.7 for 2 <= r <= 13, and
+            Lemma 4.1 for the tetrahedra conv{0, e_1, e_3, (p, q, 1)} with 0 <= p < q <= 30, the points named
+            after its proof for q <= 30, the statements on the tetrahedron of Example 3.14 and on the
+            polytopes with which it is compared there, and the
+            rectangles {0, ..., j r - 1} x {0, ..., r - 2} in rank two for 2 <= r <= 12 and 2 <= j <= 6, and the
+            triangle with the vertices (0, 0), (1, 3), (3, 2) after Theorem 11.7.
+
+    Part 5  Section 3.7. For every set of the four families and every r = 2, ..., 8 and j = 2, 3 such that
+            the set misses a class modulo r, the exact ratio N_jr / (j^2 N_r). The families are the lattice points
+            of dilates m P + v of a fixed list of lattice polytopes P with v = 0 and two rational vectors v (F1),
+            pseudo-random polytopes in a box given by inequalities (F2), pseudo-random lattice simplices (F3), and
+            the boxes with sides at most 12 and the simplices S_(3,r), 2 <= r <= 8 (F4). A set that is a translate
+            of a set seen before is skipped. The output has the number of sets and of cases, the largest ratio, the
+            cases with ratio 1, the cases in which some class modulo r contains points in more than j^2 classes
+            modulo jr, and the cases of sets that meet every class modulo r. On the same sets it tests the bounds of
+            Proposition 2.20, Theorem 1.3(b), Theorem 2.13, and N_jr <= j^2 N_r for
+            j = 2 and 3 (Theorem 1.1).
+
+Every line of the output that begins with CHECK states one fact and ends with yes. The program stops with the
+exit status 1 at the first fact that does not hold.
+
+The theorems of the paper are proved without these programs.
