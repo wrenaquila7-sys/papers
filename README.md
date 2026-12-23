@@ -4,6 +4,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
+| Rényi information combining above order four: a Mellin reduction | deposit pending | 2026-12-23 | [papers/new-renyi-mellin-reduction](papers/new-renyi-mellin-reduction) |
 | Fractional moments of the sharp Möbius divisor sum on integers and reflected primes (version 2 of 2611.01098) | revision pending | 2026-12-23 | [papers/2611.01098/v2](papers/2611.01098/v2) |
 | A missed residue class costs a dimension: residue counts of lattice-convex sets in ranks two and three | deposit pending | 2026-12-23 | [papers/new-missed-residue-class](papers/new-missed-residue-class) |
 | Szego's coefficient conjecture for p-fold symmetric univalent functions holds exactly for p <= 8 | deposit pending | 2026-12-23 | [papers/new-szego-p-fold-symmetric](papers/new-szego-p-fold-symmetric) |

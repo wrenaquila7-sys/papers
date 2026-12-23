@@ -1,0 +1,454 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.05in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Renyi information combining above order four: a Mellin reduction},
+ pdfauthor={Wren Aquila},pdfsubject={Quantum information theory},
+ pdfkeywords={Renyi entropy, information combining, erasure channel, trace inequalities, complete monotonicity}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Lb}{\overline{L}}
+\newcommand{\Gb}{\overline{\mathcal G}}
+\newcommand{\RE}{R\'enyi}
+\newcommand{\Hein}{Hein\"avaara}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[R\'enyi information combining above order four]
+ {R\'enyi information combining above order four:\\ a Mellin reduction}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 94A17. Secondary 81P45, 15A45, 44A10}
+\keywords{\RE\ entropy, information combining, erasure channel, trace inequalities, complete monotonicity, Stieltjes moment problem}
+\begin{document}
+\begin{abstract}
+The erasure bound of Hirche, Guan and Tomamichel for the parity of two independent bits with quantum memories is known for
+$0<a\le4$ and at the orders $5$, $6$ and $7$. For $a>4$ it suffices to prove a trace-power inequality $\Lb_a\ge0$.
+For $0<a<4$ we rewrite a known comparison identity as
+$\Lb_a=-\frac{2\sin\pi a}{\pi}a(a+1)\int_0^\infty w^a\,\Gb(w)\dd w$
+with a single nonnegative kernel $\Gb$ independent of the order. We continue the formula past four
+by Taylor subtraction at infinity. On each interval $(k-1,k)$, $k\ge5$, one sign condition on the
+Taylor remainder suffices. Complete monotonicity of $x\mapsto x^{-5}\Gb(1/x)$ would imply the
+bound at all orders above four. We show that complete monotonicity is equivalent to requiring the
+integer-order defects $k!\,\Lb_{k+4}/(2(k+4)(k+5))$ to form a Stieltjes moment sequence.
+This gives a family of polynomial inequalities between word traces.
+We prove the first of these inequalities beyond positivity, the comparison for the second coefficient at every order together with its
+fourth-order integral form, and the conjectured form to leading order near the commuting set, and we give numerical
+evidence for the full statement.
+\end{abstract}
+\maketitle
+
+\section{Setting and results}
+We use the notation of \cite{A}. A \emph{strict pair} $(A,D)$ consists of a positive definite matrix $A$ and a Hermitian $D$
+with $\|A^{-1/2}DA^{-1/2}\|<1$. For $a>0$ write $b_n=\binom an$ and define $m_n(a,A,D)$ by
+$b_n m_n(a,A,D)=[z^n]\Tr(A+zD)^a$. For strict pairs $(A,D)$, $(B,E)$ put $x_n=m_n(a,A,D)$, $t_n=m_n(a,B,E)$,
+$p_n=m_n(a,A\otimes B,D\otimes E)$, $\delta_n=p_n-x_nt_n$ and
+\[
+ L_a(z)=\Tr(A\otimes B+zD\otimes E)^a-\sum_{n\ge0}b_nx_nt_nz^n,\qquad
+ \Lb_a=L_a(1)+L_a(-1)=2\sum_{n\ \mathrm{even}}b_n\delta_n .
+\]
+By \cite[Section~7]{A}, for $a>3$ the erasure bound \cite[Conjecture V.6]{HGT} at order $a$ holds for all inputs as soon as
+$\Lb_a\ge0$ for all strict pairs (non-strict inputs follow by continuity): the remaining classical term is nonnegative by Hirche's bound \cite[Theorem IV.9 and Lemmas IV.10--11]{Hirche}. For arbitrary pairs the erasure bound is known for $0<a\le4$, with the direction reversed on $(2,3)$
+\cite[Theorem~1]{A}. Earlier integer cases, including TrureTuring's order-four argument, are reviewed in
+\cite[Section~1.3]{A}. Allen \cite[Results A and B]{Allen} proved the bound at orders four, five and six
+for arbitrary pairs and at every integer order $n\ge2$ for a source paired with its entrywise complex conjugate.
+The latter result covers two independent uses of the same binary channel with qubit outputs and the same
+input distribution. Mingulov \cite{Minteger} proved the bound at orders four through seven for arbitrary pairs. The orders five and six are also treated in \cite{A}, and Jones's identity gives $L_5(\pm1)\ge0$ separately
+(\cite[Proposition 6.7.13]{Jones}, \cite[Section 7]{A}).
+Here we reduce all orders $a>4$ to one statement and prove parts of it. The reduction reorganises and extends \cite{A}; the
+paragraphs after the statements say which parts follow from \cite{A} or from other public work.
+
+Let $V=(B+v)^{-1}$, $T=V^{1/2}EV^{1/2}=\sum_jy_jP_j$ (spectral projections) and $V_0=\sum_jP_jVP_j$, and put
+$M_z=A\otimes I+zD\otimes T$. For $u>0$, $v>0$ and $z=\pm1$ define the pinching gap
+\[
+ \gamma_v(u,z)=\Tr\big[M_z^{-1/2}\big((A-u)\otimes V\big)M_z^{-1/2}\big]_+
+ -\Tr\big[M_z^{-1/2}\big((A-u)\otimes V_0\big)M_z^{-1/2}\big]_+\ \ge0,
+\]
+and
+\[
+ \mathcal G(w,z)=\int_0^{\|A\|}\gamma_{w/u}(u,z)\,\frac{\dd u}{u^2},\qquad
+ \Gb(w)=\tfrac12\big(\mathcal G(w,1)+\mathcal G(w,-1)\big),\qquad \varphi(x)=x^{-5}\,\Gb(1/x).
+\]
+None of these depends on $a$. The gap vanishes unless $u$ lies strictly between the extreme eigenvalues of $A$.
+
+\begin{theorem}[Mellin structure]\label{th:mellin}
+For strict pairs, $\Gb$ is bounded and nonnegative on $(0,\infty)$, and $\varphi$ extends to a real-analytic function on
+$[0,\infty)$; write $\varphi(x)=\sum_{j\ge0}c_{j+5}x^j$ near $0$. For $0<a<4$,
+\begin{equation}\label{e:mellin}
+ \Lb_a=-\frac{2\sin\pi a}{\pi}\,a(a+1)\int_0^\infty w^a\,\Gb(w)\dd w .
+\end{equation}
+For non-integer $a\in(4+m,5+m)$, $m\ge0$,
+\begin{equation}\label{e:cont}
+ \Lb_a=-\frac{2\sin\pi a}{\pi}\,a(a+1)\int_0^\infty x^{3-a}\Big[\varphi(x)-\sum_{j=0}^{m}\frac{\varphi^{(j)}(0)}{j!}x^j\Big]\dd x ,
+\end{equation}
+and at the integers $\Lb_{k-1}=2(-1)^{k-1}k(k-1)\,c_k$ for $k\ge5$.
+\end{theorem}
+
+\begin{theorem}[Reductions]\label{th:red}
+Let $m\ge0$.
+\begin{enumerate}
+\item Suppose that $(-1)^{m+1}\big[\varphi(x)-\sum_{j\le m}\varphi^{(j)}(0)x^j/j!\big]\ge0$ for all $x>0$; this holds in
+particular if $(-1)^{m+1}\varphi^{(m+1)}\ge0$ on $(0,\infty)$. Then $\Lb_a\ge0$ for all $a\in(4+m,5+m)$. For $m=0$ the condition reads
+$w^5\Gb(w)\le c_5=\lim_{w\to\infty}w^5\Gb(w)$.
+\item The following are equivalent.
+ \begin{enumerate}
+ \item $\varphi$ is completely monotone on $(0,\infty)$.
+ \item $\mathcal E(a)=\Lb_a\,\Gamma(a-3)/(a(a+1))$, extended by continuity to $a=1,2,3$, is exponentially convex on $(0,\infty)$.
+ \item $\mathcal E$ is exponentially convex on some open subinterval of $(0,4)$.
+ \item The numbers $s_k=k!\,\Lb_{k+4}/(2(k+4)(k+5))$, $k\ge0$, form a Stieltjes moment sequence.
+ \end{enumerate}
+In that case there is a positive measure $\mu$ on $(0,\infty)$ with
+\begin{equation}\label{e:rep}
+ \Lb_a=\frac{2a(a+1)}{\Gamma(a-3)}\int_0^\infty t^{a-4}\dd\mu(t)\qquad(a>0),
+\end{equation}
+so that $\Lb_a\ge0$ for every $a>3$. The representation also accounts for the zeros of $\Lb_a$ at $a=1,2,3$ and for its sign
+pattern, which is that of $a(a-1)(a-2)(a-3)$.
+\end{enumerate}
+\end{theorem}
+
+For $0<a<4$, formula \eqref{e:mellin} is the comparison identity of \cite[Theorem 7]{A}, written with the positive-part formula
+\cite[Lemma 4]{A}, after the substitution $w=uv$, which removes the order from the kernel. What Theorem~\ref{th:mellin} adds is the
+analyticity of $\varphi$ on $[0,\infty)$ and, with it, the continuation \eqref{e:cont} and the values at the integers. Given Theorem~\ref{th:mellin}, the statements of Theorem~\ref{th:red} follow from Taylor's formula and from
+classical facts about Laplace and Mellin transforms. They are reductions: none of the conditions in them is proved here for
+general pairs.
+
+Beyond positivity, the first of the inequalities in (d) is $s_0s_2\ge s_1^2$, that is $\Lb_4\Lb_6\ge\frac7{15}\Lb_5^2$. Here
+$\Lb_4=\frac23\|[A,D]\|_2^2\|[B,E]\|_2^2$ \cite[(21)]{A} and $\Lb_5=20\,\delta_2$ at $a=5$. This first inequality holds, with room
+to spare; its proof uses only the formulas of \cite{A} at the orders four, five and six and the Cauchy--Schwarz inequality. At
+integer orders $\Lb_p=2\sum_{n\ \mathrm{even}}\binom pn\delta_n$ is a polynomial in the four matrices, and no positivity or
+strictness is needed.
+
+\begin{proposition}[The first Hankel inequality]\label{pr:hankel}
+For all Hermitian matrices $A,D$ and $B,E$,
+\[
+ \Lb_4\,\Lb_6\ \ge\ \tfrac{14}{25}\,\Lb_5^2 .
+\]
+In particular $s_0s_2\ge s_1^2$. The constant $\frac{14}{25}$ is best possible.
+\end{proposition}
+
+\begin{theorem}[The second coefficient]\label{th:two}
+Let $A,B>0$ and $D,E$ be Hermitian (the second moments are defined without strictness). Then $\delta_2\ge0$ for
+$a\in(0,2]\cup[3,\infty)$ and $\delta_2\le0$ for $a\in[2,3]$. For $a\notin\{2,3\}$ equality holds if and only if
+$[A,D]=0$ or $[B,E]=0$.
+\end{theorem}
+
+\begin{theorem}[Fourth-order form of the second coefficient]\label{th:twoint}
+Under the hypotheses of Theorem~\ref{th:two} there is an explicit positive measure $R_2$ on $(0,\infty)$, independent of $a$
+and vanishing if and only if $[A,D]=0$ or $[B,E]=0$, with
+\[
+ \delta_2=a(a+1)(a-2)(a-3)\int_0^\infty\kappa^{a-4}\dd R_2(\kappa)\qquad(a>0),
+\]
+equivalently $2b_2\delta_2=a^2(a+1)(a-1)(a-2)(a-3)\int\kappa^{a-4}\dd R_2$. Theorem~\ref{th:two} follows at once.
+\end{theorem}
+
+Some cases of Theorem~\ref{th:two} are known or follow easily from known results. At $a=1$ the inequality $\delta_2\ge0$ is the
+quadratic product inequality for
+resolvent moments: for positive numerators it is due to Jones \cite[Theorem 6.4.1]{Jones}, and in general it follows from the
+case $n=2$ of Henry's permutation-resolvent inequality \cite[Proposition 2.2]{Henry}; see also \cite{YQ} and
+\cite[Section 3]{A}. For the other orders $0<a\le4$ the inequalities of Theorem~\ref{th:two}, without the equality statement,
+follow from \cite[Corollary 8]{A}: replacing $D,E$ by $\lambda D,\lambda E$ multiplies $\delta_n$ by $\lambda^{2n}$, so that
+$L_a(1)=b_2\delta_2\lambda^4+O(\lambda^6)$ as $\lambda\to0$. At $a=4,5,6$ the sign of $\delta_2$ follows from
+\cite[(21) and Section 6.2]{A}. At an integer order $p\ge4$, $\delta_2$ is the covariance, for $g$ uniformly distributed on
+$\{0,\dots,p-2\}$, of $\Tr A^gDA^{p-2-g}D$ and $\Tr B^gEB^{p-2-g}E$; both are nondecreasing functions of $|g-\frac{p-2}2|$, so
+$\delta_2\ge0$ by Chebyshev's sum inequality.
+
+The next statement uses the fourth-order trace inequality of Kumar and Meka \cite[Theorem 9]{KM}: for Hermitian
+$X=\sum_ix_iu_iu_i^*$, $Y=\sum_jy_jv_jv_j^*$ and $f$ with $f''$ convex on the relevant interval,
+$\Tr f(X+Y)\le\sum_{i,j}|u_i^*v_j|^2f(x_i+y_j)$, with the reverse inequality when $f''$ is concave.
+
+\begin{remark}[A known consequence of \cite{KM}]
+The same theorem gives a two-sided Golden--Thompson bound. It is due to Pei \cite[Theorem 1 and the preceding paragraph]{Pei},
+who gives the following argument and proves the bound as the case $r=1$ of a sharp inequality for
+$\Tr(e^{X/r}e^{Y/r})^r$, $r\ge1$. Theorem 9 of \cite{KM} applied to $f(x)=e^x-\frac{e^{\alpha}}{24}x^4$ and to $f(x)=e^x-\frac{e^{\beta}}{24}x^4$, where
+$\alpha$ and $\beta$ are the smallest and largest sums of an eigenvalue of $X$ and one of $Y$, gives (using the convex and the concave halves of the theorem)
+\[
+ \frac{e^{\alpha}}{24}\|[X,Y]\|_2^2\le\Tr e^Xe^Y-\Tr e^{X+Y}\le\frac{e^{\beta}}{24}\|[X,Y]\|_2^2 ,
+\]
+since the coupling exceeds the fourth moment of $X+Y$ by $\|[X,Y]\|_2^2$ while the moments of order at most three agree.
+The same device gives the bounds for the cosine and the sine in \cite[Corollary 13(v)]{KM}.
+\end{remark}
+
+\begin{proposition}[Near the commuting set]\label{pr:near}
+Let $(A,D)$ be a strict pair of any finite dimension, $B=\mathrm{diag}(\beta_k)>0$ and $E_\eta=\mathrm{diag}(\epsilon_k)+\eta E_o$
+with $|\epsilon_k|<\beta_k$ and $E_o$ Hermitian with zero diagonal, and put $C_z(a)=[\eta^2]\,L_a(z)$ for $z=\pm1$. Then
+\[
+ C_z(a)=\frac{a(a+1)}2\sum_{k\ne l}|(E_o)_{kl}|^2r_{kl}^2\int_0^1\Big[\sum_{i,j}W_{ij}\big((1-t)x_i+ty_j\big)^a
+ -\Tr\big((1-t)X_0+tX_1\big)^a\Big]\dd t ,
+\]
+where $X_0=\beta_kA+z\epsilon_kD$, $X_1=\beta_lA+z\epsilon_lD$ have eigenvalues $x_i$, $y_j$ and eigenvector overlaps $W_{ij}$, and
+$r_{kl}=(\beta_l-\beta_k)/(\beta_l\epsilon_k-\beta_k\epsilon_l)$; terms with $\beta_l\epsilon_k=\beta_k\epsilon_l$ are defined by
+continuity. Moreover $C_z(3)=0$, $C_z(a)\ge0$ for $a>3$, and $C_z(a)>0$ for $a>3$ if and only if $[A,D]\ne0$ and $[B,E_o]\ne0$, that
+is, some nonzero entry of $E_o$ joins distinct eigenvalues of $B$; no condition on the ratios $\epsilon_k/\beta_k$ is needed. At
+four, $C_z(4)=\frac13\|[A,D]\|_2^2\|[B,E_o]\|_2^2$. The sign and equality statements hold for $[\eta^2]\,\Lb_a=C_1(a)+C_{-1}(a)$ as well, with the
+value $\frac23\|[A,D]\|_2^2\|[B,E_o]\|_2^2$ at four; by symmetry the roles of the two pairs may be exchanged.
+\end{proposition}
+
+\begin{conjecture}\label{cj}
+For strict pairs $\varphi$ is completely monotone. More strongly, $\Gb$ is a Stieltjes function of order five,
+$\Gb(w)=\int(w+\lambda)^{-5}\dd\rho(\lambda)$ with $\rho\ge0$; equivalently
+$\Lb_a=\frac1{12}a^2(a^2-1)(a-2)(a-3)\int\lambda^{a-4}\dd\rho(\lambda)$ for all $a>0$.
+\end{conjecture}
+
+Theorem~\ref{th:twoint} is the second-coefficient part of the stronger form; Proposition~\ref{pr:near} gives the order-five form
+to leading order near the commuting set. The stronger form is a fourth-order comparison. For a function $F$ on $(0,\infty)$ put
+$(\mathsf HF)(x)=\int_0^1\frac{1-s}{s}F(sx)\dd s$ and $\mathsf DF=(x^2F')'$, so that $\mathsf Hx^a=x^a/(a(a+1))$ and
+$\mathsf Dx^a=a(a+1)x^a$, and let
+\[
+ \Lambda(F)=\sum_{z=\pm1}\Big[\Tr(\mathsf HF)(A\otimes B+zD\otimes E)
+ -\iint(\mathsf DF)(xx'+zyy')\dd\mu_{A,D}(x,y)\dd\mu_{B,E}(x',y')\Big]
+\]
+for $F\in C^2(0,\infty)$ such that $F$ and $\mathsf DF$ are $O(x^\kappa)$ at $0$ for some $\kappa>0$, with the tracial joint spectral
+measures of \cite{TJ}. By \cite[(7)]{A}, $\Lambda(x^a)=\Lb_a/(a(a+1))$ for $a>0$. The stronger form says that
+$\Lambda(F)=\frac1{12}\int F''''\dd\rho$ for $F=x^a$, $a>0$. It is equivalent to $\Lambda((x-t)_+^3)\ge0$ for every $t>0$, with
+$\rho=2\Lambda((x-t)_+^3)\dd t$. Indeed, for $a>3$ we have $x^a=\frac16\int_0^\infty(x^a)''''(t)(x-t)_+^3\dd t$, and $\Lambda$ may be
+applied under the integral, so $\Lambda(x^a)=\frac16\int_0^\infty(x^a)''''(t)\Lambda((x-t)_+^3)\dd t$; uniqueness of the Mellin
+transform gives one direction, and the other follows on $a>3$ and then for all $a>0$ by Landau's theorem as in the proof of
+Theorem~\ref{th:red}. So the stronger form says that $\Lambda$ is nonnegative on the cone generated by the truncated cubes, that is,
+on functions with $F''''\ge0$ that vanish near $0$. The comparison identity of \cite{A} gives the sign of $\Lambda(x^a)$ only for
+$0<a\le4$. Fourth-order comparisons of the same
+kind are known for the free and classical convolutions \cite{Hconv} (see also \cite{Soong}) and for the sum of two Hermitian
+matrices against the coupling of their spectra \cite{KM}.
+
+\section{Proofs}
+\subsection*{Theorem~\ref{th:mellin}}
+By the positive-part formula of Liu, Hirche and Cheng \cite{LHC} in the form of \cite[Lemma 4]{A}, with $S=A\otimes I$ and
+$W=I\otimes V$, the pinching loss of \cite[(14)]{A} is $G_a(v,z)=a(a+1)\int_0^{\|A\|}u^{a-1}\gamma_v(u,z)\dd u$, since
+$W(S-u)=(A-u)\otimes V$; the gap is nonnegative because the pinching commutes with $M_z$. The comparison identity
+\cite[Theorem 7]{A} gives, for $0<a<4$, $L_a(z)=-\frac{\sin\pi a}{\pi}\int_0^\infty v^aG_a(v,z)\dd v$. The integrand is
+nonnegative, so Fubini and the substitution $w=uv$ at fixed $u$ (with $v^au^{a-1}\dd v=w^au^{-2}\dd w$) give
+\eqref{e:mellin}. Boundedness follows from $\gamma\le C\|V\|$.
+
+For the expansion put $\varepsilon=1/v$. The matrix $Y=M_z^{-1/2}((A-u)\otimes V)M_z^{-1/2}$ is congruent to $(A-u)\otimes V$,
+so its inertia is that of $(A-u)\otimes I$ for all $\varepsilon$ and $z$. Away from the spectrum of $A$ the positive spectral projection of
+$Y/\varepsilon$ is a Riesz projection, analytic in $(u,\varepsilon)$ near $\varepsilon=0$. At an eigenvalue $\alpha_i$ the
+eigenvalues of $Y$ that cross zero form one cluster, identically zero at $u=\alpha_i$; its Riesz projection is analytic on a
+fixed polydisc, and the trace of $Y$ on it vanishes on $u=\alpha_i$. Hence
+$\Tr[Y]_+=A_i(u,\varepsilon)+(\alpha_i-u)_+B_i(u,\varepsilon)$ with $A_i,B_i$ jointly analytic. The pinched term is
+$\Tr[Vf_u(T)]$ for an analytic function $f_u$, by holomorphic functional calculus, so no eigenprojection of $T$ is differentiated.
+Therefore $\gamma_v(u,z)=\sum_k\gamma_k(u,z)v^{-k}$ converges uniformly in $u$. The decay $G_a=O(v^{-5})$ for every $a>0$
+\cite[Lemma 6]{A} forces $\int u^{a-1}\gamma_k(u)\dd u=0$ for all $a>0$ and $k\le4$, hence $\gamma_k=0$ for $k\le4$. So
+$\Gb(w)=\sum_{k\ge5}c_kw^{-k}$ converges for large $w$. The same argument at finite $v$ gives real analyticity of $\varphi$ on $(0,\infty)$: near any
+$(\alpha_i,v_0)$ with $v_0>0$ the cluster argument applies unchanged (the kernel of $Y$ at $u=\alpha_i$ has the dimension of that of
+$(A-\alpha_i)\otimes I$, by congruence), so $\Tr[Y]_+$ and the pinched term again have the form $A_i+(\alpha_i-u)_+B_i$ with $A_i,B_i$ jointly
+analytic in $(u,v)$; hence, after splitting the $u$-interval at the eigenvalues of $A$, the integral $\mathcal G(w,z)$ is
+real-analytic in $w>0$. Together with the expansion at infinity, $\varphi$ is real-analytic on $[0,\infty)$.
+
+With $x=1/w$, $\int_0^\infty w^a\Gb\dd w=\int_0^\infty x^{3-a}\varphi(x)\dd x$ is the Mellin transform of $\varphi$ at $4-a$. Since
+$\varphi$ is smooth at $0$ and $O(x^{-5})$ at infinity, the Cauchy--Saalsch\"utz argument continues it to $4-a\in(-m-1,-m)$ by
+subtracting the Taylor polynomial of degree $m$; it has at most simple poles at the integers $a\ge4$, with residues $-c_{a+1}$. The left
+side of \eqref{e:mellin} is analytic in $a$ on $\Re a>0$ (each term $b_nx_nt_n$ is entire, the moments at integers $a<n$ being
+defined by removal as in \cite{A}, and the convergence argument of \cite[Section 5]{A} for $0<\Re a<4$ applies on every compact
+subset of $\Re a>0$), and the zeros of $\sin\pi a$ cancel the poles, which gives
+\eqref{e:cont} and the integer values.
+
+\subsection*{Theorem~\ref{th:red}}
+(1) On $(4+m,5+m)$ the sign of $-\sin\pi a$ is $(-1)^{m+1}$; apply \eqref{e:cont} and Taylor's formula with integral remainder.
+(2) If $\varphi(x)=\int e^{-xt}\dd\mu(t)$ then the Mellin transform is $\Gamma(4-a)\int t^{a-4}\dd\mu$, and
+$-\frac{\sin\pi a}{\pi}\Gamma(4-a)=1/\Gamma(a-3)$ gives \eqref{e:rep}, hence (b), (c) and, at the integers, (d).
+Conversely, if (c) holds then $\mathcal E$ is a Laplace transform of a positive measure on that interval (Bernstein--Widder). The function
+$\mathcal E=2\,\mathrm{Mellin}[\varphi](4-a)/\Gamma(4-a)$ is analytic on $\Re a>-1$, so by Landau's theorem the representation cannot
+stop at a finite abscissa and holds on $(-1,\infty)$; uniqueness of the Mellin transform on $0<4-a<5$ gives (a). If (d) holds
+with a representing measure $\mu$, take any $r>0$ smaller than the radius of convergence of the Taylor series of $\varphi$ at $0$.
+Since $s_k=(-1)^k\varphi^{(k)}(0)$, Cauchy's estimate gives $s_k\le Ck!\,r^{-k}$, hence $\int e^{\theta t}\dd\mu<\infty$ for
+$\theta<r$; then $\psi(x)=\int e^{-xt}\dd\mu$ is analytic on
+$\Re x>-r$ with the Taylor coefficients of $\varphi$ at $0$, and since both are real-analytic on $[0,\infty)$, $\psi=\varphi$.
+
+\subsection*{Proposition~\ref{pr:hankel}}
+Write $D$ in an eigenbasis of $A$ with eigenvalues $\alpha_i$, and let $\mathfrak m$ be the positive measure on unordered pairs
+$\{i,l\}$ with mass $|D_{il}|^2(\alpha_i-\alpha_l)^2$. With $s,t$ denoting the two eigenvalues of a pair, put
+\[
+ c=\|[A,D]\|_2^2=2\int\dd\mathfrak m,\qquad h=\int(s+t)\dd\mathfrak m,\qquad
+ \ell=\int(s+t)^2\dd\mathfrak m,\qquad q=\int(s-t)^2\dd\mathfrak m,
+\]
+and let $c',h',\ell',q'$ be the same quantities for $(B,E)$. By \cite[(21)]{A}, $\Lb_4=\frac23cc'$. At order five
+$\delta_2=hh'/4$ and $\delta_4=0$ \cite[Section 6.2]{A}, so $\Lb_5=5hh'$. At order six \cite[Section 6.2]{A} gives
+$25\,\delta_2=6h_2h_2'+4\ell\ell'-2(\ell h_2'+h_2\ell')$ with $h_2=\int(s^2+st+t^2)\dd\mathfrak m=\frac14(3\ell+q)$, that is
+\[
+ 25\,\delta_2=\tfrac{35}8\,\ell\ell'+\tfrac58(\ell q'+q\ell')+\tfrac38\,qq'\ \ge\ \tfrac{35}8\,\ell\ell' ,
+\]
+and the same formula for $25\,\delta_4$ with the roles of $A$ and $D$, and of $B$ and $E$, exchanged, so that $\delta_4\ge0$.
+Since $\Lb_6=30(\delta_2+\delta_4)$, we get $\Lb_6\ge\frac{21}4\ell\ell'$. By the Cauchy--Schwarz inequality
+$h^2\le\int\dd\mathfrak m\int(s+t)^2\dd\mathfrak m=\frac12c\,\ell$, and likewise $h'^2\le\frac12c'\ell'$. Hence
+\[
+ \Lb_4\Lb_6\ \ge\ \tfrac72\,(c\,\ell)(c'\ell')\ \ge\ 14\,h^2h'^2=\tfrac{14}{25}\Lb_5^2 .
+\]
+Finally $s_0=\Lb_4/40$, $s_1=\Lb_5/60$ and $s_2=\Lb_6/42$, so $s_0s_2\ge s_1^2$ is the inequality
+$\Lb_4\Lb_6\ge\frac7{15}\Lb_5^2$, and $\frac{14}{25}>\frac7{15}$. For the last assertion take $A=I+\vartheta H$, $D=\vartheta K$,
+$B=I+\vartheta H'$, $E=\vartheta K'$ with $[H,K]\ne0$ and $[H',K']\ne0$. As $\vartheta\to0$ we have $s+t=2+O(\vartheta)$ on the support
+of $\mathfrak m$, so $h=c\,(1+O(\vartheta))$, $\ell=2c\,(1+O(\vartheta))$ and $q=O(\vartheta^2)c$, while $\delta_4=O(\vartheta^4)\delta_2$ at order six
+(the measure for the exchanged letters carries the factors $|A_{il}|^2=O(\vartheta^2)$ and squared eigenvalue differences and sums
+of $D$, each $O(\vartheta^2)$). Hence every inequality above becomes an equality in the limit.
+
+\subsection*{Theorems~\ref{th:two} and~\ref{th:twoint}}
+In an eigenbasis of $A$ one has $x_2=\sum_{ij}|D_{ij}|^2\chi(\alpha_i,\alpha_j)$ with $\chi(x,y)=\int_0^1((1-t)x+ty)^{a-2}\dd t$,
+by the Daleckii--Krein formula for $\frac12\frac{\dd^2}{\dd z^2}\Tr(A+zD)^a$ (this is \cite[(28)]{A}, stated there for $a\ge2$; the
+derivation holds for all $a>0$), likewise for $t_2$ and $p_2$. After symmetrisation
+$\delta_2=\sum|D_{ij}|^2|E_{kl}|^2K(\alpha_i,\alpha_j;\beta_k,\beta_l)$ with
+$K(x,y;u,w)=\frac12(\chi(xu,yw)+\chi(xw,yu))-\chi(x,y)\chi(u,w)$. Write $x,y=e^{p\pm\sigma}$, $u,w=e^{r\pm\tau}$ with
+$\sigma,\tau\ge0$, $c=a-1$, $X=\sigma+\tau$, $Y=\sigma-\tau$, $q=\cosh\theta$ and $\Phi_c(q)=\sinh(c\theta)/(c\sinh\theta)$, which is
+even in $c$. Homogeneity and the product-to-sum formulas give
+\begin{align*}
+ K&=e^{(a-2)(p+r)}\Big[\tfrac12\big(\Phi_c(\cosh X)+\Phi_c(\cosh Y)\big)
+   -\frac{1}{\cosh X-\cosh Y}\int_{\cosh Y}^{\cosh X}\Phi_c(q)\dd q\Big]\\
+  &=e^{(a-2)(p+r)}\int\omega(q)\Phi_c''(q)\dd q ,
+\end{align*}
+the trapezoid error with Peano kernel $\omega(q)=(q-\cosh Y)(\cosh X-q)/(2(\cosh X-\cosh Y))\ge0$ on $[\cosh Y,\cosh X]$. For all
+complex $c$ and $q>1$,
+\[
+ \Phi_c''(q)=(c^2-1)(c^2-4)\int_{-\theta}^{\theta}e^{cs}\,\frac{(q-\cosh s)^2}{4(q^2-1)^{5/2}}\dd s .
+\]
+Indeed the kernel $\mathbf 1_{|s|\le\theta}/(2\sinh\theta)$ has two-sided Laplace transform $\Phi_c(q)$, the even kernel
+$(2e^{-|s|}-e^{-2|s|})/12$ has transform $1/((c^2-1)(c^2-4))$ for $|c|<1$, and their convolution $Z$ is twice differentiable in $q$
+with $\partial_q^2Z=(q-\cosh s)_+^2/(4(q^2-1)^{5/2})$; both sides are entire in $c$. Since $(c^2-1)(c^2-4)=a(a+1)(a-2)(a-3)$ and
+$e^{(a-2)(p+r)}e^{(a-1)s}=\kappa^{a-4}e^{2(p+r)+3s}$ for $\kappa=e^{p+r+s}$,
+\[
+ K=a(a+1)(a-2)(a-3)\int\kappa^{a-4}\dd R_K(\kappa),\qquad \dd R_K=e^{2(p+r)+3s}\varrho(s)\dd s\ \text{ at }\kappa=e^{p+r+s},
+\]
+with $\varrho(s)=\int\omega(q)(q-\cosh s)_+^2(4(q^2-1)^{5/2})^{-1}\dd q\ge0$, which vanishes identically if and only if $\sigma=0$ or
+$\tau=0$. Summing against $|D_{ij}|^2|E_{kl}|^2$ gives Theorem~\ref{th:twoint} with $R_2=\sum|D_{ij}|^2|E_{kl}|^2R_{K_{ijkl}}$, and
+$[A,D]_{ij}=(\alpha_i-\alpha_j)D_{ij}$ gives the equality statement. Theorem~\ref{th:two} follows from the sign of
+$a(a+1)(a-2)(a-3)$. (A direct proof of Theorem~\ref{th:two} for $c\ge0$ uses only the sign of the second derivative of
+$G=c\,\Phi_c$ in $q$: $G$ solves $(1-q^2)G''-3qG'+(c^2-1)G=0$, so $\Psi=(q^2-1)G''$ satisfies
+$(\Psi(q^2-1)^{3/2})'=(c^2-4)(q^2-1)^{3/2}G'$ with $\Psi$ bounded at $q=1$, and $G'\ge0$ for $c\ge1$, $G'\le0$ for $0\le c\le1$.)
+
+\subsection*{Proposition~\ref{pr:near}}
+Fix $z=\pm1$ and write $f(x)=x^a$, $F=f'$, $N=a(a+1)$ and $d=\|A^{-1/2}DA^{-1/2}\|<1$. The tracial representation
+\cite[(7), (8)]{A} gives
+\[
+ L_a(z)=\Tr f(A\otimes B+zD\otimes E_\eta)-N\int\Tr f(xB+zyE_\eta)\dd\mu_{A,D}(x,y)
+\]
+with the tracial joint spectral measure $\mu_{A,D}$ of \cite{TJ}, a positive measure carried by $\{|y|\le dx\}$ (by the support property in \cite[Section 3]{A} applied to $(A,D/d)$; the case $D=0$ is trivial) with
+$\int x^a\dd\mu_{A,D}<\infty$. Both terms are analytic in $\eta$ near $0$. For the first, the matrix at $\eta=0$ is block diagonal
+with blocks $\beta_kA+z\epsilon_kD\ge(\beta_k-d|\epsilon_k|)A>0$. For the second,
+$\Tr f(xB+zyE_\eta)=x^a\Tr f(B+z(y/x)E_\eta)$ with $|y/x|\le d$ extends analytically to a common disc in $\eta$ on which it is
+bounded by a constant times $x^a$; so the integral may be expanded term by term. At $\eta=0$ the two terms agree block by block,
+by \cite[(7)]{A}. The linear terms vanish because $E_o$ has zero diagonal.
+
+For a Hermitian matrix $H=\sum_i\lambda_iw_iw_i^*$ and a Hermitian $K$, the Daleckii--Krein formula gives
+$[\eta^2]\Tr f(H+\eta K)=\frac12\sum_{i,j}F^{[1]}(\lambda_i,\lambda_j)|w_i^*Kw_j|^2$, with the divided difference
+$F^{[1]}(s,t)=(F(s)-F(t))/(s-t)$ and $F^{[1]}(s,s)=F'(s)$. For an ordered pair $k\ne l$ let $X_0=\beta_kA+z\epsilon_kD=\sum_ix_iu_iu_i^*$
+and $X_1=\beta_lA+z\epsilon_lD=\sum_jy_jv_jv_j^*$, so that $W_{ij}=|u_i^*v_j|^2$, and put $p=\beta_kx+z\epsilon_ky$,
+$q=\beta_lx+z\epsilon_ly$ for $(x,y)$ in the support of $\mu_{A,D}$. Applying the formula to both terms (in the first, the
+eigenvectors are $u_i\otimes e_k$ on the $k$-th block) we get
+\begin{equation}\label{e:hess}
+ C_z(a)=\frac12\sum_{k\ne l}|(E_o)_{kl}|^2\Big[\sum_{i,j}F^{[1]}(x_i,y_j)|u_i^*Dv_j|^2-N\int y^2F^{[1]}(p,q)\dd\mu_{A,D}\Big].
+\end{equation}
+The bracket is continuous in $(\epsilon_k,\epsilon_l)$. Let $\Delta=\beta_l\epsilon_k-\beta_k\epsilon_l$ and assume first that
+$\Delta\ne0$. Then $\beta_lX_0-\beta_kX_1=z\Delta D$ and $\beta_lp-\beta_kq=z\Delta y$, hence
+$|u_i^*Dv_j|^2=\Delta^{-2}(\beta_lx_i-\beta_ky_j)^2W_{ij}$, and the bracket in \eqref{e:hess} equals $\Delta^{-2}\mathcal J(g)$ for
+$g(p,q)=(\beta_lp-\beta_kq)^2F^{[1]}(p,q)$, where
+\[
+ \mathcal J(g)=\sum_{i,j}W_{ij}\,g(x_i,y_j)-N\int g(p,q)\dd\mu_{A,D}.
+\]
+The functional $\mathcal J$ vanishes on $pF(p)$, $qF(p)$, $pF(q)$ and $qF(q)$. For instance
+$\sum_{i,j}W_{ij}y_jF(x_i)=\Tr X_1F(X_0)$, and differentiating $\Tr f(X_0+sX_1)=N\int f(p+sq)\dd\mu_{A,D}$, an instance of
+\cite[(7)]{A}, at $s=0$ gives $\Tr X_1F(X_0)=N\int qF(p)\dd\mu_{A,D}$; the other three are similar. Now let $h(r)=(r^2F(r))'=Nr^a$.
+Since $\int_0^1h((1-t)p+tq)\dd t$ is the divided difference of $r^2F(r)$ at $p,q$, a direct computation gives, for all real
+$\sigma,\tau$,
+\begin{align*}
+ (\sigma p-\tau q)^2F^{[1]}(p,q)={}&(\sigma-\tau)^2\int_0^1h\big((1-t)p+tq\big)\dd t\\
+ &+\tau\big((2\sigma-\tau)p-\tau q\big)F(p)-\sigma\big(\sigma p+(\sigma-2\tau)q\big)F(q).
+\end{align*}
+Apply $\mathcal J$ with $\sigma=\beta_l$, $\tau=\beta_k$. The last two terms are annihilated, and since $(1-t)p+tq$ is the scalar
+pencil of $X_t=(1-t)X_0+tX_1$, \cite[(7)]{A} gives
+$\mathcal J\big(h((1-t)p+tq)\big)=N\big[\sum_{i,j}W_{ij}((1-t)x_i+ty_j)^a-\Tr X_t^a\big]$. Hence the bracket in \eqref{e:hess} is
+$N r_{kl}^2\int_0^1[\sum_{i,j}W_{ij}((1-t)x_i+ty_j)^a-\Tr X_t^a]\dd t$, which is the stated formula. For $\Delta=0$ the term is
+the limit of this expression, by the continuity of the bracket in \eqref{e:hess}.
+
+For the sign, the bracket $\Psi_t(f)=\sum_{i,j}W_{ij}f((1-t)x_i+ty_j)-\Tr f(X_t)$ is linear in $f$ and vanishes on cubic polynomials,
+since the two sides have equal moments of order at most three. For $a>3$, $x^a=\frac16\int_0^\infty(x^a)''''(c)\,(x-c)_+^3\dd c$ on
+$x>0$, hence
+\[
+ \Psi_t(x^a)=\frac{a(a-1)(a-2)(a-3)}6\int_0^\infty c^{a-4}\,\Psi_t\big((x-c)_+^3\big)\dd c .
+\]
+Here $\Psi_t((x-c)_+^3)\ge0$ by the main lemma of Kumar and Meka \cite[Lemma 4]{KM}, applied to $(1-t)X_0$ and $tX_1-c$ (it is the
+case $f(x)=(x-c)_+^3$ of \cite[Theorem 9]{KM}); the integration against $c^{a-4}$ is the argument of \cite[proof of Theorem 1]{KM}
+with a real exponent. Moreover
+$\int_0^\infty\Psi_t((x-c)_+^3)\dd c=\frac14\Psi_t(x^4)=\frac14t^2(1-t)^2\|[X_0,X_1]\|_2^2$. Since
+$[X_0,X_1]=z(\beta_k\epsilon_l-\beta_l\epsilon_k)[A,D]$, this gives
+\begin{align*}
+ C_z(a)&=\frac{a^2(a^2-1)(a-2)(a-3)}{12}\int_0^\infty c^{a-4}\dd\rho_z(c),\\
+ \rho_z&=\sum_{k\ne l}|(E_o)_{kl}|^2r_{kl}^2\Big(\int_0^1\Psi_t\big((x-c)_+^3\big)\dd t\Big)\dd c\ \ge0 .
+\end{align*}
+The first line was derived for $a>3$; both of its sides are analytic in $a$ (the measure $\rho_z$ has compact support in
+$(0,\infty)$, as shown next), so it holds for every $a>0$.
+Each summand of $\rho_z$ vanishes for $c$ outside the interval spanned by the spectra of $X_0$ and $X_1$, a compact subset of $(0,\infty)$, and
+has total mass $\frac1{120}|(E_o)_{kl}|^2r_{kl}^2(\beta_k\epsilon_l-\beta_l\epsilon_k)^2\|[A,D]\|_2^2
+=\frac1{120}|(E_o)_{kl}|^2(\beta_k-\beta_l)^2\|[A,D]\|_2^2$. In the dependent case $\beta_l\epsilon_k=\beta_k\epsilon_l$ the summand is
+the weak limit of these measures as $\epsilon_k$ varies: their masses and supports are uniformly bounded, and their moments of
+all orders converge by the continuity of the bracket in \eqref{e:hess} at $a=4,5,\ldots$. Thus $\rho_z$ is a positive measure
+on a compact subset of $(0,\infty)$, and its total mass is $\frac1{120}\|[A,D]\|_2^2\|[B,E_o]\|_2^2$. This gives $C_z(a)\ge0$ for $a>3$, the
+value at four, and $C_z(a)>0$ for $a>3$ exactly when $\rho_z\ne0$, that is, when both commutators are nonzero; $C_z(3)=0$
+because $\Psi_t$ vanishes on cubic polynomials. So at this order the stronger form of Conjecture~\ref{cj} holds, with
+$\rho=\rho_1+\rho_{-1}$.
+
+\section{Numerical evidence}
+We tested condition (d) of Theorem~\ref{th:red} in exact rational arithmetic for integer-rounded pairs: the Hankel matrices
+$[s_{i+j}]$ and $[s_{i+j+1}]$, of size up to $14$, were positive definite for about $1900$ pairs of dimensions $2$ to $4$,
+including identical and complex-conjugate partners, pairs with repeated eigenvalues of $A$, and perturbations of erasure forms
+with relative contrast up to $1-10^{-6}$. In the main batch of $700$ pairs we tested $(s_k)$ through $p=30$ and the corresponding
+order-five sequences of Conjecture~\ref{cj} through $p=24$. Both tests passed, as they did in a separate
+batch of $28$ runs through $p=36$. In control tests through $p=24$, removing the factorial led to failures on
+all $35$ pairs tested, and the normalisation $\Lb_p/(p(p-1)(p-2)(p-3))$ failed on $92$ of $120$ pairs.
+Commuting pairs gave zero. A numerical search evaluated the Stieltjes continued-fraction coefficients
+$\alpha_j$ of $(s_k)$ exactly on integer-rounded pairs. The smallest observed ratio
+$\alpha_j/(\lceil j/2\rceil\alpha_1)$ was about $0.20$, for nearly scalar pairs.
+
+We then computed $\Lb_p$ exactly at $91$ orders up to $p=4000$ for one high-contrast example of
+dimensions three and two. The largest eigenvalues of $A+D$ and $A-D$ were $6000$ and $5992$.
+Although $B\pm E$ have rank one, replacing $(D,E)$ by $(D/q,qE)$ with $q=999/1000$ gives strict
+pairs and leaves $\Lb_p$ unchanged. We used $13$ windows of seven consecutive indices, the last
+ending at $k=3996$. All $91$ values of $s_k$ and all $117$ Hankel determinants
+$\det[s_{k+i+j}]_{0\le i,j<m}$ with $m=2,3,4$ lying wholly within a window were positive.
+A Stieltjes moment sequence requires only nonnegativity in these tests. Without the factorial
+there was a negative determinant in every window. Floating-point
+Hankel tests of $\mathcal E(a)$ on $a\in[0.3,10.7]$ and quadrature tests of the signs of the finite differences of $\varphi$ for
+perturbed erasure forms found no violation. For the $z$-averaged gap
+$\overline\gamma_v(u)=\frac12(\gamma_v(u,1)+\gamma_v(u,-1))$ at fixed $u$, ball-arithmetic tests on grids of $(u,v)$ found
+$v\mapsto v^5\overline\gamma_v(u)$ increasing, as in the case $m=0$ of Theorem~\ref{th:red}(1), and its finite differences in $1/v$
+had the signs of complete monotonicity. For some fixed $u$, however, numerical tests of the order-five form for
+$v\mapsto\overline\gamma_v(u)$ gave negative Hankel determinants. This suggests that the stronger
+part of Conjecture~\ref{cj} may require averaging in $u$.
+
+
+
+\begin{thebibliography}{99}
+\bibitem{A} W. Aquila, \emph{Erasure bounds for \RE\ information combining with quantum side information}, 21 December 2026,
+\href{https://github.com/wrenaquila7-sys/papers/tree/e22bf9f87aaaf8d7687c75d034a82bbcebc3ffb6/papers/new-renyi-erasure}{github.com/wrenaquila7-sys/papers}
+(commit \texttt{e22bf9f}; the numbering is that of this version).
+\bibitem{Allen} A. Allen, \emph{The quantum R\'enyi BEC bound of Hirche, Guan and Tomamichel at orders four to six, and for
+conjugate pairs at every integer order}, draft, November 2026,
+\href{https://github.com/ashtonwallen/math-notes/blob/41ef021949cc0e209466211cf8e795b13600214c/quantum-combining/email_package/note.tex}{github.com/ashtonwallen/math-notes}
+(commit \texttt{41ef021}, 29 November 2026).
+\bibitem{HGT} C. Hirche, X. Guan and M. Tomamichel, \emph{Chain rules for \RE\ information combining}, ISIT 2023, 204--209;
+numbering of \arx{2305.02589v1}.
+\bibitem{Henry} K. Henry, \emph{A sharp quantum information-combining bound for rank-one-block and qubit side information},
+4 November 2026, \href{https://doi.org/10.5281/zenodo.23925454}{doi:10.5281/zenodo.23925454}.
+\bibitem{Hirche} C. Hirche, \emph{\RE\ bounds on information combining}, 29 April 2020, \arx{2004.14408}.
+\bibitem{Hconv} O. \Hein, \emph{Convolution comparison measures}, 10 February 2026, \arx{2602.10373}.
+\bibitem{TJ} O. \Hein, \emph{Tracial joint spectral measures}, Invent. Math. \textbf{239} (2025), 505--526; \arx{2310.03227}.
+\bibitem{Jones} M. Jones, \emph{Continuity, testing regions and fragility of quantum channel divergences}, 29 October 2026,
+\href{https://hexagonmath.org/2610.00611v1}{Hexagon 2610.00611v1}, Chapter 6.
+\bibitem{KM} R. Kumar and R. Meka, \emph{A non-commutative binomial theorem, extensions, and applications},
+25 November 2026, \arx{2611.33774}.
+\bibitem{LHC} P.-C. Liu, C. Hirche and H.-C. Cheng, \emph{Layer cake representations for quantum divergences}, 9 July 2025,
+\arx{2507.07065}.
+\bibitem{Minteger} mingulov, \emph{Prove HGT V.6 at orders four through seven with exact erasure equality}, formal-research,
+\href{https://github.com/mingulov/formal-research/pull/10}{pull request 10}, 15 December 2026.
+\bibitem{Pei} Y. R. Pei, \emph{Sharp commutator remainders for refined BMV word means}, version 1, 9 December 2026,
+\href{https://doi.org/10.5281/zenodo.25027821}{doi:10.5281/zenodo.25027821}.
+\bibitem{YQ} Y. Qian, \emph{Bounds for binary information combining with quantum memories}, Physics Commons,
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4109}{issue 4109}, 20 December 2026.
+\bibitem{Soong} C.-X. Soong, \emph{Higher-order convex orders under free additive convolution}, 28 September 2026, \arx{2609.35901}.
+\end{thebibliography}
+\end{document}
