@@ -36,7 +36,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 | The simplex bound for coverings of the three-sphere | deposit pending | 2026-12-20 | [papers/new-three-sphere-covering](papers/new-three-sphere-covering) |
 | A nonuniform last vertex on vertex-transitive graphs | deposit pending | 2026-12-20 | [papers/new-aldous-fill-last-vertex](papers/new-aldous-fill-last-vertex) |
 | Extremal cover times, hitting times and Kemeny's constant on regular graphs | deposit pending | 2026-12-21 | [papers/new-aldous-fill-regular-extrema](papers/new-aldous-fill-regular-extrema) |
-| Two distances in a finite-dimensional normed space | deposit pending | 2026-12-20 | [papers/new-swanepoel-two-distances](papers/new-swanepoel-two-distances) (Lean files: [two-distances-lean](https://github.com/wrenaquila7-sys/two-distances-lean)) |
+| Two distances in a finite-dimensional normed space | [2612.06279v1](https://hexagonmath.org/abs/2612.06279v1) | 2026-12-23 | [papers/2612.06279](papers/2612.06279) (Lean files: [two-distances-lean](https://github.com/wrenaquila7-sys/two-distances-lean)) |
 | The 24-cell conjecture for Voronoi cells of unit-ball packings | [2612.04522v1](https://hexagonmath.org/abs/2612.04522v1) | 2026-12-20 | [papers/2612.04522](papers/2612.04522) (ancillary files: [24-cell-ancillary](https://github.com/wrenaquila7-sys/24-cell-ancillary)) |
 | Four intervals without semiprimes beside reflected blocks of consecutive primes | [2612.03655v1](https://hexagonmath.org/abs/2612.03655v1) | 2026-12-18 | [papers/2612.03655](papers/2612.03655) |
 | Practical shifted primes under the Elliott–Halberstam conjecture | [2612.03161v1](https://hexagonmath.org/abs/2612.03161v1) | 2026-12-17 | [papers/2612.03161](papers/2612.03161) |
