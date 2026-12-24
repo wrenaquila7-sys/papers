@@ -7,7 +7,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 | Rényi information combining above order four: a Mellin reduction | deposit pending | 2026-12-23 | [papers/new-renyi-mellin-reduction](papers/new-renyi-mellin-reduction) |
 | Fractional moments of the sharp Möbius divisor sum on integers and reflected primes (version 2 of 2611.01098) | revision pending | 2026-12-23 | [papers/2611.01098/v2](papers/2611.01098/v2) |
 | A missed residue class costs a dimension: residue counts of lattice-convex sets in ranks two and three | deposit pending | 2026-12-23 | [papers/new-missed-residue-class](papers/new-missed-residue-class) |
-| Szego's coefficient conjecture for p-fold symmetric univalent functions holds exactly for p <= 8 | deposit pending | 2026-12-23 | [papers/new-szego-p-fold-symmetric](papers/new-szego-p-fold-symmetric) |
+| Szego's coefficient conjecture for p-fold symmetric univalent functions holds exactly for p <= 8 | deposit pending | 2026-12-23, revised 2026-12-24 | [papers/new-szego-p-fold-symmetric](papers/new-szego-p-fold-symmetric) |
 | Discrete monotonicity in rank three for the moduli three and four | deposit pending | 2026-12-22 | [papers/new-discrete-monotonicity-rank-three](papers/new-discrete-monotonicity-rank-three) |
 | The simplex bound for coverings of the four-sphere | deposit pending | 2026-12-22 | [papers/new-four-sphere-covering](papers/new-four-sphere-covering) |
 | Residue classes of separated convex sets modulo three and four, and the Betke-Henk-Wills inequality for q_4 = 3 (version 2) | deposit pending | 2026-12-22 | [papers/new-betke-henk-wills-dimension-four](papers/new-betke-henk-wills-dimension-four) |
