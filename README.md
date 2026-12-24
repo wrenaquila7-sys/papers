@@ -36,7 +36,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 | Coverings by equal spherical caps and the simplex bound | deposit pending | 2026-12-22 | [papers/new-sphere-cap-covering](papers/new-sphere-cap-covering) |
 | A deterministic second-order bound for spherical discrepancy | deposit pending | 2026-12-20 | [papers/new-spherical-discrepancy](papers/new-spherical-discrepancy) |
 | Hadwiger's conjecture on the Wills functional | deposit pending | 2026-12-21 | [papers/new-hadwiger-wills](papers/new-hadwiger-wills) |
-| An improved lower bound for the density of ball coverings in three dimensions | deposit pending | 2026-12-20 | [papers/new-ball-covering-density](papers/new-ball-covering-density) |
+| An improved lower bound for the density of ball coverings in three dimensions | deposit pending | 2026-12-20, revised 2026-12-24 | [papers/new-ball-covering-density](papers/new-ball-covering-density) |
 | The simplex bound for coverings of the three-sphere | [2612.06836v1](https://hexagonmath.org/abs/2612.06836v1) | 2026-12-20 | [papers/2612.06836](papers/2612.06836) |
 | A nonuniform last vertex on vertex-transitive graphs | deposit pending | 2026-12-20 | [papers/new-aldous-fill-last-vertex](papers/new-aldous-fill-last-vertex) |
 | Extremal cover times, hitting times and Kemeny's constant on regular graphs | deposit pending | 2026-12-21, revised 2026-12-24 | [papers/new-aldous-fill-regular-extrema](papers/new-aldous-fill-regular-extrema) |
