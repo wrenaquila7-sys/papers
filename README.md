@@ -39,7 +39,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 | An improved lower bound for the density of ball coverings in three dimensions | deposit pending | 2026-12-20, revised 2026-12-24 | [papers/new-ball-covering-density](papers/new-ball-covering-density) |
 | The simplex bound for coverings of the three-sphere | [2612.06836v1](https://hexagonmath.org/abs/2612.06836v1) | 2026-12-20 | [papers/2612.06836](papers/2612.06836) |
 | A nonuniform last vertex on vertex-transitive graphs | deposit pending | 2026-12-20 | [papers/new-aldous-fill-last-vertex](papers/new-aldous-fill-last-vertex) |
-| Extremal cover times, hitting times and Kemeny's constant on regular graphs | deposit pending | 2026-12-21, revised 2026-12-24 | [papers/new-aldous-fill-regular-extrema](papers/new-aldous-fill-regular-extrema) |
+| Extremal cover times, hitting times and Kemeny's constant on regular graphs | [2612.07424v1](https://hexagonmath.org/abs/2612.07424v1) | 2026-12-21, revised 2026-12-24 | [papers/2612.07424](papers/2612.07424) |
 | Two distances in a finite-dimensional normed space | [2612.06279v1](https://hexagonmath.org/abs/2612.06279v1) | 2026-12-23 | [papers/2612.06279](papers/2612.06279) (Lean files: [two-distances-lean](https://github.com/wrenaquila7-sys/two-distances-lean)) |
 | The 24-cell conjecture for Voronoi cells of unit-ball packings | [2612.04522v1](https://hexagonmath.org/abs/2612.04522v1) | 2026-12-20 | [papers/2612.04522](papers/2612.04522) (ancillary files: [24-cell-ancillary](https://github.com/wrenaquila7-sys/24-cell-ancillary)) |
 | Four intervals without semiprimes beside reflected blocks of consecutive primes | [2612.03655v1](https://hexagonmath.org/abs/2612.03655v1) | 2026-12-18 | [papers/2612.03655](papers/2612.03655) |
