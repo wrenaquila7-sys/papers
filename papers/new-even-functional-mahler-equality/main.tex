@@ -1,0 +1,505 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The equality cases of the even functional Mahler inequality},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Convex geometry, December 2026},
+  pdfkeywords={functional Mahler inequality, inverse Santalo inequality, volume product, Hanner polytopes, Legendre transform, log-concave functions, equality cases, deficit estimate, entropy-transport inequality, 52A40, 26B25, 52A20, 49Q22}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{smt}{Symmetric Mahler theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\f}{\varphi}
+\newcommand{\p}{\psi}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\I}{\mathcal I}
+\newcommand{\gap}{\Delta}
+\newcommand{\av}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\dd}{\,d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand{\datename}{\textit{Dated}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title[Equality in the even functional Mahler inequality]{The equality cases of the even functional\\ Mahler inequality}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 52A40. Secondary 26B25, 52A20, 49Q22}
+\keywords{Functional Mahler inequality, inverse Santal\'o inequality, volume product, Hanner polytopes, Legendre transform, log-concave functions, equality cases, deficit estimate, entropy--transport inequality}
+
+\begin{document}
+\begin{abstract}
+Using the symmetric Mahler theorem with its equality cases, proved in a preprint of OpenAI with a Lean formalization (see also Fradelizi and Lin), we determine the equality cases of the even functional Mahler inequality in every dimension, as conjectured by Fradelizi and Meyer. For an even convex function $\varphi$ on $\mathbb R^n$ with $0<\int e^{-\varphi}<\infty$ and Legendre transform $\varphi^*$, the product $M$ of the integrals of $e^{-\varphi}$ and $e^{-\varphi^*}$ equals $4^n$ exactly when, up to an additive constant and almost everywhere, $\varphi$ is the sum of a norm on a subspace and of the convex indicator of a symmetric convex body in a complementary subspace, where the unit ball of the norm and the body are linear images of Hanner polytopes. This was known for unconditional functions and in dimension two. We also prove a deficit estimate, which uses only the inequality part of the theorem. Put $\delta=1-(4^n/M)^{1/2}$. Then the mean values of $\varphi(x)-2\varphi(x/2)+\varphi(0)$ and of the same expression for $\varphi^*$, with respect to the probability densities proportional to $e^{-\varphi}$ and $e^{-\varphi^*}$, have sum at most $C_n\delta^{1/2}$, with the constant $C_n=\sqrt{1536}\,(n+4)^2$ depending on the dimension. As a consequence, the symmetric entropy--transport inequality that is equivalent to the functional inequality is strict for every pair of symmetric log-concave probability measures with essentially continuous densities. The proof builds on Chen's formula for the mass of the double $s$-polar. We keep a first-order loss in the limiting argument of Fradelizi and Meyer and apply it to both $\varphi$ and $\varphi^*$ at a centred scale, for which the first-order terms of the two weights cancel.
+\end{abstract}
+\maketitle
+
+\section{Results}
+
+For a convex function $\f\colon\R^n\to\R\cup\{+\infty\}$ that is not identically $+\infty$, write
+\[
+ \f^*(y)=\sup_{x\in\R^n}\big(\ip{x}{y}-\f(x)\big),\qquad
+ \calM(\f)=\int_{\R^n}e^{-\f(x)}\dd x\int_{\R^n}e^{-\f^*(y)}\dd y
+\]
+for its Legendre transform and, when $0<\int e^{-\f}<\infty$, its functional volume product, with the convention $e^{-\infty}=0$. The functional Mahler inequality for even functions states that $\calM(\f)\ge4^n$ whenever $\f$ is even and $0<\int e^{-\f}<\infty$. This paper determines its equality cases, proves a quantitative form of the inequality, and records a consequence for an equivalent inequality between entropy and transport cost.
+
+A convex body is a compact convex set with nonempty interior, and it is called symmetric if it is symmetric about the origin. For a symmetric convex body $B\subset\R^d$ write $B^\circ=\{y:\ip{x}{y}\le1\text{ for all }x\in B\}$ for its polar, $\|x\|_B=\inf\{t>0:x\in tB\}$ for its gauge, which is a norm, and $|B|$ for its volume. Write $\iota_B$ for the convex indicator of a set $B$, equal to zero on $B$ and to $+\infty$ outside. The standard Hanner polytopes in $\R^d$ are the convex bodies obtained from the interval $[-1,1]$ by finitely many operations of taking Cartesian products and polars. In this paper a Hanner polytope in a real vector space $E$ of dimension $k\ge1$, for instance in $\R^k$ itself, is any image of a standard Hanner polytope in $\R^k$ under a linear isomorphism $\R^k\to E$. In the space $E=\{0\}$ the set $\{0\}$ counts as a Hanner polytope. In positive dimensions these are the linear Hanner bodies of \cite{OAI}, where they are built from intervals by products and convex hulls of unions, which is the same class because the polar of a product is the convex hull of the union of the polars \cite[Lemma 2.1]{OAI}. All our results rest on the following theorem.
+
+\begin{smt}[{\cite[Theorem 1.1]{OAI}}]
+For every $d\ge1$ and every symmetric convex body $B\subset\R^d$,
+\[
+ |B|\,|B^\circ|\ \ge\ \frac{4^d}{d!}\,,
+\]
+with equality if and only if $B$ is a Hanner polytope.
+\end{smt}
+
+The theorem is proved in the preprint \cite{OAI}. Its inequality and its characterization of equality are both formalized in Lean in the repository that accompanies \cite{OAI}, whose scope note states that the functional inequalities deduced from the theorem are not included \cite{OAILean}. A second proof, which builds on \cite{OAI}, is given by Fradelizi and Lin \cite[Theorem 1.1 with $\tau=0$]{FL}. We state each of our results under the assumption of this theorem, or of its inequality alone, so that the reader sees what the proof rests on. The results of the present paper are not formalized.
+
+\begin{theorem}\label{thm:main}
+Assume the symmetric Mahler theorem. Let $n\ge1$ and let $\f\colon\R^n\to\R\cup\{+\infty\}$ be an even convex function with $0<\int e^{-\f}<\infty$. Then $\calM(\f)\ge4^n$. Equality holds if and only if there are complementary linear subspaces $U$ and $V$ of\/ $\R^n$, Hanner polytopes $H\subset U$ and $D\subset V$, and a number $a\in\R$ such that
+\begin{equation}\label{split}
+ \f(u+v)=a+\|u\|_H+\iota_D(v)
+ \qquad\text{for almost every }(u,v)\in U\times V.
+\end{equation}
+If\/ $\f$ is lower semicontinuous and $\calM(\f)=4^n$, then \eqref{split} holds for every $(u,v)\in U\times V$.
+\end{theorem}
+
+One of the two subspaces may be $\{0\}$. Then, up to the constant, $\f$ agrees almost everywhere with a norm with a Hanner polytope as unit ball or with the convex indicator of a Hanner polytope.
+
+Theorem~\ref{thm:main} is the equality part of a conjecture of Fradelizi and Meyer \cite[Remark 3, p.~1437]{FM}, in the formulation of Fradelizi and Nakhle \cite[Conjecture 1]{FN}. See also \cite[Conjecture 4 and Remark 11]{FMZ}. For even functions the functional volume product of \cite{FM}, which is minimized over translations, coincides with $\calM(\f)$ \cite[p.~34]{FMZ}. For lower semicontinuous $\f$ the inequality $\calM(\f)\ge4^n$ in every dimension is \cite[Corollary 1.2]{OAI}, deduced there from the symmetric Mahler theorem by the limiting argument of Fradelizi and Meyer \cite[Proposition 1(a)]{FM}. For the normalized lower semicontinuous representative (Section~\ref{sec:norm}), equality was characterized for unconditional functions, including $n=1$, by Fradelizi, Gordon, Meyer and Reisner \cite[Theorem 2]{FGMR}, and for $n=2$ by Fradelizi and Nakhle \cite[Theorem 12]{FN}. The limiting argument does not give the equality case, as Fradelizi and Meyer note \cite[Remark 2, p.~1437]{FM}. See also \cite[Section 1.3]{OAI} and, for the limit $s\to0$ of the corresponding inequalities for $s$-concave functions, \cite[Remark 3.4]{FN2}. For the general functional inequality, with constant $e^n$, Pullagurla \cite[Theorem 1 and Corollary 3]{P} obtains the equality cases by a reduction in a fixed dimension to the Mahler theorem for general convex bodies. As noted in \cite[Section 5]{P}, that reduction does not address the equality cases of the even inequality, with constant $4^n$, for $n\ge3$.
+
+Our second result is quantitative. For $\f$ as in Theorem~\ref{thm:main} one also has $0<\int e^{-\f^*}<\infty$ (Section~\ref{sec:norm}). For $f\in\{\f,\f^*\}$ let $\mu_f$ be the probability measure on $\R^n$ with density $e^{-f}/\int e^{-f}$, and put
+\[
+ d_f(x)=f(x)-2f(x/2)+f(0),\qquad \gap(f)=\int d_f\dd\mu_f .
+\]
+The function $d_f$ is defined on the convex symmetric set $\{f<\infty\}$, which has full $\mu_f$-measure. It is twice the midpoint convexity gap of $f$ on the segment $[0,x]$. Thus $d_f\ge0$, and $d_f(x)=0$ exactly when $f$ is affine on $[0,x]$.
+
+\begin{theorem}\label{thm:gap}
+Assume the inequality in the symmetric Mahler theorem. Let $n\ge1$ and let $\f$ be as in Theorem~\ref{thm:main}. Then
+\begin{equation}\label{gap}
+ 1-\sqrt{\frac{4^n}{\calM(\f)}}\ \ge\
+ \frac{\big(\gap(\f)+\gap(\f^*)\big)^2}{1536\,(n+4)^4}.
+\end{equation}
+\end{theorem}
+
+The constant depends on the dimension, and we have not tried to optimize it. Both gaps vanish when $\f$ is a norm or the convex indicator of a symmetric convex body, whatever the body. So \eqref{gap} measures how far $\f$ and $\f^*$ are from being linear on the segments from the origin inside their domains. It does not bound a distance from $\f$ to the functions in \eqref{split}, and in particular it says nothing on the distance of a convex body to the Hanner polytopes. The estimate of \cite[Remark 4.2]{Chen} for negative powers comes with the same kind of caveat.
+
+\begin{remark}
+The square in \eqref{gap} cannot be replaced by a power smaller than one. Let $H\subset\R^n$ be a Hanner polytope, $0<\varepsilon\le1$ and $\f_\varepsilon(x)=(\|x\|_H-\varepsilon)_+$. Then $\f_\varepsilon^*(y)=\varepsilon\|y\|_{H^\circ}+\iota_{H^\circ}(y)$, and integration over the level sets of the two gauges, with $n!\,|H|\,|H^\circ|=4^n$, gives
+\[
+ \frac{\calM(\f_\varepsilon)}{4^n}
+ =\sum_{j=0}^n\frac{\varepsilon^j}{j!}\cdot n\int_0^1r^{n-1}e^{-\varepsilon r}\dd r
+ \ \le\ n\int_0^1r^{n-1}e^{\varepsilon(1-r)}\dd r
+ \ \le\ 1+\frac{\varepsilon+\varepsilon^2}{n+1}\,,
+\]
+where the last step uses $e^t\le1+t+t^2$ for $0\le t\le1$. Since $1-x^{-1/2}\le(x-1)/2$ for $x\ge1$, the left side of \eqref{gap} is at most $(\varepsilon+\varepsilon^2)/(2n+2)$. On the other hand $d_{\f_\varepsilon}(x)=\min\{(\|x\|_H-\varepsilon)_+,\varepsilon\}$ and $d_{\f_\varepsilon^*}=0$, and the set $2\varepsilon H$ has $\mu_{\f_\varepsilon}$-measure at most $(2\varepsilon)^n/n!$. Hence $\gap(\f_\varepsilon)+\gap(\f_\varepsilon^*)\ge\varepsilon\big(1-(2\varepsilon)^n/n!\big)$. As $\varepsilon\to0$ the left side of \eqref{gap} is therefore at most $(1+o(1))/(2n+2)$ times the sum of the two gaps. We do not know whether \eqref{gap} holds with the first power of that sum and another constant.
+\end{remark}
+
+\subsection*{What the proofs use}
+We use the Brunn--Minkowski inequality in Section~\ref{sec:weights}. Our only input on volume products is the symmetric Mahler theorem. Its functional corollaries in \cite{OAI} are not used. The inequality $\calM(\f)\ge4^n$ is contained in \eqref{gap}, and the proof of Proposition~\ref{prop:et} contains the inequality of \cite[Corollary 1.3]{OAI}. Theorem~\ref{thm:gap} uses the inequality of the symmetric Mahler theorem in the dimensions $n+m$ with $m\ge1$, and does not use its characterization of equality. Sections~\ref{sec:norm} to~\ref{sec:weights} show in fact, from the inequality alone, that $\calM(\f)=4^n$ holds if and only if \eqref{split} holds with symmetric convex bodies $H\subset U$ and $D\subset V$ that attain equality in the symmetric Mahler inequality in their own dimensions. For the normalized lower semicontinuous representative this is the splitting conjectured in \cite[Remark 3]{FM}. The characterization of equality in the symmetric Mahler theorem enters only at the end, for the two bodies $H$ and $D$, in dimensions at most $n$. In dimensions two and three that characterization was known earlier. It is due to Reisner \cite{Reisner} in dimension two and to Iriyeh and Shibata \cite{IS} in dimension three, see also \cite{FHMRZ} and the survey \cite[Section 3]{FMZ}. Thus for $n=3$ the proof of Theorem~\ref{thm:main} uses only the inequality part of the symmetric Mahler theorem together with these earlier results.
+
+\subsection*{Method, and the relation to the work of Chen}
+We use the cube lift of Fradelizi and Meyer \cite[proof of Proposition 1(a)]{FM}, see also \cite[Remark 11]{FMZ}, which Fradelizi and Meyer describe as inspired by Artstein, Klartag and Milman \cite{AKM}. We apply it to $\p=\f^*$ and we decouple its scale $L$ from the auxiliary dimension $m$ (Section~\ref{sec:lift}). Our starting point is Chen's study of the mass of the double $s$-polar \cite{Chen}. In the notation of \cite[Section 1]{Chen}, take $s=-1/p$ with $p=n+m$ and $g=(1+\f/L)^{-p}$, for $\f$ normalized as in Section~\ref{sec:norm}. By \cite[Lemma 2.1]{Chen} the double $s$-polar of $g$ is $(1+F/L)^{-p}$, where $F$ is the truncated conjugate of Section~\ref{sec:lift}. Hence the quantity $A$ of Lemma~\ref{lemma:polar} equals $I(g)-D_p(g)$, the mass of $g$ minus Chen's deficit. This identity appears in the proof of \cite[Theorem 1.2]{Chen}. Moreover the symmetric Mahler inequality for our lifted body, used in Section~\ref{sec:pair}, is equivalent to the first inequality of \cite[Theorem 1.2]{Chen} for this $g$. In these terms the bound \eqref{polar} of Lemma~\ref{lemma:polar} is a lower bound for $D_p(g)$ that retains the midpoint gaps of $\f$. Here \cite[Theorem 1.1]{Chen} gives $D_p(g)\ge\frac{n}{(2n+3)p}\|g-\mathbf1_{\{g\ge1/2\}}\|_1$ since $g(0)=1$. The bound \eqref{polar} can also be obtained from Chen's radial identity \cite[(3.2)]{Chen} by an integration by parts along rays. The inequality $D_p(g)\ge0$ itself, which is Conjecture 1.7 of \cite{FN2}, was proved in all dimensions by Ye \cite{Ye} and by Chen \cite[Theorem 1.1]{Chen}.
+
+A direct limit $p\to\infty$ in \cite[Theorem 1.2]{Chen} does not give Theorem~\ref{thm:main}. The stability constant in \cite[Remark 4.2]{Chen} grows linearly in $p$, and the class of extremal functions changes from multiples of indicators of Hanner polytopes to the functions in \eqref{split}. What we add is a first-order analysis. We keep the radial loss in Lemma~\ref{lemma:polar}, we apply the lift to both $\f$ and $\p$, and we take the scale $L$ at the arithmetic mean of $m+1,\dots,m+n$. With this choice the first-order terms in $1/L$ of the two weights that appear cancel, and the midpoint loss remains.
+
+\subsection*{What is new}
+To our knowledge, Theorem~\ref{thm:main} is new for $n\ge3$. For $n\le2$ and for unconditional functions it was known \cite{FGMR,FN}, and our proof of these cases is different but uses the symmetric Mahler inequality in all dimensions. The inequality itself follows from \cite[Corollary 1.2]{OAI} by lower semicontinuous regularization. Once the symmetric Mahler theorem and Chen's formula for the mass of the double $s$-polar \cite{Chen} are available, the proof is short. Its new ingredient is a first-order version of the limiting argument of Fradelizi and Meyer, as described above. The same computation gives Theorem~\ref{thm:gap}. We know of no earlier deficit estimate of this kind for general even functions in all dimensions. Proposition~\ref{prop:et} in Section~\ref{sec:et} states that the symmetric entropy--transport inequality of \cite[Corollary 1.3]{OAI} is always strict. It is a short consequence of Theorem~\ref{thm:main} and of Gozlan's variational argument \cite{G}. In discussing the unconditional case, Fradelizi, Gozlan, Sadovsky and Zugmeyer \cite[p.~7, after (19)]{FGSZ} already note nonattainment in Gozlan's Gaussian formulation, their (18). To our knowledge the proof for the full class in Proposition~\ref{prop:et} is new for $n\ge2$. The remaining steps, namely the splitting in Section~\ref{sec:norm} and the reduction to convex bodies, are elementary convex analysis with precedents in \cite{FGMR} and \cite[Lemma 18]{FN}.
+
+\section{Normalization, and \texorpdfstring{Theorem~\ref{thm:main} from Theorem~\ref{thm:gap}}{Theorem 1 from Theorem 2}}\label{sec:norm}
+
+Let $\f$ be as in Theorem~\ref{thm:main} and $\p=\f^*$. Since $\f$ is even and convex, $\f(0)\le\f(x)$ for every $x$, and $\f(0)$ is finite. The set $\dom\f=\{\f<\infty\}$ is convex and symmetric and has positive measure, so it contains a ball centred at the origin. Let $\bar\f$ be the lower semicontinuous hull of $\f$, the function whose epigraph is the closure of the epigraph of $\f$. It agrees with $\f$ outside the boundary of $\dom\f$, which is a null set, and it has the same Legendre transform. Passing from $\f$ to $\bar\f-\f(0)$ replaces $\p$ by $\p+\f(0)$. It changes neither $\calM(\f)$, nor the measures $\mu_\f$ and $\mu_\p$, nor the function $d_\p$, and it changes $d_\f$ only on a null set.
+
+We call $(\f,\p)$ a \emph{normalized pair} if $\f$ is an even lower semicontinuous convex function on $\R^n$ with $\f(0)=0$ and $0<\int e^{-\f}<\infty$, and $\p=\f^*$. Then $\f\ge0$, and $\p$ is even, lower semicontinuous and convex with $\p\ge0$, $\p(0)=0$ and $\p^*=\f$. By \cite[Lemma 2]{FN} there are $\alpha,\beta>0$ such that
+\[
+ \alpha|x|-1\le\f(x)\le1+\iota_{\{|x|\le\beta\}}(x),\qquad
+ \beta|y|-1\le\p(y)\le1+\iota_{\{|y|\le\alpha\}}(y)
+\]
+for all $x,y\in\R^n$, where $|\cdot|$ is the Euclidean norm. In particular $0<\int e^{-\p}<\infty$ and $(\p,\f)$ is again a normalized pair, so every statement about a normalized pair may be applied with the two functions exchanged. For $f\in\{\f,\p\}$ we write $\I(f)=\int e^{-f}$. In a normalized pair $d_f(x)=f(x)-2f(x/2)$ and $0\le d_f\le f$ on $\dom f$. By the first paragraph it suffices to prove Theorem~\ref{thm:gap} for normalized pairs. This is done in Sections~\ref{sec:lift} to~\ref{sec:weights}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} given Theorem~\ref{thm:gap}]
+Let $(\f,\p)$ be a normalized pair. The inequality $\calM(\f)\ge4^n$ is contained in \eqref{gap}. Assume that $\calM(\f)=4^n$. Then $\gap(\f)=\gap(\p)=0$ by \eqref{gap}.
+
+\emph{Support functions.} Since $d_\f$ is continuous on $\Int\dom\f$ and the density of $\mu_\f$ is positive there, $d_\f=0$ on $\Int\dom\f$. So $\f$ is affine on $[0,x]$ for each $x\in\Int\dom\f$ (compare \cite[Lemma 3]{FGMR}). Put $C=\{\p=0\}$, a symmetric compact convex set, and $h_C(x)=\sup_{y\in C}\ip{x}{y}$. Let $x\in\Int\dom\f$ and let $b$ be a subgradient of $\f$ at $x/2$. The subgradient inequalities at the points $0$ and $x$ read $0\ge\f(x/2)-\ip{b}{x/2}$ and $\f(x)\ge\f(x/2)+\ip{b}{x/2}$. Since $\f(x/2)=\f(x)/2$ they give $\ip{b}{x}=\f(x)$. Therefore $\p(b)=\ip{b}{x/2}-\f(x/2)=0$, that is $b\in C$, and $\f(x)=\ip{b}{x}\le h_C(x)$. The opposite inequality $\f\ge h_C$ holds everywhere because $\f=\p^*$. Write $K=\overline{\dom\f}$ and $J=\overline{\dom\p}$. For $x\in K$ the points $(1-1/j)x$ lie in $\Int\dom\f$, so lower semicontinuity of $\f$ and continuity of $h_C$ give $\f(x)\le h_C(x)$. Hence $\f=h_C$ on $K$. Exchanging the two functions we obtain
+\begin{equation}\label{truncated}
+ \f=h_C+\iota_K,\qquad
+ \p=h_D+\iota_J,\qquad\text{where } C=\{\p=0\},\ D=\{\f=0\}.
+\end{equation}
+
+\emph{Splitting.} We show that the two identities in \eqref{truncated} force a linear splitting. Compare \cite[Lemma 18]{FN} in the lower semicontinuous case with prescribed subspaces, and the splitting along coordinates in the unconditional case \cite[proof of Theorem 2]{FGMR}. Let $V=(\spn C)^\perp$. By symmetry of $C$, $h_C(x)=0$ exactly when $x\in V$, so $D=K\cap V$. Since $K$ contains a ball centred at the origin, $D$ spans $V$. By the second identity in \eqref{truncated}, $C=J\cap(\spn D)^\perp=J\cap\spn C$. Let $U=\{u\in\R^n:K+u=K\}$, a linear subspace because $K$ is closed, convex and symmetric. The slice $K\cap U^\perp$ equals the orthogonal projection of $K$ to $U^\perp$, and it is bounded. Otherwise there would be points $x_j\in K\cap U^\perp$ with $|x_j|\to\infty$ and $x_j/|x_j|\to e$. Since $K$ is closed, convex and symmetric and contains the origin, the whole line $\R e$ would lie in $K$. For $x\in K$ and $t\in\R$ the points $(1-1/j)x+(1/j)(jte)$ of $K$ tend to $x+te$, so $e\in U$, which contradicts $e\in U^\perp$ and $|e|=1$. Consequently $\p(y)\le h_K(y)<\infty$ for $y\in U^\perp$, that is $U^\perp\subset J$. The subspace $U^\perp\cap\spn C$ is then contained in the bounded set $J\cap\spn C=C$, so it is $\{0\}$ and $\dim\spn C\le\dim U$. Also $U\cap V\subset K\cap V=D$ is bounded, so $U\cap V=\{0\}$ and $\dim U\le n-\dim V=\dim\spn C$. It follows that $U$ and $V$ are complementary. Nothing here requires $U$ and $V$ to be orthogonal. For $u\in U$ and $v\in V$ one has $u+v\in K$ exactly when $v\in K$, that is when $v\in D$, and $h_C(u+v)=h_C(u)$. The restriction of $h_C$ to $U$ is a norm, because it vanishes only on $U\cap V$. Let $H\subset U$ be its unit ball. Then $H$ and $D$ are symmetric convex bodies in $U$ and $V$, and \eqref{truncated} becomes
+\[
+ \f(u+v)=\|u\|_H+\iota_D(v)\qquad(u\in U,\ v\in V).
+\]
+
+\emph{Reduction to convex bodies.} Let $k=\dim U$ and choose a linear isomorphism $A\colon\R^k\times\R^{n-k}\to\R^n$ that maps the two factors onto $U$ and $V$. Then $\f\circ A(s,t)=\|s\|_{H'}+\iota_{D'}(t)$ for the symmetric convex bodies $H'=A^{-1}H\subset\R^k$ and $D'=A^{-1}D\subset\R^{n-k}$. The Legendre transform of $\f\circ A$ is $\p\circ(A^{-1})^{\top}$, and it equals $\iota_{H'^\circ}(\sigma)+\|\tau\|_{D'^\circ}$ at $(\sigma,\tau)$. The two Jacobians cancel in the product, and $\int e^{-\|s\|_{H'}}\dd s=k!\,|H'|$ by integration over the level sets. This is the computation of \cite[Remarks 1 and 3]{FGMR} and \cite[p.~2]{FN}, carried over to sums that need not be orthogonal by linear invariance. Hence
+\[
+ \calM(\f)=\big(k!\,|H'|\,|H'^\circ|\big)\big((n-k)!\,|D'|\,|D'^\circ|\big),
+\]
+where a factor in dimension zero is read as $1$. By the symmetric Mahler inequality the two factors are at least $4^k$ and $4^{n-k}$. So $\calM(\f)=4^n$ forces equality in both, and by the equality part of the symmetric Mahler theorem $H'$ and $D'$ are Hanner polytopes. Then so are $H$ and $D$, in $U$ and $V$. Conversely, for every function of the form \eqref{split} with Hanner polytopes $H$ and $D$, the same computation gives the value $4^n$ for the product.
+
+\emph{General $\f$.} Let now $\f$ be as in the theorem. If $\calM(\f)=4^n$, the above applies to $\bar\f-\f(0)$. So $\bar\f$ satisfies \eqref{split} at every point, with $a=\f(0)$, and $\f=\bar\f$ almost everywhere, and everywhere if $\f$ is lower semicontinuous. Conversely let $\f$ agree almost everywhere with a function $\f_0$ of the form \eqref{split}. Two convex functions that agree almost everywhere and are finite on a set of positive measure have domains with the same interior, agree on it by continuity, and therefore have the same lower semicontinuous hull. Thus $\bar\f=\f_0$ and $\calM(\f)=\calM(\f_0)=4^n$.
+\end{proof}
+
+The restriction to almost every point in \eqref{split} cannot be dropped for functions that are not lower semicontinuous. The convex indicator of an open cube has the same product as the indicator of the closed cube.
+
+\section{The cube lift with a free scale}\label{sec:lift}
+
+Let $(\f,\p)$ be a normalized pair, $m$ a positive integer, $p=n+m$ and $L>0$. Consider
+\[
+ B=\{(y,z)\in\R^n\times\R^m:\p(y)+L\|z\|_\infty\le L\}.
+\]
+This is the lift of \cite[proof of Proposition 1(a)]{FM}, see also \cite[Remark 11]{FMZ}, built on $\p$ and with a free scale $L$ in place of $m$. The set $B$ is a symmetric convex body in $\R^p$. It is closed because $\p$ is lower semicontinuous, bounded because $\p(y)\ge\beta|y|-1$, and it contains a neighbourhood of the origin because $\p\le1$ on a ball centred at the origin and $\p(ty)\le t\p(y)$ for $0\le t\le1$. For fixed $y$ with $\p(y)\le L$ the admissible $z$ form a cube of half-side $1-\p(y)/L$. Hence
+\[
+ |B|=2^m\int_{\R^n}\Big(1-\frac{\p}{L}\Big)_+^m\dd y .
+\]
+Define the truncated conjugate
+\[
+ F(x)=\max_{\p(y)\le L}\big(\ip{x}{y}-\p(y)\big)\qquad(x\in\R^n).
+\]
+The maximum is attained, since the set $\{\p\le L\}$ is compact and $\p$ is lower semicontinuous. The function $F$ is convex, even and Lipschitz, with $0\le F\le\f$. If $\{\p\le L\}$ contains the ball of radius $\rho>0$ centred at the origin, then $F(x)\ge\rho|x|-L$. One has $L+F(x)=\inf_{a\ge1}a\big(L+\f(x/a)\big)$. This is the formula of \cite[Lemma 2.1]{Chen} applied to $1+\f/L$, and an equivalent formula for the double $s$-polar is in \cite[Section 3]{Ye}. Indeed the right side is a finite convex function of $x$, as a partial minimum of a perspective function, and its Legendre transform is $\sup_{a\ge1}a(\p-L)=\p-L+\iota_{\{\p\le L\}}$. We shall not use this formula.
+
+\begin{lemma}\label{lemma:polar}
+The polar body of $B$ has volume $|B^\circ|=2^mA/(m!\,L^n)$, where
+\begin{align}
+ A&=\frac{m}{p}\int_{\R^n}\Big(1+\frac{F}{L}\Big)^{-p}\dd x\label{raw}\\
+  &\le\int_{\dom\f}\Big(1+\frac{\f}{L}\Big)^{-p-1}\Big(1-\frac{d_\f}{L}\Big)_+\dd x .
+ \label{polar}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+A point $(x/L,w)\in\R^n\times\R^m$ lies in $B^\circ$ exactly when $\ip{x}{y}+\|w\|_1(L-\p(y))\le L$ for all $y$ with $\p(y)\le L$, because the supremum of $\ip{w}{z}$ over the cube $\|z\|_\infty\le1-\p(y)/L$ is $\|w\|_1(1-\p(y)/L)$. Let $r(x)$ be the largest $t\ge0$ such that
+\[
+ \ip{x}{y}+t\big(L-\p(y)\big)\le L\qquad\text{for all $y$ with }\p(y)\le L,
+\]
+and put $r(x)=0$ if there is no such $t$. The admissible $t$ form an interval that contains $0$ when it is not empty, and $y=0$ shows that $r\le1$. So the fibre of $B^\circ$ over $x/L$ is the ball of radius $r(x)$ for the norm $\|\cdot\|_1$, or it is empty and $r(x)=0$. Its volume is $(2r(x))^m/m!$ in both cases, and therefore $|B^\circ|=2^mA/(m!\,L^n)$ with $A=\int r^m$. For $0<t\le1$, dividing the displayed condition by $t$ shows that
+\[
+ r(x)\ge t\ \Longleftrightarrow\ F(x/t)\le L(1/t-1).
+\]
+Integrating in layers and substituting $x=tu$ we get
+\[
+ A=m\int_0^1t^{m-1}\big|\{x:F(x/t)\le L(1/t-1)\}\big|\dd t
+ =m\int_{\R^n}\int_0^{(1+F(u)/L)^{-1}}t^{p-1}\dd t\dd u ,
+\]
+which is \eqref{raw}.
+
+Put $W=(1+F/L)^{-p}$. Let $x$ be a point where $F$ is differentiable, and let $y$ attain the maximum in the definition of $F(x)$. Then $y$ is a subgradient of $F$ at $x$, so $y=\nabla F(x)$ and
+\[
+ 0\le\ip{x}{\nabla F(x)}=F(x)+\p(y)\le F(x)+L .
+\]
+The vector field $xW(x)$ is locally Lipschitz, and its divergence is $W$ times $n-p\ip{x}{\nabla F}/(L+F)$ almost everywhere. This divergence is integrable, since it is at most $pW$ in absolute value and $W(x)=O(|x|^{-p})$ with $p>n$. The flux of the field through the sphere of radius $R$ is $O(R^{n-p})$. By the divergence theorem on balls the integral of the divergence over $\R^n$ is zero. With \eqref{raw} and $m/p=1-n/p$ this gives
+\begin{equation}\label{div}
+ A=\int_{\R^n}\Big(1+\frac{F}{L}\Big)^{-p}
+         \Big(1-\frac{\ip{x}{\nabla F(x)}}{L+F(x)}\Big)\dd x
+  =\int_{\R^n}\Big(1+\frac{F}{L}\Big)^{-p-1}\Big(1-\frac{\p(\nabla F(x))}{L}\Big)\dd x .
+\end{equation}
+This is the analogue for the weight $(1+F/L)^{-p}$ of the identity $\int\ip{x}{\nabla V}e^{-V}=n\int e^{-V}$ (compare \cite[Lemma 4.2]{FGZ}).
+
+Let again $x$ be a point of differentiability and $y=\nabla F(x)$. If $\p(y)=L$, the integrand in \eqref{div} vanishes at $x$. Suppose that $\p(y)<L$. Then $y$ maximizes $\ip{x}{\cdot}-\p$ over all of $\R^n$. Otherwise there would be $y'$ with a larger value, and the points $(1-s)y+sy'$ with small $s>0$ would satisfy $\p\le L$ by convexity and would have a larger value than $y$ by concavity of $\ip{x}{\cdot}-\p$. Thus $F(x)=\f(x)$, so that $x\in\dom\f$, and $y$ is a subgradient of $\f$ at $x$. The subgradient inequality at the point $x/2$ gives $\ip{x}{y}\ge2(\f(x)-\f(x/2))=\f(x)+d_\f(x)$, hence
+\[
+ \p(y)=\ip{x}{y}-\f(x)\ \ge\ d_\f(x).
+\]
+The integrand in \eqref{div} is nonnegative, so in this case it is at most $(1+\f/L)^{-p-1}(1-d_\f/L)_+$ at $x$. This proves \eqref{polar}. The argument uses no regularity of the boundary of $\dom\f$. Points outside $\dom\f$, and points where the maximizing $y$ lies on the boundary of $\dom\p$, are covered by the two cases.
+\end{proof}
+
+In the notation of \cite{Chen}, with $s=-1/p$ and $g=(1+\f/L)^{-p}$, the right side of \eqref{raw} is $I(g)-D_p(g)$, as in the proof of \cite[Theorem 1.2]{Chen}. For this $g$ the lifted body in the proof of \cite[Lemma 4.1]{Chen} has, over each $x$ with $r(x)>0$, the cube of half-side $r(x)$ as its fibre, where $B^\circ$ has the $\ell_1$ ball of radius $r(x)$ over $x/L$, and Chen computes its volume by the same layer integral.
+
+\section{Pairing the two lifts}\label{sec:pair}
+
+From now on put
+\[
+ \kappa=\frac{n+1}{2},\qquad N=n+4,\qquad L=m+\kappa .
+\]
+Then $p+1=L+\kappa$ and $m=L-\kappa$. For $f\in\{\f,\p\}$ define
+\begin{align*}
+ a_f &=\frac1{\I(f)}\int_{\dom f}
+       \Big(1+\frac{f}{L}\Big)^{-L-\kappa}\Big(1-\frac{d_f}{L}\Big)_+\dd x,\\
+ b_f &=\frac1{\I(f)}\int_{\R^n}\Big(1-\frac{f}{L}\Big)_+^{L-\kappa}\dd x.
+\end{align*}
+By Lemma~\ref{lemma:polar} and the symmetric Mahler inequality for the body $B$ in dimension $p$,
+\[
+ \frac{4^p}{p!}\le |B|\,|B^\circ|
+ \le \frac{4^m}{m!\,L^n}\,\calM(\f)\,a_\f b_\p .
+\]
+Now $L$ is the arithmetic mean of $m+1,\dots,m+n$, so $L^n\ge(m+1)\cdots(m+n)$ by the inequality between the arithmetic and the geometric mean. We get the first of the inequalities
+\begin{equation}\label{pair}
+ a_\f b_\p\ \ge\
+ \frac{4^n}{\calM(\f)}\cdot\frac{L^n}{(m+1)\cdots(m+n)}
+ \ \ge\ \frac{4^n}{\calM(\f)},\qquad
+ a_\p b_\f\ \ge\ \frac{4^n}{\calM(\f)},
+\end{equation}
+and the second one follows by exchanging $\f$ and $\p$. For $L=m$ the quotient $L^n/((m+1)\cdots(m+n))$ differs from $1$ by a term of order $1/L$, which is the order of the loss that we want to detect.
+
+The two powers in $a_f$ and $b_f$ are values of one scalar weight at opposite arguments. For fixed $v\ge0$,
+\[
+ \Big(1\pm\frac vL\Big)^{\mp L-\kappa}
+   =e^{-v}\Big(1\pm\frac{v^2/2-\kappa v}{L}+O_v(L^{-2})\Big),
+\]
+so that the terms of order $1/L$ cancel in $a_f+b_f$, except for the loss $d_f/L$. The next lemma makes this uniform. It is proved in Section~\ref{sec:weights}.
+
+\begin{lemma}\label{lemma:weights}
+Let $f$ be one of the two functions of a normalized pair and let $L\ge4N^2$ be real. Then
+\[
+ a_f+b_f\le 2+\frac{6N^4}{L^2}-\frac{\gap(f)}{2L}.
+\]
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap} given Lemma~\ref{lemma:weights}]
+Let $(\f,\p)$ be a normalized pair and $S=\gap(\f)+\gap(\p)$. By Section~\ref{sec:weights}, $S\le2n$. By \eqref{pair}, by the inequality between the geometric and the arithmetic mean and by Lemma~\ref{lemma:weights}, for every integer $m\ge1$ with $L=m+\kappa\ge4N^2$,
+\[
+ \sqrt{\frac{4^n}{\calM(\f)}}
+ \le\big(a_\f b_\p\,a_\p b_\f\big)^{1/4}
+ \le\frac{a_\f+b_\f+a_\p+b_\p}{4}
+ \le 1+\frac{3N^4}{L^2}-\frac{S}{8L}.
+\]
+If $S=0$, let $m\to\infty$. Otherwise choose an integer $m\ge1$ such that $48N^4/S\le m+\kappa\le96N^4/S$. This is possible, since the interval has length greater than one, and its left endpoint is larger than $4N^2$. Then $3N^4/L^2\le S/(16L)$, and
+\[
+ 1-\sqrt{\frac{4^n}{\calM(\f)}}\ \ge\ \frac{S}{16L}\ \ge\ \frac{S^2}{1536\,N^4},
+\]
+which is \eqref{gap}.
+\end{proof}
+
+\section{The two scalar weights}\label{sec:weights}
+
+Let $f$ be one of the two functions of a normalized pair. We first compare the law of $f$ under $\mu_f$ with the law $\operatorname{Gamma}(n,1)$, which has the density $t^{n-1}e^{-t}/(n-1)!$ on $(0,\infty)$. Let $Y$ be a random variable with this law. We claim that
+\begin{equation}\label{gamma}
+ \mu_f(f>t)\le\mathbb P(Y>t)\qquad\text{for every }t\ge0 .
+\end{equation}
+Consequently $\av_{\mu_f}g(f)\le\av g(Y)$ for every nondecreasing function $g\colon[0,\infty)\to[0,\infty)$. In particular $\gap(f)\le\av_{\mu_f}f\le n$, because $d_f\le f$.
+
+To prove \eqref{gamma}, let $v(t)=|\{f\le t\}|$ for $t\ge0$. The sets $\{f\le t\}$ are bounded and convex, and $\{f\le(1-\lambda)s+\lambda t\}$ contains $(1-\lambda)\{f\le s\}+\lambda\{f\le t\}$. By the Brunn--Minkowski inequality $\omega=v^{1/n}$ is concave on $[0,\infty)$. It is nonnegative and nondecreasing, hence locally Lipschitz on $(0,\infty)$. The function $v$ is also continuous at $0$, because the bounded sets $\{f\le t\}$ decrease to $\{f\le0\}$ as $t$ decreases to $0$. So the law of $f$ under $\mu_f$ consists of an atom of mass $v(0)/\I(f)$ at zero and of the density $e^{-t}v'(t)/\I(f)$ on $(0,\infty)$. The quotient of this density by the density of $Y$ is a constant multiple of $(\omega(t)/t)^{n-1}\omega'(t)$, a product of nonnegative nonincreasing functions. So there is $t_0\in[0,\infty]$ such that the density of $f$ is at least that of $Y$ on $(0,t_0)$ and at most that of $Y$ on $(t_0,\infty)$. The difference $\mu_f(f>t)-\mathbb P(Y>t)$ is then nonpositive for $t\ge t_0$. On $[0,t_0)$ it is nonincreasing, and at $t=0$ it equals $\mu_f(f>0)-1\le0$. This proves \eqref{gamma}. The comparison is a standard consequence of the Brunn--Minkowski inequality. For functions that are positively homogeneous of degree one the law of $f$ under $\mu_f$ is exactly $\operatorname{Gamma}(n,1)$ \cite[Remark 2.5]{FMW}, and the bound $\av_{\mu_f}f\le n$ is \cite[Corollary 4.5]{FMW}.
+
+\begin{proof}[Proof of Lemma~\ref{lemma:weights}]
+For $x\ge0$ and $|z|\le1/L$ put
+\[
+ w(z,x)=(1+zx)^{-1/z-\kappa}\quad\text{if }z\ne0\text{ and }1+zx>0,\qquad w(0,x)=e^{-x},
+\]
+and $w(z,x)=0$ if $1+zx\le0$. Then
+\[
+ a_f=\frac1{\I(f)}\int_{\dom f}w\Big(\frac1L,f\Big)\Big(1-\frac{d_f}{L}\Big)_+\dd x,
+ \qquad
+ b_f=\frac1{\I(f)}\int_{\dom f}w\Big(-\frac1L,f\Big)\dd x .
+\]
+Fix $x>0$. Where $1+zx>0$ we have
+\[
+ \log w(z,x)=-\int_0^x\frac{\dd t}{1+zt}-\kappa\log(1+zx),
+\]
+which shows that $w$ is smooth in $z$ there, including at $z=0$. The set where $1+zx\le0$ meets the interval $|z|\le1/L$ only if $x\ge L$, and then it is the part $z\le-1/x$ of the interval. Near the point $z=-1/x$ the exponent $-1/z-\kappa$ is at least $L-\kappa>2$, so the first two derivatives of $w$ in $z$ tend to zero at that point. Hence $z\mapsto w(z,x)$ is twice continuously differentiable on $[-1/L,1/L]$.
+
+We bound its second derivative from above where $1+zx>0$. The first term in the formula for $\log w$ has a nonpositive second derivative in $z$, and its first derivative $\int_0^xt(1+zt)^{-2}\dd t$ lies between $0$ and $x^2/(1+zx)$. The second term has first derivative $-\kappa x/(1+zx)$ and second derivative $\kappa x^2/(1+zx)^2$. Therefore
+\begin{align*}
+ \partial_z^2 w(z,x)
+ &\le\big((x^2+\kappa x)^2+\kappa x^2\big)(1+zx)^{-1/z-\kappa-2}\\
+ &\le (2x^4+N^2x^2)\Big(1+\frac{cx}{L}\Big)^{-L},\qquad\text{where } c=1-\frac{\kappa+2}{L} .
+\end{align*}
+The second line uses $2\kappa^2+\kappa\le N^2$ and the following two comparisons. For $z>0$ the factor $(1+zx)^{-\kappa-2}$ is at most $1$, and $(1+zx)^{-1/z}\le(1+x/L)^{-L}\le(1+cx/L)^{-L}$ because $c\le1$. For $z=-u<0$,
+\[
+ (1-ux)^{1/u-\kappa-2}\le e^{-(1-u(\kappa+2))x}\le e^{-cx}\le\Big(1+\frac{cx}{L}\Big)^{-L}.
+\]
+At $z=0$ the same bound holds by continuity. Where $1+zx<0$ the second derivative is zero. So the second line bounds $\partial_z^2w(z,x)$ on the whole interval. Taylor's formula at $z=0$ with integral remainder, applied at $z=1/L$ and at $z=-1/L$, gives after addition
+\begin{equation}\label{taylor}
+ w\Big(\frac1L,x\Big)+w\Big(-\frac1L,x\Big)\le 2e^{-x}+\frac{2x^4+N^2x^2}{L^2}\Big(1+\frac{cx}{L}\Big)^{-L}.
+\end{equation}
+The terms of first order cancel, and only an upper bound for the second derivative is needed. The inequality also holds for $x=0$.
+
+We integrate \eqref{taylor} at $x=f$. For $k\in\{2,4\}$ the function $g_k(x)=x^ke^x(1+cx/L)^{-L}$ is nondecreasing on $[0,\infty)$, since its logarithmic derivative is $k/x+1-c/(1+cx/L)>0$. By \eqref{gamma} and by the beta integral,
+\begin{align*}
+ \frac1{\I(f)}\int_{\dom f} f^k\Big(1+\frac{cf}{L}\Big)^{-L}\dd x
+ =\av_{\mu_f}g_k(f)
+ &\le\av g_k(Y)
+ =\frac1{(n-1)!}\int_0^\infty t^{n+k-1}\Big(1+\frac{ct}{L}\Big)^{-L}\dd t\\
+ &=\frac{(n+k-1)!}{(n-1)!}\,
+ c^{-(n+k)}\prod_{j=1}^{n+k}\Big(1-\frac jL\Big)^{-1}\le2N^k .
+\end{align*}
+For the last step, $(n+k-1)!/(n-1)!\le N^k$, and each of the $2(n+k)\le2N$ factors $c$ and $1-j/L$ is at least $1-N/L$, while $(1-N/L)^{2N}\ge1-2N^2/L\ge1/2$. With \eqref{taylor} we obtain
+\[
+ \frac1{\I(f)}\int_{\dom f}\Big[w\Big(\frac1L,f\Big)+w\Big(-\frac1L,f\Big)\Big]\dd x
+ \le 2+\frac{2\cdot2N^4+N^2\cdot2N^2}{L^2}=2+\frac{6N^4}{L^2}.
+\]
+
+It remains to account for the factor $(1-d_f/L)_+=1-\min(d_f/L,1)$ in $a_f$. We claim that $e^xw(1/L,x)\ge\frac12\max(1,x/L)$ for $x\ge0$. The logarithmic derivative of $e^xw(1/L,x)=e^x(1+x/L)^{-L-\kappa}$ is $(x-\kappa)/(L+x)$. So this function is smallest at $x=\kappa$, where it is at least $e^{-\kappa^2/L}>1/2$. For $x\ge L$ the logarithmic derivative is at least $1/x$, because $L\ge\kappa+2$. So $e^xw(1/L,x)/x$ is nondecreasing there, and it is at least $1/(2L)$ at $x=L$. This proves the claim. Since $0\le d_f\le f$, it follows that
+\[
+ w\Big(\frac1L,f\Big)\min\Big(\frac{d_f}{L},1\Big)\ \ge\ \frac{e^{-f}}{2}\max\Big(1,\frac fL\Big)\min\Big(\frac{d_f}{L},1\Big)\ \ge\ \frac{e^{-f}d_f}{2L}
+\]
+on $\dom f$. Integrating, we see that the factor $(1-d_f/L)_+$ lowers $a_f$ by at least $\gap(f)/(2L)$. This proves the lemma.
+\end{proof}
+
+\section{A consequence for entropy and transport}\label{sec:et}
+
+The even functional Mahler inequality is equivalent to an inequality between entropies and a transport cost, by a theorem of Gozlan \cite{G}. We use the notation of \cite[Corollary 1.3]{OAI} and \cite[Definition 1.1]{FGZ}. Let $\eta_i=e^{-V_i}\dd x$, $i=1,2$, be log-concave probability measures on $\R^n$, symmetric about the origin, with lower semicontinuous convex potentials $V_i\colon\R^n\to\R\cup\{+\infty\}$. Suppose that their densities are essentially continuous, which means that $e^{-V_i}$ vanishes at $\mathcal H^{n-1}$-almost every point of the boundary of the support of $\eta_i$. Let $\nu_i=(\nabla V_i)_\#\eta_i$ be the moment measure of $\eta_i$, and define
+\[
+ H(\eta)=\int\log\frac{d\eta}{dx}\dd\eta,\qquad
+ T(\nu,\mu)=\inf_g\Big(\int g\dd\nu+\int g^*\dd\mu\Big),
+\]
+where $g$ ranges over the lower semicontinuous convex functions on $\R^n$ that are not identically $+\infty$, for probability measures $\nu$ and $\mu$ with finite first moments. We put $H(\eta)=+\infty$ if $\eta$ is not absolutely continuous. The entropies $H(\eta_i)$ are finite, because a log-concave probability density is bounded and decays exponentially. The measures $\nu_i$ have finite first moments \cite[Theorem 6]{G}, and the cost $T(\nu_1,\nu_2)$ may be $+\infty$.
+
+\begin{proposition}\label{prop:et}
+Assume the symmetric Mahler theorem. For all $n\ge1$ and all $\eta_1,\eta_2$ as above,
+\[
+ H(\eta_1)+H(\eta_2)<-n\log(4e^2)+T(\nu_1,\nu_2).
+\]
+\end{proposition}
+
+The inequality with $\le$ is \cite[Corollary 1.3]{OAI}, obtained there from \cite[Corollary 1.2]{OAI} through Gozlan's equivalence in the form of \cite[Theorem 1.3]{FGZ}. Strictness follows from Theorem~\ref{thm:main}, from the moment measure theorem of Cordero-Erausquin and Klartag \cite{CEK} and from Santambrogio's variational principle \cite{San}, in the form of \cite[Theorem 6]{G}. In dimension one it was known that the sharp constant is reached only in the limit \cite[Theorem 3.4 and Remark 3.5]{FGZ}. For the one-dimensional inequality without symmetry see \cite[Theorem 3.7]{FGZ} and, for its Gaussian formulation, \cite[Corollary 1 and Remark 6]{G}.
+
+\begin{proof}
+We follow the variational argument of \cite[Corollary 3]{G}. By \cite{CEK} and \cite{San}, as stated in \cite[Theorem 6]{G}, each $\nu_i$ has a finite first moment, is centred, and its support is not contained in a hyperplane. Moreover $\eta_i$ is, up to translations, the unique minimizer of $\mu\mapsto T(\nu_i,\mu)+H(\mu)$ among the probability measures $\mu$ with a finite first moment. Finally $T(\nu_i,\eta_i)=n$ by \cite[Lemma 4.2]{FGZ}, which allows potentials with infinite values. If $T(\nu_1,\nu_2)=+\infty$ there is nothing to prove. Assume that it is finite.
+
+\emph{An even minimizer.} The measures $\nu_i$ are symmetric, because the $V_i$ are even ($V_i$ and $V_i(-\cdot)$ are lower semicontinuous, convex and equal almost everywhere, hence equal). Let $g_j$ be a minimizing sequence for $T(\nu_1,\nu_2)$. Replacing $g_j(x)$ by $(g_j(x)+g_j(-x))/2$ does not change $\int g_j\dd\nu_1$, keeps $g_j$ finite $\nu_1$-almost everywhere, and does not increase $\int g_j^*\dd\nu_2$, because the Legendre transform of an average is at most the average of the Legendre transforms. So we may take the $g_j$ even, and after adding constants, which does not change the cost, $g_j(0)=0$. Then $g_j\ge0$, $g_j^*\ge0$ and $g_j^*(0)=0$. The epigraphs $E_j\subset\R^n\times\R$ of the $g_j$ are closed convex sets that contain the origin. Their distance functions are $1$-Lipschitz and vanish at the origin, so along a subsequence they converge locally uniformly. The zero set $E$ of the limit consists exactly of the limits of sequences of points of the $E_j$ along the subsequence. It is closed, convex, symmetric in the first variable, contained in the upper half-space, and it contains the origin and is invariant under upward vertical translations. So $E$ is the epigraph of an even lower semicontinuous convex function $g\ge0$ with $g(0)=0$. For each $x$ we have $\liminf_jg_j(x)\ge g(x)$, since a finite limit of $g_j(x)$ along a further subsequence gives a point of $E$ above $x$. For each $y$ and each $x$ with $g(x)<\infty$, approximating $(x,g(x))$ by points $(x_j,t_j)\in E_j$ gives $\liminf_jg_j^*(y)\ge\lim_j(\ip{x_j}{y}-t_j)=\ip{x}{y}-g(x)$, and hence $\liminf_jg_j^*(y)\ge g^*(y)$. By Fatou's lemma $g$ attains the infimum $T(\nu_1,\nu_2)$.
+
+The set $\dom g$ is convex and symmetric, and it has full $\nu_1$-measure. Since the support of $\nu_1$ is not contained in a hyperplane, $\dom g$ has nonempty interior, and so it contains a ball centred at the origin. The same holds for $\dom g^*$ and $\nu_2$. So $g$ and $g^*$ are bounded near the origin, each of them grows at least linearly at infinity because the other one is bounded near the origin, and $0<\int e^{-g}<\infty$. Hence $(g,g^*)$ is a normalized pair in the sense of Section~\ref{sec:norm}.
+
+\emph{The inequality.} Put $g_1=g$, $g_2=g^*$, $Z_i=\int e^{-g_i^*}$ and $\mu_i=e^{-g_i^*}\dd x/Z_i$. The measures $\mu_i$ have finite first moments. By the minimizing property of $\eta_i$, and by the definition of $T$ with the test function $g_i$,
+\[
+ n+H(\eta_i)\ \le\ T(\nu_i,\mu_i)+H(\mu_i)
+               \ \le\ \int g_i\dd\nu_i+\int g_i^*\dd\mu_i+H(\mu_i)=\int g_i\dd\nu_i-\log Z_i .
+\]
+Adding the two inequalities and using $Z_1Z_2=\calM(g)\ge4^n$ we get
+\[
+ 2n+H(\eta_1)+H(\eta_2)\le T(\nu_1,\nu_2)-\log(Z_1Z_2)\le T(\nu_1,\nu_2)-n\log4 ,
+\]
+which is the inequality with $\le$.
+
+\emph{Strictness.} Suppose that equality holds. Then each $\mu_i$ minimizes $T(\nu_i,\cdot)+H$, so it is a translate of $\eta_i$, and $\calM(g)=4^n$. By Theorem~\ref{thm:main}, $g$ is of the form \eqref{split} at every point. Since $n\ge1$, one of the two subspaces has positive dimension. If it is the one that carries the indicator, then $e^{-g}$ is bounded below by a positive constant on a relatively open subset of the boundary of its support. If it is the one that carries the norm, the same holds for $e^{-g^*}$, because $g^*$ is the sum of a constant, of the indicator of the polar of the unit ball of that norm, and of a norm in the remaining variables. In both cases the density of one of the $\mu_i$ is not essentially continuous. Now $\mu_i$ is a translate of $\eta_i$, so $g_i^*+\log Z_i$ and a translate of $V_i$ agree almost everywhere, and therefore everywhere, as both are lower semicontinuous and convex. This contradicts the essential continuity of the density of $\eta_i$.
+\end{proof}
+
+\subsection*{The constant is not attained but it is sharp}
+Take for $\eta_1$ and $\eta_2$ the $n$-fold products of the probability measures on $\R$ with the densities
+\[
+ \tfrac12 e^{-|x|}\qquad\text{and}\qquad
+ \frac{e^{-k(|x|-1)_+}}{2(1+1/k)}\,,\qquad k>0 .
+\]
+This is the pair that Gozlan uses to show that \cite[Theorem 2]{G} is sharp \cite[pp.~24--25]{G}. Both measures have full support, so the hypotheses of Proposition~\ref{prop:et} hold. In dimension one the moment measure of the first density is uniform on $\{-1,1\}$. That of the second puts the mass $1/(2k+2)$ at each of the points $k$ and $-k$ and the remaining mass at $0$. The entropies are $-1-\log2$ and $-1/(k+1)-\log(2(1+1/k))$. For the product measures, $T(\nu_1,\nu_2)\ge nk/(k+1)$, because $g(x)+g^*(y)\ge\ip{x}{y}$ and one can couple $x$ and $y$ coordinate by coordinate so that each nonzero coordinate of $y$ has the sign of the corresponding coordinate of $x$. The convex indicator $g$ of the cube $[-1,1]^n$, with $g^*(y)=\sum_i|y_i|$, shows that $T(\nu_1,\nu_2)=nk/(k+1)$. Therefore the right side of the inequality in Proposition~\ref{prop:et} exceeds the left side by exactly
+\[
+ n\log\Big(1+\frac1k\Big),
+\]
+which tends to zero as $k\to\infty$. Compare the one-dimensional examples in \cite[proof of Corollary 1]{G} and \cite[Remark 3.5]{FGZ}.
+
+\begin{thebibliography}{99}
+
+\bibitem{AKM}
+S.~Artstein, B.~Klartag and V.~Milman,
+\href{https://doi.org/10.1112/S0025579300015497}{\emph{The Santal\'o point of a function, and a functional form of the Santal\'o inequality}},
+Mathematika \textbf{51} (2004), 33--48.
+
+\bibitem{Chen}
+J.~Chen,
+\href{https://doi.org/10.5281/zenodo.25481790}{\emph{The mass of a double polar and the functional Mahler inequality for negative powers}},
+research draft, 21 December 2026, Zenodo, doi:10.5281/zenodo.25481790.
+
+\bibitem{CEK}
+D.~Cordero-Erausquin and B.~Klartag,
+\href{https://doi.org/10.1016/j.jfa.2015.04.001}{\emph{Moment measures}},
+J. Funct. Anal. \textbf{268} (2015), no.~12, 3834--3866.
+
+\bibitem{FGMR}
+M.~Fradelizi, Y.~Gordon, M.~Meyer and S.~Reisner,
+\href{https://doi.org/10.1515/advgeom.2010.026}{\emph{The case of equality for an inverse Santal\'o functional inequality}},
+Adv. Geom. \textbf{10} (2010), no.~4, 621--630.
+
+\bibitem{FGSZ}
+M.~Fradelizi, N.~Gozlan, S.~Sadovsky and S.~Zugmeyer,
+\emph{Transport-entropy forms of direct and converse Blaschke--Santal\'o inequalities},
+preprint, July 2023, \arx{2307.04393v1}.
+
+\bibitem{FGZ}
+M.~Fradelizi, N.~Gozlan and S.~Zugmeyer,
+\href{https://doi.org/10.1007/978-3-031-26979-0_4}{\emph{Transport proofs of some functional inverse Santal\'o inequalities}},
+in High Dimensional Probability IX, Progr. Probab. \textbf{80}, Birkh\"auser, 2023, 123--142.
+\arx{2109.00871v3}. Statement numbers refer to the arXiv version.
+
+\bibitem{FHMRZ}
+M.~Fradelizi, A.~Hubard, M.~Meyer, E.~Rold\'an-Pensado and A.~Zvavitch,
+\href{https://doi.org/10.1353/ajm.2022.0027}{\emph{Equipartitions and Mahler volumes of symmetric convex bodies}},
+Amer. J. Math. \textbf{144} (2022), no.~5, 1201--1219.
+
+\bibitem{FL}
+M.~Fradelizi and C.~Lin,
+\emph{On the symmetric Mahler conjecture in Funk geometry},
+preprint, December 2026, \arx{2612.35348v1}.
+
+\bibitem{FMW}
+M.~Fradelizi, M.~Madiman and L.~Wang,
+\href{https://doi.org/10.1007/978-3-319-40519-3_3}{\emph{Optimal concentration of information content for log-concave densities}},
+in High Dimensional Probability VII, Progr. Probab. \textbf{71}, Birkh\"auser, 2016, 45--60.
+\arx{1508.04093v2}. Statement numbers refer to the arXiv version.
+
+\bibitem{FM}
+M.~Fradelizi and M.~Meyer,
+\href{https://doi.org/10.1016/j.aim.2008.03.013}{\emph{Some functional inverse Santal\'o inequalities}},
+Adv. Math. \textbf{218} (2008), no.~5, 1430--1452.
+
+\bibitem{FMZ}
+M.~Fradelizi, M.~Meyer and A.~Zvavitch,
+\href{https://doi.org/10.1515/9783110775389-005}{\emph{Volume product}},
+in Harmonic Analysis and Convexity, De Gruyter, 2023, 163--222.
+\arx{2301.06131v1}. Statement, section and page numbers refer to the arXiv version.
+
+\bibitem{FN}
+M.~Fradelizi and E.~Nakhle,
+\href{https://doi.org/10.1093/imrn/rnac120}{\emph{The functional form of Mahler's conjecture for even log-concave functions in dimension $2$}},
+Int. Math. Res. Not. IMRN \textbf{2023}, no.~12, 10067--10097.
+\arx{2101.08065v2}. Statement and page numbers refer to the arXiv version.
+
+\bibitem{FN2}
+M.~Fradelizi and E.~Nakhle,
+\href{https://doi.org/10.1112/mtk.70034}{\emph{On Mahler's conjecture for even $s$-concave functions in dimensions $1$ and $2$}},
+Mathematika \textbf{71} (2025), no.~3, e70034.
+\arx{2412.12372v2}. Statement numbers refer to the arXiv version.
+
+\bibitem{G}
+N.~Gozlan,
+\href{https://doi.org/10.1093/imrn/rnab087}{\emph{The deficit in the Gaussian log-Sobolev inequality and inverse Santal\'o inequalities}},
+Int. Math. Res. Not. IMRN \textbf{2022}, no.~17, 12940--12983.
+\arx{2007.05255v2}. Statement and page numbers refer to the arXiv version.
+
+\bibitem{IS}
+H.~Iriyeh and M.~Shibata,
+\href{https://doi.org/10.1215/00127094-2019-0072}{\emph{Symmetric Mahler's conjecture for the volume product in the $3$-dimensional case}},
+Duke Math. J. \textbf{169} (2020), no.~6, 1077--1134.
+
+\bibitem{OAI}
+OpenAI,
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-symmetric-Mahler-conjecture-and-its-equality-cases-September-22-2026/paper.pdf}{\emph{The symmetric Mahler conjecture and its equality cases}},
+preprint dated 22 September 2026, in the repository \nolinkurl{github.com/openai/math} at revision adc7f124.
+
+\bibitem{OAILean}
+OpenAI,
+Lean formalization accompanying \cite{OAI}, in the repository \nolinkurl{github.com/openai/math}:
+the scope note \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/docs/087.md}{\nolinkurl{lean/docs/087.md}} and the statements
+\nolinkurl{MahlerConjecture.lean} and \nolinkurl{SymmetricMahlerEquality.lean} in \nolinkurl{lean/ComparatorChallenges}.
+
+\bibitem{P}
+A.~R.~Pullagurla,
+\href{https://doi.org/10.5281/zenodo.25183924}{\emph{Fixed-dimension perspective-cone reduction and equality cases of the general functional Mahler inequality}},
+preprint, 14 December 2026, Zenodo, doi:10.5281/zenodo.25183924.
+
+\bibitem{Reisner}
+S.~Reisner,
+\href{https://doi.org/10.1007/BF01164009}{\emph{Zonoids with minimal volume-product}},
+Math. Z. \textbf{192} (1986), no.~3, 339--346.
+
+\bibitem{San}
+F.~Santambrogio,
+\href{https://doi.org/10.1016/j.jfa.2016.04.009}{\emph{Dealing with moment measures via entropy and optimal transport}},
+J. Funct. Anal. \textbf{271} (2016), no.~2, 418--436.
+
+\bibitem{Ye}
+Z.-N.~Ye,
+\href{https://doi.org/10.5281/zenodo.25453792}{\emph{A sharp mass bound for the negative double $s$-polar}},
+preprint, 20 December 2026, Zenodo, doi:10.5281/zenodo.25453792.
+
+\end{thebibliography}
+\end{document}

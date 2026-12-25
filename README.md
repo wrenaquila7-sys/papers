@@ -4,6 +4,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
+| The equality cases of the even functional Mahler inequality | deposit pending | 2026-12-25 | [papers/new-even-functional-mahler-equality](papers/new-even-functional-mahler-equality) |
 | The simplex bound for coverings of spheres of dimensions five to ten | deposit pending | 2026-12-25, revised 2026-12-25 | [papers/new-five-to-ten-sphere-covering](papers/new-five-to-ten-sphere-covering) |
 | Entropic transport and the Blaschke-Santaló inequality in Funk geometry | deposit pending | 2026-12-25, revised 2026-12-25 | [papers/new-funk-blaschke-santalo](papers/new-funk-blaschke-santalo) |
 | The Kleitman-West edge count at all ranks | deposit pending | 2026-12-25 | [papers/new-kleitman-west-all-ranks](papers/new-kleitman-west-all-ranks) |
