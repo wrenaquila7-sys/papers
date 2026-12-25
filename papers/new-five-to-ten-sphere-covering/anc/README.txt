@@ -11,8 +11,9 @@ does not need any library. Numbers such as (13), (14), (20) and Lemma 9 refer to
    Needs:     python-flint (tested with 0.9.0, FLINT 3.6.0) and numpy (tested with 2.5.2, used only for exact 64-bit integer
               matrices, with overflow assertions). Tested with Python 3.14.
    Checks, for each n:
-     Part 1   Psi_*(1 - k/n^2) < n + k for 1 < k < n, the values Psi_*(1 - 1/n) = 2n and Psi_*(1 - 1/n^2) = n + 1, and,
-              in rational arithmetic, -1/2 < cos(theta) < 3/10 for 5/12 <= s <= s_n, and 3/10 < cos(2 pi/5) = (sqrt(5) - 1)/4.
+     Part 1   Psi_*(1 - k/n^2) < n + k for integers 1 < k < n, numerical checks of the two exact values in Lemma 3,
+              the rational bounds -1/2 < cos(theta) < 3/10 for 5/12 <= s <= s_n, and the interval check
+              3/10 < (sqrt(5) - 1)/4 = cos(2 pi/5).
      Part 2   the concentration step on bands of s = sin^2 r from 2/5 to s_n: the hypotheses of Lemma 9 and Proposition 10
               with Lambda = Psi_*(s), the constants b_f, the bound (13) on forty intervals of chi and the bound (14).
      Part 3   the inequality (20) of Proposition 12 for every band, every cell of s_M allowed by Part 2 and every interval
