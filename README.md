@@ -4,6 +4,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
+| Sharp L^q densities for non-homogeneous self-similar measures and projections without separation | deposit pending | 2026-12-25 | [papers/new-self-similar-lq-densities-projections](papers/new-self-similar-lq-densities-projections) |
 | Exponential precision for the number of antichains in every hypergrid | deposit pending | 2026-12-25 | [papers/new-antichains-every-hypergrid](papers/new-antichains-every-hypergrid) |
 | Improving the simplex bound for ball coverings in dimensions four to twenty | deposit pending | 2026-12-25 | [papers/new-coxeter-few-rogers-four-to-twenty](papers/new-coxeter-few-rogers-four-to-twenty) |
 | The equality cases of the even functional Mahler inequality | deposit pending | 2026-12-25 | [papers/new-even-functional-mahler-equality](papers/new-even-functional-mahler-equality) |
