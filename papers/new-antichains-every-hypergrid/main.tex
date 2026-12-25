@@ -1,0 +1,676 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Exponential precision for the number of antichains in every hypergrid},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Combinatorics, December 2026},
+  pdfkeywords={Dedekind's problem, antichains, hypergrid, hard-core model, independent sets, normalized matching flow, 05A16, 06A07, 05C69, 82B20}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\be}{\mathbf e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ext}{\operatorname{ext}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand{\datename}{\textit{Dated}}
+\title[Antichains in every hypergrid]{Exponential precision for the number of antichains in every hypergrid}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 05A16. Secondary 06A07, 05C69, 82B20}
+\keywords{Dedekind's problem, antichains, hypergrid, hard-core model, independent sets, normalized matching flow}
+
+\begin{document}
+\begin{abstract}
+We show that the base two logarithm of the number of antichains of $[t]^n$ exceeds the size $\ell$ of a largest antichain by a factor $1+2^{-\Theta(n)}$, with constants that do not depend on $t\ge2$. This form was suggested by Falgas-Ravry, R\"aty and Tomon, and was known for $t\le n/(C_0\log^4n)$ and for $t\ge e^{\theta n}$ with $\theta>0$ fixed, by work of Korshunov, of Jenssen, Park and Sarantis, and of Ashkenazi. For $y$ bounded away from zero, the base $1+y$ logarithm of the sum of $y^{|I|}$ over all antichains $I$ is $\ell$ up to an exponentially small relative error, again uniformly in $t$. This gives entropy estimates for counts at each size at least a fixed proportion of $\ell$. The proof combines a normalized matching flow of Ashkenazi, in a form for which Ashkenazi provides a Lean formalisation, with a new upper bound for the hard-core partition function of arbitrary finite subgraphs of the integer lattice that carry a fractional matching with small weights. We prove this bound by a spectral container argument. A second bound of this kind, obtained by completing copies of a spanning subgraph to a regular graph and applying a recent theorem of Hadas and Peled, covers all activities with $ny/(1+y)\ge C\log n$ and extends the entropy estimates to sizes down to $C(\log n/n)\ell$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $[t]=\{0,1,\dots,t-1\}$ and give $[t]^n$ the coordinatewise order. The rank of $x\in[t]^n$ is $\rk(x)=x_1+\dots+x_n$, the layer $L_j$ consists of the elements of rank $j$, and we write
+\[
+ h=n(t-1),\qquad r=\lfloor h/2\rfloor,\qquad \ell=|L_r|.
+\]
+The layer sizes are the coefficients of $(1+z+\dots+z^{t-1})^n$. They are symmetric about $h/2$ and unimodal, as for every product of symmetric unimodal polynomials with nonnegative coefficients, so $L_r$ is a largest layer. By a theorem of de Bruijn, van Ebbenhorst Tengbergen and Kruyswijk \cite{dbtk}, $\ell$ is also the size of a largest antichain of $[t]^n$. Let $\cA$ be the set of antichains of $[t]^n$, the empty set included, and for $y>0$ put
+\[
+ A_{t,n}(y)=\sum_{I\in\cA}y^{|I|},\qquad q=1+y,\qquad p=\frac y{1+y}.
+\]
+Thus $A_{t,n}(1)$ is the number of antichains of $[t]^n$. For $t=2$ this is the number of monotone Boolean functions of $n$ variables, the subject of Dedekind's problem. Every subset of $L_r$ is an antichain, so $A_{t,n}(y)\ge q^\ell$. For $y$ bounded away from zero we give an exponentially small upper bound on the relative excess of $\log_qA_{t,n}(y)$ over $\ell$, uniformly in $t$. Logarithms without a base are natural.
+
+\begin{theorem}\label{main}
+\textup{(i)} For every $Y\ge1$ there are $c_Y>0$ and $n_Y$ such that for all $n\ge n_Y$, all $t\ge2$ and all $y\ge1/Y$
+\[
+ \tfrac16\,q^{-n}\le\frac{\log_qA_{t,n}(y)}{\ell}-1\le e^{-c_Yn}.
+\]
+In particular there are an absolute constant $c>0$ and $n_0$ such that for all $n\ge n_0$ and all $t\ge2$
+\[
+ 2^{-n-3}\le\frac{\log_2A_{t,n}(1)}{\ell}-1\le2^{-cn}.
+\]
+\textup{(ii)} There are absolute constants $c,C>0$ and $n_0$ such that for all $n\ge n_0$, all $t\ge2$ and all $y>0$ with $np\ge C\log n$
+\[
+ \tfrac16\,q^{-n}\le\frac{\log_qA_{t,n}(y)}{\ell}-1\le e^{-cnp}.
+\]
+\end{theorem}
+
+For $p\le1/2$ we have $q^{-n}\ge e^{-2np}$, so in that range the two bounds of part (ii) agree up to the constant in the exponent. At $y=1$ the lower bound $2^{-n-1}$ holds for all $n,t\ge2$ \cite[(28)]{flux}. Corollary~\ref{sizes} in Section~\ref{sec:cons} deduces estimates for the logarithm of the number of antichains of a given size and a concentration bound for the size of a uniformly random antichain.
+
+\subsection*{Earlier work}
+Falgas-Ravry, R\"aty and Tomon proved that $\log_2A_{t,n}(1)\le(1+C(\log n)^3/n)\ell$ for all $n,t\ge2$ \cite[Theorem 1.1]{frt}, and that $\log_2A_{t,n}(1)\ge(1+2^{-2n-2})\ell$ for $t\ge5$ and $n$ large \cite[Claim 7.1]{frt}. They wrote that it might be reasonable to conjecture that $\log_2A_{t,n}(1)=(1+2^{-\Theta(n)})\ell$, and that such a result, if true, is well beyond the methods of their paper \cite[\S7]{frt}. See also Park's survey \cite[\S6.2]{park}. For $t=2$ this form follows from Korshunov's asymptotic formula for the number of monotone Boolean functions \cite{kor81} (see \cite{kor03}). A shorter proof is due to Sapozhenko \cite{sap89}, and Jenssen, Malekshahian and Park obtained an asymptotic expansion \cite{jmp}. For $t=3$ it follows from the asymptotics of Jenssen, Park and Sarantis \cite{jps}. Ashkenazi proved it for $3\le t\le n/(C_0\log^4n)$ with an absolute constant $C_0$, where an asymptotic formula for the count itself is obtained \cite[Theorem 1.1 and Corollary 1.4]{small}, and for $t\ge e^{\theta n}$ with $\theta>0$ fixed \cite[Theorem 1.1(i)]{flux}, together with a weighted upper bound for activities in a fixed compact subinterval of $(0,\infty)$ \cite[Lemma 7.3]{flux} and counts of antichains of a given size \cite[Theorem 1.5]{flux}. Between these ranges the best bound for the relative error was $C(\log n)^2/n$ \cite[Corollary 1.3]{flux}, or $C(e^{-cn}+n^{3/2}t^{-1/3})$ for larger $t$ \cite[Theorem 1.2]{flux}, and the question was open \cite[\S1.2 and \S9.1]{flux}, \cite[\S9.1]{small}. As explained in \cite[\S9.1]{flux}, the decomposition into cubes used there needs $t$ to be exponentially large because the pieces of a down-set in different cubes are counted independently of each other.
+
+\subsection*{The proof and its inputs}
+The proof has three ingredients.
+
+The first is an upper bound for the hard-core partition function of finite subgraphs of the integer lattice (Section~\ref{sec:grid}). In two consecutive layers of $[t]^n$ below the middle, a normalized matching flow is a fractional matching that saturates the lower layer. We need a bound whose main term stays exact when arbitrary sites of the two layers are deleted. We give two such bounds. Theorem~\ref{direct} holds for activities bounded away from zero. It is proved in Section~\ref{sec:direct} by a spectral argument that uses no earlier result on the hard-core model. Theorem~\ref{grid} holds for all activities. It is deduced in Section~\ref{sec:reg} from a theorem of Hadas and Peled \cite{hp} for regular graphs, by a completion that stays inside a lattice.
+
+The second is a normalized matching flow on $[t]^n$ whose weights are $O(1/n)$, uniformly in $t$, on a band of ranks of fixed proportion around the middle. Ashkenazi constructed such a flow on the ranks between $h/4$ and $3h/4$ \cite[Theorem 1.7]{flux}. We need such a flow only on the ranks within $h/200$ of the middle. For $t\ge3$ the existence of the flow on this band is a statement for which Ashkenazi provides a Lean formalisation \cite[\S9.4]{flux}, and for $t=2$ the flow is explicit (Lemma~\ref{flow}).
+
+The third consists of Lemmas~\ref{transfer}, \ref{local} and~\ref{regions}. Scanning the layers towards the middle, we charge only the sites that become forbidden, without loss in the main term, and we first confine the antichain to one of a small number of regions of at most $4n^3\ell$ sites each.
+
+Part (i) of Theorem~\ref{main}, which contains the statement for the number of antichains, is proved with Theorem~\ref{direct}. Apart from classical facts, its only input from outside this paper is therefore the flow of Lemma~\ref{flow}. In particular part (i) uses no result of \cite{hp} or \cite{small} and no unformalised result of \cite{flux}. Part (ii) uses Theorem~\ref{grid} in place of Theorem~\ref{direct}, and so depends in addition on \cite[Theorem 1.7 and Lemma 1.6]{hp}, which has not yet appeared in refereed form. The same division applies to Corollary~\ref{sizes}. Its parts (i) and (ii) follow from part (i) of Theorem~\ref{main}, and its part (iii), which reaches sizes below any fixed proportion of $\ell$, from part (ii). We have not formalised the new results of this paper.
+
+\subsection*{What is new}
+To our knowledge, Theorem~\ref{main} is new for $t>n/(C_0\log^4n)$ with $t=e^{o(n)}$, the range left open in \cite{flux,small}. In the other ranges the statement for $y=1$ was known, as recalled above. The earlier upper bounds for $\log_2A_{t,n}(1)$ extend to $\log_qA_{t,n}(y)$ for $y\ge1$, since $\log_qA_{t,n}(y)$ is nonincreasing in $y$ (apply \cite[Lemma 2.3]{ekl} to the family of complements of antichains at bias $1/q$). For $t\ge e^{\theta n}$, \cite[Lemma 7.3]{flux} gives the upper bound for activities in a fixed compact subinterval of $(0,\infty)$, and for $t=2$ much finer results, for all activities above a suitable constant multiple of $\log^2n/\sqrt n$, are in \cite{jmp}. To our knowledge, the weighted form is therefore new outside the range above only for activities below $1$ that these results do not cover, and the bound for all activities with $np\ge C\log n$, uniform in $t$, is new. Our argument treats all $t\ge2$ at once and uses no counting result from \cite{small,flux}. It is short once a flow as in \cite[Theorem 1.7]{flux} is available. Its new ingredients are the two bounds for subgraphs of the lattice, Theorems~\ref{direct} and~\ref{grid}, and their use in Lemmas~\ref{transfer} and~\ref{local}. Theorem~\ref{grid} removes the regularity assumption from the free energy bound \cite[(14)]{hp} for finite subgraphs of the integer lattice, with the main term given by a fractional matching. Lemma~\ref{regions} adapts a decomposition from \cite[Proposition 5.2]{flux}. The lower bound in Theorem~\ref{main} is a routine variant of \cite[Claim 7.1]{frt}. Corollary~\ref{sizes} extends \cite[Theorem 1.5]{flux} from $t\ge e^{\theta n}$ to all $t\ge2$ and to sizes down to $C(\log n/n)\ell$, by the arguments of \cite[\S7.2]{flux}, and the statement on Ramsey numbers at the end of Section~\ref{sec:cons} follows from the identity of Moshkovitz and Shapira \cite{ms}. We do not determine the exponential rate of the correction in the new range.
+
+\section{Independent sets in subgraphs of the integer lattice}\label{sec:grid}
+
+A \emph{grid graph} is a finite subgraph of the nearest-neighbour graph on $\Z^m$, for some $m\ge1$. It need not be an induced subgraph. We call it a grid graph in $\Z^m$ when the dimension matters. A \emph{fractional matching} of a graph $G$ assigns weights $w_{uv}\ge0$ to the edges $uv$ of $G$ in such a way that the weighted degree $d_v=\sum_uw_{uv}$ is at most $1$ at every vertex $v$. Its weight is $w=\sum_{uv\in E(G)}w_{uv}$. Write $\cI(G)$ for the set of independent sets of $G$, and
+\[
+ Z_G(y)=\sum_{I\in\cI(G)}y^{|I|}
+\]
+for the partition function of the hard-core model on $G$ at activity $y$. Throughout, $N$ denotes the number of vertices of $G$. Every edge has an end outside a given independent set $I$, so $N-|I|\ge w$. At fixed positive activity, the next two theorems bound the excess of $\log_qZ_G(y)$ over $N-w$ by an exponentially small multiple of $N$ as $n$ or $d$, respectively, grows.
+
+\begin{theorem}\label{direct}
+Let $\Lambda\ge1$ and $Y\ge1$. There are $a>0$ and $n_1$, depending only on $\Lambda$ and $Y$, such that the following holds for all $n\ge n_1$. If $G$ is a grid graph in $\Z^n$ with a fractional matching of weight $w$ whose edge weights are all at most $\Lambda/n$, then for every $y\ge1/Y$
+\[
+ \log_qZ_G(y)\le N-w+Ne^{-an}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{grid}
+There are absolute constants $c_1,C_1>0$ such that the following holds for every integer $d\ge8$. If $G$ is a grid graph, in any dimension, with a fractional matching of weight $w$ whose edge weights are all at most $1/d$, then for every $y>0$
+\[
+ \log Z_G(y)\le(N-w)\log q+C_1\frac Nd\,e^{-c_1dp}.
+\]
+\end{theorem}
+
+For $d$-regular grid graphs take all weights $1/d$, so $N-w=N/2$. Then Theorem~\ref{grid} follows from \cite[Theorem 1.7, (14)]{hp} via the return criterion \cite[Lemma 1.6]{hp}. Narang and Perkins \cite[Proposition 2.5]{np} use that criterion with $M_0=d$. Monotonicity of even return probabilities allows us to take exponentially many steps. For irregular graphs the completion in Section~\ref{sec:reg} stays in a lattice and gives the main term $N-|E(G')|/d\le N-w$ for a spanning subgraph $G'$.
+
+The lattice hypothesis matters in both theorems. For $d$-regular graphs with $d\ge1$, $Z_G(y)\le(2q^d-1)^{N/(2d)}$ \cite{kahn01,gt04,zhao10}. When $2d$ divides $N$, disjoint unions of copies of $K_{d,d}$ attain this bound, with $\log Z_G(y)-(N/2)\log q$ of order $N/d$ at fixed activity. The bound in \cite{sssz} for graphs without isolated vertices uses the degrees at both ends of each edge, with equality precisely for disjoint unions of complete bipartite graphs. For maximum degree at most $d$ and at least $dm$ edges, Mani and Mittal \cite[Theorem 1.2]{mm} give a coefficientwise bound for integers $0\le m\le N/2$, attained when $d$ divides $m$.
+
+In Sections~\ref{sec:flow} and~\ref{sec:uniform} the two theorems are used only through the following property of numbers $n\ge2$, $y>0$, $\Lambda\ge1$ and $\eps\ge0$.
+\begin{equation}\label{E}
+\begin{minipage}{0.88\textwidth}
+\emph{Every grid graph $G$ in $\Z^n$ with a fractional matching of weight $w$ whose edge weights are all at most $\Lambda/n$ satisfies $\log_qZ_G(y)\le N-w+\eps N$.}
+\end{minipage}
+\end{equation}
+By Theorem~\ref{direct}, for given $\Lambda$ and $Y$ property \eqref{E} holds with $\eps=e^{-an}$ whenever $n\ge n_1$ and $y\ge1/Y$. Theorem~\ref{grid} gives the following.
+
+\begin{lemma}\label{Eii}
+For every $\Lambda\ge1$ there are $a>0$, $C$ and $n_1$, depending only on $\Lambda$, such that property \eqref{E} holds with $\eps=e^{-anp}$ whenever $n\ge n_1$ and $np\ge C\log n$.
+\end{lemma}
+\begin{proof}
+Let $d=\lfloor n/\Lambda\rfloor$ and $n\ge9\Lambda$. Then $d\ge8$ and $n/(2\Lambda)\le d\le n/\Lambda$, so the edge weights are at most $1/d$. Divide the bound of Theorem~\ref{grid} by $\log q$, which is at least $p$. This gives
+\[
+ \log_qZ_G(y)\le N-w+\frac{2\Lambda C_1}{np}\,Ne^{-c_1np/(2\Lambda)}.
+\]
+Take $a=c_1/(2\Lambda)$ and $C=2\Lambda C_1$. If $np\ge C\log n$ and $n\ge3$, the factor $2\Lambda C_1/(np)$ is at most $1$.
+\end{proof}
+
+\section{The flow and the propagation of forbidden sites}\label{sec:flow}
+
+Write $\be_i$ for the $i$th unit vector and $\one=(1,\dots,1)$. A \emph{normalized matching flow} on $[t]^n$ consists of weights $W_i(x)\ge0$, defined for $x\in[t]^n$ and $1\le i\le n$ with $x_i\le t-2$ and attached to the pair $(x,x+\be_i)$, such that
+\begin{align}
+ \sum_{i:\,x_i\le t-2}W_i(x)&=1 &&\text{for every $x\in[t]^n$ other than $(t-1)\one$,}\label{rows}\\
+ \sum_{i:\,z_i\ge1}W_i(z-\be_i)&=\frac{|L_{j-1}|}{|L_j|} &&\text{for every $z\in[t]^n$ of rank $j\ge1$.}\label{cols}
+\end{align}
+These are the conditions \cite[(5) and (6)]{flux}. We put $W_i(x)=0$ when $x_i=t-1$. Normalized matching flows on $[t]^n$ exist by a theorem of Kleitman and the normalized matching property of $[t]^n$, which is due to Anderson (see \cite[Lemma 2.5]{frt} and \cite[\S1.3]{flux}). Harper constructed such flows on products. Falgas-Ravry, R\"aty and Tomon averaged Harper's construction over the orders of the coordinates and obtained weights $O(\log n/n)$ near the middle \cite[Lemma 4.7]{frt}. Ashkenazi obtained weights $O(1/n)$ on the middle half of the ranks, uniformly in $t$ \cite[Theorem 1.7]{flux}. That such a flow would be useful for counting antichains was noted in \cite[\S9.1]{small}. We use the following case.
+
+\begin{lemma}\label{flow}
+Let $\gamma=1/200$ and $\Lambda=4\cdot10^{48}+4$. For all $n\ge1$ and $t\ge2$ there is a normalized matching flow $W$ on $[t]^n$ such that $W_i(x)\le\Lambda/n$ for all $i$ and all $x$ with $|\rk(x)-h/2|\le\gamma h$.
+\end{lemma}
+\begin{proof}
+For $t=2$ let $W_i(x)=1/(n-\rk(x))$ whenever $x_i=0$. An element of rank $j<n$ has $n-j$ coordinates equal to $0$, which gives \eqref{rows}. An element of rank $j\ge1$ has $j$ coordinates equal to $1$, so the sum in \eqref{cols} is $j/(n-j+1)=\binom n{j-1}/\binom nj$. If $|\rk(x)-n/2|\le\gamma n$ then $n-\rk(x)\ge n/3$ and $W_i(x)\le3/n$. This flow is noted after \cite[Theorem 1.7]{flux}.
+
+For $t\ge3$ the lemma is contained in the statement \texttt{flow\_two} of the Lean formalisation that accompanies \cite{flux}. See \cite[\S9.4]{flux} and the file \texttt{TInf/Flow2.lean} among the ancillary files of that paper. In the present notation, that statement provides, for all $t\ge3$ and $n\ge1$, weights that satisfy \eqref{rows} and \eqref{cols} and for which $W_i(x)\le(4\cdot10^{48}+4)/n$ whenever $|2\rk(x)-(t-1)n|\le nt/100$. This condition holds on our band of ranks because $2\gamma h<nt/100$.
+\end{proof}
+
+\begin{remark}\label{constants}
+The arguments below use Lemma~\ref{flow} only through the existence, for some fixed $\gamma\in(0,1/2)$ and $\Lambda\ge1$, of a normalized matching flow with weights at most $\Lambda/n$ on the ranks within $\gamma h$ of $h/2$. The flow of \cite[Theorem 1.7]{flux} has this property with $\gamma=1/4$ and an absolute constant that is not specified there. We use the narrower band because that case has been formalised. The price is the size of $\Lambda$, which enters the constants of Theorem~\ref{main} through Theorems~\ref{direct} and~\ref{grid}. With this value of $\Lambda$ the exponents $c$ and $c_Y$ are extremely small and the thresholds $n_0$ and $n_Y$ are astronomically large. We have made no attempt to estimate them.
+\end{remark}
+
+In the rest of this section and in Section~\ref{sec:uniform}, $n\ge200$ and $t\ge2$ are integers, $\gamma$, $\Lambda$ and $W$ are as in Lemma~\ref{flow}, $y>0$, and $\eps\ge0$ is a number for which property \eqref{E} holds. Let
+\[
+ \cM=\{x\in[t]^n:|\rk(x)-h/2|\le\gamma h\},\qquad\cT=[t]^n\setminus\cM.
+\]
+For a bipartite graph with parts $X$ and $X'$ and a set $S\subseteq X$, write $\cN(S)\subseteq X'$ for the set of neighbours of the elements of $S$.
+
+In the application of the next lemma, $X$ and $X'$ are consecutive layers, $B$ is the set of sites of $X$ that are comparable to a site selected earlier, $A$ is the set of sites that may be selected, and $\cN(B\cup S)$ is the set of sites of $X'$ that are forbidden once $S\subseteq A\setminus B$ has been selected. The lemma says that if each newly forbidden site is charged a factor $1/q$, then the selection inside $A$ costs only an error proportional to $|A|$.
+
+\begin{lemma}\label{transfer}
+Let a bipartite grid graph in $\Z^n$ with parts $X$ and $X'$ have a fractional matching with edge weights at most $\Lambda/n$ and with $d_x=1$ for every $x\in X$. Then for all $A,B\subseteq X$
+\[
+ \sum_{S\subseteq A\setminus B}y^{|S|}q^{|B|-|\cN(B\cup S)|}\le q^{(1+2n)\eps|A|}.
+\]
+\end{lemma}
+\begin{proof}
+Put $X_1=A\setminus B$ and $X_1'=\cN(X_1)\setminus\cN(B)$, and let $G_1$ be the subgraph induced on $X_1\cup X_1'$, with the weights of its edges. The edges that enter $\cN(B)$ have total weight at most $|\cN(B)|$. The edges that leave $B$ all enter $\cN(B)$ and have total weight $|B|$. Since $X_1$ is disjoint from $B$, the edges from $X_1$ to $\cN(B)$ have total weight at most $|\cN(B)|-|B|$. All other edges that leave $X_1$ are edges of $G_1$, so the restricted fractional matching has weight
+\[
+ w_1\ge|X_1|-|\cN(B)|+|B|.
+\]
+For $S\subseteq X_1$ we have $|\cN(B\cup S)|=|\cN(B)|+|\cN(S)\setminus\cN(B)|$. The independent sets of $G_1$ that meet $X_1$ in $S$ are the unions of $S$ with a subset of $X_1'\setminus\cN(S)$, a set of $|X_1'|-|\cN(S)\setminus\cN(B)|$ elements. Hence
+\[
+ \sum_{S\subseteq X_1}y^{|S|}q^{|B|-|\cN(B\cup S)|}=q^{|B|-|\cN(B)|-|X_1'|}\,Z_{G_1}(y).
+\]
+By property \eqref{E} and the bound for $w_1$,
+\[
+ \log_qZ_{G_1}(y)\le|X_1'|+|\cN(B)|-|B|+\eps\big(|X_1|+|X_1'|\big).
+\]
+Each vertex of $\Z^n$ has $2n$ neighbours, so $|X_1|+|X_1'|\le(1+2n)|A|$.
+\end{proof}
+
+Weightings between consecutive layers with row sums $1$ and column sums at most $1$ were used in the container arguments of Jenssen, Park and Sarantis \cite[\S4]{jps} and of Ashkenazi \cite[Lemma 5.1]{small} (see \cite[\S1.4]{small} for their history). The count of the weight that enters $\cN(B)$ in the proof above is the double counting of \cite[Proposition 4.3]{jps}. What Lemma~\ref{transfer} adds is that the forbidden set can be carried from layer to layer while one pays only for the sites that become forbidden.
+
+\begin{lemma}\label{local}
+For every set $D\subseteq\cM$,
+\[
+ \log_q\sum_{I\in\cA:\,I\subseteq D}y^{|I|}\le\ell+(1+2n)\eps|D|.
+\]
+\end{lemma}
+\begin{proof}
+Write $D_j=D\cap L_j$. For an antichain $I\subseteq D$ let $I_-$, $I_0$ and $I_+$ be its parts of rank less than, equal to and greater than $r$, and let
+\[
+ B_-=\{z\in L_r:z\ge x\text{ for some }x\in I_-\},\qquad
+ B_+=\{z\in L_r:z\le x\text{ for some }x\in I_+\}.
+\]
+No element of $I_0$ lies in $B_-\cup B_+$. Also $B_-\cap B_+=\emptyset$, because a site $z$ in the intersection would give $x_-\le z\le x_+$ with $x_-\in I_-$ and $x_+\in I_+$. Hence for given $I_-$ and $I_+$ the sum of $y^{|I_0|}$ over the possible middle parts is at most $q^{\ell-|B_-|-|B_+|}$, and
+\begin{equation}\label{split}
+ \sum_{I\in\cA:\,I\subseteq D}y^{|I|}\le q^\ell\,\Big(\sum_{I_-}y^{|I_-|}q^{-|B_-|}\Big)\Big(\sum_{I_+}y^{|I_+|}q^{-|B_+|}\Big).
+\end{equation}
+Here $I_-$ runs over the antichains contained in the union of the sets $D_j$ with $j<r$, and $I_+$ over those contained in the union of the sets $D_j$ with $j>r$. We have dropped the condition that $I_-\cup I_+$ is an antichain, which only adds nonnegative terms.
+
+We bound the first sum. If $D_j$ is empty for all $j<r$, the sum is $1$. Otherwise let $j_0$ be least with $D_{j_0}\ne\emptyset$. For $j_0\le j<r$ consider the bipartite graph with parts $L_j$ and $L_{j+1}$ in which $x\in L_j$ is joined to $x+\be_i$ whenever $x_i\le t-2$, and give this edge the weight $W_i(x)$. This is a grid graph in $\Z^n$. By \eqref{rows} the weighted degree of every $x\in L_j$ is $1$, and by \eqref{cols} that of every site of $L_{j+1}$ is $|L_j|/|L_{j+1}|$, which is at most $1$ as $j+1\le r$. Since $D_{j_0}$ is a nonempty subset of $\cM$ and $j_0\le j\le h/2$, the layer $L_j$ lies in $\cM$, so all weights are at most $\Lambda/n$. Thus Lemma~\ref{transfer} applies to this graph. In it, $\cN(S)$ is the set of the elements of $L_{j+1}$ that are greater than an element of $S$.
+
+An antichain $I_-$ is given by its parts $S_j=I_-\cap L_j$ for $j_0\le j<r$. Define $B_{j_0}=\emptyset$ and $B_{j+1}=\cN(B_j\cup S_j)\subseteq L_{j+1}$ for $j_0\le j<r$. Since $x<z$ holds if and only if $z$ can be reached from $x$ by increasing one coordinate at a time, $B_j$ is the set of the elements of $L_j$ that are greater than an element of $I_-$ of smaller rank. So sets $S_j\subseteq D_j$ form an antichain if and only if $S_j\cap B_j=\emptyset$ for all $j$, and then $B_r=B_-$. As $B_{j_0}$ is empty,
+\[
+ y^{|I_-|}q^{-|B_-|}=\prod_{j=j_0}^{r-1}y^{|S_j|}q^{|B_j|-|\cN(B_j\cup S_j)|}.
+\]
+We sum this over $S_{r-1},S_{r-2},\dots,S_{j_0}$ in turn. When $S_{j_0},\dots,S_{j-1}$ are fixed, so is $B_j$, and the sum of the factor with index $j$ over all $S_j\subseteq D_j\setminus B_j$ is at most $q^{(1+2n)\eps|D_j|}$ by Lemma~\ref{transfer} with $A=D_j$ and $B=B_j$. Note that $B_j$ need not be contained in $D$, and that the forbidden sets are carried through the layers in which $D_j$ is empty. We obtain
+\[
+ \sum_{I_-}y^{|I_-|}q^{-|B_-|}\le q^{(1+2n)\eps\sum_{j<r}|D_j|}.
+\]
+
+For the second sum we use the reflection $x\mapsto(t-1)\one-x$, which reverses the order and maps $L_j$ to $L_{h-j}$ and $\cM$ to itself. For $r<j\le h$ and $x\in L_j$ with $x_i\ge1$, give the pair $(x,x-\be_i)$ the weight $W_i((t-1)\one-x)$. By \eqref{rows} and \eqref{cols} these weights have sum $1$ at every $x\in L_j$, and sum $|L_{h-j}|/|L_{h-j+1}|=|L_j|/|L_{j-1}|$ at every site of $L_{j-1}$. This ratio is at most $1$ as $j-1\ge r$. The weights are at most $\Lambda/n$ when $L_j\subseteq\cM$. The argument above, scanning the ranks downwards from the largest $j$ with $D_j\ne\emptyset$ to $r+1$, bounds the second sum by $q$ to the power $(1+2n)\eps\sum_{j>r}|D_j|$. The lemma follows from \eqref{split}.
+\end{proof}
+
+That the parts of an antichain below and above the middle forbid disjoint sets of $L_r$ is the structure behind the polymer models of \cite{jmp,jps} and \cite[\S1.2]{small}. Reductions of antichain counts to bounds for independent sets in two consecutive layers go back to Kahn's entropy proof of the bound of Kleitman and Markowsky \cite{kahn02} (see \cite[\S1]{pst}), and Park, Sarantis and Tetali gave a version for graded posets with layer activities at least $1$ \cite[Theorems 3.1 and 3.4]{pst}.
+
+\section{Uniformity in the side length}\label{sec:uniform}
+
+Lemma~\ref{local} charges an error for every site of $D$. For $D=\cM$ the number of sites exceeds $\ell$ by a factor of order $t$ at least, so this is useful only if $t$ is at most exponential in $n$ (see Remark~\ref{shortcut}). With $m=4n$ the next lemma confines every antichain to one of few regions with at most $4n^3\ell$ sites each. It adapts the decomposition into cubes of \cite[Proposition 5.2]{flux}. The partition into $K^n$ boxes, the observation that a down-set crosses at most one box on each line parallel to $\one$, the count of the down-sets of $[K]^n$ by the bound of Moshkovitz and Shapira \cite[(4)]{ms} (as in \cite[(8)]{flux}), and the use of Hoeffding's inequality for lines far from the middle are as there. We use them differently. We record only a region that contains the antichain, and then count inside the region with the original layers and with the flow crossing the boundaries of the boxes, instead of counting the pieces in different boxes independently.
+
+\begin{lemma}\label{regions}
+Let $n\ge2$, $t\ge2$ and $m\ge1$ be integers. There is a collection $\cD$ of subsets of $[t]^n$ such that every antichain of $[t]^n$ is contained in a member of $\cD$,
+\[
+ \log_2|\cD|\le2(2t/m)^{n-1}\qquad\text{and}\qquad|D|\le nmt^{n-1}\quad\text{for all }D\in\cD.
+\]
+Moreover, for every $\gamma\in(0,1/2)$ with $\gamma n\ge1$ and every $D\in\cD$,
+\[
+ \big|\{x\in D:|\rk(x)-h/2|>\gamma h\}\big|\le2nmt^{n-1}e^{-\gamma^2n/2}.
+\]
+\end{lemma}
+\begin{proof}
+A \emph{diagonal} is a nonempty set of the form $\{x+s\one:s\in\Z\}\cap[t]^n$. We construct $\cD$ so that
+\begin{equation}\label{diag}
+ \text{every }D\in\cD\text{ has at most $m$ elements on each diagonal.}
+\end{equation}
+If $t\le m$, let $\cD$ consist of the single set $[t]^n$. Then \eqref{diag} holds because a diagonal has at most $t$ elements.
+
+Let $t>m$ and $K=\lceil t/m\rceil$, so that $2\le K\le2t/m$. Cut $[t]$ into the $K$ intervals of integers from $\lfloor jt/K\rfloor$ to $\lfloor(j+1)t/K\rfloor-1$, for $0\le j<K$. Each of them is nonempty, as $K\le t$, and has at most $\lceil t/K\rceil\le m$ elements. For $x\in[t]^n$ let $\phi(x)\in[K]^n$ record the intervals that contain the coordinates of $x$. The map $\phi$ preserves the order. A down-set of $[K]^n$ is a subset that contains with each element all smaller ones. For a down-set $J$ of $[K]^n$ put
+\[
+ D(J)=\{x\in[t]^n:\phi(x)\in J\text{ and }\phi(x)+\one\notin J\},
+\]
+and let $\cD$ consist of the sets $D(J)$.
+
+Let $I$ be an antichain and $J$ the down-set generated by $\phi(I)$. Then $I\subseteq D(J)$. Indeed, if $x\in I$ and $\phi(x)+\one\in J$, there is an $x'\in I$ with $\phi(x')\ge\phi(x)+\one$, and then $x'_i>x_i$ for all $i$, which is impossible in an antichain.
+
+A down-set of $[K]^n$ is determined by its $K^{n-2}$ sections with the last $n-2$ coordinates fixed. Each section is a down-set of $[K]^2$, and $[K]^2$ has $\binom{2K}K\le2^{2K}$ down-sets. So $\log_2|\cD|\le2K^{n-1}\le2(2t/m)^{n-1}$.
+
+To prove \eqref{diag}, let $x$ and $x'=x+s\one$ with $s\ge1$ both lie in $D(J)$. If $s\ge\lceil t/K\rceil$, then for each $i$ the numbers $x_i$ and $x_i+s$ lie in different intervals, so $\phi(x')\ge\phi(x)+\one$. As $J$ is a down-set that contains $\phi(x')$, it contains $\phi(x)+\one$, contrary to $x\in D(J)$. So $s<\lceil t/K\rceil\le m$, and the elements of $D(J)$ on a diagonal lie among $m$ consecutive ones.
+
+In both cases the remaining claims follow from \eqref{diag}. Each diagonal has a least element, which has a coordinate equal to $0$. So there are at most $nt^{n-1}$ diagonals and $|D|\le nmt^{n-1}$.
+
+Let $\gamma$ be as in the last claim. If a diagonal contains an element of rank less than $h/2-\gamma h$, then its least element has this property. We count the elements $x$ with $x_i=0$ and $\rk(x)<h/2-\gamma h$, for a fixed $i$. The other coordinates of $x$ form a point of $[t]^{n-1}$. The rank of a uniformly random point of $[t]^{n-1}$ is a sum of $n-1$ independent variables with values in $[0,t-1]$, and its mean is $h/2-(t-1)/2$. Since $\gamma n\ge1$, the rank of $x$ is below this mean by more than $(t-1)(\gamma n-\tfrac12)\ge\gamma h/2$. By Hoeffding's inequality \cite[Theorem 2]{hoeffding} the proportion of such points is at most
+\[
+ \exp\Big(-\frac{2(\gamma h/2)^2}{(n-1)(t-1)^2}\Big)\le e^{-\gamma^2n/2}.
+\]
+Hence at most $nt^{n-1}e^{-\gamma^2n/2}$ diagonals contain an element of rank less than $h/2-\gamma h$. The reflection $x\mapsto(t-1)\one-x$ maps diagonals to diagonals, so the same bound holds for the diagonals that contain an element of rank greater than $h/2+\gamma h$. With \eqref{diag} this proves the last claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+\emph{Upper bounds.} Let $n\ge200$, and let $\eps\ge0$ be such that property \eqref{E} holds, with $\gamma$ and $\Lambda$ as in Lemma~\ref{flow}. Apply Lemma~\ref{regions} with $m=4n$. Each antichain $I$ lies in some $D\in\cD$. Then $I\cap\cT$ is a subset of $D\cap\cT$, and $I\setminus\cT$ is an antichain contained in $D\setminus\cT\subseteq\cM$. Summing $y^{|I\cap\cT|}$ over all subsets of $D\cap\cT$ and applying Lemma~\ref{local} to $D\setminus\cT$, we get
+\[
+ A_{t,n}(y)\le\sum_{D\in\cD}q^{|D\cap\cT|}\,q^{\ell+(1+2n)\eps|D|}.
+\]
+By Lemma~\ref{regions}, used with the present $\gamma$ for the sets $D\cap\cT$,
+\[
+ \log_qA_{t,n}(y)\le\ell+2(\log_q2)\Big(\frac t{2n}\Big)^{n-1}+8n^2t^{n-1}e^{-\gamma^2n/2}+4n^2(1+2n)\eps\,t^{n-1}.
+\]
+There are $h+1\le nt$ layers, so $\ell\ge t^{n-1}/n$, and therefore
+\begin{equation}\label{assembly}
+ \frac{\log_qA_{t,n}(y)}{\ell}-1\le2n(\log_q2)(2n)^{1-n}+8n^3e^{-\gamma^2n/2}+12n^4\eps.
+\end{equation}
+
+For part (i) let $Y\ge1$ and $y\ge1/Y$. By Theorem~\ref{direct}, with the present $\Lambda$, we may take $\eps=e^{-an}$ when $n\ge n_1$. Also $\log_q2\le\log2/\log(1+1/Y)$. So the right-hand side of \eqref{assembly} is at most $e^{-c_Yn}$ with $c_Y=\tfrac12\min(a,\gamma^2/2)$, once $n$ is large in terms of $Y$. For $y=1$ and $Y=1$ this is the bound $2^{-cn}$ with $c=c_Y/\log2$.
+
+For part (ii), Lemma~\ref{Eii} gives absolute constants $a$, $C'$ and $n_1$ such that we may take $\eps=e^{-anp}$ when $n\ge n_1$ and $np\ge C'\log n$. Let $c=\min(a/2,\gamma^2/4)$ and $C=\max(C',10/a)$, and let $np\ge C\log n$. Then $p\ge1/n$, hence $\log_q2\le1/p\le n$, and the first two terms on the right of \eqref{assembly} are at most $2n^2(2n)^{1-n}$ and $8n^3e^{-\gamma^2n/2}$. For large $n$ each of them is at most $\tfrac13e^{-cn}\le\tfrac13e^{-cnp}$. The third term is
+\[
+ 12n^4e^{-anp}\le12n^4e^{-(a/2)C\log n}e^{-(a/2)np}\le12n^{-1}e^{-cnp},
+\]
+which is at most $\tfrac13e^{-cnp}$ for $n\ge36$.
+
+\emph{Lower bound.} Let $n\ge3$. For $S\subseteq L_{r-1}$ at most $n|S|$ elements of $L_r$ are greater than an element of $S$, and the union of $S$ with any set of the remaining elements of $L_r$ is an antichain. Hence
+\[
+ A_{t,n}(y)\ge\sum_{S\subseteq L_{r-1}}y^{|S|}q^{\ell-n|S|}=q^\ell\big(1+yq^{-n}\big)^{|L_{r-1}|}.
+\]
+An element of $L_r$ has at least $r/(t-1)\ge(n-1)/2\ge n/3$ nonzero coordinates, so it is greater than at least $n/3$ elements of $L_{r-1}$, and each element of $L_{r-1}$ is less than at most $n$ elements of $L_r$. Thus $|L_{r-1}|\ge\ell/3$. Since $yq^{-n}\le1$, and $\log(1+u)\ge u/2$ for $0\le u\le1$, and $y\ge\log q$, we obtain
+\[
+ \log_qA_{t,n}(y)-\ell\ge\frac\ell3\cdot\frac{yq^{-n}}{2\log q}\ge\frac\ell6\,q^{-n}.
+\]
+This is the construction of \cite[Claim 7.1]{frt} in the form of \cite[\S8.2]{small} and \cite[(28)]{flux}, with activities. For $y=1$ it gives $\tfrac16\,2^{-n}\ge2^{-n-3}$.
+\end{proof}
+
+\begin{remark}\label{shortcut}
+At a fixed activity, and for $t\le e^{\zeta n}$ with a small fixed $\zeta>0$, Lemma~\ref{regions} is not needed. Indeed, Lemma~\ref{local} for $D=\cM$ and the bound $|\cT|\le2t^ne^{-2\gamma^2n}$ from Hoeffding's inequality give $\log_qA_{t,n}(y)\le\ell+t^n(2e^{-2\gamma^2n}+(1+2n)\eps)$, and $t^n\le nt\ell$. For $t\ge e^{\zeta n}$ and $y=1$ one can then appeal to \cite[Theorem 1.1(i)]{flux}. We use Lemma~\ref{regions} instead. In this way the proof of Theorem~\ref{main} does not depend on that theorem, and it applies to all the activities of part (ii), whereas \cite[Lemma 7.3]{flux} is restricted to a compact interval of activities.
+\end{remark}
+
+\section{Consequences}\label{sec:cons}
+
+Let $A^{(s)}_{t,n}$ be the number of antichains of $[t]^n$ with exactly $s$ elements, and let $H(\vartheta)=-\vartheta\log_2\vartheta-(1-\vartheta)\log_2(1-\vartheta)$ be the binary entropy function, with $0\log_2 0=0$ and $0^0=1$.
+
+\begin{corollary}\label{sizes}
+\textup{(i)} For every $\theta\in(0,1)$ there are $c_\theta>0$ and $n_\theta$ such that for all $n\ge n_\theta$, all $t\ge2$ and all integers $s$ with $\theta\ell\le s\le\ell$
+\[
+ \Big|\frac{\log_2A^{(s)}_{t,n}}{\ell}-H(s/\ell)\Big|\le e^{-c_\theta n}.
+\]
+\textup{(ii)} There are absolute constants $c'>0$ and $n_0$ such that for all $n\ge n_0$ and $t\ge2$, a uniformly random antichain $I$ of $[t]^n$ satisfies, for every $\rho\ge e^{-c'n}$,
+\[
+ \Pr\big(\big||I|-\ell/2\big|\ge\rho\ell\big)\le2e^{-\rho^2\ell}.
+\]
+\textup{(iii)} There are absolute constants $c,C>0$ and $n_0$ such that for all $n\ge n_0$, all $t\ge2$ and all integers $s$ with $C(\log n/n)\ell\le s\le\ell$
+\[
+ \Big|\frac{\log_2A^{(s)}_{t,n}}{\ell}-H(s/\ell)\Big|\le e^{-cns/\ell}.
+\]
+\end{corollary}
+
+Parts (i) and (ii) rest on part (i) of Theorem~\ref{main}, and part (iii) on part (ii). The proofs are those of \cite[\S7.2]{flux}, which give part (i) for $t\ge e^{\theta n}$ and $\theta\ell\le s\le(1-\theta)\ell$ \cite[Theorem 1.5(ii)]{flux}, and a bound of the form of part (ii) for $\rho\ge C(e^{-cn}+n^{3/2}t^{-1/3})^{1/2}$ \cite[Theorem 1.5(i)]{flux}. For $n,t,k\ge2$, Falgas-Ravry, R\"aty and Tomon showed that at most $2^{O((\log k/k)\ell)}$ antichains have at most $\ell/k$ elements \cite[Theorem 2.2]{frt}. For $t=2$ and $s/\ell$ bounded away from zero, much more precise counts are known \cite{jmp}, and for certain sizes $s=o(\ell)$ Balogh, Mycroft and Treglown determined $\log A^{(s)}_{2,n}$ up to a factor $1+o(1)$ \cite[Proposition 3]{bmt}.
+
+\begin{proof}
+Let $\vartheta=s/\ell$. Put $p=\min(\vartheta,1-e^{-n})$ and $y=p/(1-p)$, so that $q=1/(1-p)$. Since $A^{(s)}_{t,n}y^s\le A_{t,n}(y)$,
+\begin{equation}\label{tilt}
+ \frac{\log_2A^{(s)}_{t,n}}{\ell}\le\log_2q-\vartheta\log_2y+\Big(\frac{\log_qA_{t,n}(y)}{\ell}-1\Big)\log_2q.
+\end{equation}
+Here $\log_2q-\vartheta\log_2y=-\vartheta\log_2p-(1-\vartheta)\log_2(1-p)$. This is $H(\vartheta)$ if $p=\vartheta$. If $p<\vartheta$, it exceeds $H(\vartheta)$ by a function of $\vartheta\in[p,1]$ that is convex, vanishes at $\vartheta=p$ and equals $-\log_2p$ at $\vartheta=1$. So the excess is at most $-\log_2(1-e^{-n})\le3e^{-n}$. Also $\log_2q\le2n$.
+
+In part (i) we have $y\ge p\ge\theta$ for large $n$, and part (i) of Theorem~\ref{main} with $Y=1/\theta$ bounds the last term of \eqref{tilt} by $2ne^{-c_Yn}$. In part (iii) we have $np\ge n\vartheta-1$. If $C$ is large, part (ii) of Theorem~\ref{main} applies and bounds the last term of \eqref{tilt} by $2ne^{-c_4np}\le2e^{c_4}ne^{-c_4n\vartheta}$, where $c_4$ is the constant $c$ of that theorem. Since $n\vartheta\ge C\log n$, this is at most $\tfrac14e^{-(c_4/2)n\vartheta}$ when $c_4C\ge4$ and $n$ is large.
+
+In the other direction, every $s$-subset of $L_r$ is an antichain, and $\binom\ell s\vartheta^s(1-\vartheta)^{\ell-s}$ is the largest of the $\ell+1$ terms of a binomial expansion with sum $1$. So $A^{(s)}_{t,n}\ge\binom\ell s\ge2^{\ell H(\vartheta)}/(\ell+1)$. As $\ell\ge2^{n-1}/n$, we have $\log_2(\ell+1)/\ell\le n^22^{1-n}$. Parts (i) and (iii) follow, with $c=\tfrac12\min(c_4,1)$ in part (iii).
+
+For part (ii) let $|u|\le2$ and $y=e^u$, so that $y\ge e^{-2}$. By part (i) of Theorem~\ref{main} with $Y=e^2$, and since $A_{t,n}(1)\ge2^\ell$ and $\log(1+e^u)\le3$,
+\[
+ \mathbb E\,e^{u(|I|-\ell/2)}=\frac{A_{t,n}(e^u)}{A_{t,n}(1)}e^{-u\ell/2}\le\Big(\frac{1+e^u}{2e^{u/2}}\Big)^\ell e^{3e^{-c_Yn}\ell}\le e^{(u^2/8+3e^{-c_Yn})\ell}.
+\]
+We may assume $\rho\le1/2$. Markov's inequality with $u=4\rho$ and with $u=-4\rho$ bounds each of the two tail probabilities by $e^{(-2\rho^2+3e^{-c_Yn})\ell}$. This is at most $e^{-\rho^2\ell}$ when $\rho\ge e^{-c'n}$ with $c'<c_Y/2$ and $n$ is large.
+\end{proof}
+
+Finally, by \cite[Theorem 1 and Observation 2.5]{ms}, $A_{t,n}(1)+1$ is the least $N$ such that every colouring of the triples of $\{1,\dots,N\}$ with $n$ colours contains a monochromatic monotone path with $t$ edges, that is, numbers $v_1<\dots<v_{t+2}$ all of whose consecutive triples $\{v_i,v_{i+1},v_{i+2}\}$ have the same colour. These Ramsey numbers $N_3(n,t)$ were studied by Fox, Pach, Sudakov and Suk \cite{fpss}, and Milans, Stolee and West gave another proof of the identity \cite{msw}. So part (i) of Theorem~\ref{main} gives $\log_2N_3(n,t)=(1+2^{-\Theta(n)})\ell$ with constants that do not depend on $t\ge2$. For $t\ge e^{\theta n}$ this is stated after \cite[(4)]{flux}, and \cite[Theorem 1.3]{frt} has the factor $1+o(1)$.
+
+\section{Proof of Theorem \ref{direct}}\label{sec:direct}
+
+Throughout this section $\Lambda\ge1$ and $Y\ge1$ are fixed, $y\ge1/Y$, and $G$ is a grid graph in $\Z^n$ with vertex set $V$ and with a fractional matching whose edge weights are at most $\Lambda/n$. We assume $N=|V|>0$. Constants may depend on $\Lambda$ and $Y$, and $n$ is assumed to be large in terms of them.
+
+The spectral step below adapts the subspace enumeration of Carlson, Davies, Kolla and Potukuchi \cite[Lemma 5]{cdkp}. There the number of large eigenvalues of a dense regular bipartite graph is bounded through the trace of the square of the adjacency matrix, and a net of their span is enumerated. Here higher moments bound the rank (Lemma~\ref{trace}), and we approximate weighted neighbour sums instead of indicator vectors of cuts. The refinement that follows is of the kind introduced by Sapozhenko (see \cite[\S4]{park}, \cite{jpp} and \cite[Lemma 9]{cdkp}). Measuring the defect of a largest independent extension lets the last step work without any lower bound on degrees, edge weights or expansion. In \cite[\S9.2]{small} it is asked whether such lower bounds can be dropped from the container lemma for irregular layers. Theorem~\ref{direct} bounds the partition function and is not a container lemma, so it does not answer that question.
+
+For an independent set $I$ of a graph $H$ let
+\[
+ \ext_H(I)=\max\{|U|:I\subseteq U\in\cI(H)\}
+\]
+be the largest size of an independent set of $H$ that contains $I$.
+
+\begin{lemma}\label{branch}
+There is $b\in(0,1)$, depending only on $Y$, such that for every finite simple graph $H$, with $\nu$ vertices say, every $y\ge1/Y$ and every real number $\sigma$
+\[
+ \sum_{I\in\cI(H):\,\ext_H(I)\le\sigma}y^{|I|}\le q^{\nu-b(\nu-\sigma)}.
+\]
+\end{lemma}
+\begin{proof}
+We have $q^{b-1}+yq^{b-2}=q^b(1+2y)/(1+y)^2$, and $(1+y)^2>1+2y$. The function $\log\big((1+y)^2/(1+2y)\big)/\log(1+y)$ is continuous and positive on $[1/Y,\infty)$ and tends to $1$ as $y\to\infty$. So it has a positive lower bound there, and there is $b\in(0,1)$ with
+\begin{equation}\label{bchoice}
+ q^{b-1}+yq^{b-2}\le1\qquad\text{for all }y\ge1/Y.
+\end{equation}
+We use induction on $\nu$. If $H$ has no edges, which includes the case $\nu=0$, then $\ext_H(I)=\nu$ for every $I$. So the sum is $q^\nu$ if $\sigma\ge\nu$ and $0$ otherwise, and the bound holds. Otherwise let $v$ be a vertex with $\deg v\ge1$. An independent set $I$ that avoids $v$ is an independent set of $H-v$ with $\ext_{H-v}(I)\le\ext_H(I)$. If $I$ contains $v$, then $I\setminus\{v\}$ is an independent set of the graph $H'$ obtained by deleting $v$ and its neighbours, and $\ext_{H'}(I\setminus\{v\})\le\ext_H(I)-1$, because $v$ can be added to every independent set of $H'$. By induction the sum is at most
+\[
+ q^{\nu-1-b(\nu-1-\sigma)}+y\,q^{\nu-1-\deg v-b(\nu-\deg v-\sigma)}=q^{\nu-b(\nu-\sigma)}\big(q^{b-1}+yq^{-1-(1-b)\deg v}\big),
+\]
+and the last factor is at most $1$ by \eqref{bchoice}, since $\deg v\ge1$.
+\end{proof}
+
+Let $T$ be the symmetric matrix indexed by $V$ with $T_{uv}=w_{uv}$ if $uv$ is an edge and $T_{uv}=0$ otherwise. For every real vector $f$ indexed by $V$, and both signs,
+\begin{equation}\label{forms}
+ f^\top(\Id\pm T)f=\sum_v(1-d_v)f_v^2+\sum_{uv\in E(G)}w_{uv}(f_u\pm f_v)^2\ge0.
+\end{equation}
+So the eigenvalues of $T$ lie in $[-1,1]$.
+
+\begin{lemma}\label{trace}
+Let $0<\eta<1/2$, and let $\Pi$ be the orthogonal projection onto the span of the eigenvectors of $T$ whose eigenvalues have absolute value at least $\eta$. There is $\kappa>0$, depending only on $\eta$ and $\Lambda$, such that $\rank\Pi\le Ne^{-\kappa n}$ for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+The entry $(T^{2k})_{vv}$ is the sum, over the closed walks of length $2k$ in $G$ that start at $v$, of the product of the weights of their steps. In a closed walk in $\Z^n$ the steps can be matched in pairs of opposite steps. There are at most $(2k)^k$ ways to pair the $2k$ steps, and for a given pairing at most $2n$ choices for the earlier step of each pair, after which the later step is determined. Hence $(T^{2k})_{vv}\le(2k)^k(2n)^k(\Lambda/n)^{2k}$ and
+\[
+ \eta^{2k}\rank\Pi\le\tr T^{2k}\le N(4k\Lambda^2/n)^k.
+\]
+With $k=\lfloor\eta^2n/(16\Lambda^2)\rfloor$ this gives $\rank\Pi\le N4^{-k}$, which is at most $Ne^{-\kappa n}$ for $\kappa=\eta^2/(16\Lambda^2)$ and large $n$.
+\end{proof}
+
+Put $\beta=N-w$. For an independent set $U$ write $U^c=V\setminus U$ and call $\mu(U)=\beta-|U|$ the \emph{defect} of $U$. For $V'\subseteq V$ write $w[V']$ for the total weight of the edges with both ends in $V'$. Every edge has an end in $U^c$, and an edge inside $U^c$ is counted twice in $\sum_{v\in U^c}d_v$, so
+\begin{equation}\label{defect}
+ \mu(U)=\sum_{v\in U^c}(1-d_v)+w[U^c]\ge0.
+\end{equation}
+For $v\in U^c$ the number $(T\one_U)_v$ is the total weight of the edges from $v$ to $U$, where $\one_U$ is the indicator vector of $U$. It equals $d_v$ minus the weight of the edges from $v$ into $U^c$. Hence, by \eqref{defect},
+\begin{equation}\label{deficit}
+ \sum_{v\in U^c}\big(1-(T\one_U)_v\big)=\mu(U)+w[U^c]\le2\mu(U).
+\end{equation}
+
+\begin{lemma}\label{net}
+Let $\alpha>0$. There is $\kappa>0$, depending only on $\alpha$ and $\Lambda$, such that for all sufficiently large $n$ the following holds with $\tau=Ne^{-\kappa n/2}$. There is a set $\cP$ of at most $(1+1/Y)^\tau$ real vectors indexed by $V$ such that every independent set $U$ of $G$ has a vector $\psi\in\cP$ with
+\[
+ \|T\one_U-\psi\|^2\le\alpha\big(\mu(U)+\tau\big).
+\]
+\end{lemma}
+\begin{proof}
+Fix an independent set $U_0$ of largest size and let $f=\one_U-\one_{U_0}$. By \eqref{forms},
+\begin{equation}\label{energy}
+ f^\top(\Id+T)f=\sum_v(1-d_v)f_v^2+\sum_{uv\in E(G)}w_{uv}(f_u+f_v)^2\le\mu(U)+\mu(U_0)\le2\mu(U).
+\end{equation}
+To see the first inequality, note that $f_v\ne0$ only if $v$ lies in exactly one of the sets $U^c$ and $U_0^c$, and then $f_v^2=1$. Each of $U$ and $U_0$ contains at most one end of an edge $uv$, so $f_u+f_v$ is a difference of two numbers in $\{0,1\}$. It is nonzero only if the edge lies inside exactly one of $U^c$ and $U_0^c$. Now compare with \eqref{defect} for $U$ and for $U_0$. The second inequality holds because $|U_0|\ge|U|$.
+
+Choose $\eta\in(0,1/2)$ with $2\eta^2/(1-\eta)\le\alpha/2$, and let $\Pi$ and $\kappa$ be as in Lemma~\ref{trace}. Decompose $f$ along the eigenspaces of $T$. An eigenvalue $\lambda$ with $|\lambda|<\eta$ satisfies $\lambda^2\le\eta^2(1+\lambda)/(1-\eta)$, and all eigenvalues satisfy $1+\lambda\ge0$. So \eqref{energy} gives
+\[
+ \|(\Id-\Pi)Tf\|^2\le\frac{\eta^2}{1-\eta}\,f^\top(\Id+T)f\le\frac\alpha2\,\mu(U),\qquad\|\Pi Tf\|\le\|f\|\le\sqrt N.
+\]
+In the range of $\Pi$ take a maximal set of points of norm at most $\sqrt N$ with mutual distances greater than $\sqrt{\alpha\tau/2}$. Every point of norm at most $\sqrt N$ in the range is within $\sqrt{\alpha\tau/2}$ of this set. Comparing volumes, the number of its points is at most
+\[
+ \big(1+2\sqrt{2N/(\alpha\tau)}\big)^{\rank\Pi}\le\exp\Big(Ne^{-\kappa n}\log\big(1+2\sqrt{2/\alpha}\,e^{\kappa n/4}\big)\Big)\le(1+1/Y)^\tau
+\]
+for large $n$, because $e^{-\kappa n/2}\log\big(1+2\sqrt{2/\alpha}\,e^{\kappa n/4}\big)$ tends to $0$. Let $\cP$ consist of the vectors $T\one_{U_0}+g$ with $g$ in this set. If $g$ is within $\sqrt{\alpha\tau/2}$ of $\Pi Tf$, then
+\[
+ T\one_U-(T\one_{U_0}+g)=(\Id-\Pi)Tf+(\Pi Tf-g)
+\]
+is a sum of two orthogonal vectors, of squared norms at most $\alpha\mu(U)/2$ and $\alpha\tau/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{direct}]
+Let $b$ be as in Lemma~\ref{branch} and choose $\delta,\alpha>0$ with
+\[
+ \delta\le1/16,\qquad\alpha\le1/16,\qquad320\alpha+5\delta\le b/4.
+\]
+Let $\kappa$, $\tau$ and $\cP$ be as in Lemma~\ref{net} for this $\alpha$. For each $I\in\cI(G)$ fix a largest independent set $U=U(I)$ that contains $I$, so that $|U|=\ext_G(I)$, and a vector $\psi=\psi(I)\in\cP$ as in Lemma~\ref{net}. Put
+\[
+ \mu=\mu(U),\qquad\xi=\mu+\tau,\qquad\Omega_0=\{v\in V:\psi_v\le1/4\}.
+\]
+First,
+\begin{equation}\label{rough}
+ |U\setminus\Omega_0|\le16\alpha\xi,\qquad|\Omega_0\setminus U|\le5\xi.
+\end{equation}
+Indeed, $T\one_U$ vanishes on $U$, so each vertex of $U\setminus\Omega_0$ contributes more than $1/16$ to $\|T\one_U-\psi\|^2\le\alpha\xi$. The terms of the sum in \eqref{deficit} are nonnegative, so at most $4\mu$ vertices $v\in U^c$ have $(T\one_U)_v\le1/2$. Every other vertex of $\Omega_0\setminus U$ contributes more than $1/16$ to the squared distance, and there are at most $16\alpha\xi\le\xi$ of them.
+
+Next we refine $\Omega_0$. Start with $\Omega=\Omega_0$ and $F=\emptyset$. As long as some $u\in U$ has $(T\one_\Omega)_u>\delta$, add $u$ to $F$ and delete all neighbours of $u$ from $\Omega$. Since the edge weights are at most $\Lambda/n$, each step deletes more than $\delta n/\Lambda$ vertices, all of them in $\Omega_0\setminus U$. With \eqref{rough} this gives
+\begin{equation}\label{seed}
+ |F|\le\frac{5\Lambda\xi}{\delta n},\qquad\Omega=\Omega_0\setminus N_G(F),
+\end{equation}
+where $N_G(F)$ is the set of the vertices with a neighbour in $F$. At the end $(T\one_\Omega)_u\le\delta$ for all $u\in U$, and no vertex of $U$ has a neighbour in $F$, as $F\subseteq U$. So the set
+\[
+ V_*=\{v\in V\setminus N_G(F):(T\one_\Omega)_v\le\delta\}
+\]
+contains $U$. It is determined by the pair $(\psi,F)$.
+
+We claim that
+\begin{equation}\label{extra}
+ |V_*\setminus\Omega|\le320\alpha\xi.
+\end{equation}
+A vertex $v\in V_*\setminus\Omega$ is not in $\Omega_0$, so $\psi_v>1/4$. At most $64\alpha\xi$ such vertices have $(T\one_U)_v\le1/8$, since each of them contributes more than $1/64$ to the squared distance. For the others, $(T\one_{U\cap\Omega})_v\le(T\one_\Omega)_v\le\delta\le1/16$, hence $(T\one_{U\setminus\Omega})_v>1/16$. Now $U\setminus\Omega=U\setminus\Omega_0$ has at most $16\alpha\xi$ elements, and the sum of $(T\one_{U\setminus\Omega})_v$ over all $v$ is at most $|U\setminus\Omega|$, because the weighted degrees are at most $1$. So there are at most $256\alpha\xi$ of the other vertices, which proves \eqref{extra}.
+
+An edge inside $V_*\cap\Omega$ has an end $v$ outside $U$, and it is one of the edges from $v$ into $\Omega$, which have total weight $(T\one_\Omega)_v\le\delta$. By \eqref{rough} the edges inside $V_*\cap\Omega$ have total weight at most $\delta|\Omega_0\setminus U|\le5\delta\xi$. The other edges inside $V_*$ have an end in $V_*\setminus\Omega$, and their total weight is at most $|V_*\setminus\Omega|$. With \eqref{extra},
+\[
+ w[V_*]\le(320\alpha+5\delta)\xi\le b\xi/4.
+\]
+The edges that are not inside $V_*$ have an end outside $V_*$, so $N-|V_*|\ge w-w[V_*]$, that is,
+\begin{equation}\label{size}
+ |V_*|\le\beta+b\xi/4.
+\end{equation}
+
+Finally we count. Consider a pair $(\psi,F)$ that arises from at least one independent set, and among the sets $I$ that give rise to it let $\mu_*$ be the least value of $\mu(U(I))$. Put $\xi_*=\mu_*+\tau$. Since $F$ and $V_*$ depend only on the pair, \eqref{seed} and \eqref{size} hold with $\xi_*$ in place of $\xi$. Every $I$ that gives rise to the pair is an independent set of the induced subgraph $G[V_*]$, and $\ext_{G[V_*]}(I)\le\ext_G(I)=\beta-\mu(U(I))\le\beta-\mu_*$. By Lemma~\ref{branch} with $H=G[V_*]$ and $\sigma=\beta-\mu_*$, and by \eqref{size}, the sum of $y^{|I|}$ over these sets is at most $q$ to the power
+\[
+ |V_*|-b\big(|V_*|-\beta+\mu_*\big)\le\beta+\frac b4\,\xi_*-b\mu_*=\beta+b\tau-\frac{3b}4\,\xi_*\le\beta+b\tau-\frac{b\delta n}{10\Lambda}\,|F|,
+\]
+where the last step uses \eqref{seed}. Summing over $\psi\in\cP$ and over all subsets $F$ of $V$ we obtain
+\[
+ Z_G(y)\le q^{\tau}\,q^{\beta+b\tau}\,\big(1+q^{-b\delta n/(10\Lambda)}\big)^N,
+\]
+so that $\log_qZ_G(y)\le\beta+2Ne^{-\kappa n/2}+Nq^{-b\delta n/(10\Lambda)}/\log q$. As $q\ge1+1/Y$, this is at most $\beta+Ne^{-an}$ for a suitable $a>0$ and all large $n$.
+\end{proof}
+
+\section{Regular completion and the proof of Theorem \ref{grid}}\label{sec:reg}
+
+Theorem~\ref{grid} is trivial for $N=0$ since $Z_G(y)=1$ and $w=0$. Henceforth $G$ and $H$ in this section have at least one vertex. We use \cite[Theorem 1.7, (14)]{hp} together with \cite[Lemma 1.6]{hp} in the following form. There are absolute constants $c_2,C_2>0$ such that the following holds. Let $H$ be a finite simple $d$-regular bipartite graph with $d\ge2$, and let $M_0\ge2$ be an integer. Suppose that for every vertex $v$ the simple random walk on $H$ started at $v$ has expected number of returns to $v$ at the times $1,\dots,M_0-1$ at most $9/d$. Then for every $y>0$
+\begin{equation}\label{hpbound}
+ \frac{\log Z_H(y)}{|V(H)|}\le\frac12\log q+\frac{C_2}d\big(q^{-c_2d}+1/M_0\big).
+\end{equation}
+Indeed, by \cite[Lemma 1.6]{hp} such a graph has the local expansion property of \cite[Definition 1.5]{hp} with the parameters $10$ and $M_0$, and \eqref{hpbound} is \cite[(14)]{hp} for these parameters.
+
+\begin{lemma}\label{regular}
+There are absolute constants $c_3,C_3>0$ such that for every $d\ge8$, every $d$-regular grid graph $H$, in any dimension, and every $y>0$
+\[
+ \frac{\log Z_H(y)}{|V(H)|}\le\frac12\log q+\frac{C_3}d\,e^{-c_3dp}.
+\]
+\end{lemma}
+\begin{proof}
+A grid graph is bipartite. Let $k\ge1$. The probability that the walk started at $v$ is at $v$ at time $2k$ is the number of closed walks of length $2k$ from $v$ divided by $d^{2k}$. As in the proof of Lemma~\ref{trace}, the steps of a closed walk can be matched in pairs of opposite steps, in at most $(2k)^k$ ways, and for a given pairing there are at most $d$ choices for the earlier step of each pair and at most one for the later step. So this probability is at most $(2k/d)^k$. Let $k_0=\lfloor d/8\rfloor$ and $M_0=2^{k_0}$. For $k\le k_0$ we have $(2k/d)^k\le(2k/d)4^{1-k}$, and the sum of these bounds over $k\ge1$ is $32/(9d)$. The return probabilities at even times are nonincreasing, because the transition matrix $P$ is symmetric with norm at most $1$ and $(P^{2k})_{vv}=\|P^k\one_{\{v\}}\|^2$. So each of the fewer than $M_0/2$ even times between $2k_0$ and $M_0$ contributes at most $4^{-k_0}$, in total at most $2^{-k_0-1}\le2^{-d/8}\le5/d$. At odd times the walk is not at $v$. Hence the expected number of returns at the times $1,\dots,M_0-1$ is less than $9/d$, and \eqref{hpbound} applies. Since $\log q\ge p$ and $p\le1$, we have $q^{-c_2d}\le e^{-c_2dp}$ and $1/M_0\le2\cdot2^{-d/8}\le2e^{-(\log2)dp/8}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{grid}]
+Let $G$ be a grid graph in $\Z^m$. It is bipartite, the two classes being given by the parity of the sum of the coordinates. Consider the network in which a source is joined to each vertex of the first class, and each vertex of the second class to a sink, by arcs of capacity $d$, and in which each edge of $G$ is an arc of capacity $1$ from its end in the first class to its end in the second. Since $dw_{uv}\le1$ for every edge and $d\,d_v\le d$ for every vertex, the numbers $dw_{uv}$ define a flow of value $dw$. As the capacities are integers, there is an integral flow of at least this value. Its edges with flow $1$ form a spanning subgraph $G'$ of $G$ with maximum degree at most $d$ and with
+\[
+ |E(G')|\ge dw.
+\]
+
+For $1\le i\le d$ let $P_i$ and $Q_i$ be the sets of the points of $\{0,1\}^{d+i-1}$ with exactly $d-1$ and exactly $d$ coordinates equal to $1$. In the cube each point of $P_i$ has $i$ neighbours in $Q_i$ and each point of $Q_i$ has $d$ neighbours in $P_i$, so $|Q_i|=(i/d)|P_i|$. We build a graph $H$ whose vertices are points of the product of $\Z^m$ with the cubes $\{0,1\}^{d+i-1}$, $1\le i\le d$.
+\begin{itemize}
+\item For every vertex $v$ of $G'$ and every $\omega\in P_1\times\dots\times P_d$, the point $(v,\omega)$ is a vertex of $H$, and $(u,\omega)$ is joined to $(v,\omega)$ whenever $uv$ is an edge of $G'$. These vertices and edges form $R=|P_1|\cdots|P_d|$ disjoint copies of $G'$.
+\item For every vertex $v$ of $G'$ of degree $d-i$ with $i\ge1$, and every $\omega'$ in the product in which the factor $P_i$ is replaced by $Q_i$, the point $(v,\omega')$ is a vertex of $H$. It is joined to the $d$ points $(v,\omega)$ with $\omega\in P_1\times\dots\times P_d$ that differ from $\omega'$ in exactly one coordinate.
+\end{itemize}
+All edges of $H$ join points at distance $1$, so $H$ is a grid graph. A vertex $(v,\omega')$ of the second kind has degree $d$. A vertex $(v,\omega)$ of the first kind, with $v$ of degree $d-i$ in $G'$, has $d-i$ neighbours in its copy and, if $i\ge1$, exactly $i$ neighbours of the second kind, one for each neighbour in $Q_i$ of the $i$th component of $\omega$. So $H$ is $d$-regular. The number of vertices of the second kind is
+\[
+ \sum_vR\,\frac{d-\deg_{G'}v}{d}=R\Big(N-\frac{2|E(G')|}d\Big),\qquad\text{so that}\qquad\frac{|V(H)|}2=R\Big(N-\frac{|E(G')|}d\Big)\le R(N-w).
+\]
+An independent set of $H$ without vertices of the second kind is a union of independent sets of the $R$ copies of $G'$, and deleting edges does not decrease the partition function. Therefore $Z_G(y)^R\le Z_{G'}(y)^R\le Z_H(y)$. By Lemma~\ref{regular} and $|V(H)|\le2RN$,
+\[
+ R\log Z_G(y)\le R(N-w)\log q+2RN\,\frac{C_3}d\,e^{-c_3dp},
+\]
+which is the theorem with $C_1=2C_3$ and $c_1=c_3$.
+\end{proof}
+
+\subsection*{Ancillary files}
+The directory \texttt{anc} contains two Python programs (standard library only) that test finite identities and inequalities of Sections \ref{sec:flow}, \ref{sec:uniform}, \ref{sec:direct} and \ref{sec:reg} on small cases, in exact integer and rational arithmetic. No proof depends on them.
+
+\begin{thebibliography}{99}
+
+\bibitem{small}
+R.~Ashkenazi,
+\emph{The number of antichains in $[t]^n$},
+\arx{2612.37176v2} (2026).
+
+\bibitem{flux}
+R.~Ashkenazi,
+\emph{Counting antichains in $[t]^n$ by flux, for large $t$},
+\arx{2612.40703v1} (2026).
+
+\bibitem{bmt}
+J.~Balogh, R.~Mycroft and A.~Treglown,
+\href{https://doi.org/10.1016/j.jcta.2014.08.003}{\emph{A random version of Sperner's theorem}},
+J. Combin. Theory Ser. A \textbf{128} (2014), 104--110.
+\arx{1404.5079}. Numbering as in the arXiv version.
+
+\bibitem{dbtk}
+N.~G. de Bruijn, C.~van Ebbenhorst Tengbergen and D.~Kruyswijk,
+\emph{On the set of divisors of a number},
+Nieuw Arch. Wiskunde (2) \textbf{23} (1951), 191--193.
+
+\bibitem{cdkp}
+C.~Carlson, E.~Davies, A.~Kolla and A.~Potukuchi,
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2024.35}{\emph{A spectral approach to approximately counting independent sets in dense bipartite graphs}},
+51st International Colloquium on Automata, Languages, and Programming (ICALP 2024), Paper No.~35.
+\arx{2307.09533v1}. Lemma numbers refer to the arXiv version.
+
+\bibitem{ekl}
+D.~Ellis, N.~Keller and N.~Lifshitz,
+\href{https://doi.org/10.4171/JEMS/1441}{\emph{Stability for the complete intersection theorem, and the forbidden intersection problem of Erd\H{o}s and S\'os}},
+J. Eur. Math. Soc. \textbf{26} (2024), 1611--1654.
+
+\bibitem{frt}
+V.~Falgas-Ravry, E.~R\"aty and I.~Tomon,
+\href{https://doi.org/10.1016/j.aim.2026.110796}{\emph{Dedekind's problem in the hypergrid}},
+Adv. Math. \textbf{488} (2026), Paper No.~110796.
+\arx{2310.12946}. Numbering as in the arXiv version.
+
+\bibitem{fpss}
+J.~Fox, J.~Pach, B.~Sudakov and A.~Suk,
+\href{https://doi.org/10.1112/plms/pds018}{\emph{Erd\H{o}s--Szekeres-type theorems for monotone paths and convex bodies}},
+Proc. Lond. Math. Soc. (3) \textbf{105} (2012), 953--982.
+
+\bibitem{gt04}
+D.~Galvin and P.~Tetali,
+\href{https://doi.org/10.1090/dimacs/063/07}{\emph{On weighted graph homomorphisms}},
+in: Graphs, Morphisms and Statistical Physics, DIMACS Ser. Discrete Math. Theoret. Comput. Sci. \textbf{63}, Amer. Math. Soc., Providence, RI, 2004, pp.~97--104.
+
+\bibitem{hp}
+D.~Hadas and R.~Peled,
+\emph{On the critical fugacity of the hard-core model on regular bipartite graphs},
+\arx{2603.27144v1} (2026).
+
+\bibitem{hoeffding}
+W.~Hoeffding,
+\href{https://doi.org/10.1080/01621459.1963.10500830}{\emph{Probability inequalities for sums of bounded random variables}},
+J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+
+\bibitem{jmp}
+M.~Jenssen, A.~Malekshahian and J.~Park,
+\href{https://doi.org/10.1112/jlms.70624}{\emph{On Dedekind's problem, a sparse version of Sperner's theorem, and antichains of a given size in the Boolean lattice}},
+J. Lond. Math. Soc. (2) \textbf{114} (2026), Paper No.~e70624.
+\arx{2411.03400}.
+
+\bibitem{jps}
+M.~Jenssen, J.~Park and M.~Sarantis,
+\emph{On the number of antichains in $\{0,1,2\}^n$},
+\arx{2601.07650} (2026).
+
+\bibitem{jpp}
+M.~Jenssen, W.~Perkins and A.~Potukuchi,
+\href{https://doi.org/10.1002/rsa.21145}{\emph{Approximately counting independent sets in bipartite graphs via graph containers}},
+Random Structures Algorithms \textbf{63} (2023), 215--241.
+\arx{2109.03744}.
+
+\bibitem{kahn01}
+J.~Kahn,
+\href{https://doi.org/10.1017/S0963548301004631}{\emph{An entropy approach to the hard-core model on bipartite graphs}},
+Combin. Probab. Comput. \textbf{10} (2001), 219--237.
+
+\bibitem{kahn02}
+J.~Kahn,
+\href{https://doi.org/10.1090/S0002-9939-01-06058-0}{\emph{Entropy, independent sets and antichains: a new approach to Dedekind's problem}},
+Proc. Amer. Math. Soc. \textbf{130} (2002), 371--378.
+
+\bibitem{kor81}
+A.~D. Korshunov,
+\emph{On the number of monotone Boolean functions},
+Problemy Kibernet. \textbf{38} (1981), 5--108 (in Russian).
+
+\bibitem{kor03}
+A.~D. Korshunov,
+\emph{Monotone Boolean functions},
+Uspekhi Mat. Nauk \textbf{58} (2003), no.~5, 89--162 (in Russian). English translation in
+\href{https://doi.org/10.1070/RM2003v058n05ABEH000667}{Russian Math. Surveys \textbf{58} (2003), 929--1001}.
+
+\bibitem{mm}
+S.~Mani and P.~Mittal,
+\emph{Kahn's conjecture on independent sets of a fixed size in regular graphs},
+\href{https://hexagonmath.org/2612.02552v1}{Hexagon 2612.02552v1} (2026).
+
+\bibitem{msw}
+K.~G. Milans, D.~Stolee and D.~B. West,
+\href{https://doi.org/10.4310/JOC.2015.v6.n4.a3}{\emph{Ordered Ramsey theory and track representations of graphs}},
+J. Comb. \textbf{6} (2015), 445--456.
+
+\bibitem{ms}
+G.~Moshkovitz and A.~Shapira,
+\href{https://doi.org/10.1016/j.aim.2014.06.008}{\emph{Ramsey theory, integer partitions and a new proof of the Erd\H{o}s--Szekeres theorem}},
+Adv. Math. \textbf{262} (2014), 1107--1129.
+\arx{1206.4001}. Numbering as in the arXiv version.
+
+\bibitem{np}
+I.~Narang and W.~Perkins,
+\emph{The hard-core model on bipartite spectral expanders: counting and sampling at all fugacities},
+\arx{2608.03848} (2026).
+
+\bibitem{park}
+J.~Park,
+\href{https://doi.org/10.1017/9781009766012.005}{\emph{Asymptotic enumeration via graph containers and entropy}},
+in: Surveys in Combinatorics 2026, Cambridge University Press, Cambridge, 2026, pp.~111--140.
+\arx{2512.02995}. Numbering as in the arXiv version.
+
+\bibitem{pst}
+J.~Park, M.~Sarantis and P.~Tetali,
+\href{https://doi.org/10.5070/C65165018}{\emph{Note on the number of antichains in generalizations of the Boolean lattice}},
+Combin. Theory \textbf{5} (2025), no.~1, Paper No.~7.
+\arx{2305.16520}. Numbering as in the arXiv version.
+
+\bibitem{sssz}
+A.~Sah, M.~Sawhney, D.~Stoner and Y.~Zhao,
+\href{https://doi.org/10.1016/j.jctb.2019.01.007}{\emph{The number of independent sets in an irregular graph}},
+J. Combin. Theory Ser. B \textbf{138} (2019), 172--195.
+
+\bibitem{sap89}
+A.~A. Sapozhenko,
+\emph{The number of antichains in multilayered ranked sets},
+Diskret. Mat. \textbf{1} (1989), no.~2, 110--128 (in Russian). English translation,
+\emph{On the number of antichains in multilevelled ranked posets}, in
+\href{https://doi.org/10.1515/dma.1991.1.2.149}{Discrete Math. Appl. \textbf{1} (1991), no.~2, 149--170}.
+
+\bibitem{zhao10}
+Y.~Zhao,
+\href{https://doi.org/10.1017/S0963548309990538}{\emph{The number of independent sets in a regular graph}},
+Combin. Probab. Comput. \textbf{19} (2010), 315--320.
+
+\end{thebibliography}
+\end{document}

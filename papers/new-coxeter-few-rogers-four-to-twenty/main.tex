@@ -1,0 +1,1385 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Improving the simplex bound for ball coverings in dimensions four to twenty},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Discrete geometry, December 2026},
+  pdfkeywords={sphere covering, Delaunay simplex, simplex bound, solid angle, 52C17, 52C07}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\dd}{\mathrm{d}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Var}{Var}
+\renewcommand{\datename}{\textit{Dated}}
+\title[The simplex bound in dimensions four to twenty]{Improving the simplex bound for ball coverings\\
+  in dimensions four to twenty}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{52C17, 52C07}
+
+\begin{document}
+\begin{abstract}
+For every \(d\) with \(4\le d\le 20\), every covering of \(\R^d\) by unit
+balls has lower density at least \((1+\gamma_d)\,d_*(d)\), where
+\(d_*(d)\) is the simplex bound of Coxeter, Few and Rogers and
+\(\gamma_d>0\) is explicit, from \(\gamma_4=1.1\cdot10^{-5}\) to
+\(\gamma_{20}=1.2\cdot10^{-34}\). More generally, for \(d\ge4\) we improve
+the simplex bound by an explicit factor whenever the number \(L_d\) of
+regular corners that would fill the space around a vertex is not an
+integer, and \(L_d\) is not an integer for \(4\le d\le20\). The proof
+extends the rounding argument of the three-dimensional case. The local
+inequality behind it comes from a variance estimate for the vertex cone
+of the regular simplex, which the symmetry of the simplex reduces to two
+numbers. We bound these two numbers from below using exact moments over
+a simplex. The vertex angle and the simplex bound itself are expectations
+over a simplex of a function of \(1+|\lambda|^2\), which we enclose in
+rational arithmetic. We also prove, without a condition on \(L_d\) and
+without a constant, that the covering density is strictly larger than
+the simplex bound in every dimension \(d\ge3\). This has been remarked
+before, on the ground that regular simplices do not tile space.
+\end{abstract}
+\maketitle
+
+\section{The covering problem}\label{sec:intro}
+
+Let \(B^d\) be the closed Euclidean unit ball, of volume \(\kappa_d\).
+For a covering of \(\R^d\) by translates with centres \(P\), put
+\[
+ \underline\rho(P)=\liminf_{R\to\infty}
+    \frac{\kappa_d\,\#(P\cap R B^d)}{\vol(R B^d)},\qquad
+ \vartheta(B^d)=\inf_{P+B^d=\R^d}\underline\rho(P).
+\]
+Centres are counted with multiplicity, so infinitely many in a bounded
+set give infinite lower density.
+
+In 1959 Coxeter, Few and Rogers \cite{CFR} proved the simplex bound
+\(\vartheta(B^d)\ge d_*(d)\), where \(d_*(d)\) is the density, relative
+to a regular \(d\)-simplex of circumradius one, of the \(d+1\) unit balls
+centred at its vertices. Writing \(V_*\) for the volume of that simplex
+and \(P_d\) for the fraction of the unit sphere subtended at one of its
+vertices,
+\begin{equation}\label{eq:dstar}
+ d_*(d)=\frac{\kappa_d\,(d+1)\,P_d}{V_*},\qquad
+ V_*=\frac{(d+1)^{(d+1)/2}}{d!\,d^{d/2}} .
+\end{equation}
+In the plane the bound is sharp: it equals Kershner's density
+\(2\pi/(3\sqrt3)\) of the triangular lattice \cite{K}. Asymptotically
+\(d_*(d)\sim d\,e^{-3/2}\). See the surveys of G.~Fejes T\'oth
+\cite{F1,F2} and B\"or\"oczky \cite[Theorem~8.2.1]{Bo}. Put
+\[
+ L_d=\frac1{P_d},
+\]
+the number of regular corners that would fill the space around a vertex.
+Chen \cite[Section~2]{Ch} denotes this number by \(\kappa_n\). Table~\ref{tab:main} lists \(L_d\), its fractional part
+\(\{L_d\}\) and \(d_*(d)\).
+
+\subsection*{Strictness}
+For \(d\ge3\) regular simplices do not tile space. Larsen and Schmidt
+\cite[Section~2.5]{LS} and Jones and McPartlon \cite[Section~1.2]{JM}
+remark that for this reason the simplex bound is not attained in these
+dimensions, and Chen \cite[Theorem~1.1]{Ch} states that it can be
+attained by a triangulation into regular simplices only in dimensions
+one and two. In B\"or\"oczky's book \cite[Theorem~8.2.1]{Bo} the bound
+is stated, without proof, with a strict inequality sign. Since
+\(\vartheta(B^d)\) is an infimum, the absence of a tiling does not yet
+give a strict inequality: one has to exclude coverings whose densities
+tend to \(d_*(d)\). We include a proof.
+
+\begin{proposition}\label{prop:strict}
+For every \(d\ge3\) we have \(\vartheta(B^d)>d_*(d)\).
+\end{proposition}
+
+For \(d=3\) and for \(4\le d\le20\) this also follows from the explicit
+bounds of \cite{A3} and of Theorem~\ref{thm:main} below. It also follows
+from packing bounds for regular simplices by the argument of
+Remark~\ref{rem:packing}, used with the stability constant \(c_d\) of
+Lemma~\ref{lem:stab}: for \(d=3\) from \cite{GEK}, and in every dimension
+\(d\ge3\) from the qualitative theorem of Jiao and Shan
+\cite[Theorem~1.2 and Corollary~1.3]{JS}. The proof in
+Section~\ref{sec:strict} uses neither these bounds nor any computation,
+and it gives no constant. Periodic
+coverings with densities tending to \(d_*(d)\) would produce a finite
+family of regular corners with a common apex and disjoint interiors that
+fills the space around the apex. At a generic point of a face of
+codimension two of one of these corners, the corners that meet there
+would give \(m\arccos(1/d)+n\pi=2\pi\) with integers \(m\ge1\) and
+\(n\ge0\), which Niven's theorem excludes. Corners need not meet face
+to face, hence the term \(n\pi\). The angular obstruction at a
+face of codimension two is the classical reason why regular tetrahedra
+do not tile space. Gravel, Elser and Kallus \cite{GEK} made it
+quantitative for packings of regular tetrahedra, and Jiao and Shan \cite{JS}
+and Eriksson \cite{E2} have announced bounds of this kind for
+packings of regular simplices in every dimension \(d\ge4\). For regular
+tetrahedra, preprints of December 2026 state lower bounds for the gap
+between one and the packing density that are far larger than that of
+\cite{GEK} (see the list in \cite[Table~1]{E4}). For the
+quantizer problem in dimensions three to six, Eriksson \cite{E3}
+obtains strictness of the corresponding simplex bound from nearly
+regular Delaunay simplices and the exterior angles of a two-dimensional
+face of a Voronoi cell.
+
+\subsection*{Explicit improvements}
+In dimension three the bound \(\vartheta(B^3)>1.43271779978\) was
+proved in \cite{A3}, against \(d_*(3)=1.432281\ldots\). In a
+recent preprint, Eriksson \cite{E} obtains
+\(\vartheta(B^d)\ge(1+10^{-5})(d+1)(1+3/d)^{-d/2}\) for \(d\ge10^4\),
+which improves the asymptotic coefficient \(e^{-3/2}\) of the simplex
+bound. Theorem~1 of \cite{E} also states that the right side is strictly
+larger than \(d_*(d)\) for \(d\ge10^5\) (see Remark~\ref{rem:linear}).
+The packing bounds of \cite{E2,JS}, combined with a stability form of
+the simplex inequality, give explicit improvements of the simplex bound
+for coverings in every dimension \(d\ge4\), with no condition on \(L_d\)
+(Remark~\ref{rem:packing}). In dimensions four to twenty the gains
+obtained in this way are smaller than those of Theorem~\ref{thm:main}
+below by many orders of magnitude. To our knowledge, no explicit
+improvement of the simplex bound for unrestricted coverings has been
+stated before in any of these dimensions.
+
+\begin{theorem}\label{thm:main}
+For \(4\le d\le20\), every covering of \(\R^d\) by unit balls satisfies
+\[
+ \underline\rho(P)\ \ge\ (1+\gamma_d)\,d_*(d),
+\]
+with the positive numbers \(\gamma_d\) of Table~\ref{tab:main}. The
+sharper form \eqref{eq:bound} gives \(\vartheta(B^4)>1.65843302\) and
+\(\vartheta(B^5)>1.88523598\), against \(d_*(4)=1.6584140414\ldots\)
+and \(d_*(5)=1.8852350064\ldots\).
+\end{theorem}
+
+\begin{theorem}\label{thm:general}
+Let \(d\ge4\). If \(L_d\) is not an integer, then
+\[
+ \vartheta(B^d)\ \ge\ \frac{d_*(d)}{1-\beta_d/(1+\alpha_d)}\ >\ d_*(d),
+\]
+with \(\alpha_d,\beta_d\) defined in Section~\ref{sec:round} from \(L_d\)
+alone, and \(0<\beta_d<1+\alpha_d\).
+\end{theorem}
+
+For \(4\le d\le20\) the hypothesis holds by Table~\ref{tab:main}, and
+Theorem~\ref{thm:main} is the quantitative form. We do not know whether
+\(L_d\) can be an integer for some \(d\ge21\). It is irrational for
+\(d=3\) and \(d=4\), where \(P_3=3\arccos(1/3)/(4\pi)-1/4\) and
+\(P_4=\arccos(1/4)/(2\pi)-1/5\) by spherical excess and the Gram relation,
+and by Niven's theorem \cite[Corollary~3.12]{N} \(\arccos(1/3)/\pi\) and
+\(\arccos(1/4)/\pi\) are irrational. If \(L_d\) were an integer the
+rounding argument would give nothing (Remark~\ref{rem:integer}). This is
+what happens for \(d=2\), where \(L_2=6\) and the bound is sharp.
+
+The method is the one introduced in dimension three \cite{A3}. Since
+\(L_d\) is not an integer, rounding the relative volume of each Delaunay
+simplex at a site to zero or one turns the nonintegral count into a
+density gap. What is new here is the local inequality on which the
+rounding rests, and the way its constants are computed. In dimension
+three it was proved by splitting the shape matrix into diagonal and
+off-diagonal parts. We replace that by one variance estimate, for the
+quadratic form \(\omega\mapsto\omega^{\mathsf T}B\omega\) on the vertex
+cone of the regular simplex. By Schur's lemma it reduces to one number
+on each of the two isotypic parts of the traceless symmetric matrices,
+and each number is bounded below by Jensen's inequality from exact
+moments. The solid angles are expectations over a simplex
+(Section~\ref{sec:angles}). In our notation the formula for the simplex
+bound also given by Eriksson \cite[Section~2.3]{E} takes the form
+\begin{equation}\label{eq:linear}
+ d_*(d)=(d+1)\Bigl(1+\frac3d\Bigr)^{-d/2}\,
+   \E_0\Bigl[\Bigl(\frac{1+|\lambda|^2}{1+x_0}\Bigr)^{-d/2}\Bigr],
+ \qquad x_0=\frac2{d+1},
+\end{equation}
+where \(\lambda\) is uniform on the standard simplex in \(\R^d\).
+The moment expansion of Section~\ref{sec:angles} allows
+\(P_d\), \(L_d\) and \(d_*(d)\) to be enclosed in rational arithmetic in
+every dimension. For \(d\ge21\) the required inequalities hold by a
+direct estimate (Section~\ref{sec:high}).
+
+The gain is small. In relative terms it is
+\begin{equation}\label{eq:size}
+ \frac{\beta_d}{1+\alpha_d-\beta_d}\ \approx\
+ \frac{d+2}{2d}\cdot\frac{\{L_d\}(1-\{L_d\})}{L_d^2},
+\end{equation}
+and \(L_d\) grows like \((2\pi d/e)^{d/2}\) up to a polynomial factor.
+Section~\ref{sec:remarks} compares it with the other bounds mentioned
+above and discusses the count at faces of codimension two, which the
+proof of Proposition~\ref{prop:strict} uses and the rounding argument
+does not.
+
+\begin{table}[t]
+\caption{The vertex count \(L_d=1/P_d\), the simplex bound \(d_*(d)\), the
+relative gain \(\gamma_d\) of Theorem~\ref{thm:main}, and the two
+constants of the local estimate (Lemma~\ref{lem:local} and
+Proposition~\ref{prop:var}). The decimals of \(\{L_d\}\) and \(d_*(d)\)
+are truncated. The last three columns are the exact constants used in
+the proofs: \(\gamma_d\) and \(K_1(d)\) are lower bounds rounded down to
+two significant figures, and \(C_d\) is the larger gap of
+Section~\ref{sec:round} rounded up to two significant figures. Every
+entry is checked by \texttt{anc/verify.py}.}\label{tab:main}
+\small
+\begin{tabular}{@{}rrccccc@{}}
+\toprule
+\(d\)&\(\lfloor L_d\rfloor\)&\(\{L_d\}\)&\(d_*(d)\)&\(\gamma_d\)&
+ \(K_1(d)\)&\(C_d\)\\
+\midrule
+4 & 102 & 0.2004 & 1.6584140414 & \(1.1\cdot10^{-5}\) & \(1.1\cdot10^{-2}\) & \(7.4\cdot10^{-3}\)\\
+5 & 520 & 0.2795 & 1.8852350064 & \(5.2\cdot10^{-7}\) & \(5.8\cdot10^{-3}\) & \(1.4\cdot10^{-3}\)\\
+6 & 2935 & 0.1754 & 2.1120561175 & \(1.1\cdot10^{-8}\) & \(3.4\cdot10^{-3}\) & \(2.3\cdot10^{-4}\)\\
+7 & 18047 & 0.4943 & 2.3386600758 & \(4.9\cdot10^{-10}\) & \(2.1\cdot10^{-3}\) & \(3.6\cdot10^{-5}\)\\
+8 & 119490 & 0.8576 & 2.5649875366 & \(5.3\cdot10^{-12}\) & \(1.4\cdot10^{-3}\) & \(5.3\cdot10^{-6}\)\\
+9 & 844124 & 0.4778 & 2.7910363446 & \(2.1\cdot10^{-13}\) & \(9.9\cdot10^{-4}\) & \(7.3\cdot10^{-7}\)\\
+10 & 6317044 & 0.9099 & 3.0168248908 & \(1.2\cdot10^{-15}\) & \(7.1\cdot10^{-4}\) & \(9.5\cdot10^{-8}\)\\
+11 & 49790957 & 0.8303 & 3.2423778138 & \(3.3\cdot10^{-17}\) & \(5.3\cdot10^{-4}\) & \(1.2\cdot10^{-8}\)\\
+12 & 411394692 & 0.4143 & 3.4677202778 & \(8.3\cdot10^{-19}\) & \(4.0\cdot10^{-4}\) & \(1.5\cdot10^{-9}\)\\
+13 & 3549118951 & 0.2120 & 3.6928757601 & \(7.6\cdot10^{-21}\) & \(3.0\cdot10^{-4}\) & \(1.7\cdot10^{-10}\)\\
+14 & 31862546869 & 0.2804 & 3.9178653234 & \(1.1\cdot10^{-22}\) & \(2.4\cdot10^{-4}\) & \(1.8\cdot10^{-11}\)\\
+15 & 296817752223 & 0.2415 & 4.1427075202 & \(1.1\cdot10^{-24}\) & \(1.9\cdot10^{-4}\) & \(2.0\cdot10^{-12}\)\\
+16 & 2861977321470 & 0.5906 & 4.3674185538 & \(1.6\cdot10^{-26}\) & \(1.5\cdot10^{-4}\) & \(2.0\cdot10^{-13}\)\\
+17 & 28501135169478 & 0.0625 & 4.5920125289 & \(4.0\cdot10^{-29}\) & \(1.2\cdot10^{-4}\) & \(2.0\cdot10^{-14}\)\\
+18 & 292578264770526 & 0.4511 & 4.8165017188 & \(1.6\cdot10^{-30}\) & \(1.0\cdot10^{-4}\) & \(1.9\cdot10^{-15}\)\\
+19 & 3090745496183799 & 0.4521 & 5.0408968155 & \(1.4\cdot10^{-32}\) & \(8.7\cdot10^{-5}\) & \(1.8\cdot10^{-16}\)\\
+20 & 33547603764044641 & 0.4774 & 5.2652071544 & \(1.2\cdot10^{-34}\) & \(7.3\cdot10^{-5}\) & \(1.7\cdot10^{-17}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Periodic coverings and vertex stars}\label{sec:stars}
+
+We recall the reduction and the star accounting of \cite[Section~2]{A3}
+in dimension \(d\). See also Eriksson \cite[Sections~2.1--2.2]{E}
+for the periodic Delaunay dissection and cone integral in this generality.
+
+\subsection*{Reduction to a period}
+Suppose that every periodic covering with finitely many sites per period
+has density at least \(D\). The balls meeting a closed cube of side \(l\)
+cover it. Repeat their centres with period \(l\) along each axis and
+discard repetitions modulo the period. This gives a periodic covering,
+and the original centres used lie in the concentric cube of side \(l+2\).
+Consequently every such larger cube contains at least \(Dl^d/\kappa_d\)
+centres. Tile space by half-open cubes of side \(l+3\), each containing
+one of these closed cubes. For fixed \(l\) the tiles wholly inside a
+growing ball occupy a fraction of it tending to one. Thus
+\(\underline\rho(P)\ge D\,(l/(l+3))^d\). Let \(l\) tend to infinity.
+
+\subsection*{Delaunay cells}
+Take a periodic covering with distinct sites, \(N\) per period of volume
+\(W\). For each empty sphere (one whose open ball contains no site), take
+the convex hull of all sites on the sphere. The \(d\)-dimensional hulls
+are the full-dimensional Delaunay cells. The centres of their spheres
+are the Voronoi vertices. Since each such centre is covered, the
+corresponding radius is at most one.
+
+These cells tile space. Lifting \(p\) to \((p,|p|^2)\) makes the cells
+projections of lower facets of the convex hull of the lifted sites,
+since expanding the equation of an empty sphere gives a lower supporting
+hyperplane. Thus their interiors are disjoint. To see coverage, fix
+\(x\) and maximise \(\operatorname{dist}(c,P)^2-|c-x|^2\) over \(c\).
+This function tends to \(-\infty\) at infinity and locally is the
+minimum of finitely many affine functions with gradients \(2(x-p)\). At
+a maximiser \(c\) the convex hull of the active gradients contains zero,
+since otherwise a separating direction increases them all. Hence \(x\)
+lies in the convex hull of the sites nearest to \(c\), which lie on an
+empty sphere centred at \(c\). The hulls are locally finite by the
+radius bound, so the full-dimensional ones alone cover by closure.
+
+Triangulate each cell without new vertices, for instance by coning from
+a vertex to the triangulated facets not containing it. Repeat by
+translation. Every resulting simplex is inscribed in the empty sphere of
+its cell. No site lies in a cell except as a vertex, by strict convexity
+of the ball. Thus the simplices incident to a site, its \emph{star},
+have solid angles there summing to the full solid angle, even if the
+triangulations on a shared facet differ. We count incidences modulo the
+period with multiplicity.
+
+\subsection*{Normalisation}
+For a simplex \(T\) of the triangulation put
+\[
+ v=v(T)=\frac{\vol T}{V_*},\qquad
+ y_i=y_i(T)=\frac{\Omega_i(T)}{P_d\,|S^{d-1}|},
+\]
+where \(\Omega_i(T)\) is the solid angle of \(T\) at its vertex \(i\), so
+that \(y_i=1\) for a regular simplex of circumradius one. Then
+\(\sum_{T\ni i}y_i=L_d\) for every site \(i\), and \(0<v\le1\) by
+\eqref{eq:vol} below. Giving each vertex the fraction \(1/(d+1)\) of the
+volume of each incident simplex, the star totals \(S_i\) satisfy
+\(\sum_i S_i=W\) and \(S_i=V_*L_dz_i/(d+1)\), where
+\[
+ z_i=\frac1{L_d}\sum_{T\ni i}v,\qquad
+ \bar z=\frac1N\sum_i z_i=\frac{(d+1)W}{NL_dV_*} .
+\]
+With \(\rho=\kappa_d N/W\) and \eqref{eq:dstar} this gives
+\begin{equation}\label{eq:density}
+ \delta=1-\bar z=\frac1{NL_d}\sum_T\sum_{i\in T}(y_i-v),
+ \qquad \rho=\frac{d_*(d)}{1-\delta} .
+\end{equation}
+The sum over \(T\) runs over the simplices of a period. The simplex
+bound follows if each inner sum in \eqref{eq:density} is
+nonnegative.
+
+\section{Rounding and the two counts}\label{sec:round}
+
+Fix \(d\ge3\), write \(L=L_d\), and put
+\[
+ p=\frac{d+2}2,\qquad
+ \varphi(z)=1-pz+\frac d2\,z^{1+2/d}\quad(z>0).
+\]
+Then \(\varphi\) is strictly convex, \(\varphi(1)=\varphi'(1)=0\), and
+its tangent at \(z=t^{d/2}\) is
+\[
+ F_t(z)=1-t^{p}+p(t-1)\,z .
+\]
+Suppose \(L\notin\Z\), let \(k=\lfloor L\rfloor\) and
+\[
+ a=\frac kL,\qquad b=\frac{k+1}L,\qquad q=a^{2/d},\qquad r=b^{2/d},
+\]
+so that \(F_q\) touches \(\varphi\) at \(a\) and \(F_r\) at \(b\). Let
+\(G(z)=\beta+\alpha(z-1)\) be the secant of \(\varphi\) through
+\((a,\varphi(a))\) and \((b,\varphi(b))\). These \(\alpha=\alpha_d\) and
+\(\beta=\beta_d\) are the numbers of Theorem~\ref{thm:general}. By strict
+convexity, and since \(a<1<b\),
+\begin{equation}\label{eq:gaps}
+ \alpha-p(q-1)>0,\qquad p(r-1)-\alpha>0,\qquad \beta=G(1)>\varphi(1)=0 .
+\end{equation}
+We call the first two numbers the \emph{gaps}. Round \(v\) to the nearer
+of zero and one, rounding ties up, and write \(e(v)=\min(v,1-v)\) for the
+error.
+
+\begin{lemma}[local estimate]\label{lem:local}
+Let \(d\ge4\) and \(C>0\) satisfy the hypotheses of
+Proposition~\ref{prop:closing} below. For every nondegenerate
+\(d\)-simplex \(T\) of circumradius at most one and all \(t_i\in[q,r]\)
+at its \(d+1\) corners,
+\begin{equation}\label{eq:local}
+ \sum_{i\in T}(y_i-v)\ \ge\
+ \sum_{i\in T}\bigl(y_i F_{t_i}(v/y_i)+C\,e(v)\bigr).
+\end{equation}
+\end{lemma}
+
+Taking all \(t_i=1\) gives \(\sum_i y_i\ge (d+1)(v+Ce(v))\), a
+strengthened simplex inequality. The improvement comes from letting each
+site choose \(q\) or \(r\).
+
+\begin{proposition}\label{prop:rounding}
+If \eqref{eq:local} holds for every simplex as in Lemma~\ref{lem:local}
+with a constant \(C\) larger than both gaps, and \(\beta<1+\alpha\), then
+\(\vartheta(B^d)\ge d_*(d)/(1-\beta/(1+\alpha))\).
+\end{proposition}
+
+\begin{proof}
+At a site \(i\) put
+\[
+ k_i=\#\{T\ni i: v(T)\ge\tfrac12\},\qquad
+ e_i=\frac1L\sum_{T\ni i}e(v),
+\]
+so that \(|z_i-k_i/L|\le e_i\). Use \(t_i=q\) throughout the star of
+\(i\) if \(k_i\le k\), and \(t_i=r\) if \(k_i\ge k+1\). Since \(F_{t}\)
+is affine and \(\sum_{T\ni i}y_i=L\), summing \eqref{eq:local} over the
+simplices of a period and regrouping by sites turns \eqref{eq:density}
+into
+\begin{equation}\label{eq:sum}
+ \delta\ \ge\ \frac1N\sum_i\bigl(F_{t_i}(z_i)+Ce_i\bigr).
+\end{equation}
+The lines \(F_q\) and \(G\) meet at \(a\), and \(F_q\) has the smaller
+slope, so \(F_q\ge G\) on \((-\infty,a]\). Likewise \(F_r\ge G\) on
+\([b,\infty)\). No integer multiple of \(1/L\) lies strictly between
+\(a\) and \(b\). Hence \(F_{t_i}-G\) is nonnegative at \(k_i/L\), and
+moving from \(k_i/L\) to \(z_i\) decreases it by at most \(Ce_i\), the
+slopes differing by less than \(C\). So \eqref{eq:sum} gives
+\(\delta\ge G(\bar z)=\beta-\alpha\delta\). As \(0<\beta<1+\alpha\), this
+is \(\delta\ge\beta/(1+\alpha)\), that is
+\begin{equation}\label{eq:bound}
+ \rho\ \ge\ \frac{d_*(d)}{1-\beta/(1+\alpha)}
+   =\Bigl(1+\frac{\beta}{1+\alpha-\beta}\Bigr)d_*(d) .
+\end{equation}
+The periodic reduction of Section~\ref{sec:stars} preserves the
+constant.
+\end{proof}
+
+Theorems~\ref{thm:main} and~\ref{thm:general} follow from
+Lemma~\ref{lem:local} and Proposition~\ref{prop:rounding} once the
+hypotheses are checked. This is done for \(4\le d\le 20\) in
+Section~\ref{sec:arith}, where the choice of \(C=C_d\) in
+Table~\ref{tab:main} is verified and
+\(\beta_d/(1+\alpha_d-\beta_d)>\gamma_d\) is enclosed, and for
+\(d\ge21\) in Section~\ref{sec:high}.
+
+\section{Solid angles as expectations over a simplex}\label{sec:angles}
+
+Throughout, \(\lambda\) is uniform on the standard simplex
+\(\Delta_{n-1}=\{\lambda\in\R^n:\lambda_j\ge0,\ \sum_j\lambda_j=1\}\),
+\(\E_0\) denotes the expectation, and \(X=|\lambda|^2=\sum_j\lambda_j^2\),
+so that \(1/n\le X\le1\).
+
+\begin{lemma}\label{lem:radial}
+Let \(g_1,\dots,g_n\) be unit vectors spanning \(\R^n\), and let
+\(\Delta_g=\det(g_j\cdot g_k)\) be their Gram determinant. The cone they
+generate covers the fraction
+\[
+ \frac{\sqrt{\Delta_g}\,\Gamma(n/2)}{2\pi^{n/2}(n-1)!}\,
+ \E_0\Bigl[\Bigl|\sum_j\lambda_jg_j\Bigr|^{-n}\Bigr]
+\]
+of the unit sphere. Moreover the uniform probability measure on the cone's
+section of the sphere is the image of the measure with density
+proportional to \(|\sum_j\lambda_jg_j|^{-n}\) with respect to \(\E_0\),
+under \(\lambda\mapsto h/|h|\), \(h=\sum_j\lambda_jg_j\).
+\end{lemma}
+
+\begin{proof}
+Radially projecting the facet \(\{h=\sum_j\lambda_jg_j\}\) onto the
+sphere multiplies area by \(\zeta|h|^{-n}\), where \(\zeta\) is the
+distance from the origin to the hyperplane of the facet. The facet has
+area \(n\vol(\operatorname{conv}(0,g_1,\dots,g_n))/\zeta
+=\sqrt{\Delta_g}/((n-1)!\,\zeta)\), and
+\(|S^{n-1}|=2\pi^{n/2}/\Gamma(n/2)\).
+\end{proof}
+
+For the vertex cone of the regular \(d\)-simplex of circumradius one, the
+edges \(p_j-p_i\) have length \(\sqrt{2(d+1)/d}\) and pairwise angles
+\(\pi/3\). So the unit generators have products \(1/2\),
+\(|\sum_j\lambda_jg_j|^2=(1+X)/2\) and \(\Delta_g=(d+1)/2^d\).
+
+\begin{corollary}\label{cor:angles}
+With \(n=d\) and \(E_d=\E_0[(1+X)^{-d/2}]\),
+\[
+ P_d=\frac{\sqrt{d+1}\,\Gamma(d/2)}{2\pi^{d/2}(d-1)!}\,E_d,\qquad
+ d_*(d)=(d+1)\Bigl(\frac d{d+1}\Bigr)^{d/2}E_d .
+\]
+The second formula is \eqref{eq:linear}, since \(\E_0X=x_0=2/(d+1)\).
+\end{corollary}
+
+\begin{proof}
+The first is Lemma~\ref{lem:radial}. For the second insert it and
+\(\kappa_d=\pi^{d/2}/\Gamma(d/2+1)\) into \eqref{eq:dstar}.
+\end{proof}
+
+Since \(y\mapsto y^{-d/2}\) is convex, Jensen's inequality in
+\eqref{eq:linear} gives \(d_*(d)>(d+1)(1+3/d)^{-d/2}\).
+
+\begin{lemma}\label{lem:moments}
+For a set \(S\) of coordinates and integers \(e_s\ge0\) and \(j\ge0\),
+\[
+ \E_0\Bigl[\prod_{s\in S}\lambda_s^{e_s}X^j\Bigr]
+ =\frac{(n-1)!\,j!}{(n-1+\sum_se_s+2j)!}\,
+  [t^j]\Bigl(\prod_{s\in S}h_{e_s}(t)\,h_0(t)^{n-|S|}\Bigr),
+ \qquad h_e(t)=\sum_{m\ge0}\frac{(e+2m)!}{m!}t^m .
+\]
+\end{lemma}
+
+\begin{proof}
+Expand \(X^j\) by the multinomial theorem and use
+\(\E_0[\prod_j\lambda_j^{m_j}]=(n-1)!\prod_jm_j!/(n-1+\sum_jm_j)!\).
+\end{proof}
+
+\begin{lemma}\label{lem:taylor}
+Let \(0<c<1\), \(s>0\), \(Y=(1-c)X+c\), \(y_0=(1-c)x_0+c\),
+\(y_{\min}=(1-c)/n+c\) and \(\mu_m=\E_0(X-x_0)^m\), \(x_0=2/(n+1)\). For
+every even \(K\ge2\),
+\[
+ 0\ \le\ \E_0[Y^{-s}]-\sum_{m<K}\binom{-s}{m}y_0^{-s-m}(1-c)^m\mu_m
+ \ \le\ \binom{s+K-1}{K}y_{\min}^{-s-K}(1-c)^K\mu_K .
+\]
+\end{lemma}
+
+\begin{proof}
+Taylor's formula for \(y^{-s}\) at \(y_0\) with Lagrange remainder: the
+\(K\)-th derivative divided by \(K!\) is
+\(\binom{s+K-1}{K}\xi^{-s-K}>0\), with \(\xi\ge y_{\min}\), and
+\((Y-y_0)^K=(1-c)^K(X-x_0)^K\ge0\).
+\end{proof}
+
+The moments \(\mu_m\) are rational by Lemma~\ref{lem:moments}. For
+\(c=1/2\) and \(n=d\) we have
+\((1-c)|X-x_0|/y_{\min}\le d(d-1)/(d+1)^2<1\), so the remainder tends
+to zero as \(K\) grows, and the lemma encloses \(E_d\), \(P_d\), \(L_d\)
+and \(d_*(d)\) to any precision. The only irrational inputs are \(\pi\)
+and square roots.
+
+\section{The local estimate}\label{sec:local}
+
+Throughout this section \(T\) is a nondegenerate \(d\)-simplex of
+circumradius \(R\le1\), and \(\av{\cdot}\) is the mean over its \(d+1\)
+corners. The formulas \eqref{eq:circ}, \eqref{eq:vol} and
+\eqref{eq:angle} to \eqref{eq:qmax} hold for every \(d\ge2\). From
+Proposition~\ref{prop:var} on we assume \(d\ge4\).
+
+\subsection*{Shape and volume}
+Let \(p_0,\dots,p_d\) be the vertices of a fixed regular simplex of
+circumradius one, so \(|p_i|=1\) and \(p_i\cdot p_j=-1/d\) for \(i\ne j\).
+Place the circumcentre of \(T\) at the origin and write its vertices as
+\(g+Ap_i\) with \(A\) invertible. Put
+\[
+ M=A^{\mathsf T}A,\qquad s=\frac{\tr M}d,\qquad B=M-sI .
+\]
+Since \(\sum_i p_i=0\) and
+\(\sum_i p_ip_i^{\mathsf T}=\frac{d+1}dI\), averaging the identity
+\(|g+Ap_i|^2=R^2\) over \(i\) gives
+\begin{equation}\label{eq:circ}
+ s+|g|^2=R^2\le1,\qquad\text{so } s\le 1 .
+\end{equation}
+By the inequality of arithmetic and geometric means,
+\begin{equation}\label{eq:vol}
+ v=|\det A|=\sqrt{\det M}\le s^{d/2}\le1 .
+\end{equation}
+
+\begin{lemma}\label{lem:det}
+Let \(x_1,\dots,x_d\ge-1\) with \(\sum_jx_j=0\). Then
+\[
+ \prod_j(1+x_j)\ \ge\ 1-\theta\sum_jx_j^2
+\]
+with \(\theta=36/25\) for every \(d\), and with \(\theta=3/4\) for
+\(d=4\).
+\end{lemma}
+
+\begin{proof}
+The function \(\psi(x)=(x-\log(1+x))/x^2\) is decreasing on
+\((-1,\infty)\): indeed \(\psi'=\nu/x^3\) with
+\(\nu(x)=x^2/(1+x)-2x+2\log(1+x)\), and \(\nu(0)=0\),
+\(\nu'(x)=-x^2/(1+x)^2\le0\). Since \(\log 6<11/6\),
+\(\psi(-5/6)=\frac{36}{25}(\log6-\frac56)<\frac{36}{25}\), so
+\(\log(1+x)\ge x-\frac{36}{25}x^2\) for \(x\ge-5/6\). If every
+\(x_j\ge-5/6\), summing gives
+\(\prod_j(1+x_j)\ge\exp(-\frac{36}{25}\sum_jx_j^2)\ge
+1-\frac{36}{25}\sum_jx_j^2\). Otherwise \(\sum_jx_j^2>25/36\) and the
+right-hand side is negative.
+
+For \(d=4\) write \(y_j=1+x_j\), so that the claim is
+\(\prod_jy_j+\frac34\sum_jy_j^2\ge4\) when \(y_j\ge0\) and
+\(\sum_jy_j=4\). If some \(y_j=0\), Cauchy's inequality gives
+\(\sum_jy_j^2\ge16/3\). Otherwise, at an interior minimum a Lagrange
+multiplier \(\mu\) satisfies
+\(\prod_ly_l/y_j+\frac32y_j=\mu\) for each \(j\), so the \(y_j\) take at
+most two values. For \(y=(u,u,u,4-3u)\) the difference of the two sides
+is \((u-1)^2(4-3u)(2+u)\ge0\), and for \(y=(u,u,2-u,2-u)\) it is
+\((z-1)(z-2)\ge0\) with \(z=u(2-u)\in[0,1]\).
+\end{proof}
+
+No constant below \((d-1)/d\) can serve in dimension \(d\), as the point
+\(x=(-1,\frac1{d-1},\dots,\frac1{d-1})\) shows, where the product
+vanishes and \(\sum_jx_j^2=d/(d-1)\). So \(3/4\) is the best constant
+for \(d=4\), and \(36/25\) is weaker but holds in every dimension. We
+write \(\theta_d\) for \(3/4\) when \(d=4\) and for \(36/25\) otherwise.
+The four-dimensional constant is needed for the constants of
+Table~\ref{tab:main}: with \(36/25\) the conditions of
+Proposition~\ref{prop:closing} below would fail in dimension four for
+every \(\tau\), by a small margin. Applying Lemma~\ref{lem:det} to
+the eigenvalues \(x_j\) of \(B/s\), and using \(s\le1\) and
+\(1-s^d\le d(1-s)\),
+\begin{equation}\label{eq:detlower}
+ v^2=\det M\ \ge\ s^d-\theta_d\,s^{d-2}\tr B^2,\qquad
+ 1-v^2\ \le\ d(1-s)+\theta_d\tr B^2 .
+\end{equation}
+Splitting at \(v=\frac12\) gives \(e(v)\le\frac43v(1-v^2)\): the
+differences are \(\frac v3(1-2v)(1+2v)\) and
+\(\frac{1-v}3(2v-1)(2v+3)\). Hence
+\begin{equation}\label{eq:rounding}
+ \frac{e(v)}v\ \le\ \frac43\bigl(d(1-s)+\theta_d\tr B^2\bigr),
+ \qquad\text{and always}\quad \frac{e(v)}v\le1 .
+\end{equation}
+The factor \(v\) in the estimate for \(e(v)\) is what makes thin
+simplices harmless.
+
+\subsection*{Solid angles}
+Let \(\Sigma_i\subset S^{d-1}\) be the set of unit vectors in the cone of
+the regular simplex at \(p_i\), and let \(\E_i\) denote the expectation
+with respect to the uniform probability measure on \(\Sigma_i\). A linear
+map multiplies the solid angle measure by \(|\det A|\,
+(\omega^{\mathsf T}M\omega)^{-d/2}\), whence
+\begin{equation}\label{eq:angle}
+ y_i=v\,\E_i\bigl[Q_i^{-d/2}\bigr],\qquad
+ Q_i=\omega^{\mathsf T}M\omega=s+\omega^{\mathsf T}B\omega .
+\end{equation}
+The symmetry group of the regular simplex acts irreducibly on \(\R^d\)
+and permutes the cones \(\Sigma_i\), so
+\(\frac1{d+1}\sum_i\E_i[\omega\omega^{\mathsf T}]=\frac1dI\) and
+\begin{equation}\label{eq:mean}
+ \av{\E_i[Q_i]}=s .
+\end{equation}
+Since \(M\) is positive definite,
+\begin{equation}\label{eq:qmax}
+ 0<Q_i\le\lambda_{\max}(M)\le\tr M=ds\le d .
+\end{equation}
+
+\subsection*{The two estimates}
+For \(t,x>0\) put
+\[
+ D(t,x)=t^{p}x^{-d/2}-pt+\frac d2x .
+\]
+By the inequality of arithmetic and geometric means \(D\ge0\), with
+equality exactly at \(x=t\). Dividing \eqref{eq:local} by \((d+1)v\) and
+using \eqref{eq:angle}, \eqref{eq:mean} and \(p-1=d/2\), the lemma is
+equivalent to
+\begin{equation}\label{eq:goal}
+ \av{\E_i\bigl[D(t_i,Q_i)\bigr]}+\frac d2(1-s)\ \ge\ C\,\frac{e(v)}v .
+\end{equation}
+
+\begin{proposition}\label{prop:J}
+For \(x_{\max}>r\) put
+\(J(x_{\max})=\min_{t\in[q,r]}D(t,x_{\max})/(x_{\max}-t)^2\). Then
+\(D(t,x)\ge J(x_{\max})(x-t)^2\) for \(0<x\le x_{\max}\) and
+\(t\in[q,r]\), and \(J\) is nonincreasing on \((r,\infty)\).
+\end{proposition}
+
+\begin{proof}
+\(D(t,\cdot)\) and its first derivative vanish at \(x=t\), and
+\(D_{xx}(t,x)=\frac d2\bigl(\frac d2+1\bigr)t^{p}x^{-d/2-2}\) decreases
+in \(x\). Taylor's formula with integral remainder gives
+\[
+ \frac{D(t,x)}{(x-t)^2}=\int_0^1(1-u)\,D_{xx}\bigl(t,t+u(x-t)\bigr)\,\dd u ,
+\]
+which extends continuously to \(x=t\) and is nonincreasing in \(x\),
+hence least at \(x=x_{\max}\). Taking the minimum over \(t\) gives both
+statements.
+\end{proof}
+
+\begin{proposition}\label{prop:var}
+For every \(d\ge4\) there is \(K_1(d)>0\) with
+\[
+ \av{\Var_i\bigl(\omega^{\mathsf T}B\omega\bigr)}\ \ge\ K_1(d)\,\tr B^2
+\]
+for every symmetric traceless \(B\). For \(4\le d\le20\) one may take the
+values of Table~\ref{tab:main}, and for every \(d\ge21\) one may take
+\(K_1(d)=2^{-d/2}/(10\,d(d+1)(d+2)(d+3))\).
+\end{proposition}
+
+\begin{proof}
+Write \(\Phi(B)=\av{\Var_i(\omega^{\mathsf T}B\omega)}\), a quadratic
+form on the space \(\mathcal S\) of symmetric traceless \(d\times d\)
+matrices, invariant under the symmetry group \(G\cong S_{d+1}\) of the
+regular simplex. As a \(G\)-module, \(\mathcal S=V\oplus W\) with
+\[
+ V=\Bigl\{\textstyle\sum_m u_mp_mp_m^{\mathsf T}:\ \sum_m u_m=0\Bigr\},
+ \qquad W=(V\oplus\R I)^{\perp},
+\]
+and \(V\), \(W\) are inequivalent irreducible \(G\)-modules of dimensions
+\(d\) and \((d+1)(d-2)/2\). This is the classical decomposition
+\(\mathrm{Sym}^2 U\cong\mathbf 1\oplus U\oplus S^{(n-2,2)}\) of the
+symmetric square of the standard representation \(U\) of \(S_n\),
+\(n=d+1\ge4\) \cite[Exercise~4.19]{FH}. (The map
+\(u\mapsto\sum_mu_mp_mp_m^{\mathsf T}\) is injective on
+\(\{\sum_mu_m=0\}\), since pairing with \(p_kp_k^{\mathsf T}\) gives
+\((1-d^{-2})u_k\).) By Schur's lemma \(\Phi\) is a multiple \(\kappa_V\)
+of the Frobenius form on \(V\), a multiple \(\kappa_W\) on \(W\), and zero
+between them, so \(K_1=\min(\kappa_V,\kappa_W)\) works. We evaluate
+\(\Phi\) at
+\[
+ B_V=p_0p_0^{\mathsf T}-p_1p_1^{\mathsf T}\in V,\qquad
+ B_W=uv^{\mathsf T}+vu^{\mathsf T}\in W,\quad u=p_0-p_3,\ v=p_1-p_2 .
+\]
+Here \(u\cdot v=0\) and \(u\cdot p_k=0\) or \(v\cdot p_k=0\) for every
+\(k\), so \(B_W\) is traceless and orthogonal to every
+\(p_kp_k^{\mathsf T}\). Moreover \(\tr B_V^2=2(1-d^{-2})\) and
+\(\tr B_W^2=8(d+1)^2/d^2\).
+
+\emph{Reduction to two corner types.} At the corner \(i\) parametrise
+\(\Sigma_i\) by \(\omega=h/|h|\), \(h=\sum_{j\ne i}\lambda_j(p_j-p_i)\),
+with \(\lambda\) uniform on the simplex of the \(d\) coordinates
+\(j\ne i\). Put \(\lambda_i=0\) and \(\ell_m=\lambda_m-[m=i]\). A short
+computation with \(p_m\cdot p_j=-1/d\) gives
+\[
+ p_m\cdot h=\frac{d+1}d\,\ell_m,\qquad |h|^2=\frac{d+1}d\,(1+X).
+\]
+By Lemma~\ref{lem:radial} the uniform measure on \(\Sigma_i\) is the
+image of the measure \(\mu\) with density proportional to
+\((1+X)^{-d/2}\) with respect to \(\E_0\). Hence, with \(\tilde U=1+X\),
+\begin{align*}
+ \Var_i(\omega^{\mathsf T}B_V\omega)
+   &=\frac{(d+1)^2}{d^2}\Var_\mu\Bigl(\frac{\ell_0^2-\ell_1^2}{\tilde U}\Bigr),\\
+ \Var_i(\omega^{\mathsf T}B_W\omega)
+   &=\frac{4(d+1)^2}{d^2}\Var_\mu\Bigl(\frac{(\ell_0-\ell_3)(\ell_1-\ell_2)}{\tilde U}\Bigr).
+\end{align*}
+Up to relabelling coordinates and changing the sign of the numerator
+\(\tilde a\), there are two types of corner for each matrix. For \(B_V\)
+they are the corners \(0,1\) with \(\tilde a=1-\lambda_1^2\) and the
+\(d-1\) corners \(i\ge2\) with \(\tilde a=\lambda_0^2-\lambda_1^2\). For
+\(B_W\) they are the corners \(0,\dots,3\) with
+\(\tilde a=-(1+\lambda_3)(\lambda_1-\lambda_2)\) (the symmetries
+\((01)(23)\), \((02)(13)\) and \((03)\) of the simplex map \(B_W\) to
+\(\pm B_W\)) and the \(d-3\) corners \(i\ge4\) with
+\(\tilde a=(\lambda_0-\lambda_3)(\lambda_1-\lambda_2)\). Writing
+\(V_A,V_B\) for the two variances of \(\tilde a/\tilde U\) under \(\mu\),
+\begin{equation}\label{eq:kappas}
+ \kappa_V=\frac{2V_A+(d-1)V_B}{2(d-1)},\qquad
+ \kappa_W=\frac{4V_A+(d-3)V_B}{2(d+1)}
+\end{equation}
+for the respective pairs.
+
+\emph{The Jensen bound.} With an independent copy
+\((\tilde a',\tilde U')\) and \(N=(\tilde a\tilde U'-\tilde a'\tilde U)^2\),
+\[
+ \Var_\mu\Bigl(\frac{\tilde a}{\tilde U}\Bigr)
+ =\frac{\E_0\otimes\E_0\bigl[N\,(\tilde U\tilde U')^{-(d/2+2)}\bigr]}
+        {2\,E_d^2}
+ \ \ge\ \frac{\bigl(\E_0\otimes\E_0[N]\bigr)^{d/2+3}}
+        {2\,\bigl(\E_0\otimes\E_0[N\tilde U\tilde U']\bigr)^{d/2+2}E_d^2},
+\]
+by Jensen's inequality applied to the convex function \(x^{-(d/2+2)}\)
+with the weight \(N\). Here
+\(\E_0\otimes\E_0[N]=2\E_0[\tilde a^2]\E_0[\tilde U^2]-2\E_0[\tilde a\tilde U]^2\)
+and
+\(\E_0\otimes\E_0[N\tilde U\tilde U']
+ =2\E_0[\tilde a^2\tilde U]\E_0[\tilde U^3]-2\E_0[\tilde a\tilde U^2]^2\)
+are rational by Lemma~\ref{lem:moments}, and \(E_d\) is enclosed by
+Lemma~\ref{lem:taylor}. Section~\ref{sec:arith} carries this out for
+\(d\le20\). The values of Table~\ref{tab:main} are below the resulting
+lower bounds for \(\kappa_V\) and \(\kappa_W\), and the bound for
+\(\kappa_V\) is the smaller of the two in every case.
+
+\emph{Every \(d\ge21\).} At the corners of the second type, the
+involution exchanging \(\lambda_0\) and \(\lambda_1\) (for \(B_V\)) or
+\(\lambda_1\) and \(\lambda_2\) (for \(B_W\)) preserves \(\E_0\) and
+\(\tilde U\) and changes the sign of \(\tilde a\), so
+\(\E_0[\tilde a\tilde U]=0\). Lemma~\ref{lem:moments} gives
+\(\E_0[(\lambda_0^2-\lambda_1^2)^2]=40/\sigma_d\) and
+\(\E_0[(\lambda_0-\lambda_3)^2(\lambda_1-\lambda_2)^2]=4/\sigma_d\), with
+\(\sigma_d=d(d+1)(d+2)(d+3)\). Since \(1\le\tilde U\le2\) and
+\(E_d\le1\), the density of \(\mu\) with respect to \(\E_0\) is at least
+\(2^{-d/2}\). For any function \(f\) the variance is the least value of
+the mean of \((f-b)^2\) over constants \(b\), so
+\(\Var_\mu(f)\ge2^{-d/2}\Var_{\E_0}(f)\). Also
+\((\tilde a/\tilde U-\tilde a'/\tilde U')^2=N/(\tilde U\tilde U')^2\ge N/16\),
+and \(\E_0\otimes\E_0[N]=2\E_0[\tilde a^2]\E_0[\tilde U^2]\ge2\E_0[\tilde a^2]\)
+at these corners. Hence
+\[
+ \Var_\mu\Bigl(\frac{\tilde a}{\tilde U}\Bigr)\ \ge\
+ 2^{-d/2}\Var_{\E_0}\Bigl(\frac{\tilde a}{\tilde U}\Bigr)\ \ge\
+ \frac{2^{-d/2}}{32}\,\E_0\otimes\E_0[N]\ \ge\
+ \frac{2^{-d/2}}{16}\,\E_0[\tilde a^2].
+\]
+By \eqref{eq:kappas}, \(\kappa_V\ge V_B/2\ge\frac54\,2^{-d/2}/\sigma_d\) and
+\(\kappa_W\ge(d-3)V_B/(2(d+1))\ge(d-3)2^{-d/2}/(8(d+1)\sigma_d)\), which is
+at least \(2^{-d/2}/(10\sigma_d)\) for \(d\ge19\).
+\end{proof}
+
+\begin{proposition}\label{prop:closing}
+Let \(d\ge4\), \(0<\tau\le d(d-1)\) and \(x_\tau=1+\sqrt{(d-1)\tau/d}\),
+so that \(x_\tau\le d\). Suppose \(x_\tau>r\), \(0<C\le\frac38\),
+\[
+ J(d)\,K_1(d)\,\tau\ \ge\ C\quad\text{if }\tau<d(d-1),\qquad\text{and}\qquad
+ J(x_\tau)\,K_1(d)\ \ge\ \tfrac43\,\theta_d\,C .
+\]
+Then \eqref{eq:local} holds for every simplex as in
+Lemma~\ref{lem:local}.
+\end{proposition}
+
+Here \(J(d)\) is defined because \(r<2\le d\): indeed
+\(b\le1+P_d<2\) and \(r=b^{2/d}\le b\).
+
+\begin{proof}
+By \eqref{eq:goal} it suffices to bound
+\(\av{\E_i[D(t_i,Q_i)]}+\frac d2(1-s)\) from below. For each corner,
+\(\E_i[(Q_i-t_i)^2]\ge\Var_i(Q_i)=\Var_i(\omega^{\mathsf T}B\omega)\),
+so Propositions~\ref{prop:J} and \ref{prop:var} give
+\begin{equation}\label{eq:basic}
+ \av{\E_i[D(t_i,Q_i)]}\ \ge\ J(x_{\max})\,K_1(d)\,\tr B^2
+\end{equation}
+whenever \(Q_i\le x_{\max}\) pointwise. If \(\tr B^2\ge\tau\) (which
+does not happen when \(\tau=d(d-1)\), since \(M\) is positive definite
+and so \(\tr B^2<d(d-1)s^2\)), take \(x_{\max}=d\), admissible by
+\eqref{eq:qmax}. Then \eqref{eq:basic} and \(e(v)/v\le1\) give
+\eqref{eq:goal}. If \(\tr B^2<\tau\), then
+\(\lambda_{\max}(B)^2\le\frac{d-1}d\tr B^2\), because the other
+eigenvalues sum to \(-\lambda_{\max}(B)\), and with \eqref{eq:circ}
+\(Q_i\le s+\lambda_{\max}(B)\le x_\tau\). Now \eqref{eq:basic} and the
+first part of \eqref{eq:rounding} reduce \eqref{eq:goal} to the two
+coefficient inequalities
+\(J(x_\tau)K_1(d)\ge\frac43\theta_dC\) and \(\frac d2\ge\frac43dC\).
+\end{proof}
+
+\section{Scalar bounds in dimensions four to twenty}\label{sec:arith}
+
+The constants are checked in rational interval arithmetic by
+\texttt{anc/verify.py}, which uses only the standard library. Run
+\mbox{\texttt{python3 -I -B anc/verify.py}} in the source directory to
+reproduce \texttt{anc/bounds.csv} (a few seconds). For each
+\(4\le d\le20\) it does the following.
+
+\begin{enumerate}
+\item It encloses \(E_d\) by Lemma~\ref{lem:taylor} with \(c=1/2\) and
+\(K=240\), from the exact central moments of \(X\). The relative width is
+below \(10^{-30}\) in every case. It then encloses \(P_d\), \(L_d\) and
+\(d_*(d)\) by Corollary~\ref{cor:angles}, with \(\pi\) from Machin's
+formula and square roots from integer square roots, and proves that
+\(L_d\) lies strictly between \(\lfloor L_d\rfloor\) and
+\(\lfloor L_d\rfloor+1\).
+\item It encloses \(1-a=\{L_d\}/L_d\), \(b-1\), \(\varphi(a)\),
+\(\varphi(b)\), \(q-1\) and \(r-1\) through the binomial series
+\(\varphi(1+x)=\frac d2\sum_{m\ge2}\binom{1+2/d}{m}x^m\) and
+\((1+x)^{2/d}-1=\sum_{m\ge1}\binom{2/d}{m}x^m\), whose coefficients
+decrease in absolute value, with explicit tails. This avoids
+cancellation. From these it encloses \(\alpha\), \(\beta\), the two gaps
+and \(\beta/(1+\alpha-\beta)\), and checks \(\beta<1+\alpha\) and that
+\(C_d\) of Table~\ref{tab:main} exceeds both gaps.
+\item It computes the Jensen bounds of Proposition~\ref{prop:var} from
+exact moments and checks that \(K_1(d)\) does not exceed them.
+\item It bounds \(J(d)\), and for \(d=4\) also \(J(x_\tau)\), from below
+by evaluating \(D(t,x)/(x-t)^2\) on intervals of length at most
+\(10^{-4}\) covering \([q,r]\), and checks the hypotheses of
+Proposition~\ref{prop:closing} with \(\tau=13/10\) for \(d=4\) and
+\(\tau=d(d-1)\) (no case split) for \(d\ge5\).
+\end{enumerate}
+
+For example, for \(d=4\) it gives \(J(4)>0.5624054\),
+\(J(x_\tau)>1.2589494\) with \(x_\tau=1+\sqrt{39/40}\), and
+\(J(4)K_1(4)\tau>0.0080\), \(J(x_\tau)K_1(4)>0.0138\), both above
+\(C_4=\frac43\theta_4C_4=0.0074\). For \(d=5\) it gives
+\(J(5)K_1(5)>0.00326\) against \(\frac43\theta_5C_5=0.002688\). In the
+output a name ending in \texttt{\_lower} marks such a one-sided
+certificate: the true value can be larger.
+
+The script also checks the scalar facts used in Lemma~\ref{lem:det} and
+Section~\ref{sec:high} and the decimals of Table~\ref{tab:main}, of
+Theorem~\ref{thm:main} and of this section. It carries controls, each of
+which must come out as stated. In every dimension four inputs must be
+refused, each for the expected reason: a constant \(C\) that is not
+above the larger gap, the constant \(\frac7{10}\cdot\frac{d-1}d\) in
+Lemma~\ref{lem:det} at the boundary point, a vertex angle making \(L_d\)
+an integer, and a constant \(C\) above the certified range. The
+enclosure of \(L_2\) contains \(6\) and is refused, and so is \(L_2=6\)
+itself.
+
+In dimension three the two conditions of
+Proposition~\ref{prop:closing}, read with \(d=3\), cannot both hold, for
+any \(\tau\), any constant \(K_1\) admissible in
+Proposition~\ref{prop:var}, any \(C\) above both gaps, and even with
+\(\theta=2/3\). Here upper bounds are needed. The script encloses the two
+variances at \(B_V\), which give \(K_1\le\kappa_V<0.0278519\), it bounds
+\(J(3)\) and \(J(1+\sqrt{2/3})\) from above by their quotients at
+\(t=q\), and it uses that \(J\) is nonincreasing. For \(\tau\le1\) the
+first condition fails, since \(J(3)K_1<0.0153\), and for \(\tau\ge1\) the
+second one fails, since \(x_\tau\ge1+\sqrt{2/3}\) and
+\(\frac98J(1+\sqrt{2/3})K_1<0.0297\), whereas \(C\) exceeds the larger
+gap, which is above \(0.0368\). Thus Proposition~\ref{prop:closing} alone does not give the
+three-dimensional result. The local argument of \cite[Section~4]{A3} does. In dimension four the script confirms in the
+same way that the conditions fail with \(\theta=36/25\) and the constants
+of Table~\ref{tab:main}. As independent checks, the enclosures of \(P_3\)
+and \(P_4\) meet those of the closed forms above and exclude the closed
+forms changed by a relative \(10^{-25}\) in either direction, and Gram's
+relation \(\sum_{k=0}^{d}(-1)^k\binom{d+1}{k+1}\beta_k=0\) between the
+internal angles \(\beta_k\) at the \(k\)-faces holds within the
+enclosures for \(d=4,5\) and fails when the vertex angle is changed by a
+relative \(10^{-15}\) in either direction. Here the cone at a \(k\)-face
+is generated by \(d-k\) unit vectors with products \(1/(k+2)\) and is
+enclosed by Lemmas~\ref{lem:radial} and~\ref{lem:taylor} in the same way.
+
+\section{Dimensions twenty-one and higher}\label{sec:high}
+
+\begin{proposition}\label{prop:high}
+Let \(d\ge21\) and suppose \(L_d\notin\Z\). Then the hypotheses of
+Propositions~\ref{prop:rounding} and~\ref{prop:closing} hold with
+\(\tau=d(d-1)\), \(K_1(d)=2^{-d/2}/(10\sigma_d)\) and \(C=3u_d\), where
+\(\sigma_d=d(d+1)(d+2)(d+3)\) and
+\[
+ u_d=\frac{\sqrt{d+1}\,\Gamma(d/2)}{2\pi^{d/2}(d-1)!}
+     \Bigl(1+\frac1d\Bigr)^{-d/2}\ \ge\ P_d .
+\]
+Hence Theorem~\ref{thm:general} holds for \(d\ge21\).
+\end{proposition}
+
+\begin{proof}
+Since \(X\ge1/d\), Corollary~\ref{cor:angles} gives \(P_d\le u_d\). Put
+\[
+ R(d)=144\,\sigma_d\,2^{d/2}\,u_d .
+\]
+The script encloses \(u_{21}<4.039\cdot10^{-18}\) and
+\(R(21)<2.2\cdot10^{-7}\). In the ratio \(u_{d+1}/u_d\) the factorials
+contribute \(1/d\), the powers of \(\pi\) contribute \(\pi^{-1/2}\), the
+gamma functions contribute \(\Gamma(\frac{d+1}2)/\Gamma(\frac d2)<\sqrt{d/2}\)
+by strict Cauchy--Schwarz in the gamma integral,
+\(\Gamma(x+\tfrac12)^2<\Gamma(x)\Gamma(x+1)=x\Gamma(x)^2\)
+for \(x>0\) (cf.~\cite[(6)]{G} for integer \(x\)),
+and the powers of \(1+1/d\) contribute at most one, since \((1+1/m)^m\)
+increases with \(m\). Hence
+\[
+ \frac{u_{d+1}}{u_d}<\sqrt{\frac{d+2}{d+1}}\,\frac1{\sqrt{2\pi d}}<1,
+ \qquad
+ \frac{R(d+1)}{R(d)}\ <\ \frac{d+4}d\sqrt{\frac{d+2}{d+1}}\,
+   \frac1{\sqrt{\pi d}}\ <\ \frac15\qquad(d\ge21),
+\]
+the last bound because the middle expression decreases in \(d\) and is
+below \(0.15\) at \(d=21\). So \(u_d<10^{-17}\) and \(R(d)<1\) for every
+\(d\ge21\).
+
+\emph{The gaps.} We have \(a>1-P_d\) and \(b<1+P_d\), so
+\(a,b\in[\frac12,\frac32]\), and then \(q,r\in[\frac12,\frac32]\) as well.
+The two gaps are positive and add up to \(p(r-q)\). As
+\(z\mapsto z^{2/d}\) is concave and \(a\ge\frac12\),
+\[
+ p(r-q)\le p\cdot\frac2d\,a^{2/d-1}(b-a)\le\frac{2(d+2)}d\,P_d<3P_d\le C ,
+\]
+using \(b-a=1/L_d=P_d\). So \(C\) exceeds both gaps, and \(C\le\frac38\).
+The slope \(\alpha\) of the secant lies between
+\(\varphi'(a)=p(q-1)<0\) and \(\varphi'(b)=p(r-1)>0\), so
+\(|\alpha|\le p(r-q)<3P_d\). Since \(|\varphi'|<3P_d\) on \([a,b]\), we
+get \(\varphi(a)\le3P_d^2\) and \(0<\beta=\varphi(a)+\alpha(1-a)\le6P_d^2\).
+Thus \(\beta<1+\alpha\).
+
+\emph{The closing condition.} For \(t\in[\frac12,\frac32]\) we have
+\(D(t,d)\ge\frac{d^2}2-\frac32\cdot\frac{d+2}2\) and
+\((d-t)^2\le(d-\frac12)^2\), and
+\[
+ \frac{d^2}2-\frac{3(d+2)}4-\frac25\Bigl(d-\frac12\Bigr)^2
+ =\frac{2d^2-7d-32}{20}>0 .
+\]
+So \(J(d)\ge\frac25\). With \(\tau=d(d-1)\) we have \(x_\tau=d\), and
+with \(\theta_d=36/25\) the condition of Proposition~\ref{prop:closing}
+becomes \(\frac25K_1(d)\ge\frac{48}{25}\cdot3u_d\), that is
+\(R(d)\le1\).
+\end{proof}
+
+\section{Strictness in every dimension}\label{sec:strict}
+
+In this section \(d\ge2\) until Lemma~\ref{lem:cones}. For a simplex
+\(T\) as in Section~\ref{sec:local} put
+\[
+ Y_T=\sum_{i\in T}y_i,\qquad
+ H_T=\frac{Y_T}{(d+1)v}=\av{\E_i\bigl[Q_i^{-d/2}\bigr]},\qquad
+ h_T=1-\frac1{H_T} .
+\]
+By Jensen's inequality, \eqref{eq:mean} and \eqref{eq:circ},
+\(H_T\ge s^{-d/2}\ge1\). This is the simplex inequality
+\(\sum_iy_i\ge(d+1)v\). So \(0\le h_T<1\), and
+\begin{equation}\label{eq:deficit}
+ \sum_{i\in T}(y_i-v)=Y_T\,h_T .
+\end{equation}
+Write \(\|\cdot\|\) for the Frobenius norm of a matrix.
+
+\begin{lemma}[stability]\label{lem:stab}
+Let \(d\ge2\). There is a constant \(c_d>0\) such that every
+nondegenerate \(d\)-simplex \(T\) of circumradius at most one satisfies
+\[
+ H_T-1\ \ge\ \frac d2(1-s)+c_d\,\|M-I\|^2 .
+\]
+If \(\|M-I\|\le\eta\le\frac12\), then every corner of \(T\) satisfies
+\(\bigl(\frac{1-\eta}{1+\eta}\bigr)^{d/2}\le y_i\le
+\bigl(\frac{1+\eta}{1-\eta}\bigr)^{d/2}\).
+\end{lemma}
+
+\begin{proof}
+Put \(a=d/2\). For \(0<x\le d\), Taylor's formula at \(1\) gives
+\[
+ x^{-a}\ \ge\ 1-a(x-1)+c_0(x-1)^2,\qquad
+ c_0=\frac{a(a+1)}{2\,d^{a+2}},
+\]
+because the second derivative \(a(a+1)\xi^{-a-2}\) is at least
+\(a(a+1)d^{-a-2}\) at every \(\xi\le d\). Apply this to \(x=Q_i\), which
+is admissible by \eqref{eq:qmax}, and average. By \eqref{eq:mean} the
+linear term gives \(a(1-s)\), so
+\[
+ H_T-1\ \ge\ \frac d2(1-s)+c_0\,\Psi(M-I),\qquad
+ \Psi(S)=\av{\E_i\bigl[(\omega^{\mathsf T}S\omega)^2\bigr]} .
+\]
+Here \(\Psi\) is a quadratic form on the space of symmetric matrices.
+It is positive definite. Indeed, if \(\Psi(S)=0\) then
+\(\omega^{\mathsf T}S\omega\) vanishes on \(\Sigma_i\), by continuity, so
+the polynomial \(x^{\mathsf T}Sx\) vanishes on a cone with nonempty
+interior, hence identically, and \(S=0\). By compactness of the unit
+sphere of the space of symmetric matrices, \(\Psi(S)\ge c_1\|S\|^2\)
+with some \(c_1>0\) depending only on \(d\). Take \(c_d=c_0c_1\).
+
+If \(\|M-I\|\le\eta\), the eigenvalues of \(M\) lie in
+\([1-\eta,1+\eta]\). Then \(v=\sqrt{\det M}\) lies between
+\((1-\eta)^{d/2}\) and \((1+\eta)^{d/2}\), and \(Q_i^{-d/2}\) lies between
+\((1+\eta)^{-d/2}\) and \((1-\eta)^{-d/2}\). The bounds for \(y_i\)
+follow from \eqref{eq:angle}.
+\end{proof}
+
+\begin{lemma}\label{lem:cones}
+Let \(d\ge3\), and let \(\mathcal C\) be the cone generated at a vertex
+of a regular \(d\)-simplex by the edges from that vertex. There is no
+finite family \(\mathcal K_1,\dots,\mathcal K_m\) of images of \(\mathcal C\) under linear
+isometries of \(\R^d\) with pairwise disjoint interiors and union
+\(\R^d\).
+\end{lemma}
+
+\begin{proof}
+The regular simplex with vertices \(p_k\) is
+\(\{x:x\cdot p_k\ge-1/d\text{ for all }k\}\), so its cone at \(p_i\) is
+\(\{x:x\cdot p_k\ge0\text{ for }k\ne i\}\). The \(d\) inward normals
+\(p_k\) of this cone are linearly independent unit vectors with pairwise
+products \(-1/d\). Two of its facets therefore meet at the interior
+angle \(\pi-\arccos(-1/d)=\arccos(1/d)\), which we call \(\theta\).
+
+Suppose such a family exists, and write
+\(\mathcal K_l=\{x:x\cdot n_{l,k}\ge0,\ 1\le k\le d\}\) with unit vectors
+\(n_{l,k}\) as above. Let \(\Lambda\) be the subspace orthogonal to
+\(n_{1,1}\) and \(n_{1,2}\). It has dimension \(d-2\ge1\), and
+\(\mathcal K_1\cap \Lambda\) is a face of \(\mathcal K_1\) of dimension \(d-2\). Among the
+finitely many hyperplanes orthogonal to the vectors \(n_{l,k}\), those
+that do not contain \(\Lambda\) meet it in proper subspaces. Choose \(x\) in
+the relative interior of the face \(\mathcal K_1\cap \Lambda\) and outside these
+proper subspaces. Then for all \(l\) and \(k\), either
+\(x\cdot n_{l,k}\ne0\) or \(n_{l,k}\) lies in the plane \(\Pi\)
+orthogonal to \(\Lambda\).
+
+Let \(\mathcal K_l\) contain \(x\), and let \(\mathcal A_l\) be the set of \(k\) with
+\(x\cdot n_{l,k}=0\). In a small ball \(U\) about \(x\) the cone \(\mathcal K_l\)
+is given by the inequalities \((y-x)\cdot n_{l,k}\ge0\) with \(k\in \mathcal A_l\)
+alone. The normals \(n_{l,k}\) with \(k\in \mathcal A_l\) lie in \(\Pi\) and are
+linearly independent, so \(\mathcal A_l\) has at most two elements. It is not
+empty: otherwise \(x\) would be an interior point of \(\mathcal K_l\), whereas
+\(x\) lies on the boundary of \(\mathcal K_1\), and the interiors are disjoint.
+Hence, in the translated ball \(U-x\), the set \(\mathcal K_l-x\)
+agrees with \(\Lambda+S_l\), where
+\(S_l\subset\Pi\) is a closed half-plane if \(\mathcal A_l\) has one element and a
+closed sector of angle \(\theta\) if it has two, bounded in both cases by
+lines through the origin. For \(l=1\) it is a sector. After shrinking
+\(U\), only the cones that contain \(x\) meet it. As the \(\mathcal K_l\) cover
+\(\R^d\) and have disjoint interiors, the sets \(S_l\) cover a
+neighbourhood of the origin in \(\Pi\) and have disjoint interiors. They
+are invariant under dilations, so they cover \(\Pi\), and their angles
+add up to \(2\pi\). With \(m'\ge1\) sectors and \(n'\ge0\) half-planes,
+\[
+ m'\theta+n'\pi=2\pi .
+\]
+Then \(n'\le1\), and \(\theta/\pi=(2-n')/m'\) is rational. Since
+\(\cos\theta=1/d\) is rational, Niven's theorem
+\cite[Corollary~3.12]{N} gives \(1/d\in\{0,\pm\frac12,\pm1\}\), which is
+false for \(d\ge3\).
+\end{proof}
+
+In the plane the lemma fails, as it must: \(\arccos(1/2)=\pi/3\), and six
+sectors fill the plane.
+
+\begin{proof}[Proof of Proposition~\ref{prop:strict}]
+Let \(d\ge3\) and suppose \(\vartheta(B^d)=d_*(d)\). By the reduction of
+Section~\ref{sec:stars}, for every \(j\ge2\) there is a periodic covering
+with distinct sites and density below \(d_*(d)/(1-j^{-2})\), that is,
+with \(\delta<j^{-2}\) in \eqref{eq:density}. Take its triangulation as
+in Section~\ref{sec:stars}. By \eqref{eq:deficit}, regrouping
+\eqref{eq:density} by sites gives
+\[
+ \delta=\frac1N\sum_i\sum_{T\ni i}w_i(T)\,h_T,\qquad
+ w_i(T)=\frac{y_i(T)}{L_d},\qquad \sum_{T\ni i}w_i(T)=1 .
+\]
+Here \(w_i(T)\) is the fraction of the sphere of directions at \(i\) that
+\(T\) occupies. So some site, which we translate to the origin, has
+\(\sum_{T\ni0}w_0(T)h_T<j^{-2}\). In its star, the simplices with
+\(h_T>1/j\) have total weight less than \(1/j\). This bounds their total
+angle, however many and however thin they are. Call the other simplices
+of the star \emph{good}. Their total weight exceeds \(1-1/j\).
+
+For a good simplex, \(H_T-1=h_T/(1-h_T)\le2/j\), so
+Lemma~\ref{lem:stab} gives \(\|M-I\|^2\le2/(jc_d)\). Hence
+\(\|M-I\|\to0\) and \(y_0(T)\to1\) as \(j\to\infty\), uniformly over the
+good simplices. For large \(j\) each good simplex has weight at least
+\(P_d/2\), so there are at most \(2L_d\) of them.
+
+Write the vertices of a good simplex as \(c+g+Ap_k\), with \(c\) its
+circumcentre and \(g\), \(A\) as in Section~\ref{sec:local}, and let
+\(p_i\) be the vertex of the model with \(c+g+Ap_i=0\). Near the origin
+the simplex coincides with the cone \(A\mathcal C_i\), where
+\(\mathcal C_i\) is generated by the vectors \(p_k-p_i\). The cones
+\(A\mathcal C_i\) of the simplices of the star have pairwise disjoint
+interiors, because the simplices do. By polar decomposition
+\(A=OM^{1/2}\) with \(O\) orthogonal, and \(M^{1/2}\to I\). Pass to a
+subsequence of \(j\) along which the number \(m\) of good simplices is
+constant and, with a suitable numbering \(T_{j,1},\dots,T_{j,m}\), the
+index \(i=i_l\) of \(T_{j,l}\) does not depend on \(j\) and the
+orthogonal factors converge, \(O_{j,l}\to O_l\). Then \(A_{j,l}\to O_l\).
+Put \(\mathcal K_l=O_l\,\mathcal C_{i_l}\). Each \(\mathcal K_l\) is the image of
+\(\mathcal C\) under a linear isometry, since the symmetry group of the
+regular simplex permutes the cones \(\mathcal C_i\).
+
+The cones \(\mathcal K_l\) have pairwise disjoint interiors. Indeed, if \(x\) were
+interior to \(\mathcal K_l\) and to \(\mathcal K_{l'}\) with \(l\ne l'\), then
+\(A_{j,l}^{-1}x\to O_l^{-1}x\), an interior point of
+\(\mathcal C_{i_l}\), so for large \(j\) the point \(x\) would be
+interior to \(A_{j,l}\mathcal C_{i_l}\) and likewise to
+\(A_{j,l'}\mathcal C_{i_{l'}}\), two cones with disjoint interiors.
+Each \(\mathcal K_l\) occupies the fraction
+\(P_d\) of the sphere, and \(mP_d=\lim_j\sum_lw_0(T_{j,l})=1\). So the
+closed set \(\bigcup_l\mathcal K_l\) has full measure. Its complement is open and
+of measure zero, hence empty. This contradicts Lemma~\ref{lem:cones}.
+\end{proof}
+
+The proof shows that \(m=L_d\). So when \(L_d\) is not an integer it
+ends before Lemma~\ref{lem:cones} is used.
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[size of the gain]\label{rem:size}
+Since \(\varphi(1)=\varphi'(1)=0\) and \(\varphi''(1)=(d+2)/d\), the
+secant value at \(1\) is
+\(\beta\approx\frac{d+2}{2d}(1-a)(b-1)
+=\frac{d+2}{2d}\{L\}(1-\{L\})L^{-2}\), which is \eqref{eq:size}. By
+Corollary~\ref{cor:angles}, Legendre's duplication formula and
+\(E_d\to e^{-1}\), \(L_d\) grows like \((2\pi d/e)^{d/2}\) up to a
+polynomial factor, so the gain decays faster than exponentially. In
+absolute terms it is about \(1.9\cdot10^{-5}\) for \(d=4\) and
+\(9.8\cdot10^{-7}\) for \(d=5\), a small part of the distance to the
+thinnest known coverings in these dimensions, the lattices \(A_4^*\) and
+\(A_5^*\), of densities \(1.7655285\ldots\) and \(2.1242859\ldots\) \cite[Table~2.1.3]{F1}.
+\end{remark}
+
+\begin{remark}[the limit of the two counts]\label{rem:ceiling}
+Section~6 of \cite{A3} bounds what the deduction of
+Section~\ref{sec:round} can give when \(F_q,F_r\) are replaced by any two
+lines and \(C\) by any constant, as long as \eqref{eq:local} holds with
+these lines for all choices \(t_i\in\{q,r\}\) and the secant through
+\((a,F_q(a))\) and \((b,F_r(b))\) satisfies the analogue of
+\eqref{eq:gaps} with gaps below the same \(C\). Assume also \(0<\beta<1+\alpha\) for this secant. Use a list with
+nonnegative weights and \(v\ge1/2\) throughout. Label the apex of one
+simplex inscribed in the unit sphere by one count and its base vertices by the other.
+Add regular simplices of circumradius one so that, for each label
+\(j\in\{k,k+1\}\), the weighted number of corners of that label
+divided by their weighted sum of \(y_i\) is \(j/L\).
+The deduction then gives at most \(d_*(d)\,Y/V\), where \(Y\) and \(V\)
+are the weighted sums of the \(y_i\) and of \(v\) over all corners. The
+argument carries over to dimension \(d\) with \(d+1\) corners. We
+evaluated such lists in floating point, with the pyramid whose apex is a
+pole and whose base is a regular \((d-1)\)-simplex inscribed at height
+\(-u\), its angles computed by Lemma~\ref{lem:radial} from exact moments,
+and \(u\) chosen numerically. Rounded up, the ceilings are
+\(1.6584516\) and \(1.8852383\) in dimensions four and five,
+respectively, against \(1.6584330\) and \(1.8852359\) from
+\eqref{eq:bound}. In dimensions four through eight the excesses over
+\(d_*(d)\) of the computed ceilings are approximately \(1.98\), \(3.28\),
+\(2.40\), \(7.76\) and \(2.52\) times those of the bounds
+\eqref{eq:bound}. These computations suggest limited scope for
+improvement by sharpening the local estimate alone. The list need
+not arise from a covering. The proof of
+Proposition~\ref{prop:strict} uses the arrangement of the corners around
+a face of codimension two, which a weighted list does not record. This
+remark is numerical and is not used elsewhere.
+\end{remark}
+
+\begin{remark}[integer counts]\label{rem:integer}
+If \(L_d\) were an integer, the corresponding choice \(a=1\) would make
+the secant pass through \((1,\varphi(1))=(1,0)\), so \(\beta=0\) and
+\eqref{eq:bound} would be the simplex bound itself. As far as the two
+counts are concerned, a site may then carry exactly \(L_d\) regular
+corners. This is the situation in the plane, where \(L_2=6\) and the
+simplex bound is sharp \cite{K}. For \(d\ge3\) the proof of
+Proposition~\ref{prop:strict} excludes equality by the arrangement of
+the corners instead.
+\end{remark}
+
+\begin{remark}[the asymptotic bound]\label{rem:linear}
+Theorem~1 of \cite{E} states that
+\(\vartheta(B^d)\ge(1+10^{-5})(d+1)(1+3/d)^{-d/2}\) for \(d\ge10^4\),
+that the right side is strictly larger than \(d_*(d)\) for
+\(d\ge10^5\), and that
+\(\liminf\vartheta(B^d)/d\ge(1+10^{-5})e^{-3/2}\). By
+\eqref{eq:linear}, \(d_*(d)=(d+1)(1+3/d)^{-d/2}F_d\) with
+\(F_d=\E_0[((1+X)/(1+x_0))^{-d/2}]\). A Taylor expansion at \(x_0\) with
+\(\Var X=4(d-1)/((d+1)^2(d+2)(d+3))\), in which the higher central
+moments of \(X\) control the remainder, gives
+\(F_d=1+d(d-1)/(2(d+3)^3)+O(d^{-2})\), that is
+\(F_d\approx1+1/(2d)\). The right side of the bound of \cite{E} exceeds
+the simplex bound exactly when \(F_d<1+10^{-5}\). Among the integers
+\(d\ge10^4\) this holds exactly for \(d\ge49\,987\). The script
+\texttt{anc/crossover.py} proves this in rational arithmetic from the
+Taylor terms of \(F_d\) up to order six. For
+\(10^4\le d\le49\,986\) the simplex bound is the larger of the two, and
+Theorem~\ref{thm:general} improves it whenever \(L_d\notin\Z\), though
+only by a minute amount.
+\end{remark}
+
+\begin{remark}[gains from packing bounds]\label{rem:packing}
+Let \(d\ge4\), and suppose that every periodic packing of \(\R^d\) by
+congruent regular simplices has density at most \(1-\varepsilon\) with
+some \(\varepsilon>0\). Eriksson \cite[Theorem~1]{E2} states this with
+\(\varepsilon=1/(6\cdot10^{15}d)\), and with
+\(\varepsilon=1/(45\cdot10^{10})\) for \(d=4\). From Jiao and Shan \cite[Theorem~1.1]{JS} one may take
+\(\varepsilon=\xi_d/(1+\xi_d)\), where
+\(\xi_d=10^{-21}d^{-2}(\log(ed))^{-5}\) for \(d\ge7\) and
+\[
+ (\xi_4,\xi_5,\xi_6)=(1.955805788\cdot10^{-10},
+  6.157491193\cdot10^{-11},2.696412478\cdot10^{-11}).
+\] Then
+\begin{equation}\label{eq:packing}
+ \vartheta(B^d)\ \ge\
+ \Bigl(1+\frac{c_0K_1(d)\,\varepsilon^3}{8d^4}\Bigr)d_*(d),
+ \qquad c_0=\frac{d+2}{8\,d^{d/2+1}},
+\end{equation}
+with \(K_1(d)\) as in Proposition~\ref{prop:var}. Here is a sketch. In
+the proof of Lemma~\ref{lem:stab},
+\(\Psi(M-I)\ge\av{\Var_i(\omega^{\mathsf T}B\omega)}\ge K_1(d)\tr B^2\)
+and \(\|M-I\|^2=\tr B^2+d(1-s)^2\le\tr B^2+d(1-s)\), so
+\(H_T-1\ge c_0K_1(d)\|M-I\|^2\), because \(c_0K_1(d)\le\frac12\). Take a periodic covering and its
+triangulation, put \(\eta=\varepsilon/(2d^2)\), and call a simplex good
+if the eigenvalues of \(M\) lie in \([1-\eta,1+\eta]\). Then
+\(M^{-1/2}\) differs from \(I\) by at most \(\eta\) in operator norm,
+and since the regular simplex with vertices \(p_k\) has inradius \(1/d\),
+its copy scaled by \(1-d\eta\) about the centre is contained in its
+image under \(M^{1/2}\). So a good simplex contains a regular simplex of
+circumradius \(1-d\eta\), which fills at least the fraction
+\((1-d\eta)^d\ge1-\varepsilon/2\) of it. These regular simplices form a
+periodic packing. If the simplices that are not good fill the fraction
+\(\varrho\) of space, then
+\((1-\varrho)(1-\varepsilon/2)\le1-\varepsilon\), so
+\(\varrho\ge\varepsilon/2\). Finally \eqref{eq:density} says that the
+ratio of the density to \(d_*(d)\) is the mean of \(H_T\) weighted by
+volume, and \(H_T-1\ge c_0K_1(d)\eta^2\) for a simplex that is not
+good. This gives \eqref{eq:packing}.
+
+This argument needs no condition on \(L_d\). In dimensions four to
+twenty, with the larger of the two choices of \(\varepsilon\) just
+specified in each dimension, the
+gain in \eqref{eq:packing} is below \(10^{-36}\) and is smaller than
+\(\gamma_d\) by a factor of more than \(10^{30}\). A better stability
+constant would not change this comparison, since \(\varepsilon^3\) alone
+is smaller than \(\gamma_d\) by a factor of more than \(10^{17}\) in
+these dimensions. In high dimensions the comparison is reversed: the
+gain of Theorem~\ref{thm:general} is at most of order \(L_d^{-2}\), which decays
+like \(d^{-d}\) up to exponential factors, whereas the gain in
+\eqref{eq:packing} with the value of \(\varepsilon\) from \cite{E2}
+decays like \(d^{-d/2}\) up to exponential factors.
+\end{remark}
+
+\begin{remark}[counts at faces of codimension two]\label{rem:ridge}
+The number \(2\pi/\arccos(1/d)\) of regular simplices that would
+surround a face of codimension two is \(4.76679\ldots\) for \(d=4\) and
+\(4.58814\ldots\) for \(d=5\), and it is irrational for every \(d\ge3\).
+Lemma~\ref{lem:cones} rests on this. We do not know how to use it in the
+rounding argument. The density \eqref{eq:density} counts centres per
+unit volume, and the volume of a period splits over the sites because
+each simplex has exactly \(d+1\) of them. The number of faces of
+codimension two incident to a site is unbounded, so putting a count at
+such faces in the place of the count at vertices would bound the number
+of such faces per unit volume instead. Moreover the triangulations of
+Section~\ref{sec:stars} need not match on shared facets, so the simplices
+around such a face need not meet it in full dihedral angles, which is
+why half-planes appear in Lemma~\ref{lem:cones}. In dimension four there
+is also an identity that makes the simplest count at these faces
+redundant. Gram's relation, combined with Girard's formula at the edges,
+gives \(\sum_{F}\theta_F=4\pi(1+\sum_i\nu_i)\) for the dihedral angles
+\(\theta_F\) at the ten triangles and the vertex angle fractions
+\(\nu_i\) of any four-simplex. So the inequality
+\(\sum_F\theta_F/\arccos(1/4)\ge10v\) is implied by, and weaker than,
+the simplex inequality \(\sum_iy_i\ge5v\). Explicit forms of the
+obstruction at faces of codimension two are the packing bounds of
+\cite{GEK} in dimension three and of \cite{E2,JS} in higher dimensions,
+which enter Remark~\ref{rem:packing}.
+\end{remark}
+
+\begin{remark}[what is proved, and what is not]\label{rem:proved}
+Theorems~\ref{thm:main} and~\ref{thm:general},
+Proposition~\ref{prop:strict} and all lemmas and propositions are
+proved, with every scalar step for \(d\le20\) checked in rational
+interval arithmetic. Proposition~\ref{prop:strict} uses no computation.
+For the decomposition \(\mathcal S=V\oplus W\) we use
+\cite[Exercise~4.19]{FH}, and for the rational cosine criterion
+we use \cite[Corollary~3.12]{N}. The crossover in
+Remark~\ref{rem:linear} is proved by a separate script. The values in
+Remark~\ref{rem:ceiling} are floating-point computations,
+Remark~\ref{rem:packing} is a sketch that relies on bounds stated in
+\cite{E2,JS}, and neither is used elsewhere. The local estimate
+\eqref{eq:local} has slack. With the same \(K_1(d)\) and \(\tau\),
+Proposition~\ref{prop:closing} also allows \(C=0.0080\) for \(d=4\) and
+\(C=0.0017\) for \(d=5\), and numerical searches suggest that much
+larger constants hold. A larger \(C\) does not help, since \(C\) is
+needed only to exceed the gaps and the gain depends on \(L_d\) alone.
+Whether the lattices \(A_4^*\) and \(A_5^*\) are optimal among all
+coverings remains open, as does the asymptotic constant.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{A3}
+W.~Aquila, \emph{An improved lower bound for the density of ball
+coverings in three dimensions},
+\href{https://github.com/wrenaquila7-sys/papers/tree/4ad96c4a666298ab27b998a7ad029d8ff552f8b7/papers/new-ball-covering-density}{preprint},
+December 2026. Numbering follows the version of 25 December 2026.
+
+\bibitem{Bo}
+K.~B\"or\"oczky, Jr.,
+\href{https://doi.org/10.1017/CBO9780511546587.010}{\emph{Packings and
+coverings by unit balls}}, Chap.~8 of \emph{Finite Packing and Covering},
+Cambridge University Press, Cambridge, 2004, 220--242.
+
+\bibitem{Ch}
+L.~Chen,
+\href{https://doi.org/10.1016/j.jat.2004.12.009}{\emph{New analysis of the
+sphere covering problems and optimal polytope approximation of convex
+bodies}}, J. Approx. Theory \textbf{133} (2005), 134--145.
+
+\bibitem{CFR}
+H.~S.~M. Coxeter, L.~Few and C.~A. Rogers,
+\href{https://doi.org/10.1112/S0025579300002059}{\emph{Covering space with
+equal spheres}}, Mathematika \textbf{6} (1959), 147--157.
+
+\bibitem{E3}
+L.~Eriksson, \emph{The Conway--Sloane simplex bound for vector
+quantization through dimension six}, version~1, 21 December 2026,
+AIRR.SCIENCE
+\href{https://airr.science/papers/ARR-2026-532BS1Y3QV9P7VQ8/}{ARR-2026-532BS1Y3QV9P7VQ8}.
+
+\bibitem{E2}
+L.~Eriksson, \emph{An inverse-dimensional void bound for regular simplex
+packings}, version~1, 22 December 2026, AIRR.SCIENCE
+\href{https://airr.science/papers/ARR-2026-5EH3ZD5XJJ9D4887/}{ARR-2026-5EH3ZD5XJJ9D4887}.
+
+\bibitem{E}
+L.~Eriksson, \emph{A larger linear lower bound for covering Euclidean
+space by equal balls}, version~1, 23 December 2026, AIRR.SCIENCE
+\href{https://airr.science/papers/ARR-2026-1RREF0RM9E9X9A79/}{ARR-2026-1RREF0RM9E9X9A79}.
+
+\bibitem{E4}
+L.~Eriksson, \emph{A variable-radius bound for regular tetrahedron
+packings}, version~1, 24 December 2026, AIRR.SCIENCE
+\href{https://airr.science/papers/ARR-2026-3S1P610J2298SSQ9/}{ARR-2026-3S1P610J2298SSQ9}.
+
+\bibitem{F1}
+G.~Fejes T\'oth,
+\emph{Packing and covering}, in \emph{Handbook of Discrete and
+Computational Geometry}, 3rd ed., CRC Press, Boca Raton, 2017,
+Chap.~2, 27--66.
+
+\bibitem{F2}
+G.~Fejes T\'oth, \emph{Packing and covering in higher dimensions},
+\href{https://arxiv.org/abs/2202.11358}{arXiv:2202.11358} (2022).
+
+\bibitem{FH}
+W.~Fulton and J.~Harris, \emph{Representation Theory: A First Course},
+Graduate Texts in Mathematics \textbf{129}, Springer, New York, 1991.
+
+\bibitem{G}
+W.~Gautschi, \emph{Some elementary inequalities relating to the gamma
+and incomplete gamma function}, J. Math. Phys. \textbf{38} (1959),
+77--81.
+
+\bibitem{GEK}
+S.~Gravel, V.~Elser and Y.~Kallus,
+\href{https://doi.org/10.1007/s00454-010-9304-x}{\emph{Upper bound on the
+packing density of regular tetrahedra and octahedra}}, Discrete Comput.
+Geom. \textbf{46} (2011), 799--818.
+
+\bibitem{JS}
+Y.~Jiao and W.~Shan, \emph{Polynomial-deficit upper bounds for general
+congruent packings of regular \(d\)-simplices and non-tiling polytopes},
+\href{https://arxiv.org/abs/2612.34187}{arXiv:2612.34187} (2026).
+
+\bibitem{JM}
+C.~Jones and M.~McPartlon, \emph{Spherical discrepancy minimization and
+algorithmic lower bounds for covering the sphere},
+\href{https://arxiv.org/abs/1907.05515}{arXiv:1907.05515} (2019).
+
+\bibitem{K}
+R.~Kershner,
+\href{https://doi.org/10.2307/2371320}{\emph{The number of circles
+covering a set}}, Amer. J. Math. \textbf{61} (1939), 665--671.
+
+\bibitem{LS}
+P.~M. Larsen and S.~Schmidt,
+\href{https://doi.org/10.1107/S1600576717012882}{\emph{Improved orientation
+sampling for indexing diffraction patterns of polycrystalline materials}},
+J. Appl. Cryst. \textbf{50} (2017), 1571--1582.
+
+\bibitem{N}
+I.~Niven, \emph{Irrational Numbers}, Carus Mathematical Monographs
+\textbf{11}, Mathematical Association of America, 1956.
+
+\end{thebibliography}
+\end{document}
