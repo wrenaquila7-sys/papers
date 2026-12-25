@@ -5,7 +5,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
 | The simplex bound for coverings of spheres of dimensions five to ten | deposit pending | 2026-12-25 | [papers/new-five-to-ten-sphere-covering](papers/new-five-to-ten-sphere-covering) |
-| Entropic transport and the Blaschke-Santaló inequality in Funk geometry | deposit pending | 2026-12-25 | [papers/new-funk-blaschke-santalo](papers/new-funk-blaschke-santalo) |
+| Entropic transport and the Blaschke-Santaló inequality in Funk geometry | deposit pending | 2026-12-25, revised 2026-12-25 | [papers/new-funk-blaschke-santalo](papers/new-funk-blaschke-santalo) |
 | The Kleitman-West edge count at all ranks | deposit pending | 2026-12-25 | [papers/new-kleitman-west-all-ranks](papers/new-kleitman-west-all-ranks) |
 | Rényi information combining above order four: a Mellin reduction | deposit pending | 2026-12-23 | [papers/new-renyi-mellin-reduction](papers/new-renyi-mellin-reduction) |
 | Fractional moments of the sharp Möbius divisor sum on integers and reflected primes (version 2 of 2611.01098) | revision pending | 2026-12-23 | [papers/2611.01098/v2](papers/2611.01098/v2) |
