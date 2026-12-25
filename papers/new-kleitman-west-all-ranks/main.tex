@@ -1,0 +1,689 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The Kleitman-West edge count at all ranks},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Combinatorics, December 2026},
+  pdfkeywords={Kleitman-West problem, Johnson graph, edge-isoperimetric problem, extremal set theory, shifting, Takagi function, 05D05, 05C35, 60C05}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand{\datename}{\textit{Dated}}
+\title[The Kleitman--West edge count at all ranks]{The Kleitman--West edge count at all ranks}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 05D05. Secondary 05C35, 60C05}
+\keywords{Kleitman--West problem, Johnson graph, edge-isoperimetric problem, extremal set theory, shifting, Takagi function}
+
+\begin{document}
+\begin{abstract}
+Extending Zeng's theorem for fixed rank, we give an asymptotic formula with vanishing relative error for the largest number of edges induced by any prescribed number of vertices of a Johnson graph, uniformly in both the rank and the family size. For ranks at most half the ground set size, the leading answer depends on the rank through the number of vacant positions. At polynomial sizes we adapt Eriksson's localization for vertex neighbourhoods and show that mixed products cannot improve on Zeng's fixed-rank profile. At exponential sizes we count paths above the least concave majorant of a typical member of a shifted family. At positive entropy rate we also describe where the path of a uniform member of a shifted near-maximizer concentrates. For $r/n\to1/2$ we show that lexicographic initial segments minimize the edge boundary up to vanishing relative error uniformly for $1\le m<\binom nr$.
+\end{abstract}
+\maketitle
+
+\section{The formula}
+Two $r$-subsets of $[n]$ are adjacent in $J(n,r)$ when they differ by one exchange. Write $M_r(n,m)$ for the largest number of unordered adjacent pairs in a family of $m$ such sets. The Kleitman--West problem asks for this value and all maximizers \cite[Problem 1.1]{zeng}. The problem is discussed by Kleitman \cite[pp.~60--61]{kleitman}, and its history is recounted in \cite[\S\S1--2]{ac}. We address the asymptotic value. Complementing every set allows us to take $1\le r\le n/2$ unless specified otherwise. Write
+\[
+ L=n-r,\qquad C_i=\binom{L+i}{i}\quad(0\le i\le r),\qquad
+ D=\frac{2M_r(n,m)}m.
+\]
+A family with a common $(r-i)$-set can have $C_i$ members and induced degree $iL$. The $C_i$ will be our reference sizes. For $j\ge1$ use Zeng's functions
+\[
+ F_j(u)=\max\{u^{1+1/j},\,2u-1+(1-u)^{1+1/j}\},\quad 0\le u\le1,
+ \qquad G_j(x)=\floor{x}+F_j(x-\floor{x}).
+\]
+
+\begin{theorem}\label{main}
+For $2\le m\le C_r$ define $B=m-1$ if $m\le L+1$. Otherwise choose $1\le j\le r$ minimizing $|\log m-\log C_j|$ (either choice in a tie), and set
+\begin{equation}\label{profile}
+ x=m/C_j,\qquad B=jL\,G_j(x)/x.
+\end{equation}
+Then
+\[
+ \lim_{n\to\infty}\ \max_{\substack{1\le r\le n/2\\2\le m\le\binom nr}}
+ \left|\frac{D}{B}-1\right|=0.
+\]
+For $m\le L+1$ equality $D=B$ is exact. The omitted sizes $0,1$ induce no edges.
+\end{theorem}
+
+For example, when $m$ grows faster than any power of $n$, let $t$ be largest with $C_t\le m$. Then $D\sim Lt$. When $m$ has order $n^2$, the correction in~\eqref{profile} can affect the leading term even for $r=\floor{n/2}$. At $m\sim L^2/4$ it gives $D\sim\sqrt{2}\,L$ whenever $r\ge2$.
+
+Ahlswede and Katona \cite[Theorem 2]{ak} determined $M_2(n,m)$ exactly. \'Abrego, Fern\'andez-Merchant, Neubauer and Watkins \cite[Theorems 2.3 and 2.4]{afnw} completed the description of all maximizers, stated there as the graphs with the largest sum of squared degrees. A construction conjectured by Kleitman to be optimal fails already for $r=3$ \cite{ac}. For fixed $r\ge2$ and $C>0$, Das, Gan and Sudakov \cite[Theorem 1.8]{dgs} determine $M_r(n,m)$ for all $m\le Cn$ once $n$ is large in terms of $r$ and $C$ (see \cite[\S1.1]{zeng}). Harper \cite{harper} studied a continuous limit of the problem. The sum of the squared codegrees of a family equals $rm$ plus twice its number of adjacent pairs \cite[Lemma 2.1]{bl}, so Bey's inequality \cite{bey} gives an upper bound. That bound is sharp for the family of all sets containing a fixed label \cite[\S2.3]{bl}. Rashtchian and Raynaud \cite[Theorem 11]{rr} gave a general upper bound for the number of induced edges. Zeng \cite[Theorem 1.1]{zeng} proved a uniform relative estimate over all sizes for each \emph{fixed} rank $r\ge2$. At fixed $r$, Theorem~\ref{main} recovers this result. In that estimate the ground set size and $L$ are asymptotically interchangeable. This ceases to hold at linear rank.
+
+For $\log m=o(n)$ we follow the scheme of Eriksson's treatment of vertex neighbourhoods \cite[\S\S5--7 and \S10]{eriksson}. A shifted family is localized to the two sides of a short central interval \cite[Lemma 5]{eriksson}, and its members are grouped by their middle word. For edges each group lies in a Cartesian product of Johnson graphs, and the edges between groups must also be counted. Eriksson bounds the neighbourhood of a group by Finner's inequality. We use instead Zeng's one-sided bound and the Efron--Stein inequality \cite{es,steele}, and compare the edge count of a group with a sum of one-sided counts, including the fractional part of a full block. At positive entropy rate a different argument uses Zeng's scalar inequality on the slopes of a concave path. We include the arguments for these inputs to make the proof self-contained. All logarithms are natural unless indicated.
+
+The relative error in Theorem~\ref{main} is for induced edges. When $D$ is close to $rL$, an error of $o(mD)$ can exceed the entire boundary. We give a limiting shape result in Section~\ref{shape}, and a separate relative estimate for the boundary in Theorem~\ref{boundary}. At any positive limiting rank fraction up to $1/2$, lexicographic initial segments are asymptotically optimal for the boundary of families of vanishing density. At limiting fraction $1/2$ this holds uniformly for $1\le m<\binom nr$. The proof combines the entropy chain rule with a random restriction to Boolean cubes. Theorem~\ref{lowrank} gives a finite boundary inequality and covers densities bounded away from zero and one when $r=o(n)$. We do not classify the finite maximizers.
+
+To our knowledge, Theorem~\ref{main} is the first estimate of $M_r(n,m)$ with vanishing relative error that is uniform in the rank as well as in the family size. In part of the superpolynomial range at sublinear rank its upper bound already follows from the indicator inequality of Bristiel and Caputo \cite[Theorem 1.12]{bc}, as noted at the end of Section~\ref{sparse}. Also new, to our knowledge, are Lemma~\ref{paths}, the bound~\eqref{dense}, Theorem~\ref{stab}, Lemma~\ref{chain}, and the relative boundary estimates of Theorem~\ref{boundary} at positive rank fraction for densities tending to zero, except in the case $n=2r$ with densities at least $\exp(-n^{\gamma})$ described next. At $n=2r$ the sampler of Amireddy, Behera, Srinivasan and Sudan \cite{abss}, the cube edge theorem and \cite[Theorem 2]{lev} readily give the limit at a fixed density in part~2 of Theorem~\ref{boundary}, and the full version of \cite{abss} with \cite[(4)]{lev} gives relative accuracy for densities down to $\exp(-n^{\gamma})$, for some $\gamma>0$ (Section~\ref{bound}). What is new in part~2 is the uniformity over all sizes, which rests on part~1. For $r=o(n)$, part~1 follows from \cite[Theorem 1.12]{bc} and~\eqref{lexupper}, and Theorem~\ref{lowrank} is a short adaptation of \cite[Lemmas 3.3--3.5]{zeng}.
+
+\section{The scalar input}
+Inequality~\eqref{gini} below is \cite[Lemma 2.1, (10)]{zeng}, written with $q^2+K=q-\gamma$, and its equality profiles come from the attaining laws \cite[(11)]{zeng} by taking decreasing quantiles and, at $p=1/2$, also allowing the reflected complement. We repeat the proof, which follows Zeng's, because we also need the uniqueness of the equality profile for $H=h$. Only Theorem~\ref{stab} uses that uniqueness. Write $h(x)=-x\log x-(1-x)\log(1-x)$, continuously extended to $[0,1]$.
+
+\begin{lemma}\label{scalar}
+Let $H:[0,1]\to\mathbb R$ be continuous, symmetric about $1/2$, concave, zero at the endpoints, with $H(x)/\sqrt{x(1-x)}$ nondecreasing on $(0,1/2]$. Let $f:[0,1]\to[0,1]$ be nonincreasing. Put
+\[
+ p=\int_0^1 f,\quad q=\max(p,1-p),\quad
+ \gamma=\int_0^1(1-2u)f(u)\dd u,\qquad K=p(1-p)-\gamma .
+\]
+Then $0\le K\le p(1-p)$ and
+\begin{equation}\label{gini}
+ \int_0^1 H(f(u))\dd u\ \ge\ (q+K/q)\,H\left(\frac{K}{q^2+K}\right).
+\end{equation}
+For $H=h$, $p\le1/2$ and $K>0$, equality forces $f$ to equal $1$ for a length $p-K/q$, followed by $K/(q^2+K)$ for the remaining length, up to null sets. If $p=1/2$ the reflected complement $1-f(1-u)$ of this profile is also allowed.
+\end{lemma}
+\begin{proof}
+For independent uniforms $U,V$ on $[0,1]$,
+$\gamma=\tfrac12\E|f(U)-f(V)|$ by monotonicity. The upper bound $\gamma\le p(1-p)$ follows from $|a-b|\le a+b-2ab$. When $K=0$ there is nothing to prove.
+
+First suppose $H$ strictly concave. Minimize the integral with $p,\gamma$ fixed. A minimizing sequence has a subsequence converging almost everywhere to a nonincreasing function, by diagonal selection on rational points and monotonicity. Bounded convergence gives a minimizer. Its essential range in $(0,1)$ has at most two values. Otherwise choose three Lipschitz bumps supported on disjoint interior intervals, each nonzero on a set of positive measure under the law of $f(U)$. A nontrivial linear combination $\phi$ has both $\int\phi(f)=0$ and $\int u\phi(f)=0$. The maps $v\mapsto v\pm\eps\phi(v)$ are increasing with endpoints fixed for small $\eps$. Composing with $f$ gives two feasible functions whose midpoint is $f$, contradicting strict concavity at a minimum.
+
+Two distinct interior values $x>y$ occupy one interval, apart from null sets. Rescale it to unit length. If the first value occupies a fraction $s$, write $b=sx+(1-s)y$ and $c=s(1-s)(x-y)>0$. Keeping $b,c$ fixed preserves the two moments on the interval. Vary $s$ with
+\[
+ x=b+c/s,\qquad y=b-c/(1-s),\qquad
+ c/(1-b)\le s\le1-c/b .
+\]
+The cost $sH(b+c/s)+(1-s)H(b-c/(1-s))$ is strictly concave in $s$ by the perspective inequality (apply concavity with weights proportional to the two lengths). The original $s$ is interior, so cannot minimize.
+
+Thus a minimizer has an initial block of ones, a single fractional value $x$ for a length $w$, and final zeros. Put $a=wx$ and $b=w(1-x)$. The end blocks have lengths $p-a,1-p-b$. Direct integration gives $K=ab$, so both factors are positive, and $\max(a,b)\le q$. The cost is
+\[
+ \sqrt K\,\frac{H(x)}{\sqrt{x(1-x)}}.
+\]
+The smaller of $x,1-x$ is $K/(\max(a,b)^2+K)$, at least $K/(q^2+K)$. This proves~\eqref{gini}. If $H$ is strictly concave and the ratio is strictly increasing, equality requires $\max(a,b)=q$, giving the stated profiles. For $H=h$ the sign of the derivative of the ratio is the sign of $(1-x)\log(1-x)-x\log x$. This last function is strictly concave on $(0,1/2)$ and vanishes at both ends of that interval. Finally, for general $H$ apply the bound to $H+\eps h$ and pass to the limit.
+\end{proof}
+
+\section{Blocks with one or two active sides}
+
+We record a finite version of the one-sided bound, following the scalar induction of \cite[Lemmas 3.3--3.5]{zeng}. A resampling argument lets us use the same grid for both kinds of block. Put $H_d(u)=u-F_d(u)$ for $d\ge1$. Then
+\begin{equation}\label{deficit}
+ H_d(u)=q-q^{1+1/d},\qquad q=\max(u,1-u).
+\end{equation}
+Indeed, for $\alpha=1+1/d$, $2u-1+(1-u)^\alpha-u^\alpha$ is concave on $[0,1/2]$ and zero at its endpoints. Identity~\eqref{deficit} is \cite[(28) and (30)]{zeng}. Also $H_d$ is concave, since $F_d$ is a maximum of two convex functions, and it satisfies the other hypotheses of Lemma~\ref{scalar}. On $(0,1/2)$ the derivative of $H_d(u)/\sqrt{u(1-u)}$ has sign given by
+$2u/d-((1-u)^{-1/d}-1)\ge0$, using $(1+v)^{1/d}\le1+v/d$ with $v=u/(1-u)$.
+
+For a symmetric downset of $[0,1]^j$, the continuous analogue of the probability $e$ in the next lemma is Zeng's functional $J_j$. The second assertion of the lemma is thus a discrete form of \cite[Lemma 3.5]{zeng} that does not need downward closure. Its proof is Zeng's induction, with $e\le\E\min(X,Y)$ in place of \cite[(31)]{zeng}, closed by \cite[(29) and Lemma 3.4]{zeng}.
+
+\begin{lemma}\label{grid}
+Let $A\subseteq[L]^j$ have density $p$. Choose a uniform word $W$ and replace a uniformly chosen coordinate with an independent uniform label, obtaining $W'$. Write $e=\Prob(W,W'\in A)$. Then
+\[
+ j(p-e)\ge p(1-p).
+\]
+If $A$ is invariant under coordinate permutations, then $e\le F_j(p)$.
+\end{lemma}
+\begin{proof}
+For $g=\one_A$, $j(p-e)$ is the sum of expected conditional variances of $g$ given all but one coordinate. This dominates $\operatorname{Var}(g)$ by the Efron--Stein inequality \cite{es} in the nonsymmetric form of Steele \cite{steele}. Indeed, reveal the independent coordinates successively and sum the variances of the martingale differences. At step $i$ the difference is the conditional expectation given the first $i$ coordinates of $g-\E[g\mid W_{-i}]$, so the bound follows by Jensen.
+
+For the second assertion, the case $j=1$ gives $e=p^2$. Let $j=d+1$. By symmetry each coordinate gives the same $e$. Write $X$ for the density of the section with the last coordinate fixed at a uniform label. With $Y$ an independent copy, resampling that coordinate yields
+\[
+ e\le \E\min(X,Y)=p-\gamma,\qquad \gamma=\tfrac12\E|X-Y|.
+\]
+Resampling one of the first $d$ coordinates and using induction within the section gives $p-e\ge\E H_d(X)$. Apply Lemma~\ref{scalar} to the decreasing quantile function of $X$ (the sorted list of section densities on equal intervals). With $q=\max(p,1-p)$ and $K=q(1-q)-\gamma$ we obtain from~\eqref{deficit}
+\[
+ p-e\ \ge\ \max\left\{\gamma,\ q-\frac{q^{1+2/d}}{(q-\gamma)^{1/d}}\right\}.
+\]
+The second term decreases with $\gamma$ and equals the first at $\gamma=q-q^{1+1/(d+1)}$. This proves the claim.
+\end{proof}
+
+\begin{lemma}\label{blocks}
+Let $\mathcal A$ be $w>0$ vertices of $J(L,a)\mathbin{\square} J(L,b)$, with $a+b=j\ge1$, allowing rank zero to denote a single vertex. Set $T=L^j/j!$ and $y=w/T$. The induced average degree $d_{\mathcal A}$ satisfies
+\begin{equation}\label{blockd}
+ d_{\mathcal A}+j\ \le\ jL\,G_j(y)/y.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Lift each vertex to all $a!b!$ ordered lists on $[L]^j$, requiring distinct entries within each part. This is the lift used for vertex neighbourhoods in the proof of \cite[Lemma 6]{eriksson}. With $c=\binom ja$ the lift has density $p=y/c$. From each ordered representative, successful resamplings consist of $j$ unchanged choices and one move per neighbour. Thus $d_{\mathcal A}+j=jLe/p$. For $ab=0$, $p=y\le1$, and the lift is symmetric. Lemma~\ref{grid} proves~\eqref{blockd}.
+
+If $ab>0$, then $c\ge j\ge2$. The first bound in Lemma~\ref{grid} reduces~\eqref{blockd} to
+\[
+ y(1-y/c)\ \ge\ j H_j(u),\qquad u=y-\floor y.
+\]
+Let $v=\min(u,1-u)$. For nonintegral $y$ the left side is at least $v(1-v/c)$, since $v\le y\le c-v$. The integral case is immediate. By~\eqref{deficit} and Taylor's inequality,
+\[
+ j H_j(u)=j\big((1-v)-(1-v)^{1+1/j}\big)
+ \le v-\frac{j+1}{2j}v^2\le v(1-v/c).
+\]
+The second derivative of $(1-v)^{1+1/j}$ is at least its value at zero. This proves the comparison.
+\end{proof}
+
+We will sum this bound using
+\begin{equation}\label{super}
+ (1-1/j)x\le G_j(x)\le x,\qquad
+ G_j(x)+G_j(y)\le G_j(x+y)\qquad(x,y\ge0).
+\end{equation}
+The first bounds follow from the tangent at zero to the second branch of $F_j$ and convexity. For the second, transfer the two fractional parts at fixed sum until one reaches zero or one. Convexity gives an endpoint with at least the original sum, and either endpoint has the asserted value. These facts are \cite[(33)]{zeng} and the merging argument of \cite[Lemma 4.1 and Corollary 4.2]{zeng}. Also $G_j$ is $2$-Lipschitz, by the slopes of the two branches and continuity at integers.
+
+\section{Subexponential families}\label{sparse}
+We recall the shifting argument of Harper and Ahlswede--Cai \cite{harper,ac}, as given in \cite[Lemma 3.1]{zeng}. For $i<k$ replace $k$ by $i$ in each eligible member when its replacement is absent. This preserves size and does not decrease the edge count. To see this, group all sets in orbits under swapping labels $i,k$. Within each two-element orbit a lone member moves to the $i$ side. Edges to fixed orbits and internal edges are unchanged in number. Between two distinct two-element orbits the only possible edges form a matching of corresponding sides, so their count cannot decrease. Iteration terminates by the sum of labels. For the resulting shifted family, write each member as a binary word $X$ with ones at its chosen labels. Then
+\begin{equation}\label{inv}
+ \#\text{ induced edges}=\sum_{X\in\F}\inv(X),\qquad
+ \inv(X)=\#\{i<k:X_i=0,\ X_k=1\}.
+\end{equation}
+Each such pair shifts a member to an earlier one, counting each edge once. Identity~\eqref{inv} is the rank-sum formula \cite[(3.3)]{ac}, \cite[(25)]{zeng}.
+
+Suppose $s=\log m=o(n)$ and $m>L+1$. Define
+\[
+ \lambda=\log(n/s),\quad w=\floor{n/\lambda^2},\quad d_0=\floor{\log_2 m}.
+\]
+Here $d_0=o(w)$, $w=o(n)$ and $w<L$ eventually. Split the labels into a left interval of length $(r-w)_+$, a right interval of length $L-w$, and the middle between them. This is the localization in \cite[Lemma 5]{eriksson}, with an empty left interval permitted, and the grouping in the next lemma is Eriksson's splitting by the middle \cite[\S5]{eriksson}. Let $a$ count holes (zeros) on the left and $b$ count additions (ones) on the right.
+
+\begin{lemma}\label{loc}
+For every member of a shifted family of size $m$, there are at most $d_0$ holes in $[r]$ and at most $d_0$ additions outside $[r]$. For $0\le u\le a$, $0\le v\le b$,
+\begin{equation}\label{erik}
+ m\ge\binom{w-d_0}{u}\binom{w-d_0}{v}.
+\end{equation}
+Group the members by their middle word and the two counts $a,b$. If $a+b>0$, each group induces a subgraph of the product in Lemma~\ref{blocks}, with $j=a+b$. A group with $a=b=0$ is a singleton. The total number of edges between groups is $O(m(wd_0+d_0^2))$.
+\end{lemma}
+\begin{proof}
+Pair the holes in $[r]$ with the equally many additions beyond it. Shifting any subcollection of these pairs produces distinct members, proving the first bound. Fill $u$ chosen left holes from any $u$ occupied positions in the last $w$ positions of $[r]$, and move $v$ chosen right additions to any $v$ vacant positions in the first $w$ positions beyond $r$. These independent shifts give~\eqref{erik}. If $r<w$ then $u=0$ and the first move is omitted.
+
+Within a group, edges exchange holes on the left or additions on the right. Both sides embed in $[L]$. To bound the other edges use~\eqref{inv}. Pairs crossing from the first $r$ positions to the rest number at most $d_0^2$ per word. A pair within $[r]$ meeting the middle has at most $d_0$ choices for the zero and $w$ for the one. Within the last $L$ positions the roles reverse. All remaining pairs stay inside a group.
+\end{proof}
+
+\subsection{Bounded reference rank}
+Assume along a sequence that the index $j$ in~\eqref{profile} is fixed and $m>L+1$. Nearest choice on the logarithmic scale implies
+\[
+ m=O_j(L^{j+1/2}),\qquad
+ m\gg_j L^{j-1/2}\ \text{ if } j\ge2.
+\]
+Indeed the geometric means with the neighbouring $C_i$ give these bounds, and if $j=r$ use $m\le C_j$ for the upper bound. Here $\lambda\sim\log n$. If $a+b\ge j+1$, take $u+v=j+1$ in~\eqref{erik}, as in \cite[\S5]{eriksson}. The resulting lower bound is of order at least $(n/\log^2 n)^{j+1}$, a contradiction for large $n$.
+
+For a group of size $z$ let $y=z/T$ where $T=L^j/j!$. If $a+b=j$, its average degree is at most $jLG_j(y)/y$ by Lemma~\ref{blocks}. If $a+b<j$, the trivial bound $(j-1)L$ and~\eqref{super} give the same inequality. Since $wd_0+d_0^2=o(n)$, summing by~\eqref{super} in a shifted extremizer, as in \cite[Corollary 4.2]{zeng}, gives
+\begin{equation}\label{smallupper}
+ D\le jL\frac{G_j(m/T)}{m/T}+o(L)=jL\frac{G_j(x)}x+o(L).
+\end{equation}
+In the last step $C_j/T=1+O_j(1/L)$ and $G_j$ is $2$-Lipschitz and bounded by the identity.
+
+For completeness we give the matching construction, adapting the fixed cores in Zeng's proof of \cite[Theorem 1.1]{zeng}, see \cite[(44)--(46)]{zeng}. For any $0\le u\le1$ we can take $\floor{uT}$ sets of size $j$ on $L$ labels with
+\begin{equation}\label{lowblock}
+ 2\#\text{ edges}\ \ge\ jLT F_j(u)-O_j(L^j)
+\end{equation}
+whenever $\floor{uT}\le\binom Lj$. The complete family on $\floor{u^{1/j}L}$ labels gives the first branch up to the indicated error. The complement in $J(L,j)$ of the complete family on $\floor{(1-u)^{1/j}L}$ labels gives the second. These are the two constructions of \cite[Lemma 3.6]{zeng}, up to rounding. Indeed a complete family on $l$ labels has $\binom lj$ vertices of degree $j(l-j)$, and removing a vertex set from a regular graph subtracts its degree sum from the edge count and adds back its induced edges. The size errors are $O_j(L^{j-1})$, and adjusting to exact size changes at most $jL$ edges per vertex. The same bound with $\binom Lj$ vertices applies when $\floor{uT}>\binom Lj$.
+
+If $r>j$, reserve $r-j-1$ common labels and $P$ marker labels, with
+\[
+ P=\left\lceil 4(1+m/T)\right\rceil=O_j(\sqrt L),\qquad N=L+j+1-P.
+\]
+This leaves $N\sim L$ free labels. Since $\binom Nj\sim T$, there are enough markers. Put a full family of $j$-sets on these $N$ labels at each of $\floor{m/\binom Nj}$ distinct markers. Use one unused marker for a nonempty remainder. Adjoin the common labels and the chosen marker to every set of its group. If $r=j$, simply take $N=n=L+j$ and use the sole group without a marker, with capacity $C_j$.
+
+More explicitly, put $C'=\binom Nj$ and $x'=m/C'$. In a group of $z\le C'$ vertices, twice the number of induced edges can be made at least
+$jNC'F_j(z/C')-O_j(N^j)$, by~\eqref{lowblock} with $N$ in place of $L$, $u=z/(N^j/j!)$, and Lipschitz continuity. Counting only within groups gives
+\[
+ D\ge jN\,G_j(x')/x'-O_j\big((1+m/L^j)L^j/m\big)
+     = jL\,G_j(x)/x-o(L).
+\]
+Here $m/L^{j-1}\to\infty$, also for $j=1$, and $x'/x\to1$. This and~\eqref{smallupper} prove the result in relative error since $G_j(x)/x\ge1/2$ for $j\ge2$, and for $j=1$ we have $x>1$ and $\floor x\ge x/2$.
+
+\subsection{Unbounded reference rank}
+Suppose $j\to\infty$. Let $t$ be largest with $C_t\le m$, so $j\in\{t,t+1\}$ and $s/\log n\to\infty$ by comparison with every fixed $C_i$. By~\eqref{super} the proposed $B$ is asymptotic to $tL$. We first give a lower bound that works at \emph{all} such sizes, including exponential sizes.
+
+If $t=r$ the slice is full. Otherwise fix $r-t-1$ common elements and start with all $(t+1)$-sets on $L+t+1$ free labels. Group them by their first $k=\floor{\sqrt t}$ elements in increasing order. Each group has size at most
+\[
+ C_{t+1-k}\le 2^{1-k}C_t=o(m)
+\]
+since $C_i/C_{i-1}=(L+i)/i\ge2$ for $i\le r$. For a uniform set the expected $k$th element $I$ in the free ordering is $k(L+t+2)/(t+2)$, by symmetry of the gaps before, between and after the elements. By Markov's inequality all but a vanishing fraction of the sets have $I\le L t^{-1/4}$. Each such group is regular of degree $(t+1-k)(L+k-I)\sim tL$, uniformly. Take whole such groups until adding the next would exceed $m$, or until exhausted. They supply at least $(1-o(1))m$ vertices because $C_{t+1}>m$ and every group is $o(m)$. Fill to $m$ arbitrarily. This gives $D\ge(1-o(1))tL$.
+
+For the upper bound, continue for now with $s=o(n)$. Then $t=o(n)$ since $C_t\ge2^t$. We have $s=\log C_t+O(\log n)$, and the elementary bounds $(A/i)^i\le\binom Ai\le(eA/i)^i$ give
+\[
+ s\sim t\log(n/t),\qquad \lambda=\log(n/s)\sim\log(n/t),\qquad t\sim s/\lambda .
+\]
+In Lemma~\ref{loc} take $u=a$, $v=b$. Since $a,b\le d_0$,~\eqref{erik} gives
+\[
+ s\ge(a+b)\log((w-d_0)/d_0)=(a+b)(\lambda-2\log\lambda+O(1)).
+\]
+Hence $a+b\le(1+o(1))t$. This is the argument in the proof of \cite[Theorem 9]{eriksson}. Every within-group degree is at most $(a+b)L$, and
+$wd_0+d_0^2=O(ns/\lambda^2+s^2)=o(Lt)$. Lemma~\ref{loc} proves the matching upper bound.
+
+In part of this range the upper bound also follows from the indicator inequality \cite[Theorem 1.12]{bc} recalled in Section~\ref{bound}, which gives $D\le rL\log m/\log\binom nr$. This is $(1+o(1))Lt$ when $r=o(n)$, $t\to\infty$ and $\log(r/t)=o(\log(n/r))$.
+
+\section{Exponential sizes}
+We need an upper bound that remains sharp when $\log m$ has order $n$. Associate to a word $X$ the linearly interpolated path
+\[
+ P_X(i/n)=n^{-1}\sum_{k=1}^i X_k,\qquad 0\le i\le n .
+\]
+Let $Q_X$ be its least concave majorant and $f_X$ the slope of $Q_X$. Then $f_X$ is nonincreasing, lies in $[0,1]$ and integrates to $p=r/n\le1/2$. Write $q=L/n$ and set
+\[
+ K_X=2\int_0^1 u f_X(u)\dd u-p^2 .
+\]
+This is exactly $K$ of Lemma~\ref{scalar}. Summing positions of the ones, or integrating the path, gives
+\begin{equation}\label{area}
+ \frac{2\inv(X)}{n^2}=2p-p^2-2\int_0^1 P_X(u)\dd u
+ = K_X+2\int_0^1 (Q_X-P_X)(u)\dd u.
+\end{equation}
+
+\begin{lemma}\label{paths}
+Let $X$ be a uniform member of a shifted family of size $m$. Every member satisfies
+\begin{equation}\label{entropy}
+ n\int_0^1 h(f_X(u))\dd u\le\log m+O(n^{2/3}\log(n+1)).
+\end{equation}
+Moreover $\E\|Q_X-P_X\|_\infty=O(\sqrt{\log(n+1)/n})$. The constants are absolute.
+\end{lemma}
+\begin{proof}
+Every binary path of these endpoints lying above $Q_X$ belongs to the family, since it lies above $P_X$. Indeed, its $i$th one occurs no later than the original $i$th one, so moving ones in order from left to right achieves the desired word by shifts.
+
+Each maximal linear segment joins two vertices of $P_X$. For a segment of horizontal length $\ell/n$ and rise $a/n$, at least $\binom{\ell}{a}/\ell$ words stay above its chord. In every cyclic orbit rotate after a minimum of the centered partial sums (subtract $a/\ell$ per step). The orbit size is at most $\ell$. Also
+$\binom{\ell}{a}\ge\exp(\ell h(a/\ell))/(\ell+1)$, since $a$ is a mode of the binomial distribution with parameter $a/\ell$. Concatenating these choices counts paths that pass through every breakpoint of the majorant. Concatenation is injective, so the product of these counts is a lower bound for the number of paths above $Q_X$. It need not be the exact number, since a path above $Q_X$ may also stay strictly above a breakpoint. All slopes are distinct, so at most $O(R^2)$ segments have $\ell\le R$ by counting possible pairs $(\ell,a)$. At most $n/R$ have $\ell>R$. Taking $R=n^{1/3}$ gives~\eqref{entropy}.
+
+For the second assertion fix three grid indices $i<k<l$ and condition on the word outside positions $i+1,\ldots,l$. In this interval the total number $A$ of ones is fixed. For a uniform word with this total the number $Y$ of ones among the first $k-i$ positions has hypergeometric law. The fraction of such words belonging to the conditional family given $Y=y$ is nondecreasing in $y$. Indeed, to couple two successive admissible counts, swap a uniformly chosen prefix zero with a uniformly chosen suffix one. This preserves uniformity at the new count by permutation symmetry and preserves membership by shifting. Reweighting by a nondecreasing function cannot increase a lower tail, by the opposite monotonicities of the weight and the tail indicator.
+
+For clarity, the ordinary hypergeometric lower tail at distance $z>0$ below $(k-i)A/(l-i)$ is at most $\exp(-z^2/(2n))$. Reveal the $k-i$ draws without replacement. The martingale of conditional expectations of $Y$ has increments of absolute value at most one, since either value of a draw changes the conditional prediction by at most one relative to the other possibility. Each centered increment has conditional exponential moment at most $\cosh(\theta)\le e^{\theta^2/2}$ by the chord bound on $[-1,1]$. Iterating and optimizing Markov's inequality proves the estimate.
+
+Apply this tail bound with $z=\sqrt{12n\log(n+1)}$ and take a union bound over the triples. The triples are fixed in advance, so the bound covers the chords selected by $X$. Except with probability at most $(n+1)^{-3}$, no grid point falls more than $z/n$ below any such chord. The segments of $Q_X$ are among these chords, and interpolation handles the gaps. Since both paths take values in $[0,1]$, this proves the expectation bound.
+\end{proof}
+
+For $q\ge1/2$ define
+\[
+ \Psi_q(z)=(q+z)h\left(\frac z{q+z}\right),\qquad
+ \Psi_q'(z)=\log(1+q/z)\ \ (z>0).
+\]
+The derivative is at least $\log 2$ for $0<z\le p=1-q$. The scalar lemma and~\eqref{entropy} yield, for every member,
+\begin{equation}\label{pointwise}
+ \Psi_q(K_X/q)\le \int_0^1 h(f_X)\le
+ \frac{\log m}{n}+O(n^{-1/3}\log(n+1)).
+\end{equation}
+As before take $t$ largest with $C_t\le m$. Then $\log m=\log C_t+O(\log(n+1))$, including when $t=r$. The binomial mode bound and its trivial reverse imply
+\[
+ \log C_t=n\Psi_q(t/n)+O(\log(n+1)).
+\]
+As $0\le K_X/q\le p$, we get $K_X\le qt/n+O(n^{-1/3}\log(n+1))$. Apply~\eqref{area} and Lemma~\ref{paths} in a shifted maximizing family. We have proved the uniform upper bound
+\begin{equation}\label{dense}
+ D\le Lt+O(n^{5/3}\log(n+1)).
+\end{equation}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+For $m\le L+1$ use a clique with a common $(r-1)$-set. If relative convergence failed on the remaining domain, pass to a sequence with error bounded away from zero and then to a subsequence with $j$ constant or tending to infinity. The first case is covered by Section~\ref{sparse}. In the second case $B\sim tL$ and the lower bound there applies. Pass further so that $(\log m)/n$ converges. A zero limit is covered by the subexponential upper bound. A positive limit forces $t=\Omega(n)$ by the binomial estimate, so~\eqref{dense} suffices. This exhausts the possibilities.
+\end{proof}
+
+\section{Limiting paths}\label{shape}
+\begin{theorem}\label{stab}
+Let $r/n\to\alpha\in(0,1/2]$ and $(\log m)/n\to\rho\in(0,h(\alpha)]$. Put $q_*=1-\alpha$ and take the unique $z\in(0,\alpha]$ with $\Psi_{q_*}(z)=\rho$. Then $D/n^2\to q_*z$.
+Suppose a shifted family of size $m$ has at least $(1-o(1))M_r(n,m)$ induced edges. For a uniform member $X$, the distance in supremum norm from $P_X$ to the following set of paths tends to zero in probability. Take the path through
+\[
+ (0,0),\qquad(\alpha-z,\alpha-z),\qquad(1,\alpha)
+\]
+linear between consecutive points, ignoring any repeated point. If $\alpha=1/2$, include also its reflected complement $u\mapsto u-\alpha+P(1-u)$, where $P$ denotes the first path.
+\end{theorem}
+\begin{proof}
+The binomial estimate shows $t/n\to z$. Theorem~\ref{main} gives the first assertion. By~\eqref{pointwise} every $K_X\le q_*z+o(1)$, while its expectation tends to $q_*z$ by~\eqref{area}, Lemma~\ref{paths} and near-optimality. Thus $K_X\to q_*z$ in probability. If the path assertion failed, one could choose a subsequence of individual words with $K_X\to q_*z$ and $\|P_X-Q_X\|_\infty\to0$ but with distance bounded below from the listed paths. Along a further subsequence, $f_X$ converges almost everywhere to a nonincreasing $f$, by the selection argument of Lemma~\ref{scalar}. Its primitives converge uniformly by bounded convergence in $L^1$. The limiting mean is $\alpha$, the limiting $K$ is $q_*z$, and~\eqref{pointwise} forces equality in~\eqref{gini} for $h$. The only primitives starting from zero are precisely the listed paths, a contradiction.
+\end{proof}
+
+Here the path conclusion concerns a typical member after shifting. It gives no bound on the number of changes needed to recover a particular extremal family before shifting.
+
+\section{Minimum edge boundary}\label{bound}
+We now turn to the equivalent finite formulation in \cite[(1.2)]{ac}, for which relative asymptotics ask a different question. Write $V=\binom nr$, $\mu=m/V$ and
+\[
+ \beta(\F)=|\partial_E\F|/|\F|,\qquad
+ b_r(n,m)=\min_{|\F|=m}\beta(\F)=rL-D.
+\]
+Write $\mathcal L_m$ for the first $m$ sets in lexicographic order (a one precedes a zero at the first difference).
+Let
+\[
+ \mathcal T(x)=\sum_{i=0}^\infty 2^{-i}\operatorname{dist}(2^ix,\mathbb Z).
+\]
+This is the Takagi function. It is continuous by uniform convergence, symmetric about $1/2$ on $[0,1]$, positive inside that interval, and at most $1$. Its maximum is in fact $2/3$, attained at $x=1/3$, but we only use the bound $1$.
+
+\begin{theorem}\label{boundary}
+Let $r\le n/2$, $1\le m<V$, $s=\log(1/\mu)$ and let $t$ be largest with $C_t\le m$.
+\begin{enumerate}
+\item If $r-t\to\infty$, then
+\begin{equation}\label{vanish}
+ b_r(n,m)\sim\beta(\mathcal L_m)\sim L(r-t).
+\end{equation}
+When $r/n\to\alpha\in(0,1/2]$, this hypothesis is equivalent to $\mu\to0$. In that case, if also $s=o(n)$, the equivalent in~\eqref{vanish} is $Ls/\log(1/\alpha)$.
+\item If $r/n\to1/2$, then
+\[
+ \max_{1\le m<V}\left|\frac{\beta(\mathcal L_m)}{b_r(n,m)}-1\right|\longrightarrow0.
+\]
+When $\mu\to x\in(0,1)$ the minimum number of boundary edges divided by $LV$ tends to $\mathcal T(x)$.
+\end{enumerate}
+\end{theorem}
+
+The two notions of relative loss can separate. Let $r=L$, $w=\floor{(L+2)/2}$ and $m=C_2-\binom w2$. Here $m/C_2\to3/4$, so Theorem~\ref{main} gives $D\sim\sqrt 3\,L$. Only the bound $D\ge(\sqrt3-o(1))L$ matters here, and it is elementary. Take the sets that contain a fixed $(r-2)$-set and two further labels from a fixed set of $l$ labels, with $l$ largest such that $\binom l2\le m$. Then $l\sim(\sqrt3/2)L$ and $\binom l2\sim m$, each of these sets has $2(l-2)$ neighbours among them, and any further sets complete the family. The first $m$ sets in lexicographic order share an $(r-2)$-set. On the remaining $L+2$ labels the pairs omitted are exactly those within the last $w$ labels. Thus twice the internal edge count of $\mathcal L_m$ equals
+\[
+ 2L\left(C_2-2\binom w2\right)+2(w-2)\binom w2.
+\]
+Its average internal degree is asymptotic to $5L/3$. This is a fixed proportional loss in induced edges, even though both boundary degrees are asymptotic to $L^2$.
+
+Part~2 does not extend to limiting fractions below $1/2$. Let $r/n\to\alpha\in(0,1/2)$ and $\mu\to1$. A family and its complement in $\binom{[n]}r$ have the same boundary. Part~1, applied at the size $V-m$, therefore shows that the \emph{last} $m$ sets in lexicographic order are asymptotically optimal. The first $m$ sets are in general not. Indeed, as in the proof of Theorem~\ref{boundary} below, complementing each of the last $V-m$ sets gives the first $V-m$ sets at rank $L$. Let $t'$ be largest with $\binom{r+t'}{t'}\le V-m$ and put $a'=L-t'$. These sets all contain the first $a'-1$ labels, and exchanging one of these labels for one of the $r$ labels outside a set leaves the family. Hence $|\partial_E\mathcal L_m|\ge(a'-1)r(V-m)$. Suppose that $s'=\log(V/(V-m))\to\infty$ with $s'=o(n)$. The binomial sums in the proof of Theorem~\ref{boundary}, with $r$ and $L$ interchanged, give $a'\sim s'/\log(1/(1-\alpha))$. The minimum number of boundary edges at size $m$ equals that at size $V-m$, which is asymptotic to $(V-m)Ls'/\log(1/\alpha)$ by part~1. Thus
+\[
+ \frac{\beta(\mathcal L_m)}{b_r(n,m)}\ \ge\ (1-o(1))\,
+ \frac{\alpha\log(1/\alpha)}{(1-\alpha)\log(1/(1-\alpha))},
+\]
+and the right side exceeds $1$ for $\alpha<1/2$, by the positivity of $(1-x)\log(1-x)-x\log x$ on $(0,1/2)$ noted in the proof of Lemma~\ref{scalar}.
+
+We first handle densities bounded away from zero and one on the middle slice, then the small densities where an additive error in $\mathcal T$ is insufficient.
+
+\subsection{Restriction to a random cube}
+Recall the classical cube edge inequality of Harper, Lindsey, Bernstein and Hart \cite{harper64,lindsey,bernstein,hart}, see also \cite[Theorem 1.1]{ekl}. At density $x=m'/2^d$ in a binary $d$-cube, lexicographic segments minimize the number of boundary edges, and this number divided by $2^d$ is $\mathcal T(x)$ \cite[Theorem 2]{lev}. Indeed the $i$th bit, starting at $i=0$ with the most significant, pairs the halves of each block of size $2^{d-i}$. Only a partially filled block contributes, giving the $i$th summand after division. Terms from $i=d$ onward vanish. The limit at a fixed density is noted after \cite[Theorem 2]{lev}, with the case $m'=\floor{2^dx}$ credited to Guu \cite{guu}.
+
+We recall Hart's proof of optimality \cite[Proposition 2.1 and the proof of Theorem 1.4]{hart}, with a short parity argument for its key inequality. Put $S(a)=\sum_{0\le i<a}\operatorname{wt}_2(i)$, where $\operatorname{wt}_2$ counts binary ones. The first $a$ numbers induce $S(a)$ edges. We claim
+\[
+ S(a+b)\ge S(a)+S(b)+\min(a,b).
+\]
+Use induction on $a+b$, the zero case being immediate. Assume $a\ge b>0$ and write $a=2u+\delta$, $b=2v+\eta$ with $\delta,\eta\in\{0,1\}$. The identity
+$S(2u+\delta)=S(u)+S(u+\delta)+u$
+follows by parity. Apply the induction to the two sums of halves of $a,b$, pairing the smaller half of each with the larger half of the other. The sums are $\floor{(a+b)/2}$ and $\lceil(a+b)/2\rceil$. The two minima add to $b$ except if $a=b$ are odd, when they add to $b-1$. In that case $\floor{(a+b)/2}-u-v=1$ supplies the missing unit. This proves the claim. Now split a cube family into two sections of sizes $a,b$. The edges between sections number at most $\min(a,b)$, so induction on dimension bounds the total by $S(a+b)$.
+
+Choose uniformly a matching of $r$ pairs among the $n$ labels. The transversals, choosing one element of each pair and none outside, form an $r$-cube $\mathcal C$. For $n=2r$ this random cube is the sampler of Amireddy, Behera, Srinivasan and Sudan \cite[Definition 8 and Observation 11]{abss}. Write $U=|\mathcal C\cap\F|/2^r$. By vertex and edge symmetry,
+\begin{equation}\label{cube}
+ \E U=\mu,\qquad
+ \frac{|\partial_E\F|}{LV}
+ =\E\frac{|\partial_{\mathcal C}(\mathcal C\cap\F)|}{2^r}
+ \ge \E\mathcal T(U).
+\end{equation}
+Indeed the cube has degree $r$ and the slice has degree $rL$. For a lexicographic initial or final segment this is equality. Order the pairs by their smaller endpoints and give the smaller endpoint priority in each pair. This realizes the restricted order as the binary lexicographic order. In particular either segment satisfies $\mu\beta\le L$. This last statement holds also if $r>L$, with $r$ in place of $L$, by complementing each member, which reverses the order.
+
+Suppose $r/n\to1/2$ and $|\partial_E\F|=O(nV)$. We claim $\operatorname{Var}(U)=o(1)$. For $n=2r$ this holds for every family, with $\operatorname{Var}(U)=O(\mu\log n/\sqrt n)$, by the spectral bound \cite[Lemma 12]{abss} and the expander mixing lemma \cite[Lemma 7]{abss}. The coupling below covers $r/n\to1/2$ under the stated hypothesis. For two conditionally independent uniform transversals $X,Y$ of the same matching, $\E U^2=\Prob(X,Y\in\F)$. Conditional on $X$, the Johnson distance to $Y$ has law $\mathrm{Bin}(r,1/2)$ and $Y$ is uniform on the corresponding sphere by symmetry. For an independent uniform slice point $Z$ the distance from $X$ has hypergeometric law with mean $rL/n$ and variance $O(n)$. Couple by drawing both distances independently of $X$, and using a single path from $X$ which at step $i$ deletes the $i$th element in a uniform ordering of $X$ and inserts the $i$th element in an independent uniform ordering of its complement. The points at the chosen distances have the required conditional laws.
+
+The expected difference in the two distances in absolute value is $O(\sqrt n)+|r/2-rL/n|=o(n)$. Conditional on the distances alone, each intervening step is a uniform directed edge by permutation symmetry. Its crossing probability is $2|\partial_E\F|/(VrL)=O(1/n)$. The union bound gives
+$\operatorname{Var}(U)=\Prob(X,Y\in\F)-\Prob(X,Z\in\F)\le\Prob(\one_\F(Y)\ne\one_\F(Z))=o(1)$.
+The hypothesis holds for lex segments and minimizers by~\eqref{cube}. If $\mu\to x\in(0,1)$, continuity now gives the claimed common limit in~\eqref{cube}.
+
+At $n=2r$ the limit at a fixed density thus follows readily from \cite{abss}, the cube theorem and \cite[Theorem 2]{lev}. For $\exp(-n^{\gamma})\le\mu\to0$ with small $\gamma>0$, \cite[arXiv Lemma 3.2]{abss} with $d=\lceil\log_4(1/\mu)\rceil$ gives $\E U^2\le(1+o(1))\mu^2$ for every family. By \cite[(4)]{lev} and Jensen, $\mu\log_2(\mu/\E U^2)\le\E\mathcal T(U)\le\mu\log_2(4/(3\mu))$, weighting by $U/\mu$ for the lower bound. So~\eqref{cube} gives relative accuracy. Smaller densities need the next subsection.
+
+\subsection{Logarithmic boundary near full entropy}
+The sharp global indicator inequality from Bristiel--Caputo \cite[Theorem 1.12]{bc} gives $\beta\ge rL\log(1/\mu)/\log V$. Its coefficient is attained at singletons. Li \cite{li} determined the corresponding entropy constant on every multislice. For linear ranks we need a larger coefficient when $s=\log(1/\mu)=o(n)$. We reveal the bits in random order as in \cite[\S3]{aq}. The first and last relations in~\eqref{chainid} and the conditional mean of $B_k$ below are the indicator case of \cite[(11) and Lemma 4]{aq}. For the conditioning argument see also \cite[\S4.4]{bc} and \cite[(7)]{fow}. Our new step here is to apply~\eqref{gini} for $H=h$ to the residual one-site marginals in~\eqref{tangent}. Lemma~\ref{chain} is a slice analogue of the weak biased edge-isoperimetric inequality $pI^p[f]\ge\mu_p(f)\log_p\mu_p(f)$ for Boolean functions on the cube with $p\le1/2$ \cite[Theorem 1.6]{ekl}, \cite{kk}. Its constant is asymptotically attained by the families of all $r$-sets containing a fixed set, just as subcubes attain the cube inequality.
+
+\begin{lemma}\label{chain}
+If $r/n\to\alpha\in(0,1/2]$ and $\log 2\le s=o(n)$, then every family of size $m$ satisfies
+\[
+ \beta(\F)\ \ge\ \left(\frac{1-\alpha}{\log(1/\alpha)}-o(1)\right)ns .
+\]
+\end{lemma}
+\begin{proof}
+Choose a uniform member of $\F$ and reveal the bits in independent uniform random order. At $k$ remaining positions, prior to choosing the next position, condition on the revealed positions and values. The remaining word is uniform in a nonempty family $A$ of rank $l$ on these $k$ positions. Define
+\[
+ p=l/k,\quad q=\max(p,1-p),\quad v=p(1-p),\quad
+ \sigma=\log\frac{\binom kl}{|A|},\qquad B_k=|\partial_E A|/|A|
+\]
+using the residual slice. Let $x_i$ be the remaining one-site means. Their average is $p$. Put
+\[
+ R_k=h(p)-k^{-1}\sum_i h(x_i),\qquad
+ \gamma_k=k^{-2}\sum_{i<j}|x_i-x_j|.
+\]
+Then
+\begin{equation}\label{chainid}
+ s=\sum_{k=1}^n\E R_k,\qquad
+ \gamma_k\le B_k/k^2,\qquad
+ \E B_k=\frac{k(k-1)}{n(n-1)}\beta(\F).
+\end{equation}
+Indeed $R_k$ is the mean drop in $\sigma$ after the next bit, by the entropy chain rule or the two binomial ratios $p,1-p$. The endpoints are $s$ and zero. For each pair, occurrences of $10$ and $01$ joined inside $A$ cancel in the marginal difference, and the remaining occurrences correspond to boundary edges. Finally, each original boundary edge survives exactly when its two labels remain, and averaging over the fibre weights counts its endpoint in $\F$ with probability $1/m$.
+
+For $v=0$ or $k=1$ all quantities $R_k,\gamma_k,B_k$ vanish. Otherwise apply~\eqref{gini} to the sorted $x_i$. We get
+\begin{equation}\label{tangent}
+ R_k\le h(p)-\Psi_q((v-\gamma_k)/q)\le\frac{h(p)}v\gamma_k .
+\end{equation}
+The last step is the chord inequality for the concave $\Psi_q$ between $0$ and $v/q$. This gives $R_k\le O(\log(ek))\gamma_k$, and an absolute bound on the ratio when $p$ stays in a fixed compact subset of $(0,1)$.
+
+For comparison, as in \cite[Lemma 4]{aq}, the chord bound alone recovers the global indicator inequality at all ranks. Conditional on the original member and the remaining count $l$, a given outgoing exchange survives with probability $(l/r)((k-l)/L)$. The law of $l$ is the same for every original member. Averaging over the original member therefore gives
+$\E[B_k\mid l]=\beta(\F) k^2 v/(rL)$.
+Thus $\E R_k\le \beta(\F)\E h(p)/(rL)$, including $v=0$. The law of $l$ is also the same as under uniform sampling from the whole slice, so $\sum_k \E h(p)=\log V$ by the chain rule there. Summing proves the global bound.
+
+For the stronger estimate we also have
+\[
+ R_k\le\frac{\sigma+\log(k+1)}k
+\]
+by $\log |A|\le\sum_i h(x_i)$ and the binomial mode bound. Therefore, uniformly as $k\to\infty$, $p\to\alpha$ and $\sigma/k\to0$,
+\begin{equation}\label{sharp}
+ R_k\le\left(\frac{\log(1/\alpha)}{1-\alpha}+o(1)\right)\gamma_k.
+\end{equation}
+Indeed if $\gamma_k$ stays bounded below the ratio tends to zero. If $\gamma_k\to0$, the first bound in~\eqref{tangent} divided by $\gamma_k$ tends to $\Psi_q'(v/q)/q$ evaluated at the limiting parameters. Zero differences already give $R_k=0$.
+
+Fix $0<\delta<1$. For $k\ge\sqrt n$ we have $|p-r/n|\le n^{-1/8}$ except with probability at most $2\exp(-n^{1/4}/2)$ at each step, since $l$ is hypergeometric even given the original member. Use the draw martingale in Lemma~\ref{paths} with $k$ draws in the denominator. Also $\Prob(\sigma>s+3\log n)\le n^{-3}$ at each step. For a fixed revealed set, the probability of each revealed pattern under $\F$ equals its full-slice probability times $e^{s-\sigma}$. Summing gives the stated tail. Since $R_k\le\log 2$, the exceptional events together contribute $o(1)$ in~\eqref{chainid}.
+
+Use~\eqref{sharp} for $k\ge\delta n$ on good events, the constant bound on the ratio for $\sqrt n\le k<\delta n$, and $O(\log(en))$ for $k<\sqrt n$. By~\eqref{chainid}, $\E\gamma_k\le\beta(\F)/(n(n-1))$. Thus
+\[
+ s\le\left(\frac{\log(1/\alpha)}{1-\alpha}+O_\alpha(\delta)+o(1)\right)
+          \frac{\beta(\F)}{n}+o(1).
+\]
+Take the limit at fixed $\delta$ and then send $\delta$ to zero. The additive error is negligible since $s\ge\log 2$.
+\end{proof}
+
+\subsection{Joining the estimates}
+\begin{proof}[Proof of Theorem~\ref{boundary}]
+Write $a=r-t$. For all ranks, even $r>n/2$, we first show
+\begin{equation}\label{lexupper}
+ \beta(\mathcal L_m)\le aL+nC_t/m .
+\end{equation}
+The first $m$ sets contain the first $a-1$ labels. These labels contribute $(a-1)L$ outgoing edges per member. On the remaining $L+t+1$ labels the family is a lexicographic initial segment of rank $t+1$. Group the sets there by their least element. The first group has size $C_t\le m$ and each subsequent group has capacity at most $C_t$. Every group met is full except possibly the last.
+
+An outgoing exchange changing the minimum must delete it, since a smaller minimum leads to an earlier group. This gives at most $L$ such edges per member. No exchange preserving the minimum can leave a full group. In the last group, deleting the minimum identifies the group with a lexicographic segment on a slice of rank $t$ with at most $C_t$ vertices. Its total cut there is at most $nC_t$ by~\eqref{cube} and the comment after it, and is zero on a trivial slice. This proves~\eqref{lexupper}.
+
+For the lower bound suppose $a\to\infty$. We have
+\[
+ \sum_{i=t+2}^r\log((L+i)/i)<s\le\sum_{i=t+1}^r\log((L+i)/i).
+\]
+Pass to a subsequence on which $r/n\to\alpha$. If $\alpha=0$, the global indicator bound gives
+\[
+ b_r(n,m)\ \ge\ \frac{rL s}{\log V}
+ \ \ge\ L(a-1)\frac{\log(n/r)}{1+\log(n/r)}
+ \ \sim\ La .
+\]
+Here each summand is at least $\log(n/r)$ and $V\le(en/r)^r$. For $r=o(n)$ this part of Theorem~\ref{boundary} is therefore a direct consequence of \cite[Theorem 1.12]{bc} and~\eqref{lexupper}.
+If $\alpha>0$, the sums show $a\to\infty$ precisely when $s\to\infty$. If $s=o(n)$ then $a=o(n)$ and $s\sim a\log(1/\alpha)$. Lemma~\ref{chain} gives $b_r(n,m)\ge(1-o(1))La$ in this case. When $s/n$ is bounded below away from zero, $a=\Omega(n)$ and~\eqref{dense} gives the same lower estimate, also valid for $m=1$ by inspection. Taking subsequences according to the limit of $s/n$ and using~\eqref{lexupper} proves~\eqref{vanish}.
+
+Finally let $\alpha=1/2$. The case $\mu\to x\in(0,1)$ was proved using~\eqref{cube}. If $\mu\to1$, pass to the family $\mathcal R$ of the last $V-m$ sets, whose boundary is that of $\mathcal L_m$. The minimum number of boundary edges is also the same at the sizes $m$ and $V-m$. Both per-member quantities thus change by the factor $(V-m)/m$, which cancels in the ratio,
+\[
+ \frac{\beta(\mathcal L_m)}{b_r(n,m)}=\frac{\beta(\mathcal R)}{b_r(n,V-m)}.
+\]
+Complement each set of $\mathcal R$. They become an initial segment at rank $L$. The upper estimate just proved is valid also at this rank, with $L$ and $r$ interchanged. To see that the leading terms agree, put $s'=\log(V/(V-m))$. If $s'=o(n)$ both leading boundary degrees are asymptotic to $ns'/(2\log 2)$. If $s'/n\to c>0$, the two corresponding $t/n$ have the same limit by the binomial estimate, the solution of $\Psi_{1/2}(z)=\log 2-c$ in $[0,1/2)$. Thus the final segment of size $V-m$ attains the bound in~\eqref{vanish} asymptotically as well. Subsequence selection now gives the uniform assertion, also for $r>n/2$ by complementing the sets and then the family.
+\end{proof}
+
+\section{A finite inequality and sublinear ranks}
+
+For sublinear ranks at positive density we use a finite inequality. It is a short adaptation of Zeng's induction \cite[Lemmas 3.3--3.5]{zeng}, in which the links of a slice family play the role of Zeng's slices of a downset. Keep $V,\mu,\beta$ as in Section~\ref{bound} and $H_r(u)=u-F_r(u)$.
+
+\begin{theorem}\label{lowrank}
+For $1\le r<n$ and any $\F\subseteq\binom{[n]}r$ of density $\mu$,
+\begin{equation}\label{univ}
+ \frac{|\partial_E\F|}{V}\ \ge\ rL H_r(\mu).
+\end{equation}
+If $r=o(n)$ and $\mu$ stays in a compact subset of $(0,1)$, this lower bound is asymptotically attained to relative error $o(1)$ for the prescribed size. In particular, if $h_E$ denotes the least boundary per member among nonempty families of size at most $V/2$, and $\operatorname{bw}$ the minimum cut at size $\floor{V/2}$, then for $r=o(n)$
+\[
+ h_E\sim rL(1-2^{-1/r}),\qquad
+ \operatorname{bw}\sim \tfrac{V}{2}rL(1-2^{-1/r}).
+\]
+\end{theorem}
+
+\begin{proof}
+Write $B=|\partial_E\F|/(VrL)$. For $r=1$ the graph is complete, so $|\partial_E\F|=m(n-m)$ and
+\[
+ B=\frac{m(n-m)}{n(n-1)}=\frac n{n-1}\,\mu(1-\mu)\ \ge\ \mu(1-\mu)=H_1(\mu).
+\]
+For $r\ge2$ take all $n$ links, fixing one element present and deleting it. Each link lives on a slice with $V'=rV/n$ vertices and degree $(r-1)L$. Write $x_i$ for its density. The mean of the $x_i$ is $\mu$. Each boundary edge appears in exactly $r-1$ links, one for each common element. Thus the mean normalized boundary of the links equals $B$, so induction gives $B\ge n^{-1}\sum_i H_{r-1}(x_i)$. Also
+\[
+ \gamma=\frac1{n^2}\sum_{i<k}|x_i-x_k|
+ \le\frac{|\partial_E\F|}{n^2 V'}=\frac Ln B\le B
+\]
+by cancelling internal exchanges as in~\eqref{chainid}. The last step of the proof of Lemma~\ref{grid}, with the $x_i$ as section densities, now gives $B\ge H_r(\mu)$. This proves~\eqref{univ}.
+
+To attain the bound asymptotically, construct the larger of the two sides, of density $q=\max(\mu,1-\mu)$. Let $l$ be the smallest integer with $\binom lr\ge qV$. Then
+\[
+ \left(\frac{l-r}{n-r+1}\right)^r\le\frac{\binom{l-1}r}{V}<q
+ \le\frac{\binom lr}{V}\le\left(\frac ln\right)^r.
+\]
+Consequently $l=nq^{1/r}+O(1)$ since $r(1-q^{1/r})\le\log2$. Take the first $qV$ sets in lexicographic order on the $l$ labels. Every member sends $r(n-l)$ edges outside this smaller slice. Inside it the discarded fraction is at most $r/l=o(1)$ by minimality of $l$. For this final segment the normalized boundary in~\eqref{cube} is $o(1)$, because $\E U=o(1)$ and $\mathcal T$ is bounded and continuous at zero with value zero. Thus the inside cut is $o(nV)$. The whole boundary divided by $V$ is
+\[
+ q r(n-l)+o(n)= rL q(1-q^{1/r})+o(n).
+\]
+Here replacing $n$ by $L$ in the leading term costs $O(r)$. By~\eqref{deficit} this is the desired bound, of order $n$ under our density hypothesis. Finally $H_r(u)/u$ is nonincreasing by concavity. The minimum lower bound per member up to half density is therefore at $1/2$. Rounding the half size costs $O(rL/V)=o(n)$ in the formula, by the bounded slopes, which proves both consequences.
+\end{proof}
+
+For each fixed $r\ge2$ these last two asymptotics are in \cite[(7)--(8)]{zeng}. For $r=2$ the asymptotic for $h_E$ is due to Fabila-Monroy and Gregorio-Longino \cite{fmgl}, see also \cite{abiad}. The argument above only needs $r/n\to0$. The bound~\eqref{univ} alone can lose a constant factor at positive limiting rank fraction.
+
+One further overlap between the estimates is useful. When $r/n=o(\mu)$ and $\mu\to0$, we have
+$b_r(n,m)\sim\beta(\mathcal L_m)\sim L$.
+Indeed $r H_r(\mu)\sim\mu$ uniformly in $r$, by writing it as $r(1-\mu)(1-\exp(\log(1-\mu)/r))$. This gives the lower bound. For the upper bound $t=r-1$ since $C_{r-1}/V=r/n$, so~\eqref{lexupper} applies with $C_t/m=o(1)$.
+
+\subsection*{Ancillary files}
+The directory \texttt{anc} contains Python programs (standard library only) that test selected finite identities and inequalities of Sections 2 to 8 on small cases. The tests are exact except where marked as floating point, and no proof depends on them.
+
+\begin{thebibliography}{99}
+
+\bibitem{abiad}
+A.~Abiad, N.~van de Berg, E.~Juliano, H.~Reijnders, R.~Simoens, T.~van Veluw and J.~Wittebol,
+\href{https://doi.org/10.1016/j.disc.2026.115442}{\emph{The edge-isoperimetric number of graphs and their powers}},
+Discrete Math. \textbf{350} (2027), no.~2, 115442.
+\arx{2601.17519}.
+
+\bibitem{afnw}
+B.~M. \'Abrego, S.~Fern\'andez-Merchant, M.~G. Neubauer and W.~Watkins,
+\emph{Sum of squares of degrees in a graph},
+J. Inequal. Pure Appl. Math. \textbf{10} (2009), no.~3, Article 64.
+\arx{0808.2234v2}. Theorems 2.3 and 2.4 are Theorems 1 and 2 of the arXiv version.
+
+\bibitem{ac}
+R.~Ahlswede and N.~Cai,
+\href{https://doi.org/10.1017/S0963548399003909}{\emph{A counterexample to Kleitman's conjecture concerning an edge-isoperimetric problem}},
+Combin. Probab. Comput. \textbf{8} (1999), 301--305.
+
+\bibitem{ak}
+R.~Ahlswede and G.~O.~H. Katona,
+\href{https://doi.org/10.1007/BF01902206}{\emph{Graphs with maximal number of adjacent pairs of edges}},
+Acta Math. Acad. Sci. Hungar. \textbf{32} (1978), 97--120.
+
+\bibitem{abss}
+P.~Amireddy, A.~R. Behera, S.~Srinivasan and M.~Sudan,
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2025.11}{\emph{A near-optimal polynomial distance lemma over Boolean slices}},
+ICALP 2025, LIPIcs \textbf{334} (2025), 11:1--11:17.
+Full version: \arx{2507.03193v1}.
+
+\bibitem{aq}
+W.~Aquila,
+\emph{Sharp asymptotics for the log-Sobolev constant of the multislice},
+preprint, December 2026,
+\href{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-multislice-log-sobolev}{\nolinkurl{github.com/wrenaquila7-sys/papers}}.
+
+\bibitem{bernstein}
+A.~J. Bernstein,
+\href{https://doi.org/10.1137/0115129}{\emph{Maximally connected arrays on the $n$-cube}},
+SIAM J. Appl. Math. \textbf{15} (1967), 1485--1489.
+
+\bibitem{bey}
+C.~Bey,
+\href{https://doi.org/10.1016/S0012-365X(03)00130-4}{\emph{An upper bound on the sum of squares of degrees in a hypergraph}},
+Discrete Math. \textbf{269} (2003), 259--263.
+
+\bibitem{bc}
+A.~Bristiel and P.~Caputo,
+\href{https://doi.org/10.1214/22-AIHP1267}{\emph{Entropy inequalities for random walks and permutations}},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{60} (2024), 54--81.
+\arx{2109.06009v3}. Theorem and section numbers refer to the arXiv version.
+
+\bibitem{bl}
+G.~Brooks and W.~Linz,
+\href{https://doi.org/10.1016/j.ejc.2026.104391}{\emph{Some exact and asymptotic results for hypergraph Tur\'an problems in $\ell_2$-norm}},
+European J. Combin. \textbf{136} (2026), 104391.
+\arx{2310.09379v4}. Lemma and section numbers refer to the arXiv version.
+
+\bibitem{dgs}
+S.~Das, W.~Gan and B.~Sudakov,
+\href{https://doi.org/10.1007/s00493-014-3133-0}{\emph{The minimum number of disjoint pairs in set systems and related problems}},
+Combinatorica \textbf{36} (2016), 623--660.
+
+\bibitem{es}
+B.~Efron and C.~Stein,
+\href{https://doi.org/10.1214/aos/1176345462}{\emph{The jackknife estimate of variance}},
+Ann. Statist. \textbf{9} (1981), 586--596.
+
+\bibitem{ekl}
+D.~Ellis, N.~Keller and N.~Lifshitz,
+\href{https://doi.org/10.1016/j.jcta.2018.12.001}{\emph{On a biased edge isoperimetric inequality for the discrete cube}},
+J. Combin. Theory Ser. A \textbf{163} (2019), 118--162.
+\arx{1702.01675v2}. Theorem numbers refer to the arXiv version.
+
+\bibitem{eriksson}
+L.~Eriksson,
+\emph{Small vertex neighbourhoods in Johnson graphs},
+version 1, 23 December 2026, AIRR.SCIENCE
+\href{https://airr.science/papers/ARR-2026-50WD4EFEGN8JQBMX/}{ARR-2026-50WD4EFEGN8JQBMX}.
+
+\bibitem{fmgl}
+R.~Fabila-Monroy and D.~Gregorio-Longino,
+\href{https://doi.org/10.1007/s40590-025-00769-x}{\emph{A note on the asymptotic value of the isoperimetric number of $J(n,2)$}},
+Bol. Soc. Mat. Mex. \textbf{31} (2025), Article 92.
+
+\bibitem{fow}
+Y.~Filmus, R.~O'Donnell and X.~Wu,
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2019.34}{\emph{A log-Sobolev inequality for the multislice, with applications}},
+ITCS 2019, LIPIcs \textbf{124}, Art.~34.
+\arx{1809.03546v1}. Equation numbers refer to the arXiv version.
+
+\bibitem{guu}
+C.~J. Guu,
+\href{https://doi.org/10.1016/S0012-365X(99)00176-4}{\emph{The McFunction}},
+Discrete Math. \textbf{213} (2000), 163--167.
+
+\bibitem{harper64}
+L.~H. Harper,
+\href{https://doi.org/10.1137/0112012}{\emph{Optimal assignments of numbers to vertices}},
+J. Soc. Indust. Appl. Math. \textbf{12} (1964), 131--135.
+
+\bibitem{harper}
+L.~H. Harper,
+\href{https://doi.org/10.1016/0012-365X(91)90253-X}{\emph{On a problem of Kleitman and West}},
+Discrete Math. \textbf{93} (1991), 169--182.
+
+\bibitem{hart}
+S.~Hart,
+\href{https://doi.org/10.1016/0012-365X(76)90058-3}{\emph{A note on the edges of the $n$-cube}},
+Discrete Math. \textbf{14} (1976), 157--163.
+
+\bibitem{kk}
+J.~Kahn and G.~Kalai,
+\href{https://doi.org/10.1017/S0963548307008474}{\emph{Thresholds and expectation thresholds}},
+Combin. Probab. Comput. \textbf{16} (2007), 495--502.
+
+\bibitem{kleitman}
+D.~J. Kleitman,
+\href{https://doi.org/10.1017/CBO9780511662133.004}{\emph{Extremal hypergraph problems}},
+in Surveys in Combinatorics (B.~Bollob\'as, ed.), London Math. Soc. Lecture Note Ser. \textbf{38},
+Cambridge Univ. Press, Cambridge, 1979, 44--65.
+
+\bibitem{lev}
+V.~F. Lev,
+\href{https://doi.org/10.1137/130942796}{\emph{Edge-isoperimetric problem for Cayley graphs and generalized Takagi functions}},
+SIAM J. Discrete Math. \textbf{29} (2015), 2389--2411.
+\arx{1202.2566v2}. Theorem and equation numbers refer to the arXiv version.
+
+\bibitem{li}
+S.~Li,
+\emph{The sharp pair entropy constant on every multislice},
+\href{https://hexagonmath.org/2612.04627v1}{Hexagon 2612.04627v1}, 20 December 2026.
+
+\bibitem{lindsey}
+J.~H. Lindsey II,
+\href{https://doi.org/10.1080/00029890.1964.11992272}{\emph{Assignment of numbers to vertices}},
+Amer. Math. Monthly \textbf{71} (1964), 508--516.
+
+\bibitem{rr}
+C.~Rashtchian and W.~Raynaud,
+\href{https://doi.org/10.37236/9032}{\emph{Edge isoperimetric inequalities for powers of the hypercube}},
+Electron. J. Combin. \textbf{29} (2022), no.~1, P1.47.
+\arx{1909.10435v2}. The theorem number refers to the arXiv version.
+
+\bibitem{steele}
+J.~M. Steele,
+\href{https://doi.org/10.1214/aos/1176349952}{\emph{An Efron--Stein inequality for nonsymmetric statistics}},
+Ann. Statist. \textbf{14} (1986), 753--758.
+
+\bibitem{zeng}
+J.~Zeng,
+\emph{Uniform asymptotics for the Kleitman--West problem},
+\arx{2611.05162v1}, 3 November 2026.
+
+\end{thebibliography}
+\end{document}

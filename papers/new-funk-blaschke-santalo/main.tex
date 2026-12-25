@@ -1,0 +1,1189 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Entropic transport and the Blaschke-Santalo inequality in Funk geometry},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Convex geometry, December 2026},
+  pdfkeywords={Funk geometry, Holmes-Thompson volume, Blaschke-Santalo inequality, volume product, entropic optimal transport, Schrodinger problem, hypercontractivity, transport-entropy inequality, 52A40, 52A20, 49Q22, 94A17, 60E15}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\Nt}{\widetilde N}
+\newcommand{\Mt}{\widetilde M}
+\newcommand{\Ff}{\mathcal F}
+\newcommand{\Yy}{\mathcal Y}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand{\datename}{\textit{Dated}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title[The Blaschke--Santal\'o inequality in Funk geometry]{Entropic transport and the Blaschke--Santal\'o\\ inequality in Funk geometry}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 52A40. Secondary 52A20, 49Q22, 94A17, 60E15}
+\keywords{Funk geometry, Holmes--Thompson volume, Blaschke--Santal\'o inequality, volume product, entropic optimal transport, Schr\"odinger problem, hypercontractivity, transport-entropy inequality}
+
+\begin{document}
+\begin{abstract}
+We prove Faifman's conjecture that, among convex bodies with centroid at the origin, ellipsoids maximize the Holmes--Thompson volume of the outward Funk ball of any given positive radius about the origin, and that they are the only maximizers. The proof gives more: the ratio of this volume to its value for an ellipsoid is at most a power of the normalized volume product of the body, with an exponent that depends only on the radius. The main tool is a sharp lower bound, in terms of the entropies of the two marginals, for the amount by which the cost of entropic optimal transport with quadratic cost exceeds the unregularized cost. It is equivalent to a bound for the relative entropy with respect to a correlated Gaussian pair which contains Nelson's hypercontractivity with symmetric exponents and Fathi's symmetrized Talagrand inequality. For functions, we show that the inequalities conjectured by Faifman hold when the barycentre condition is imposed on a power of the function that depends on the radius, and for even functions. As stated, with the barycentre of the function itself at the origin, they fail in every dimension at least two. We also prove a sharp lower bound for the maximal covariance of two random vectors in terms of the covariance and the joint entropy of any coupling, and we determine the exact threshold for a positive direction of the constrained second variation at the Gaussian.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection*{Funk balls}
+A convex body in $\R^n$ is a compact convex set with nonempty interior. For a convex body $K$ and a point $z$ of its interior, let
+$(K-z)^\circ=\{y:\ip{x-z}{y}\le1\text{ for all }x\in K\}$ be the polar body of $K$ about $z$, and write $K^\circ$ for the polar about the origin. We write $|\cdot|$ for Lebesgue measure and $\omega_n=|B_2^n|$ for the volume of the Euclidean unit ball. In the Funk geometry of $K$ the outward ball of radius $R$ about an interior point, which we take as the origin, is $(1-e^{-R})K$, and its Holmes--Thompson volume is $\omega_n^{-1}\int_{(1-e^{-R})K}|(K-z)^\circ|\dd z$ \cite[p.~4]{F}. Faifman conjectured that, when the origin is the centroid of $K$, this volume is at most its value for an ellipsoid \cite[Conjecture 8.2]{F}. We prove this conjecture.
+
+\begin{theorem}\label{body}
+Let $K\subset\R^n$ be a convex body with centroid at the origin and let $0<r<1$. Then
+\begin{equation}\label{bodyeq}
+ \int_{rK}|(K-z)^\circ|\dd z
+ \ \le\ n\omega_n^2\int_0^r\frac{s^{n-1}}{(1-s^2)^{(n+1)/2}}\dd s ,
+\end{equation}
+with equality if and only if $K$ is an ellipsoid. More precisely,
+\begin{equation}\label{quant}
+ \int_{rK}|(K-z)^\circ|\dd z
+ \ \le\ \Big(\frac{|K|\,|K^\circ|}{\omega_n^2}\Big)^{1/(1+r)}\,
+ n\omega_n^2\int_0^r\frac{s^{n-1}}{(1-s^2)^{(n+1)/2}}\dd s .
+\end{equation}
+\end{theorem}
+
+The quotient $|K||K^\circ|/\omega_n^2$ in \eqref{quant} is at most one by the Blaschke--Santal\'o inequality for bodies with centroid at the origin, and it equals one only for ellipsoids \cite{San49,Pe85}. Thus \eqref{quant} contains \eqref{bodyeq} and its equality case, and it shows that \eqref{bodyeq} is strict, with an explicit gap, for every body that is not an ellipsoid.
+
+Here $r$ plays the role of Faifman's parameter $\rho=1-e^{-R}$, where $R$ is the radius of the Funk ball. In \cite[Section~8]{F} the letter $r$ denotes this radius. The left side of \eqref{bodyeq} is Faifman's $\Mt_r(K,0)$, and its quotient by $\omega_n$ is the Holmes--Thompson volume of the outward Funk ball of radius $-\log(1-r)$ about the origin \cite[p.~4 and Section~8]{F}. The right side is $\Mt_r(B_2^n)$ \cite[Lemma 8.1]{F}. Faifman states Conjecture 8.2 for $0\le\rho<1$. At $\rho=0$ both sides vanish for every body, and the content of the conjecture there is the limit of $\Mt_r(K,0)/r^n$ as $r\to0$, which is $|K||K^\circ|$: that is, the Blaschke--Santal\'o inequality for bodies with centroid at the origin together with Petty's description of its equality case. Theorem~\ref{body} therefore settles Conjecture 8.2, with part (ii) read at positive radius. For $n\ge2$ and $K$ of class $C^2$ and strictly convex, the large-radius asymptotic of \cite[Proposition~1]{F} gives the centro-affine isoperimetric inequality from \eqref{bodyeq} as $r\uparrow1$.
+
+Faifman proved Conjecture 8.2 for unconditional bodies \cite[Theorem D and Corollary 8.16]{F}, deducing it from a functional inequality for unconditional functions \cite[Theorem 8.11]{F}. Faifman, Vernicos and Walsh describe it as the upper-bound counterpart of their conjecture on the minimal volume of Funk balls and note that it was established for unconditional bodies \cite[Section~10]{FVW}. Fradelizi, Meyer and Zvavitch state the form in which the centre of the ball is the point that minimizes its volume \cite[Section~7.3, Conjecture 10]{FMZ}. That form follows from Theorem~\ref{body}, because the infimum is at most the value at the centroid (Corollary~\ref{centres}). Moreover, the proof uses the centroid only through the inequality $|K||K^\circ|\le\omega_n^2$, so \eqref{quant} holds for every interior point with this property taken as the origin, for instance the Santal\'o point of $K$.
+
+\subsection*{Entropic transport}
+The proof of Theorem~\ref{body} rests on an inequality for entropic optimal transport with quadratic cost. All logarithms are natural. For a probability measure $\mu$ on $\R^d$ with density $p$ we write $h(\mu)=-\int p\log p$ for its differential entropy, also $h(X)$ if $X$ has law $\mu$, and $H(P\,|\,Q)=\int\log(dP/dQ)\dd P$ for relative entropy, which is $+\infty$ unless $P$ is absolutely continuous with respect to $Q$. Let $\mu$ and $\nu$ be probability measures on $\R^n$ with densities, finite second moments and finite entropies. Let $\Pi(\mu,\nu)$ be the set of their couplings, that is, of the laws $P$ of pairs $(X,Y)$ in $\R^n\times\R^n$ with $X\sim\mu$ and $Y\sim\nu$, and put
+\[
+ \Nt=\frac1{2\pi e}\exp\Big(\frac{h(\mu)+h(\nu)}n\Big),\qquad
+ M'=\sup_{P\in\Pi(\mu,\nu)}\E_P\ip XY,\qquad
+ I(P)=H(P\,|\,\mu\otimes\nu).
+\]
+Thus $I(P)$ is the mutual information of $X$ and $Y$, and $\Nt=\sigma\tau$ when $\mu$ and $\nu$ are Gaussian with covariances $\sigma^2I$ and $\tau^2I$. For $t>0$ let $\rho(t)\in(0,1)$ be the solution of $\rho/(1-\rho^2)=t$, and put
+\begin{equation}\label{sdef}
+ i(t)=-\tfrac12\log\big(1-\rho(t)^2\big),\qquad
+ s(t)=i(t)+t\,(1-\rho(t))=i(t)+\frac{\rho(t)}{1+\rho(t)}.
+\end{equation}
+Let $\gamma$ be the standard Gaussian measure on $\R^n$ and, for $0<r<1$, let $\Gamma_r$ be the centred Gaussian measure on $\R^n\times\R^n$ with covariance $\left(\begin{smallmatrix}I&rI\\ rI&I\end{smallmatrix}\right)$. We use the quadratic Wasserstein cost $W_2^2(\mu,\nu)=\inf_{\pi\in\Pi(\mu,\nu)}\int|x-y|^2\dd\pi(x,y)$, allowing $+\infty$.
+
+\begin{theorem}\label{eot}
+Let $\mu,\nu$ be probability measures on $\R^n$ with densities, finite second moments and finite entropies.
+\begin{enumerate}
+\item For every $P\in\Pi(\mu,\nu)$ and every $\kappa>0$,
+\begin{equation}\label{eoteq}
+ I(P)+\kappa\big(M'-\E_P\ip XY\big)\ \ge\ n\,s(\kappa\Nt).
+\end{equation}
+If $\mu=N(a,A)$ and $\nu=N(b,\lambda A^{-1})$ with $A$ positive definite and $\lambda>0$, then equality holds for the Gaussian coupling with cross-covariance $\rho(\kappa\sqrt\lambda)\sqrt\lambda\,I$.
+\item For every $0<r<1$ and every probability measure $P$ on $\R^n\times\R^n$, with marginals denoted by $\mu$ and $\nu$ and without any further assumption,
+\begin{equation}\label{hyper}
+ H(P\,|\,\Gamma_r)\ \ge\ \frac{H(\mu\,|\,\gamma)+H(\nu\,|\,\gamma)}{1+r}+\frac{r}{2(1-r^2)}\,W_2^2(\mu,\nu).
+\end{equation}
+\end{enumerate}
+The family of inequalities \eqref{eoteq} is equivalent to the family \eqref{hyper}.
+\end{theorem}
+
+Let $\mathrm{OT}_\varepsilon(\mu,\nu)=\inf_{P\in\Pi(\mu,\nu)}\{\frac12\E_P|X-Y|^2+\varepsilon I(P)\}$ be the entropic transport cost, so that $\mathrm{OT}_0=\frac12W_2^2$. With $\kappa=1/\varepsilon$, \eqref{eoteq} says that
+\[
+ \mathrm{OT}_\varepsilon(\mu,\nu)-\tfrac12W_2^2(\mu,\nu)\ \ge\ n\,\varepsilon\,s(\Nt/\varepsilon):
+\]
+the price of the entropic regularization is at least its value for isotropic Gaussian marginals with the same $\Nt$. The function $s$ is the value of the one-dimensional Gaussian problem: for jointly Gaussian real variables with variances $\sigma^2,\tau^2$ and correlation $\varrho$ the left side of \eqref{eoteq} is $-\frac12\log(1-\varrho^2)+\kappa\sigma\tau(1-\varrho)$, and its minimum over $\varrho$ is $s(\kappa\sigma\tau)$, attained at $\varrho=\rho(\kappa\sigma\tau)$.
+
+The proof of \eqref{eoteq} has three steps. Lemma~\ref{A} is a one-dimensional inequality for densities of the form $a(x)b(y)e^{\kappa xy}$, proved by a rotation argument in the spirit of Rioul's proof of the entropy power inequality. Lemma~\ref{B} extends it to all dimensions by the chain rule and Csisz\'ar's sum identity, and shows that the mutual information of an entropic optimal plan is at least its value for isotropic Gaussian marginals with the same $\Nt$. An integration in $\kappa$, based on the envelope formula for the entropic cost, then gives \eqref{eoteq}.
+
+Without its last term, \eqref{hyper} is Nelson's hypercontractivity of the Ornstein--Uhlenbeck semigroup with exponents $1+r$ \cite{Nel73}, in its entropic dual form \cite[Theorem 2.1]{CCE09}, \cite[(110)--(111)]{LCCV}. At $P=\mu\otimes\nu$ with finite marginal relative entropies, the first-order term of \eqref{hyper} at $r=0$ gives
+$\frac12 W_2^2(\mu,\nu)\le H(\mu\,|\,\gamma)+H(\nu\,|\,\gamma)-\ip{m_\mu}{m_\nu}$,
+where $m_\mu,m_\nu$ are the means. This is Fathi's symmetrized Talagrand inequality \cite[Theorem~1.1]{Fa18} when either mean vanishes, and follows from that case by translation. Gentil, L\'eonard and Ripani proved a related lower bound for the entropic cost of reversible Kolmogorov diffusions under their Section~3 hypotheses \cite[Corollary~5.13]{GLR}. Conforti and Ripani state the bound at every noise level for their Langevin reference \cite[Remark~1.2]{CR}. For the Ornstein--Uhlenbeck reference and $r=e^{-a}$ their bound reads $\inf_PH(P\,|\,\Gamma_r)\ge\frac12[H(\mu\,|\,\gamma)+H(\nu\,|\,\gamma)]+W_2^2(\mu,\nu)/(4a)$, whereas the two coefficients in \eqref{hyper} are $1/(1+e^{-a})$ and $1/(4\sinh a)$. Equality holds in \eqref{hyper} when $P$ is a translate of $\Gamma_r$. Together with $W_2^2(\mu,\nu)\le4[H(\mu\,|\,\gamma)+H(\nu\,|\,\gamma)]$, inequality \eqref{hyper} implies that bound for this reference, because $\coth x\ge1/x$ for $x=a/2$. Its two coefficients are not separately larger. Further comparisons with the literature on entropic transport are made at the end of Section~\ref{entropic}.
+
+\subsection*{Functions}
+For Borel functions $\phi,\psi:\R^n\to\R\cup\{+\infty\}$ and $0\le r<1$ put
+\[
+ J_r(\phi,\psi)=\int_{\R^n\times\R^n} e^{-\phi(x)-\psi(y)+r\ip{x}{y}}\dd x\dd y,
+ \qquad G_r=(2\pi)^n(1-r^2)^{-n/2}.
+\]
+Thus $G_r=J_r(q,q)$ for $q(x)=|x|^2/2$. A nonnegative Borel function $g$ on $\R^n$ \emph{has a barycentre} if $0<\int g<\infty$ and $\int|x|g(x)\dd x<\infty$, and its barycentre is then $\int xg(x)\dd x/\int g$.
+
+\begin{theorem}\label{functional}
+Let $\phi,\psi:\R^n\to\R\cup\{+\infty\}$ be Borel functions with $\phi(x)+\psi(y)\ge\ip xy$ for all $x,y$, let $0<r<1$ and $u=1-r^2$. Then
+\begin{equation}\label{funceq}
+ \frac{J_r(\phi,\psi)}{G_r}\ \le\
+ \Big[\Big(\frac{u}{2\pi}\Big)^{n}\int e^{-u\phi}\int e^{-u\psi}\Big]^{1/(1+r)},
+\end{equation}
+with the convention $0\cdot\infty=0$. In particular $J_r(\phi,\psi)\le G_r$ whenever $e^{-u\phi}$ or $e^{-u\psi}$ has its barycentre at the origin.
+\end{theorem}
+
+The second assertion follows from the first and Lehec's functional Blaschke--Santal\'o inequality \cite[Theorem 2]{Le09}. Given Theorem~\ref{eot}, the proof of \eqref{funceq} uses only the Gibbs variational principle and the inequality $\E[\phi(X)+\psi(Y)]\ge\sup_\pi\E_\pi\ip XY$, as in Fathi's duality argument \cite[Section~2.2]{Fa18}. For the squared gauges $\phi=\frac12\|\cdot\|_K^2$, $\psi=\frac12\|\cdot\|_{K^\circ}^2$ the bracket in \eqref{funceq} is $|K||K^\circ|/\omega_n^2$, and \eqref{quant} follows by an integration over the radius (Section~\ref{geometry}).
+
+For $0\le r<1$, Faifman's Conjecture 8.7 asks for $J_r(\phi,\psi)\le G_r$ under the constraint $\phi(x)+\psi(y)\ge\ip xy$ and $\int x e^{-\phi(x)}\dd x=0$, with equality only for dual Gaussian pairs up to null sets \cite[pp.~28--29]{F}. Conjecture 8.9 is the corresponding volume statement for $f=e^{-\phi}$ and $\psi=\phi^*$. For $0<r<1$, Theorem~\ref{functional} gives the inequality if $f^{1-r^2}$ has barycentre zero. For squared gauges each barycentre vanishes exactly when the body has centroid zero. Evenness gives zero barycentres whenever they exist. Theorem~\ref{upper} handles even functions directly, including the equality cases, extending \cite[Theorem~8.11 and Corollary~8.12]{F}. In general the two centrings differ, and with the barycentre of $f$ itself at the origin the conjectures fail.
+
+For $\phi\not\equiv+\infty$ let $\phi^*(y)=\sup_x(\ip{x}{y}-\phi(x))$ be the Legendre transform. For $0<r<1$ define
+\[
+ \Ff_r(\phi)=\frac{J_r(\phi,\phi^*)}{G_r}=\frac{(1-r^2)^{n/2}}{(2\pi)^n}
+ \int_{\R^n\times\R^n}
+  \exp\{-\phi(x)-\phi^*(y)+r\ip{x}{y}\}\dd x\dd y.
+\]
+The Gaussian gives $\Ff_r(q)=1$. Conjecture 8.7 of Faifman
+\cite[pp.\ 28--29, (7)]{F} implies that $\Ff_r(\phi)\le1$ when
+$e^{-\phi}$ has positive finite integral and
+$\int_{\R^n}x e^{-\phi(x)}\dd x=0$. Indeed we can take $\psi=\phi^*$ in
+that conjecture. By Definition 8.3, the volume in Conjecture 8.9 for
+$f=e^{-\phi}$ is $r^n(2\pi)^n\Ff_r(\phi)/(n!(1-r^2)^{n/2})$.
+
+\begin{theorem}\label{main}
+For each pair $(n,r)$ in either of the following ranges there is a smooth uniformly convex potential $\phi$ with centred $e^{-\phi}$ and $\Ff_r(\phi)>1$.
+\begin{enumerate}
+\item In every dimension $n\ge2$ for $199/200\le r<1$.
+\item For every $0<r<1$ whenever
+\begin{equation}\label{cubicthreshold}
+ (n+2)r^4>2(1+2r).
+\end{equation}
+\end{enumerate}
+The potentials can be taken polynomial and arbitrarily close to $q$ in
+$C^\infty$ on compact sets. For each fixed $r>0$ in the stated domain
+there is a constant $c_r>1$ such that in every sufficiently large dimension
+the ratio $\Ff_r(\phi)$ can exceed $c_r^n$.
+\end{theorem}
+
+Theorem~\ref{main} shows that Conjectures 8.7 and 8.9 of \cite{F} fail in every dimension $n\ge2$. We do not know whether the positive-radius inequalities hold for $n=1$. By Theorem~\ref{threshold}, the constrained quadratic form at the Gaussian has no positive direction there. The distinction between the two centrings is visible at second order. In Section~\ref{scales} the prescribed centring and the second variation involve different Gaussian scales, and Theorem~\ref{threshold} determines when the variation admits a positive direction. The computation uses the Hermite expansion and Mehler's formula for the Ornstein--Uhlenbeck semigroup and the generating function of the Laguerre polynomials.
+
+\subsection*{Two further inequalities}
+Sections~\ref{entropy} and~\ref{functions} contain two results that are proved independently of Theorem~\ref{eot}. Theorem~\ref{coupling} bounds the maximal covariance of two random vectors from below in terms of the covariance and the joint entropy of any one coupling. For independent vectors it is the scale-optimized form of Fathi's inequality, and its content is the gain from positive correlation together with the equality cases. Theorem~\ref{upper} deduces from it the inequality
+$\log(J_r(\phi,\phi^*)/G_r)\le-(1-r)\ip{m_X}{m_Y}$ under the convexity and integrability hypotheses of that theorem, where $m_X,m_Y$ are the means of the probability measure with density proportional to the integrand of $J_r$. At $r=0$ this is a two-function instance of the barycentre-corrected Blaschke--Santal\'o inequality of Courtade and Wang \cite[Theorem 3]{CW}. For squared gauges of bodies with centroid at the origin the product $\ip{m_X}{m_Y}$ can be negative (Remark~\ref{means}), so Theorem~\ref{upper} does not give Theorem~\ref{body}.
+
+\subsection*{Related work}
+For the minimum of the volume of Funk balls, Faifman, Vernicos and Walsh proved their conjecture for unconditional bodies \cite[Theorem 1.3]{FVW}. In the symmetric case the lower bound was announced by Kitamura \cite{Kit} and proved, with its equality cases, by Fradelizi and Lin \cite[Theorem 1.1]{FL}. For origin-symmetric bodies the second and fourth pairing moments $\int_{K\times K^\circ}\ip xy^{2j}\dd x\dd y$, which give the coefficients after the volume product in the expansion of $\Mt_r(K,0)$ in powers of $r$ \cite[(13)]{F}, were bounded sharply by B\"or\"oczky, Patsalos and Saroglou \cite[Theorem~1.2]{BPS} and by V\'azquez Velasco \cite{VV} respectively. For unconditional bodies Faifman proved the comparison with the ball for every even moment \cite[proof of Theorem~8.11 and Lemma~8.14]{F}. Theorem~\ref{body} controls the whole sum at each radius and does not give these coefficientwise inequalities. Links between the Ornstein--Uhlenbeck semigroup and the Blaschke--Santal\'o inequality were found by Nakamura and Tsuji through reverse hypercontractivity beyond Nelson's time \cite{NT22}. Here the forward inequality with a transport term, \eqref{hyper}, yields the Funk inequalities.
+
+\subsection*{What is new}
+To our knowledge the following results are new.
+\begin{itemize}
+\item Theorem~\ref{body}, which proves Faifman's Conjecture 8.2 for every convex body with centroid at the origin, every positive radius and every dimension, with equality only for ellipsoids, together with its quantitative form \eqref{quant}.
+\item The entropic transport inequality of Theorem~\ref{eot}, in either form, and the bound on mutual information in Lemma~\ref{B} on which it rests.
+\item Theorem~\ref{functional}, with the functional inequality in which the barycentre of $f^{1-r^2}$ replaces that of $f$.
+\item The counterexamples of Theorem~\ref{main} to Faifman's Conjectures 8.7 and 8.9 in every dimension $n\ge2$, and the second-variation threshold of Theorem~\ref{threshold}.
+\item Theorem~\ref{coupling} for positively correlated laws, with its equality cases.
+\item Theorem~\ref{upper} for $r>0$.
+\end{itemize}
+The minimizing-centre conjecture \cite[Conjecture~10]{FMZ} is an immediate consequence of Theorem~\ref{body} (Corollary~\ref{centres}).
+
+We do not claim the following, which are known or follow easily from published results.
+\begin{itemize}
+\item The case of unconditional bodies \cite[Theorem D]{F}.
+\item The Blaschke--Santal\'o inequality, which is the limit of \eqref{bodyeq} as $r\to0$ after division by $r^n$, together with Petty's equality case, and the centro-affine isoperimetric inequality, which follows from \eqref{bodyeq} as $r\to1$ for $C^2$ strictly convex bodies in dimension $n\ge2$.
+\item The case $r=0$ of Theorem~\ref{upper}, which is a special case of \cite[Theorem~3]{CW} and, when one barycentre vanishes, follows from the functional Blaschke--Santal\'o inequality \cite{AKM04}, \cite[Theorem~2]{Le09}.
+\item The case $c\le0$ of Theorem~\ref{coupling} and inequality \eqref{stein}, which follow from \cite[Theorem~1.1]{Fa18}.
+\item The bound for the volume entropy of Hilbert geometries for all convex bodies, which was already known \cite{Tho,VW}. It also follows from Theorem~\ref{body} by the argument of \cite[proof of Corollary~3]{F} with the centroid as base point, since changing the base point only shifts the comparison radii by a constant.
+\end{itemize}
+
+\subsection*{Organization}
+Section~\ref{entropic} proves Theorem~\ref{eot}, Section~\ref{integral} proves Theorem~\ref{functional}, and Section~\ref{geometry} proves Theorem~\ref{body}. Sections~\ref{entropy} and~\ref{functions} contain Theorems~\ref{coupling} and~\ref{upper}. Sections~\ref{scales} to~\ref{planar} prove Theorem~\ref{main} and the threshold theorem.
+
+\section{The entropic transport inequality}\label{entropic}
+
+\subsection*{Entropy}
+Unless stated otherwise, all laws in this section have finite second moments. For such a law $P$ on $\R^d$ with density $p$ the integral $\int p\log^+(1/p)$ is finite, by comparison with a Gaussian density, so $h(P)\in[-\infty,\infty)$ is well defined, and
+$h(P)=-H(P\,|\,\gamma_d)+\frac d2\log2\pi+\frac12\int|x|^2\dd P$, where $\gamma_d$ is the standard Gaussian measure on $\R^d$. We use the chain rule and the convexity of relative entropy with respect to Gaussian measures in the following form. If $(U,V)$ has a density and $h(U,V)>-\infty$, then $h(U)$ is finite, the conditional law of $V$ given $U=u$ has finite entropy $h(V\,|\,U=u)$ for almost every $u$, the conditional entropy $h(V\,|\,U)=\E\,h(V\,|\,U=u)|_{u=U}$ is finite, and $h(U,V)=h(U)+h(V\,|\,U)$. The same holds for blocks of coordinates and conditionally on further coordinates, and conditional mutual informations such as $I(A;B\,|\,C)=h(A\,|\,C)-h(A\,|\,B,C)\ge0$ are finite. Finally, if the conditional laws of a real variable $Y$ given $V=v$ have densities, then $h(Y)\ge\E\,h(Y\,|\,V=v)|_{v=V}$, the right side being defined in $[-\infty,\infty)$.
+
+We write $H_b(\lambda)=-\lambda\log\lambda-(1-\lambda)\log(1-\lambda)$. From \eqref{sdef}, $di/d\rho=\rho/(1-\rho^2)=t$, hence $s'(t)=1-\rho(t)$ and
+\begin{equation}\label{s}
+ s(t)-t\,s'(t)=i(t),\qquad t\,s'(t)=\frac{\rho(t)}{1+\rho(t)}.
+\end{equation}
+The last quantity increases with $t$, so $s$ is a convex function of $\log t$. Moreover $s(t)=\frac12\log t+O(1)$ as $t\to\infty$, since $1-\rho^2=\rho/t$.
+
+\subsection*{Dimension one}
+\begin{lemma}\label{A}
+Let $(X,Y)$ be a random vector in $\R^2$ with finite second moments and $h(X,Y)>-\infty$, whose density has the form $a(x)b(y)e^{\kappa xy}$ with measurable $a,b\ge0$ and $\kappa>0$. Then for $0<\lambda<1$
+\begin{equation}\label{Aeq}
+ h(X)+h(Y)\ \ge\ (1+\lambda)\,h(X,Y)-\lambda\log\frac{2\pi e}{\kappa}+\tfrac12H_b(\lambda).
+\end{equation}
+\end{lemma}
+
+For a Gaussian pair as in Lemma~\ref{A}, with standard deviations $\sigma,\tau$ and correlation $\varrho$ (so $\kappa\sigma\tau=\varrho/(1-\varrho^2)$), the difference of the two sides of \eqref{Aeq} is half the relative entropy of the Bernoulli law with parameter $\lambda$ with respect to the one with parameter $\varrho^2$. So \eqref{Aeq} is then an equality exactly for $\lambda=\varrho^2$.
+
+\begin{proof}
+\emph{The conditional laws.} Let $L(x)=\int b(y)e^{\kappa xy}\dd y\in(0,\infty]$. The density of $X$ is $a(x)L(x)$. By H\"older's inequality $\log L$ is convex, so $D=\{L<\infty\}$ is an interval. It carries the law of $X$, which is absolutely continuous. Hence $D$ has nonempty interior $D^\circ$, and the law of $X$ is carried by $D^\circ$. For $x\in D^\circ$ let $f_x(y)=b(y)e^{\kappa xy}/L(x)$. This is a version of the conditional density of $Y$ given $X=x$. Write $F_x(y)=\int_{-\infty}^yf_x$ and $m(x)=\int yf_x(y)\dd y$. If $[x_1,x_2]\subset D^\circ$ and $x_1\le x\le x_2$, then $b(y)e^{\kappa xy}\le b(y)(e^{\kappa x_1y}+e^{\kappa x_2y})$, and moving $x_1,x_2$ slightly outwards absorbs any power of $|y|$. Hence $f_x$ has finite moments, we may differentiate under the integral sign, $\partial_xf_x(y)=\kappa(y-m(x))f_x(y)$, and
+\begin{equation}\label{dF}
+ \partial_xF_x(y)=-\kappa T_x(y),\qquad
+ T_x(y)=\int_y^\infty(y'-m(x))f_x(y')\dd y'=-\int_{-\infty}^y(y'-m(x))f_x(y')\dd y' .
+\end{equation}
+The first expression for $T_x(y)$ is nonnegative when $y\ge m(x)$ and the second when $y\le m(x)$. So $T_x\ge0$, and
+\begin{equation}\label{mono}
+ F_{x'}(y)\le F_x(y)\qquad\text{for }x<x'\text{ in }D^\circ\text{ and all }y .
+\end{equation}
+The functions $F_x(y)$ and $T_x(y)$ are continuous in $(x,y)\in D^\circ\times\R$. Splitting the integral at $m(x)$ and using Tonelli's theorem,
+\begin{equation}\label{var}
+ \int_\R T_x(y)\dd y=\int(y-m(x))^2f_x(y)\dd y=\Var(Y\,|\,X=x).
+\end{equation}
+
+\emph{Monotone images of a Gaussian variable.} Let $\gamma$ and $\Phi$ denote the standard Gaussian density and distribution function on $\R$, let $U$ be a standard Gaussian variable and let $g:\R\to\R$ be strictly increasing. Its derivative $g'$ exists almost everywhere. We use the following facts.
+\begin{itemize}
+\item[(a)] If the law of $g(U)$ has a density $p_g$, then $p_g(g(w))\,g'(w)=\gamma(w)$ for almost every $w$.
+\item[(b)] If $g'>0$ almost everywhere, then the law of $g(U)$ has a density.
+\item[(c)] In both cases, if $\E\,g(U)^2<\infty$ then $h(g(U))=h(U)+\E\log g'(U)$, both sides being defined in $[-\infty,\infty)$.
+\end{itemize}
+For (a), the distribution function $F_g$ of $g(U)$ satisfies $F_g(g(w))=\Phi(w)$ for all $w$, and it has derivative $p_g$ outside a Lebesgue null set $N$. Since $g(U)\notin N$ almost surely, for almost every $w$ the function $g$ is differentiable at $w$ and $F_g$ is differentiable at $g(w)$ with derivative $p_g(g(w))$, and the chain rule applies. For (b), let $J$ be an open interval. Then $g^{-1}(J)$ is an interval and $\int_{g^{-1}(J)}g'\le|J|$, because the integral of the derivative of an increasing function over an interval is at most its increase there. Covering a null set $N$ by open sets of small measure gives $\int_{g^{-1}(N)}g'=0$. As $g'>0$ almost everywhere, $g^{-1}(N)$ is a null set, and so $g(U)\notin N$ almost surely. For (c), by (a) we have $-\log p_g(g(U))=-\log\gamma(U)+\log g'(U)$ almost surely, and the expectation of the left side is $h(g(U))$.
+
+\emph{A parametrization.} Let $F_X$ be the distribution function of $X$. It is continuous. Put
+\[
+ \xi(w)=\inf\{x:F_X(x)\ge\Phi(w)\},\qquad
+ \Psi(x,z)=\inf\{y:F_x(y)\ge\Phi(z)\}\quad(x\in D^\circ).
+\]
+Then $\xi$ is strictly increasing, its values lie in $D^\circ$, and $F_X(\xi(w))=\Phi(w)$. For each $x\in D^\circ$ the function $\Psi(x,\cdot)$ is strictly increasing and $F_x(\Psi(x,z))=\Phi(z)$. By \eqref{mono}, $\Psi(x,z)$ is nondecreasing in $x$. The function $\Psi$ is Borel, because $\Psi(x,z)\le y$ exactly when $\Phi(z)\le F_x(y)$. Let $X^*,Z$ be independent standard Gaussian variables. Then the pair $(\xi(X^*),\Psi(\xi(X^*),Z))$ has the law of $(X,Y)$, and from now on we take $X=\xi(X^*)$ and $Y=\Psi(X,Z)$. By (a) and (c), applied to $\xi$ and to $\Psi(x,\cdot)$ for almost every $x$,
+\begin{equation}\label{ent1}
+ \E\log\xi'(X^*)=h(X)-\tfrac12\log2\pi e,\qquad
+ \E\log\partial_z\Psi(X,Z)=h(Y\,|\,X)-\tfrac12\log2\pi e,
+\end{equation}
+and $\partial_z\Psi(x,z)=\gamma(z)/f_x(\Psi(x,z))$ for almost every $z$.
+
+\emph{Differentiability of $\Psi$.} The function $b$ is locally integrable. Let $\Yy$ be the set of all $y$ at which $y\mapsto\int_0^yb$ has derivative $b(y)\in(0,\infty)$. By Lebesgue's differentiation theorem, $b=0$ almost everywhere outside $\Yy$. If $x\in D^\circ$ and $y\in\Yy$, then $F_x$ is differentiable at $y$ with derivative $f_x(y)\in(0,\infty)$. We claim that if $x_0\in D^\circ$, $z_0\in\R$ and $y_0=\Psi(x_0,z_0)\in\Yy$, then $\Psi$ is differentiable at $(x_0,z_0)$ as a function of two variables, with
+\begin{equation}\label{dPsi}
+ \partial_z\Psi(x_0,z_0)=\frac{\gamma(z_0)}{f_{x_0}(y_0)},\qquad
+ \partial_x\Psi(x_0,z_0)=\kappa\,\tau_{x_0}(y_0),\qquad \tau_x=\frac{T_x}{f_x}.
+\end{equation}
+Indeed, by \eqref{dF}, the mean value theorem in $x$ and the continuity of $T$,
+\[
+ F_x(y)-F_{x_0}(y_0)=-\kappa T_{x_0}(y_0)(x-x_0)+f_{x_0}(y_0)(y-y_0)+o(|x-x_0|+|y-y_0|).
+\]
+Since $f_{x_0}(y_0)>0$, for every small $\epsilon>0$ we have $F_{x_0}(y_0-\epsilon)<\Phi(z_0)<F_{x_0}(y_0+\epsilon)$. By continuity the same inequalities hold with $(x,z)$ in place of $(x_0,z_0)$ when $(x,z)$ is close to $(x_0,z_0)$, and then $|\Psi(x,z)-y_0|\le\epsilon$. So $\Psi$ is continuous at $(x_0,z_0)$. Now insert $y=\Psi(x,z)$ in the expansion, use $F_x(\Psi(x,z))=\Phi(z)=\Phi(z_0)+\gamma(z_0)(z-z_0)+o(|z-z_0|)$, and solve for $\Psi(x,z)-y_0$. This proves the claim.
+
+For every $x\in D^\circ$ we have $\Psi(x,z)\in\Yy$ for almost every $z$, because $\int_{\R\setminus\Yy}f_x=0$. Since $\xi$ is differentiable almost everywhere, Fubini's theorem and the chain rule show that for almost every $(x^*,z)\in\R^2$ the map $(x^*,z)\mapsto\Psi(\xi(x^*),z)$ is differentiable at $(x^*,z)$, with partial derivatives $\kappa\,\xi'(x^*)\,\tau_x(y)$ and $\gamma(z)/f_x(y)$, where $x=\xi(x^*)$ and $y=\Psi(x,z)$.
+
+\emph{Rotation.} Let $\alpha=\sqrt\lambda$, $\beta=\sqrt{1-\lambda}$, and
+$U=\alpha X^*+\beta Z$, $V=-\beta X^*+\alpha Z$. Then $U,V$ are independent standard Gaussian variables, $X^*=\alpha U-\beta V$, $Z=\beta U+\alpha V$, and $Y=g_V(U)$ with
+\[
+ g_v(u)=\Psi\big(\xi(\alpha u-\beta v),\,\beta u+\alpha v\big).
+\]
+For each $v$ the function $g_v$ is strictly increasing, because $\xi$ is increasing, $\Psi$ is nondecreasing in its first variable and strictly increasing in its second, and $\alpha,\beta>0$. By the preceding paragraph and Fubini's theorem in the rotated coordinates, for almost every $v$ and almost every $u$
+\[
+ g_v'(u)=\alpha\,\kappa\,\xi'(x^*)\,\tau_x(y)+\beta\,\frac{\gamma(z)}{f_x(y)}\ \ge\ \beta\,\frac{\gamma(z)}{f_x(y)}>0,
+\]
+where $x^*=\alpha u-\beta v$, $z=\beta u+\alpha v$, $x=\xi(x^*)$ and $y=\Psi(x,z)$. Moreover $\E[Y^2\,|\,V=v]<\infty$ for almost every $v$. By (b) and (c), for almost every $v$ the conditional law of $Y$ given $V=v$ has a density, and its entropy is $h(U)+\E\log g_v'(U)$. Conditioning does not increase entropy, and the logarithm is concave. With the weights $\alpha^2+\beta^2=1$ we get
+\begin{align}
+ h(Y)\ &\ge\ h(U)+\E\log\big(\alpha\,\kappa\,\xi'(X^*)\tau_X(Y)+\beta\,\partial_z\Psi(X,Z)\big)\notag\\
+ &\ge\ h(U)+\alpha^2\,\E\log\frac{\kappa\,\xi'(X^*)\tau_X(Y)}{\alpha}+\beta^2\,\E\log\frac{\partial_z\Psi(X,Z)}{\beta}.\label{rot}
+\end{align}
+All expectations in the last line are defined in $[-\infty,\infty)$: those in \eqref{ent1} are finite, and $\E\log^+\tau_X(Y)\le\E\,\tau_X(Y)\le\E\Var(Y\,|\,X)<\infty$, because $\E[\tau_x(Y)\,|\,X=x]=\int_{\{f_x>0\}}T_x\le\Var(Y\,|\,X=x)$ by \eqref{var}.
+
+\emph{The tail ratio.} We claim that for almost every $x$ with respect to the law of $X$
+\begin{equation}\label{stein}
+ \E[\log\tau_x(Y)\,|\,X=x]\ \ge\ 2\,h(Y\,|\,X=x)-\log2\pi e .
+\end{equation}
+Fix $x$ such that $f=f_x$ has finite entropy, and write $\Psi(z)$ for $\Psi(x,z)$, $T=T_x$, $\tau=\tau_x$ and $m=m(x)$. Let $Z,Z'$ be independent standard Gaussian variables. Since $\Psi$ is strictly increasing, the events $\{\Psi(Z)>\Psi(z)\}$ and $\{Z>z\}$ coincide, so
+\[
+ T(\Psi(z))=\E\big[(\Psi(Z)-m)\one_{Z>z}\big]=\Cov\big(\Psi(Z),\one_{Z>z}\big)
+ =\E\big[(\Psi(Z)-\Psi(Z'))\,\one_{Z'\le z<Z}\big].
+\]
+Let $d\Psi$ be the Lebesgue--Stieltjes measure of $\Psi$. Writing $\Psi(Z)-\Psi(Z')$ as the $d\Psi$-measure of the interval between $Z'$ and $Z$ and using Tonelli's theorem, we obtain Hoeffding's covariance formula
+\[
+ T(\Psi(z))=\int\kappa_0(z,w)\,d\Psi(w),\qquad \kappa_0(z,w)=\Phi(z\wedge w)\big(1-\Phi(z\vee w)\big).
+\]
+The measure $d\Psi$ dominates $\Psi'(w)\dd w$, and $\kappa_0\ge0$. Hence $T(\Psi(z))\ge\int\kappa_0(z,w)\Psi'(w)\dd w$. The choice $\Psi(w)=w$ in the formula gives $\int\kappa_0(z,w)\dd w=\E[Z\one_{Z>z}]=\gamma(z)$. So $k(z,w)=\kappa_0(z,w)/\gamma(z)$ is a Markov kernel, and it is reversible with respect to $\gamma$ because $\kappa_0$ is symmetric. By (a), $f(\Psi(z))=\gamma(z)/\Psi'(z)$ for almost every $z$. Therefore, by Jensen's inequality,
+\[
+ \log\tau(\Psi(z))\ \ge\ \log\Psi'(z)+\log\int k(z,w)\Psi'(w)\dd w\ \ge\ \log\Psi'(z)+\int k(z,w)\log\Psi'(w)\dd w .
+\]
+Here $\log\Psi'(Z)=\log\gamma(Z)-\log f(\Psi(Z))$ is integrable, since $f$ has finite entropy and finite variance. Integrating against $\gamma(z)\dd z$ and using $\int\gamma(z)k(z,w)\dd z=\gamma(w)$ gives
+$\E\log\tau(\Psi(Z))\ge2\,\E\log\Psi'(Z)=2h(f)-\log2\pi e$, by (c). This is \eqref{stein}.
+
+\emph{Conclusion.} Insert \eqref{ent1} and the mean of \eqref{stein} in \eqref{rot}. Since $h(U)=\frac12\log2\pi e$ and $-\alpha^2\log\alpha-\beta^2\log\beta=\frac12H_b(\lambda)$,
+\[
+ h(Y)\ \ge\ \lambda\,h(X)+(1+\lambda)\,h(Y\,|\,X)-\lambda\log\frac{2\pi e}{\kappa}+\tfrac12H_b(\lambda),
+\]
+which is \eqref{Aeq} because $h(Y\,|\,X)=h(X,Y)-h(X)$.
+\end{proof}
+
+The proof of Lemma~\ref{A} follows Rioul's transport proof of the entropy power inequality \cite{Ri17}: both variables are written as monotone images of independent standard Gaussian variables, the Gaussian pair is rotated, and the entropy is computed conditionally on the complementary coordinate. Here the second transport is conditional, and we use its velocity $\kappa\tau_x$ under the exponential tilt in the rotation step \eqref{rot}. For Hoeffding's covariance kernel see \cite{Hoe40} and \cite[(2.4)--(2.7)]{SW19}. For its relation to one-dimensional Stein kernels see \cite[(7), (16)]{Sau19} and compare \cite[Theorem~2.3]{Fa19} for moment maps.
+
+One can also deduce \eqref{stein} from \cite[Theorem~1.1]{Fa18}. With $x$ fixed as above, let $S_\epsilon(0)=0$ and define $S_\epsilon$ by integrating $1/\max(\tau,\epsilon)$ on $\{f>0\}$ and zero elsewhere, for $0<\epsilon<1$. It is Lipschitz and nondecreasing. By Tonelli, splitting at $m$,
+$\E[(Y-m)S_\epsilon(Y)]=\int T S_\epsilon'\le1$.
+This monotone coupling maximizes the paired expectation. Between distinct quantiles there is positive $f$-mass, so $S_\epsilon\circ\Psi$ is strictly increasing, with positive derivative almost everywhere by the chain rule. Thus (b)--(c) give
+$h(S_\epsilon(Y))=h(f)-\E\log\max(\tau(Y),\epsilon)$.
+Fathi's inequality for $Y-m,S_\epsilon(Y)$ gives $h(f)+h(S_\epsilon(Y))\le1+\log(2\pi)$. Let $\epsilon\downarrow0$, using $\E\log^+\tau(Y)<\infty$, to obtain \eqref{stein}.
+
+\subsection*{All dimensions}
+\begin{lemma}\label{B}
+Let $(X,Y)$ be a random vector in $\R^n\times\R^n$ with finite second moments and $h(X,Y)>-\infty$, whose density has the form $a(x)b(y)e^{\kappa\ip xy}$ with measurable $a,b\ge0$ and $\kappa>0$. Then for $0<\lambda<1$
+\begin{equation}\label{Beq}
+ h(X)+h(Y)\ \ge\ (1+\lambda)\,h(X,Y)-n\lambda\log\frac{2\pi e}\kappa+\frac n2H_b(\lambda).
+\end{equation}
+Consequently $I(X;Y)\ge n\,i(\kappa\Nt)$, where $\Nt=(2\pi e)^{-1}\exp((h(X)+h(Y))/n)$.
+\end{lemma}
+\begin{proof}
+Write $X_{>i}=(X_{i+1},\dots,X_n)$, $Y_{<i}=(Y_1,\dots,Y_{i-1})$, similarly $X_{<i}$, $X_{\ge i}$, $Y_{>i}$, $Y_{\ge i}$, and let $W_i=(X_{>i},Y_{<i})$. In
+$\ip xy=\sum_{j<i}x_jy_j+x_iy_i+\sum_{j>i}x_jy_j$ the first sum involves only $x_{<i}$ and $y_{<i}$, and the last only $x_{>i}$ and $y_{>i}$. Integrating out $x_{<i}$ and $y_{>i}$ shows that the conditional density of $(X_i,Y_i)$ given $W_i$ is proportional to $A(x_i)B(y_i)e^{\kappa x_iy_i}$, with $A,B\ge0$ depending on the value of $W_i$. So Lemma~\ref{A} applies to this conditional law for almost every value of $W_i$. Taking means and summing over $i$,
+\begin{equation}\label{sum}
+ \sum_i h(X_i\,|\,W_i)+\sum_ih(Y_i\,|\,W_i)\ \ge\ (1+\lambda)\sum_ih(X_i,Y_i\,|\,W_i)-n\lambda\log\frac{2\pi e}\kappa+\frac n2H_b(\lambda).
+\end{equation}
+Put $Q=\sum_iI(X_i;Y_{<i}\,|\,X_{>i})\ge0$. By Csisz\'ar's sum identity \cite{CK78}, \cite[Section~2.3]{EGK11}, also $Q=\sum_iI(Y_i;X_{>i}\,|\,Y_{<i})$. By the chain rules $h(X)=\sum_ih(X_i\,|\,X_{>i})$ and $h(Y)=\sum_ih(Y_i\,|\,Y_{<i})$, the two sums on the left of \eqref{sum} are $h(X)-Q$ and $h(Y)-Q$. For fixed $(x_{\ge i},y_{<i})$ the density $a(x)b(y)e^{\kappa\ip xy}$ is a function of $x_{<i}$ times a function of $y_{\ge i}$. So $Y_i$ and $X_{<i}$ are independent given $(X_{\ge i},Y_{<i})$, and
+\begin{align*}
+ \sum_ih(X_i,Y_i\,|\,W_i)&=\sum_i\big[h(X_i\,|\,W_i)+h(Y_i\,|\,X_{\ge i},Y_{<i})\big]\\
+ &=h(X)-Q+\sum_ih(Y_i\,|\,X,Y_{<i})=h(X,Y)-Q.
+\end{align*}
+Thus \eqref{sum} reads $h(X)+h(Y)\ge(1+\lambda)h(X,Y)+(1-\lambda)Q-n\lambda\log(2\pi e/\kappa)+\frac n2H_b(\lambda)$, and $(1-\lambda)Q\ge0$.
+
+For the last claim write $h(X,Y)=h(X)+h(Y)-I$ with $I=I(X;Y)$, and $h(X)+h(Y)=n\log(2\pi e\Nt)$. Then \eqref{Beq} becomes
+$(1+\lambda)I\ge n\lambda\log(\kappa\Nt)+\frac n2H_b(\lambda)$. For $\rho=\rho(\kappa\Nt)$ and $\lambda=\rho^2$ the right side is
+$-\frac n2(1+\rho^2)\log(1-\rho^2)$.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{eot}}
+\emph{Part} (1). Let $\bar S(\kappa)\ge0$ be the infimum of the left side of \eqref{eoteq} over $P\in\Pi(\mu,\nu)$. It is finite, as one sees by taking $P=\mu\otimes\nu$, and it is concave in $\kappa$ as an infimum of affine functions. Up to an additive constant that depends only on $\mu$, $\nu$ and $\kappa$, the left side of \eqref{eoteq} is $H(P\,|\,\mu\otimes\nu)+\int c\dd P$ with $c(x,y)=\kappa|x-y|^2/2$, and $c$ is integrable with respect to $\mu\otimes\nu$. By the structure theorem for entropic optimal transport \cite[Theorem~4.2(a)]{Nu} (see also \cite{Csi75,RT93}), there is a unique minimizer $P_\kappa$, and its density with respect to $\mu\otimes\nu$ is $e^{f(x)+g(y)-c(x,y)}$ for some measurable $f,g$. Hence the Lebesgue density of $P_\kappa$ has the form $a(x)b(y)e^{\kappa\ip xy}$. Its marginals are $\mu$ and $\nu$, and $h(P_\kappa)=h(\mu)+h(\nu)-I(P_\kappa)$ is finite. By Lemma~\ref{B},
+\[
+ I(P_\kappa)\ \ge\ n\,i(\kappa\Nt),
+\]
+with the same $\Nt$ for all $\kappa$. For all $\kappa,\kappa'>0$ we have $\bar S(\kappa')\le\bar S(\kappa)+(\kappa'-\kappa)(M'-\E_{P_\kappa}\ip XY)$, since $P_\kappa$ is admissible at $\kappa'$. So at every $\kappa$ where the concave function $\bar S$ is differentiable, $\bar S'(\kappa)=M'-\E_{P_\kappa}\ip XY$, hence $\bar S(\kappa)-\kappa\bar S'(\kappa)=I(P_\kappa)$ and
+\[
+ \Big(\frac{\bar S(\kappa)}\kappa\Big)'=-\frac{I(P_\kappa)}{\kappa^2}\ \le\ -\frac{n\,i(\kappa\Nt)}{\kappa^2}=\Big(\frac{n\,s(\kappa\Nt)}{\kappa}\Big)'
+\]
+by \eqref{s}. A finite concave function is locally Lipschitz, so $\Delta(\kappa)=(\bar S(\kappa)-n\,s(\kappa\Nt))/\kappa$ is locally absolutely continuous with $\Delta'\le0$ almost everywhere, and therefore nonincreasing. For $R>\kappa$ this gives
+$\Delta(\kappa)\ge\Delta(R)\ge-n\,s(R\Nt)/R$, which tends to zero as $R\to\infty$. Hence $\Delta\ge0$, which is \eqref{eoteq}.
+
+The two sides of \eqref{eoteq} do not change under $(X,Y)\mapsto(LX,(L^{\top})^{-1}Y)$ for an invertible matrix $L$, nor under translations of $X$ and of $Y$. For $\mu=N(a,A)$ and $\nu=N(b,\lambda A^{-1})$ this reduces the equality statement to $\mu=N(0,I)$, $\nu=N(0,\lambda I)$ and the product of $n$ planar Gaussian laws with correlation $\rho(\kappa\sqrt\lambda)$, for which both sides equal $n\,s(\kappa\sqrt\lambda)$ by the one-dimensional computation recorded after the statement of the theorem.
+
+\emph{The tangent form.} Let $0<r<1$, $u=1-r^2$ and $t_0=r/u$, so that $\rho(t_0)=r$ and $s(t_0)=-\frac12\log u+r/(1+r)$. Since $s$ is convex in $\log t$, \eqref{s} gives $s(t_0\Nt)\ge s(t_0)+\frac r{1+r}\log\Nt$, and $\log\Nt=(h(\mu)+h(\nu))/n-\log2\pi-1$. Hence \eqref{eoteq} with $\kappa=r/u$ implies
+\begin{equation}\label{tangent}
+ I(P)+\frac ru\big(M'-\E_P\ip XY\big)\ \ge\ \frac r{1+r}\big(h(\mu)+h(\nu)-n\log2\pi\big)-\frac n2\log u .
+\end{equation}
+Conversely, given $\kappa>0$ choose $r$ with $r/u=\kappa\Nt$ and apply \eqref{tangent} to $(X,Y)/\sqrt{\Nt}$. For this pair $h(\mu)+h(\nu)=n\log2\pi e$, the left side of \eqref{tangent} is the left side of \eqref{eoteq}, and the right side is $n\,s(r/u)=n\,s(\kappa\Nt)$. So the inequalities \eqref{eoteq} and \eqref{tangent} are equivalent.
+
+\emph{Part} (2). If $H(P\,|\,\Gamma_r)=\infty$ there is nothing to prove. Otherwise $H(\mu\,|\,\gamma)$ and $H(\nu\,|\,\gamma)$ are finite, because relative entropy does not increase under projections. Then $\mu$ and $\nu$ have densities, finite second moments and finite entropies, with $H(\mu\,|\,\gamma)=-h(\mu)+\frac n2\log2\pi+\frac12\E|X|^2$, and $P$ has a density with
+$H(P\,|\,\Gamma_r)=-h(P)+n\log2\pi+\frac n2\log u+\frac1{2u}\E\big(|X|^2+|Y|^2-2r\ip XY\big)$. Also $W_2^2(\mu,\nu)=\E|X|^2+\E|Y|^2-2M'$ and $h(P)=h(\mu)+h(\nu)-I(P)$. Since $\frac1{1+r}+\frac ru=\frac1u$, the second moments cancel, and the difference of the two sides of \eqref{hyper} equals the difference of the two sides of \eqref{tangent}. So \eqref{hyper} holds, and it is equivalent to \eqref{tangent}. This completes the proof of Theorem~\ref{eot}.\qed
+
+\subsection*{Remarks}
+Under the moment and entropy hypotheses of this section, the densities of Lemma~\ref{B} are exactly the entropic optimal plans for their marginals with cost $\kappa|x-y|^2/2$ \cite[Theorem~4.2(a),(b)]{Nu}. For compactly supported marginals with finite entropy, dropping the Fisher-information term in the identity of Malamut and Sylvestre \cite[(16)]{MS} gives $I(P_\kappa)\ge\frac n2\log(\kappa\Nt)$. Lemma~\ref{B} replaces $\kappa\Nt$ by $\kappa\Nt/\rho(\kappa\Nt)$ and is sharp. In the proof of Theorem~\ref{eot} the value $\bar S$ is concave in $\kappa$ and its derivative is given by the envelope formula. For compactly supported marginals this is \cite[Theorem 2.1 and Corollary 2.4]{CPT}, see also \cite[(15)]{MS}, and we used only the almost-everywhere version that follows from concavity. For Gaussian marginals the entropic plan and cost are explicit \cite{MGM}. For the behaviour of the entropic cost at small regularization we refer to \cite{CPT} and the references there. Theorem~\ref{eot} is a sharp bound at every $\kappa$.
+
+For $\mu=\nu$ the left side of \eqref{eoteq}, minimized over $P$, is the entropic self-transport functional studied by Pei, who bounds it on both sides by mutual informations of Gaussian channels \cite[(1) and Theorem 1]{Pei}. Our entropy-power lower bound is attained for isotropic Gaussian laws. Neither lower bound dominates the other. At $\kappa=1$ for a standard real Gaussian our bound $s(1)$ exceeds Pei's $\frac12\log 3$. For a Gaussian with covariance $\operatorname{diag}(L,L^{-1})$ our bound stays at $2s(1)$ while Pei's $\frac12\log((1+2L)(1+2/L))$ tends to infinity with $L$.
+
+\section{Integral inequalities}\label{integral}
+
+\begin{proof}[Proof of Theorem~\ref{functional}]
+Put $F(x)=u\phi(x)$ and $G(y)=u\psi(y/u)$. Then $F(x)+G(y)\ge\ip xy$ for all $x,y$. Let
+\[
+ L=\int_{\R^n\times\R^n}\exp\Big(-\frac{F(x)+G(y)-r\ip xy}{u}\Big)\dd x\dd y,\qquad Z=\int e^{-F}\int e^{-G}.
+\]
+The substitution $y=uy'$ gives $L=u^nJ_r(\phi,\psi)$ and $Z=u^n\int e^{-u\phi}\int e^{-u\psi}$. So \eqref{funceq} is equivalent to
+\begin{equation}\label{Feq}
+ L\ \le\ (2\pi)^{nr/(1+r)}\,u^{n/2}\,Z^{1/(1+r)} .
+\end{equation}
+If $e^{-F}$ or $e^{-G}$ vanishes almost everywhere, then $L=0$. If $Z=\infty$ there is nothing to prove. So let $0<Z<\infty$.
+
+For $R>0$ let $A_R=\{x:|x|\le R,\ F(x)\le R\}$ and $B_R=\{y:|y|\le R,\ G(y)\le R\}$, and let $L_R$ be the integral defining $L$ restricted to $A_R\times B_R$. Suppose that $A_R$ and $B_R$ have positive measure. On $A_R\times B_R$ we have $-R^2\le\ip xy\le F(x)+G(y)$, so $F$ and $G$ are bounded there, and the integrand is bounded above and below by positive constants. Let $P$ be the probability measure on $A_R\times B_R$ with density proportional to the integrand, the law of a pair $(X,Y)$ with marginals $\mu$ and $\nu$. These marginals have bounded densities with bounded supports, so Theorem~\ref{eot} applies to them. By the Gibbs variational principle, with $\eta=h(\mu)+h(\nu)$, $c'=\E_P\ip XY$ and $a=\E[F(X)+G(Y)]$,
+\[
+ \log L_R=h(P)-\frac{a-rc'}{u}=\eta-I(P)-\frac{a}{1+r}-\frac ru\,(a-c'),
+\]
+where we used $\frac1u=\frac1{1+r}+\frac ru$. The expectation $a$ depends only on the marginals, and $F(x)+G(y)\ge\ip xy$, so testing every coupling of $\mu$ and $\nu$ gives $a\ge M'$. The nonnegativity of the relative entropies of $\mu$ and $\nu$ with respect to the normalized restrictions of $e^{-F}$ to $A_R$ and of $e^{-G}$ to $B_R$ gives $\eta-a\le\log\big(\int_{A_R}e^{-F}\int_{B_R}e^{-G}\big)\le\log Z$. Using the first bound with weight $r/u$, the second with weight $1/(1+r)$, and then \eqref{tangent},
+\begin{align*}
+ \log L_R&\le \eta-\Big[I(P)+\frac ru\,(M'-c')\Big]-\frac{\eta-\log Z}{1+r}\\
+ &\le\frac{\log Z}{1+r}+\frac{nr}{1+r}\log2\pi+\frac n2\log u .
+\end{align*}
+As $R\to\infty$ the sets $A_R\times B_R$ increase to $\{F<\infty\}\times\{G<\infty\}$, and $L_R\to L$ by monotone convergence. This proves \eqref{Feq}, hence \eqref{funceq}.
+
+For the second assertion, suppose that $e^{-u\phi}$ has its barycentre at the origin. The functions $f=e^{-F}=e^{-u\phi}$ and $g=e^{-G}$ satisfy $f(x)g(y)\le e^{-\ip xy}$. By Lehec's inequality \cite[Theorem 2]{Le09}, $Z=\int f\int g\le(2\pi)^n$, and \eqref{funceq} gives $J_r(\phi,\psi)\le G_r$. If instead $e^{-u\psi}$ has its barycentre at the origin, then so has $g$, and the same argument applies.
+\end{proof}
+
+The inequality $J_r(\phi,\psi)\le G_r$ of Faifman's Conjecture 8.7 thus holds, for Borel functions without any convexity assumption, when the barycentre of $e^{-(1-r^2)\phi}$ is at the origin. Whenever $e^{-(1-r^2)\phi}$ has a barycentre, a translation achieves this centring.
+
+\begin{corollary}\label{translation}
+Let $\phi,\psi$ and $0<r<1$ be as in Theorem~\ref{functional}, and suppose that $e^{-(1-r^2)\phi}$ has a barycentre $\beta$. Then
+\begin{equation}\label{translated}
+ J_r\big(\phi(\,\cdot+\beta),\psi-\ip{\beta}{\,\cdot\,}\big)\ \le\ G_r .
+\end{equation}
+\end{corollary}
+\begin{proof}
+The functions $\phi_\beta=\phi(\,\cdot+\beta)$ and $\psi_\beta=\psi-\ip\beta{\,\cdot\,}$ satisfy $\phi_\beta(x)+\psi_\beta(y)\ge\ip{x+\beta}{y}-\ip\beta y=\ip xy$, and $e^{-(1-r^2)\phi_\beta}$ has its barycentre at the origin.
+\end{proof}
+
+For a convex function $\phi$ with $0<\int e^{-\phi}<\infty$ the hypothesis of Corollary~\ref{translation} holds, and with $\psi=\phi^*$ the left side of \eqref{translated} is $n!\,r^{-n}$ times Faifman's functional volume $\Mt_r(e^{-\phi},\beta)$ about the point $\beta$ \cite[Definition 8.3]{F}. The translated inequality \eqref{translated} is the analogue at radius $r$ of the existence of a Santal\'o point for functions \cite{AKM04}, \cite[Theorem 4]{Le09}, with an explicit centre.
+
+\section{Funk balls}\label{geometry}
+
+Let $K$ be a convex body with the origin in its interior. Write
+$\|x\|_K=\inf\{s>0:x\in sK\}$ for its gauge and put
+$\phi_K(x)=\|x\|_K^2/2$. Maximizing first at fixed gauge and then over
+the gauge gives $\phi_K^*=\phi_{K^\circ}$ (see also \cite[Section~2.1]{F}). Abbreviate
+$J_t(K)=J_t(\phi_K,\phi_{K^\circ})$, and put
+\[
+ I_K(r)=\int_{K\times K^\circ}(1-r\ip{x}{y})^{-n-1}\dd x\dd y,\qquad 0\le r<1 .
+\]
+For $z$ in the interior of $K$ the polar body of $K$ about $z$ is the image of $K^\circ$ under $w\mapsto w/(1-\ip wz)$ \cite[Lemma 2.1]{FVW}, and the Jacobian of this map is $(1-\ip wz)^{-n-1}$ by the matrix determinant lemma. Changing variables gives
+\begin{equation}\label{double}
+ \int_{rK}|(K-z)^\circ|\dd z=r^n\,I_K(r),
+\end{equation}
+a representation also used in \cite{FL}. It is the affine form of Faifman's projectively invariant description of the Holmes--Thompson volume of Funk geometry \cite[Proposition 3.9 and Lemma 3.10]{F}.
+
+\begin{lemma}\label{radial}
+Let $K\subset\R^n$ be a convex body with the origin in its interior and let $0\le r<1$. Let $m_X,m_Y$ be the means of the probability measure on $\R^n\times\R^n$ with density $e^{-\phi_K(x)-\phi_{K^\circ}(y)+r\ip xy}/J_r(K)$. Then
+\begin{align}
+ n!\, I_K(r)&=\frac{2}{\pi}\int_0^{\pi/2}
+ (\cos\theta)^n J_{r\cos\theta}(K)\dd\theta ,\label{angle}\\
+ J_r(K)\begin{pmatrix}m_X\\m_Y\end{pmatrix}
+ &=\sqrt{\frac{\pi}{2}}\,(n+1)!
+ \int_{K\times K^\circ}\frac{\left(\begin{smallmatrix}x\\y\end{smallmatrix}\right)}{(1-r\ip{x}{y})^{n+2}}\dd x\dd y.
+ \label{first}
+\end{align}
+\end{lemma}
+\begin{proof}
+Since $e^{-\phi_K(x)}=\int_0^\infty\sigma e^{-\sigma^2/2}\one_{\sigma K}(x)\dd\sigma$, every nonnegative Borel function $g$ satisfies
+$\int g\,e^{-\phi_K}=\int_0^\infty\sigma^{n+1}e^{-\sigma^2/2}\int_Kg(\sigma x)\dd x\dd\sigma$. Applying this in both variables, for $0\le t<1$,
+\begin{equation}\label{layers}
+ J_t(K)=\int_{K\times K^\circ}j(t\ip xy)\dd x\dd y,\qquad
+ j(z)=\int_0^\infty\!\!\int_0^\infty(\sigma\tau)^{n+1}e^{-(\sigma^2+\tau^2)/2+z\sigma\tau}\dd\sigma\dd\tau .
+\end{equation}
+Note that $\ip xy\le1$ on $K\times K^\circ$. Fix $z<1$. The map $(\sigma,\tau)\mapsto(p,w)=(\sigma\tau,\sigma-\tau)$ is a bijection from $(0,\infty)^2$ onto $(0,\infty)\times\R$, with $dp\dd w=(\sigma+\tau)\dd\sigma\dd\tau$ and $-(\sigma^2+\tau^2)/2+z\sigma\tau=-w^2/2-(1-z)p$. The factors $\sigma/(\sigma+\tau)$ and $\tau/(\sigma+\tau)$ are interchanged by $w\mapsto-w$ and add up to one. Hence, for every integer $k\ge0$,
+\begin{equation}\label{pw}
+\begin{split}
+ \int_0^\infty\!\!\int_0^\infty\sigma\,(\sigma\tau)^{k}e^{-(\sigma^2+\tau^2)/2+z\sigma\tau}\dd\sigma\dd\tau
+ &=\frac12\int_{\R}\int_0^\infty p^{k}e^{-w^2/2-(1-z)p}\dd p\dd w\\
+ &=\sqrt{\frac\pi2}\,\frac{k!}{(1-z)^{k+1}},
+\end{split}
+\end{equation}
+and the same holds with the factor $\tau$ in place of the first factor $\sigma$. In the same way as \eqref{layers}, $J_r(K)\,m_X$ is the integral over $K\times K^\circ$ of $x$ times the left side of \eqref{pw} with $k=n+1$ and $z=r\ip xy$, and $J_r(K)\,m_Y$ is the corresponding integral of $y$ times the same quantity. This gives \eqref{first}. For \eqref{angle} substitute $(\sigma\cos\theta,\sigma\sin\theta)=(\alpha,\beta)$ in $\int_0^{\pi/2}(\cos\theta)^nj(z\cos\theta)\dd\theta$. Since $\sigma^{n+1}(\cos\theta)^n\dd\sigma\dd\theta=\alpha^n\dd\alpha\dd\beta$, this integral equals
+\[
+ \int_0^\infty e^{-\beta^2/2}\dd\beta\int_0^\infty\!\!\int_0^\infty\tau\,(\alpha\tau)^ne^{-(\alpha^2+\tau^2)/2+z\alpha\tau}\dd\alpha\dd\tau
+ =\frac\pi2\,\frac{n!}{(1-z)^{n+1}}
+\]
+by \eqref{pw} with $k=n$. Taking $z=r\ip xy$ and integrating over $K\times K^\circ$ gives \eqref{angle}.
+\end{proof}
+
+The layer formula at the start of the proof gives $\int p\,e^{-\phi_K}=2^{(n+d)/2}\Gamma(1+(n+d)/2)\int_Kp$ for every homogeneous polynomial $p$ of degree $d$. Lehec used this to pass from functional Santal\'o inequalities to bodies \cite[proof of Corollary 3]{Le09}, and Faifman used it for even pairing moments \cite[Lemma 8.14, (12)]{F}, together with the moment expansion of the Funk volume of symmetric bodies \cite[(13)]{F}. Comparing the Taylor coefficients at $r=0$ of both sides of \eqref{angle} gives these relations for the pairing moments $\int_{K\times K^\circ}\ip xy^j\dd x\dd y$ in every degree $j$, and \eqref{angle} replaces the series by an angular average. It holds for every convex body with the origin in its interior.
+
+\begin{proof}[Proof of Theorem~\ref{body}]
+Let first $K$ be any convex body with the origin in its interior, and put $V=|K||K^\circ|/\omega_n^2$. We have $\ip xy\le\|x\|_K\|y\|_{K^\circ}\le\phi_K(x)+\phi_{K^\circ}(y)$, and for $u>0$ the formula in the proof of Lemma~\ref{radial} gives $\int e^{-u\phi_K}=u^{-n/2}\,2^{n/2}\Gamma(1+\frac n2)\,|K|=u^{-n/2}(2\pi)^{n/2}|K|/\omega_n$. So Theorem~\ref{functional}, applied to $\phi_K$ and $\phi_{K^\circ}$, reads
+\begin{equation}\label{star}
+ J_t(K)\ \le\ G_t\,V^{1/(1+t)},\qquad 0<t<1 .
+\end{equation}
+Suppose that $V\le1$. Then $V^{1/(1+t)}\le V^{1/(1+r)}$ for $0<t\le r$, and \eqref{angle} and \eqref{star} give
+\[
+ n!\,I_K(r)\ \le\ V^{1/(1+r)}\,\frac2\pi\int_0^{\pi/2}(\cos\theta)^nG_{r\cos\theta}\dd\theta=V^{1/(1+r)}\,n!\,I_{B_2^n}(r),
+\]
+where the last step is \eqref{angle} for the Euclidean ball, since $J_t(B_2^n)=G_t$. For the ball, $(B_2^n-z)^\circ$ is
+the ellipsoid $|y|-\ip{z}{y}\le1$. Completing the square with $A=I-zz^\top$ gives
+$(y-A^{-1}z)^\top A(y-A^{-1}z)\le(1-|z|^2)^{-1}$, with volume
+$\omega_n(1-|z|^2)^{-(n+1)/2}$ (see also \cite[Lemmas 7.4 and 8.1]{F}). Radial
+integration and \eqref{double} show that $r^nI_{B_2^n}(r)$ is the right side of \eqref{bodyeq}. We have proved \eqref{quant} for every convex body with the origin in its interior and $V\le1$.
+
+Now let the centroid of $K$ be the origin. The Santal\'o point of a convex body is at the origin exactly when its polar body has its centroid at the origin. Hence the origin is the Santal\'o point of $K^\circ$, and the Blaschke--Santal\'o inequality, applied to $K^\circ$, gives $V\le1$, with equality only if $K^\circ$, and hence $K$, is an ellipsoid \cite{San49,Pe85} (see \cite[Theorem 1]{FMZ}). For other proofs of the inequality for bodies with centroid at the origin see \cite{Lut91} and \cite[Corollary 3]{Le09}, and for elementary proofs of the equality case see \cite{SR81} for symmetric bodies and \cite{MP90} in general. So \eqref{quant} and \eqref{bodyeq} hold, and equality in \eqref{bodyeq} forces $V=1$, so that $K$ is an ellipsoid. Conversely, $I_K(r)$ is invariant under invertible linear maps of $K$, and every ellipsoid with centroid at the origin is a linear image of the ball.
+\end{proof}
+
+\begin{corollary}\label{centres}
+Let $K\subset\R^n$ be a convex body and let $0<r<1$.
+\begin{enumerate}
+\item If the origin is an interior point of $K$ and $|K||K^\circ|\le\omega_n^2$, then \eqref{quant} and \eqref{bodyeq} hold. This is the case when the origin is the Santal\'o point of $K$, and then equality in \eqref{bodyeq} holds only for ellipsoids.
+\item We have
+\[
+ \inf_{q\in\operatorname{int}K}\ \int_{q+r(K-q)}|(K-z)^\circ|\dd z\ \le\ n\omega_n^2\int_0^r\frac{s^{n-1}}{(1-s^2)^{(n+1)/2}}\dd s,
+\]
+with equality if and only if $K$ is an ellipsoid.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The first assertion was shown in the proof of Theorem~\ref{body}, since at its Santal\'o point a body has $|K||K^\circ|\le\omega_n^2$, with equality only for ellipsoids. For the second, take $q$ to be the centroid and apply Theorem~\ref{body} to $K-q$. If equality holds, then it holds in \eqref{bodyeq} for $K-q$, and $K$ is an ellipsoid. For an ellipsoid the infimum is attained at its centre \cite[Lemma 7.1]{F}.
+\end{proof}
+
+Part (2) is the conjecture stated in \cite[Conjecture 10]{FMZ}, whose radius is our $-\log(1-r)$. The infimum is attained at a unique point, the Funk--Santal\'o point of $K$ for the given radius \cite[Theorem 7.1]{FVW}.
+
+\begin{remark}\label{powers}
+For bodies with centroid at the origin, \eqref{star} gives $J_r(K)\le G_r$ in every dimension. This family of inequalities for squared gauges is equivalent to the family \eqref{bodyeq}. One direction follows from \eqref{angle}. For the other, let $k\ge1$ be an integer and consider the convex body
+$K_{[k]}=\{(x_1,\dots,x_k)\in(\R^n)^k:\sum_i\|x_i\|_K^2\le1\}$. It has centroid at the origin, since fixing all blocks but one leaves a dilate of $K$ in the remaining block. Its squared gauge is the sum of the squared gauges of the blocks, conjugation splits over the blocks, and so $J_t(K_{[k]})=J_t(K)^k$. If \eqref{bodyeq} holds for $K_{[k]}$ in dimension $nk$, then \eqref{angle} gives
+$\int_0^{\pi/2}[(\cos\theta)^nJ_{r\cos\theta}(K)]^k\dd\theta\le\int_0^{\pi/2}[(\cos\theta)^nG_{r\cos\theta}]^k\dd\theta\le\frac\pi2G_r^k$. Taking $k$-th roots and letting $k\to\infty$ bounds the continuous function in the first bracket by $G_r$, and its value at $\theta=0$ is $J_r(K)$.
+\end{remark}
+
+\begin{remark}\label{means}
+In this remark let $0<r<1$. The projective substitution used for \eqref{double} gives, for $a$ in the interior of $K$,
+\begin{equation}\label{shift}
+ I_{K-a}(r)=\int_{K\times K^\circ}
+ \big(1-r\ip{x}{y}-(1-r)\ip{a}{y}\big)^{-n-1}\dd x\dd y .
+\end{equation}
+By \eqref{first}, the gradient of $a\mapsto I_{K-a}(r)$ at $a=0$ is $C\,m_Y$ with $C=(1-r)J_r(K)/(\sqrt{\pi/2}\,n!)>0$. Thus $m_Y=0$ exactly when the origin is the critical point of the strictly convex function $q\mapsto\int_{q+r(K-q)}|(K-z)^\circ|\dd z$ \cite[Lemma 7.1]{F}, that is, the Funk--Santal\'o point of $K$ for this radius \cite[Theorem 7.1]{FVW}. For a body with centroid at the origin this is in general not the case, and the two means need not have a nonnegative product. For example, let $K$ be the pentagon with vertices $(1,-2)$, $(3,2)$, $(0,3)$, $(-3,2)$, $(-1,-2)$, translated by $-(0,\frac{37}{57})$ so that its centroid is the origin, and let $r=\frac12$. By symmetry the first coordinates of $m_X$ and $m_Y$ vanish. The second coordinates of $J_r(K)m_X/\sqrt{\pi/2}$ and $J_r(K)m_Y/\sqrt{\pi/2}$ lie in the intervals $(-0.310,-0.309)$ and $(0.050,0.051)$, by \eqref{first} and exact integration over the triangles spanned by the origin and the edges of $K$ and of $K^\circ$. So $\ip{m_X}{m_Y}<0$, and the inequality \eqref{corrected} of Theorem~\ref{upper} is weaker than $J_r(K)\le G_r$ for this body.
+\end{remark}
+
+\section{A sharp bound from the entropy of a coupling}\label{entropy}
+
+For a law $P$ of $(X,Y)$ in $\R^n\times\R^n$ with finite second moments,
+write $m_X=\E X$, $m_Y=\E Y$ and
+\[
+ c=\E\ip{X-m_X}{Y-m_Y},\qquad
+ M=\sup_{\pi}\E_\pi\ip{X-m_X}{Y-m_Y}.
+\]
+The supremum is over all couplings of the two marginals of $P$. Thus $c$
+uses the particular coupling, whereas $M$ depends only on its marginals.
+Write $h=h(P)$ for differential entropy, with value $-\infty$ if $P$ lacks
+a density or has no finite entropy, and set
+\[
+ N=\frac{n}{2\pi e}\exp(h/n),\qquad c_+=\max(c,0).
+\]
+
+In the notation of Theorem~\ref{eot}, $M=M'-\ip{m_X}{m_Y}$. The number $N$ is defined through the entropy of the joint law, and $N=n\Nt$ when $X$ and $Y$ are independent.
+
+\begin{theorem}\label{coupling}
+For every such $P$,
+\begin{equation}\label{transport}
+ M\ \ge\ \sqrt{c_+^2+N^2}.
+\end{equation}
+If $h$ is finite, equality holds precisely for Gaussian laws with
+arbitrary means and covariance
+\begin{equation}\label{gaussmatrix}
+ S=\begin{pmatrix} A&aI\\ aI&b^2 A^{-1}\end{pmatrix},
+ \qquad A\succ0,\quad 0\le a<b.
+\end{equation}
+\end{theorem}
+
+For independent $X,Y$, \eqref{transport} reads
+$M\ge n\exp((h(X)+h(Y))/n)/(2\pi e)$. This is the scale-optimized form
+of Fathi's symmetrized Talagrand inequality \cite[Theorem 1.1]{Fa18}.
+Indeed, after centring, the squared transport distance is
+$\E|X|^2+\E|Y|^2-2M$. Cancelling second moments gives
+$M\ge h(X)+h(Y)-n\log(2\pi)$, then applying this to $(tX,tY)$ and
+optimizing in $t>0$ gives the displayed bound. The proof below derives
+the joint-entropy version directly.
+Fathi's inequality is equivalent to Lehec's functional Blaschke--Santal\'o inequality \cite[Proposition 1.3]{Fa18}, \cite[Theorem 2]{Le09}. Other proofs and refinements are in \cite{CFM24,Con26}. The case $c\le0$ of Theorem~\ref{coupling} follows from Fathi's inequality and the subadditivity of entropy. The content of Theorem~\ref{coupling} is the gain from positive correlation and the description of the equality cases. The proof below does not use Fathi's inequality.
+
+It is useful to compare with the Gaussian saturation theorem of
+Courtade and Wang \cite[Theorem 2]{CW}. There the objective involves
+the sum of entropies of fixed marginal laws. Here the entropy and $c$
+belong to the same joint law, while $M$ optimizes over a new coupling.
+In particular, the direct attempt to apply their theorem to two
+joint laws on pairs $(x_i,y_i)$ with cost
+$\ip{x_1}{y_2}+\ip{x_2}{y_1}-r\sum_i\ip{x_i}{y_i}$, $r>0$,
+has infinite Gaussian constant by \cite[Proposition 11(i)]{CW}.
+The restriction to either single block is indefinite.
+
+\begin{proof}
+Write $Z=(X,Y)$ and $S=\Cov Z$. Suppose $h$ is finite, so $S\succ0$.
+The case $h=-\infty$ follows from $M\ge\max(c,0)$.
+
+\emph{A favourable direction.}
+Let $J$ interchange the two copies of $\R^n$. The matrix
+$S^{1/2}JS^{1/2}$ has $n$ positive and $n$ negative eigenvalues.
+Denote the means of the positive eigenvalues and the absolute values of
+the negative ones by $L$ and $U$, respectively. The trace, the
+arithmetic-geometric mean inequality on the two groups, and the Gaussian
+maximum entropy inequality give
+\[
+ L-U=2c/n,\qquad LU\ge(\det S)^{1/n}\ge (N/n)^2.
+\]
+For the last step one can take relative entropy with respect to the
+Gaussian having the same mean and covariance. In particular, for $c\ge0$
+and $F=\sqrt{c^2+N^2}$,
+\begin{equation}\label{lambda}
+ \lambda_{\max}(S^{1/2}JS^{1/2})\ge L\ge (c+F)/n.
+\end{equation}
+Take a unit eigenvector $v$ of the top eigenvalue, put
+$\ell=v^\top S^{-1/2}(Z-\E Z)$ and write
+$(a_1,a_2)=\E[(Z-\E Z)\ell]=S^{1/2}v$. Then $\E\ell=0$, $\E\ell^2=1$ and
+$2\ip{a_1}{a_2}$ is exactly this top eigenvalue.
+
+\emph{Splitting the law.}
+First consider laws supported on a fixed product of two closed balls
+of positive radius in $\R^n$. For $\delta>0$ maximize over this weakly
+compact space
+\[
+ D_\delta(P)=\sqrt{c_+^2+N^2}-M-\delta\operatorname{tr}S .
+\]
+A maximizer exists. Entropy is upper semicontinuous by lower semicontinuity
+of relative entropy to the uniform law on the product. This also follows
+from its variational formula as a supremum of continuous affine
+functionals for relative entropy. The other terms are continuous, since
+weak convergence on this product implies convergence in quadratic transport
+distance for both marginals and
+$2M=\E|X|^2+\E|Y|^2-W_2^2(P_X,P_Y)-2\ip{m_X}{m_Y}$.
+Here $P_X,P_Y$ are the marginals and $W_2$ is the quadratic transport distance. If the maximum is positive, its entropy is
+finite. We may take $c\ge0$ by replacing a negatively correlated coupling
+with independent marginals, which increases entropy and leaves $M$ and
+$\operatorname{tr}S$ fixed. Indeed finite relative entropy to a product
+Gaussian implies finite relative entropies of the marginals by projection.
+The increase of entropy upon taking their product is
+$H(P\,|\,P_X\otimes P_Y)$, positive unless the variables are independent.
+The product support restriction allows this replacement.
+
+For a bounded centred real $\ell$ let $dP_\pm=(1\pm t\ell)dP$ for
+sufficiently small $t$. Write an overbar for the average of the two
+values. With $(a_1,a_2)=\E[(Z-\E Z)\ell]$ we have
+\[
+ \bar c=c-t^2\ip{a_1}{a_2},\qquad
+ \overline{\operatorname{tr} S}
+ =\operatorname{tr}S-t^2(|a_1|^2+|a_2|^2),\qquad
+ \bar h=h-\tfrac12t^2\E\ell^2+o(t^2).
+\]
+The last identity follows by expanding $(1\pm t\ell)\log(1\pm t\ell)$.
+Also $\bar M\le M-t^2\ip{a_1}{a_2}$, since mixing two couplings of
+the split marginals gives a coupling of the original marginals. Indeed
+$M+\ip{m_X}{m_Y}$ is concave in $P$, while the averaged product of
+means is $\ip{m_X}{m_Y}+t^2\ip{a_1}{a_2}$.
+
+The map $(c,h)\mapsto \sqrt{c_+^2+N(h)^2}$ is convex, by convexity of both
+coordinates and monotonicity of the norm on the positive quadrant.
+At $c\ge0$ and finite $h$ its two derivatives are $c/F$ and $N^2/(nF)$,
+including at $c=0$. Its supporting plane yields
+\begin{align}
+ \liminf_{t\to0}\frac{\overline{D_\delta}-D_\delta(P)}{t^2}
+ &\ge \frac{F-c}{2F}
+   \left(2\ip{a_1}{a_2}-\frac{F+c}{n}\E\ell^2\right)
+       +\delta\big(|a_1|^2+|a_2|^2\big).\label{gain}
+\end{align}
+For the bounded linear test from \eqref{lambda} the bracket is nonnegative
+and the last term is positive, contradicting maximality. Letting
+$\delta$ decrease to zero proves \eqref{transport} for compact support.
+
+For the general finite-entropy case condition on growing products of balls.
+The conditional laws converge in quadratic transport distance and their
+entropies converge. Indeed if $p$ is the density, $p\log p$ is integrable
+by the second moment and finite entropy, and the normalization constants
+tend to one. This proves the bound in general.
+
+\emph{Equality.}
+For equality with finite entropy, $c<0$ is impossible by strict entropy
+increase under independent replacement. Apply \eqref{gain} with
+$\delta=0$ at an equality law, where its left side is nonpositive. The
+calculation holds for every bounded centred $\ell$ on the full space, and
+its right side is continuous in $L^2(P)$. Thus the same sign holds for
+the linear test by truncation and recentring. All inequalities leading
+to \eqref{lambda} are equalities. In particular $P$ is Gaussian, and the
+positive eigenvalues coincide, as do the negative ones.
+
+Put $a=c/n$, $b=F/n$. The two eigenvalues are $a\pm b$. Their quadratic
+equation gives
+\[
+ SJS=2aS+(b^2-a^2)J.
+\]
+Apply the paired changes $A^{-1/2}$ and $A^{1/2}$ to the two coordinates
+where $A=\Cov X$. These preserve the pairing and the equation. With
+$\Cov X=I$ in the new coordinates, the upper left and upper right blocks
+give $\Cov(X,Y)=aI+D$ with $D^\top=-D$, and $\Cov Y=b^2I-D^2$.
+For a standard Gaussian and a centred Gaussian with covariance $B$ the
+largest paired expectation is $\operatorname{tr} B^{1/2}$. Diagonalize
+$B$ and apply Cauchy--Schwarz coordinatewise, with attainment by the map
+$B^{1/2}$. Consequently $M=nb$ forces $D=0$. Undoing the changes gives
+\eqref{gaussmatrix}. Conversely the same calculation gives $M=nb$,
+$c=na$, $N=n\sqrt{b^2-a^2}$ in \eqref{gaussmatrix}.
+\end{proof}
+
+\begin{remark}\label{viaeot}
+The inequality \eqref{transport}, without its equality cases, also follows from Theorem~\ref{eot} and Fathi's inequality. Let $h$ be finite and both marginals centred. Fathi's inequality gives $h(X)+h(Y)-n\log2\pi\le M$. Inserting this and $I(P)=h(X)+h(Y)-h$ in \eqref{tangent} gives $M-rc\ge(1-r^2)\,[h-n\log(2\pi\sqrt{1-r^2})]$ for $0<r<1$. Applying this to $(tX,tY)$ and optimizing over $t>0$ gives $M-rc\ge\sqrt{1-r^2}\,N$, and the supremum of $rc+\sqrt{1-r^2}\,N$ over $0<r<1$ is $\sqrt{c_+^2+N^2}$.
+\end{remark}
+
+\section{A centring condition for functions}\label{functions}
+
+Let $0\le r<1$ and let $\phi,\psi:\R^n\to\R\cup\{+\infty\}$ be Borel functions with $\phi(x)+\psi(y)\ge\ip xy$. When $0<J_r(\phi,\psi)<\infty$, the \emph{joint law} is the probability measure on $\R^n\times\R^n$ whose density is the integrand of $J_r(\phi,\psi)$ divided by $J_r(\phi,\psi)$. We write $J_r$ for $J_r(\phi,\psi)$.
+
+\begin{theorem}\label{upper}
+Let $0\le r<1$. Suppose $\phi$ is proper lower semicontinuous convex,
+$\psi=\phi^*$, and $e^{-\phi},e^{-\psi}$ both have positive finite
+integrals. Then
+\begin{equation}\label{corrected}
+ \log(J_r(\phi,\psi)/G_r)\le -(1-r)\ip{m_X}{m_Y},
+\end{equation}
+where the means are those of the joint law. In particular $J_r\le G_r$
+if either joint marginal has zero mean. Equality in the latter
+bound under this centring holds exactly for
+$\phi(x)=\ip{x}{H x}/2+d$ with $H\succ0$ and $d$ constant.
+
+The bound $J_r\le G_r$ holds also for Borel functions $\phi,\psi$ with $\phi(x)+\psi(y)\ge\ip xy$ and
+$\phi$ even, with the same equality cases up to null sets.
+\end{theorem}
+
+At $r=0$ the joint law is the product of the normalized $e^{-\phi}$ and $e^{-\psi}$, and \eqref{corrected} becomes $\int e^{-\phi}\int e^{-\psi}\le(2\pi)^n\exp(-\ip{b(e^{-\phi})}{b(e^{-\psi})})$, where $b$ denotes the barycentre. This is a two-function instance of the barycentre-corrected Blaschke--Santal\'o inequality of Courtade and Wang \cite[Theorem 3]{CW}. For these pairs with one barycentre zero the bound is the functional Blaschke--Santal\'o inequality of Artstein-Avidan, Klartag and Milman \cite{AKM04}, in the form proved by Lehec \cite[Theorem~2]{Le09}. For even $\phi$ the bound at $r=0$ goes back to Ball \cite{Ba86}. The passage from Theorem~\ref{coupling} to \eqref{corrected} is the duality between transport-entropy inequalities and integral inequalities used by Fathi \cite[Section~2.2]{Fa18}. For even functions this proves the bound and equality statement of Conjecture~8.7 and, at positive radius, of Conjecture~8.9 \cite[Remark~8.10]{F}, with equality in the latter in the following precise sense. In the even single-function case $\psi=\phi^*$ with $f=e^{-\phi}\not\equiv0$, equality means that $f$ agrees almost everywhere with a centred Gaussian multiple and nowhere exceeds it. Indeed $\phi^*$, being lower semicontinuous and convex, then agrees everywhere with the dual quadratic, so $\phi\ge\phi^{**}$ gives the pointwise restriction. Conversely, agreement on a dense set and this restriction give exactly that conjugate. At $r=0$ Conjecture~8.9 is understood after division by $r^n$ and passage to the limit. Faifman proved the unconditional case \cite[Theorem 8.11 and Corollary 8.12]{F}.
+
+\begin{proof}
+The convex potentials in the first assertion are bounded below by
+$\epsilon |x|-C$ for some $\epsilon>0$. Indeed a sublevel with interior
+must be bounded by integrability, and convexity along rays then gives
+the estimate. The bound
+$\phi+\psi-r\ip{x}{y}\ge(1-r)(\phi+\psi)$ ensures finite second moments
+and finite entropy, as well as integrability of both potentials under
+the joint law. The same conclusions hold upon restricting to a product
+of sufficiently large balls.
+
+For any such joint law, including these restrictions, write $J$ for its
+normalizing integral. The expectation of $\phi(X)+\psi(Y)$ depends only
+on the two marginals and is at least $M+\ip{m_X}{m_Y}$ by the Fenchel
+constraint. Thus
+\begin{align*}
+ \log J
+ &=h-\E[\phi(X)+\psi(Y)]+r\E\ip{X}{Y}\\
+ &\le h-M+rc-(1-r)\ip{m_X}{m_Y}\\
+ &\le h-\sqrt{1-r^2}\,N-(1-r)\ip{m_X}{m_Y}\\
+ &\le \log G_r-(1-r)\ip{m_X}{m_Y}.
+\end{align*}
+The penultimate inequality uses Theorem~\ref{coupling} and the unit vector
+$(r,\sqrt{1-r^2})$. The last one maximizes
+$h-\sqrt{1-r^2}\, n e^{h/n}/(2\pi e)$ at
+$e^{h/n}=2\pi e/\sqrt{1-r^2}$.
+
+Equality implies that the joint law is Gaussian. Its density shows that
+$\phi$ and $\psi$ are quadratic up to affine terms, by fixing almost every
+value of the other variable. Convexity and lower semicontinuity give
+the identities everywhere, since a full-measure convex domain is all
+of $\R^n$. Write $\phi(x)=\ip{x}{Hx}/2+\ip{l}{x}+d$.
+Then $\psi(y)=\ip{y-l}{H^{-1}(y-l)}/2-d$ and the joint means are
+$-H^{-1}l/(1+r)$ and $l/(1+r)$. Either vanishes only for $l=0$.
+The converse is Gaussian integration.
+
+For the Borel assertion one may assume the integrals of both exponentials
+are positive, otherwise the joint integral vanishes. Take
+$\phi^{**}\le\phi$ and $\phi^*\le\psi$. The latter is even and finite on a
+set of positive measure, as is $\phi^{**}$. Their domains therefore contain
+balls about zero. Testing the conjugates on smaller balls gives linear
+growth and hence integrability. The new joint density is invariant under
+$(x,y)\mapsto(-x,-y)$. Equality requires equality in both replacements
+almost everywhere, since the final equality densities are positive everywhere.
+\end{proof}
+
+\section{The two Gaussian scales}\label{scales}
+
+Write $u=1-r^2$, let $\gamma$ be standard Gaussian probability on $\R^n$,
+and let $\gamma_u=N(0,u I_n)$. Use the change
+$\phi(x)=\Phi(\sqrt{u}\,x)/u$, so $\phi^*(y)=\Phi^*(\sqrt{u}\,y)/u$.
+The centring constraint is now
+\begin{equation}\label{centring}
+ \int z e^{-\Phi(z)/u}\dd z=0.
+\end{equation}
+In the integral defining $\Ff_r$ the Gaussian reference pair $(X,Y)$,
+after scaling by $\sqrt{u}$, has standard Gaussian marginals and
+$\E XY^\top=rI_n$. Consequently
+\begin{equation}\label{ratio}
+ \Ff_r(\phi)=\E\exp\left(
+ -\frac{\Phi(X)-q(X)+\Phi^*(Y)-q(Y)}{u}\right).
+\end{equation}
+
+\begin{lemma}\label{variation}
+For any real polynomial $h$ satisfying
+\begin{equation}\label{linear}
+ \int z h(z)\dd\gamma_u(z)=0
+\end{equation}
+there is a smooth curve of polynomial potentials $\Phi_t$ with
+$\Phi_0=q$, $\dot\Phi_0=h$, $\nabla^2\Phi_t\ge I_n/2$, satisfying
+\eqref{centring} exactly. Along this curve $\Ff_r(\phi_t)$ has first
+derivative zero at zero and second derivative $Q_r(h)/u^2$, where
+\begin{equation}\label{Q}
+ Q_r(h)=\E(h(X)-h(Y))^2-u\E|\nabla h(X)|^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $d=\max(2,\deg h)$, using $d=2$ for the zero polynomial. Take $B\ge1$
+so that $\|\nabla^2h(z)\|_{\rm op}\le B(1+|z|^2)^{(d-2)/2}$. Define
+\[
+ P_t(z)=q(z)+t h(z)+B^2t^2(1+|z|^2)^{d-1}.
+\]
+For $w=B|t|(1+|z|^2)^{(d-2)/2}$ the Hessian is bounded below by
+$(1-w+2(d-1)w^2)I_n\ge I_n/2$. Let $m_t$ be the barycentre of
+$e^{-P_t/u}$, and put $\Phi_t(z)=P_t(z+m_t)$. The uniform quadratic
+lower bound up to a constant on $|t|\le1$ follows by the Hessian bound and
+boundedness of $P_t(0),\nabla P_t(0)$. This justifies differentiating all
+the integrals for $m_t$ by polynomial times Gaussian domination. We have
+$m_0=0$ and $\dot m_0=-\int z h(z)\dd\gamma_u(z)/u=0$. Hence the centring
+is exact and the first variation of $\Phi$ is unchanged.
+
+The maximizer $z_t(y)$ in $\Phi_t^*(y)$ is uniquely specified by
+$\nabla\Phi_t(z_t)=y$. It depends smoothly on $t$ and satisfies
+$|z_t|\le 2|y-\nabla\Phi_t(0)|$. Differentiation gives
+\[
+ \partial_t\Phi_t^*(y)=-\dot\Phi_t(z_t),\qquad
+ \partial_t^2\Phi_t^*(y)=-\ddot\Phi_t(z_t)
+   +\nabla\dot\Phi_t(z_t)^\top
+   (\nabla^2\Phi_t(z_t))^{-1}\nabla\dot\Phi_t(z_t).
+\]
+In particular the first two derivatives at zero are $-h(y)$ and
+$-\ddot\Phi_0(y)+|\nabla h(y)|^2$. Both derivatives are bounded by polynomials
+in $|y|$ locally uniformly in $t$. For domination in \eqref{ratio}, combine
+its integrand with the joint Gaussian density. Fenchel's inequality gives
+\[
+ \Phi_t(x)+\Phi_t^*(y)-r\ip{x}{y}
+ \ge (1-r)(\Phi_t(x)+\Phi_t^*(y)).
+\]
+Uniformly for small $t$ we have $\Phi_t(x)\ge |x|^2/8-C$ and
+$\Phi_t^*(y)\ge |y|-C$, the latter by testing on the unit ball. Thus the
+two differentiations are legitimate. The two marginals in \eqref{ratio}
+coincide, so the first derivative vanishes and the terms involving
+$\ddot\Phi_0$ cancel. This yields \eqref{Q}.
+\end{proof}
+
+\section{A cubic example}\label{cubicsec}
+
+Choose
+\[
+ h(z)=z_1\big(|z|^2-(n+2)u\big).
+\]
+The Gaussian second and fourth moments give \eqref{linear}. Under
+$\gamma$ this polynomial splits into $(n+2)r^2 z_1$ and
+$z_1(|z|^2-(n+2))$. These are orthogonal Hermite components of degrees one
+and three. The latter has squared norm $6+2(n-1)=2(n+2)$, by writing it
+as $z_1^3-3z_1+\sum_{i=2}^n z_1(z_i^2-1)$.
+
+For clarity, on Hermite degree $k$ the quadratic form \eqref{Q} multiplies
+the squared $L^2(\gamma)$ norm by
+\begin{equation}\label{mult}
+ 2(1-r^k)-k(1-r^2).
+\end{equation}
+Indeed, multiplying the generating functions
+$e^{a\cdot X-|a|^2/2},e^{b\cdot Y-|b|^2/2}$ and taking expectations gives
+$e^{r a\cdot b}$. Comparing coefficients proves the correlation formula,
+and differentiating the generating function in the spatial variable gives
+the factor $k$ for the gradient energy.
+Thus Lemma~\ref{variation} yields
+\begin{equation}\label{cubic}
+ \left.\frac{d^2}{dt^2}\Ff_r(\phi_t)\right|_{t=0}
+ =\frac{n+2}{(1+r)^2}\big((n+2)r^4-2(1+2r)\big).
+\end{equation}
+For instance $n=5$, $r=24/25$ gives $41182/214375>0$. This proves
+part 2 of Theorem~\ref{main} for both signs of sufficiently small nonzero
+$t$. At any fixed $r$, fix one such example in dimension $d$ with ratio
+$R>1$. Potentials on orthogonal factors add, their Legendre transforms
+add, and the ratios multiply. Taking $\lfloor n/d\rfloor$ copies and
+quadratic potentials in the remaining dimensions gives the exponential
+claim, for example with $c_r=R^{1/(2d)}$ and $n>2d$.
+
+\section{A planar example and the exact second-variation threshold}\label{planar}
+
+Use the Laguerre polynomials specified by
+\[
+ \sum_{m\ge0} L_m^{a}(t)w^m=(1-w)^{-1-a}
+        \exp\left(\frac{-tw}{1-w}\right),\qquad a=n/2.
+\]
+Set
+\[
+ P_{m,i}(z)=z_i L_m^{n/2}(|z|^2/2),\quad
+ b_m=\frac{(1+n/2)(2+n/2)\cdots(m+n/2)}{m!},\quad b_0=1.
+\]
+These polynomials have Hermite degree $2m+1$. In fact
+\[
+ \int P_{m,i}(z)e^{a'\cdot z-|a'|^2/2}\dd\gamma(z)
+ =a'_i\frac{(-|a'|^2/2)^m}{m!},
+\]
+as follows by summing over $m$ and completing the Gaussian square. For
+$Z$ with law $\gamma_u$, two further identities are
+\begin{equation}\label{lag}
+ \|P_{m,i}\|_2^2=b_m,\qquad
+ \E[Z_j P_{m,i}(Z)]=u\delta_{ij}b_m r^{2m}.
+\end{equation}
+For the first, the inner product of the two generating functions for
+indices $i,j$ and variables $w,v$ is
+$\delta_{ij}(1-wv)^{-1-n/2}$. For the second the generating function is
+$u\delta_{ij}(1-r^2 w)^{-1-n/2}$. Both follow by Gaussian integration
+near zero.
+
+For $m\ge1$ write
+\[
+ D_m(r)=\frac{(2m+1)(1-r^2)-2(1-r^{2m+1})}{(1-r)^2}
+       =2m-1+2\sum_{j=1}^{2m-1}(2m-j)r^j.
+\]
+In particular $0<D_m(r)\le D_m(1)=4m^2-1$ by polynomial continuation.
+Degree one has multiplier $(1-r)^2$ in \eqref{mult}.
+
+For $n=2$ take the explicit polynomial of degree nine
+\[
+ h(z)=A z_1-\sum_{m=1}^4\frac{P_{m,1}(z)}{4m^2-1},\qquad
+ A=\sum_{m=1}^4\frac{(m+1) r^{2m}}{4m^2-1}.
+\]
+Equation \eqref{lag} gives \eqref{linear}. For $r\ge199/200$ we have
+$A>26/25$ by substitution at the left endpoint, and hence
+\[
+ \frac{Q_r(h)}{(1-r)^2}
+ = A^2-\sum_{m=1}^4\frac{(m+1)D_m(r)}{(4m^2-1)^2}
+ \ge A^2-\frac{334}{315}>0 .
+\]
+Lemma~\ref{variation} and the addition of Gaussian factors give part 1
+of Theorem~\ref{main}.
+
+\begin{theorem}\label{threshold}
+The quadratic form $Q_r$ has a positive direction on
+$W^{1,2}(\gamma)$ subject to \eqref{linear} if and only if
+\[
+ S_n(r):=\sum_{m\ge1}\frac{b_m r^{4m}}{D_m(r)}>1.
+\]
+Whenever this holds a polynomial direction suffices. For $n\ge2$ there
+is a unique threshold $r_n\in(0,1)$, with $S_n(r)>1$ exactly for
+$r>r_n$. For $n=1$ there is no such direction.
+\end{theorem}
+\begin{proof}
+Constant and degree two components have zero multiplier. All degrees
+$k>2$ have negative multiplier by integrating
+$2k(s^{k-1}-s)$ from $s=r$ to $1$. The spectral computation extends
+to $W^{1,2}(\gamma)$ by the Hermite expansion. Explicitly, Gaussian
+integration by parts expresses the Hermite coefficients of each weak
+derivative as those of $h$ with the index increased by one and multiplied
+by the square root of the increased index in the orthonormal convention.
+Parseval then gives the gradient energy by summing over the coordinates.
+
+The representer in $L^2(\gamma)$ of $h\mapsto \int z_i h(z)\dd\gamma_u(z)/u$
+is
+\[
+ z_i u^{-1-n/2}\exp(-r^2|z|^2/(2u))
+       =\sum_{m\ge0}r^{2m}P_{m,i}(z).
+\]
+This follows from the generating function and square summability by
+\eqref{lag}. Write the projection of $h$ on the indicated orthogonal
+family as $\sum_{m,i}c_{m,i}P_{m,i}$. Discarding the orthogonal complement
+does not decrease $Q_r$ and preserves the constraints. They say
+$c_{0,i}=-\sum_{m\ge1}b_m r^{2m}c_{m,i}$. Cauchy--Schwarz gives
+\[
+ c_{0,i}^2\le S_n(r)\sum_{m\ge1} b_m D_m(r)c_{m,i}^2.
+\]
+This proves necessity. If a finite partial sum $S_{n,M}$ exceeds one,
+choose $c_{m,1}=-r^{2m}/D_m(r)$ for $1\le m\le M$,
+$c_{0,1}=S_{n,M}$, and zero otherwise. The resulting value of
+$Q_r/(1-r)^2$ is $S_{n,M}(S_{n,M}-1)>0$.
+
+Each summand is strictly increasing by the polynomial expression for
+$D_m$. The series converges locally uniformly for $0\le r<1$ and vanishes
+at zero. Its limit at one is infinite for $n\ge2$ since $b_m\ge m+1$.
+For $n=1$ this limit is
+\[
+ \sum_{m\ge1}\frac{\binom{2m}{m}}{4^m(2m-1)}=1
+\]
+by the power series of $1-\sqrt{1-z}$ at $z\uparrow1$.
+\end{proof}
+
+Theorem~\ref{threshold} is a second-order statement. Nonpositivity of
+the quadratic form alone gives no global conclusion.
+
+\begin{remark}\label{rn}
+By Lemma~\ref{variation} and Theorem~\ref{threshold}, potentials as in Theorem~\ref{main} exist for every $n\ge2$ and every $r_n<r<1$. The first term of the series shows that $S_n(r)>1$ whenever \eqref{cubicthreshold} holds, so $r_n\to0$ as $n\to\infty$. Numerically, $r_2\approx0.962$, $r_3\approx0.918$ and $r_5\approx0.847$.
+\end{remark}
+
+\subsection*{Ancillary files}
+The directory \texttt{anc} contains three standard-library Python programs. All assertions use exact arithmetic. The program \texttt{check\_examples.py} checks the cubic and planar examples at specified parameters from Gaussian moments, independently of the spectral evaluation. The program \texttt{pentagon.py} certifies the enclosures of Remark~\ref{means}. The program \texttt{check\_algebra.py} tests the finite algebraic identities used in Sections~\ref{geometry} to~\ref{functions}. Apart from the enclosures of Remark~\ref{means}, no statement of the paper depends on these programs.
+
+\raggedbottom
+\begin{thebibliography}{99}
+
+\bibitem{AKM04}
+S.~Artstein-Avidan, B.~Klartag and V.~Milman,
+\href{https://doi.org/10.1112/S0025579300015497}{\emph{The Santal\'o point of a function, and a functional form of the Santal\'o inequality}},
+Mathematika \textbf{51} (2004), 33--48.
+
+\bibitem{Ba86}
+K.~Ball,
+\emph{Isometric problems in $\ell_p$ and sections of convex sets},
+doctoral thesis, University of Cambridge, 1986.
+
+\bibitem{BPS}
+K.~J. B\"or\"oczky, K.~Patsalos and C.~Saroglou,
+\emph{On Ball's conjectured Santal\'o type inequality},
+preprint, \arx{2602.20325v3}, 2026.
+
+\bibitem{CCE09}
+E.~A. Carlen and D.~Cordero-Erausquin,
+\href{https://doi.org/10.1007/s00039-009-0001-y}{\emph{Subadditivity of the entropy and its relation to Brascamp--Lieb type inequalities}},
+Geom. Funct. Anal. \textbf{19} (2009), 373--405.
+
+\bibitem{CPT}
+G.~Carlier, P.~Pegon and L.~Tamanini,
+\href{https://doi.org/10.1007/s00526-023-02455-0}{\emph{Convergence rate of general entropic optimal transport costs}},
+Calc. Var. Partial Differential Equations \textbf{62} (2023), no.~4, Paper No.~116.
+\arx{2206.03347v1}. Theorem numbers refer to the arXiv version.
+
+\bibitem{CR}
+G.~Conforti and L.~Ripani,
+\href{https://doi.org/10.3150/19-BEJ1163}{\emph{Around the entropic Talagrand inequality}},
+Bernoulli \textbf{26} (2020), no.~2, 1431--1452.
+\arx{1809.02062v2}. The remark number refers to the arXiv version.
+
+\bibitem{Con26}
+R.~Cont,
+\emph{Legendre duality and a sharp symmetrised transport inequality for continuous martingales},
+\arx{2612.21277v1}, 2026.
+
+\bibitem{CFM24}
+T.~A. Courtade, M.~Fathi and D.~Mikulincer,
+\href{https://doi.org/10.5802/crmath.681}{\emph{Stochastic proof of the sharp symmetrized Talagrand inequality}},
+C. R. Math. Acad. Sci. Paris \textbf{362} (2024), 1779--1784.
+
+\bibitem{CW}
+T.~A. Courtade and E.~Wang,
+\emph{Generalized Blaschke--Santal\'o-type inequalities, without symmetry restrictions},
+\arx{2509.08998v1}, 2025.
+
+\bibitem{Csi75}
+I.~Csisz\'ar,
+\href{https://doi.org/10.1214/aop/1176996454}{\emph{$I$-divergence geometry of probability distributions and minimization problems}},
+Ann. Probab. \textbf{3} (1975), 146--158.
+
+\bibitem{CK78}
+I.~Csisz\'ar and J.~K\"orner,
+\href{https://doi.org/10.1109/TIT.1978.1055892}{\emph{Broadcast channels with confidential messages}},
+IEEE Trans. Inform. Theory \textbf{24} (1978), 339--348.
+
+\bibitem{EGK11}
+A.~El Gamal and Y.-H. Kim,
+\href{https://doi.org/10.1017/CBO9781139030687}{\emph{Network information theory}},
+Cambridge University Press, Cambridge, 2011.
+
+\bibitem{F}
+D.~Faifman,
+\href{https://doi.org/10.4310/jdg/1717356157}{\emph{A Funk perspective on billiards, projective geometry and Mahler volume}},
+J. Differential Geom. \textbf{127} (2024), no.~1, 161--212.
+\arx{2012.12159v3}. Statement, equation and page numbers refer to the arXiv version.
+
+\bibitem{FVW}
+D.~Faifman, C.~Vernicos and C.~Walsh,
+\href{https://doi.org/10.2140/gt.2025.29.3773}{\emph{Volume growth of Funk geometry and the flags of polytopes}},
+Geom. Topol. \textbf{29} (2025), no.~7, 3773--3811.
+\arx{2306.09268v1}. Statement and section numbers refer to the arXiv version.
+
+\bibitem{Fa18}
+M.~Fathi,
+\href{https://doi.org/10.1214/18-ECP179}{\emph{A sharp symmetrized form of Talagrand's transport-entropy inequality for the Gaussian measure}},
+Electron. Commun. Probab. \textbf{23} (2018), 1--9.
+\arx{1806.06389v1}. Statement and section numbers refer to the arXiv version.
+
+\bibitem{Fa19}
+M.~Fathi,
+\href{https://doi.org/10.1214/18-AOP1305}{\emph{Stein kernels and moment maps}},
+Ann. Probab. \textbf{47} (2019), no.~4, 2172--2185.
+\arx{1804.04699v3}. The theorem number refers to the arXiv version.
+
+\bibitem{FL}
+M.~Fradelizi and C.~Lin,
+\emph{On the symmetric Mahler conjecture in Funk geometry},
+\arx{2612.35348v1}, 2026.
+
+\bibitem{FMZ}
+M.~Fradelizi, M.~Meyer and A.~Zvavitch,
+\href{https://doi.org/10.1515/9783110775389-005}{\emph{Volume product}},
+in: Harmonic analysis and convexity, De Gruyter, Berlin, 2023, 163--222.
+\arx{2301.06131v1}. Statement and section numbers refer to the arXiv version.
+
+\bibitem{GLR}
+I.~Gentil, C.~L\'eonard and L.~Ripani,
+\href{https://doi.org/10.5802/afst.1546}{\emph{About the analogy between optimal transport and minimal entropy}},
+Ann. Fac. Sci. Toulouse Math. (6) \textbf{26} (2017), no.~3, 569--600.
+\arx{1510.08230v2}. The corollary number refers to the arXiv version.
+
+\bibitem{Hoe40}
+W.~Hoeffding,
+\emph{Ma\ss stabinvariante Korrelationstheorie},
+Schr. Math. Inst. u. Inst. Angew. Math. Univ. Berlin \textbf{5} (1940), 181--233.
+
+\bibitem{Kit}
+K.~Kitamura,
+\emph{Funk volume and Kalai's flag conjecture},
+online manuscript, 2026,
+\href{https://github.com/KitaKen1/funk-volume-kalai-flags}{\nolinkurl{github.com/KitaKen1/funk-volume-kalai-flags}}.
+
+\bibitem{Le09}
+J.~Lehec,
+\href{https://doi.org/10.1016/j.crma.2008.11.015}{\emph{A direct proof of the functional Santal\'o inequality}},
+C. R. Math. Acad. Sci. Paris \textbf{347} (2009), 55--58.
+\arx{1011.2140v1}.
+
+\bibitem{LCCV}
+J.~Liu, T.~A. Courtade, P.~Cuff and S.~Verd\'u,
+\emph{Information-theoretic perspectives on Brascamp--Lieb inequality and its reverse},
+\arx{1702.06260v3}, 2017.
+See also
+\href{https://doi.org/10.3390/e20060418}{\emph{A forward-reverse Brascamp--Lieb inequality: entropic duality and Gaussian optimality}},
+Entropy \textbf{20} (2018), no.~6, 418. Equation numbers refer to the arXiv paper.
+
+\bibitem{Lut91}
+E.~Lutwak,
+\href{https://doi.org/10.1016/0001-8708(91)90049-D}{\emph{Extended affine surface area}},
+Adv. Math. \textbf{85} (1991), 39--68.
+
+\bibitem{MS}
+H.~Malamut and M.~Sylvestre,
+\href{https://doi.org/10.1137/23M1591554}{\emph{Convergence rates of the regularized optimal transport: disentangling suboptimality and entropy}},
+SIAM J. Math. Anal. \textbf{57} (2025), no.~3, 2533--2558.
+\arx{2306.06940v3}. Equation numbers refer to the arXiv version.
+
+\bibitem{MGM}
+A.~Mallasto, A.~Gerolin and H.~Q. Minh,
+\href{https://doi.org/10.1007/s41884-021-00052-8}{\emph{Entropy-regularized $2$-Wasserstein distance between Gaussian measures}},
+Inf. Geom. \textbf{5} (2022), 289--323.
+
+\bibitem{MP90}
+M.~Meyer and A.~Pajor,
+\href{https://doi.org/10.1007/BF01199119}{\emph{On the Blaschke--Santal\'o inequality}},
+Arch. Math. (Basel) \textbf{55} (1990), 82--93.
+
+\bibitem{NT22}
+S.~Nakamura and H.~Tsuji,
+\emph{Hypercontractivity beyond Nelson's time and its applications to Blaschke--Santal\'o inequality and inverse Santal\'o inequality},
+\arx{2212.02866v1}, 2022.
+
+\bibitem{Nel73}
+E.~Nelson,
+\href{https://doi.org/10.1016/0022-1236(73)90025-6}{\emph{The free Markoff field}},
+J. Funct. Anal. \textbf{12} (1973), 211--227.
+
+\bibitem{Nu}
+M.~Nutz,
+\emph{Introduction to entropic optimal transport},
+lecture notes, Columbia University, version of 5 December 2022,
+\href{https://www.math.columbia.edu/~mnutz/docs/EOT_lecture_notes.pdf}{\nolinkurl{www.math.columbia.edu/~mnutz/docs/EOT_lecture_notes.pdf}}.
+
+\bibitem{Pei}
+Y.~R. Pei,
+\emph{Entropic self-transport, Gaussian observations and the Pinsker factor},
+\href{https://hexagonmath.org/2612.05708v1}{Hexagon 2612.05708v1}, 22 December 2026.
+First posted on Zenodo, 12 December 2026, \href{https://doi.org/10.5281/zenodo.25129171}{doi:10.5281/zenodo.25129171}.
+
+\bibitem{Pe85}
+C.~M. Petty,
+\href{https://doi.org/10.1111/j.1749-6632.1985.tb14545.x}{\emph{Affine isoperimetric problems}},
+Ann. New York Acad. Sci. \textbf{440} (1985), 113--127.
+
+\bibitem{Ri17}
+O.~Rioul,
+\href{https://doi.org/10.1109/ITA.2017.8023467}{\emph{Optimal transportation to the entropy-power inequality}},
+2017 Information Theory and Applications Workshop (ITA), IEEE, 2017, 1--5.
+\arx{1701.08534v2}.
+
+\bibitem{RT93}
+L.~R\"uschendorf and W.~Thomsen,
+\href{https://doi.org/10.1016/0167-7152(93)90257-J}{\emph{Note on the Schr\"odinger equation and $I$-projections}},
+Statist. Probab. Lett. \textbf{17} (1993), no.~5, 369--375.
+
+\bibitem{SR81}
+J.~Saint-Raymond,
+\emph{Sur le volume des corps convexes sym\'etriques},
+S\'eminaire d'Initiation \`a l'Analyse, 1980--81, Universit\'e Paris VI, 1981.
+
+\bibitem{San49}
+L.~A. Santal\'o,
+\emph{Un invariante afin para los cuerpos convexos del espacio de $n$ dimensiones},
+Portugal. Math. \textbf{8} (1949), 155--161.
+
+\bibitem{Sau19}
+A.~Saumard,
+\href{https://doi.org/10.3150/19-BEJ1117}{\emph{Weighted Poincar\'e inequalities, concentration inequalities and tail bounds related to Stein kernels in dimension one}},
+Bernoulli \textbf{25} (2019), no.~4B, 3978--4006.
+\arx{1804.03926v3}. Equation numbers refer to the arXiv version.
+
+\bibitem{SW19}
+A.~Saumard and J.~A. Wellner,
+\href{https://doi.org/10.3150/18-BEJ1036}{\emph{On the isoperimetric constant, covariance inequalities and $L_p$-Poincar\'e inequalities in dimension one}},
+Bernoulli \textbf{25} (2019), no.~3, 1794--1815.
+
+\bibitem{Tho}
+N.~Tholozan,
+\href{https://doi.org/10.1215/00127094-00000010X}{\emph{Volume entropy of Hilbert metrics and length spectrum of Hitchin representations into $\mathrm{PSL}(3,\mathbb R)$}},
+Duke Math. J. \textbf{166} (2017), no.~7, 1377--1403.
+
+\bibitem{VV}
+A.~V\'azquez Velasco,
+\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/3337e9de643a24cc66847b7cbe7a041621b3daa0/results/discrete-geometry-and-tilings/s0226-paouris-fourth-pairing/PROOF.md}{\emph{Sharp fourth polar pairing moments in every dimension}},
+kiwi-math-slopdrop, result S0226, revision 3337e9d, 2026.
+
+\bibitem{VW}
+C.~Vernicos and C.~Walsh,
+\href{https://doi.org/10.24033/asens.2482}{\emph{Flag-approximability of convex bodies and volume growth of Hilbert geometries}},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{54} (2021), no.~5, 1297--1314.
+
+\end{thebibliography}
+\end{document}
