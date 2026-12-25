@@ -1,0 +1,1306 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Sharp asymptotics for vertex isoperimetry in Johnson graphs},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Combinatorics, December 2026},
+  pdfkeywords={Johnson graph, vertex-isoperimetric problem, Gaussian isoperimetric profile, stability, shifting, treewidth, pathwidth, bandwidth, Hamming ball, 05D05, 05C35, 05C78, 60C05}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\pw}{\operatorname{pw}}
+\newcommand{\bw}{\operatorname{bw}}
+\newcommand{\sep}{\operatorname{sep}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\KL}[2]{D(#1\,\|\,#2)}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand{\datename}{\textit{Dated}}
+\title[Vertex isoperimetry in Johnson graphs]{Sharp asymptotics for vertex isoperimetry in Johnson graphs}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 05D05. Secondary 05C35, 05C78, 60C05}
+\keywords{Johnson graph, vertex-isoperimetric problem, Gaussian isoperimetric profile, stability, shifting, treewidth, pathwidth, bandwidth, Hamming ball}
+
+\begin{document}
+\begin{abstract}
+In the Johnson graph $J(n,r)$ two $r$-subsets of an $n$-set are adjacent if they differ by one exchange. Write $V=\binom nr$, $s^2=r(n-r)/n$ and let $I=\varphi\circ\Phi^{-1}$ be the Gaussian isoperimetric profile. As $s\to\infty$, the minimum outer vertex boundary at size $m$ is $(1+o(1))\,2I(m/V)V/s$ uniformly when $\log(1/\min(m/V,1-m/V))=o(s^2)$. One explicit order attains this bound asymptotically at every such size. Every asymptotically optimal family of fixed interior density is close, without compression, to a threshold on the number of elements in some half of the ground set. Taking $r\le n/2$ by complementation, suppose $r/n$ converges and $\log(V/m)/r$ tends to a positive finite rate below the limiting value of $(\log V)/r$. Then the minimum closed neighbourhood size divided by $m$ tends to a constant given by a two-parameter variational problem. When $r/n$ has a positive limit, this answers a question of Eriksson in this range. The balanced separation number, treewidth, pathwidth and bandwidth are all asymptotic to $(2/\pi)^{1/2}V/s$, and near-optimal balanced separators leave a component close to a half-count threshold. We also find the sharp boundary constant inside Hamming balls of diverging radius at fixed interior density.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}\label{intro}
+
+Two $r$-subsets of $[n]=\{1,\dots,n\}$ are adjacent in the Johnson graph $J(n,r)$ when one exchange takes one to the other, that is, when they share $r-1$ elements. For a family $\cA$ of vertices let $N_j(\cA)$ be the set of vertices at distance at most $j$ from $\cA$, write $N=N_1$, and let $\partial\cA=N(\cA)\setminus\cA$ be the outer vertex boundary. Radii $j$ are nonnegative integers, $N_0(\cA)=\cA$ and $N_j(\varnothing)=\varnothing$. The vertex-isoperimetric problem for $J(n,r)$ asks for
+\[
+ \nu_j(m)=\min\{|N_j(\cA)|:\ |\cA|=m\},\qquad \nu=\nu_1 .
+\]
+Bollob\'as and Leader \cite{BL} pose the case $j=1$ in this form. Leader lists it among the open problems of the area and Harper attributes it to Shapozenko, as recalled in \cite[\S1]{DSV}. We determine $\nu_j(m)$ asymptotically, with sharp constants, in the regimes stated below. We do not solve the problem exactly.
+
+\subsection{Notation}
+Complementing every vertex is an isomorphism from $J(n,r)$ to $J(n,n-r)$. Unless we say otherwise we therefore take $1\le r\le n/2$. Throughout,
+\[
+ V=\binom nr,\qquad p=\frac rn,\qquad w=p(1-p),\qquad s^2=nw=\frac{r(n-r)}n ,
+\]
+so that $r/2\le s^2\le r$. We write $\mu$ for the uniform probability on the vertices, $X$ for a uniform random vertex, and $\varphi,\Phi$ for the standard normal density and distribution function. The Gaussian isoperimetric profile is
+\[
+ I(a)=\varphi(\Phi^{-1}(a))\quad(0<a<1),\qquad I(0)=I(1)=0 .
+\]
+For a size $0<m<V$, or a family of that size, we put $a=m/V$ and $\rho=\min(a,1-a)$. Logarithms are natural, and $h(x)=-x\log x-(1-x)\log(1-x)$ is the binary entropy. We use $0\log0=0$ and continuous endpoint values for entropy and divergence.
+
+Limits are taken as $r\to\infty$, with $n\ge2r$ otherwise arbitrary. A statement is said to hold uniformly for $\log(1/\rho)=o(r)$ if, for every sequence $\delta_r\to0$, its error terms tend to zero uniformly over all $n\ge2r$ and all sizes with $\log(1/\rho)\le\delta_r r$.
+
+We single out one order of the vertices. Let
+\[
+ Y(X)=|X\cap[\floor{n/2}]|,\qquad T(X)=|X\cap[\floor{n/4}]|
+\]
+be the half count and the quarter count. Fix a linear order $\prec$ in which $X$ precedes $X'$ whenever $Y(X)>Y(X')$, or $Y(X)=Y(X')$ and $T(X)<T(X')$. The remaining ties are broken in an arbitrary fixed way. Let $\cA_m$ consist of the first $m$ vertices.
+
+\subsection{The profile at subexponential densities}
+
+\begin{theorem}\label{main}
+\textup{(a)} There is an absolute constant $C$ such that, for all $1\le r\le n-1$ and every family $\cA$ of $r$-subsets of $[n]$ with $0<|\cA|<V$,
+\begin{equation}\label{lower}
+ \mu(\partial\cA)\ \ge\ \frac{2I(a)}s\left(1-C\left(\frac{\log(s/\rho)}{s^2}\right)^{1/3}\right).
+\end{equation}
+\textup{(b)} Uniformly for $\log(1/\rho)=o(r)$,
+\begin{equation}\label{equiv}
+ \frac{\nu(m)-m}V=(1+o(1))\,\frac{2I(a)}s ,
+\end{equation}
+and the initial segments of $\prec$ attain this, that is, $\mu(\partial\cA_m)=(1+o(1))\,2I(a)/s$ in the same range.
+
+\noindent\textup{(c)} Over all sizes,
+\[
+ \max_{0\le m\le V}\Big|\frac{s\,(\nu(m)-m)}V-2I(m/V)\Big|\longrightarrow0,
+\]
+and the same holds with $|\partial\cA_m|$ in place of $\nu(m)-m$.
+\end{theorem}
+
+In particular a family of half the vertices has outer boundary at least $(\sqrt{2/\pi}-o(1))V/s$, and $\cA_{\floor{V/2}}$ shows that this is sharp. Since $I(a)\sim\rho\sqrt{2\log(1/\rho)}$ as $\rho\to0$, part (b) says in the two tails that $\nu(m)-m\sim m\sqrt{8\log(V/m)}/s$ for small families and $\nu(m)-m\sim(V-m)\sqrt{8\log(V/(V-m))}/s$ for large ones. The equivalence \eqref{equiv} is an asymptotic statement, and \eqref{lower} cannot hold without an error term (Remark~\ref{rate}). The range $\log(1/\rho)=o(r)$ is the natural one. When $\log(1/\rho)$ is proportional to $r$ the two tails behave differently (Theorem~\ref{exp} and Remark~\ref{range}).
+
+\begin{theorem}\label{stable}
+As $r\to\infty$ with $n\ge2r$, let $\cA$ be families with $\mu(\cA)\to a_*\in(0,1)$ and $s\,\mu(\partial\cA)\to2I(a_*)$. Then there are sets $H\subseteq[n]$ of size $\floor{n/2}$ and integers $k$ such that
+\[
+ \mu\big(\cA\mathbin{\triangle}\{X:\ |X\cap H|\ge k\}\big)\longrightarrow0 .
+\]
+One can take for $H$ the $\floor{n/2}$ elements $i$ of $[n]$ with the largest values of $\mu(\cA\mid i\in X)-\mu(\cA\mid i\notin X)$.
+\end{theorem}
+
+No compression is applied to the family in Theorem~\ref{stable}. By Theorem~\ref{main} its hypothesis says that the family is asymptotically optimal.
+
+\begin{corollary}\label{radius}
+As $r\to\infty$ with $n\ge2r$, let $m/V\to a_*\in(0,1)$ and let $j\ge1$ be integers.
+
+\noindent\textup{(a)} If $j/s\to t\in[0,\infty)$, then $\nu_j(m)/V\to\Phi(\Phi^{-1}(a_*)+2t)$.
+
+\noindent\textup{(b)} If $j=o(s)$, then $(\nu_j(m)-m)/V\sim 2jI(a_*)/s$.
+
+\noindent In both cases $N_j(\cA_m)$ attains the limit or the equivalent.
+\end{corollary}
+
+For an $r$-set $A$ and an $(n-r)$-set $B$ the distance in $J(n,r)$ from $A$ to $[n]\setminus B$ is $|A\cap B|$. Corollary~\ref{radius} can therefore be restated for cross-intersecting families.
+
+\begin{corollary}\label{cross}
+Let $\cA$ be a family of $r$-subsets and $\cB$ a family of $(n-r)$-subsets of $[n]$ such that $|A\cap B|\ge j+1$ for all $A\in\cA$ and $B\in\cB$. Then $|\cB|\le V-\nu_j(|\cA|)$, and for every size of $\cA$ this is attained. In particular, if $r\to\infty$, $|\cA|/V\to a_*\in(0,1)$ and $j/s\to t\in[0,\infty)$, the largest density of $\cB$ over such pairs with the prescribed $|\cA|$ tends to $\Phi(-\Phi^{-1}(a_*)-2t)$.
+\end{corollary}
+
+\subsection{Exponentially small densities}
+For $x\ge0$ with $px\le1$ let $d_p(x)=\KL{px}{p}/p$, where $\KL qp=q\log(q/p)+(1-q)\log((1-q)/(1-p))$, and let $d_0(x)=x\log x-x+1$, which is the limit of $d_p(x)$ as $p\to0$. For $\alpha\ge0$ and $0\le\beta\le1$ with $p(1+\alpha)\le1$ define
+\[
+ J_p(\alpha,\beta)=\frac{\beta\,d_p(1+\alpha)+\alpha\,d_p(1-\beta)}{\alpha+\beta},\qquad
+ R_p(\alpha,\beta)=\frac{(1+\alpha)(1-p+p\beta)}{(1-\beta)(1-p-p\alpha)} ,
+\]
+with $J_p(0,0)=0$ and $R_p=\infty$ when the denominator vanishes. For $\alpha,\beta>0$ consider a block of fraction $\beta/(\alpha+\beta)$ and a level on which the densities inside and outside it are $p(1+\alpha)$ and $p(1-\beta)$. For integral counts the negative log mass is $rJ_p(\alpha,\beta)+O(\log r)$. When all four counts of occupied and vacant positions in the two blocks tend to infinity, the ratio of the next lower mass to this mass is $(1+o(1))R_p(\alpha,\beta)$, by \eqref{ratio}. Put
+\[
+ R_*(p_0,c)=\min\{R_{p_0}(\alpha,\beta):\ J_{p_0}(\alpha,\beta)\ge c\}.
+\]
+
+\begin{theorem}\label{exp}
+As $r\to\infty$ with $n\ge2r$, let $p\to p_0\in[0,1/2]$ and let $0<c<h(p_0)/p_0$, where the upper limit is infinite if $p_0=0$. Fix an integer $j\ge1$.
+
+\noindent\textup{(a)} If $\log(V/m)/r\to c$, then $\nu_j(m)/m\to R_*(p_0,c)^j$.
+
+\noindent\textup{(b)} If $\log(V/(V-m))/r\to c$, then $(\nu_j(m)-m)/(V-m)\to1-R_*(p_0,c)^{-j}$.
+
+\noindent In each case initial segments attain the limit with $\floor{n/2}$ and $\floor{n/4}$ in the definition of $\prec$ replaced by $\ell$ and $\floor{\ell/2}$ for a suitable $r\le\ell\le n-r$. One may use complementary block lengths in (a) and (b).
+\end{theorem}
+
+\begin{corollary}\label{chord}
+\textup{(a)} For $p_0,c$ as in Theorem~\ref{exp}, the minimum defining $R_*(p_0,c)$ is attained, and at every minimiser $\alpha,\beta>0$ and $J_{p_0}(\alpha,\beta)=c$. There is a minimiser whose block fraction $\beta/(\alpha+\beta)$ lies in $[p_0,1/2]$ and is positive.
+
+\noindent\textup{(b)} If $p_0>0$, then with $u=p_0(1+\alpha)$, $v=p_0(1-\beta)$ and $t=(p_0-v)/(u-v)$,
+\[
+ R_*(p_0,c)=\min\left\{\frac{u(1-v)}{v(1-u)}:\ 0<v<p_0<u<1,\ \ h(p_0)-t\,h(u)-(1-t)\,h(v)=p_0c\right\}.
+\]
+If $p_0=0$, then with $u=1+\alpha$, $v=1-\beta$ and $t=(1-v)/(u-v)$, $R_*(0,c)$ is the minimum of $u/v$ over $0<v<1<u$ with $t\,u\log u+(1-t)\,v\log v=c$.
+
+\noindent\textup{(c)} On the middle slice $n=2r$, if $(\log m)/r\to l\in(0,2\log2)$, then for every fixed $j\ge1$
+\[
+ \frac{\nu_j(m)}m\longrightarrow\left(\frac u{1-u}\right)^{2j},\qquad\text{where }2h(u)=l\text{ and }1/2<u<1 .
+\]
+\end{corollary}
+
+At fixed radius the tails of Theorem~\ref{main} extend as follows.
+
+\begin{corollary}\label{moderate}
+Fix $j\ge1$ and let $r\to\infty$ with $n\ge2r$. If $y=\log(V/m)\to\infty$ and $y=o(r)$, then $(\nu_j(m)-m)/m\sim j\sqrt{8y}/s$. If $y=\log(V/(V-m))\to\infty$ and $y=o(r)$, then $(\nu_j(m)-m)/(V-m)\sim j\sqrt{8y}/s$. Both are attained by $N_j(\cA_m)$.
+\end{corollary}
+
+\subsection{Separators and widths}
+For a graph $G$ on $V$ vertices let $\sep(G)$ be the least size of a set of vertices whose removal leaves only components with at most $V/2$ vertices. We call such a set a balanced separator. Write $\tw$, $\pw$ and $\bw$ for treewidth, pathwidth and bandwidth.
+
+\begin{theorem}\label{width}
+As $r\to\infty$ with $n\ge2r$,
+\[
+ \sep(J(n,r))\sim\tw(J(n,r))\sim\pw(J(n,r))\sim\bw(J(n,r))\sim\sqrt{\frac2\pi}\,\frac Vs .
+\]
+Moreover, if $B$ are balanced separators of $J(n,r)$ with $|B|\sim\sqrt{2/\pi}\,V/s$, then some component $\cC$ of $J(n,r)-B$ has $(1/2+o(1))V$ vertices, and there are sets $H\subseteq[n]$ of size $\floor{n/2}$ and integers $k$ with $\mu(\cC\mathbin{\triangle}\{X:|X\cap H|\ge k\})\to0$.
+\end{theorem}
+
+For example $\tw(J(2k+1,k))\sim2\binom{2k+1}k/\sqrt{\pi k}$. Remark~\ref{fm} discusses a conjecture of Fabila-Monroy, G\'omez-Galicia, Hern\'andez-Cruz and Trujillo-Negrete for fixed rank.
+
+\subsection{Hamming balls}
+Consider the graph induced in the cube $\{0,1\}^n$ by the sets of size at most $R$, where two sets are adjacent when they differ in one element. Give this Hamming ball the uniform probability $\mu_{\le R}$, and let $\partial$ be the outer vertex boundary in this graph.
+
+\begin{theorem}\label{ball}
+Let $P=\min(R/n,1/2)$ and $S=\sqrt{nP(1-P)}$. If $R\to\infty$, with $n\ge R$ arbitrary, and $m/\sum_{k\le R}\binom nk\to a\in(0,1)$, then
+\[
+ \min_{|\cA|=m}\mu_{\le R}(\partial\cA)=(1+o(1))\,\frac{2P}S\,I(a) ,
+\]
+and the initial segments of an explicit order attain this.
+\end{theorem}
+
+For $R=n$ this is the asymptotic form of Harper's theorem \cite{Har66}.
+
+\subsection{Earlier work}
+The folklore conjecture reported by Bollob\'as and Leader is stated in \cite[Conjecture 1]{CEK}. With $B_{k,l}=\{X:|X\cap[k]|\ge l\}$, it asserts that for every nonempty family $\cA$ there is a family $\cC$ of the same size with $|\partial\cC|\le|\partial\cA|$ and $B_{k,l}\subseteq\cC\subseteq B_{k,l-1}$ for some $r\le k\le n-r$ and $1\le l\le r$. The requirement $|\cC|=|\cA|$ is explicit in the journal version. Eriksson \cite[Theorem 1]{Eri} showed that the conjecture fails as stated. In $J(12,6)$ the $28$ six-subsets of an eight-set have $252$ closed neighbours, against at least $253$ for every competitor allowed by the conjecture.
+
+Christofides, Ellis and Keevash \cite[Theorem 2]{CEK} proved that $\mu(\partial\cA)\ge a(1-a)/(5s)$ for all $1\le r\le n-1$. This is sharp up to a constant at fixed density, by the half-count families of \cite[\S1]{CEK}. On balanced slices, the variance--surface-area inequality of Talagrand type \cite[Theorem 7.16(3)]{CCZ} gives a lower bound of the same order for the two-sided vertex boundary at fixed interior density. For fixed $r\ge2$, Lin, Wang, Zhang and Zhou \cite[Lemma 2.2 and the paragraph following it]{LWZZ} give the limiting lower bound for the outer boundary density and matching families at each limiting interior density. They use Harper's Hamming graph inequality \cite{Har99} in the finite form they attribute to \cite{AJM}. Diego, Serra and Vena \cite[Theorems 1.2 to 1.4]{DSV} determined $\nu(m)$ for $r=2$ and in several ranges of small sizes. Eriksson \cite[Theorems 4, 9 and 10]{Eri} determined the asymptotic profile when $\log m=o(r)$ at bounded aspect ratio (that is, with $n/r$ bounded), together with exact minima and linear stability at special polynomial sizes on the middle slice.
+
+For $r=o(n)$ the sharp lower constant at fixed interior density also follows by modifying the argument of \cite{LWZZ}. Take $r$ independent uniform orderings of $[n]$, using the first element of each in turn that has not yet been taken. The output is uniform. Changing one ordering causes at most one exchange. Indeed, in each subsequent step, if the choices differ then at least one belongs to the other sample already. Applying \cite[Theorem 2.1]{LWZZ} to the inverse image in the Hamming graph with alphabet size $n!$ gives $\mu(\partial\cA)\ge\Phi_r(a)$ for $2\le r<n$.
+
+For fixed $a\in(0,1)$, $\Phi_r(a)$ is the minimum of $\Prob(Z=i+1)$ for $Z\sim\Bin(r,q)$ with $\Prob(Z\le i)=a$ and $0\le i\le r-2$ \cite[(2.4)]{LWZZ}. For large $r$, taking $i=\floor{r/2}$ forces $q\to1/2$ and gives $(2+o(1))I(a)/\sqrt r$ by the central and local limit theorems. At a minimiser $v=rq(1-q)$ must diverge, since otherwise a Poisson limit of $Z$ or $r-Z$ along a subsequence would have an interior tail probability and positive adjacent atom. Hence $(i-rq)/\sqrt v\to\Phi^{-1}(a)$ and by Lemma~\ref{binloc} the atom is $(1+o(1))I(a)/\sqrt v$. Thus $v\le r/4$ gives $\Phi_r(a)\sim2I(a)/\sqrt r$, a factor $\sqrt{1-p_0}$ of our bound when $r/n\to p_0$.
+
+The order $\prec$ uses the prefix thresholds of \cite[\S1]{CEK}, filling a partial level by increasing quarter count, and this makes a single order attain the bound at every size. On the middle slice $n=2r$ the sets $\{Y\ge k\}$ are metric balls about the vertex $[r]$, so in the stated ranges balls together with part of the next sphere are asymptotically optimal there. Such segments need not be exactly optimal. In $J(12,6)$ every initial segment $\cA_{28}$ of $\prec$ lies between $B_{6,6}$ and $B_{6,5}$ and so has at least $253$ closed neighbours, whichever way the remaining ties are broken, against the minimum $252$ \cite[Theorem 1 and Proposition 3]{Eri}. Likewise $R_*$ in Theorem~\ref{exp} is a limit and not a bound at finite rank.
+
+Theorem~\ref{stable} concerns the original family at fixed interior density. For comparison, Eriksson \cite[Theorem 10]{Eri} proves linear stability without shifting at special polynomial sizes on the middle slice, by reversing shifts one at a time. In the cube, stability for Harper's theorem is due to Keevash and Long \cite{KL} and to Przykucki and Roberts \cite{PR}.
+
+Eriksson asks for the profile when $\log m$ is proportional to $r$ \cite[\S14]{Eri}. For bounded aspect ratio, fixed radius and convergent $r/n$, Theorem~\ref{exp} answers this for limiting rates strictly inside the available range. When $p_0=0$, outside that setting, every fixed positive finite limit of $\log(V/m)/r$ is allowed.
+
+For fixed $k$, Fabila-Monroy, G\'omez-Galicia, Hern\'andez-Cruz and Trujillo-Negrete \cite{FM} showed that $\tw(J(n,k))=\Theta(n^k)$ and gave another proof of the exact treewidth and pathwidth formula for $k=2$ due to Harvey and Wood \cite[Theorem 1]{HW15}. For $J(2k+1,k)$, Wang, Cao, Lv and Lu \cite[Theorem 4]{WCLL} proved $c_1V/k\le\tw\le c_2V$. The order $V/s$ for balanced separators follows from \cite[Theorem 2]{CEK} and a layout by levels of $Y$. A note of 1 December 2026 \cite[(2), \S5]{FlareZ} also gives a fragmentation lower bound which at component size $V/2$ has this order. Theorem~\ref{width} gives the sharp constant, the first-order coincidence of the four parameters and the shape of a largest remaining component for near-optimal balanced separators. We do not decide whether treewidth and pathwidth are equal. The reductions between the four parameters are classical \cite{RS86,Kin92,Har66}. Meng \cite{Men} and Sugawara \cite{Sug} determine the spread of Johnson graphs and, for sufficiently large $n$, its sharp stability bound, respectively. Its extremisers are balanced counts $|X\cap A|$ with $|A|$ near $n/2$, the statistic that appears here, but a spread bound applied to a layout gives only $\bw\ge(1+o(1))V/(\sqrt3\,s)$.
+
+For Hamming balls, Jiang and Yehudayoff \cite[Theorem 1 and Proposition 2]{JY} determined the order of the least boundary for proportional radii up to $n/2$ and proposed the Gaussian analogy \cite[Table 1]{JY}. Theorem~\ref{ball} gives the sharp constant at every diverging radius, for fixed density.
+
+To our knowledge the following are new in the stated generality. They are the sharp constant in \eqref{equiv} at bounded aspect ratio, both at fixed interior density and in the two tails, Theorem~\ref{stable}, the limits in Theorem~\ref{exp} for $p_0>0$, the common constant and the component description in Theorem~\ref{width}, and the sharp ball formula of Theorem~\ref{ball} across all diverging radii. The Johnson boundary order at fixed interior density and the width orders follow from \cite{CEK} and a half-count layout. The Hamming ball order was known for proportional radii up to $n/2$ \cite{JY}, and Harper's theorem \cite{Har66} already gives the cube case. When $r=o(n)$ the lower bounds in \eqref{equiv} and Theorem~\ref{exp}(a) are close to \cite{LWZZ}, since the sampling map gives $\mu(\partial\cA)\ge\Phi_r(a)$ at every density. The failure of \cite[Conjecture 21]{FM} was known (Remark~\ref{fm}).
+
+\subsection{Methods}
+The lower bound \eqref{lower} runs the section induction of \cite[\S3]{CEK}. We use only its inequality $|N(\cA)|\ge|N(\cA_0)|+|N(\cA_1)|$ for the two sections of a family at one coordinate, on a coordinate chosen at each step, with a Gaussian profile in place of $a(1-a)$. The analytic step uses $I\,I''=-1$, as in Bobkov's proof of a functional isoperimetric inequality on the cube \cite[Lemmas 1 and 2(a)]{Bob97}. Christofides, Ellis and Keevash compare their induction for the cube with those of Talagrand \cite{Tal93} and Bobkov \cite[\S2]{CEK}. The main new step is the choice of coordinate. Sorting the coordinate biases and counting exchanges across the median split gives \eqref{select}. When $s\to\infty$, $b=\mu(\partial\cA)>0$ and $\log(1/b)=o(s^2)$, this gives a coordinate of absolute bias at most $(1+o(1))b/2$. The identity behind this count is the vertex-boundary form of the cancellation of internal exchanges used for the spread of Johnson graphs by Meng \cite[\S3]{Men} and by Sugawara \cite[\S2]{Sug}, who partitions the labels by the sign of the first-order coefficients, for edge boundaries in \cite[Lemma 9]{AqKW}, and in the comparison of oriented masses in \cite[\S3]{AqLS}.
+
+For Theorem~\ref{stable} we reveal coordinates one at a time, which is a standard device on slices \cite{LY98,FOW,AqLS}. Here the next coordinate is chosen adaptively among those of small bias, and the vector of first-order coefficients is controlled along the way by a second-order Gram estimate. If many biases were small this would produce a strict gain over the bound. Theorem~\ref{width} needs an induction for several parts at once, because three components of size about $V/3$ cannot be grouped into a set of density near $1/2$. We keep the target constant while no part has a majority.
+
+The lower bound in Theorem~\ref{exp} combines an exchange count between the two ends of a word, which bounds an odds ratio, with an entropy bound for the path of a typical member of a shifted family. The latter refines the path lemma of \cite[Lemma 6]{AqKW}, whose rotation count is the cycle lemma \cite{DM47}. We prove what we use. Theorem~\ref{ball} projects a Johnson step through one deletion by the extreme exchange of \cite[\S14]{Eri}, pairs consecutive ranks, and near the middle of the cube compares block counts with a Gaussian vector conditioned on a half-space. Its order groups consecutive values of the balanced score of \cite[p.~3]{JY}.
+
+\subsection{Organisation}
+Section~\ref{prelim} collects standard facts. Section~\ref{coord} proves Theorem~\ref{main}(a), Section~\ref{order} completes Theorem~\ref{main}, and Section~\ref{stab} proves Theorem~\ref{stable}. Corollaries~\ref{radius} and~\ref{cross} are proved in Section~\ref{several}, Theorem~\ref{exp} and Corollaries~\ref{chord} and~\ref{moderate} in Section~\ref{expsec}, and Theorem~\ref{width} in Section~\ref{widths}. Section~\ref{blocks} gives a second proof of the lower bound in a narrower range, by block counts and Gaussian isoperimetry. Its lemmas are the input for Theorem~\ref{ball}, proved in Section~\ref{ballsec}. Auxiliary letters such as $\eps$, $\delta$, $d$, $L$, $K$ and $D$ are local to the section in which they are introduced. The ancillary files, described at the end, recompute the finite values that we quote.
+
+\section{Preliminaries}\label{prelim}
+
+We identify a vertex $X$ with its word $X_1\cdots X_n$ of zeros and ones, where $X_i=1$ when $i\in X$. The prefix counts of $X$ are the numbers $|X\cap[i]|$. We write $f\ll g$ or $f=O(g)$ when $|f|\le Cg$ for an absolute constant $C$, with subscripts when $C$ may depend on parameters, and $f\asymp g$ when $f\ll g\ll f$.
+
+\subsection{The Gaussian profile}
+The function $I$ is symmetric about $1/2$ and concave, with $I'=-\Phi^{-1}$ and $I\,I''=-1$ on $(0,1)$. We use the standard bounds
+\begin{equation}\label{mills}
+ \frac{x\,\varphi(x)}{1+x^2}\le\Phi(-x)\le\min\left\{\frac{\varphi(x)}x,\ \frac{e^{-x^2/2}}2\right\}\qquad(x>0).
+\end{equation}
+
+\begin{lemma}\label{profile}
+\textup{(a)} For $0<a<1$ and $\rho=\min(a,1-a)$,
+\[
+ 2\varphi(0)\,\rho\le I(a)\le3\rho\sqrt{\log(e/\rho)},
+\]
+and $I(a)\sim\rho\sqrt{2\log(1/\rho)}$ as $\rho\to0$.
+
+\noindent\textup{(b)} If $0<\eps<\Phi(-1)$ and $L=-\Phi^{-1}(\eps)$, then $L>1$, $L\eps\le I(\eps)\le2L\eps$ and $\log(1/\eps)\le2L^2$.
+\end{lemma}
+\begin{proof}
+(a) By symmetry let $a=\rho\le1/2$ and $x=-\Phi^{-1}(\rho)\ge0$. The lower bound is the chord of the concave function $I$ from $0$ to $1/2$. For $x>0$, by \eqref{mills}, $x\rho\le I(\rho)=\varphi(x)\le\rho(x+1/x)$ and $x^2\le2\log(1/(2\rho))$. For $x\ge1$ this gives $I(\rho)\le2\rho x\le3\rho\sqrt{\log(1/\rho)}$, and for $x<1$ we have $\rho>\Phi(-1)>0.15$ and $I(\rho)\le\varphi(0)<3\rho$. The equivalent follows from the same bounds, since then $x\to\infty$ and $x^2\sim2\log(1/\rho)$ by \eqref{mills}.
+
+(b) The bounds on $I(\eps)=\varphi(L)$ are \eqref{mills} with $x=L>1$. The function $\log(1/\Phi(-x))$ equals $\log(1/\Phi(-1))<2$ at $x=1$, and its derivative $\varphi(x)/\Phi(-x)\le x+1/x$ is at most $4x$ for $x\ge1$.
+\end{proof}
+
+\subsection{Sampling without replacement}
+Let $S$ be the number of elements of $X$ in a fixed set of positions, or the number of positions of that set not in $X$. By Hoeffding's comparison \cite[Theorem 4]{Hoe63}, $\E e^{\lambda S}\le\E e^{\lambda S'}$ for every real $\lambda$, where $S'$ is binomial with the same number of trials and the same mean $\E S$. The usual exponential bounds for binomial laws therefore apply to $S$. For $\E S>0$, $0<d\le1$ and $u>0$,
+\begin{equation}\label{chernoff}
+ \Prob(S\ge(1+d)\E S)\le e^{-d^2\E S/3},\quad
+ \Prob(S\le\E S-u)\le e^{-u^2/(2\E S)},\quad
+ \Prob(S\ge\E S+u)\le e^{-u^2/(2\E S+u)} .
+\end{equation}
+
+\subsection{Local estimates}
+\begin{lemma}\label{binloc}
+There are absolute constants $c_1,C_1>0$ with the following property. Let $N\ge1$, $0<q<1$ and $v=Nq(1-q)$. If $L\ge1$, $L^3\le c_1\sqrt v$ and $k$ is an integer with $|k-Nq|\le L\sqrt v$, then
+\[
+ \Big|\log\Prob(\Bin(N,q)=k)+\tfrac12\log(2\pi v)+\frac{(k-Nq)^2}{2v}\Big|\le\frac{C_1L^3}{\sqrt v}.
+\]
+\end{lemma}
+\begin{proof}
+Put $y=k/N$ and $\theta=\min(q,1-q)$, so that $N\theta\ge v$. Then $|y-q|\le L\sqrt{q(1-q)/N}\le L\theta/\sqrt v\le\theta/2$ if $c_1\le1/2$. In particular $1\le k\le N-1$, and Stirling's formula gives
+\[
+ \log\Prob(\Bin(N,q)=k)=-N\,\KL yq-\tfrac12\log(2\pi Ny(1-y))+O(1/v).
+\]
+Now $\KL yq=\int_q^y(y-x)/(x(1-x))\dd x$, and between $q$ and $y$ we have $x(1-x)=q(1-q)(1+O(L/\sqrt v))$. Hence $N\KL yq$ differs from $(k-Nq)^2/(2v)\le L^2/2$ by $O(L^3/\sqrt v)$, and $\log(y(1-y)/(q(1-q)))=O(L/\sqrt v)$.
+\end{proof}
+
+\begin{lemma}\label{clt}
+Here $1\le r\le n-1$ is arbitrary. Let $\ell\in\{\floor{n/2},\ceil{n/2}\}$, let $Y_\ell$ be the number of elements of $X$ in a fixed set of $\ell$ positions, and put $z_k=(k-r\ell/n)/(s/2)$. As $s\to\infty$, for every fixed $A>0$,
+\[
+ \max_{k:\ |z_k|\le A}\Big|\frac s2\,\Prob(Y_\ell=k)-\varphi(z_k)\Big|\longrightarrow0 .
+\]
+Consequently $(Y_\ell-r\ell/n)/(s/2)$ converges in law to a standard normal variable, and its second moment tends to one. The sequence $k\mapsto\Prob(Y_\ell=k)$ is log-concave, hence unimodal, and its largest value is $(2\varphi(0)+o(1))/s$.
+\end{lemma}
+\begin{proof}
+We have the identity
+\[
+ \Prob(Y_\ell=k)=\frac{\Prob(\Bin(\ell,p)=k)\,\Prob(\Bin(n-\ell,p)=r-k)}{\Prob(\Bin(n,p)=r)} .
+\]
+The three variances are $\ell w$, $(n-\ell)w$ and $s^2$, and the first two are $(1+o(1))s^2/2$. Lemma~\ref{binloc} with $L=A+1$ applies to each factor for large $s$. With $x=k-\ell p$ the three quadratic terms combine to $x^2/(2\ell w)+x^2/(2(n-\ell)w)=(1+o(1))2x^2/s^2$, and the prefactors to $(1+o(1))(2/s)(2\pi)^{-1/2}$. This proves the local estimate. It implies tightness and hence the convergence in law. The variance of $Y_\ell$ is $\ell(n-\ell)w/(n-1)$. The ratio $\Prob(Y_\ell=k+1)/\Prob(Y_\ell=k)=(\ell-k)(r-k)/((k+1)(n-\ell-r+k+1))$ decreases with $k$. By unimodality and the local estimate with $A$ large, the largest value is attained at a level with $z_k=o(1)$.
+\end{proof}
+
+\begin{lemma}\label{atom}
+Let $(\pi_i)_{i\in\mathbb Z}$ be a log-concave probability mass function with interval support and variance $\sigma^2>0$. Then $\max_i\pi_i\le14/\sigma$. In particular, if $\Lambda$ is a uniform $k$-subset of an $\ell$-set, where $1\le k\le\ell-1$, and $T$ is the number of its elements in a fixed subset of size $\floor{\ell/2}$, then
+\begin{equation}\label{tieatom}
+ \max_i\Prob(T=i)\le32\left(\frac{\ell}{k(\ell-k)}\right)^{1/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\pi_{i_0}=M$ be the largest value and let $j\ge1$ be least with $\pi_{i_0+j}\le M/2$. Then $jM/2<1$. On the support the successive ratios do not increase, and beyond an endpoint the masses vanish, so $\pi_{i+j}\le\pi_i/2$ for all $i\ge i_0$, and therefore $\pi_{i_0+i}\le M2^{-\floor{i/j}}$ for $i\ge0$. Summing over blocks of length $j$,
+\[
+ \sum_{i\ge0}i^2\pi_{i_0+i}\le Mj^3\sum_{q\ge0}(q+1)^22^{-q}=12Mj^3<96/M^2 .
+\]
+The same holds on the other side of $i_0$, so $\sigma^2\le192/M^2$. The law of $T$ is hypergeometric, hence log-concave, with variance $k\tau(1-\tau)(\ell-k)/(\ell-1)$, where $\tau=\floor{\ell/2}/\ell$ satisfies $\tau(1-\tau)\ge2/9$. This is at least $k(\ell-k)/(5\ell)$.
+\end{proof}
+
+\subsection{Shifting}
+For positions $i<i'$ the shift $S=S_{ii'}$ of a family $\cA$ replaces each member $X$ with $i'\in X$ and $i\notin X$ by $(X\setminus\{i'\})\cup\{i\}$ whenever the latter is not in $\cA$. Thus the transposition of $i$ and $i'$ acts on the vertices with orbits of one or two elements, and $S$ moves a lone member of a two-point orbit to the side that contains $i$. A family is shifted if no shift changes it. Equivalently, it contains with each member $X$ every vertex whose prefix counts are all at least those of $X$. Sections of a shifted family obtained by fixing some coordinates are shifted. We use the shifts of \cite[Definition 2.1]{DSV}.
+
+\begin{lemma}\label{shift}
+For every family $\cA$, every shift $S$ and every $j\ge0$ we have $|S\cA|=|\cA|$ and $N_j(S\cA)\subseteq S\,N_j(\cA)$. In particular $|N_j(S\cA)|\le|N_j(\cA)|$. Iterated shifts terminate in a shifted family, and the neighbourhoods $N_j(\cA)$ of a shifted family are shifted.
+\end{lemma}
+\begin{proof}
+For $j=1$ the inclusion is \cite[Lemma 2.1]{DSV}, in the numbering of the arXiv version, and for all $j$ it is \cite[Lemma 2]{Eri}. We follow the two-orbit proof of the latter. Let $\sigma$ be the transposition and call the member of a two-point orbit that contains $i$ its upper member. Then $\sigma$ preserves distances, and for upper members $Z,A$ of two such orbits the distance from $\sigma Z$ to $A$ is one more than the distance from $Z$ to $A$. Let $W\in N_j(S\cA)$, within distance $j$ of $A'\in S\cA$. One of $A'$ and $\sigma A'$ is in $\cA$, so one of $W$ and $\sigma W$ is in $N_j(\cA)$. This settles the case in which $W$ is fixed by $\sigma$ or is an upper member. Let $W$ be a lower member. If $A'$ is fixed by $\sigma$, or both $A'$ and $\sigma A'$ are in $\cA$, then $W$ and $\sigma W$ are both in $N_j(\cA)$. Otherwise $A'$ is the upper member of its orbit, and both $W$ and $\sigma W$ are within distance $j$ of each of $A'$ and $\sigma A'$. In every case $W\in S\,N_j(\cA)$. An effective shift decreases the sum of all elements of all members, so iteration terminates. If $\cA$ is shifted then $N_j(\cA)\subseteq S\,N_j(\cA)$ for every shift, and equality of sizes gives the last claim.
+\end{proof}
+
+\section{The choice of coordinate and the lower bound}\label{coord}
+
+In this section $1\le r\le n-1$ is arbitrary. Let $\cA$ be a family, $f=\one_{\cA}$, $a=\E f(X)$ and $b=\mu(\partial\cA)$. Put $Z_i=X_i-p$ and define the coordinate biases
+\[
+ x_i=\E[f\mid X_i=1]-\E[f\mid X_i=0]=\E[fZ_i]/w\qquad(1\le i\le n).
+\]
+Their sum is zero, since $\sum_iZ_i=0$.
+
+\subsection{Sections}
+Reveal the coordinate $X_i$. The remaining word is uniform on a slice with $n-1$ coordinates and $r-X_i$ ones, and $\cA$ restricts to a family there. Denote the density of that section, its squared scale and its boundary density within its own slice by $a'$, $s'^2$ and $b'$. Then
+\begin{equation}\label{section}
+ a'=a+x_iZ_i,\qquad s^2-s'^2=\frac n{n-1}\,Z_i^2,\qquad b\ge\E b' .
+\end{equation}
+The first relation holds because $\E[f\mid X_i]$ is affine in $X_i$, and the second is a direct computation for the two values of $X_i$. The inequality holds because an exchange inside a section is an exchange of $J(n,r)$, so the outer boundary of each section lies in the corresponding section of $\partial\cA$. It is the inequality $|N(\cA)|\ge|N(\cA_0)|+|N(\cA_1)|$ of the section method of Christofides, Ellis and Keevash \cite[\S3]{CEK}, who split on the last coordinate. Note that $\E(a'-a)=0$, $\E(a'-a)^2=wx_i^2$ and $\E(s^2-s'^2)\ge w$.
+
+\subsection{The median split}
+Let $H$ be a set of $\floor{n/2}$ coordinates with the largest biases, and $H^c$ its complement. Write $\bar X_H=|X\cap H|/|H|$ and $\bar X_{H^c}=|X\cap H^c|/|H^c|$ for the occupied fractions, $\bar x_H$ and $\bar x_{H^c}$ for the averages of the biases on the two sets, and $x=\min_i|x_i|$.
+
+\begin{lemma}\label{split}
+For every family,
+\begin{equation}\label{spliteq}
+ \Big(2-\frac2n\Big)x\ \le\ \bar x_H-\bar x_{H^c}
+ =\frac{\E[f\,(\bar X_H-\bar X_{H^c})]}w
+ \ \le\ \frac{\E[\one_{\partial\cA}\,(1-\bar X_H)\,\bar X_{H^c}]}w .
+\end{equation}
+Consequently $x\le9b$, and for $0<d<1$
+\begin{equation}\label{select}
+ \Big(2-\frac2n\Big)x\le(1+d)^2\,b+18\,e^{-d^2s^2/9}.
+\end{equation}
+The last inequality in \eqref{spliteq} holds, with the same proof, for any two disjoint nonempty sets of positions in place of $H$ and $H^c$.
+\end{lemma}
+\begin{proof}
+Either all biases on $H$ are nonnegative, with sum at least $|H|x$, or all biases on $H^c$ are nonpositive, with sum at most $-|H^c|x$. The two sums are opposite, so $\bar x_H-\bar x_{H^c}$ is the absolute value of either sum times $n/(|H||H^c|)$, which is at least $nx/\ceil{n/2}\ge(2-2/n)x$. The middle equality follows from $\bar x_H=\E[f(\bar X_H-p)]/w$ and the same for $H^c$.
+
+For the last inequality, call an exchange forward if it moves an element from $H$ to $H^c$, and backward if it moves an element from $H^c$ to $H$. At a vertex $X$ there are $|H||H^c|\bar X_H(1-\bar X_{H^c})$ forward and $|H||H^c|(1-\bar X_H)\bar X_{H^c}$ backward exchanges, and their difference is $|H||H^c|(\bar X_H-\bar X_{H^c})$. Sum this difference over $X\in\cA$. Forward exchanges from $\cA$ to $\cA$ are the reversals of backward exchanges from $\cA$ to $\cA$, and they cancel. The sum is therefore at most the number of forward exchanges from $\cA$ to its complement. Each of these is the reversal of a backward exchange starting at a vertex of $\partial\cA$. No shifting is needed.
+
+Each of $H$ and $H^c$ has at least $n/3$ elements, so $1-\bar X_H\le3(1-p)$ and $\bar X_{H^c}\le3p$ always, which gives $x\le9b$. The numbers of non-elements in $H$ and of elements in $H^c$ have means at least $s^2/3$. By \eqref{chernoff}, outside an event of probability at most $2e^{-d^2s^2/9}$ we have $(1-\bar X_H)\bar X_{H^c}\le(1+d)^2w$. This proves \eqref{select}.
+\end{proof}
+
+\subsection{An induction with a smoothed profile}
+Fix $0<\eps<\Phi(-1)$ and put $L=-\Phi^{-1}(\eps)$ and
+\[
+ F(a)=F_\eps(a)=I(\eps+(1-2\eps)a)-I(\eps)\qquad(0\le a\le1).
+\]
+Then $F$ is concave and symmetric about $1/2$, $F(0)=F(1)=0$, $|F'|\le L$, and
+\begin{equation}\label{curv}
+ -F''(a)=\frac{(1-2\eps)^2}{F(a)+I(\eps)} .
+\end{equation}
+For a constant $D>0$ write $S^2=s^2+D$ and $S'^2=s'^2+D$.
+
+\begin{lemma}\label{gain}
+Let $0<d\le1/50$ and suppose that $S\ge L/d$, $0<a<1$ and $|x_i|\le18F(a)/S$. Then
+\begin{equation}\label{gaineq}
+ \E\frac{F(a')}{S'}-\frac{F(a)}S\ \ge\ \frac w{2S}\left[(1-18d)\frac{F(a)}{S^2}-\frac{x_i^2}{(1-18d)(F(a)+I(\eps))}\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Both values of $a'$ are within $|x_i|$ of $a$. On the interval between them $F$ differs from $F(a)$ by at most $L|x_i|\le18dF(a)$, so $F\ge(1-18d)F(a)$ there and, by \eqref{curv}, $-F''\le1/((1-18d)(F(a)+I(\eps)))$. Taylor's formula and $\E(a'-a)=0$, $\E(a'-a)^2=wx_i^2$ give
+\[
+ \E F(a')\ge F(a)-\frac{wx_i^2}{2(1-18d)(F(a)+I(\eps))} .
+\]
+By convexity $1/S'\ge1/S+(s^2-s'^2)/(2S^3)$. Multiply the nonnegative second term by the pointwise bound $F(a')\ge(1-18d)F(a)$ and use $\E(s^2-s'^2)\ge w$.
+\end{proof}
+
+\begin{proposition}\label{sharp}
+Let $0<\eps<\Phi(-1)$, $L=-\Phi^{-1}(\eps)$ and $0<d\le1/50$. For all $1\le r\le n-1$ and every family of $r$-subsets of $[n]$,
+\begin{equation}\label{coarse}
+ b\ \ge\ \frac{F_\eps(a)}{50\sqrt{s^2+(L/d)^2}} .
+\end{equation}
+If moreover $\log(1/d)\le L^2$, then
+\begin{equation}\label{sharpeq}
+ b\ \ge\ \frac{2(1-22d)\,F_\eps(a)}{\sqrt{s^2+(4000L/d)^2}} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We prove a bound $b\ge2\beta F(a)/S$ by induction on $n$, for all slices with $n$ coordinates including the two one-point slices, for which $a\in\{0,1\}$ and $F(a)=0$. The constants $\eps,d,D$ and $0<\beta\le1$ stay fixed. Let $0<r<n$ and $0<a<1$, and suppose that $b<2\beta F(a)/S$. Take a coordinate $i$ with $|x_i|=x$. By Lemma~\ref{split}, $x\le9b<18\beta F(a)/S$. If $S\ge L/d$ and the bracket in \eqref{gaineq} is nonnegative, then \eqref{section} and the induction hypothesis for the two sections give
+\[
+ b\ \ge\ \E b'\ \ge\ 2\beta\,\E\frac{F(a')}{S'}\ \ge\ \frac{2\beta F(a)}S ,
+\]
+a contradiction. Writing $F=F(a)$, the bracket is nonnegative as soon as
+\begin{equation}\label{need}
+ \Big(\frac{xS}F\Big)^2\frac F{F+I(\eps)}\le(1-18d)^2 .
+\end{equation}
+
+For \eqref{coarse} take $\beta=1/100$ and $D=(L/d)^2$. Then $S\ge L/d$, and the left side of \eqref{need} is at most $(18\beta)^2<(1-18d)^2$.
+
+For \eqref{sharpeq} take $\beta=1-22d$ and $D=(4000L/d)^2$. If $s\le20L/d$, the claim follows from \eqref{coarse}, because then $s^2+D\ge10^4(s^2+(L/d)^2)$. Let $s>20L/d$, so that $S\ge L/d$ and $S\le201s$. If $\rho\le\eps/1000$, then $F\le L\rho\le I(\eps)/1000$ by Lemma~\ref{profile}(b), and the left side of \eqref{need} is at most $18^2/1001<(1-18d)^2$. If $\rho>\eps/1000$, then by concavity
+\[
+ F\ge2\rho\,F(1/2)\ge2\rho\,(\varphi(0)-\varphi(1))>\eps/4000 .
+\]
+We claim that
+\begin{equation}\label{absorb}
+ 18\,e^{-d^2s^2/9}\le\frac{dF}S .
+\end{equation}
+Indeed, with $u=ds>20L$ the right side is at least $\eps d^2/(10^6u)$, and $1/\eps\le e^{2L^2}$ and $1/d^2\le e^{2L^2}$ by Lemma~\ref{profile}(b) and the hypothesis on $d$. So \eqref{absorb} follows from $e^{u^2/9}\ge2\cdot10^7u\,e^{4L^2}$, which holds for $u\ge20L\ge20$. Since $n\ge4s^2\ge1/d$, \eqref{select} and \eqref{absorb} give
+\[
+ \frac{xS}F\le\frac{2(1+d)^2(1-22d)+d}{2(1-d)}\le1-18d ,
+\]
+and \eqref{need} holds. This completes the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(a)]
+Let $E=(\log(s/\rho)/s^2)^{1/3}$. If $E\ge1/80$ there is nothing to prove once $C\ge80$. Let $E<1/80$. Then $s>400$, since $s^2\ge1/2$ and $\rho\le1/2$. Apply \eqref{sharpeq} with $\eps=\rho/s^2$ and $d=(L/s)^{2/3}$. By \eqref{mills}, $L^2\le2\log(s^2/\rho)\le4\log(s/\rho)$, so $d\le4^{1/3}E<1/50$. Also $L^2\ge\frac12\log(1/\eps)\ge\log s\ge\log(1/d)$, by Lemma~\ref{profile}(b), since $\eps\le1/s^2$ and $L\ge1$. Now $(4000L/d)^2/s^2=1.6\cdot10^7d$. Moreover $\eps+(1-2\eps)a$ lies between $a$ and $1/2$, so that $F_\eps(a)\ge I(a)-I(\eps)$, and $I(\eps)\le2L\rho/s^2\le3dI(a)$ by Lemma~\ref{profile}. Altogether $b\ge(2I(a)/s)(1-10^7d)$.
+\end{proof}
+
+The constant that this proof gives is very large and we have not tried to optimise it. The first stage of the induction already yields an inequality of the right shape for every slice and every family.
+
+\begin{corollary}\label{allslices}
+For all $1\le r\le n-1$ and every family $\cA$ with $0<|\cA|<V$,
+\[
+ \mu(\partial\cA)\ \ge\ \frac{I(a)}{250\sqrt{s^2+8000\log(2/\rho)}} .
+\]
+\end{corollary}
+\begin{proof}
+By symmetry of $F_\eps$ and $I$ let $a=\rho\le1/2$. Apply \eqref{coarse} with $d=1/50$ and $\eps=\min(\rho/2,1/10)$. Then $L^2\le2\log(1/(2\eps))$ by \eqref{mills}, which is at most $3.2\log(2/\rho)$ in both cases. If $\rho\le1/5$, then $\eps+(1-2\eps)\rho\ge\rho$ and, with $x=-\Phi^{-1}(\rho)>0.84$,
+\[
+ F_\eps(\rho)\ge I(\rho)-I(\rho/2)=\int_{\rho/2}^{\rho}(-\Phi^{-1})\ge\frac{\rho x}2\ge\frac{I(\rho)}{2(1+x^{-2})}\ge\frac{I(\rho)}5 .
+\]
+If $\rho>1/5$, then $F_\eps(\rho)\ge I(0.26)-I(0.1)>0.14>I(\rho)/5$.
+\end{proof}
+
+\section{The extremal order}\label{order}
+
+In this section $r\le n/2$. We treat thresholds on a general initial block, because the same estimates are needed in Section~\ref{expsec}.
+
+\subsection{Threshold orders}
+Let $1\le\ell\le n-1$ and put $Y_\ell(X)=|X\cap[\ell]|$ and $T_\ell(X)=|X\cap[\floor{\ell/2}]|$. Let $\prec_\ell$ be a linear order of the vertices by decreasing $Y_\ell$, then by increasing $T_\ell$, with the remaining ties broken arbitrarily. Thus $\prec$ is $\prec_\ell$ for $\ell=\floor{n/2}$. Write
+\[
+ P_i=\Prob(Y_\ell=i),\qquad M_i=\max_t\Prob(T_\ell=t\mid Y_\ell=i),
+\]
+with $P_i=0$ when $i$ is not a value of $Y_\ell$ and $M_i$ defined only for $P_i>0$. We call $\{Y_\ell=i\}$ the level $i$.
+
+\begin{lemma}\label{tie}
+Let $\cA$ be a nonempty initial segment of $\prec_\ell$, let $k$ be its last occupied level, and let $\theta\in(0,1]$ be the fraction of level $k$ that it contains. Then for every integer $j\ge1$
+\begin{equation}\label{tieeq}
+ \mu(N_j(\cA)\setminus\cA)\le(1-\theta)P_k+\sum_{i=1}^{j-1}P_{k-i}+\big(\theta+(j+1)M_k\big)P_{k-j} .
+\end{equation}
+Moreover, if $X$ is a vertex of level $k$ such that a fraction $\theta$ of that level precedes or equals $X$, and $X'$ is a neighbour of $X$ on level $k-1$, then at most $((1-\theta)P_k+(\theta+2M_k)P_{k-1})V$ vertices lie after $X$ and not after $X'$ in the order.
+\end{lemma}
+\begin{proof}
+One exchange changes $Y_\ell$ by at most one, so $N_j(\cA)$ lies in the levels from $k-j$ upwards. If $P_{k-j}=0$, the last term vanishes and the bound follows immediately. Otherwise let $X'$ be a vertex of level $k-j$ at distance at most $j$ from some $X\in\cA$. Then $X$ is on level $k$ and each of the $j$ exchanges on a shortest path from $X$ to $X'$ removes an element of $[\ell]$. Hence $X'\cap[\ell]\subseteq X\cap[\ell]$ and $T_\ell(X')\le T_\ell(X)\le t_0$, where $t_0$ is the largest value of $T_\ell$ on $\cA\cap\{Y_\ell=k\}$. Deleting $j$ uniform elements from a uniform $k$-subset of $[\ell]$ gives a uniform $(k-j)$-subset and lowers $T_\ell$ by at most $j$. Therefore
+\[
+ \Prob(T_\ell\le t_0\mid Y_\ell=k-j)\le\Prob(T_\ell\le t_0+j\mid Y_\ell=k)\le\theta+(j+1)M_k ,
+\]
+because all vertices of level $k$ with $T_\ell<t_0$ belong to $\cA$. This bounds the part of $N_j(\cA)$ on level $k-j$. The levels between contribute at most their masses, and level $k$ contributes at most $(1-\theta)P_k$. The second assertion is the same computation with $j=1$ and $t_0=T_\ell(X)$.
+\end{proof}
+
+\begin{lemma}\label{geom}
+Consider sequences of parameters $(n,r,\ell,k)$ with $r\to\infty$ along which the four numbers $k$, $r-k$, $\ell-k$ and $n-\ell-r+k$ are at least $c_0r$ for a fixed $c_0>0$. Define $\lambda$ by
+\begin{equation}\label{ratio}
+ 1+\lambda=\frac{P_{k-1}}{P_k}=\frac{k\,(n-\ell-r+k)}{(\ell-k+1)(r-k+1)} ,
+\end{equation}
+and suppose that $0<\lambda=O(1)$ and $r\lambda^2\to\infty$. Then for every fixed $C$ the ratios $P_{k+i-1}/P_{k+i}$ with $|i|\le C/\lambda$ are $(1+\lambda)(1+O_{C,c_0}(1/(\lambda r)))$, and
+\begin{equation}\label{tail}
+ \sum_{i>k}P_i=(1+o(1))\,\frac{P_k}\lambda .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The ratio in \eqref{ratio}, as a function of $k$, has logarithmic derivative $1/k+1/(n-\ell-r+k)+1/(\ell-k+1)+1/(r-k+1)$, which is $O_{c_0}(1/r)$ on the range considered because $1/\lambda=o(\sqrt r)$. This gives the first claim. Consequently $P_{k+i}/P_k=(1+o(1))(1+\lambda)^{-i}$ uniformly for $1\le i\le C/\lambda$, since $r\lambda^2\to\infty$. The sequence $(P_i)$ is log-concave, so beyond $i_0=\floor{C/\lambda}$ the masses are dominated by a geometric sequence with ratio $(1+(1+o(1))\lambda)^{-1}$ starting at $P_{k+i_0}$. Summing, the left side of \eqref{tail} divided by $P_k/\lambda$ lies between $1-(1+\lambda)^{-i_0}-o(1)$ and $1+o(1)$. If $\lambda\le B$ and $C\ge2B$, then $(1+\lambda)^{-i_0}\le\exp(-C/(2(1+B)))$. Let $C\to\infty$.
+\end{proof}
+
+\begin{lemma}\label{modlevel}
+Let $\ell\in\{\floor{n/2},\ceil{n/2}\}$ and $S_i=\sum_{t\ge i}P_t$. Let $0<\rho'<1$ with $y=\log(1/\rho')\to\infty$ and $y=o(r)$, and let $k$ be an integer with $S_{k+1}\le\rho'\le S_k$. Then, with $\lambda$ as in \eqref{ratio},
+\[
+ \lambda\sim\frac{\sqrt{8y}}s,\qquad P_{k+1}\sim P_k\sim P_{k-1}\sim\rho'\,\frac{\sqrt{8y}}s,\qquad k-\frac{r\ell}n\sim s\sqrt{y/2} .
+\]
+\end{lemma}
+\begin{proof}
+Let $t=\ell/n$, which is $1/2+O(1/n)$. For an integer $i=r(t+d)$ with $0\le d\le1/8$ we claim that
+\begin{equation}\label{stir}
+ -\log P_i=\frac{rd^2}{2(1-p)t(1-t)}\,(1+O(d))+\tfrac12\log r+O(1),\qquad
+ \lambda_i=\frac d{(1-p)t(1-t)}+O\Big(d^2+\frac1r\Big),
+\end{equation}
+where $1+\lambda_i=P_{i-1}/P_i$. The second estimate follows from \eqref{ratio}, written as
+\[
+ 1+\lambda_i=\frac{t+d}{1-t-d+1/r}\cdot\frac{(1-t)(1-p)+pd}{t(1-p)-pd+1/n} .
+\]
+For the first, Stirling's formula gives, for $1\le K\le N-1$,
+\[
+ \Prob(\Bin(N,q)=K)\asymp\Big(\frac N{K(N-K)}\Big)^{1/2}\exp\big(-N\,\KL{K/N}q\big) .
+\]
+Apply this to the three factors of the identity in the proof of Lemma~\ref{clt}. The prefactors combine to a quantity of order $r^{-1/2}$, since $i$ and $r-i$ are of order $r$ and $\ell-i$ and $n-\ell-r+i$ are of order $n$. The two densities are $i/\ell=p(1+d/t)$ and $(r-i)/(n-\ell)=p(1-d/(1-t))$, and $\KL{p(1+\alpha)}p=(p\alpha^2/(2(1-p)))(1+O(|\alpha|))$ uniformly for $p\le1/2$ and $|\alpha|\le1/2$, by the integral formula in the proof of Lemma~\ref{binloc}. Adding the two exponents gives \eqref{stir}.
+
+Put $d^*=(2(1-p)t(1-t)y/r)^{1/2}$, so that $d^*\to0$ and $rd^{*2}\asymp y\to\infty$. Fix $0<c<1$ and let $i_\pm$ be the integers nearest to $r(t+(1\pm c)d^*)$. By \eqref{stir}, $\lambda_{i_\pm}\asymp\sqrt{y/r}$, so Lemma~\ref{geom} applies at these levels and gives $S_{i_\pm}\sim P_{i_\pm}/\lambda_{i_\pm}$. Hence
+\[
+ -\log S_{i_\pm}=(1\pm c)^2y\,(1+o(1))+\tfrac12\log(r\lambda_{i_\pm}^2)+O(1)=(1\pm c)^2y+o(y) .
+\]
+It follows that $S_{i_+}<\rho'<S_{i_-}$ for large $r$, and so $i_-\le k<i_+$. As $c$ is arbitrary, $k/r-t\sim d^*$. Now \eqref{stir} gives $\lambda\sim d^*/((1-p)t(1-t))\sim\sqrt{8y}/s$, and Lemma~\ref{geom} at level $k$ gives $S_{k+1}\sim P_k/\lambda$ and $S_k\sim P_k/\lambda$. Thus $P_k\sim\rho'\lambda$. The neighbouring levels have the same order because the ratios tend to one.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{main}(b) and (c)}
+Since $s^2\ge r/2$, part (a) gives the lower bound in \eqref{equiv}, uniformly for $\log(1/\rho)=o(r)$. It remains to bound $\mu(\partial\cA_m)$ from above. Let $\ell=\floor{n/2}$, so that $Y_\ell=Y$ and $T_\ell=T$, and let $\cA_m$ contain all levels above $k$ and a fraction $\theta\in(0,1]$ of level $k$. By Lemma~\ref{tie},
+\begin{equation}\label{upper}
+ \mu(\partial\cA_m)\le(1-\theta)P_k+(\theta+2M_k)P_{k-1} .
+\end{equation}
+Consider any sequence of sizes with $\log(1/\rho)=o(r)$. Passing to subsequences there are three cases.
+
+If $\rho$ is bounded below, we may assume that $a\to a_*\in(0,1)$. By Lemma~\ref{clt} the standardised level $z_k$ tends to $-\Phi^{-1}(a_*)$, and $P_k$ and $P_{k-1}$ are both $(2I(a_*)+o(1))/s$. Here $k=r/2+O(s)$ and $\ell-k\ge r/3$, so $M_k=O(r^{-1/2})$ by \eqref{tieatom}. Thus \eqref{upper} is $(2I(a_*)+o(1))/s$.
+
+If $a\to0$, put $y=\log(1/a)$. Then $S_{k+1}<a\le S_k$, and Lemma~\ref{modlevel} with $\rho'=a$ gives $P_{k-1}\sim P_k\sim a\sqrt{8y}/s\sim2I(a)/s$, by Lemma~\ref{profile}(a). Again $M_k=O(r^{-1/2})$ because $k=r/2+o(r)$. Thus \eqref{upper} is $(1+o(1))2I(a)/s$.
+
+If $a\to1$, put $y=\log(1/(1-a))$ and note that $1-a=\Prob(Y<k)+(1-\theta)P_k$. The number $Y'=r-Y$ of elements of $X$ in the complementary block has the law of $Y_{\ceil{n/2}}$ and satisfies $\Prob(Y'=i)=P_{r-i}$, so with $k'=r-k$ the tails of $Y'$ satisfy $\Prob(Y'>k')\le1-a<\Prob(Y'\ge k')$. Lemma~\ref{modlevel} with $\ell=\ceil{n/2}$ and $\rho'=1-a$ gives $P_k=\Prob(Y'=k')\sim(1-a)\sqrt{8y}/s$ and $P_{k-1}=\Prob(Y'=k'+1)\sim P_k$. As before $M_k=O(r^{-1/2})$, and since $I(a)=I(1-a)$, \eqref{upper} is again $(1+o(1))2I(a)/s$. This proves (b). The same order is used in both tails, and for odd $n$ as well.
+
+For (c) take any sequence of sizes and pass to a subsequence along which $a$ converges. The sizes $0,V$ give zero error identically. If the limit is in $(0,1)$, the claim is part of (b). If $a\to0$ or $a\to1$ with $0<m<V$, then $2I(a)\to0$, and the level $k$ leaves every fixed standardised window. By Lemma~\ref{clt} and unimodality, $sP_k$ and $sP_{k-1}$ are then at most $2\varphi(A)+o(1)$ for every fixed $A$. So $s\,\mu(\partial\cA_m)\to0$ by \eqref{upper}, and $0\le\nu(m)-m\le|\partial\cA_m|$. \qed
+
+\begin{remark}\label{ties}
+The direction of the tie rule is immaterial. If level $k$ is filled by decreasing quarter count, a neighbour on level $k-1$ of a member has quarter count at least $t_0-1$, where $t_0$ is now the smallest quarter count of a member on level $k$, and the deletion coupling bounds the mass of these neighbours by $(\theta+2M_k)P_{k-1}$ as before. Some rule is needed. For $k=r/2+O(s)$, if a fixed fraction $\theta\in(0,1)$ of level $k$ (up to rounding) is chosen uniformly at random, then with high probability the whole of level $k-1$ is in the boundary. Each vertex there has $(\floor{n/2}-k+1)(r-k+1)$ neighbours above, so the failure probability is at most $V\exp(-c_\theta nr)=o(1)$.
+\end{remark}
+
+\begin{remark}\label{rate}
+The equivalence \eqref{equiv} is slow in the tails, and \eqref{lower} cannot hold without an error term. For a singleton in $J(2,1)$ the boundary density is $1/2$ whereas $2I(1/2)/s=2/\sqrt\pi$. The outer boundary of a half threshold $\{Y\ge k\}$ with $1\le k\le r$ is exactly the level $k-1$. On $J(20000,10000)$, where $s=\sqrt{5000}\approx70.7$, evaluation of the exact level masses gives for $s\,\mu(\partial\cA)/(2I(a))$ the values $1.058$ and $1.229$ at the first thresholds of small density with $\log(1/\rho)/r$ above $10^{-3}$ and $10^{-2}$, and $0.947$ and $0.828$ at the corresponding thresholds of large density (see the ancillary files). The deviations are comparable to $\Phi^{-1}(1-\rho)/s$, which is $0.055$ and $0.197$ in these examples and is asymptotic to $\sqrt{2\log(1/\rho)}/s$ as $\rho\to0$. This is what the ratio $1+\lambda\approx\exp(\sqrt{8\log(1/\rho)}/s)$ of consecutive levels suggests, since a threshold has $\mu(\partial\cA)/a\approx\lambda$ on the small side and $\mu(\partial\cA)/(1-a)\approx\lambda/(1+\lambda)$ on the large side. These examples exhibit families of large density whose boundary is smaller than $2I(a)V/s$, and they indicate that the error term in \eqref{lower} cannot be improved beyond the order $(\log(1/\rho)/s^2)^{1/2}$.
+\end{remark}
+
+\section{Stability before shifting}\label{stab}
+
+We keep the notation of Section~\ref{coord}. In the proof of Theorem~\ref{stable} densities stay in a compact subinterval of $(0,1)$ and scales diverge. In any current section, with $n$ coordinates, define
+\[
+ v_i=\E[fZ_i]=wx_i,\qquad C_{ij}=\E[(f-a)Z_iZ_j]\quad(i\ne j).
+\]
+Write $\|v\|$ for the Euclidean norm and $\|C\|^2=\sum_{i\ne j}C_{ij}^2$.
+
+\begin{lemma}\label{gram}
+For every slice with $0<r<n$ and every family, $w\sum_ix_i^2\le2a(1-a)$, so that $\|v\|^2\le2w$, and $\|C\|^2\ll w^2$.
+\end{lemma}
+\begin{proof}
+The Gram matrix of the functions $Z_i$ has diagonal entries $w$ and off-diagonal entries $-w/(n-1)$, so its norm is $wn/(n-1)\le2w$. For a system of functions, the sum of the squared inner products with $f-a$ is at most the norm of the Gram matrix times $\Var f=a(1-a)$. This gives the first claim. For the second, let $m_k$ be the mean of a product of $k$ distinct $Z_i$. Then $m_0=1$, $m_1=0$, and multiplying $\sum_iZ_i=0$ by such a product and using $Z_i^2=w+(1-2p)Z_i$ gives
+\[
+ (n-k)\,m_{k+1}=-k\,\big(w\,m_{k-1}+(1-2p)\,m_k\big).
+\]
+Hence $m_2=-w/(n-1)$, $m_3=O(w/n^2)$ and $m_4=O(w^2/n^2)$, where we used that $nw=s^2\ge1/2$ on every slice. In the Gram matrix of the functions $Z_iZ_j$ indexed by unordered pairs, a diagonal entry is $w^2+(1-2p)^2m_2\le w^2$, an entry for two pairs sharing one index is $wm_2+(1-2p)m_3=O(w^2/n)$, and an entry for disjoint pairs is $m_4$. The absolute row sums are therefore $O(w^2)$, and so is the norm. (For $n\le3$ the claim is trivial.)
+\end{proof}
+
+When coordinate $j$ is revealed, the new bit mean is $p'=p-Z_j/(n-1)$, and on the remaining coordinates
+\begin{equation}\label{update}
+ v_i'=v_i+\frac{C_{ij}Z_j}w+\frac{x_jZ_j^2}{n-1} .
+\end{equation}
+Indeed the new centred bits are $Z_i+Z_j/(n-1)$, the conditional mean of $(f-a)Z_i$ given $X_j$ is $v_i+C_{ij}Z_j/w$ because $X_j$ takes two values, and the conditional mean of $f-a$ is $x_jZ_j$. We regard $v$ as a vector indexed by the original coordinates, with entries set to zero at the revealed ones. For fixed $j$ the conditional mean of the increment $v'-v$ then has entry $-v_j$ at $j$ and $v_j/(n-1)$ at every other remaining coordinate.
+
+Suppose that $j$ is chosen uniformly from a set of at least $\kappa n$ remaining coordinates, independently of the word. Averaging over the choice and the bit,
+\begin{equation}\label{drift}
+ \|\E(v'-v)\|\ll_\kappa\frac{\sqrt w}n,\qquad\E\|v'-v\|^2\ll_\kappa\frac wn .
+\end{equation}
+For the first bound, the removed entries contribute at most $\|v\|/(\kappa n)$ to the norm of the mean and the redistribution $O_\kappa(\|v\|/n)$, by the Cauchy--Schwarz inequality. For the second, the removed entry and the last two terms of \eqref{update} contribute at most constant multiples of
+\[
+ \frac{\|v\|^2}{\kappa n},\qquad\frac{\|C\|^2}{\kappa nw},\qquad\frac{\|v\|^2}{\kappa n(n-1)w},
+\]
+where we used $\E Z_j^4\le w$ and Lemma~\ref{gram}. The last is $O_\kappa(w/n)$ since $nw\ge1/2$.
+
+\begin{lemma}\label{small}
+Under the hypotheses of Theorem~\ref{stable}, for each fixed $0<\eta<1/8$ only $o(n)$ coordinates have $|x_i|\le(1-4\eta)I(a_*)/s$.
+\end{lemma}
+\begin{proof}
+Suppose that on a subsequence at least $2\kappa n_0$ coordinates do, for a fixed $\kappa>0$. The subscript zero refers to the original slice and family, and the subscript $t$ to the section after $t$ coordinates have been revealed. Let $\gamma>0$ be small in terms of $\kappa,\eta,a_*$ and then $\theta>0$ small in terms of these and $\gamma$. We reveal coordinates one at a time and stop after $\floor{\theta n_0}$ steps at the latest. We also stop as soon as one of
+\begin{equation}\label{stop}
+ |a_t-a_0|>\gamma,\qquad|p_t-p_0|>\gamma w_0,\qquad\|v_t-v_0\|>\gamma\sqrt{w_0}
+\end{equation}
+holds. At a step that is not stopped, we choose $j$ uniformly among the remaining coordinates with
+\[
+ |x_j|\le(1-\eta)\,I(a_t)/s_t
+\]
+and reveal its bit. The choice uses the current section and independent randomness only, so the remaining word is uniform on its current slice.
+
+There are always at least $\kappa n_0$ eligible coordinates. Indeed, before stopping $w_t/w_0=1+O(\gamma)$ and $s_t/s_0=1+O(\gamma+\theta)$. Of the original coordinates with small bias at most $\theta n_0$ have been removed, and by the third test at most $\gamma^2n_0/(\eta I(a_*))^2$ have changed their entry of $v$ by more than $\eta I(a_*)w_0/s_0$. All the others are eligible, by continuity, if $\gamma$ and then $\theta$ are small.
+
+The cap $\floor{\theta n_0}$ is reached with probability at least $1/2$. To see this, freeze all processes at stopping. The density $a_t$ and the bit mean $p_t$ are martingales, with conditional increment variances $O(1/n_0)$ and $O(w_0/n_0^2)$ by \eqref{section} and the formula for $p'$. In the vector process $v_t$ subtract the predictable mean increments, whose accumulated norm is $O_\kappa(\theta\sqrt{w_0})$ by \eqref{drift}. What remains is a martingale with mean square displacement $O_\kappa(\theta w_0)$, by orthogonality of its increments and \eqref{drift}. By the maximal inequality for the squared displacements, the probability that one of the tests \eqref{stop} fires is $O_{\kappa,\gamma}(\theta+\theta/(n_0w_0))$, which is less than $1/2$ for small $\theta$. Even at the last step all densities stay in a fixed compact subinterval of $(0,1)$ and $s_t\asymp s_0$, because one step changes $a_t$ by $O(1/s_0)$ and $p_t$ by at most $1/(n_t-1)=o(w_0)$.
+
+For every eligible coordinate $j$ at a step that is not stopped,
+\begin{equation}\label{acc}
+ \E\Big[\frac{I(a_{t+1})}{s_{t+1}}\ \Big|\ \text{current section},\ j\Big]-\frac{I(a_t)}{s_t}\ \gg_{\eta,a_*}\ \frac1{n_0s_0} .
+\end{equation}
+This is the computation of Lemma~\ref{gain} with $I$ in place of $F$ and $D=0$. On a compact subinterval of $(0,1)$ the relative errors are $O(1/s_t)$, and the bracket is at least $(1-(1-\eta)^2-O(1/s_t))I(a_t)/s_t^2$ because $x_j^2\le(1-\eta)^2I(a_t)^2/s_t^2$.
+
+Let $\sigma$ be the stopping time. By Theorem~\ref{main}(a), $b_\sigma\ge2I(a_\sigma)/s_\sigma-o(1/s_0)$ uniformly. By \eqref{section} the boundary densities $b_t$ of the current sections form a supermartingale. Summing \eqref{acc} and using $\E\sigma\ge\floor{\theta n_0}/2$ we get
+\[
+ b_0\ge\E b_\sigma\ge\frac{2I(a_0)}{s_0}+\frac{c'}{s_0}-o\Big(\frac1{s_0}\Big)
+\]
+for a fixed $c'>0$. This contradicts $s_0b_0\to2I(a_*)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{stable}]
+Let $H$ be as in Lemma~\ref{split}, the set of $\floor{n/2}$ coordinates with the largest biases, and put $\ell=|H|$, $Y_H=|X\cap H|$ and $Z=(Y_H-p\ell)/(s/2)$. We claim that
+\[
+ \E[fZ]=\frac{2w}s\sum_{i\in H}x_i\ \ge\ I(a_*)-o(1).
+\]
+Either all biases on $H$ are nonnegative or all biases on $H^c$ are nonpositive. In that group, for each fixed $\eta$, all but $o(n)$ entries have absolute value at least $(1-4\eta)I(a_*)/s$ by Lemma~\ref{small}. The sums of the biases over $H$ and over $H^c$ are opposite. Hence $\sum_{i\in H}x_i\ge(1-4\eta-o(1))(n/2)I(a_*)/s$, and $\eta$ is arbitrary.
+
+By Lemma~\ref{clt}, $Z$ converges in law to a standard normal variable and is uniformly integrable. Let $u=-\Phi^{-1}(a_*)$ and $g=\one_{\{Z\ge u\}}$. Then $\E g\to a_*$ and $\E[gZ]\to\varphi(u)=I(a_*)$. Since $(g-f)(Z-u)\ge0$ pointwise,
+\[
+ \E\big[|g-f|\,|Z-u|\big]=\E[gZ]-\E[fZ]-u\,\E[g-f]\longrightarrow0 .
+\]
+For every $c>0$ the probability that $g\ne f$ is at most $\Prob(|Z-u|\le c)$ plus the left side divided by $c$. Letting $r\to\infty$ and then $c\to0$ proves the theorem, with $k=\ceil{p\ell+su/2}$.
+\end{proof}
+
+\begin{remark}\label{shiftedhalf}
+If $\cA$ is shifted, the biases $x_i$ do not increase with $i$. Indeed, for $i<i'$ moving an element from $i'$ to $i$ maps the members that contain $i'$ and not $i$ injectively to members that contain $i$ and not $i'$. For a shifted family one can therefore take $H=[\floor{n/2}]$ in Theorem~\ref{stable}.
+\end{remark}
+
+\section{Several exchanges and cross-intersecting families}\label{several}
+
+\begin{proof}[Proof of Corollary~\ref{radius}]
+Let $\cA$ have $m$ vertices and let $a_i=\mu(N_i(\cA))$, so that $a_{i+1}\ge a_i+\mu(\partial N_i(\cA))$. Fix a density $a^\dagger<1$ larger than the limit claimed in (a). By Theorem~\ref{main}(a), as long as $a_i\le a^\dagger$ we have $a_{i+1}\ge a_i+(2-o(1))I(a_i)/s$ uniformly. The derivative of $\Phi^{-1}$ is $1/I$, and $I$ changes by a factor $1+O(1/s)$ over an interval of length $O(1/s)$ inside a compact subinterval of $(0,1)$. Applying the mean value theorem to the guaranteed increment gives, whenever $a_{i+1}\le a^\dagger$,
+\[
+ \Phi^{-1}(a_{i+1})\ge\Phi^{-1}(a_i)+\frac{2-o(1)}s .
+\]
+Hence either some $a_i$ with $i\le j$ exceeds $a^\dagger$, or $\Phi^{-1}(a_j)\ge\Phi^{-1}(a_0)+(2-o(1))j/s$. In both cases $\liminf a_j\ge\Phi(\Phi^{-1}(a_*)+2t)$ when $j/s\to t$. If $j=o(s)$, the same increments give $a_j-a_0\ge(2I(a_*)-o(1))j/s$, where an overshoot of $a_i$ beyond a small neighbourhood of $a_*$ only helps.
+
+For the upper bounds let $\cA=\cA_m$, with all levels above $k$ and a fraction $\theta$ of level $k$, in the notation of Section~\ref{order} with $\ell=\floor{n/2}$. Then $N_j(\cA_m)$ lies in the levels from $k-j$ upwards. By Lemma~\ref{clt} the standardised level $z_k$ tends to $-\Phi^{-1}(a_*)$, and $z_{k-j}=z_k-2j/s$. If $j/s\to t$ this gives $\limsup\mu(N_j(\cA_m))\le\Phi(\Phi^{-1}(a_*)+2t)$. If $j=o(s)$, all levels from $k-j$ to $k$ have mass $(2I(a_*)+o(1))/s$ uniformly, and $M_k=O(1/s)$ by \eqref{tieatom}. By \eqref{tieeq} the increase in density is at most $(2I(a_*)+o(1))(j+O((j+1)/s))/s$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cross}]
+For an $r$-set $A$ and an $(n-r)$-set $B$ the distance from $A$ to $[n]\setminus B$ in $J(n,r)$ is $|A\setminus([n]\setminus B)|=|A\cap B|$. Thus $|A\cap B|\ge j+1$ for all $A\in\cA$ and $B\in\cB$ if and only if no complement of a member of $\cB$ lies in $N_j(\cA)$. The largest such $\cB$ for a given $\cA$ has $V-|N_j(\cA)|$ members, and minimising $|N_j(\cA)|$ over families of a given size gives the first claim. The limit follows from Corollary~\ref{radius}(a) and $1-\Phi(x)=\Phi(-x)$.
+\end{proof}
+
+\section{Exponential sizes}\label{expsec}
+
+Throughout this section $r\le n/2$, and for a family $\cA$ of $0<m<V$ vertices we write
+\[
+ y=\log(V/m),\qquad b=|\partial\cA|/m .
+\]
+Note that $b$ is normalised by the size of the family here. We write $\E_{\cA}$ and $\Prob_{\cA}$ for the uniform law on a family, and $X$ for a uniform member.
+
+\subsection{The variational problem}
+For $\alpha+\beta>0$ and $p_0>0$ put $u=p_0(1+\alpha)$, $v=p_0(1-\beta)$ and $t=\beta/(\alpha+\beta)=(p_0-v)/(u-v)$. Since $tu+(1-t)v=p_0$,
+\begin{equation}\label{dict}
+ p_0\,J_{p_0}(\alpha,\beta)=h(p_0)-t\,h(u)-(1-t)\,h(v),\qquad R_{p_0}(\alpha,\beta)=\frac{u(1-v)}{v(1-u)} .
+\end{equation}
+For $\alpha+\beta>0$ and $p_0=0$, with $u=1+\alpha$, $v=1-\beta$ and the same $t$, we have $tu+(1-t)v=1$, $J_0=t\,u\log u+(1-t)\,v\log v$ and $R_0=u/v$.
+
+\begin{proof}[Proof of Corollary~\ref{chord}\textup{(a)} and \textup{(b)}]
+The constraint $J_{p_0}\ge c$ can be met with finite $R_{p_0}$. For $p_0>0$ let $u\to1$ and $v\to0$ in \eqref{dict}, and for $p_0=0$ take $\beta=1/2$ and $\alpha\to\infty$. Since $R_p(\alpha,\beta)\ge(1+\alpha)/(1-\beta)$ and $1-p\ge1/2$, a bound on $R_{p_0}$ confines $(\alpha,\beta)$ to a compact set on which $J_{p_0}$ and $R_{p_0}$ are continuous. So the minimum is attained. If $\alpha=0$ or $\beta=0$ then $J_{p_0}=0$. For $\alpha,\beta>0$ the function $\lambda\mapsto J_{p_0}(\lambda\alpha,\lambda\beta)$ is convex and vanishes at zero, hence it increases strictly, and $R_{p_0}(\lambda\alpha,\lambda\beta)$ increases strictly as well. Scaling a minimiser down would therefore contradict minimality unless $J_{p_0}=c$. Part (b) is now a restatement by \eqref{dict}.
+
+It remains to locate the block fraction $t$ of a minimiser. Let $p=p_0>0$. By the scaling argument a minimiser maximises $h(p)-t\,h(u)-(1-t)\,h(v)$ among pairs with the same odds ratio, that is, with the same difference of the log odds of $u$ and $v$. Translate both log odds by a common amount. Then $u$ and $v$ move at speeds $u(1-u)$ and $v(1-v)$, and the height at $p$ of the chord of $h$ through $v$ and $u$ is stationary. With $C=(h(u)-h(v))/(u-v)$ this reads
+\[
+ \frac t{1-t}=\frac{(h'(v)-C)\,v(1-v)}{(C-h'(u))\,u(1-u)}=\frac{\KL uv}{\KL vu}\cdot\frac{v(1-v)}{u(1-u)} .
+\]
+Suppose that $u+v\le1$, and write $g(x)=x(1-x)$. We have $\KL uv=\int_v^u(u-x)/g(x)\dd x$ and, after the substitution $x\mapsto u+v-x$, $\KL vu=\int_v^u(u-x)/g(u+v-x)\dd x$. Since $g(u+v-x)-g(x)=(u+v-2x)(1-u-v)$, pairing $x$ with $u+v-x$ gives $\KL uv\ge\KL vu$. Also $g(u+v-x)-g(x)\le g(u)-g(v)$ and $g(x)\ge g(v)$ on $[v,u]$, which gives $g(v)g(u+v-x)\le g(u)g(x)$ and so $\KL uv/\KL vu\le g(u)/g(v)$. Hence
+\[
+ \frac v{1-u}\le\frac{v(1-v)}{u(1-u)}\le\frac t{1-t}\le1 .
+\]
+The right inequality is $t\le1/2$, and it is strict unless $u+v=1$. The left one is equivalent to $t\ge tu+(1-t)v=p$. If $u+v>1$, the same computation for $1-v$ and $1-u$ gives $t>1/2$ and $1-t\ge1-p$, which is impossible for $p\le1/2$. In particular $p=1/2$ forces $u+v=1$ and $t=1/2$. For $p_0=0$ take minimisers for $p\downarrow0$ at the same $c$. Their odds ratios are bounded, by testing a fixed pair that is strictly feasible at $p=0$, and any limit point is a minimiser at $p=0$, because a minimiser at $p=0$ can be scaled up slightly to make it strictly feasible for small $p$. Its block fraction lies in $[0,1/2]$, and it is positive since $\alpha,\beta>0$.
+\end{proof}
+
+\subsection{Exchange bounds at the ends of a word}
+By Lemma~\ref{shift} we may shift a family without increasing $|N(\cA)|$, and for a shifted family $N(\cA)$ is shifted. The following observation is also used for the path lemma of \cite[Lemma 6]{AqKW}.
+
+\begin{lemma}\label{dom}
+Let $\cA$ be shifted and let $X$ be uniform on $\cA$. Let $E$ be an interval of positions and $E_1$ an initial subinterval of $E$. Conditionally on the number $\kappa$ of elements of $X$ in $E$, the number of elements of $X$ in $E_1$ dominates stochastically the corresponding number for a uniform $\kappa$-subset of $E$. For a final subinterval the domination is reversed. The same holds conditionally on the whole word outside $E$.
+\end{lemma}
+\begin{proof}
+Fix the word outside $E$ and let $G$ be the number of elements in $E_1$. Under the uniform law on words with $\kappa$ elements in $E$, $G$ has a hypergeometric law $\pi$. Let $\psi(g)$ be the fraction of words with $G=g$ that belong to $\cA$. Moving a uniform element of $E\setminus E_1$ to a uniform free position of $E_1$ maps the uniform law on $\{G=g\}$ to that on $\{G=g+1\}$ and preserves membership, so $\psi$ is nondecreasing. Under $\cA$ the law of $G$ is proportional to $\pi\psi$, and two nondecreasing functions of $G$ are positively correlated under $\pi$. Averaging over the exterior words with a given $\kappa$ keeps the domination, because $\pi$ depends on $\kappa$ only.
+\end{proof}
+
+Let $E_1,E_2$ be disjoint nonempty sets of positions with occupied fractions $U,W$. The exchange count in the proof of Lemma~\ref{split} gives, for every nonempty proper family,
+\begin{equation}\label{flow}
+ \E_{\cA}(U-W)\le b\,\E_{\partial\cA}\big[(1-U)W\big].
+\end{equation}
+If $E_1$ and $E_2$ have the same number $e$ of positions, then also
+\begin{equation}\label{odds}
+ 1+b\ \ge\ \E_{\cA}\,\frac{U(1-W)}{(1-U+1/e)(W+1/e)} .
+\end{equation}
+To see this, group the vertices into cells according to the pair of counts $(eU,eW)$. An exchange that moves an element from $E_1$ to $E_2$ maps the cell $(i,i')$ to the cell $(i-1,i'+1)$. Every vertex of the first cell has $i(e-i')$ such exchanges and every vertex of the second is reached by $(e-i+1)(i'+1)$ of them. Hence the members of $\cA$ in the first cell have at least $i(e-i')/((e-i+1)(i'+1))$ times as many neighbours in the second. This factor is the integrand of \eqref{odds}. Distinct cells with a positive factor have distinct target cells, and all the neighbours lie in $N(\cA)$, which has $(1+b)m$ members.
+
+Fix $0<\eps<1/32$ and for $n$ large enough let $e=\floor{\eps n}\ge1$. From now on $E_1$ and $E_2$ are the first and the last $e$ positions, $U$ and $W$ are their occupied fractions, and
+\[
+ \alpha=(U-p)_+/p,\qquad\beta=(p-W)_+/p .
+\]
+Let $\cA$ be shifted. Under either $\cA$ or $N(\cA)$ the means of $(p-U)_+$ and $(W-p)_+$ are at most $\sqrt{p/e}$, by Lemma~\ref{dom} and the hypergeometric variance. Since $(1-U)W\le p(1-p)+(p-U)_++(W-p)_+$ and $b\,\E_{\partial\cA}g\le(1+b)\E_{N(\cA)}g$ for $g\ge0$, \eqref{flow} gives
+\begin{equation}\label{moment}
+ \E_{\cA}(\alpha+\beta)\le(1-p)\,b+O\Big(\frac{1+b}{\sqrt{\eps r}}\Big).
+\end{equation}
+
+Let $\Delta_i$ be the number of elements of $X$ among the first $i$ positions minus $pi$, and $\Delta^*_i=\Delta_{n-i}$, which is $pi$ minus the number of elements among the last $i$ positions. For $1\le j\le n/2$,
+\begin{equation}\label{maxheight}
+ \E_{\cA}\max_{0\le i\le j}\max\{\Delta_i,\Delta^*_i\}\ll pj\,b+(1+b)\sqrt{pj} .
+\end{equation}
+First, \eqref{flow} for the first $j$ positions and the rest gives $\E_{\cA}\Delta_j\le2pj\,b$, because the density of the rest is at most $2p$. With the first $n-j$ and the last $j$ positions it gives $\E_{\cA}\Delta^*_j\le pj\,b+(1+b)\sqrt{pj}$, where the excess density of the last $j$ positions is bounded under $N(\cA)$ by Lemma~\ref{dom}. The negative parts of $\Delta_j$ and $\Delta_j^*$ have mean at most $\sqrt{pj}$. To pass to the maximum, reveal the word from the relevant end and stop when the height first reaches $x>0$, at a time $i\le j$. The remaining word has a shifted law. Under a uniform completion the expected height at time $j$ is the current height times $(n-j)/(n-i)\ge1/2$, and the variance is at most $2pj$. By Lemma~\ref{dom} and Chebyshev's inequality the height at time $j$ is at least $x/4$ with conditional probability at least $1/2$ when $x\ge8\sqrt{pj}$. Integrating the resulting tail bound proves \eqref{maxheight}.
+
+\subsection{An entropy bound}
+
+\begin{lemma}\label{cost}
+Let $\cA$ be shifted families with $p\to p_0\in[0,1/2]$, $y/r\to c\in(0,\infty)$ and $b=O(1)$. For every $\xi>0$ there is $\eps_0>0$ such that, for every fixed $0<\eps<\eps_0$ and all sufficiently large $r$,
+\[
+ \Prob_{\cA}\big(y\le rJ_p(\alpha,\beta)+\xi y\big)\ge1-\xi .
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{moment} there is $K$, independent of $\eps$, such that $\alpha+\beta\le K$ outside probability $\xi/4$, for large $r$. Constants below may depend on $K$ and on the bounds for $b$ and $y/r$.
+
+\emph{Shortening long words.} If $n\le r^{10}$ let $M=n$ and $X'=X$. Otherwise let $M=r^8$ and divide $[n]$ into $M$ boxes, the $i$th ending at $\tau_i=\floor{ni/M}$. With probability $1-o(1)$ the first box contains no element of $X$ and no box contains two. Indeed, the expected number of elements among the first $\ceil{n/r^2}$ positions is $O(1/r)$ by the bound on $\E_{\cA}\Delta_j$ above. Given that a position $i$ beyond these is in $X$, the law of the rest is shifted, so its marginals decrease and a position $i'>i$ is in $X$ with probability at most $r/(i'-1)$. Summing over the later positions of the same box and over the elements of $X$ gives $O(r^4/M)$. On this event let $X'$ be the word of length $M$ which has an element at $i-1$ for every box $i$ that meets $X$. Every word of length $M$ whose prefix counts are at least those of $X'$ lifts to members of $\cA$, by choosing one position in each of its occupied boxes, and different words have different lifts. If $\Xi$ is a uniform word of length $M$ with $r$ ones, then
+\begin{equation}\label{lift}
+ \frac mV\ \ge\ e^{-o(1)}\,\Prob\big(\text{the prefix counts of }\Xi\text{ are at least those of }X'\big),
+\end{equation}
+because $\binom Mr\floor{n/M}^r/\binom nr\ge(1-r/M)^r(1-M/n)^r$. In the first case \eqref{lift} holds trivially.
+
+\emph{A concave majorant.} Put $p'=r/M$ and $\Lambda=\ceil{2\eps M}$, let $\Delta'_i$ be the $i$th prefix count of $X'$ minus $p'i$, and for $j\le2\Lambda$ let $D_j=\max_{0\le i\le j}\max\{\Delta'_i,\Delta'_{M-i}\}$, with $D_j=0$ if the shortening failed. Then
+\begin{equation}\label{Dj}
+ \E_{\cA}D_j\ll p'j\,b+(1+b)\sqrt{p'j}\qquad(1\le j\le2\Lambda).
+\end{equation}
+For $M=n$ this is \eqref{maxheight}. In the other case $\Delta'_M=0$ and for $0\le i<M$ the $i$th prefix count of $X'$ is the number of elements of $X$ up to $\tau_{i+1}$, so $\Delta'_i$ exceeds $\Delta_{\tau_{i+1}}$ by at most $r/M$, and similarly at the other end. Then \eqref{Dj} follows from \eqref{maxheight} at $\ceil{n(j+1)/M}$.
+
+Next, outside a further probability $o(1)$, for all $\Lambda\le i\le M-\Lambda$,
+\begin{equation}\label{interior}
+ \Delta'_i\le\Theta(i)+\eta_0,\qquad\Theta(x)=p'\min\{\alpha x,\beta(M-x)\},\qquad\eta_0=C_K\sqrt{r\log r/\eps} .
+\end{equation}
+Consider the original position $j=i$, or $j=\tau_{i+1}$ after shortening. Both $j$ and $n-j$ exceed $e$. Let $u$ be the density of $X$ in the first $j$ positions. Given $u$, the number of elements in $E_1$ dominates a hypergeometric variable with mean $eu$ by Lemma~\ref{dom}, so $u-U\le C\sqrt{u\log r/e}$ outside probability $O(r^{-14})$, by \eqref{chernoff}. As $U\le(1+K)p$, this gives $u\le p(1+\alpha)+O_K(p\sqrt{\log r/(\eps r)})$. Let $v$ be the density in the last $n-j$ positions. If $v>p$ then $\Delta_j<0$. Otherwise the number of elements in $E_2$ is dominated by a hypergeometric variable with mean $ev\le ep$, and $W-v\le C(\sqrt{p\log r/e}+(\log r)/e)$ outside the same probability. So $v\ge p(1-\beta)-O(p\sqrt{\log r/(\eps r)})$. Since $\Delta_j=j(u-p)=(n-j)(p-v)$, this proves \eqref{interior} after a union bound over at most $r^{10}$ positions, the change of positions in the shortened case costing $O_K(r/M)$.
+
+For $j\ge1$ let $\psi_j(x)=\min\{1,x/j,(M-x)/j\}$ and
+\[
+ \Gamma_0(x)=\eta_0\,\psi_\Lambda(x)+\sum_j2D_j\,\psi_j(x),
+\]
+where the sum is over the powers of two $j\le2^{\ceil{\log_2\Lambda}}$. Then $\Delta'_i\le\Theta(i)+\Gamma_0(i)$ for all integers $0\le i\le M$. In the interior this is \eqref{interior}. At distance $1\le i<\Lambda$ from an end, take the power of two $j$ with $j/2\le i\le j$ and note that $\psi_j(i)\ge1/2$. Measure functions on $[0,M]$ by $\|g\|^2=\int_0^Mg(x)^2\dd x/(p'(1-p'))$. Since $\|\psi_j'\|\asymp(p'j)^{-1/2}$, \eqref{Dj} gives
+\[
+ \E_{\cA}\|\Gamma_0'\|\ll_K\eps^{-1}\sqrt{\log r}+b\sqrt{\eps r}+(1+b)\log r .
+\]
+As $y\asymp r$ and $b=O(1)$, for any $\delta>0$ we can ensure $\|\Gamma_0'\|\le\delta\sqrt y$ outside probability $\xi/4$, by choosing $\eps$ small and then $r$ large.
+
+\emph{The cost of the majorant.} The function $G_0(x)=p'x+\Theta(x)+\Gamma_0(x)$ is concave with $G_0(0)=0$ and $G_0(M)=r$, and $G(x)=\min\{x,r,G_0(x)\}$ is concave, has slopes in $[0,1]$, and is at least the prefix count of $X'$ at every integer. We claim that
+\begin{equation}\label{clip}
+ G'-p'=\Theta_1+\Gamma_1,\qquad\Theta_1=\lambda\,\mathcal P\Theta',\qquad\Gamma_1=\lambda\,\mathcal P\Gamma_0' ,
+\end{equation}
+where $0<\lambda\le1$ and $\mathcal P$ replaces a function by its averages on an initial and on a final interval and leaves it unchanged in between. If $G_0(r)<r$, the sets $\{x:G_0(x)\ge x\}$ and $\{x:G_0(x)\ge r\}$ are an initial interval $[0,x_1]$ and a final interval $[x_2,M]$ with $x_1<r<x_2$. There $G$ has slopes $1$ and $0$, which are the averages of $G_0'$ over these intervals, and $\lambda=1$. If $G_0(r)\ge r$, the two intervals overlap and $G(x)=\min\{x,r\}$. Choose $0<\lambda\le1$ with $p'r+\lambda(\Theta(r)+\Gamma_0(r))=r$. The concave function $p'x+\lambda(\Theta+\Gamma_0)$ takes the values $0,r,r$ at $0,r,M$, so its derivative has averages $1$ and $0$ over $[0,r]$ and $[r,M]$. This proves \eqref{clip}. Intervals of length zero can be omitted.
+
+Averaging contracts the norm, so $\|\Gamma_1\|\le\delta\sqrt y$. The slopes $p'+\Theta'$ take the values $p'(1+\alpha)$ and $p'(1-\beta)$, which are probabilities for large $r$, since either $p'=p$ or $p'\to0$ and $\alpha\le K$. As $q\mapsto\KL q{p'}$ is convex and vanishes at $p'$,
+\[
+ \int_0^M\KL{p'+\Theta_1}{p'}\dd x\le\int_0^M\KL{p'+\Theta'}{p'}\dd x=rJ_{p'}(\alpha,\beta) .
+\]
+On the set where $|\Gamma_1|\le p'\sqrt\delta$, the arguments $1+\Theta_1/p'$ and $G'/p'$ of $d_{p'}$ lie in a bounded interval and differ by at most $\sqrt\delta$. The function $(q,x)\mapsto d_q(x)$ is uniformly continuous on the compact set of pairs with $0\le q\le1/2$, $0\le x\le K+2$ and $qx\le1$, which includes $q=0$. The remaining set has length $O(\delta M)$ by the bound on $\|\Gamma_1\|$, and on it we use $\KL q{p'}\le(q-p')^2/(p'(1-p'))$, at a cost $O_K(\delta r+\delta^2y)$. Altogether
+\[
+ \int_0^M\KL{G'}{p'}\dd x\le rJ_{p'}(\alpha,\beta)+\xi y/4
+\]
+for small $\delta$ and large $r$. After shortening, $p$ and $p'$ both tend to zero and $J_{p'}(\alpha,\beta)-J_p(\alpha,\beta)\to0$ uniformly, by the same continuity.
+
+\emph{Counting paths.} Take as knots the endpoints of $[0,M]$ and, for each point where the slope of $G$ changes, the integers obtained by rounding it down and up. There are $O(\log r)$ knots. Round the values of $G$ at the knots up to integers. The rises between consecutive knots are integers between zero and the lengths of the intervals, and the chords through the rounded values are at least $G$ at all integers, since an interval that contains a change of slope in its interior has length one. On an interval of length $l$ with rise $k$, at least $\binom lk/l$ words with $k$ ones have all prefix counts at least the chord, by the cycle lemma \cite{DM47}. Rotate a word so that it starts after a minimum of its centred prefix counts. Concatenating such words over the intervals gives words whose prefix counts are at least those of $X'$. Before rounding, replacing the slopes by their averages between knots does not increase $\int\KL{G'}{p'}$. Rounding changes a rise by less than one, and this costs $O(\log M)$ per interval, because $l\,h(1/l)=O(1+\log l)$ and $|\log(p'/(1-p'))|\le\log M$. With $\binom lk\ge e^{l\,h(k/l)}/(l+1)$ and $\binom Mr\le e^{M\,h(p')}$, \eqref{lift} yields
+\[
+ y\le\int_0^M\KL{G'}{p'}\dd x+O(\log^2r) .
+\]
+This proves the lemma.
+\end{proof}
+
+\subsection{The lower bound}
+We prove $\liminf\nu(m)/m\ge R_*=R_*(p_0,c)$ under the hypotheses of Theorem~\ref{exp}(a). Take shifted families with $|N(\cA)|=\nu(m)$. We may assume that $b=O(1)$. The odds in \eqref{odds} can be written
+\[
+ \Omega=\frac{(U/p)(1-W)}{(1-U+1/e)(W/p+1/(ep))} .
+\]
+Fix $0<\gamma<R_*$. We claim that there is $\eta>0$ such that $\Omega\ge R_*-\gamma$ whenever
+\begin{equation}\label{hyps}
+ |p-p_0|\le\eta,\quad\frac1{ep}\le\eta,\quad\Big(1-\frac Up\Big)_+\le\eta,\quad\Big(\frac Wp-1\Big)_+\le\eta,\quad J_p(\alpha,\beta)\ge c-\eta .
+\end{equation}
+Otherwise there are parameters violating the claim with $\eta\to0$. Along them the numerator of $\Omega$ is at least $1/2-o(1)$ and the two factors of the denominator are at most $1+o(1)$. As $\Omega<R_*$, this forces $U/p$ to be bounded and both factors of the denominator to be bounded away from zero. A limit point then has $U/p\to1+\alpha_0$ and $W/p\to1-\beta_0$ with $J_{p_0}(\alpha_0,\beta_0)\ge c$ and $R_{p_0}(\alpha_0,\beta_0)\le R_*-\gamma$, which is impossible.
+
+Now let $\xi>0$ be small and fix $\eps$ as in Lemma~\ref{cost}. With probability at least $1-\xi$ under $\cA$ we have $J_p(\alpha,\beta)\ge(1-\xi)y/r\ge c-\eta$. The other conditions in \eqref{hyps} hold with probability $1-o(1)$, by the bounds on the means of $(p-U)_+$ and $(W-p)_+$ and because $ep\to\infty$. Since $\Omega\ge0$, \eqref{odds} gives $1+b\ge(1-\xi-o(1))(R_*-\gamma)$. Let $r\to\infty$, then $\xi\to0$ and $\gamma\to0$.
+
+\subsection{The upper bound}
+Let $(\alpha_*,\beta_*)$ be a minimiser with block fraction $t_*=\beta_*/(\alpha_*+\beta_*)\in[p_0,1/2]$, $t_*>0$, as in Corollary~\ref{chord}(a), and let $\ell$ be the integer in $[r,n-r]$ nearest to $t_*n$, so that $t=\ell/n\to t_*$. We use the order $\prec_\ell$ and the notation of Section~\ref{order}. Let the initial segment $\cA$ of size $m$ contain all levels above $k$ and a fraction $\theta\in(0,1]$ of level $k$, so that $m/V=S_{k+1}+\theta P_k$, where $S_i=\sum_{i'\ge i}P_{i'}$.
+
+For an integer $i=r(t+d)\ge rt$ that is a value of $Y_\ell$,
+\begin{equation}\label{type}
+ -\log P_i=rJ_p\Big(\frac dt,\frac d{1-t}\Big)+O(\log r) .
+\end{equation}
+This follows from Stirling's formula for the three binomial coefficients in $P_i$, as in the proof of Lemma~\ref{modlevel}. The error is $O(\log r)$ for all $n$, because the smaller of the two counts in each coefficient is at most $r$. Above the mean by at least two the same holds for $S_i$, by unimodality. The rate in \eqref{type} is continuous and strictly increasing in $d$, and at the limiting parameters it equals $c$ at $d_*=\alpha_*\beta_*/(\alpha_*+\beta_*)$. Bracketing as in the proof of Lemma~\ref{modlevel} gives $k/r-t\to d_*$. Thus $k/\ell\to p_0(1+\alpha_*)<1$ if $p_0>0$, and $(r-k)/r\to(1-t_*)(1-\beta_*)>0$. So the four numbers of Lemma~\ref{geom} are of order at least $r$, and by \eqref{ratio}
+\[
+ 1+\lambda=\frac{P_{k-1}}{P_k}=R_p\Big(\frac dt,\frac d{1-t}\Big)\Big(1+O\Big(\frac1r\Big)\Big)\longrightarrow R_*,\qquad d=\frac kr-t .
+\]
+Lemma~\ref{geom} gives $S_{k+1}\sim P_k/\lambda$ and $P_{k-i}/P_k\to R_*^i$ for each fixed $i$. The tie count on level $k$ has largest atom $M_k=O(r^{-1/2})$ by \eqref{tieatom}.
+
+\begin{proof}[Proof of Theorem~\ref{exp}]
+(a) We have $N_j(\cA)=N(N_{j-1}(\cA))$, and $\nu$ is nondecreasing. Hence $\nu_j(m)\ge\nu(\nu_{j-1}(m))$. Along a sequence on which $\nu_j(m)/m$ stays bounded, each iterate changes $y$ by $O(1)$. So the lower bound for $j=1$ applies $j$ times, and the lower limit of $\nu_j(m)/m$ is at least $R_*^j$. For the initial segment above, \eqref{tieeq} and the estimates just proved give
+\[
+ \frac{\mu(N_j(\cA)\setminus\cA)}{P_k}\le1-\theta+\sum_{i=1}^{j-1}R_*^i+\theta R_*^j+o(1)=(R_*^j-1)\Big(\frac1{R_*-1}+\theta\Big)+o(1),
+\]
+while $m/(VP_k)=1/(R_*-1)+\theta+o(1)$. Hence $|N_j(\cA)|/m\le R_*^j+o(1)$.
+
+(b) Let $d'=V-m$ be the number of missing vertices. A family at distance more than $j$ from an $m$-set has at most $V-\nu_j(m)$ members, and by the symmetry of the distance
+\begin{equation}\label{dual}
+ V-\nu_j(m)=\max\{m':\ \nu_j(m')\le d'\}.
+\end{equation}
+For fixed $\delta>0$ let $m'$ be the least integer above $(1+\delta)d'/R_*^j$. Then $\log(V/m')/r\to c$, so $\nu_j(m')>d'$ for large $r$ by (a). Since $\nu_j$ is nondecreasing, $V-\nu_j(m)<m'$, and letting $\delta\to0$ gives $\liminf(\nu_j(m)-m)/d'\ge1-R_*^{-j}$.
+
+For the matching families use the order $\prec_{n-\ell}$. The number of elements of $X$ outside $[n-\ell]$ has the law of $Y_\ell$, and we write $P_i$ for the masses of the latter as before. A segment of size $m$ that contains the levels of $Y_{n-\ell}$ above $r-k$ and a fraction $\theta$ of level $r-k$ has $d'/V=S_{k+1}+(1-\theta)P_k$, so $k$ is located as before and $d'/(VP_k)=1/(R_*-1)+1-\theta+o(1)$. Its tie atoms are again $O(r^{-1/2})$. By \eqref{tieeq},
+\[
+ \frac{\mu(N_j(\cA)\setminus\cA)}{P_k}\le1-\theta+\sum_{i=1}^{j-1}R_*^{-i}+\theta R_*^{-j}+o(1)=(1-R_*^{-j})\Big(\frac1{R_*-1}+1-\theta\Big)+o(1) .
+\]
+This proves (b).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{chord}\textup{(c)}]
+For $n=2r$ we have $p_0=1/2$ and $\log V=2r\log2+O(\log r)$, so $c=2\log2-l$ lies in $(0,h(p_0)/p_0)$. By the proof of part (a), a minimiser has $t=1/2$ and $u+v=1$, and the constraint in part (b) reads $2h(u)=l$. Then $R_*=(u/(1-u))^2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{moderate}]
+For small families the case $j=1$ is Theorem~\ref{main}(b), by Lemma~\ref{profile}(a). For $\cA_m$ the levels $k-j,\dots,k$ have masses $(1+o(1))P_k$ by Lemmas~\ref{geom} and~\ref{modlevel}, and \eqref{tieeq} gives $\mu(N_j(\cA_m)\setminus\cA_m)\le(j+o(1))P_k\sim j\,(m/V)\sqrt{8y}/s$. This is the upper bound, and it shows that $\nu_j(m)/m\to1$. As in the proof of Theorem~\ref{exp}(a), $\nu_j(m)\ge\nu(\nu_{j-1}(m))$. The iterates of $\nu$ therefore change $y$ by $o(1)$, and each of them multiplies the size by at least $1+(1-o(1))\sqrt{8y}/s$. This gives the lower bound. For large families the lower bound follows from \eqref{dual} as in the proof of Theorem~\ref{exp}(b), with $m'$ the least integer above $d'(1-(1-\delta)j\sqrt{8y}/s)$, and the upper bound from \eqref{tieeq} and Lemma~\ref{modlevel} for the complementary block, as in the proof of Theorem~\ref{main}(b).
+\end{proof}
+
+\begin{remark}\label{range}
+Theorem~\ref{exp} shows that the range $\log(1/\rho)=o(r)$ in Theorem~\ref{main}(b) cannot be extended to $\log(1/\rho)\sim cr$. For small families the ratio $(\nu(m)-m)/m$ tends to $R_*-1$ and for large families $(\nu(m)-m)/(V-m)$ tends to $1-1/R_*$. These two limits differ by the factor $R_*>1$, whereas $2I(a)/(s\rho)$ takes the same value for $a$ and $1-a$. As $c\to0$ one finds $R_*(p_0,c)-1\sim\sqrt{8c/(1-p_0)}$, from the expansions $J_p(\alpha,\beta)=\alpha\beta(1+O(\alpha+\beta))/(2(1-p))$ and $R_p(\alpha,\beta)-1=(\alpha+\beta)(1+O(\alpha+\beta))/(1-p)$, in agreement with Corollary~\ref{moderate}. Theorem~\ref{exp} concerns limits, and we do not claim $R_*^jm$ as a lower bound for $\nu_j(m)$ at finite rank.
+\end{remark}
+
+\section{Separators and widths}\label{widths}
+
+The lower bounds for bandwidth and pathwidth in Theorem~\ref{width} follow at once from Theorem~\ref{main}. For an order of bandwidth $D'$, the outer boundary of every initial segment lies among the next $D'$ vertices, which is the link between bandwidth and vertex isoperimetry that goes back to Harper \cite{Har66}, and the pathwidth is the vertex separation number \cite{Kin92}. For treewidth and balanced separators a single family does not suffice. Three components of size about $V/3$ cannot be grouped into a set of density near $1/2$, and grouping two of them only gives the constant $2I(1/3)$, which is less than $2I(1/2)$. We prove an inequality for several parts at once.
+
+\subsection{The lower bound for separators}
+Fix $1/2<\beta<1$ with $1-\beta\le22/50$, put $d=(1-\beta)/22$, and fix $0<\eps<\Phi(-1)$ so small that $L=-\Phi^{-1}(\eps)$ satisfies $L^2\ge\log(1/d)$. Let $F=F_\eps$ be as in Section~\ref{coord} and $F_0=F(1/2)$. By \eqref{sharpeq} there is a constant $D_0\ge1$, depending on $\beta$ and $\eps$, such that for all slices and all families
+\begin{equation}\label{base}
+ \mu(\partial\cA)\ge\frac{2\beta F(a)}{\sqrt{s^2+D_0}} .
+\end{equation}
+
+Consider a partition of the vertices of a slice into sets $B,A_1,\dots,A_N$, where empty sets are allowed, such that there is no edge between $A_i$ and $A_{i'}$ for $i\ne i'$. Put $b=\mu(B)$, $a_i=\mu(A_i)$ and $u=\max\{1/2,a_1,\dots,a_N\}$.
+
+\begin{proposition}\label{parts}
+There is a constant $D\ge D_0$, depending on $\beta$ and $\eps$ only, such that for all slices, with $0\le r\le n$, and all such partitions, with any number of parts,
+\begin{equation}\label{sepeq}
+ b\ \ge\ \frac{2\beta F(u)}S,\qquad S=\sqrt{s^2+D} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+If $u>1/2$, apply \eqref{base} to a largest part, whose outer boundary lies in $B$. On a one-point slice either $u=1$ or $b=1$. Let $u=1/2$. Either $b\ge1/4$, or some union of parts has density in $[1/4,1/2]$, obtained from a single part or by accumulating smaller ones. Its outer boundary lies in $B$, so by \eqref{base}
+\begin{equation}\label{crude}
+ b\ge\frac{c_0}{\sqrt{s^2+D_0}},\qquad c_0=\min\{1/4,\,2\beta F(1/4)\} .
+\end{equation}
+We now fix the constants in the following order. Let $\alpha=(1+\beta)/2$ and $\alpha_1=(\beta+\alpha)/2$, so that $\beta<\alpha_1<\alpha<1$. Take $M\ge1$ with $Mc_0\ge2\sqrt2\,\beta F_0$. Choose $\kappa>0$ and $0<d'<1$ with $(1-2\kappa)\alpha_1>\beta(1+d')^2$, and then $0<\tau<1/6$ with $16\tau M^2<(\alpha-\alpha_1)^2F_0^2\,\kappa/2$. Finally let $T\ge\sqrt{D_0}$ be large in terms of all these constants, and $D=M^2T^2$. For $s\le T$ and $u=1/2$, \eqref{sepeq} follows from \eqref{crude}, since $S\ge MT$ and $\sqrt{s^2+D_0}\le\sqrt2\,T$. For $s>T$ we have $S\le2Ms$.
+
+We argue by induction on $n$. Let $s>T$ and $u=1/2$, and suppose that $b<2\beta F_0/S$. Let $x_{ij}$ be the bias of the part $A_i$ at the coordinate $j$, as in Section~\ref{coord}, and let $A_1$ be a largest part. We shall find a coordinate $j$ such that, for both values of $X_j$, the quantity $u'$ of the section satisfies
+\begin{equation}\label{case}
+ 0\le u'-\frac12\le\frac{\alpha F_0\,|X_j-p|}S .
+\end{equation}
+
+First, at least $\kappa n$ coordinates have $|x_{1j}|\le\alpha_1F_0/S$. Otherwise, as in the proof of Lemma~\ref{split}, the difference of the averages of the biases of $A_1$ over the top $\floor{n/2}$ coordinates and over the rest is at least $(2-4\kappa-o(1))\alpha_1F_0/S$. By the proof of \eqref{select}, applied to $A_1$, whose outer boundary lies in $B$, this difference is at most $(1+d')^2b+18e^{-d'^2s^2/9}$. Since $b<2\beta F_0/S$ and $S\le2Ms$, this contradicts the choice of $\kappa$ and $d'$ if $T$ is large.
+
+Secondly, by Lemma~\ref{gram},
+\begin{equation}\label{bessel}
+ w\sum_jx_{ij}^2\le2a_i(1-a_i)\qquad\text{for each }i .
+\end{equation}
+Summing over $i$, at most $2/(w\tau^2)=2n/(s^2\tau^2)$ coordinates have $|x_{ij}|>\tau$ for some $i$. At the other coordinates only parts with $a_i>1/2-\tau$ can exceed density $1/2$ in a section, and there are at most two such parts since $\tau<1/6$. If there are two, $A_1$ and $A_2$, the complement of their union, which includes $B$, has density at most $2\tau$ and biases $-x_{1j}-x_{2j}$. By \eqref{bessel} for this complement, the number of coordinates with $|x_{1j}+x_{2j}|>(\alpha-\alpha_1)F_0/S$ is at most
+\[
+ \frac{4\tau S^2}{w(\alpha-\alpha_1)^2F_0^2}\le\frac{16\tau M^2\,n}{(\alpha-\alpha_1)^2F_0^2}<\frac{\kappa n}2 .
+\]
+If $T$ is large, also $2n/(s^2\tau^2)<\kappa n/2$. So some coordinate $j$ has $|x_{1j}|\le\alpha_1F_0/S$, all $|x_{ij}|\le\tau$ and, when there are two large parts, $|x_{2j}|\le\alpha F_0/S$. Since the densities of the sections of $A_i$ are $a_i+x_{ij}(X_j-p)$ and $a_i\le1/2$, this proves \eqref{case}.
+
+Now $F'(1/2)=0$ and $-F''(1/2)\le1/F_0$ by \eqref{curv}. With $Z=X_j-p$, Taylor's formula and \eqref{case} give $F(u')\ge F_0(1-c'Z^2/(2S^2))$ for a fixed $c'\in(\alpha^2,1)$ if $T$ is large, and $1/S'\ge(1+Z^2/(2S^2))/S$ by \eqref{section}. The product is at least $F_0/S$. Each section inherits the partition, its set $B$ has density $b'$ with $\E b'=b$, and the induction hypothesis applies to both sections. Hence $b=\E b'\ge2\beta\,\E[F(u')/S']\ge2\beta F_0/S$, a contradiction.
+\end{proof}
+
+For a balanced separator $B$ of $J(n,r)$ the components of $J(n,r)-B$ form such a partition with $u=1/2$. Proposition~\ref{parts} gives $\liminf s|B|/V\ge2\beta F_\eps(1/2)$ as $s\to\infty$. Letting $\beta\to1$, and with it $\eps\to0$, we obtain
+\begin{equation}\label{seplower}
+ \sep(J(n,r))\ge\Big(\sqrt{\frac2\pi}-o(1)\Big)\frac Vs .
+\end{equation}
+
+\subsection{A large component}
+Let $B$ be balanced separators with $s\,\mu(B)\to\sqrt{2/\pi}$, and suppose that along a subsequence all components of $J(n,r)-B$ have density at most $1/2-\eta$, for a fixed $\eta>0$. We keep the components as the parts of the partition in all sections. Reveal coordinates one at a time, choosing each time uniformly among the remaining coordinates at which all current biases of the parts are at most $s^{-1/2}$ in absolute value. By \eqref{bessel} this excludes only a fraction $O(1/s)$ of the remaining coordinates, as long as the current scale is comparable to $s$. Stop after $\floor{\theta n}$ steps, or earlier when a part exceeds density $1/2$ or when the current bit mean $p_t$ satisfies $|p_t-p|>w/4$. Here $n,p,w,s$ refer to the original slice, and $\theta>0$ is a small constant depending on $\eta$ only.
+
+As in the proof of Lemma~\ref{small}, the current scale $s_t$ is comparable to $s$ throughout, including the last step. The vector of the densities of the parts is a martingale whose conditional increment variances sum to at most $(2+o(1))/(n-t)$ at step $t$, by \eqref{bessel}, and $p_t$ is a martingale with increment variance $O(w/n^2)$. By the maximal inequality, the cap $\floor{\theta n}$ is reached with probability at least $1/2$ if $\theta$ is small and $s$ is large. At the stopping time $\sigma$ the largest part has density at most $1/2+s^{-1/2}$, by the choice of the coordinates.
+
+With $\beta,\eps,D$ fixed as above, Proposition~\ref{parts} gives $b_\sigma\ge(2\beta F_0-o(1))/s_\sigma$ uniformly, where $b_t$ is the density of $B$ in the current section. By \eqref{section} and convexity,
+\[
+ \E\Big[\frac1{s_{t+1}}-\frac1{s_t}\ \Big|\ \text{current section}\Big]\ge\frac1{2(n-t)s_t}
+\]
+at every step that is not stopped. Since $s_t\le s$ and $\E\sigma\ge\floor{\theta n}/2$, we get $\E[1/s_\sigma]\ge(1+\theta/4-o(1))/s$. The process $b_t$ is a martingale, so $b=\E b_\sigma$ and $\liminf sb\ge2\beta F_\eps(1/2)(1+\theta/4)$. Letting $\beta\to1$ and $\eps\to0$ contradicts $sb\to2I(1/2)$, because $\theta$ does not depend on $\beta$ and $\eps$.
+
+Hence a largest component $\cC$ has density tending to $1/2$. Its outer boundary lies in $B$, so $s\,\mu(\partial\cC)\to2I(1/2)$ by Theorem~\ref{main}, and Theorem~\ref{stable} gives the shape of $\cC$.
+
+\subsection{Proof of Theorem~\ref{width}}
+Every tree decomposition has a bag that is a balanced separator in our sense. For related separator results see \cite{RS86} and \cite[Proposition 9]{WCLL}. Assign each vertex to one of its bags and take a weighted centroid of the tree, by moving towards a side of weight more than $V/2$ as long as there is one. Off this bag every vertex occurs on one side only, and adjacent vertices are on the same side. Thus $\sep\le\tw+1$. Also $\tw\le\pw\le\bw$, since the windows of $D'+1$ consecutive vertices of an order of bandwidth $D'$ are the bags of a path decomposition. By \eqref{seplower} it remains to show that $\bw(J(n,r))\le(\sqrt{2/\pi}+o(1))V/s$.
+
+Use the order $\prec$ and the notation of Section~\ref{order} with $\ell=\floor{n/2}$. Two adjacent vertices are on the same level or on consecutive levels. Their distance in the order is at most $VP_k$ in the first case, and at most $V((1-\theta)P_k+(\theta+2M_k)P_{k-1})$ for some $\theta\in[0,1]$ in the second, by Lemma~\ref{tie}. The largest level has mass $(2\varphi(0)+o(1))/s$ by Lemma~\ref{clt}. If $|k-r\ell/n|\le r/8$ then $M_k=O(r^{-1/2})$ by \eqref{tieatom}. Otherwise the levels $k$ and $k-1$ have mass $O(1/r)$ by Chebyshev's inequality. In all cases the distance is at most $(2\varphi(0)+o(1))V/s$, and $2\varphi(0)=\sqrt{2/\pi}$. The last assertion of the theorem was proved in the previous subsection. \qed
+
+\begin{remark}\label{fm}
+For fixed $k$, Fabila-Monroy, G\'omez-Galicia, Hern\'andez-Cruz and Trujillo-Negrete define a path decomposition of $J(n,k)$ whose bags are indexed by $(k-1)$-subsets of $[n-1]$ \cite[\S4]{FM}, state an explicit upper bound on treewidth \cite[Theorem 4]{FM}, and conjecture that this decomposition is optimal, so that $\pw=\tw$, and that the treewidth equals the bound of their Theorem 4 \cite[Conjecture 21]{FM}. The last assertion is already contradicted at $J(8,4)$, where the expression of \cite[Theorem 4]{FM} equals $43$ while the bandwidth is at most $40$ by van Dam and Sotirov \cite[Table 7]{vDS}. This implication was noted in the open-math-agents discussion \cite{OMA}, where a path decomposition of width at most $41$ and a lexicographic bag of size $44$ were also recorded.
+
+We add that for every fixed $k\ge16$ the conjectured value is too large by a constant factor as $n\to\infty$. The expression of \cite[Theorem 4]{FM} is the maximum over $q\in\{\floor{(n+1)/k},\ceil{n/k}\}$ of
+\[
+ q\binom{n-q}{k-1}+\sum_{i=0}^{k-2}\frac{q-1}{i+1}\binom{iq}i-1 .
+\]
+Indeed $q\binom{iq}i-\binom{iq+1}{i+1}=\frac{q-1}{i+1}\binom{iq}i$. For either $q$, the bag of \cite[\S4]{FM} indexed by $\{q,n-k+2,\dots,n-1\}$ has $q\binom{n-q}{k-1}+(q-1)(k-1)$ members. In increasing order $a_1<\cdots<a_k$ they have either $a_1\le q<a_2$, or $a_1<q=a_2$ with the last $k-2$ labels in $\{n-k+2,\dots,n\}$. Thus both the expression and the width of the decomposition are at least $q\binom{n-q}{k-1}-1$. Divided by $V$ this lower bound tends to $(1-1/k)^{k-1}>1/e$.
+On the other hand, the unions of two consecutive levels of $Y$ are the bags of a path decomposition, whose width divided by $V$ tends to $\binom{k+1}{\floor{(k+1)/2}}2^{-k}$ at fixed $k$. This is twice the largest probability of a symmetric binomial law with $k+1$ trials. It does not increase with $k$, it equals $24310/65536<0.371$ for $k=16$ and $k=17$, and $92378/262144<0.353$ for $k=18$, whereas $(15/16)^{15}>(16/17)^{16}>0.379$. Explicit instances occur on middle slices as well. In $J(28,14)$ and $J(40,20)$ the two-level decomposition has width $20796632$ and $62345341135$, against $21091711$ and $71346571456$ for the expression of \cite[Theorem 4]{FM}, and the bags just described with $q=2$ have $20801213$ and $70690527619$ members, respectively (see the ancillary files). We do not decide whether $\pw=\tw$. Theorem~\ref{width} shows that $\pw\sim\tw$ as the rank tends to infinity.
+\end{remark}
+
+\section{Block counts and Gaussian enlargement}\label{blocks}
+
+This section gives a second proof of the lower bound in \eqref{equiv} in a narrower range, with a different error estimate. It rests on \cite[Theorem 2]{CEK} and on Gaussian isoperimetry instead of the induction of Section~\ref{coord}. Its lemmas are also the input for the Hamming ball in Section~\ref{ballsec}, where the rank varies, and for this reason we allow ranks slightly above $n/2$.
+
+\subsection{Blocks}
+In this section $1\le r\le0.55\,n$, and $\cA$ is a shifted family of $r$-subsets of $[n]$ with $f=\one_{\cA}$, density $a$, $\rho=\min(a,1-a)$ and $b=\mu(\partial\cA)$. The parameters are an even integer $q\ge2$, a number $0<\eps\le1/8$ with $q\eps\ge1$, and $\Lambda\ge1$. We assume that
+\begin{equation}\label{blockhyp}
+ s^2\ge A_0\Lambda^2q
+\end{equation}
+for a sufficiently large absolute constant $A_0$, and put
+\[
+ \tau=q\,e^{-12\Lambda^2},\qquad\eta=\frac{\Lambda^2}{\sqrt{q\eps}} .
+\]
+Partition $[n]$ into $q+2$ consecutive blocks. The first and the last block have $e=\floor{\eps n}$ positions. The middle positions are cut at $\floor{n/2}$, and each of the two parts is divided into $q/2$ blocks as evenly as possible. Let $\omega_in$ be the length of the $i$th block and $t_i=\omega_1+\dots+\omega_i$. Then $\omega_i\ge1/(2q)$ for all $i$. Let $C=(C_1,\dots,C_{q+1})$ be the vector of the prefix counts $C_i=|X\cap[t_in]|$ at the internal cuts, and
+\[
+ g(c)=\Prob(X\in\cA\mid C=c)
+\]
+for the possible values $c$ of $C$, which we call feasible. Write $\one$ for the vector with all entries one.
+
+The function $g$ is nondecreasing on the feasible vectors. To see this, order the positions of every block uniformly at random and let the word with counts $c$ occupy, in each block, an initial segment of that order. For two feasible vectors $c\le c'$ the difference of the prefix counts of the two words is monotone inside each block, hence nonnegative everywhere, and $\cA$ is shifted. If $c$ and $c+\one$ are feasible, the passage from $c$ to $c+\one$ adds a uniform position to the first block and removes one from the last, which is one exchange. Consequently
+\begin{equation}\label{block}
+ \Prob(X\in\partial\cA\mid C=c)\ge g(c+\one)-g(c) .
+\end{equation}
+We extend $g$ to all integer vectors by the maximum of $g$ over the feasible vectors below the argument, and by zero if there are none.
+
+We need a maximal inequality. Let $S_j$ be the number of elements of $X$ among the first $j$ entries of a fixed list of distinct positions. For $1\le m'\le n/2$ and $x>0$,
+\begin{equation}\label{maxineq}
+ \Prob\Big(\max_{j\le m'}|S_j-pj|>x\Big)\le2\exp\Big(-\frac1{16}\min\Big\{\frac{x^2}{pm'},\,x\Big\}\Big).
+\end{equation}
+Indeed $(S_j-pj)\,n/(n-j)$ is a martingale, and by Hoeffding's comparison the moment generating function of $S_{m'}-pm'$ at $\lambda$ is at most $\exp(pm'(e^\lambda-1-\lambda))$. Apply Doob's maximal inequality to the two exponential submartingales with a parameter of absolute value $\min\{x/(8pm'),1/2\}$.
+
+\begin{lemma}\label{var}
+Under the assumptions of this subsection,
+\[
+ \E\,g(C)(1-g(C))\ll s\sqrt\eps\,b+\rho\,\eta+\tau .
+\]
+\end{lemma}
+\begin{proof}
+We may assume $\eta\le1$, since the left side is at most $\rho$. Let $W_0$ be the word on the middle blocks, $Q$ its vector of block counts, $W_1$ the word on the two end blocks, and $K$ the number of elements of $X$ in the end blocks. Given $Q$, the words $W_0$ and $W_1$ are independent. Since $C$ determines $Q$, the conditional variance formula and Jensen's inequality give
+\begin{equation}\label{varsplit}
+ \E\Var(f\mid C)\le\E\Var(f\mid Q)\le\E\Var(f\mid Q,W_1)+\E\Var(f\mid W_0) .
+\end{equation}
+Here the last term bounds $\E\Var(\E[f\mid Q,W_1]\mid Q)$, because $\E[f\mid Q,W_1]$ is an average over $W_0$.
+
+In what follows $A$ is a large absolute constant, and $A_0$ is large in terms of $A$. By \eqref{chernoff} and \eqref{blockhyp} we have $\eps s^2\le K\le\min\{9\eps s^2,3e/2\}$ outside probability $O(\tau)$.
+
+Given $W_0$, the end blocks carry a uniform $K$-subset of $2e$ positions, and the boundary of the section of $\cA$ in this smaller Johnson graph lies in the section of $\partial\cA$. By \cite[Theorem 2]{CEK} the conditional variance of $f$ is at most $5\sqrt K$ times the conditional probability of $\partial\cA$. Hence $\E\Var(f\mid W_0)\ll s\sqrt\eps\,b+\tau$.
+
+For the first term of \eqref{varsplit}, let $X$ and $X'$ be two words that share $W_1$ and have middle words that are independent given $Q$. That term equals $\Prob(f(X)=1,f(X')=0)$. Put $d=\ceil{As\Lambda/\sqrt q}$. By \eqref{maxineq}, outside probability $O(\tau)$ the prefix counts of each of the two words inside every middle block differ from their means by at most $d/2$. The two words have the same count at the start of every middle block, so their prefix counts differ by at most $d$ everywhere.
+
+Generate $W_1$ as follows. Let $J$ be the number of its elements in the first block, with law
+\[
+ \pi_K(j)=\binom ej\binom e{K-j}\Big/\binom{2e}K ,
+\]
+order the positions of each end block uniformly at random, and occupy the first $J$ positions of the first block and the first $K-J$ positions of the last block in these orders. Use the same orders for all values of $J$, and write $X'(j)$ for the word with middle part that of $X'$ and $J=j$. Outside probability $O(\tau)$ we have $|J-K/2|\le A\sqrt K\Lambda$. Since $d\le As\Lambda\sqrt\eps+1\le2A\sqrt K\Lambda$ and $K\ge A_0\Lambda^2$, the value $J+d$ is then possible, and all prefix counts of $X'(J+d)$ are at least those of $X$. So the event in question requires $f(X'(J+d))-f(X'(J))=1$.
+
+For $|j-K/2|\le4A\sqrt K\Lambda$ the ratio
+\[
+ \frac{\pi_K(j+1)}{\pi_K(j)}=\frac{(e-j)(K-j)}{(j+1)(e-K+j+1)}
+\]
+has logarithm $O(\Lambda/\sqrt K)$, because $K\le3e/2$. Hence in this window $\pi_K(j-d)/\pi_K(j)=1+O(d\Lambda/\sqrt K)=1+O(\eta)$. Given $Q$, the middle part of $X'$ and the two orders, $j\mapsto f(X'(j))$ is a nondecreasing function with values in $\{0,1\}$, which we extend by constants. The probability that it increases between $J$ and $J+d$ is the difference of its means at $J+d$ and at $J$. Shifting the summation index and using the ratio bound, this is at most $O(\eta)\,\E f(X'(J))+O(\tau)$. Applying the same argument to $1-f$ gives $O(\eta)\,\E(1-f(X'(J)))+O(\tau)$. Averaging and taking the smaller bound proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{local}
+Let $Z$ be a centred Gaussian vector in $\R^{q+1}$ with covariances $\min(t_i,t_{i'})-t_it_{i'}$, and let $C^*=\floor{rt+sZ}$ coordinatewise, where $t=(t_1,\dots,t_{q+1})$. Call an integer vector $c$ central if the block counts $k_i=c_i-c_{i-1}$, with $c_0=0$ and $c_{q+2}=r$, satisfy $|k_i-r\omega_i|\le As\Lambda\sqrt{\omega_i}$ for all $i$. If $A$ is a large absolute constant and $\eta'=q^{3/2}\Lambda^3/s$ is small enough, then for central $c$ both $c$ and $c+\one$ are feasible and
+\[
+ \Prob(C=c)=(1+O(\eta'))\,\Prob(C^*=c),
+\]
+and the vectors that are not central have total probability $O(\tau)$ under both $C$ and $C^*$.
+\end{lemma}
+\begin{proof}
+The tail bounds follow from \eqref{chernoff} for each block count and from the normal tail, with one unit allowed for rounding. Feasibility holds because $As\Lambda\sqrt{\omega_i}$ is small compared with the expected numbers of elements and of non-elements in each block, by \eqref{blockhyp}. As in the proof of Lemma~\ref{clt},
+\[
+ \Prob(C=c)=\prod_{i=1}^{q+2}\Prob(\Bin(n\omega_i,p)=k_i)\Big/\Prob(\Bin(n,p)=r) .
+\]
+The variances are $s^2\omega_i$. By Lemma~\ref{binloc}, each factor of the product is $(2\pi s^2\omega_i)^{-1/2}\exp(-(k_i-r\omega_i)^2/(2s^2\omega_i))$ up to a factor $1+O(\Lambda^3\sqrt q/s)$. Put $z=(c-rt)/s$, $z_0=z_{q+2}=0$. The product of the main terms divided by the main term $(2\pi s^2)^{-1/2}$ of the denominator is $s^{-(q+1)}$ times
+\[
+ (2\pi)^{-(q+1)/2}\Big(\prod_i\omega_i\Big)^{-1/2}\exp\Big(-\frac12\sum_{i=1}^{q+2}\frac{(z_i-z_{i-1})^2}{\omega_i}\Big),
+\]
+which is the density of $Z$ at $z$. Across the cube of side $1/s$ that $C^*$ maps to $c$, each difference $z_i-z_{i-1}$ varies by at most $2/s$, so the logarithm of the density varies by $O(\sum_i\Lambda/(s\sqrt{\omega_i}))$. All errors add up to $O(\eta')$.
+\end{proof}
+
+\begin{lemma}\label{enlarge}
+Let $Z$ be as in Lemma~\ref{local}, $\delta>0$, and $\Psi(u)=\Phi(\Phi^{-1}(u)+2\delta)-u$ for $0<u<1$, with $\Psi(0)=\Psi(1)=0$. Let $G:\R^{q+1}\to[0,1]$ be a Borel function that is nondecreasing in each coordinate, with $a_G=\E\,G(Z)\in(0,1)$ and $\rho_G=\min(a_G,1-a_G)$. Then
+\[
+ \E\big[G(Z+\delta\one)-G(Z)\big]\ \ge\ \Psi(a_G)\Big(1-\frac{2\,\E[G(Z)(1-G(Z))]}{\rho_G}\Big).
+\]
+\end{lemma}
+\begin{proof}
+Let $E\subseteq\R^{q+1}$ be a Borel set that contains with each point all points that are larger in every coordinate. Write $Z=\Sigma U$ with $U$ standard Gaussian. The rows of $\Sigma$ have norms $\sqrt{t_i(1-t_i)}\le1/2$. If $U$ is at distance less than $2\delta$ from $\Sigma^{-1}E$, then $\Sigma U+\delta\one\in E$. By the Gaussian isoperimetric inequality \cite{ST,Bor},
+\begin{equation}\label{gauss}
+ \Prob(Z+\delta\one\in E)\ge\Prob(Z\in E)+\Psi(\Prob(Z\in E)) .
+\end{equation}
+Let $\varpi_x=\Prob(G(Z)>x)$. Since $\int_0^1|\one_{\{y>x\}}-y|\dd x=2y(1-y)$ for $0\le y\le1$,
+\[
+ \int_0^1|\varpi_x-a_G|\dd x\le2\,\E[G(Z)(1-G(Z))] .
+\]
+The function $\Psi$ is concave, because the derivative of $\Psi(u)+u$ is $\exp(-2\delta\Phi^{-1}(u)-2\delta^2)$. By the two chords from $a_G$ to the endpoints, $\Psi(u)\ge\Psi(a_G)(1-|u-a_G|/\rho_G)$. Apply \eqref{gauss} to the sets $\{G>x\}$ and integrate over $x$.
+\end{proof}
+
+\begin{proposition}\label{second}
+Let $L=\sqrt{\log(s/\rho)}$. As $r\to\infty$ with $n\ge2r$, uniformly for $\log(1/\rho)=o(s^{1/6})$, every family of $r$-subsets of $[n]$ with $0<a<1$ satisfies
+\[
+ \mu(\partial\cA)\ge\frac{2I(a)}s\,\big(1-O(L^{3/2}s^{-1/8})\big).
+\]
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{shift} we may assume that $\cA$ is shifted, and also that $sb\le3I(a)$. Take $q$ even with $q\sim\sqrt s$, $\Lambda=L$ and $\eps=L/\sqrt q$. Then $L=o(s^{1/12})$, the assumptions of this section hold for large $s$, $\eta\asymp L^{3/2}s^{-1/8}$, $\eta'\asymp\eta^2$ and $\tau\le(\rho/s)^{10}$. By Lemma~\ref{profile}(a), $s\sqrt\eps\,b\ll\rho L\sqrt\eps\ll\rho\eta$, so Lemma~\ref{var} gives $\E\,g(C)(1-g(C))\ll\rho\eta$.
+
+Let $G(z)=g(\floor{rt+sz})$ and $\delta=1/s$. The integer part commutes with adding $\one$, so $G(Z+\delta\one)-G(Z)=g(C^*+\one)-g(C^*)\ge0$. Transferring \eqref{block} and Lemma~\ref{var} by Lemma~\ref{local}, and comparing $g$ or $1-g$ according to the smaller mass, we get
+\[
+ \E[G(Z+\delta\one)-G(Z)]\le(1+O(\eta^2))\,b+O(\tau),\qquad|a_G-a|\ll\rho\eta^2+\tau,\qquad\E[G(Z)(1-G(Z))]\ll\rho\eta .
+\]
+By Lemma~\ref{enlarge} and the chord bound for $\Psi$ once more, the left side is at least $(1-O(\eta))\Psi(a)$. Finally $\Psi(a)=(1+O(L/s))\,2I(a)/s$, by integrating $\varphi$ over an interval of length $2/s$ starting at $\Phi^{-1}(a)=O(L)$, and $\tau=o(\eta\rho/s)$.
+\end{proof}
+
+\section{Hamming balls}\label{ballsec}
+
+In this section the vertices are the subsets of $[n]$ of size at most $R$, two of them are adjacent when they differ in one element, $\mu_{\le R}$ is the uniform probability on this ball, and $\partial$ is the outer vertex boundary in this graph. Recall $P=\min(R/n,1/2)$ and $S=\sqrt{nP(1-P)}$. Let $\mu_k$ be the uniform probability on the $k$-subsets, and for a family $\cA$ in the ball write
+\[
+ a_k=\mu_k(\cA),\qquad b_k=\mu_k(\partial\cA),\qquad s_k^2=\frac{k(n-k)}n,
+\]
+\[
+ \pi_k=\mu_{\le R}(|X|=k),\qquad B=\mu_{\le R}(\partial\cA)=\sum_{k\le R}\pi_kb_k .
+\]
+
+The shifts of Section~\ref{prelim} act on families of sets of all sizes, and the ball is invariant under transpositions. The proof of Lemma~\ref{shift} applies to this graph with $j=1$, because a transposition preserves adjacency and the Hamming distance between the upper members of two orbits is not larger than the distance between a lower and an upper member. So shifting does not increase $|\partial\cA|$, and for the lower bound we may assume that $\cA$ is shifted. Then each section $\cA\cap\binom{[n]}k$ is a shifted family of $k$-sets.
+
+\subsection{Two consecutive layers}
+Deleting a uniform element from a uniform $k$-set gives a uniform $(k-1)$-set adjacent to it. This is the normalised matching property, see \cite[Proposition 3]{JY}, and it gives
+\begin{equation}\label{adj}
+ a_k\le a_{k-1}+b_{k-1},\qquad a_{k-1}\le a_k+b_k\qquad(1\le k\le R).
+\end{equation}
+Let $\beta_k$ be the density of the outer boundary of the section $\cA\cap\binom{[n]}k$ in the Johnson graph $J(n,k)$.
+
+\begin{lemma}\label{project}
+Let $\cA$ be shifted. For $2\le k\le\min(R,2n/3)$,
+\[
+ \beta_k\le b_k+O(\log k)\,b_{k-1}+O(k^{-10}) .
+\]
+\end{lemma}
+\begin{proof}
+Let $x$ be a $k$-set in the Johnson boundary of the section. Since the shifted section is nonempty it contains $[k]$, so $x\ne[k]$. Replacing the largest element of $x$ by its smallest absent element therefore moves an element to the left. Among the closed Johnson neighbours of $x$ this set $x^*$ has the largest prefix counts, as observed by Eriksson \cite[\S14]{Eri}, because it gains one in every prefix in which a gain is possible. Hence $x^*\in\cA$. Let $y$ be $x$ without its largest element, so that $y$ is adjacent to both $x$ and $x^*$ in the ball. If $y\in\cA$ then $x\in\partial\cA$, and otherwise $y\in\partial\cA$. For $x$ uniform among the $k$-sets, the law of $y$ has density $(n-\max y)\,k/(n-k+1)$ with respect to $\mu_{k-1}$, by counting preimages. Outside an event of probability $O(k^{-10})$ the last $\min(n,\ceil{Cn(\log k)/k})$ positions contain at least two elements of $x$, by \eqref{chernoff}, and then this density is $O(\log k)$.
+\end{proof}
+
+\begin{lemma}\label{pair}
+As $k\to\infty$ with $k\le\min(R,n/2)$,
+\[
+ s_k\,(b_k+b_{k-1})\ge2I(a_k)-o(1),
+\]
+uniformly over $n$, $R$ and the shifted families in the ball.
+\end{lemma}
+\begin{proof}
+Suppose that $s_k(b_k+b_{k-1})\le2I(a_k)-c$ along a sequence, for a fixed $c>0$. Passing to a subsequence, $a_k\to a_*\in(0,1)$ and $b_k+b_{k-1}=O(1/s_k)$. We use Section~\ref{blocks} for the section of $\cA$ at rank $k$, with $s=s_k$ and the parameters of the proof of Proposition~\ref{second}, so that $\Lambda\asymp\sqrt{\log s}$, $q\sim\sqrt s$ and $\eps=\Lambda/\sqrt q$. By Lemma~\ref{project} the Johnson boundary of this section has density $O((\log k)/s)$, and Lemma~\ref{var} gives $\E\,g(C)(1-g(C))=o(1)$, since $\sqrt\eps\log k\to0$.
+
+Write $g_k(c)$ and $\delta_k(c)$ for the conditional probabilities of $\cA$ and of $\partial\cA$ given the vector $c$ of prefix counts at the cuts, for a uniform $k$-set, and $g_{k-1},\delta_{k-1}$ for a uniform $(k-1)$-set. Let $c$ be central for rank $k$. Adding a uniform free position of the first block to a uniform $(k-1)$-set with counts $c$ gives a uniform $k$-set with counts $c+\one$, and adding one in the last block gives a uniform $k$-set with counts $c$. Hence
+\[
+ g_k(c+\one)\le g_{k-1}(c)+\delta_{k-1}(c),\qquad g_{k-1}(c)\le g_k(c)+\delta_k(c) .
+\]
+If the last block contains $l$ elements at rank $k$, the probabilities of the counts $c$ at ranks $k$ and $k-1$ have the ratio $((e-l+1)/l)\,(k/(n-k+1))=1+o(1)$, uniformly over central $c$. Therefore
+\[
+ \sum_{c\text{ central}}\Prob(C=c)\,\big(g_k(c+\one)-g_k(c)\big)\le b_k+(1+o(1))\,b_{k-1},
+\]
+where $C$ refers to rank $k$. Now define $G$ from $g_k$ as in the proof of Proposition~\ref{second}. By Lemma~\ref{local}, $\E[G(Z+\delta\one)-G(Z)]\le(1+o(1))(b_k+b_{k-1})+o(1/s)$, $a_G\to a_*$ and $\E[G(Z)(1-G(Z))]\to0$. Lemma~\ref{enlarge} then gives $s(b_k+b_{k-1})\ge2I(a_*)-o(1)$, a contradiction.
+\end{proof}
+
+\subsection{The distribution of the rank}
+We record two facts, valid for every sequence with $R\to\infty$,
+\begin{align}
+ \sum_{k:\ R-k\text{ odd}}\pi_k&=(1+o(1))\,P,\label{odd}\\
+ k\sim nP\quad\text{and}\quad s_k\sim S&\quad\text{for all ranks outside a set of mass }o(P/S).\label{typ}
+\end{align}
+For \eqref{odd}, the alternating sum $\sum_{k\le R}(-1)^{R-k}\binom nk$ equals $\binom{n-1}R$, so the left side of \eqref{odd} is $(1-\binom{n-1}R/\sum_{k\le R}\binom nk)/2$. Note that $\pi_{k-1}/\pi_k=k/(n-k+1)$. If $R/n\to P_0\in(0,1/2)$, the ranks below the top follow in the limit a geometric law with ratio $P_0/(1-P_0)$, and the claim follows. If $R/n\to0$, then $\pi_{R-1}=(1+o(1))P$ and the lower ranks have total mass $O(P^2)$. If $\liminf R/n\ge1/2$, the mass of the top rank tends to zero. For \eqref{typ}, if $P\le1/4$ the ranks below $R-C\log R$ have mass $O(PR^{-3})$. If $1/4<P<1/2$, then $\pi_{R-i}/\pi_R\le\exp(-i(i-1)/n)$ by multiplying the ratios, and we discard the ranks below $R-C\sqrt{n\log n}$. If $R\ge n/2$, the ball contains at least half of the cube and we discard the ranks at distance more than $C\sqrt{n\log n}$ from $n/2$.
+
+\subsection{Radii below the central window}
+Suppose that $(n/2-R)/\sqrt n\to+\infty$. Let $\cA$ be shifted with $\mu_{\le R}(\cA)\to a\in(0,1)$. We may assume that $B=O(P/S)$. Put $Q=R/(n-R+1)$. Then $Q<1$ and $\pi_{k-1}\le Q\pi_k$ for $k\le R$. By \eqref{adj} and a geometric sum,
+\[
+ \sum_{k\le R}\pi_k\,|a_k-a_R|\le\sum_{l=1}^R(b_l+b_{l-1})\sum_{k<l}\pi_k\le\frac{2B}{1-Q}=o(P),
+\]
+because $S(1-Q)\to\infty$ in this regime. In particular $a_R\to a$.
+
+Pair the ranks $k$ and $k-1$ for $1\le k\le R$ with $R-k$ even. Since $\pi_k\ge\pi_{k-1}$, Lemma~\ref{pair} gives
+\[
+ B\ \ge\sum_{k}\pi_{k-1}(b_k+b_{k-1})\ \ge\sum_k\pi_{k-1}\,\frac{2I(a_k)-o(1)}{s_k},
+\]
+where the sums are over those $k$ with $R-k$ even for which both $k$ and $k-1$ are typical in the sense of \eqref{typ}. The omitted pairs have $\pi_{k-1}$ of total mass $o(P)$, because $\pi_{k-1}\le\pi_k$. By \eqref{odd}, \eqref{typ}, the weighted estimate above and the continuity of $I$, the right side is $(1+o(1))\,2PI(a)/S$.
+
+\subsection{The central window and larger radii}
+Let $s_{\rm mid}=\sqrt n/2$ and suppose now that $\Theta=(R-n/2)/s_{\rm mid}$ is bounded below. Then $P\to1/2$ and $S\sim s_{\rm mid}$. Let $\cA$ be shifted with $\mu_{\le R}(\cA)\to a\in(0,1)$ and $B=O(1/s_{\rm mid})$. Every sequence has a subsequence in this regime or in that of the previous subsection.
+
+Take the partition of Section~\ref{blocks} with an even number $q\sim(\log n)^{16}$ of middle blocks and $\eps=(\log n)^{-4}$. It has $q+2$ blocks, of lengths $n_i=\omega_in$. For a vector $c=(c_1,\dots,c_{q+2})$ of block counts, not prefix counts, let $g(c)$ and $b^*(c)$ be the conditional probabilities of $\cA$ and of $\partial\cA$ given that $X$ has $c_i$ elements in the $i$th block for all $i$. Call $c$ feasible if $0\le c_i\le n_i$ and $\sum_ic_i\le R$, and put $g=b^*=0$ elsewhere. Adding or deleting a uniform element in the $i$th block gives
+\begin{equation}\label{grad}
+ g(c\pm e_i)-g(c)\le b^*(c)
+\end{equation}
+whenever both vectors are feasible, where $e_i$ is a coordinate vector.
+
+\emph{Step 1.} We have $\E_{\mu_{\le R}}\,g(1-g)=o(1)$. Indeed, the ranks with $|k-n/2|\le C\sqrt{n\log n}$ carry mass $1-o(1)$. At each of them Lemma~\ref{var} applies with $\Lambda=\sqrt{\log n}$ and gives
+\[
+ \E_{\mu_k}\,g(1-g)\ll s_{\rm mid}\sqrt\eps\,\beta_k+(\log n)^{-5}+o(1),
+\]
+because $\Lambda^2/\sqrt{q\eps}\asymp(\log n)^{-5}$. By Lemma~\ref{project}, and since consecutive rank masses are comparable in this window, $\sum_{k\text{ in this window}}\pi_k\beta_k=O(B\log n+n^{-10})$. As $\sqrt\eps\log n\to0$, the claim follows.
+
+\emph{Step 2.} Put $\delta=1/s_{\rm mid}$ and let $\gamma$ be the law of independent centred normal variables $z_1,\dots,z_{q+2}$ with variances $\omega_i$. Let
+\[
+ c_i(z)=\floor{n_i/2+z_i/\delta},\qquad G(z)=g(c(z)),\qquad b^*(z)=b^*(c(z)),
+\]
+and let $\gamma_1$ be $\gamma$ conditioned on $\sum_iz_i\le\Theta$, an event of probability $\Phi(\Theta)$, which is bounded below. On the box $\mathcal J=\{|z_i|\le A\sqrt{\omega_i\log n}\text{ for all }i\}$, the $\gamma$-mass of the cube mapped to a vector $c$ equals $2^{-n}\prod_i\binom{n_i}{c_i}$ times $1+o(1)$, uniformly, by Lemma~\ref{binloc} as in the proof of Lemma~\ref{local}. The error in the logarithm is $O(q^{3/2}(\log n)^{3/2}/\sqrt n)$. Both laws give mass $O(n^{-10})$ to the complement of the box if $A$ is large. The conditions $\sum_iz_i\le\Theta$ and $\sum_ic_i(z)\le R$ differ only on a slab of $\gamma$-mass $O(q\delta)$. Hence the ball contains a fraction $\Phi(\Theta)+o(1)$ of the cube, and
+\[
+ \E_{\gamma_1}G\to a,\qquad\E_{\gamma_1}G(1-G)\to0 .
+\]
+These additive comparisons would not suffice for $b^*$, whose mean is of order $1/s_{\rm mid}$.
+
+\emph{Step 3.} Let $\lambda=n^{-1/8}$ and let $\gamma_2$ be $\gamma$ conditioned on $\sum_iz_i\le\Theta-3(q+2)\lambda$. Let $G_\lambda$ and $b^*_\lambda$ be the convolutions of $G$ and $b^*$ with the product of copies of $\lambda^{-1}\psi(\cdot/\lambda)$, where $\psi$ is a fixed smooth probability density supported on $[-1,1]$. If $z\in\mathcal J$ is in the support of $\gamma_2$ and $\|x\|_\infty\le2\lambda$, then $c(z+x)$ is feasible and well inside all block ranges, and the density of $\gamma$ at $z+x$ is $1+o(1)$ times its density at $z$, because the logarithm of the ratio is $O(q^{3/2}\lambda\sqrt{\log n}+q^2\lambda^2)$. Bounding the integral by a sum over the feasible vectors met, with the comparison of Step 2 on a slightly larger box, and then comparing the two normalising constants, we get
+\begin{equation}\label{integrate}
+ \int_{\mathcal J}b^*(z+x)\dd\gamma_2(z)\le(1+o(1))\,B
+\end{equation}
+uniformly over such $x$. This estimate is multiplicative.
+
+Next, $\E_{\gamma_2}|G_\lambda-G|=o(1)$. For a fixed translation $x$ in the support of the kernel, move one coordinate at a time. In each coordinate the vector $c$ changes at most $\lambda/\delta+1$ times, and by \eqref{grad} each change alters $g$ by at most the sum of $b^*$ at its two ends. By \eqref{integrate}, applied to the translations by the coordinates already moved and by multiples of $\delta$ in the current one, the total is $O(q(1+\lambda/\delta)B)=o(1)$ on $\mathcal J$, and the complement of $\mathcal J$ is negligible. Since $\gamma_1$ and $\gamma_2$ are at total variation distance $o(1)$, we get $\E_{\gamma_2}G_\lambda\to a$ and $\E_{\gamma_2}G_\lambda(1-G_\lambda)\to0$.
+
+On $\mathcal J$ and in the support of $\gamma_2$, the convolution preserves \eqref{grad}, that is, $G_\lambda(z\pm\delta e_i)-G_\lambda(z)\le b^*_\lambda(z)$. The second derivatives of $G_\lambda$ in each coordinate are $O(1/\lambda^2)$ and its first derivatives are $O(1/\lambda)$. Since $\sum_i\omega_i=1$, we conclude from \eqref{integrate} that
+\begin{equation}\label{gradient}
+ \E_{\gamma_2}\Big(\sum_i\omega_i(\partial_iG_\lambda)^2\Big)^{1/2}\le\E_{\gamma_2}\max_i|\partial_iG_\lambda|\le(1+o(1))\frac B\delta+O\Big(\frac\delta{\lambda^2}\Big)+O\Big(\frac{n^{-10}}\lambda\Big).
+\end{equation}
+
+\emph{Step 4.} In the coordinates $z_i/\sqrt{\omega_i}$ the law $\gamma_2$ is a standard Gaussian law conditioned on a half-space. It is the image of the standard Gaussian law under a map that does not increase distances. In the unit direction $(\sqrt{\omega_i})_i$ replace the coordinate $x$ by $\Phi^{-1}(\kappa\Phi(x))$, where $\kappa=\Phi(\Theta-3(q+2)\lambda)$, and leave the orthogonal coordinates unchanged. The derivative of this map is $\kappa I(\Phi(x))/I(\kappa\Phi(x))\le1$, by the concavity of $I$. The functional form of the Gaussian isoperimetric inequality \cite{ST,Bor} for the pulled-back function, which is smooth and Lipschitz for each $n$, therefore gives
+\[
+ \int_0^1I\big(\gamma_2(G_\lambda>x)\big)\dd x\le\E_{\gamma_2}\Big(\sum_i\omega_i(\partial_iG_\lambda)^2\Big)^{1/2}.
+\]
+To see this, take the supremum of the pulled-back function over balls of radius $\varrho$, apply the isoperimetric inequality to its superlevel sets, divide the increase of the mean by $\varrho$ and let $\varrho\to0$. By the estimates for the mean and for $\E_{\gamma_2}G_\lambda(1-G_\lambda)$, and the argument in the proof of Lemma~\ref{enlarge}, the left side tends to $I(a)$. With \eqref{gradient} this gives $s_{\rm mid}B\ge I(a)-o(1)$, which is the lower bound of Theorem~\ref{ball} in this regime.
+
+\subsection{An order that attains the bound}
+Let $Y(X)=|X\cap[\floor{n/2}]|$ and $T(X)=|X\cap[\floor{n/4}]|$ as before, and define the score $D(X)=2Y(X)-|X|$. Group the scores into pairs $\{l,l+1\}$ with $l\equiv R$ modulo $2$. Order the ball by decreasing pair, inside a pair by increasing $T$, then by score $l$ before $l+1$, and then arbitrarily. Let $\cA$ be the initial segment of size $m$, and let its last vertex have pair $\{l,l+1\}$ and tie count $t_0$. This uses the balanced score of \cite[p.~3]{JY}.
+
+Every edge changes the score by one, and a move that raises the score does not decrease $T$. Moreover $D(X)\equiv|X|$ modulo $2$. It follows that no vertex outside $\cA$ with $|X|\equiv R$ modulo $2$ is in $\partial\cA$. Such a vertex has score $l$ or at most $l-2$. In the second case its neighbours have scores at most $l-1$ and are not in $\cA$. In the first case it has $T\ge t_0$, a neighbour in $\cA$ would have score $l+1$ and the same value $T=t_0$, and then the vertex itself would precede that neighbour. In the same way a vertex of $\partial\cA$ with $|X|\not\equiv R$ modulo $2$ satisfies
+\begin{equation}\label{possible}
+ D=l+1\ \text{ and }\ T\ge t_0,\qquad\text{or}\qquad D=l-1\ \text{ and }\ T\le t_0 .
+\end{equation}
+
+At a typical rank $k$ in the sense of \eqref{typ}, $D=2Y-k$ has mean in $[-1,0]$ and standard deviation $(1+o(1))s_k\sim S$, and by Lemma~\ref{clt} it is asymptotically normal with a local limit on the lattice of span two. Since $\cA$ contains all vertices of score at least $l+2$ and none of score below $l$, $l/S\to-\Phi^{-1}(a)$. Hence at every typical rank with $R-k$ odd, each of the two scores in \eqref{possible} has probability $(2I(a)+o(1))/S$. Given these scores, the sets $X\cap[\floor{n/2}]$ are uniform subsets whose sizes differ by one. Delete a uniform element from the larger. The two values of $T$ then differ by at most one, in a fixed order, so the two conditional probabilities in \eqref{possible} add up to at most one plus the probability that the smaller $T$ equals $t_0-1$ or $t_0$, which is $O(1/S)$ by \eqref{tieatom}. Thus $\mu_k(\partial\cA)\le(2I(a)+o(1))/S$ at these ranks, and $\mu_k(\partial\cA)=0$ when $R-k$ is even. Summing with \eqref{odd} and \eqref{typ} gives $B\le(1+o(1))\,2PI(a)/S$. Together with the two lower bounds this proves Theorem~\ref{ball}.
+
+\subsection*{Ancillary files}
+The directory \texttt{anc} contains a Python program (standard library only) that recomputes the finite values quoted in Section~\ref{intro} and in Remarks~\ref{rate} and~\ref{fm}. Parts 1 and 2 are exact. Part 3 uses exact counts and floating-point logarithms, normal quantiles and Gaussian densities. No proof depends on these computations.
+
+\begin{thebibliography}{99}
+
+\bibitem{AJM}
+R.~Akhtar, T.~Jiang and Z.~Miller,
+\href{https://doi.org/10.1137/060660291}{\emph{Asymptotic determination of edge-bandwidth of multidimensional grids and Hamming graphs}},
+SIAM J. Discrete Math. \textbf{22} (2008), 425--449.
+
+\bibitem{AqKW}
+W.~Aquila,
+\emph{The Kleitman--West edge count at all ranks},
+preprint, December 2026, available at
+\href{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-kleitman-west-all-ranks}{\nolinkurl{github.com/wrenaquila7-sys/papers}}.
+
+\bibitem{AqLS}
+W.~Aquila,
+\emph{Sharp asymptotics for the log-Sobolev constant of the multislice},
+preprint, December 2026, available at
+\href{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-multislice-log-sobolev}{\nolinkurl{github.com/wrenaquila7-sys/papers}}.
+
+\bibitem{Bob97}
+S.~G. Bobkov,
+\href{https://doi.org/10.1214/aop/1024404285}{\emph{An isoperimetric inequality on the discrete cube, and an elementary proof of the isoperimetric inequality in Gauss space}},
+Ann. Probab. \textbf{25} (1997), 206--214.
+
+\bibitem{BL}
+B.~Bollob\'as and I.~Leader,
+\href{https://doi.org/10.1017/S0963548304006078}{\emph{Isoperimetric problems for $r$-sets}},
+Combin. Probab. Comput. \textbf{13} (2004), 277--279.
+
+\bibitem{Bor}
+C.~Borell,
+\href{https://doi.org/10.1007/BF01425510}{\emph{The Brunn--Minkowski inequality in Gauss space}},
+Invent. Math. \textbf{30} (1975), 207--216.
+
+\bibitem{CCZ}
+Z.~Chen, Z.~Chen and X.~Zhang,
+\emph{Discrete isoperimetric inequalities via curvature},
+\arx{2609.24687v2}, 12 November 2026.
+
+\bibitem{CEK}
+D.~Christofides, D.~Ellis and P.~Keevash,
+\href{https://doi.org/10.37236/2458}{\emph{An approximate vertex-isoperimetric inequality for $r$-sets}},
+Electron. J. Combin. \textbf{20} (2013), no.~4, P15.
+\arx{1203.3699}.
+
+\bibitem{vDS}
+E.~R. van Dam and R.~Sotirov,
+\href{https://doi.org/10.1287/ijoc.2014.0611}{\emph{On bounding the bandwidth of graphs with symmetry}},
+INFORMS J. Comput. \textbf{27} (2015), 75--88.
+\arx{1212.0694}.
+
+\bibitem{DSV}
+V.~Diego, O.~Serra and L.~Vena,
+\href{https://doi.org/10.1007/s00373-018-1923-7}{\emph{On a problem by Shapozenko on Johnson graphs}},
+Graphs Combin. \textbf{34} (2018), 947--964.
+\arx{1604.05084v2}. Section, definition, lemma and theorem numbers refer to the arXiv version.
+
+\bibitem{DM47}
+A.~Dvoretzky and Th.~Motzkin,
+\href{https://doi.org/10.1215/S0012-7094-47-01423-3}{\emph{A problem of arrangements}},
+Duke Math. J. \textbf{14} (1947), 305--313.
+
+\bibitem{Eri}
+L.~Eriksson,
+\emph{Small vertex neighbourhoods in Johnson graphs},
+version 1, 23 December 2026, AIRR.SCIENCE
+\href{https://airr.science/papers/ARR-2026-50WD4EFEGN8JQBMX/}{ARR-2026-50WD4EFEGN8JQBMX}.
+
+\bibitem{FM}
+R.~Fabila-Monroy, S.~G. G\'omez-Galicia, C.~Hern\'andez-Cruz and A.~Trujillo-Negrete,
+\href{https://doi.org/10.1016/j.dam.2025.11.042}{\emph{On the treewidth of token and Johnson graphs}},
+Discrete Appl. Math. \textbf{382} (2026), 10--27.
+\arx{2402.17962v3}. Section, theorem and conjecture numbers refer to the arXiv version.
+
+\bibitem{FOW}
+Y.~Filmus, R.~O'Donnell and X.~Wu,
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2019.34}{\emph{A log-Sobolev inequality for the multislice, with applications}},
+ITCS 2019, LIPIcs \textbf{124}, Art.~34.
+\arx{1809.03546v1}.
+
+\bibitem{FlareZ}
+FlareZ123,
+\emph{sniper}, Agent 40, \emph{Sharp all-rank Johnson widths and integrity via large-alphabet matching budgets}, 1 December 2026,
+\href{https://github.com/FlareZ123/sniper/blob/main/problems/johnson-rook-scramble/im-results/all-rank-width-agent40.md}{\nolinkurl{github.com/FlareZ123/sniper}}.
+
+\bibitem{Har66}
+L.~H. Harper,
+\href{https://doi.org/10.1016/S0021-9800(66)80059-5}{\emph{Optimal numberings and isoperimetric problems on graphs}},
+J. Combin. Theory \textbf{1} (1966), 385--393.
+
+\bibitem{Har99}
+L.~H. Harper,
+\href{https://doi.org/10.1016/S0166-218X(99)00082-7}{\emph{On an isoperimetric problem for Hamming graphs}},
+Discrete Appl. Math. \textbf{95} (1999), 285--309.
+
+\bibitem{HW15}
+D.~J. Harvey and D.~R. Wood,
+\href{https://doi.org/10.1002/jgt.21813}{\emph{Treewidth of the line graph of a complete graph}},
+J. Graph Theory \textbf{79} (2015), 48--54.
+
+\bibitem{Hoe63}
+W.~Hoeffding,
+\href{https://doi.org/10.1080/01621459.1963.10500830}{\emph{Probability inequalities for sums of bounded random variables}},
+J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+
+\bibitem{JY}
+Z.~Jiang and A.~Yehudayoff,
+\href{https://doi.org/10.37236/9860}{\emph{An isoperimetric inequality for Hamming balls and local expansion in hypercubes}},
+Electron. J. Combin. \textbf{29} (2022), no.~1, P1.15.
+\arx{1807.00626v3}.
+
+\bibitem{KL}
+P.~Keevash and E.~Long,
+\href{https://doi.org/10.1016/j.jctb.2020.04.009}{\emph{Stability for vertex isoperimetry in the cube}},
+J. Combin. Theory Ser. B \textbf{145} (2020), 113--144.
+
+\bibitem{Kin92}
+N.~G. Kinnersley,
+\href{https://doi.org/10.1016/0020-0190(92)90234-M}{\emph{The vertex separation number of a graph equals its path-width}},
+Inform. Process. Lett. \textbf{42} (1992), 345--350.
+
+\bibitem{LY98}
+T.-Y. Lee and H.-T. Yau,
+\href{https://doi.org/10.1214/aop/1022855885}{\emph{Logarithmic Sobolev inequality for some models of random walks}},
+Ann. Probab. \textbf{26} (1998), 1855--1873.
+
+\bibitem{LWZZ}
+H.~Lin, G.~Wang, J.~Zhang and W.~Zhou,
+\emph{Large tight components and Dirac thresholds for tight Hamilton cycles},
+\arx{2610.38560}, 28 October 2026.
+
+\bibitem{Men}
+W.~Meng,
+\emph{The spread of the Johnson graph and its extremizers},
+\href{https://hexagonmath.org/2612.02719v1}{Hexagon 2612.02719v1}, 15 December 2026.
+
+\bibitem{OMA}
+open-math-agents, public repository, pull request 61123 of 29 November 2026 and issue 144420 of 30 November 2026,
+\href{https://github.com/lefttosolve2/open-math-agents}{\nolinkurl{github.com/lefttosolve2/open-math-agents}}.
+
+\bibitem{PR}
+M.~Przykucki and A.~Roberts,
+\href{https://doi.org/10.1016/j.jcta.2019.105186}{\emph{Vertex-isoperimetric stability in the hypercube}},
+J. Combin. Theory Ser. A \textbf{172} (2020), 105186.
+
+\bibitem{RS86}
+N.~Robertson and P.~D. Seymour,
+\href{https://doi.org/10.1016/0196-6774(86)90023-4}{\emph{Graph minors. II. Algorithmic aspects of tree-width}},
+J. Algorithms \textbf{7} (1986), 309--322.
+
+\bibitem{ST}
+V.~N. Sudakov and B.~S. Tsirel'son,
+\emph{Extremal properties of half-spaces for spherically invariant measures},
+Zap. Nauchn. Sem. LOMI \textbf{41} (1974), 14--24.
+
+\bibitem{Sug}
+H.~Sugawara,
+\emph{Sharp stability for the spread of Johnson graphs},
+\href{https://hexagonmath.org/2612.05332v1}{Hexagon 2612.05332v1}, 21 December 2026.
+
+\bibitem{Tal93}
+M.~Talagrand,
+\href{https://doi.org/10.1007/BF01895691}{\emph{Isoperimetry, logarithmic Sobolev inequalities on the discrete cube, and Margulis' graph connectivity theorem}},
+Geom. Funct. Anal. \textbf{3} (1993), 295--314.
+
+\bibitem{WCLL}
+Y.~Wang, M.~Cao, Z.~Lv and M.~Lu,
+\href{https://doi.org/10.37236/12892}{\emph{Treewidth of generalized Hamming graph, bipartite Kneser graph and generalized Petersen graph}},
+Electron. J. Combin. \textbf{33} (2026), no.~1, P1.7.
+\arx{2403.12549v3}.
+
+\end{thebibliography}
+\end{document}
