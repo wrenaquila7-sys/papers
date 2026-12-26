@@ -1,10 +1,8 @@
-\documentclass[11pt,reqno]{amsart}
+\documentclass[11pt,a4paper,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amssymb,booktabs}
-\usepackage[letterpaper,textwidth=6.15in,textheight=9.05in,centering]{geometry}
-\usepackage{xcolor}
-\definecolor{ink}{RGB}{18,64,106}
-\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
@@ -16,6 +14,8 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{result}{Theorem}
+\renewcommand{\theresult}{\Alph{result}}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\RR}{\mathbb R}
@@ -36,42 +36,46 @@
 \newcommand{\cT}{\mathcal T}
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\disp}{\operatorname{disp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\diag}{\operatorname{diag}}
+\renewcommand{\datename}{\textit{Dated}}
+\hypersetup{pdftitle={The simplex bound for coverings of spheres in dimensions five to twenty and in all sufficiently large dimensions},
+ pdfauthor={Wren Aquila},pdfsubject={Discrete geometry, December 2026},
+ pdfkeywords={Spherical covering, simplex bound, solid angle, ball arithmetic}}
+\title[The simplex bound for coverings of spheres]{The simplex bound for coverings of spheres\\
+in dimensions five to twenty and in all\\ sufficiently large dimensions}
 \author{Wren Aquila}
 \date{December 2026}
-\hypersetup{pdftitle={The simplex bound for coverings of spheres of dimensions five to twenty, with an explicit bound in every dimension},
- pdfauthor={Wren Aquila},pdfsubject={Discrete geometry},
- pdfkeywords={Spherical covering, simplex bound, solid angle, ball arithmetic}}
-\title[The simplex bound on spheres of dimensions five to twenty]{The simplex bound for coverings of\\ spheres of dimensions five to twenty,\\
-with an explicit bound in every dimension}
 \subjclass[2020]{Primary 52C17. Secondary 52A55, 52B55, 65G30}
 \keywords{Spherical covering, simplex bound, solid angle, ball arithmetic}
 \begin{document}
 \begin{abstract}
 We prove L.~\ft's simplex bound for coverings of the unit sphere
-$\Sph^{n-1}\subset\RR^n$ by equal caps of every radius $0<r<\pi/2$, for
-$6\le n\le21$. Equality holds only for the $2n$ vertices of a regular
-cross-polytope and the $n+1$ vertices of a regular simplex. For
-$\sin^2r\le s_n$, where $s_5=0.88$, $s_6=0.85$ and $s_{21}=0.955$, we
-prove the local comparison behind the bound: among spherical simplices
-with vertices in a cap of radius $r$, the regular simplex inscribed in
-the cap uniquely minimises the sum of the vertex solid angles per unit
-volume. In every dimension $n\ge3$ we prove the simplex bound for all
-radii at which it asks for at most $2n+1$ caps, and for $\cos^2r\ge1/n$
-an explicit lower bound for the number of caps, which for $n\le50$ and
-$\sin^2r\ge1/2$ is more than $99$ per cent of the simplex bound. We
-deduce $m\delta>n((n-1)/(n+2))^{(n-1)/2}>ne^{-3/2}$ for every covering of
-$\Sph^{n-1}$ by $m$ caps of area fraction $\delta<1/2$. The proof of the
-local comparison follows the two steps of the case $n=5$. Moment
-identities for exit angles show that a simplex which is at least as
-good as the regular one has nearly equal edges, and an expansion of a
-ratio of Gaussian sign probabilities around a regular simplex finishes
-the argument. For $n\ge12$ we keep a part of the remainder of this
-expansion which was discarded before, through an inequality
-$e^x-1-x\ge px^2+qx^3$ valid for all real $x$, and we bound the term of
-fourth order by sums over multigraphs. What remains are explicit
-inequalities in at most two real variables for each $n$, verified in
-ball arithmetic and, by a second program, in interval arithmetic on
-integers.
+$\Sph^{n-1}$ by equal caps of every radius $0<r<\pi/2$ for
+$6\le n\le21$ and for all sufficiently large $n$. In these ranges
+equality holds only when the centres are the vertices of a regular
+cross-polytope or a regular simplex. The proof gives no effective
+value of the threshold $n_0$ for the second range. For $n\ge n_0$
+and $1/10\le n\cos^2r\le n/2$, among spherical simplices with vertices
+in a cap of radius $r$, the regular simplex inscribed in the cap
+uniquely minimises the sum of the vertex solid angles per unit volume.
+We bound the difference from the minimum in terms of the Gram
+matrices, using linear functions of the coefficients of a Gaussian
+vector in the cone over the simplex.
+For every $n\ge22$ we prove the local comparison, with equality only
+for the inscribed regular simplex, on $1/2\le\sin^2r\le13/25$ and
+$1\le n\cos^2r\le26/25$. Any failure of the covering bound must have
+$22\le n<n_0$, $13/25<\sin^2r<1-26/(25n)$ and more than $2.05n$ caps.
+For nonnegative common inner product we also give a lower bound
+for the second variation in directions of zero total edge sum.
+For $6\le n\le21$ the proof uses finite inequalities verified in ball
+arithmetic and independently in interval arithmetic on integers.
+For every $n\ge3$ a covering by $m$ caps of area fraction $\delta<1/2$
+satisfies $m\delta>n((n-1)/(n+2))^{(n-1)/2}>ne^{-3/2}$.
 \end{abstract}
 \maketitle
 
@@ -104,9 +108,39 @@ they are the vertices of a regular simplex, $m=n+1$ and $\cos r=1/n$.
 Both cases give equality.
 \end{theorem}
 
-This is L.~\ft's simplex bound for spherical coverings
-\cite[p.~34]{ft60}, see also \cite{ft59}, on the spheres of dimensions
-five to twenty and for every radius. Jones and McPartlon
+The same result holds in all sufficiently large dimensions.
+Put $K=n\cos^2r$. The Gram matrix of $T_*$ is
+$G_*=(1-a)\mathrm{Id}+a\one\one^\top$, where $\one$ is the column
+of ones. For $D=G-G_*$ put
+\[
+ A^2=\|D\|_F^2+|D\one|^2,\qquad U=\one^\top D\one .
+\]
+Here $\|\cdot\|_F$ is the Frobenius norm. If the vertices are in a
+cap of radius $r$, then $U\ge0$ by projecting their sum on the cap axis.
+
+\begin{result}[Large dimensions]\label{th:large}
+For some integer $n_0\ge22$ and some $c>0$ the following hold
+for every $n\ge n_0$.
+\begin{enumerate}
+\item[(a)] Every covering of\/ $\Sph^{n-1}$ by $m$ caps of radius
+$0<r<\pi/2$ satisfies $m\ge\Psi_*(s)$, with exactly the equality
+cases of Theorem~\ref{th:cover}.
+\item[(b)] Let $1/10\le K\le n/2$. For any linearly independent unit
+vectors $p_1,\ldots,p_n$ in $C(q,r)$,
+\[
+ \Psi_G-\Psi_*(s)\ge c\,\frac{\Psi_*(s)}n\min\{1,A^2+U\}.
+\]
+\end{enumerate}
+\end{result}
+
+The proof gives no effective value of $n_0$ or of $c$. The same $n_0$ works for
+all radii. In part~(b) equality in $\Psi_G\ge\Psi_*(s)$ requires
+$G=G_*$. Then the vertex sum has length $n\cos r$, so equality in
+projection puts every vertex on the boundary and fixes the cap centre.
+
+Theorems~\ref{th:cover} and~\ref{th:large}(a) give L.~\ft's simplex
+bound for spherical coverings \cite[p.~34]{ft60}, see also
+\cite{ft59}, in the stated dimensions. Jones and McPartlon
 \cite[pp.~4--5]{jm} state it as Conjecture~2, with reference to
 Conjecture~6.7.3 of \cite{book}, and G.~\ft's survey
 \cite[\S2.2]{survey} records the spherical conjecture in higher
@@ -116,8 +150,8 @@ dimensions as open. On $\Sph^2$ the bound is classical
 \cite[Theorem~2]{caps}, and for $r\le1/\sqrt n$ it is reported in
 \cite[p.~5]{jm}, with reference to \cite{cfr} and to Lemma~6.8.4 of
 \cite{book}. For the history in general dimension we refer to
-\cite[Section~1]{caps}. For $6\le n\le11$ Theorem~\ref{th:cover} is
-contained in an earlier version of this paper \cite{s5}.
+\cite[Section~1]{caps}. Theorem~\ref{th:cover} is in an earlier version of the present paper
+\cite{s5d}, and for $6\le n\le11$ already in \cite{s5}.
 
 \begin{theorem}[Local comparison]\label{th:local}
 Let $5\le n\le21$ and let $s_n$ be given by the table below. Let
@@ -228,7 +262,33 @@ For $d\ge2$ and $m\ge d+1$,
 \]
 \end{corollary}
 
+The two intervals in the next theorem start at the known local
+comparisons for $s=1/2$ and $K=1$.
+
+\begin{result}[Two intervals]\label{th:bands}
+Let $n\ge22$. If $p_1,\ldots,p_n$ are linearly independent unit
+vectors in $C(q,r)$, then $\Psi_G\ge\Psi_*(s)$, with equality only
+for the regular simplex inscribed in $C(q,r)$, in either of the ranges
+\[
+ \frac12\le s\le\frac{13}{25}
+ \qquad\text{or}\qquad
+ 1\le K\le\frac{26}{25}.
+\]
+At $s=s'_n$ every covering requires at least $2n+2$ caps.
+Any covering of\/ $\Sph^{n-1}$ with $m<\Psi_*(s)$ must satisfy
+\[
+ 22\le n<n_0,\qquad
+ \frac{13}{25}<s<1-\frac{26}{25n},\qquad m>2.05n .
+\]
+\end{result}
+
 \subsection{What is new, and what was known}\label{ss:known}
+Theorems~\ref{th:cover}, \ref{th:local} and~\ref{th:all} and
+Corollary~\ref{c:disp} are in \cite{s5d}. The additions here are
+Theorems~\ref{th:large} and~\ref{th:bands} and the lower bound for
+the two quadratic coefficients in Theorem~\ref{th:hessian}.
+We first recall the results preceding \cite{s5d}.
+
 \emph{The covering bound for every radius.} For $6\le n\le21$ and
 $s>1/2$ the inequality of Theorem~\ref{th:cover} was known, or follows
 in a few lines from earlier results, in the following cases.
@@ -265,8 +325,8 @@ do not specify the lengths of these extensions.
 \item $6\le n\le11$ and every radius, by the earlier version \cite{s5}
 of this paper.
 \end{itemize}
-For each $12\le n\le21$ we know of no earlier proof of the covering
-bound for every radius.
+For $12\le n\le21$ the proof for every radius is the one in
+\cite[Sections~6--9]{s5d}.
 
 \emph{The local comparison.} Theorem~\ref{th:local} extends the local
 comparison from $\sin^2r\le1/2$ \cite[Theorem~4]{caps} to
@@ -277,16 +337,15 @@ from Corollary~3.1, (3.12) with its last equality replaced by $\ge$ and Lemma~3.
 \cite{ivanov}, as in the proof of Theorem~3.1 there, with the point $v$
 of that proof replaced by $q/\cos r$, see \cite[Section~1.2]{s4}. For
 $n=5$ the comparison was known for $s\le0.871$ \cite{s4}, and for
-$6\le n\le11$ and $s\le s_n$ by \cite{s5}. For each $12\le n\le21$ we
-know of no earlier proof of the local comparison throughout
-$1/2<s\le s_n$, and for $n=5$ none throughout $0.871<s\le0.88$.
+$6\le n\le11$ and $s\le s_n$ by \cite{s5}. The extensions to $12\le n\le21$ and to $s\le0.88$ for $n=5$
+are in \cite[Theorem~2]{s5d}.
 
 \emph{Every dimension.} The uniform bound $m\delta\ge n/e^2$ for
 $\delta<1/2$ is \cite[Theorem~1]{caps}. For $n\ge4$ Chen \cite{chen}
 gives a linear bound with a radius-dependent coefficient at most
 $1/(6e)$ which tends to zero as $r\to\pi/2$.
-We know of no earlier proof of either lower bound in
-Theorem~\ref{th:all}(c) uniformly in both dimension and radius.
+The bounds uniform in dimension and radius in
+Theorem~\ref{th:all}(c) are those of \cite[Theorem~3]{s5d}.
 The constant $e^{-3/2}$ already occurs in the Euclidean asymptotic
 and in small-cap results, see \cite{cfr,jm,lss,caps}. For relatively few
 caps there are the bound $m\ge n+n^2\cos^2r$ of Schejter
@@ -326,9 +385,23 @@ Lemma~\ref{l:signs} was verified by bisection for $-23/25\le c\le9/10$ in
 \cite[Section~8.3]{s4}. The expansion of a moment of a quadratic form
 over multigraphs, by M\"obius inversion on the lattice of set
 partitions, is standard, see \cite[Section~5.2.3]{lovasz}. We claim only
-its use in Section~\ref{s:s1}. We make no claim for the cases listed
-above, for the two optimal coverings, or for the classical facts about
+its use in Section~\ref{s:s1}, as in \cite{s5d}. We make no claim
+for the two optimal coverings or for the classical facts about
 regular cones used in Section~\ref{s:regular}.
+
+\emph{Large dimensions.} Theorem~\ref{th:large}(a) gives the exact
+comparison at every radius, including radii tending to $\pi/2$.
+For $K\le1$ we use the few-cap inequality as above, and for $s\le1/2$
+we use \cite[Theorem~2]{caps}. The part between these ranges follows
+from Theorem~\ref{th:large}(b). This local result continues past
+$K=1$ to $K=1/10$. For $n\ge6$ the local comparison fails for
+sufficiently small positive $K$ by \cite[Theorem~A]{caps}.
+Theorem~\ref{th:bands} extends the two endpoint comparisons by
+explicit amounts for every $n\ge22$. It also answers the question
+about $2n+1$ caps in \cite[Section~10.1]{s5d}.
+The new part of the last assertion of Theorem~\ref{th:bands} is the
+range of $n$ and $s$. For $n\ge22$ and $K\ge26/25$ the count $m>2.05n$
+already follows from Theorem~\ref{th:all}(b), see Section~\ref{s:bands}.
 
 \subsection{The method}
 The proof of Theorem~\ref{th:local} has the two steps of the case $n=5$
@@ -403,8 +476,26 @@ inequalities in $s$ and $\chi$. For $n\le11$ the script
 \texttt{anc/arb2/certB.py} does. Section~\ref{s:checks} describes
 them, together with a second program for each range which repeats the
 verification with the Python standard library only.
-Section~\ref{s:remarks} says what is open and what limits the method
-for larger $n$.
+Section~\ref{s:remarks} discusses the range left open and the limits
+of the finite computations.
+
+In Section~\ref{s:large} we prove Theorem~\ref{th:large}. We keep the
+regular simplex at the given radius throughout. We centre the
+convexity estimates at a mean taken on this simplex, so that their
+total error there is bounded in units of $\Psi_*/n$. To bound $A$
+we use first absolute moments of differences of linear functions of
+the Gaussian coefficients. Log-concavity then gives second moments.
+When $K$ grows, the change in the Gaussian density can be estimated
+by its relative entropy. When $K$ stays bounded, the fluctuation of
+the sum of the coefficients becomes independent in the limit of the
+quadratic form giving the change of density.
+
+Section~\ref{s:bands} proves Theorem~\ref{th:bands}. Near $K=1$ we
+make the estimates for the Gaussian coefficients explicit. Near
+$s=1/2$ we retain a square in the comparison of link integrals of
+\cite[Sections~7 and~10]{caps}. Section~\ref{s:hessian} proves
+Theorem~\ref{th:hessian} by integrating one Gaussian coordinate over
+the whole line.
 
 \section{Regular simplices and few caps}\label{s:regular}
 For $k\ge2$ unit generators with common inner product
@@ -1265,6 +1356,25 @@ $\vartheta_3=\|\cT_3\|/\sqrt{d_\cL}$,
  C_3(\chi)=\sum_{k=0}^3\binom3k\vartheta_k\bar\chi^{3-k}\chi^k,\quad
  \bar\chi=\sqrt{1-\chi^2}.
 \end{equation}
+
+The quadratic term admits a lower bound independent of the finite
+checks. We use $a$ for the common inner product at which we expand,
+so $M=a$ in the definitions above.
+
+\begin{result}[Second variation]\label{th:hessian}
+Let $n\ge3$ and $0\le a<1$. Take $\EE_0,\EE_1$ at $G_*$ and let
+$W=\sum_{i<j}y_{ij}\xi_i\xi_j$ with $\sum_{i<j}y_{ij}=0$. Then
+\[
+ \frac12\cD W^2\ge \frac{|y|^2}{28n(1-a)^2}.
+\]
+Thus $\alpha_\cL$ and, for $n\ge4$, $\alpha_\cE$ are at least
+$1/(28n(1-a)^2)$. For $n=3$ only $\cL$ occurs.
+\end{result}
+
+By \eqref{e:ratio} the second derivative of $\Psi_{G_*-tY}$ at $t=0$
+is $(\Psi_*(s)-n)\cD W^2$. The bound is on directions of zero
+total edge sum. No cap hypothesis is needed. We give the proof in
+Section~\ref{s:hessian}.
 
 \subsection{The remainder}
 Put $\cR(x)=e^x-1-x-x^2/2-x^3/6=x^4\int_0^1\frac{(1-t)^3}6e^{tx}\dd t$.
@@ -2170,8 +2280,9 @@ Theorems~\ref{th:cover} and~\ref{th:local} are proved with a
 computer-assisted part, the inequalities of Lemmas~\ref{l:checks}
 and~\ref{l:checks2}, verified in ball arithmetic and, by a second
 program for each range of $n$, in interval arithmetic on integers.
-The proofs of Theorem~\ref{th:all} and Corollary~\ref{c:disp} have no
-computer-assisted part. Of Remark~\ref{r:close}, the inequality
+The proofs of Theorems~\ref{th:all}, \ref{th:large},
+\ref{th:bands} and~\ref{th:hessian} and Corollary~\ref{c:disp} have
+no computer-assisted part. Of Remark~\ref{r:close}, the inequality
 \eqref{e:9904} is computer-assisted, and the numbers called floating
 point evaluations are not proved. No part of this paper is formalised.
 For $s\le5/12$ we rely on Theorems~2 and~4 of \cite{caps}, whose formal
@@ -2180,18 +2291,21 @@ $\cos^2r<1/n$ and the range $s\ge1-1/n$ of Theorem~\ref{th:cover} rely
 on Schejter's theorem
 \cite[Theorem~2]{schejter}, see also \cite[Lemma~4.1]{liu}.
 
-The covering bound is now open for $n\ge22$ and $1/2<s<s'_n$, where
-$\Psi_*(s'_n)=2n+1$. Within this range it is known on the short
-intervals described in Section~\ref{ss:known} and at the radii of
-Remark~\ref{r:close}(5), and Theorem~\ref{th:all}(b) holds throughout.
-For $n\ge22$ we do not know whether equality can occur at $s=s'_n$,
-that is, whether $2n+1$ caps of that radius can cover.
+Theorem~\ref{th:large}(a) uses the same few-cap result for $K\le1$
+and \cite[Theorem~2]{caps} for $s\le1/2$. Together with the results
+on $\Sph^2$, $\Sph^3$ and $\Sph^4$ cited in Section~\ref{s:intro},
+Theorems~\ref{th:cover}, \ref{th:large} and~\ref{th:bands} leave
+only finitely many possible dimensions for a failure of the covering
+bound. We have no effective upper bound for these dimensions.
+Within the range left open by Theorem~\ref{th:bands} one can still
+use the rounding test of Remark~\ref{r:close}(5).
 
 The local comparison is not settled for $s_n<s<1$ when $5\le n\le21$.
 For $n\ge6$ it fails for $s$ close to $1$ \cite[Theorem~A]{caps}, we do
 not know where it first fails, and it is not needed for the covering
-bound. For $n\ge22$ it is known for $s\le1/2$ \cite[Theorem~4]{caps}
-and at $s=1-1/n$, by Ivanov's work as in Section~\ref{ss:known}.
+bound. For $n\ge22$ the ranges proved here and in
+\cite[Theorem~4]{caps} include $s\le13/25$ and $1\le K\le26/25$,
+and for $n\ge n_0$ they include $s\le1-1/(10n)$.
 
 \subsection{Larger dimensions}
 The concentration bound $R_+$ at $\chi=0$ grows roughly like $0.05\,n$,
@@ -2222,10 +2336,13 @@ separately, together with the size of $R_+$. Variants with sharper
 estimates, each run in one program only and not included here,
 verified the inequalities for $n=22$, with a sharper concentration
 step, and for $n=26$, $28$, $29$ and $30$, with sharper estimates in
-both steps. We make no claim here for $23\le n\le25$ or $n=27$.
+both steps. These are the runs reported in \cite[Section~10.2]{s5d}.
+We make no such computational claim for $23\le n\le25$ or $n=27$.
 These computations suggest that the method can reach beyond $n=21$.
 With the present expansion estimates, growth of $R_+$ appears to be a
-principal obstacle to extending the proof to all $n$.
+principal obstacle to extending the proof of
+Theorems~\ref{th:cover} and~\ref{th:local} to all $n\ge22$.
+Theorem~\ref{th:large} uses a different argument.
 
 \subsection{Comparison with the case \texorpdfstring{$n=5$}{n = 5}}
 For $n=5$ the method of \cite{s4} compared with the regular simplex
@@ -2239,6 +2356,1660 @@ limit. With choice~(ii) of Lemma~\ref{l:remainder} also for $n=5$,
 which is a change of one line in each of the two programs for
 $n\le11$ and is not part of the ancillary files, both programs
 verified the inequalities up to $s=0.884$.
+
+\section{The simplex bound in large dimensions}\label{s:large}
+
+We prove Theorem~\ref{th:large}(b) first. If it fails, there is a
+sequence with $n\to\infty$, $1/10\le K\le n/2$, $G\ne G_*$ and
+\begin{equation}\label{e:bad}
+ \Psi_G-\Psi_*(s)\le o(1)\frac{\Psi_*(s)}n\min\{1,A^2+U\}.
+\end{equation}
+Here and below an $o(1)$ in an upper bound can be taken positive.
+Pass to a subsequence on which either $K\to k<\infty$ or
+$K\to\infty$. We will get a contradiction in each case. The
+distinction concerns the fluctuations of the exit angles. For
+bounded $K$ it suffices to condition a Gaussian vector on all but
+one coefficient. For growing $K$ we must also remove the fluctuation
+of its length.
+
+\subsection{The two laws on the orthant}\label{ss:laws}
+In the notation of Section~\ref{s:intro} put
+\[
+ \lambda=K/n,\quad a=(K-1)/(n-1),\quad d=1-a,\quad
+ r_D=D\one,\quad \Pi=\mathrm{Id}-\one\one^\top/n .
+\]
+Thus $G_*=d\,\mathrm{Id}+a\one\one^\top$, $G_*\one=K\one$,
+$d\ge1/2$, $A^2=\|D\|_F^2+|r_D|^2$ and $0\le U\le\sqrt n A$.
+For $P$ with columns $p_i$, projection on $q$ gives
+\begin{equation}\label{e:orthcap}
+ v^\top Gv=|Pv|^2\ge\lambda(\one^\top v)^2\qquad(v_i\ge0).
+\end{equation}
+The same holds for $G_*$.
+
+The parameters $K,D,A,U$ will have the meanings of
+Theorem~\ref{th:large} throughout the proof. Take $B=1$ for
+bounded $K$ and $B=K$ for $K\to\infty$. Use the
+probability laws $\mu,\mu_*$ on $w_i>0$ with densities proportional
+to $\exp(-w^\top Gw/(2B))$ and $\exp(-w^\top G_*w/(2B))$.
+Write $\EE,\EE_*$ for their expectations and put
+\[
+ S=\one^\top w,\qquad R^2=w^\top Gw/B,\qquad H=w^\top Dw/(2B),
+ \qquad \frac{\dd\mu}{\dd\mu_*}=\frac{e^{-H}}{\EE_*e^{-H}}.
+\]
+Under $\mu$ the direction of $Pw$ is uniform on the spherical
+simplex and independent of its scaled length $R$, which has the
+$\chi_n$ law. Use
+\[
+ (W,\tau)=
+ \begin{cases}
+ (w,1)&\text{for bounded }K,\\
+ (\sqrt n\, w/R,\EE R/\sqrt n)&\text{for }K\to\infty .
+ \end{cases}
+\]
+In the second case $PW$ is the uniform direction multiplied by
+$N=\sqrt{nK}$ and $\tau=1+O(1/n)$ by the gamma integral.
+Let $b=\EE W$, $b_*\one=\EE_* W_*$, using the regular length for
+$W_*$. Thus $\EE w=\tau b$, $\EE_*w=\tau b_*\one$.
+These definitions of $B,H,W$ are local to this section.
+
+Constants $c,C>0$ may change from line to line and, for bounded $K$,
+may depend on an upper bound for $K$. We write $X=O_{L^p}(t)$ for
+$\|X\|_p\le C_p t$ for every fixed $1\le p<\infty$ under the law in
+question. Vector norms inside these moments are Euclidean. Bounds
+for a single coordinate are uniform in the coordinate.
+
+\subsection{Three estimates for the orthant laws}\label{ss:tools}
+By Pr\'ekopa's theorem \cite[Section~4]{prekopa}, marginals and
+one-sided tails of linear functions of a log-concave random vector
+are log-concave. For an affine function $X$ this gives
+$\|X\|_p\le C_p\EE|X|$. Indeed for $t=4\EE|X|>0$ the right tail at
+$-t$ is at least $3/4$ and at $t$ at most $1/4$. Extend the secant
+bound for its logarithm to the right, do the same for $-X$ and
+integrate. The same estimate for homogeneous linear functions of
+$W$ follows by radial independence. If $g_i$ is the marginal density
+of $w_i$, its survival function is at most $\exp(-g_i(0)t)$ at
+$t>0$, by the tangent at zero. Integrating the derivative of the
+joint density gives $g_i(0)=\EE(Gw)_i/B$. Hence
+\begin{equation}\label{e:survival}
+ b_i(Gb)_i\le B/\tau^2 .
+\end{equation}
+
+We use the logarithmic Sobolev and Poincar\'e inequalities in the
+following form. For orthant Gaussian laws $\eta,\nu$ with positive
+definite precision matrices, if the potential $V$ of $\nu$ satisfies
+$\nabla^2 V\succeq\rho\,\mathrm{Id}$, $\rho>0$, then
+\begin{equation}\label{e:entropy}
+ \Ent(\eta\mid\nu)\le\frac1{2\rho}\EE_\eta
+ \left|\nabla\log\frac{\dd\eta}{\dd\nu}\right|^2,\qquad
+ \Var_\nu F\le\frac1\rho\EE_\nu|\nabla F|^2 .
+\end{equation}
+Here $\Ent(\eta\mid\nu)=\EE_\eta\log(\dd\eta/\dd\nu)$. We recall the
+transport argument, compare \cite{ce}. On $[0,M]^n$ take smooth
+positive probability densities. Map $\eta$ to $\nu$ by successive
+increasing conditional quantile maps $T_i(x_1,\ldots,x_i)$, using
+the preceding images as the conditioning values in the target.
+Each diagonal derivative is positive and $T_i-x_i$ vanishes at
+both ends of its own interval. Thus
+\[
+ \log\frac{\dd\eta}{\dd\nu}
+ =V(x)-V(T)+\log\det DT
+ \le -\nabla V\cdot(T-x)-\tfrac\rho2|T-x|^2+
+ \operatorname{div}(T-x).
+\]
+Integration by parts changes the two linear terms in expectation
+to $-\nabla\log(\dd\eta/\dd\nu)\cdot(T-x)$. Completing the square
+gives the first inequality. Use the normalised density proportional
+to $e^{tF}$ relative to $\nu$ and compare terms of order two at
+$t=0$ for the second. Let $M\to\infty$ for the two Gaussian laws
+in the first inequality and for smooth $F$ with $F,\nabla F$ square
+integrable in the second. The same proof applies when the
+potentials also have linear terms.
+
+For a lower covariance bound take $\phi(x)=1-e^{-x}$ and
+$\sigma_i=\phi'(w_i)-\phi(w_i)(Gw)_i/B$. Integration by parts gives
+$\EE\sigma_i F=-\EE\phi(w_i)\partial_i F$. In particular
+$\EE\sigma=0$, $\EE\sigma_i w_j=-\one_{i=j}\EE\phi(w_i)$ and
+\begin{equation}\label{e:score}
+ \EE\sigma\sigma^\top
+ =\diag\big(\EE[\phi'(w_i)^2]\big)
+  +B^{-1}\EE[\diag(\phi(w_i))G\diag(\phi(w_i))].
+\end{equation}
+For the diagonal term integrate the derivative of $\phi\phi'$
+against the density. These formulas hold also for $\phi(x)=x$.
+If the means $\EE w_i$ are bounded above and away from zero, then
+$\inf_i\EE(1-e^{-w_i})$ is bounded away from zero by the moment
+estimate and $\PP(w_i\ge\EE w_i/2)\ge(\EE w_i)^2/(4\EE w_i^2)$.
+Since $\|G_*\|=\max(d,K)=O(B)$, Cauchy--Schwarz applied to
+$v^\top\sigma$ and $v^\top w$ gives
+\begin{equation}\label{e:covlow}
+ \Cov(w)\succeq\frac{c}{1+\|D\|_F/B}\,\mathrm{Id}.
+\end{equation}
+
+\subsection{The regular law as a weighted product}\label{ss:product}
+Choose $\beta$ equal to the mean of the density proportional to
+\[
+ \exp(-d x^2/(2B)-t x)\quad(x>0),\qquad t=na\beta/B .
+\]
+For $a\ge0$ the mean on the right is nonincreasing in the trial
+value of $\beta$, giving a unique solution. For $a<0$ we have
+$B=1$. The derivative of the mean in $t$ is minus the variance.
+This variance is at most $1/d$ by \eqref{e:entropy} applied to
+the tilted one-dimensional law.
+Thus the fixed point map is a contraction with constant at most
+$-na/d=1-K/d$ bounded away from one. For bounded $K$, $\beta$
+therefore converges to the unique positive solution of the limiting
+equation. For $K\to\infty$, the mean at any fixed trial value $x_0>0$
+tends to $1/x_0$ since $na=K-d$. Bracketing the crossing gives
+$\beta\to1$. In both cases the densities and moments of each fixed
+order are bounded, and the means and variances are bounded away
+from zero.
+
+Let $\nu$ now denote the product of these one-dimensional laws and
+$\beta_2$ their common second moment. In the rest of this section
+$T$ denotes the centred sum divided by $\sqrt n$. Completing a square
+gives
+\begin{equation}\label{e:product}
+ T=\frac{S-n\beta}{\sqrt n},\qquad
+ \frac{\dd\mu_*}{\dd\nu}\ \propto\ \exp\left(-\frac{na}{2B}T^2\right).
+\end{equation}
+For $a\ge0$ the weight is at most one with mean bounded below by
+Jensen's inequality. For $a<0$ it is at least one and bounded in
+$L^{1+\epsilon}(\nu)$ for some fixed $\epsilon>0$. Indeed
+$\EE_\nu e^{tT}\le e^{t^2/(2d)}$ by integrating the variance bound
+for all linear tilts twice. Average this inequality over a centred
+normal $t$ of variance $(1+\epsilon)(-na)$, choosing $\epsilon$
+so the ratio of this variance to $d$ stays below one by a fixed
+amount. Hence estimates in every fixed moment transfer from $\nu$
+to $\mu_*$ by H\"older's inequality.
+
+Under both laws $T=O_{L^p}(1)$, $|w|^2=n\beta_2+O_{L^p}(\sqrt n)$ and
+\begin{equation}\label{e:regmom}
+ |Dw|=O_{L^p}(A),\qquad
+ w^\top Dw=\beta^2 U+O_{L^p}(A),\qquad
+ r_D^\top w=\beta U+O_{L^p}(A).
+\end{equation}
+For centred independent variables the bound for a linear form by a
+constant times the norm of its coefficients follows by expanding
+even moments. Each index must occur at least twice. Sum the squared
+bounds for the rows by Minkowski's inequality. For the quadratic
+form on the centred variables take a random subset, including each
+index independently with probability $1/2$. Four times the average
+of the sum with first index inside and second outside recovers the
+form, since $D$ has zero diagonal. Apply Jensen's inequality and
+the linear estimates successively to the two independent sets.
+In particular $\tau b_*=\beta+O(n^{-1/2})$, so by \eqref{e:covlow}
+at $G_*$ and the contribution of the mean,
+\begin{equation}\label{e:regularlower}
+ \EE_*|Dw|^2\ge c A^2 .
+\end{equation}
+For $S_{-i}=S-w_i$, all fixed negative moments of $S_{-i}/n$
+are bounded for sufficiently large $n$. Under $\nu$ the probability
+of $S_{-i}<nx$ is at most $(Cnx)^{n-1}/(n-1)!\le(C'x)^{n-1}$
+by the simplex volume. Integrate at zero and transfer as above.
+
+\subsection{Centring at the regular mean}\label{ss:centre}
+We define three functions $h,l,F$ and arguments $u_i$ for which
+\begin{equation}\label{e:three}
+ \EE h(u_i)=(Gb)_i,\qquad \EE l(u_i)=b_i,\qquad
+ \sum_i\EE F(u_i)=\Psi_G .
+\end{equation}
+Dots denote derivatives in $u$, primes derivatives with respect to
+$h$. In both cases $h$ increases strictly and $F,l$ are strictly
+convex functions of $h$, with $F'>0$ and $l'<0$.
+
+\emph{Bounded $K$.} Let $\varphi,\bar\Phi$ be the standard normal
+density and upper tail. Put
+\[
+ u_i=((G-\mathrm{Id})w)_i,\qquad F=1/\bar\Phi(u),\qquad
+ h=\varphi(u)F,\qquad l=h-u .
+\]
+Given the other coordinates, $w_i$ has density proportional to
+$\exp(-x^2/2-u_i x)$ on $x>0$, with mean $l(u_i)$. Extending the
+integral to the line multiplies it by $F(u_i)$. Summing counts the
+positive orthant $n$ times and each orthant with one negative
+coordinate once, giving \eqref{e:three} by Section~\ref{s:regular}.
+For this one-dimensional law with parameter $u$,
+\[
+ \dot h=hl\in(0,1),\quad \dot l=-\Var(x),\quad
+ \ddot h=h(l^2-\Var(x))>0,\quad
+ l'=1-\frac1{hl},\quad F'=\frac F l,\quad F''=\frac F{hl^3}.
+\]
+Indeed the hazard rate at $t$ is $h(u+t)$ and increases strictly.
+Thus $\PP(x>t+s)<\PP(x>t)\PP(x>s)$ for positive $t,s$.
+Integration gives $\EE x^2<2(\EE x)^2$. This proves the signs,
+including $l''>0$. For $u\ge0$ we have $\dot h\ge2/\pi$ and for
+$u>0$ also $l\le1/u$ by comparison with an exponential. In particular
+$\ddot h$ is bounded on the whole line, using the normal formula
+for $u<0$.
+
+\emph{Growing $K$.} Given $w$ let $w_{-i}$ denote deletion of its
+$i$th coordinate. Use $N=\sqrt{nK}$ and put
+\begin{equation}\label{e:angular}
+ u_i=N\,\frac{\sum_{j\ne i}G_{ij}w_j}
+               {(w_{-i}^\top G_{-i,-i}w_{-i})^{1/2}}.
+\end{equation}
+Then $c=u_i/N$ is the exit cosine of Section~\ref{s:exit}, since
+the normalised sum of the other columns with weights $w_j$ is the
+exit point. Denote the functions of \eqref{e:functions} by
+$h_n,\ell_n,\psi_n,H_n$. Use
+$h=N h_n(u/N)$, $l=N\ell_n(u/N)$ and $F=\psi_n(u/N)$.
+Given the direction of exit from $p_i$, write $X=\cos v_i$,
+$Z=\sqrt{(1-X^2)/(1-c^2)}$. Then
+\[
+ (GW)_i=NX,\qquad W_i=N(X-cZ).
+\]
+We condition here on the direction alone.
+Lemmas~\ref{l:moments} and~\ref{l:signs} give \eqref{e:three},
+the stated convexities and
+\begin{equation}\label{e:dotangular}
+ F'=\frac{F}{h-u},\qquad \dot h=\frac{(n-1)h(h-u)}{N^2-u^2}.
+\end{equation}
+
+\emph{The common identities.} A star on $u_i$ means substitution
+of $G_*$ at the same $w$. Choose $u_0$ by
+$h_0=h(u_0)=\EE_*h(u_i^*)=K b_*$. A subscript zero on a function
+denotes evaluation there. Put $f=F/F_0$ and define
+\[
+ \cB_g(u)=g(u)-g_0-g'_0(h(u)-h_0),\qquad
+ e=b_*-l_0=\EE_*\cB_l(u_i^*),\qquad L=\frac{f'_0}{1-Kl'_0}.
+\]
+Thus $e\ge0$ and the two tangent errors give
+\[
+ p(u)=\cB_f(u)+LK\cB_l(u)
+     = f(u)-f_0+L\{K(l(u)-l_0)-(h(u)-h_0)\}\ge0 .
+\]
+Write $P_G=\sum_i p(u_i)$, $P_*=\sum_i p(u_i^*)$, $\Delta=\EE_*P_*$
+and $z=Gb-h_0\one$. Summing \eqref{e:three} gives
+\begin{equation}\label{e:gap}
+ \frac{\Psi_G-\Psi_*(s)}{F_0}=\EE P_G-\Delta+L r_D^\top b .
+\end{equation}
+In particular the linear term involves the row sums of the
+difference from the regular matrix at the specified radius.
+Put $J_i=\EE p(u_i)-(L/b_*)z_i(b_i-b_*)$. Then
+\begin{equation}\label{e:gapJ}
+ \EE P_G+Lr_D^\top b
+ =\sum_i J_i+\frac L{b_*}
+    (b^\top Gb-2K b_*\one^\top b+nK b_*^2)
+ \ge\sum_i J_i ,
+\end{equation}
+since the bracket is at least $\lambda(\one^\top b-nb_*)^2$ by
+\eqref{e:orthcap}. We shall use both expressions
+\begin{equation}\label{e:twiceJ}
+\begin{aligned}
+ J_i&=\EE\cB_f(u_i)+LK(1-z_i/h_0)\EE\cB_l(u_i)
+       +(L/b_*)(-l'_0z_i^2+ez_i),\\
+ J_i&=\EE f(u_i)-f_0+(L/b_*)\{(h_0-z_i)b_i-h_0 l_0\}.
+\end{aligned}
+\end{equation}
+
+\subsection{Fluctuations at the regular simplex}
+In both cases we claim that $b_*,L,f'_0,-K l'_0$ are bounded above
+and away from zero and that under $\mu_*$
+\begin{equation}\label{e:regerror}
+ e=O(1/(nK)),\qquad
+ P_*+\left(\sum_i p'(u_i^*)^2\right)^{1/2}=O_{L^p}(1).
+\end{equation}
+In particular $\Delta=O(1)$ and
+$\Psi_*(s)/(n F_0)=1+\Delta/n-LKe=1+O(1/n)$.
+
+For bounded $K$, $u_i^*=aS_{-i}=an\beta+O_{L^p}(n^{-1/2})$.
+Under $\nu$, $T$ converges in law to a centred normal of variance
+$\lim(\beta_2-\beta^2)>0$ by the central limit theorem with bounded
+third moments. The even weight in \eqref{e:product} gives another
+centred normal in the limit, by truncation using the
+$L^{1+\epsilon}$ bound. In particular $\EE_*T=o(1)$. Taylor expansion
+of $\EE_*h(u_i^*)$ and inversion give
+\[
+ u_0=an\beta+a\sqrt n\,\EE_*T+O(1/n).
+\]
+Here $h$ has positive derivative at the finite limiting argument.
+Taylor estimates about $u_0$ hold in every fixed moment. Indeed
+$1/\bar\Phi(u)\le C(1+u)e^{u^2/2}$ for $u\ge0$ by $h\le u+.8$.
+For negative $u$ the derivatives in $h$ involve
+$1/(hl)\le C e^{u^2/2}$. Thus the derivatives needed through
+order three are bounded by $C\exp(Cu^2)$. For every fixed $C$,
+$\EE_*\exp(C(aS)^2)=O(1)$ for large $n$ by \eqref{e:product},
+the bound for linear tilts there (also valid for $a\ge0$, $B=1$)
+and $aS=an\beta+a\sqrt n\,T$.
+It follows that $p'(u_i^*)=O_{L^p}(n^{-1/2})$ and
+$p(u_i^*),\cB_l(u_i^*)=O_{L^p}(1/n)$. This proves
+\eqref{e:regerror}. Keeping the quadratic term gives
+\begin{equation}\label{e:sumT}
+ P_*=\gamma_n T^2+o_{L^p}(1),\qquad
+ \gamma_n=\tfrac12\ddot p(u_0)(an)^2=O(1),
+\end{equation}
+since $u_i^*-u_0=a\sqrt n\,T+o_{L^p}(n^{-1/2})$.
+
+For $K\to\infty$ let $q_i=|w_{-i}|^2/S_{-i}^2$. From
+Section~\ref{ss:product}, including the negative moment estimate,
+$nq_i=\beta_2/\beta^2+O_{L^p}(n^{-1/2})$. Consequently
+\begin{equation}\label{e:regexit}
+ u_i^*=\frac{Na}{\sqrt{a+d q_i}}=v_n+O_{L^p}(n^{-1/2}),\qquad
+ v_n=\frac{Na}{\sqrt{a+d\beta_2/(n\beta^2)}}=K+O(1).
+\end{equation}
+Indeed the derivative in $nq_i$ is bounded by $Nd/(2n\sqrt a)$
+and $na=K-d$. Also $0\le u_i^*\le na$ by \eqref{e:orthcap}.
+
+We give the estimates for the angular functions, including their
+derivatives. For $K/2\le u\le5K/4$, put $c=u/N$. With the exit
+direction fixed, $Y=N(X-c)$ has density proportional on $y\ge0$ to
+\begin{equation}\label{e:ydensity}
+ (1-x)_+^{(n-3)/2},\qquad x=\frac{2uy+y^2}{N^2-u^2}.
+\end{equation}
+Here and below $x_+=\max(x,0)$. Uniformly on this interval,
+\begin{equation}\label{e:angularapprox}
+\begin{aligned}
+ h-u&=\EE[Y\mid c]\asymp1,&
+ \dot h&=1+O(1/K),&\ddot h&=O(1/K^2),\\
+ l&=K/u+O(1/K),&
+ \dot l&=-K/u^2+O(1/K^2),&\ddot l&=O(1/K^2).
+\end{aligned}
+\end{equation}
+To see this write $\xi=u/K$, $D_0=1-(K/n)\xi^2\ge7/32$ and
+$\zeta=(n-3)u/(N^2-u^2)\asymp1$. The weight in
+\eqref{e:ydensity} is at most $e^{-\zeta y}$. We may replace it
+by this exponential in integrals against fixed powers of $y$ with
+error $O(1/K)$, also after one or two $\xi$ derivatives. In fact
+$x=(2\xi y+y^2/K)/(nD_0)$ and its first two derivatives are
+$O((y+y^2/K)/n)$. For $y\le N/20$ we have $x<1/2$ and
+\[
+ \tfrac{n-3}2\log(1-x)+\zeta y=O((y^2+y^4)/K)
+\]
+with the same bounds on the derivatives, by removing the linear
+term of the logarithm. The expression on the left is nonpositive,
+so exponentiating and differentiating costs at most a polynomial
+in $y$ times $e^{-c_1 y}/K$ in the difference of the weights,
+for a constant $c_1>0$. Also
+\[
+ W_i=Y+u(1-Z)=Y/(1-c^2)+O((Y^2+Y^4)/n)
+\]
+there, with the same derivative bounds on the error by expansion
+of $\sqrt{1-x}$. For $y>N/20$ combine the factor $Z$ with the
+weight before differentiating. The powers of $(1-x)_+$ left after
+two derivatives have exponent at least $(n-7)/2$ and give
+exponential decay. All other factors grow at most polynomially
+in $y,n$, and $n\le N^2$, so these tails are negligible. This
+also justifies differentiation at the moving endpoint.
+The normalising integral is bounded below. Now $h=u+\EE[Y\mid c]$
+and $(1-c^2)^{-1}/\zeta=Kn/((n-3)u)$ give \eqref{e:angularapprox}
+by the quotient rule.
+
+For $u\ge0$, $h-u\le C\sqrt K$. Indeed $X-c$ decreases
+stochastically as the cut $c$ increases, by log-concavity of the
+uncut cosine density, and its mean at $c=0$ is of order
+$n^{-1/2}$. It follows from \eqref{e:regexit} and
+\eqref{e:angularapprox} that $u_0=v_n+O(n^{-1/2})$.
+On any fixed-width interval about $u_0$, $f$ stays bounded above
+and away from zero by \eqref{e:dotangular}, and so does
+$f''=f/((h-u)^2\dot h)$. The upper bounds continue down to $K/2$
+by monotonicity of $f$ and \eqref{e:angularapprox}. On
+$[K/2,K-d]$ we have $l''=O(1/K^2)$. Thus Taylor's theorem gives
+\eqref{e:regerror} and the asserted bounds on the slopes.
+In these applications the event $u_i^*<3K/4$ has probability
+$O_j(n^{-j})$ for every $j$ by \eqref{e:regexit}. On $[0,K/2]$,
+$0<l\le h$, $h\ge h(0)\asymp\sqrt K$ and $h-u$ is bounded below
+by its value at $K/2$. Also $|l'|$ grows at most polynomially in
+$n$ by \eqref{e:derivs}, since $0<\kappa_2\le1/n$ and
+$H_n(c)\ge H_n(0)\asymp n^{-1/2}$. This controls the omitted event
+in every fixed moment.
+
+\subsection{Bounding the change of Gram matrix}
+We show that along the sequence in \eqref{e:bad},
+\begin{equation}\label{e:bounded}
+ A+U=O(1),\qquad |b-b_*\one|=O(1/K),\qquad \EE|Dw|^2=O(1).
+\end{equation}
+First \eqref{e:bad}, \eqref{e:gap}, \eqref{e:gapJ} and
+\eqref{e:regerror} give $\sum_i J_i\le C$.
+For $z_i\le h_0/2$, completing a square in \eqref{e:twiceJ} gives
+\[
+ J_i\ge\tfrac12\EE p(u_i)+c z_i^2/K-CKe^2 .
+\]
+We may also keep the full term $\EE\cB_f(u_i)$ in place of half
+of it. For $h_0/2<z_i\le h_0$ the same formula gives
+$J_i\ge\EE\cB_f(u_i)+cK$. For $z_i>h_0$ use the other formula
+and \eqref{e:survival} to obtain
+\begin{equation}\label{e:largez}
+ J_i\ge\EE\cB_f(u_i)+L\left\{(1-Kl'_0)z_i-Kl_0
+   -\frac B{\tau^2 b_*}\frac{z_i-h_0}{z_i+h_0}\right\}.
+\end{equation}
+The braces are at least $c(K+z_i)$. For growing $K$ their value
+at $h_0$ is at least $cK$, and the derivative of the subtracted
+fraction including its coefficient is at most
+$B/(2\tau^2 b_*h_0)\to1/2$.
+
+For bounded $K$ let $\beta_\infty=\lim\beta$, $u_\infty=(k-1)\beta_\infty$
+and $H_0=k\beta_\infty^2=h(u_\infty)l(u_\infty)$.
+Here $\beta_\infty=l(u_\infty)$ by the fixed point equation.
+Since $k=h(u_\infty)/l(u_\infty)$ increases with $u_\infty$,
+so does $H_0=\dot h(u_\infty)$ as a function of $k$.
+We have $1/5<H_0<1$. Indeed at $k=1/10$ the fixed point is
+greater than $\sqrt2$ since
+$h(-.9\sqrt2)>\varphi(-.9\sqrt2)>\sqrt2/10$,
+using $\pi<22/7$ and $e^{.81}<11/4$.
+Put $t=z_i/h_0$. After multiplication by $b_*$ the braces in
+\eqref{e:largez} have limiting coefficients giving
+\[
+ [H_0+(1-H_0)k]t-H_0-\frac{t-1}{t+1}.
+\]
+This is bounded below by $c(1+t)$ for $t\ge1$. Decrease $k$ to
+$1/10$ at fixed $H_0$ and use affinity in $H_0$ on
+$[1/5,\max(H_0,2/\pi)]$. At the upper endpoint the slope of the
+linear part exceeds $1/2$ and the value at one is positive.
+At $1/5$ multiplication by $25(t+1)$ gives $7t^2-23t+20$,
+with negative discriminant. The bound persists for large $n$
+since the coefficient errors cost $o(1)(1+t)$.
+
+Since $nKe^2=O(1/(nK))$, for growing $K$ eventually every
+$z_i\le h_0/2$. For bounded $K$ there are at most a bounded
+number of exceptions, and on them $z_i$ and $\EE\cB_f(u_i)$ are
+bounded, as is $b_i$ by \eqref{e:survival}. Hence $\EE p(u_i)$
+is bounded there too. In summary,
+\begin{equation}\label{e:energies}
+ \EE P_G\le C,\qquad J_i\ge\EE\cB_f(u_i)-CKe^2,\qquad
+ \sum_i z_i^2\le C\quad\text{for bounded }K
+\end{equation}
+where only the last estimate requires bounded $K$.
+
+Write $E(u)=\sqrt{p(u)}+p(u)$. By the positive lower bound for
+$f''$ near $h_0$ and convexity outside that neighbourhood,
+$|h-h_0|\le CE(u)$. Since $K\cB_l\le Cp$ and $K|l'_0|\le C$,
+\[
+ K|l-l_0|\le CE(u),\qquad
+ \sum_i(\EE E(u_i))^2\le C .
+\]
+The second assertion follows from \eqref{e:energies} and Jensen's
+inequality. Thus $|b-b_*\one|\le C/K$. We next prove
+\begin{equation}\label{e:project}
+ \EE|\Pi Dw|^2\le C .
+\end{equation}
+
+For bounded $K$, $u=h-l$, so
+$\sum_i(\EE|u_i-u_0|)^2\le C$. Each $u_i$ lies in a fixed compact
+interval with probability at least $1/2$, giving a positive lower
+bound on $b_i=\EE l(u_i)$. Since $\Pi Dw=\Pi u+a\Pi w$ and
+$a=O(1/n)$, the moment estimates for affine functions give
+\eqref{e:project}.
+
+For growing $K$ the bounds on $b$ already bound the component
+means above and away from zero. Put $y_i=(GW)_i-dW_i$. We claim
+that, given the exit direction with parameter $u$,
+\begin{equation}\label{e:cancel}
+ \EE[|y_i-u_0|\mid\text{exit direction}]\le C(E(u)+1/n).
+\end{equation}
+For $u<K/2$, $h\le h(K/2)\le K/2+C$ and $p\ge cK$ by convexity.
+The conditional mean of $|(GW)_i|$ is $h$ for $u\ge0$ and at most
+$C\sqrt K$ for $u<0$, since the truncation then keeps at least
+half the cosine law. Use also the bound on $l$ above. For
+$u\ge K/2$ the excess $Y$ of \eqref{e:ydensity} has bounded
+moments by stochastic decrease. If $u>K+C_0$ for a sufficiently
+large fixed $C_0$, $p\ge c>0$ and $|u-u_0|\le |h-h_0|+C$.
+Now $y_i=u+Y-dW_i$ gives the assertion. In the remaining range
+$[K/2,K+C_0]$, $|u-u_0|\le C|h-h_0|$. Here the leading random
+term cancels, since the expansion of $W_i$ gives
+\[
+ \EE[|Y-dW_i|\mid\text{exit direction}]
+ \le C|a-(u/N)^2|+C/n\le C(1+|u-u_0|)/n
+\]
+by $na=K-d$ and $u_0=K+O(1)$. This proves \eqref{e:cancel}.
+Thus $\sum_i(\EE|y_i-u_0|)^2\le C$. Each difference $y_i-y_j$
+is a homogeneous linear function of $W$. Apply the moment bound
+to these differences and use
+$|\Pi y|^2=(2n)^{-1}\sum_{i,j}|y_i-y_j|^2$. Since $\Pi y=\Pi DW$,
+radial independence gives \eqref{e:project}.
+
+By \eqref{e:gap} and $P_G\ge0$, $U\le C+C|r_D|/K$.
+Applying \eqref{e:project} to the mean and using the bound on $b$,
+\[
+ |r_D|\le|\Pi r_D|+U/\sqrt n
+ \le C+C\|D\|_F/K+U/\sqrt n .
+\]
+Absorbing the term in $|r_D|/\sqrt n$ and using
+\eqref{e:covlow} in \eqref{e:project} gives
+\[
+ \|D\|_F^2=\|\Pi D\|_F^2+|r_D|^2/n
+ \le C(1+\|D\|_F/B)+C(1+\|D\|_F^2)/n .
+\]
+This bounds $A+U$. Finally $\EE|r_D^\top w|\le C\sqrt n$ by
+the component means. The linear moment bound and
+\eqref{e:project} give the last assertion of \eqref{e:bounded}.
+
+\subsection{The change of measure}\label{ss:change}
+For $0\le t\le1$ let $\mu_t$ have matrix $G_*+tD$ in the
+definition of $\mu$, and let $\EE_t$ denote expectation under it.
+Put $H_c=H-\EE_*H$, $\Lambda(t)=\log\EE_* e^{-tH_c}$ and
+$Z_c=e^{\Lambda(1)}$.
+We show
+\begin{equation}\label{e:mid}
+ 0\le\log Z_c\le C A^2/B,\qquad
+ \Ent(\mu\mid\mu_*)\le C A^2/B .
+\end{equation}
+The least eigenvalue $g$ of $G_*$ is at least $1/10$. We need
+$\mathcal F_t=\EE_t|Dw|^2=O(A^2)$ at $t=0,1$. At zero use
+\eqref{e:regmom}. At one use \eqref{e:bounded} if $\|D\|_F>g/2$,
+since then $A>1/20$. Otherwise the entire segment has precision
+at least $g/(2B)$ and \eqref{e:entropy} gives
+\[
+ |\mathcal F_t'|=|\Cov_t(|Dw|^2,H)|
+ \le (4\|D\|_F/g)\mathcal F_t
+\]
+by Cauchy--Schwarz and $\nabla H=Dw/B$. Integrating bounds
+$\mathcal F_t$ on this segment.
+
+To estimate the normalising integral for arbitrary $D$ we use
+only the regular law and the midpoint as reference measures. The function $\Lambda$ is convex with
+$\Lambda(0)=\Lambda'(0)=0$. All differentiations are valid by positive
+definiteness on the compact segment for each fixed $n$. Since
+$(G_*+G)/2\succeq(g/2)\,\mathrm{Id}$, \eqref{e:entropy} gives
+\[
+ \Lambda'(1)-\Lambda(1)=\Ent(\mu\mid\mu_*)\le\frac{\mathcal F_1}{2gB},
+ \qquad \Lambda(1/2)=\Ent(\mu_*\mid\mu_{1/2})\le\frac{\mathcal F_0}{4gB}.
+\]
+The tangent at one gives $\Lambda(1/2)\ge \Lambda(1)-\Lambda'(1)/2$, hence
+\[
+ 0\le \Lambda(1)\le 2\Lambda(1/2)+\Lambda'(1)-\Lambda(1)\le\frac{\mathcal F_0+\mathcal F_1}{2gB}.
+\]
+This proves \eqref{e:mid} even if the least eigenvalue of $G$
+tends to zero.
+
+When $A^2/B\to0$ we claim
+\begin{equation}\label{e:meanclose}
+ |b-b_*\one|\le CA/\sqrt B .
+\end{equation}
+Indeed the squared $L^2$ distance between square roots of densities
+is at most the relative entropy by $-\log x\ge2(1-\sqrt x)$.
+Factoring the difference of densities and applying Cauchy--Schwarz
+gives, for any $X$,
+\[
+ |\EE X-\EE_*X|\le(CA/\sqrt B)
+       (\|X\|_{2,\mu}+\|X\|_{2,\mu_*}).
+\]
+This also gives convergence in total variation. For $X$ a linear
+form centred at its regular mean the first norm is bounded by a
+constant times the second. Indeed by Chebyshev's inequality the
+interval of radius four times the second norm has probability at
+least $15/16$ under $\mu_*$ and eventually at least $3/4$ under
+$\mu$. Extend the two log-concave tails as in
+Section~\ref{ss:tools}. The regular covariance is bounded above
+by Section~\ref{ss:product}. Taking the supremum over unit vectors
+gives \eqref{e:meanclose}.
+
+For bounded $K$ and $A\to0$ we also have
+\begin{equation}\label{e:normal2}
+ Z_c=1+\tfrac12\EE_*H_c^2+O(A^3).
+\end{equation}
+Here the entire segment has curvature at least $g/2$. Thus
+$\mathcal F_t=O(A^2)$ uniformly, and $|Dw|=O_{L^p}(A)$ under $\mu_t$ by
+the linear moment bound applied by rows. Applying \eqref{e:entropy}
+to $H$ gives $\Var_t H=O(A^2)$. Applied to $(H-\EE_t H)^2$ it
+bounds the fourth centred moment by $O(A^4)$ plus $O(A^2)$ times
+its square root. Thus the third derivative of $\Lambda$, the negative of the third
+centred moment of $H$, is $O(A^3)$. Taylor's theorem gives \eqref{e:normal2}.
+
+\subsection{Growing \texorpdfstring{$K$}{K}}
+Here $B=K\to\infty$. Work under $\mu_*$ unless otherwise indicated.
+We first estimate the change in the angular argument at a fixed $w$.
+Write
+\[
+ M=Dw,\quad V_i=2KH-2w_i M_i,\quad
+ Q_i=w_{-i}^\top(G_*)_{-i,-i}w_{-i},\quad \delta_i=u_i-u_i^* .
+\]
+The linear term in \eqref{e:angular} is
+$g_i=NM_i/\sqrt{Q_i}-u_i^*V_i/(2Q_i)$. We have
+\begin{equation}\label{e:linearise}
+\begin{aligned}
+ |\delta|+|g|&=O_{L^p}(A),\qquad
+ |g-M|=O_{L^p}((A+U)/\sqrt n),\\
+ |\delta-g|&=O_{L^p}\left(\frac{A(A+U)}{nK}
+             +\frac{(A+U)^2}{n^{3/2}K}\right)=o_{L^p}(A^2).
+\end{aligned}
+\end{equation}
+Indeed $Q_i+tV_i\ge\lambda S_{-i}^2$ for $0\le t\le1$ by
+\eqref{e:orthcap} at both ends. Thus $nK/(Q_i+tV_i)=O_{L^p}(1)$
+by the negative moment bound. Also $Q_i/(nK)=1+O_{L^p}(n^{-1/2})$,
+since $w^\top G_* w/K$ is chi-square with $n$ degrees of freedom
+and the deleted terms in $w^\top G_*w$ are $O_{L^p}(K)$.
+Hence $N/\sqrt{Q_i}=1+O_{L^p}(n^{-1/2})$. Put
+$A_i^2=\sum_j D_{ij}^2+(r_D)_i^2$. We have $M_i=O_{L^p}(A_i)$,
+$V_i=O_{L^p}(A+U)$ by \eqref{e:regmom}. The second term of $g_i$
+is $O_{L^p}((A+U)/n)$. Expanding $(Q_i+tV_i)^{-1/2}$ in the
+two numerator terms of \eqref{e:angular} bounds the remainder by
+\[
+ O_{L^p}\left(\frac{A_i(A+U)}{nK}
+              +\frac{(A+U)^2}{n^2K}\right).
+\]
+Sum the squared bounds and use $U\le\sqrt n A$ and
+\eqref{e:bounded}. This gives \eqref{e:linearise}.
+
+Let $D_1=\sum_i\dot p(u_i^*)g_i$. Then
+\begin{equation}\label{e:symlinear}
+ D_1=O_{L^p}(A),\qquad
+ |\EE_*D_1|\le CU/\sqrt n,\qquad
+ |\EE_*H_c P_*|\le CU/(\sqrt n K).
+\end{equation}
+For the first bound use \eqref{e:regerror}, \eqref{e:linearise}
+and $\dot h\le C$ on $[0,K-d]$. The latter follows from
+\eqref{e:dotangular} and $h-u\le C\min(\sqrt K,K/u)$ for $u>0$,
+using the initial logarithmic slope $-(n-3)c/(1-c^2)$ of the
+truncated cosine density for the second estimate. Both
+expectations are permutation-invariant linear functions of $D$.
+We may therefore replace it by its permutation average with
+constant off-diagonal $U/(n(n-1))$, of size $O(U/\sqrt n)$ in
+the norm defining $A$. The estimate for $g$ alone uses no cap
+condition on the perturbed matrix. For the last bound use also
+$H_c=O_{L^p}(A/K)$ from \eqref{e:regmom} before averaging.
+
+For any fixed $J>0$ we have
+\begin{equation}\label{e:angularminor}
+ P_G\ge P_*+D_1+E_1+c_J
+ \sum_i\delta_i^2\one_{\{|u_i^*-u_0|\le1,\ |\delta_i|\le J\}},
+ \qquad \|E_1\|_{2,\mu_*}=o(A^2),
+\end{equation}
+with $c_J>0$. Take the tangent to $p$ as a function of $h$,
+keeping the quadratic gain on the indicated set by
+$p''\ge f''$ and the lower bounds on $f''$ and $\dot h$ there.
+The error $E_1$ is the tangent increment
+$\sum_i p'(u_i^*)(h(u_i)-h(u_i^*))$ minus $D_1$.
+For $u_i^*\ge3K/4$ and $|\delta_i|\le K/4$ the error in
+linearising $h$ in $u$ is at most $C\delta_i^2/K$ by
+\eqref{e:angularapprox}. For $|\delta_i|>K/4$ the same bound
+follows from $\dot h(u_i^*)\le C$ and
+$0<h(u)\le\max(u,0)+C\sqrt K$, $h(u)\ge u$.
+On $[-K/4,K]$ a polynomial bound in $n$ for $\ddot h$ follows
+by differentiating \eqref{e:dotangular}. This suffices on the
+remaining event, since $\min_i u_i^*<3K/4$ has probability
+$O_j(n^{-j})$ for every $j$ by \eqref{e:regexit}. In particular
+the error there is bounded by a polynomial in $n$ times $\delta_i^2$.
+Use H\"older's inequality, $|(\delta_i^2)_i|\le|\delta|^2$,
+\eqref{e:regerror} and \eqref{e:linearise}, also for replacing
+$\delta$ by $g$. This proves the error estimate even for arbitrarily
+small $A$.
+
+Since $P_G\ge0$, we may lower bound $e^{-H_c}P_G$ by multiplying
+the right side of \eqref{e:angularminor} by $w_0=(1-H_c)_+$.
+This weight differs from one by $O_{L^p}(A/K)$. On $P_*$ alone
+use $w_0\ge1-H_c$. Dividing by $Z_c=1+O(A^2/K)$ from
+\eqref{e:mid} gives
+\[
+ \EE P_G-\Delta\ge -o(A^2+U)+\frac{c_J}{Z_c}
+ \EE_*\left[w_0\sum_i\delta_i^2
+   \one_{\{|u_i^*-u_0|\le1,\ |\delta_i|\le J\}}\right].
+\]
+Indeed \eqref{e:symlinear} bounds the linear expectations, and
+the product of $w_0-1$ and $D_1$ costs $O(A^2/K)$.
+
+If $U\le A^2$ then $|\delta-M|=o_{L^2}(A)$ by
+\eqref{e:linearise}, so $\EE_*|\delta|^2\ge c A^2$ by
+\eqref{e:regularlower}. The restriction on $u_i^*$ loses
+$o(A^2)$ by \eqref{e:regexit}, a union bound and fourth moments.
+The restriction on $\delta_i$ loses at most $CA^4/J^2$.
+By \eqref{e:bounded} choose $J$ fixed and large enough to retain
+at least half the gain. Replacing $w_0$ by one costs $o(A^2)$.
+If $U>A^2$ simply drop the last expectation. In both cases
+\eqref{e:meanclose} gives
+$Lr_D^\top b=Lb_*U+o(A^2)$ with $Lb_*$ bounded below by a
+positive constant. Thus \eqref{e:gap} bounds the difference in
+units of $F_0$ below by $c(A^2+U)$, contradicting \eqref{e:bad}.
+
+\subsection{Bounded \texorpdfstring{$K$}{K}. The fluctuation of the sum}
+Now $B=1$ and $u_i=u_i^*+M_i$ with $M=Dw$. To use
+\eqref{e:sumT} we need the following independence property.
+Let $D'$ be a sequence of symmetric matrices with zero diagonal,
+$\|D'\|_F+|D'\one|=O(1)$ and $\one^\top D'\one=o(\sqrt n)$.
+Put
+\[
+ Y=\tfrac12(w^\top D'w-\beta^2\one^\top D'\one).
+\]
+Under $\nu$, in every joint subsequential limit of $(T,Y)$,
+the first component is centred normal of variance
+$v=\lim(\beta_2-\beta^2)$ and is independent of the second.
+
+Indeed $Y$ has bounded moments by the product estimate in
+\eqref{e:regmom}. Write $\xi_j=w_j-\beta$, $M'_j=(D'w)_j$,
+and $F=\exp(\mathrm i tT+\mathrm i sY)$ for fixed real $t,s$.
+Conditionally on all but $w_j$ this is $F_{j,0}\exp(\mathrm i\alpha_j\xi_j)$
+with $|F_{j,0}|=1$ and $\alpha_j=t/\sqrt n+s M'_j$ independent
+of $\xi_j$, since $D'_{jj}=0$. Thus
+\[
+ \EE_\nu[\xi_j F\mid w_{-j}]
+ =\mathrm i(\beta_2-\beta^2)\alpha_j\EE_\nu[F\mid w_{-j}]
+     +O(\alpha_j^2).
+\]
+Expand at $\xi_j=0$ using the bounded third moment and then
+replace $F_{j,0}$ by the conditional mean at cost $O(|\alpha_j|)$
+in that factor. We have $\sum_j\EE_\nu\alpha_j^2=O(1)$ and
+$\sum_j M'_j=(D'\one)^\top w=o_{L^2}(\sqrt n)$ by the hypothesis
+on the total. Summing and dividing by $\sqrt n$ gives
+$\EE_\nu TF=\mathrm i vt\EE_\nu F+o(1)$. By uniform integrability
+of $T$ the limiting characteristic function satisfies
+$\partial_t\varphi=-vt\varphi$. This proves independence without
+a smallness assumption on the individual rows. Under $\mu_*$
+independence persists by \eqref{e:product}, with the first
+marginal weighted by $\exp(-(k-1)T^2/2)$ and normalised.
+The moment bounds justify truncation of the weight and convergence
+of polynomial moments along the subsequence.
+
+Taking $D'=D$, allowed by \eqref{e:bounded}, shows that
+\begin{equation}\label{e:sumlimit}
+ T\text{ has the same limiting law under }\mu\text{ and }\mu_* .
+\end{equation}
+Indeed \eqref{e:mid} bounds the relative entropy, so
+$e^{-H_c}/Z_c$ is uniformly integrable under $\mu_*$ by boundedness
+of the negative part of $x\log x$. Also $1\le Z_c\le C$.
+On any subsequence take a further one on which $Z_c$ and the
+joint regular laws of $(T,Y)$ converge. Here $H_c=Y-\EE_*Y$,
+so the limiting likelihood is a function of the second component
+alone and has mean one. Truncating and using independence gives
+\eqref{e:sumlimit}. Tight affine functions under $\mu$ have
+bounded moments of each fixed order by the two log-concave tail
+bounds of Section~\ref{ss:tools}. This applies to $T$ and to
+$r_D^\top w$, which is tight by \eqref{e:regmom} and uniform
+integrability of the likelihood. Each $w_i$ also has bounded
+moments uniformly by its mean bound.
+
+\subsection{Bounded \texorpdfstring{$K$}{K}. Deformations bounded away from zero}
+Pass to a subsequence on which $A$ is bounded away from zero
+or tends to zero. In the first case $|M|=O_{L^p}(1)$ under $\mu$
+by \eqref{e:bounded} and the linear moment estimate. Moreover
+$\EE|M|^2\ge cA^2$. Indeed \eqref{e:covlow} controls $\|D\|_F^2$
+and $b_*|r_D|\le |Db|+\|D\|_F|b-b_*\one|$.
+
+Fix a small $\epsilon>0$ with $\epsilon<h_0/2$ and set
+$I=\{i:|z_i|\le\epsilon\}$, $J=I^c$. Then $|J|=O_\epsilon(1)$
+by \eqref{e:energies}, and \eqref{e:twiceJ} gives
+\[
+ \sum_{i\in I}J_i\ge(1-\epsilon/h_0)\EE\sum_{i\in I}p(u_i)-o(1),
+ \qquad
+ \sum_{i\in J}J_i\ge\EE\sum_{i\in J}\cB_f(u_i)-o(1),
+\]
+since $e\sum_i|z_i|=O(n^{-1/2})$.
+We keep a positive gain on a fixed event while recovering $\Delta$
+on a larger one. Put
+\[
+ \cC_j=\{|T|\le j,\ |r_D^\top w|\le j,\ |M|\le j,\
+                   \max_i w_i\le n^{1/4}\}.
+\]
+Choose $j_0$ fixed so that
+$\EE[|M|^2\one_{\cC_{j_0}}]\ge c>0$ for large $n$, by the moment
+bounds and a union bound for the maximum. On $\cC_j$, $j\ge j_0$
+fixed, $u_i^*=an\beta+a\sqrt n\,T-a w_i$ and
+$\max_i|u_i^*-u_0|=O_j(n^{-1/2})$. By convexity in $h$,
+\[
+ \sum_{i\in I}p(u_i)\ge\sum_{i\in I}p(u_i^*)+
+ \sum_{i\in I}p'(u_i^*)[h(u_i)-h(u_i^*)]+
+ c_{j_0}|M_I|^2\one_{\cC_{j_0}},
+\]
+where $M_I$ denotes restriction to $I$. The gain follows from
+uniform positive lower bounds for $f''$ and $\dot h$ on the
+compact range for $\cC_{j_0}$. The middle sum is $o(1)$ uniformly
+on $\cC_j$ for fixed $\epsilon,j$. Replacing the increment by
+$\dot h(u_i^*)M_i$ costs $O_j(|M|^2/\sqrt n)$. Replacing the
+coefficient $\dot p(u_i^*)$ by $\dot p(aS)$ costs
+$O_j(|a||w||M|)=o(1)$ by the maximum restriction.
+The common coefficient is $O_j(n^{-1/2})$ and
+$\sum_{i\in I}M_i=r_D^\top w-\sum_{i\in J}M_i=O_{\epsilon,j}(1)$.
+On $\cC_{j_0}$ we likewise have
+$\sum_{i\in J}\cB_f(u_i)\ge c_{j_0}|M_J|^2-o(1)$,
+using $(x+y)^2\ge x^2/2-y^2$ and $|J|=O_\epsilon(1)$.
+
+We may restrict the two original sums of tangent errors to
+$\cC_j$ and $\cC_{j_0}$ respectively since their summands are
+nonnegative.
+On $\cC_j$ Taylor expansion as in \eqref{e:sumT} gives
+$\sum_{i\in I}p(u_i^*)=\gamma_n T^2+o(1)$ uniformly, since we
+omit only a bounded number of summands. By \eqref{e:sumT},
+\eqref{e:sumlimit} and the moment bounds, the upper limit of
+$|\EE[\gamma_n T^2\one_{\cC_j}]-\Delta|$ tends to zero as
+$j\to\infty$. The gain on $\cC_{j_0}$ is bounded below by a
+positive constant independent of $j,\epsilon$. Taking first
+$n\to\infty$, then $j\to\infty$, then $\epsilon\downarrow0$ gives
+$\liminf(\sum_i J_i-\Delta)>0$, contradicting \eqref{e:bad}
+by \eqref{e:gap} and \eqref{e:gapJ}.
+
+\subsection{Bounded \texorpdfstring{$K$}{K}. Deformations tending to zero}
+Finally suppose $A\to0$. Passing to a subsequence, take $U/A^2$
+bounded or tending to infinity. By \eqref{e:meanclose},
+$|b-b_*\one|=O(A)$ and $|z|=|G(b-b_*\one)+b_*r_D|=O(A)$.
+We need the more precise comparison
+\begin{equation}\label{e:linmean}
+ |b-b_*\one-l'_0 z|=O(A^2+A/\sqrt n).
+\end{equation}
+Its left side is the norm of the vector with entries
+$\EE\cB_l(u_i)-\EE_*\cB_l(u_i^*)$. The second derivative of
+$\cB_l$ in $u$ is $(1-l'_0)\ddot h$, uniformly bounded, and the
+first vanishes at $u_0$. Under both laws $u_i^*-u_0=O_{L^p}(n^{-1/2})$
+by \eqref{e:sumlimit} and the moment bounds. Changing the law on
+$\cB_l(u_i^*)$ alone therefore costs $O(A/n)$ per coordinate by
+the square root estimate of Section~\ref{ss:change}. Changing the
+argument costs at most
+$C(n^{-1/2}\|M_i\|_{2,\mu}+\|M_i\|_{2,\mu}^2)$.
+Since $\EE|M|^2=O(A^2)$ by Section~\ref{ss:change}, this proves
+\eqref{e:linmean}. In particular
+$\sum_i J_i\ge\EE P_G-o(A^2)$ since $l'_0<0$.
+
+Under $\mu_*$, as in \eqref{e:angularminor},
+\[
+ P_G\ge P_*+D_1+E_1+c|M|^2
+ \one_{\{|M|\le1,\ \max_i|u_i^*-u_0|\le1\}},
+ \qquad D_1=\sum_i\dot p(u_i^*)M_i .
+\]
+Here $\|E_1\|_{2,\mu_*}=o(A^2)$ by boundedness of $\ddot h$,
+$|M|=O_{L^p}(A)$ and $\max_i|p'(u_i^*)|=o_{L^p}(1)$ from the
+single-coordinate estimates for \eqref{e:regerror}. The last term
+has expectation at least $c' A^2$ by \eqref{e:regularlower},
+fourth moments and a union bound. We have
+\[
+ |\EE_*D_1|+|\EE_*P_*H_c|\le CU/\sqrt n,\qquad
+ D_1=O_{L^p}((A+U)/\sqrt n).
+\]
+For the first bound average $D$ over permutations as in
+\eqref{e:symlinear}, using $\dot h\le1$. For the second replace
+$\dot p(u_i^*)$ by $\dot p(aS)$ at cost $O_{L^p}(A/\sqrt n)$ by
+the bound on exponential moments of $(aS)^2$ and
+$|a||w||M|=O_{L^p}(A/\sqrt n)$. Use
+$\dot p(aS)=O_{L^p}(n^{-1/2})$ and $\sum_i M_i=r_D^\top w$.
+
+Since $P_G\ge0$, multiply the lower bound by
+$(1-H_c+H_c^2/2-H_c^3/6)_+\le e^{-H_c}$.
+This weight differs from one by $O_{L^p}(A)$ and from
+$1-H_c+H_c^2/2$ by $O_{L^p}(A^3)$, since $H_c=O_{L^p}(A)$
+and the polynomial is positive for $|H_c|\le1/2$.
+The mixed term with $D_1$ costs $O(A(A+U)/\sqrt n)$.
+Dividing by \eqref{e:normal2} subtracts
+$\Delta\,\EE_* H_c^2/2$ to second order. Hence
+\begin{equation}\label{e:lastcov}
+ \EE P_G-\Delta\ge c' A^2-o(A^2+U)+\tfrac12\Cov_*(P_*,H_c^2).
+\end{equation}
+If $U/A^2\to\infty$, the covariance is $O(A^2)$ and
+$Lr_D^\top b=Lb_*U+O(A^2)$, contradicting \eqref{e:bad} by
+\eqref{e:gap}. Otherwise use $D'=D/A$ in the independence
+argument, allowed since $U/A=O(A)$. Now $H_c/A=Y-\EE_*Y$.
+By \eqref{e:sumT}, independence in each subsequential limit and
+the uniform moment bounds, the covariance in \eqref{e:lastcov}
+is $o(A^2)$. Thus $\sum_i J_i-\Delta\ge c'A^2-o(A^2)$ by
+\eqref{e:linmean}. Since $U=O(A^2)$, \eqref{e:gap} and
+\eqref{e:gapJ} again contradict \eqref{e:bad}.
+This exhausts the subsequences and proves Theorem~\ref{th:large}(b).
+
+\subsection{From simplices to coverings}\label{ss:pass}
+We recall the argument of \cite[Section~2]{caps}. The convex hull
+of the distinct centres contains the ball of radius $\cos r$ about
+zero, by the support inequalities. Each distinct centre is a
+vertex. Triangulate the boundary without new vertices, using one
+order of the vertices on all faces, and project from zero.
+Each facet simplex has independent columns since its supporting
+plane misses zero. Its vertices lie in the cap of radius $r$
+about the outer normal. The spherical volume fractions of the
+simplices sum to one. The link fractions at each vertex also sum
+to one. Thus the average of $\Psi_G$ with weights the volume
+fractions equals the number of distinct centres.
+
+A strict local comparison off $G_*$ therefore gives $m\ge\Psi_*(s)$.
+For $n\ge5$ and $K>1$ it gives strict inequality. Otherwise all
+the simplices are regular, with common interior dihedral angle
+$\theta$ satisfying
+\[
+ 0<\cos\theta=\frac a{1+(n-2)a}<\frac1{n-1}<\cos(2\pi/5).
+\]
+No integer number of angles strictly between $2\pi/5$ and $\pi/2$
+sums to $2\pi$ around a face of codimension two.
+Use part~(b) for $1<K\le n/2$, \cite[Theorem~2]{caps} for
+$s<1/2$ and Lemma~\ref{l:few} for $K\le1$, including the two
+equality cases. This proves Theorem~\ref{th:large}(a).
+
+\section{Two intervals for \texorpdfstring{$n\ge22$}{n at least 22}}\label{s:bands}
+
+Here $n\ge22$ is arbitrary. We prove the two local assertions of
+Theorem~\ref{th:bands} separately. Neither uses the threshold in
+Theorem~\ref{th:large}.
+
+\subsection{The interval next to the cross-polytope}
+Let $1\le K\le1.04$. Use the orthant laws with $B=1$ and the
+normal functions of Section~\ref{ss:centre}, now taking $f=F=1/\bar\Phi$
+without dividing by $F_0$. Thus \eqref{e:gap} holds with left
+side $\Psi_G-\Psi_*(s)$, and \eqref{e:gapJ} and \eqref{e:twiceJ}
+hold unchanged with $L,p,J_i,\Delta$ formed using this $f$.
+Put
+\[
+ t=K-1,\quad Y=G_*-\mathrm{Id}=a(\one\one^\top-\mathrm{Id}),\quad
+ v=Yw,\quad M=Dw,\quad u=v+M,\quad q_D^2=\EE|M|^2 .
+\]
+Here $a=t/(n-1)$, $d=1-a\ge.998$ and $\|Y\|=t$.
+Suppose $\Psi_G\le\Psi_*(s)$ with $D\ne0$, so $q_D>0$.
+Since $h=u+l$ we have
+\[
+ p(u)=f(u)-f_0-L(u-u_0)+Lt(l(u)-l_0),\qquad
+ L=\dot f(u_0)/(1-t\dot l(u_0)).
+\]
+This function is convex also in $u$ with derivative zero at $u_0$.
+
+\emph{Moment and derivative bounds.} For any affine function $X$
+of a log-concave random vector,
+\begin{equation}\label{e:fourth}
+ \EE X^4\le12(\EE X^2)^2,\qquad
+ \EE|X|^3\le\sqrt{12}(\EE X^2)^{3/2}.
+\end{equation}
+For an independent copy $X'$ the survival function of $|X-X'|$
+is log-concave on the positive half-line by symmetry and
+Pr\'ekopa's theorem. Unless $X$ is constant, compare with an
+exponential of the same second moment. The difference of survival
+functions has at most one change of sign, from positive to negative,
+by concavity on the log scale and equality at zero. Its integral
+against $x$ vanishes, so its integral against $x^3$ is nonpositive.
+Thus the fourth moment of the difference is at most six times its
+squared second moment. For mean $m$ and variance $\sigma^2$ of $X$
+this gives $\EE(X-m)^4\le9\sigma^4$. Use
+$|\EE(X-m)^3|\le3\sigma^3$ and
+$12|m|\sigma^3\le3\sigma^4+18m^2\sigma^2$ in the expansion.
+Cauchy--Schwarz gives the other bound.
+
+We have $0<\ddot h\le hl^2\le2$. For $u\ge0$ use $hl<1$ and
+$l\le.798$. For $u=-x\le0$ use
+$.8e^{-x^2/2}(.8+x)^2\le2$ by differentiation. For $u\ge0$,
+$\dot h\ge2/\pi>.636$, $|\dot l|\le.364$. Also
+\[
+ \ddot f=fh(2h-u),\qquad
+ \frac{\dd^3 f}{\dd u^3}=f(h^3+3h\dot h+\ddot h).
+\]
+Thus $\ddot f$ increases from $\ddot f(0)=8/\pi$ on $u\ge0$.
+On $u\le0$ the third derivative is at most
+$2(.8^3+3\cdot.8\cdot.637+2)<8.2$.
+Taylor's formula and $\ddot l\ge0$ give, for $x\ge0$ and real $z$,
+\begin{equation}\label{e:pointwise}
+ p(x+z)\ge p(x)+\dot p(x)z+1.27z^2-1.37|z|^3 .
+\end{equation}
+
+Under $\mu_*$, $\bar v=\EE_*v_i=t b_*$ and
+$.798\ge b_*=\EE_* l(v_i)\ge .7978-.364 t b_*>.785$.
+In \eqref{e:product} the one-coordinate variance is at most
+$(1-2/\pi)/d<.365$ by rescaling and $\ddot h>0$.
+Jensen's inequality bounds the reciprocal normalising factor by
+$\exp(na\cdot.365/2)<1.01$. Centring first at the product mean
+therefore gives
+\[
+ n\Var_*v_i\le1.01\cdot.365\cdot(22/21)t^2\le.00062 .
+\]
+Since $h_0=K b_*$, $e=u_0-\bar v$. Convexity, $\ddot h\le2$
+and $\dot h\ge.636$ on the positive half-line give
+$0\le e\le\Var_*v_i/.636<.001/n$. Hence
+\begin{equation}\label{e:bsmall}
+ 0\le u_0<.033,\qquad n\EE_*(v_i-u_0)^2<.025^2,\qquad
+ 1.5\le L\le1.72,\qquad -l'_0\ge.48 .
+\end{equation}
+For the last two estimates use $h_0\le1.04\cdot.798$,
+$l_0\le.798$, $\bar\Phi(u_0)\ge.5-.399\cdot.033$ and
+$\dot f(0)=2h(0)$.
+
+For $0\le x\le.12$, $\ddot p(x)\le3.3$. Indeed
+$f\le1/(.5-.399\cdot.12)$, $h\le.399 f$, $2h-x$ increases
+and $\ddot l\le.8$. For all $x\ge0$, $\ddot p(x)\le100e^{2x^2}$
+by $h\le x+.8$, $f=h/\varphi$ and
+$1+x\le\sqrt2 e^{x^2/2}$. Under any orthant law of precision
+$G'\succeq.84\,\mathrm{Id}$, $Z=w^\top G'w$ has the chi-square
+law with $n$ degrees of freedom and
+$v_i^2\le.04^2 Z/(.84(n-1))$. Thus $v_i>.12$ implies
+$Z>7.56(n-1)$. In this law
+\begin{equation}\label{e:chitail}
+ \EE_{G'}[10^4 n^2(1+Z)^2 e^{.001 Z}\one_{\{Z>7.56(n-1)\}}]<10^{-8}.
+\end{equation}
+Indeed use the exponential moment at $.4$ and its first two
+derivatives. The bound is
+\[
+ 10^4n^2e^{-.399\cdot7.56(n-1)}5^{n/2}(1+10n+25n(n+2)).
+\]
+Even replacing $e^{.399\cdot7.56}$ by $20$ gives less than
+$2\cdot10^{-9}$ at $n=22$ and successive ratio at most
+$(23/22)^4\sqrt5/20$. Since $4\cdot.04^2/(.84(n-1))<.001$ and
+$|v_i-u_0|^2\le1+Z$, the second derivative bounds on the segment
+from $u_0$ to $v_i$ give
+\begin{equation}\label{e:bdelta}
+ \Delta\le1.65\cdot.025^2+10^{-8}<.00104,\qquad
+ \EE_*|\dot p(v)|^2\le3.3^2\cdot.025^2+10^{-8}<.083^2 .
+\end{equation}
+Functions of vectors here act coordinatewise.
+
+\emph{Smallness of the deformation.} We have $\sum J_i\le\Delta$.
+For $z_i\le h_0$ complete a square in \eqref{e:twiceJ}, using
+\eqref{e:bsmall}, to obtain
+\[
+ J_i\ge\EE\cB_f(u_i)+LK(1-z_i/h_0)\EE\cB_l(u_i)+.70z_i^2-10e^2.
+\]
+For $z_i>h_0$ the braces in \eqref{e:largez} start at least at
+$.4K h_0$ and increase since $1/(2b_*h_0)<1$.
+As $10ne^2<.000001$ and $h_0>.785$, \eqref{e:bdelta} excludes
+this case and gives $\max_i|z_i|<.04$. Thus
+$\EE P_G<.00112$ since $1-z_i/h_0>.94$.
+
+Set $g^2=\EE|u-u_0\one|^2$. If $g\ge.036$, multiply $u-u_0\one$
+by $.036/g$. By convexity the expected sum of $p$ at the resulting
+arguments cannot increase. But \eqref{e:fourth} and
+\eqref{e:pointwise} at $x=u_0$ give the lower bound
+$(1.27-1.37\sqrt{12}\cdot.036)\cdot.036^2>.00112$, since the sum
+of the cubed coordinate norms is at most the cube of their joint
+norm. Hence $g<.036$. By $|\dot l|\le1$,
+$|b-b_*\one|\le g+\sqrt n e<.037$ and $\min b_i>.748$.
+
+The conditional variance of $w_i$ is $1-\dot h(u_i)$.
+Using $\Var(l(u_i))\le\EE(u_i-u_0)^2$ gives
+\[
+ V=\sum_i\Var w_i\le .364n+2\sqrt n\,g+g^2<.381n.
+\]
+For $\sigma^2=\Var S$, conditioning and Cauchy--Schwarz give
+\[
+ \sigma^2=V+\sum_i\Cov(l(u_i),S-w_i)
+ \le V+g(\sqrt n\,\sigma+\sqrt V).
+\]
+Thus $\sigma<.65\sqrt n$ and
+\[
+\begin{aligned}
+ \|v-u_0\one\|_{2,\mu}
+ &\le a(\sqrt n\,\sigma+\sqrt V)+t|b-b_*\one|+\sqrt n e\\
+ &\le .04\,\frac{22}{21}\left(.65+\sqrt{.381/22}\right)
+       +.04\cdot.037+\frac{.001}{\sqrt{22}}<.035.
+\end{aligned}
+\]
+Consequently $q_D<.071$.
+
+Apply \eqref{e:score} with $\phi(x)=x$. Conditional integration
+gives $\EE w_i^2=1-\EE u_i l(u_i)\le1+g(.8+g)<1.031$ using
+$u_0\ge0$ and $|\dot l|\le1$. Put $\delta_D=\|D\|_F$.
+Testing the score against each row of $D$ as in \eqref{e:covlow},
+and using $\|\EE[\diag(w)G\diag(w)]\|\le\|G\|\max_i\EE w_i^2$,
+gives
+\[
+ .748^2\delta_D^2\le[1+1.031(1.04+\delta_D)]q_D^2 .
+\]
+Thus $\delta_D<2.05q_D<.15$ by the quadratic inequality and
+$|r_D|\le(q_D+.037\delta_D)/b_*<.1$. Test \eqref{e:orthcap}
+on $\one-r_D/1.15$, whose entries are positive. Since
+$G-\lambda\one\one^\top=d\Pi+D$ has largest eigenvalue at most
+$1.15$ and maps $\one$ to $r_D$, we get
+\begin{equation}\label{e:brow}
+ U\ge |r_D|^2/1.15 .
+\end{equation}
+
+\emph{Finishing the comparison.} Use $\EE_\theta$ for the law with
+precision $G_*+\theta D$, $0\le\theta\le1$. The least eigenvalue
+is at least $.998-.15>\rho=.84$ throughout. For
+$q_\theta^2=\EE_\theta|M|^2$, $q_1=q_D$, \eqref{e:entropy} gives
+\begin{equation}\label{e:binterp}
+ \left|\frac{\dd}{\dd\theta}\EE_\theta R\right|
+ =|\Cov_\theta(R,H)|\le\rho^{-1}q_\theta\|\nabla R\|_{2,\mu_\theta},
+ \qquad H=w^\top Dw/2 .
+\end{equation}
+The preceding exponential bounds and the eigenvalue bound give
+integrable domination in the applications below. Taking $R=|M|^2$
+gives $|(\log q_\theta)'|\le\delta_D/\rho$, hence
+$q_\theta\le1.2q_D$. Taking $R=|v-u_0\one|^2$ and integrating
+the bound for the square root gives
+\[
+ \|v-u_0\one\|_{2,\mu_\theta}
+ \le .025+t\cdot1.2q_D/\rho<.030 .
+\]
+For $t=0$ this norm vanishes identically. By \eqref{e:chitail}
+and the bounds on $\ddot p$,
+\[
+ \|\dot p(v)\|_{2,\mu_\theta}\le.10,\qquad
+ \|\diag(\ddot p(v))M\|_{2,\mu_\theta}\le4q_D .
+\]
+Indeed the parts with $v_i\le.12$ cost at most $3.3\cdot.030$
+and $3.3\cdot1.2q_D$, respectively, and on the tail use also
+$|M|^2\le(2.05q_D)^2 Z/.84$.
+
+Apply \eqref{e:pointwise} at $x=v_i$ with increment $M_i$,
+and sum. For the constant term $P_*=\sum_i p(v_i)$, use
+$P_*\ge0$ and the tangent to the exponential at zero on
+$\dd\mu/\dd\mu_*$. This gives
+\[
+ \EE P_*\ge \Delta-\Cov_*(P_*,H)-\Delta\Ent(\mu_*\mid\mu).
+\]
+By \eqref{e:entropy} with reference $\mu$, the entropy is at most
+$(1.2q_D)^2/(2\rho)$. In the covariance replace $D$ by its
+permutation average as in \eqref{e:symlinear}. Then
+$0\le H\le U|w|^2/(2n)$, so the covariance is at most
+$.53 U\|P_*\|_{2,\mu_*}$ using $G_*\succeq.998\,\mathrm{Id}$
+and the second moment $n(n+2)$ of the chi-square law.
+By \eqref{e:fourth}, \eqref{e:bsmall} and \eqref{e:chitail},
+\[
+ \|P_*\|_{2,\mu_*}\le 1.65\sqrt{12}\cdot.025^2+.0001<.01 .
+\]
+Here we sum $n$ single-coordinate norms, using the factor $n^2$
+in \eqref{e:chitail} on the tails. Thus
+\[
+ \EE P_*\ge\Delta-.006U-.001 q_D^2 .
+\]
+
+For the linear term $D_1=\dot p(v)^\top M$ we have
+$\nabla D_1=D\dot p(v)+Y\diag(\ddot p(v))M$.
+Thus \eqref{e:binterp} gives
+\[
+ |\EE D_1-\EE_*D_1|
+ \le(1.2/.84)(2.05\cdot.10+.04\cdot4)q_D^2<.53q_D^2 .
+\]
+In $\EE_*D_1$ replace $D$ by its permutation average, of norm
+$U/n$. By \eqref{e:bdelta} and $\EE_*|w|^2\le n/.998$ this gives
+$|\EE_*D_1|\le.022U$. The last two terms of \eqref{e:pointwise}
+give at least $(1.27-1.37\sqrt{12}\cdot.071)q_D^2>.93q_D^2$
+in expectation by \eqref{e:fourth}.
+
+Finally,
+\[
+ |b-b_*\one|\le|\EE[l(v+M)-l(v)]|+|(\EE-\EE_*)l(v)|
+ \le(.364+q_D+.364t\cdot1.2/\rho)q_D<.46q_D .
+\]
+For the first term use $|\dot l(v_i)|\le.364$, $|\ddot l|\le2$
+and $|(\EE M_i^2)_i|\le q_D^2$. For the second apply
+\eqref{e:binterp} to a unit linear form in $l(v)$. By
+\eqref{e:brow} and completion of a square,
+\[
+ Lr_D^\top b\ge .04LU+
+ L\left((.785-.04)|r_D|^2/1.15-.46q_D|r_D|\right)
+ \ge .06U-.15q_D^2 .
+\]
+Substituting in the unnormalised \eqref{e:gap} gives
+\[
+ \Psi_G-\Psi_*(s)\ge(.06-.006-.022)U+
+ (.93-.001-.53-.15)q_D^2>0 ,
+\]
+a contradiction. This proves the local assertion for $1\le K\le1.04$.
+At $K=1.04$, the tangent to $f$ at zero also gives
+\begin{equation}\label{e:205}
+ \Psi_*(s)/n=\EE_* f(v_i)\ge2+\dot f(0)\cdot.04 b_*
+ >2+1.595\cdot.04\cdot.785>2.05 .
+\end{equation}
+
+\subsection{The interval next to half a right angle}\label{ss:left}
+Let $1/2\le s\le13/25$. We use the integrals of
+\cite[Section~5]{caps}, with $d=n-1$, $\lambda=1-s$,
+$p=n/2$, $\nu=d/2$. Write $M$ for the off-diagonal mean of $G$,
+$Q=M-a\ge0$, $D_M=G-G_M$ as in \eqref{e:GY}, and
+\[
+ \sigma^2=\|D_M\|_F^2/(nd),\qquad
+ \rho^2=|D_M\one|^2/(nd^2).
+\]
+For uniform simplex weights $\xi$ on the $n$ vertices and,
+on omitting vertex $i$, uniform simplex weights $\beta$ on the
+other $d$, put
+\[
+ B_G=\EE(\xi^\top G\xi)^{-p},\quad
+ A_G=\sum_i\EE Z^{-\nu},\qquad
+ R=\sum_{j\ne i}G_{ij}\beta_j,\quad
+ Z=\beta^\top G_{-i,-i}\beta-R^2 .
+\]
+The expectations here are over nonnegative weights summing to
+one. The volume and link Jacobians have the same determinant
+factor, so $\Psi_G/\Psi_*(s)=(A_G/A_*)/(B_G/B_*)$.
+We assume $A_G/A_*\le B_G/B_*$ and prove $G=G_*$.
+
+\emph{The mean inner product.} We first show that $dQ<2.18$.
+Write the mean vertex as $v=h q+w$, $w\perp q$. The heights
+$h_i=q\cdot p_i$ have mean $h\ge\sqrt\lambda$ and
+$|v|^2=\lambda+dQ/n$. Put $z=|w|^2\le s$ and project on the unit
+vector $y=Lq+.4w$, $L=\sqrt{1-.16z}>.957$. With bars denoting
+averages over vertices and $t_i=.4 w\cdot p_i/(L\sqrt\lambda)$,
+\[
+ |t_i|<.315,\qquad \bar t\ge.565z,\qquad
+ \overline{t^2}\le.19z,\qquad \log L\ge-.088z .
+\]
+Indeed $|w\cdot p_i|\le\sqrt{zs}$ and $\overline{w\cdot p_i}=z$.
+We have $y\cdot p_i=L\sqrt\lambda(1+t_i)+L(h_i-\sqrt\lambda)$.
+Use $(\log x)'\ge1$ for $0<x\le1$ and
+$\log(1+t)\ge t-.75t^2$ for $|t|\le.315$ to get
+\[
+ \overline{\log((y\cdot p_i)/\sqrt\lambda)}
+ \ge L(h-\sqrt\lambda)+(.565-.088-.75\cdot.19)z
+ \ge .33dQ/n .
+\]
+For $b_i>0$, $\EE(\sum b_i\xi_i)^{-n}=\prod b_i^{-1}$ by
+integrating $\exp(-\sum b_i x_i)$ on the orthant with
+$x_i=(\sum_j x_j)\xi_i$. Projecting in $B_G$ and applying
+Jensen's inequality to $B_*$, with $\EE|\xi|^2=2/(n+1)$, gives
+\[
+ B_G/B_*\le (1+s/(\lambda(n+1)))^p e^{-.33dQ}
+ \le \exp(13/24-.33dQ).
+\]
+
+For fixed $\beta$ now let bars denote averaging over all permutations
+of the vertices, with the omitted one first, as in
+\cite[Section~7]{caps}. Write
+\[
+ b=|\beta|^2,\quad z=b-1/d,\quad \eta=a+1/d=n\lambda/d,\qquad
+ Z_*=(1-a)(a+b),\quad L=(2s-1)n/d .
+\]
+Since $\bar R=M$ and $M+a+b-1\ge-L$, we have
+$\bar Z\le Z_*-Q(M+a+b-1)\le Z_*+LQ$.
+Jensen's inequality and $Z_*\ge(n/d)^2s\lambda$ give
+$A_G/A_*\ge\exp(-.081dQ)$, since
+$(2s-1)/(2s\lambda)<.081$. Comparison yields
+$dQ\le(13/24)/(.33-.081)<2.18$.
+
+\emph{A square in the link integral.} Let
+$u=R-M$, $X=\beta^\top(D_M)_{-i,-i}\beta$ and
+$\alpha=(db-1)/(d-1)$. Then
+\[
+ \bar u=\bar X=0,\qquad \overline{u^2}=\alpha\sigma^2+(1-\alpha)\rho^2,
+ \qquad D_Z=Z_*-Z=Q(M+a+b-1)+2Mu+u^2-X .
+\]
+The second moment follows by sampling two entries of one row.
+Set $q_0=2/5$ and $c=1+2q_0(a+1-2s)-q_0^2$.
+Use $(D_Z-q_0u Z)^2/Z\ge0$ in the reciprocal difference.
+Since $Z\le1$ and $M+R\ge a+1-2s$ by the cap,
+\begin{equation}\label{e:squareZ}
+\begin{aligned}
+ Z_*\overline{(Z_*/Z-1)}
+ &=\overline{D_Z+D_Z^2/Z}\\
+ &\ge\overline{D_Z(1+2q_0u)-q_0^2 u^2 Z}\\
+ &\ge -LQ+c\overline{u^2}-2q_0\overline{uX}.
+\end{aligned}
+\end{equation}
+For $b_3=\sum_j\beta_j^3$ we have
+\[
+ \overline{uX}=2(b-b_3)\frac{d\rho^2-\sigma^2}{d-1}
+ +(1-3b+2b_3)\frac{2(\sigma^2-2d\rho^2)}{(d-1)(d-2)}
+ \le\frac{2bd}{d-1}\rho^2 .
+\]
+Indeed the weights on pairs of edges sharing an endpoint sum to
+$2(b-b_3)$. The mean product in that case follows by squaring
+the row sums. For disjoint edges sum the entries on ordered edges
+avoiding the first edge. Their sum is twice its entry minus twice
+the sum of its two row sums. The coefficient of $\sigma^2$ above
+is nonpositive since
+\[
+ (d+1)b-db_3-1
+ =\sum_{j<k}(\beta_j-\beta_k)^2(1-\beta_j-\beta_k)\ge0 .
+\]
+
+Use the tangent at one to $(Z_*/Z)^\nu$ as a function of $Z_*/Z$,
+and average \eqref{e:squareZ} divided by $Z_*$ under the law
+of $\beta$ weighted by $W=(1+z/\eta)^{-\nu}$. Put
+\[
+ C=\frac{(d/n)^3}{2s\lambda},\quad
+ x_1=\frac{\EE z^2}{\eta\,\EE z},\quad w_1=\frac{(\EE z)^2}{\EE z^2},
+ \qquad g=\frac{c}{1+(d-1)/(\lambda n^2)}-\frac{8q_0}{d-1}.
+\]
+We obtain
+\begin{equation}\label{e:linksnew}
+ \frac{A_G}{A_*}\ge1+c\Gamma\sigma^2+dCg\rho^2-C L nQ,\qquad
+ \Gamma=\frac C{(1-w_1)(1+x_1)^{\nu+1}+w_1(1+x_1)} .
+\end{equation}
+Here $\nu/Z_*=nC/(1+z/\eta)$ and the weighted mean of $b$
+is at most $\EE b=2/n$ by opposite monotonicity. For the positive
+terms we recall the normalisation argument of
+\cite[Section~10]{caps}. Jensen's inequality with weight $z$
+gives
+\[
+ \EE[\alpha(1+z/\eta)^{-\nu-1}]\ge(1+x_1)^{-\nu-1}/n,\qquad
+ \EE W\le1-w_1+w_1(1+x_1)^{-\nu}.
+\]
+For the second estimate apply it to $(1-W)/z$, convex by writing
+it as the integral of $\nu(1+t z/\eta)^{-\nu-1}/\eta$ on
+$0\le t\le1$. For the term in $1-\alpha$ use positive correlation
+of the nonnegative decreasing functions $1-\alpha,W,(1+z/\eta)^{-1}$
+and Jensen's inequality on the last one. These calculations use
+$\EE z=(d-1)/(dn)$ and
+$\EE b^2=4(d+5)/((d+1)(d+2)(d+3))$ from the simplex integral
+$\EE\prod_j\beta_j^{m_j}=(d-1)!\prod_j m_j!/(d-1+\sum_j m_j)!$.
+
+\emph{Volume and row sums.} The following parts of the estimates
+of \cite[Section~10]{caps} continue to hold here. Put
+\[
+ \theta=\frac{n\lambda}{n\lambda+1},\qquad
+ f=(1+dQ/(n\lambda))^{-p},\qquad
+ \kappa=\frac{nd}{4(n+1)(n+3)\lambda^2}
+                 \left(1+\frac{s}{\lambda(n+1)}\right)^p .
+\]
+Then
+\begin{equation}\label{e:volnew}
+ \frac{B_G}{B_*}\le1-\theta(1-f)+\kappa\sigma^2+
+ (2f+1)\frac{2d\kappa}3\rho^2,\qquad
+ \rho^2\le B_0\,\frac nd Q,\quad B_0=s+1/9 .
+\end{equation}
+For the first inequality put $T_M=M+(1-M)|\xi|^2$,
+$X=\xi^\top D_M\xi$. We have $T_M\ge\lambda+dQ/n$ and
+$T_M+X\ge\lambda$ by \eqref{e:orthcap}. Expand the inverse power
+at $T_M$. The linear term integrates to zero by symmetry.
+Convexity of the second derivative bounds the remainder by
+\[
+ p(p+1)X^2\left(T_M^{-p-2}/3+\lambda^{-p-2}/6\right).
+\]
+Use $T_M^{-p-2}\le f\lambda^{-p-2}$, $f\le1$ on the $\sigma^2$
+term, $\lambda^{-p}/B_*\le(1+s/(\lambda(n+1)))^p$ and, by the
+simplex integral,
+\[
+ \EE X^2=\frac{2d(\sigma^2+2d\rho^2)}{(n+1)(n+2)(n+3)} .
+\]
+For the constant term $T_M^{-p}/T_a^{-p}=(1+Q u)^{-p}$ with
+$u=(1-|\xi|^2)/T_a\in[0,d/(n\lambda)]$. Use the chord on this
+interval. The mean of $u$ with weight $T_a^{-p}$ is at least
+$\EE u\ge d/(n\lambda+1)$ by monotone covariance and Jensen's
+inequality, giving the asserted decrease.
+
+For the row bound use $v=hq+w$ as above. For a uniformly chosen
+vertex $p_i$, $\rho^2=(n/d)^2\Var(p_i\cdot v)$ and
+$\Var(h_i)\le(1-h)(h-\sqrt\lambda)$ by the range. Since
+$\sqrt\lambda\ge\sqrt{12/25}>2/3$, the function
+$x^2(1-x)/(x+\sqrt\lambda)$ decreases on $[\sqrt\lambda,1]$
+from $\sqrt\lambda(1-\sqrt\lambda)/2<1/9$. Thus
+$h^2\Var(h_i)\le(h^2-\lambda)/9$. Use
+$\Var(w\cdot p_i)\le s|w|^2$, the triangle inequality for standard
+deviations and Cauchy--Schwarz, recalling $|v|^2-\lambda=dQ/n$.
+
+\emph{Comparison of the coefficients.} Put $x=1/n$, $D_0=1-x$
+and $R_0=\kappa/C$. We need
+\begin{equation}\label{e:coefftest}
+ c\Gamma>\kappa,\qquad g-2R_0/3>L/B_0,\qquad
+ \frac{s\lambda}{D_0^2(\lambda+x)}-L>B_0[2R_0-g]_+ .
+\end{equation}
+We give details of the scalar bounds since the last inequality
+is close at $n=22$. On $0\le x\le1/22$ we have
+\begin{equation}\label{e:affine}
+ R_0\le .932-2.18x,\qquad g\ge1.192-6.12x,\qquad
+ c\ge1.192-.436x>1.172 .
+\end{equation}
+Both $c$ and $g$ decrease in $s$, so set $s=13/25$.
+The bound for $c$ follows from $.416/D_0\le.436$.
+For $g$ use $(d-1)/(\lambda n^2)=x(1-2x)/\lambda$. The loss from
+$1.192$, divided by $x$, is at most
+\[
+ \frac{.436+2.484(1-2x)}{1+1.89x}+\frac{3.2}{1-2x}
+ \le (2.92-8x)+(3.2+7.04x)\le6.12 .
+\]
+For $R_0$ take $s=13/25$, where it is largest. Set
+$T=s/(\lambda(1+x))$ and $v=T(1+1/(1+xT))/4$. The trapezoid
+bound on the integral of $1/(1+t)$ gives
+$\log(1+xT)/(2x)\le v$. Since
+\[
+ 13/24-v=x\left(\frac{13}{24(1+x)}+
+                     \frac{T^2}{4(1+xT)}\right)\ge.77x,
+ \qquad D_0^2(1+x)(1+3x)\ge1+1.8x ,
+\]
+we get, using $e^{13/24}<1.72$,
+\[
+ R_0=\frac{s(1+xT)^{1/(2x)}}{2\lambda D_0^2(1+x)(1+3x)}
+ \le\frac{.932}{(1+.77x)(1+1.8x)}\le .932-2.18x .
+\]
+For the last step multiply through and check the concave cubic
+at the endpoints. We take continuous values at $x=0$ throughout.
+This proves \eqref{e:affine}.
+
+The simplex moments above give
+\[
+ x_1=\frac{x(1+5x-12x^2)}{\lambda(1+x)(1+2x)}\le2.2x,\qquad
+ 1-w_1=\frac{4x(1-x)^2}{1+5x-12x^2}\le\frac{4x}{1+6.8x}.
+\]
+Both estimates follow by multiplication, using $\lambda\ge12/25$.
+Thus $(1+x_1)^{\nu+1}\le e^{23/20}<3.2$. Both exponential
+bounds here follow by summing through degree nine and bounding
+the tail by its first term divided by $1-u/11$ for exponent $u$.
+It follows that
+\[
+ \frac{\kappa}{\Gamma}\le
+ (.932-2.18x)\left(1+2.2x+\frac{8.8x}{1+6.8x}\right)<1.171 .
+\]
+The product increases, since the second factor is below $1.5$
+with derivative above $7$. This proves the first inequality of
+\eqref{e:coefftest}. The second follows from $g>.91$,
+$R_0\le.932$, $L<.042$. For the third the left side decreases
+in $s$, since its derivative is at most $1/D_0^2-2/D_0<0$.
+At $s=13/25$ it is at least
+$.52/(1+x/12)-.04/D_0>.476$, using
+$D_0^2(1+x/\lambda)\le1+x/12$. The right side is at most
+$(.52+1/9)(.672+1.76x)<.475$ by \eqref{e:affine}.
+
+Subtracting \eqref{e:volnew} from \eqref{e:linksnew} now gives
+\[
+ \frac{A_G}{A_*}-\frac{B_G}{B_*}\ge
+ (c\Gamma-\kappa)\sigma^2+\theta(1-f)-CnQL-dC T(f)\rho^2,
+ \quad T(f)=4R_0 f/3-(g-2R_0/3).
+\]
+If $Q=0$, $\rho=0$, so our assumption forces $\sigma=0$ and
+$G=G_*$. Suppose $Q>0$. For $T(f)\ge0$, the two losses are at
+most $CnQ[L+B_0 T(f)]$. By the second inequality of
+\eqref{e:coefftest},
+\[
+ L+B_0 T(f)\le f[L+B_0 T(1)] ,
+\]
+since the difference of the right and left sides is
+$(1-f)(B_0(g-2R_0/3)-L)$. By the last inequality of
+\eqref{e:coefftest} the losses are strictly less than
+$\theta f dQ/(2\lambda)\le\theta(1-f)$ by Bernoulli's inequality.
+For $T(f)<0$ use $CL<.081$ and
+\[
+ \frac{\theta(1-f)}{nQ}\ge\frac{\theta d/n}{2\lambda+dQ}
+ >\frac{.86}{3.18}
+\]
+by the projection estimate. Both cases are impossible, completing
+the local comparison.
+
+\subsection{The number of caps}
+At $K=26/25$, \eqref{e:205} gives $\Psi_*(s)>2.05n>2n+1$.
+By Lemma~\ref{l:regular}, $1-26/(25n)<s'_n<1-1/n$.
+Section~\ref{ss:pass} applied to the second interval gives strict
+inequality for coverings there when $K>1$, so at $s'_n$ at least
+$2n+2$ caps are needed. Any covering with $K\ge26/25$ remains a
+covering on enlarging the caps to $K=26/25$ and therefore has
+$m>2.05n$.
+This count alone also follows from Theorem~\ref{th:all}(b), which is
+in \cite{s5d}. At $K=26/25$ let $I$ and $J$ be the fractions of
+$\int_0^1(1-x^2)^{(n-3)/2}\dd x$ and $\int_0^1(1-x^2)^{(n-2)/2}\dd x$
+over $[0,c_0]$. Then $\psi(c_0)=2/(1-I)$, $J\ge I$, the product of
+the two integrals is $\pi/(2(n-1))$ and $c_0/H(c_0)=n/(26(n-1))$.
+If $c_0\ge1/(25\sqrt n)$ the first integral gives $I>1/40$ directly.
+Otherwise $I(1-I)\ge I(1-J)\ge(1-c_0^2)^{n-3/2}/(13\pi)>39/1600$.
+Either way $m\ge n\psi(c_0)>80n/39$.
+For $K\le1$ use Lemma~\ref{l:few}. The first interval
+and \cite[Theorem~2]{caps} give the covering bound for $s\le13/25$.
+Together with Theorem~\ref{th:large} this proves
+Theorem~\ref{th:bands}.
+
+\section{The second variation at the regular simplex}\label{s:hessian}
+
+We prove Theorem~\ref{th:hessian}. Put $d=1-a$, $p=n-1$,
+$K=1+pa$, $G_*=d\,\mathrm{Id}+a\one\one^\top$. Use the density
+proportional to $\exp(-x^\top G_* x/2)$ in the regions specified
+in Section~\ref{s:gauss}. Write $\EE_+$ for $\EE_0$. In addition
+let $\EE_R$ denote the average of the $n$ expectations obtained
+by allowing one coordinate to range over the line, keeping the
+others positive. These $n$ integrals have the same normalising
+constant. Counting the positive orthant $n$ times gives
+\[
+ \EE_R-\EE_+=(1-n/\Psi_*(s))(\EE_1-\EE_+).
+\]
+We prove the lower bound even with $\EE_R-\EE_+$ in place of
+$\cD=\EE_1-\EE_+$.
+
+By the decomposition in Section~\ref{s:gauss} we need only the
+two tests
+\[
+ W_\cE=(x_1-x_2)(x_3-x_4),\qquad
+ W_\cL=(x_1-x_2)(x_3+\cdots+x_n).
+\]
+The first has zero row sums and $|y|^2=4$. The second has
+$y_{ij}=z_i+z_j$ with $z=(1,-1,0,\ldots,0)$ and
+$|y|^2=2(p-1)$. For $n=3$ only the second test is needed.
+Indeed all distinct pairs of edges then meet, so the quadratic
+form is still scalar on the space of zero total edge sum.
+
+\subsection{Integrating one coordinate}
+Call the coordinate allowed to be real $y$ for the moment, and
+the other $p$ coordinates $x_1,\ldots,x_p$. Put $T=\sum_j x_j$,
+$u=aT$. Place the test uniformly over all permutations. Write it
+as $W=N+yM$ and put
+\[
+ F_0=N^2+M^2,\qquad J=uM^2-2NM .
+\]
+Given the $x_j$, the law of $y$ is normal of mean $-u$ and variance
+one for $\EE_R$, and its restriction to the positive half-line
+for $\EE_+$. In the latter law the first two moments are
+$l(u)=\varphi(u)/\bar\Phi(u)-u$ and $1-ul(u)$.
+Thus the conditional second moments of $W$ are respectively
+\[
+ F_0+uJ,\qquad F_0-l(u)J .
+\]
+In either case, given $T$, the other coordinates have density
+proportional to $\exp(-d\sum_j x_j^2/2)$ on the positive simplex
+of sum $T$. Write bars for this conditional expectation including
+the placements. The ratio of the $T$ densities for $\EE_R$ and
+$\EE_+$ is proportional to $1/\bar\Phi(aT)$, a nondecreasing
+function. Also the marginal law of $x$ for $\EE_R$ has precision
+$d\,\mathrm{Id}+ad\one\one^\top$ on the orthant, by completion
+of the square.
+
+We use Efron's monotonicity theorem \cite{efron}. For independent
+positive variables with log-concave densities the conditional
+expectation of a coordinatewise nondecreasing function given their
+sum is nondecreasing in the sum. Here is the argument for the
+densities used here. For two variables with densities $f,g$
+the first has conditional density proportional to $f(x)g(t-x)$
+on $(0,t)$ at sum $t$. On increasing $t$ by $h>0$ the likelihood
+ratio is nondecreasing on the overlap, by log-concavity of $g$,
+and the new part is on the right. Thus the first variable
+increases in stochastic order. So does the second. Coupling the
+first by a common quantile increases it by between zero and $h$,
+since the second uses the complementary quantile. For induction
+group all but the last by their sum, whose density is log-concave
+by \cite[Section~4]{prekopa}. Apply the induction hypothesis inside
+the group and the two-variable assertion to the group and the
+last variable.
+
+Given a pair sum $v$, the difference has density proportional to
+$\exp(-d z^2/4)$ on $[-v,v]$. Its second moment increases with $v$
+by truncation and is at most $v^2/3$ by comparison of the absolute
+difference with the uniform law on $[0,v]$. In particular
+\begin{equation}\label{e:pair}
+ \EE[x_j^2\mid x_j+x_k=v]\le2\EE[x_j x_k\mid x_j+x_k=v].
+\end{equation}
+This still holds with all other coordinates fixed.
+
+For $W_\cE$, if $y$ is outside the two pairs, $F_0$ is the product
+of two squared differences. Otherwise it is
+$(1+x_j^2)(x_k-x_l)^2$. For $W_\cL$, if $y$ is in the difference
+then $F_0=(1+x_j^2)(T-x_j)^2$, and otherwise
+$F_0=(x_j-x_k)^2(1+(T-x_j-x_k)^2)$. In each case, condition
+within the disjoint difference pairs on their sums. The resulting
+functions of pair sums and single coordinates are nondecreasing
+in each argument. Before conditioning on $T$ we can take the
+underlying coordinates independent with density proportional
+to $\exp(-d x^2/2)$ on $x>0$. Applying monotonicity to these
+groups shows that $\overline{F_0}$ is nondecreasing in $T$.
+The density ratio above now gives
+\begin{equation}\label{e:release}
+ (\EE_R-\EE_+)W^2\ge
+ \EE_R[u\bar J(T)]+\EE_+[l(u)\bar J(T)] .
+\end{equation}
+
+\subsection{The mixed term}
+For $W_\cE$, $J=0$ when $y$ is outside the pairs, and otherwise
+$J=(u+2x_j)(x_k-x_l)^2$, an event of probability $4/n$.
+For $W_\cL$, when $y$ is in the difference, of probability $2/n$,
+we get $J=(u+2x_j)(T-x_j)^2$. Otherwise we get
+$J=(u-2(T-x_j-x_k))(x_j-x_k)^2$, which need not be positive.
+Write brackets for the placement average alone. Then with ordered
+sums
+\[
+\begin{aligned}
+ pn\langle-2NM\rangle
+ &=4\sum_j x_j(T-x_j)^2
+   -2\sum_{j\ne k}(T-x_j-x_k)(x_j-x_k)^2\\
+ &=4\left(2T^3-(p+3)T\sum_j x_j^2+(p+1)\sum_j x_j^3\right)\\
+ &=4\left(2\sum_{j,k,l\ {\rm distinct}}x_jx_kx_l
+              -(p-3)\sum_{j\ne k}x_j^2x_k\right).
+\end{aligned}
+\]
+For $p\ge3$ apply \eqref{e:pair} to $j,l$ with $x_k$ fixed.
+Thus $2\EE[x_jx_kx_l\mid T]\ge\EE[x_j^2x_k\mid T]$ for
+distinct indices. After conditional expectation the last
+parenthesis is at least $p(p-1)\EE[x_1^2x_2\mid T]$.
+For $p=2$ the same bound follows directly. Hence
+\begin{equation}\label{e:crossmean}
+ \overline{-2NM}\ge\frac{4(p-1)}n\EE[x_1^2 x_2\mid T]
+ \qquad(W=W_\cL).
+\end{equation}
+The conditional averaging here is essential.
+
+\subsection{Lower bounds for the moments}
+For an orthant law in $m$ variables with precision
+$D=d\,\mathrm{Id}+c\one\one^\top$, $c\ge0$, write $b=\EE x_1$,
+$S=\sum x_i$. Integration by parts gives
+\[
+ 1=\EE[x_i(Dx)_i]\le(d+mc)\EE x_i^2\le2(d+mc)b^2 .
+\]
+For the last step the survival function $F$ of $x_i$ is log-concave,
+so $F(s+t)\le F(s)F(t)$, and we integrate in $s,t>0$.
+
+For distinct coordinates,
+\begin{equation}\label{e:distinct}
+ \EE[x_1\cdots x_j\mid S]\ge
+ \frac{S^j}{m(m+1)\cdots(m+j-1)} .
+\end{equation}
+Indeed multiply the product through $j-1$ by $S$. Each repeated
+index term has conditional mean at most twice that of a distinct
+index term by \eqref{e:pair}, which gives induction. This argument
+also shows that under weighting by $x_1\cdots x_{j-1}$ the next
+mean is at least the weighted mean of $S$ divided by $m+j-1$,
+hence at least $mb/(m+j-1)$ by conditional monotonicity of the
+weight in $S$.
+
+For two coordinates $x_k,x_l$ we have
+$\EE(x_k-x_l)^2\ge(\EE x_k)^2$, also under weighting by the
+product of two other coordinates. In fact for
+$\sigma_i=1-x_i(Dx)_i$, integration by parts in the two unweighted
+coordinates gives
+\[
+ \EE[(\sigma_k-\sigma_l)(x_k-x_l)]=-2\EE x_k,\qquad
+ \EE(\sigma_k-\sigma_l)^2
+ =2+2(d+c)\EE x_k^2-2c\EE x_kx_l\le4 .
+\]
+Here $\EE\sigma_k=0$ gives $(d+c)\EE x_k^2\le1$.
+Use Cauchy--Schwarz.
+
+Now let $b$ denote the mean in the positive $n$-variable law,
+$b_R$ the common mean of the $p$ positive coordinates after
+integration over the line. Thus $b^2\ge1/(2K)$ and
+$b_R^2\ge1/(2dK)$. For $W_\cE$ the two terms of
+\eqref{e:release} satisfy
+\[
+\begin{aligned}
+ \EE_R[u\bar J]&\ge\frac{4a^2}n\EE_R[T^2(x_k-x_l)^2]
+            \ge\frac{4a^2}n p^2 b_R^4,\\
+ \EE_+[l(u)\bar J]&\ge\frac8n\EE_+[y x_j(x_k-x_l)^2]
+            \ge\frac8n\frac n{n+1}\left(\frac n{n+2}\right)^2 b^4 .
+\end{aligned}
+\]
+For the first use conditional monotonicity of the squared
+difference in $T$ and the unweighted bound. For the second use
+the conditional mean of $y$ and the weighted bounds with weight
+$y x_j$. For $W_\cL$ we obtain
+\[
+\begin{aligned}
+ \EE_R[u\bar J]&\ge\frac{2a^2}n\EE_R[T^2(T-x_j)^2]
+                 \ge\frac{2a^2}n p^2(p-1)^2 b_R^4,\\
+ \EE_+[l(u)\bar J]&\ge\frac{4(p-1)}n\EE_+[y x_j^2 x_k]
+                 \ge\frac{4(p-1)}n c_n b^4 .
+\end{aligned}
+\]
+In the first line discard the mixed term by \eqref{e:crossmean}
+and retain $u^2M^2$ when $y$ is in the difference. Use conditional
+monotonicity for $(T-x_j)^2$. In the second line use
+\eqref{e:crossmean} and, for $n\ge4$, compare with four distinct
+coordinates by $x_j^2+x_l^2\ge2x_jx_l$. Then \eqref{e:distinct}
+and Jensen's inequality give $c_n=n^3/((n+1)(n+2)(n+3))$.
+For $n=3$ take $c_3=9/20$, since by symmetry the moment is
+$\EE_+[S y x_j x_k]/3$ with $S=y+x_j+x_k$.
+
+Dividing by twice the squared edge norm, we have bounded
+$(\EE_R-\EE_+)W^2/(2|y|^2)$ below in the two cases by
+\[
+ \frac{2\frac{n^3}{(n+1)(n+2)^2}d^2+(pa)^2}{8nd^2K^2},
+ \qquad
+ \frac{c_n d^2+(p-1)(pa)^2/2}{4nd^2K^2}
+\]
+respectively, with $y$ again the edge vector. For $n\ge4$ the
+fraction $n^3/((n+1)(n+2)^2)$ is at least $16/45$ and
+$c_n\ge64/210$. Apply Cauchy--Schwarz to $K=d+(n/p)pa$.
+The resulting denominators in units of $nd^2$ are at most
+$8(45/32+16/9)$ and $4(210/64+16/9)$, and for the second case
+at $n=3$ at most $4(20/9+9/2)$. All three are less than $28$.
+This proves Theorem~\ref{th:hessian}.
 
 \begin{thebibliography}{99}
 \raggedright
@@ -2262,6 +4033,12 @@ W.~Aquila, \emph{The simplex bound for coverings of spheres of
 dimensions five to ten},
 \href{https://github.com/wrenaquila7-sys/papers/tree/eeceed934c1e11ba825a159aa7484312c57cfdbc/papers/new-five-to-ten-sphere-covering}{preprint},
 25 December 2026. An earlier version of the present paper.
+
+\bibitem{s5d}
+W.~Aquila, \emph{The simplex bound for coverings of spheres of
+dimensions five to twenty, with an explicit bound in every dimension},
+\href{https://github.com/wrenaquila7-sys/papers/tree/2ce23a0821b9e2f7e87c685241543d0dc5d3f85d/papers/new-five-to-ten-sphere-covering}{preprint},
+revised 26 December 2026. An earlier version of the present paper.
 
 \bibitem{bh}
 J.~B\"ohm and E.~Hertel, \emph{Polyedergeometrie in $n$-dimensionalen
@@ -2289,6 +4066,11 @@ Combinatorics, vol.~25, Springer, Berlin, 2003, 235--251.
 B.~Chen, \href{https://github.com/bochencs/pc14426-spherical-cap-covering-linear-density/blob/5c20a9939c86fb0bfa985d86629e5be52c81b280/PROOF.md}{\emph{A linear lower bound for spherical cap covering density}},
 PC-14426, 18 December 2026.
 
+\bibitem{ce}
+D.~Cordero-Erausquin, \emph{Some applications of mass transport to
+Gaussian-type inequalities}, Arch. Ration. Mech. Anal. \textbf{161}
+(2002), 257--269. \doi{10.1007/s002050100185}.
+
 \bibitem{cfr}
 H.~S.~M.~Coxeter, L.~Few and C.~A.~Rogers,
 \emph{Covering space with equal spheres},
@@ -2300,6 +4082,11 @@ L.~Dalla, D.~G.~Larman, P.~Mani-Levitska and C.~Zong,
 \emph{The blocking numbers of convex bodies},
 Discrete Comput. Geom. \textbf{24} (2000), 267--278.
 \doi{10.1007/s004540010032}.
+
+\bibitem{efron}
+B.~Efron, \emph{Increasing properties of P\'olya frequency function},
+Ann. Math. Statist. \textbf{36} (1965), 272--279.
+\doi{10.1214/aoms/1177700288}.
 
 \bibitem{survey}
 G.~\ft, \emph{Packing and covering in higher dimensions},
@@ -2377,6 +4164,11 @@ proof of a theorem of Tur\'an}, Canad. J. Math. \textbf{17} (1965),
 D.~Pinasco, E.~Smucler and I.~Zalduendo, \emph{Orthant probabilities
 and the attainment of maxima on a vertex of a simplex}, 2020.
 \arx{2004.04682}.
+
+\bibitem{prekopa}
+A.~Pr\'ekopa, \href{https://acta.bibl.u-szeged.hu/14411/}{\emph{On
+logarithmic concave measures and functions}}, Acta Sci. Math.
+(Szeged) \textbf{34} (1973), 335--343.
 
 \bibitem{ruben}
 H.~Ruben, \emph{An asymptotic expansion for the multivariate normal
