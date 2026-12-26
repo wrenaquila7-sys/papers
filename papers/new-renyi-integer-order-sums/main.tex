@@ -1,0 +1,763 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Sharp entropy bounds at integer R\'enyi orders for positive sums of two i.i.d. log-concave variables},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Probability and information theory, December 2026},
+  pdfkeywords={R\'enyi entropy, reverse entropy power inequality, log-concavity, convolution, spacings, exponential distribution, stability, 94A17, 60E15, 62G30}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand{\datename}{\textit{Dated}}
+\title[Entropy of sums at integer R\'enyi orders]{Sharp entropy bounds at integer R\'enyi orders for positive sums of two i.i.d. log-concave variables}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 94A17. Secondary 60E15, 62G30}
+\keywords{R\'enyi entropy, reverse entropy power inequality, log-concavity, convolution, spacings, exponential distribution, stability}
+
+\begin{document}
+\begin{abstract}
+Let $X,Y$ be independent with common log-concave density $f$ on the line. For every integer $n\ge2$ and $a,b>0$, the R\'enyi entropy increment $h_n(aX+bY)-h_n(X)$ is largest precisely for invertible affine images of a one-sided exponential. In particular, $\int(f*f)^n\ge(n!/n^n)\int f^n$. The proof pairs opposite spacings of an ordered sample. The distance in total variation to the extremal laws is at most a constant times the deficit. This linear bound holds for all log-concave densities at real orders near each integer $n\ge2$ for any fixed positive weights, and at orders near one for nearly equal weights. For every real $p>1$ it also holds at orders near $p$ and nearly equal weights if the density is sufficiently close to the extremal laws in total variation. For equal weights we give a direct proof of the Shannon bound announced by L\'opez-Alfonso and show that the distance is at most $640$ times the Shannon deficit. The power one is optimal.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}\label{intro}
+
+Let $X,Y$ be independent with common log-concave probability density $f$ on $\R$. How large can the entropy increment
+\[
+ h_p(aX+bY)-h_p(X)
+\]
+be for given positive weights $a,b$? We prove a sharp reverse entropy power inequality at every integer R\'enyi order $p\ge2$. For each pair of weights the maximisers are the same at all these orders.
+
+Throughout, $E,E'$ are independent standard exponentials with density $\rho(x)=e^{-x}\one_{\{x\ge0\}}$. We use natural logarithms and write
+\[
+ M_p(f)=\int_{\R}f^p,\qquad h_p(f)=\frac{\log M_p(f)}{1-p}\quad(0<p<\infty,\ p\ne1),
+\]
+\[
+ h_1(f)=-\int_{\R}f\log f,\qquad h_\infty(f)=-\log\|f\|_\infty .
+\]
+We take $0\log0=0$ and use the same notation for a random variable and its density.
+
+\subsection{Integer orders}
+
+\begin{theorem}\label{main}
+For every integer $n\ge2$ and all $a,b>0$,
+\begin{equation}\label{mainf}
+ h_n(aX+bY)-h_n(X)
+ \ \le\ \frac1{n-1}\sum_{i=1}^{n-1}\log\left(a+b\frac{n-i}{i}\right).
+\end{equation}
+For each such $n,a,b$, equality holds if and only if $X$ has the law of $u+vE$ for some $u\in\R$ and $v\ne0$. In particular
+\[
+ \int_{\R}(f*f)^n\ \ge\ \frac{n!}{n^n}\int_{\R} f^n .
+\]
+\end{theorem}
+
+For independent copies of a log-concave vector, the folklore conjecture recorded by Fu and Li \cite[Conjecture~1.1]{FL} states that exponential laws maximise the Shannon increment $h_1(X+Y)-h_1(X)$. See also Han, Zhan, Zhou and Zhu \cite[(62)]{HZZZ}. Fu and Li \cite[after (1.2)]{FL} also suggested that exponential laws maximise the R\'enyi increment for all $p\ge p_0$ for some $p_0\in(0,1)$. Kang \cite{Kang} showed by truncation that this fails on the line at every $0<p<1$. Theorem~2.5 of \cite{EP} extends this failure to more summands and higher dimensions.
+
+For $a>0$ put $f_a(x)=a^{-1}f(x/a)$, so $aX+bY$ has density $f_a*f_b$. At order two the bound in \eqref{mainf} is $\log(a+b)$ and the result is known. For $a=b=1$ the inequality is \cite[Proposition~3.1]{FL}. Since $h_2(X+Y)=h_2(X-Y)$ \cite[Remark~3.3]{FL}, it is also the case $p=2$ of Melbourne and Tkocz \cite[Theorem~VI.1]{MT}. For general $a,b>0$ the inequality follows from a result of Li \cite{Li18} applied to $(aX,bY)$, as in \cite[Remark~3.3]{FL}. The inequality and the full equality statement follow together from the weighted difference theorem of Han, Zhan, Zhou and Zhu \cite[Theorems~3 and~4]{HZZZ}. Indeed, writing $\check g(x)=g(-x)$, Plancherel gives
+\[
+ M_2(f_a*f_b)=M_2(f_a*\check f_b).
+\]
+Already at order three this identity fails. The densities of $E+E'$ and $E-E'$ are $x\rho(x)$ and $e^{-|x|}/2$, respectively, so
+\[
+ M_3(\rho*\rho)=2/27<1/12=M_3(\rho*\check\rho).
+\]
+
+Letting $n\to\infty$ in \eqref{mainf} recovers the case of scaled copies in the sharp min-entropy inequality of Fu and Li \cite[Theorems~1.2 and~3.4]{FL}. Indeed $h_n\to h_\infty$ for bounded densities by convergence of the $L^n$ norms, and the right side tends to
+\[
+ \int_0^1\log\frac{at+b(1-t)}{t}\dd t
+ =\begin{cases}
+ (a\log a-b\log b)/(a-b),&a\ne b,\\
+ 1+\log a,&a=b .
+ \end{cases}
+\]
+The Riemann sums for $-\log t$ converge by monotonicity and integrability at zero.
+
+\subsection{Shannon entropy and stability}
+The one-dimensional case of \cite[Conjecture~1.1]{FL} is the inequality in the following theorem. We write $\gamma$ for Euler's constant.
+
+\begin{theorem}\label{sh}
+One has $h_1(X+Y)-h_1(X)\le\gamma$, with equality exactly for the laws of $u+vE$, $u\in\R$, $v\ne0$.
+\end{theorem}
+
+L\'opez-Alfonso first announced this inequality on 23 December 2026. The record of the verification program \cite{Lopez} attributes the proof to an accompanying article and describes numerical bounds for the case of a mode with mass on both sides. The article is not included in the record. Our independent proof uses the conditional distribution of $|X-Y|$ given $X+Y$ and requires no numerical estimates. For comparison, Fu and Li \cite[Theorem~4.4]{FL2} give the upper bound $d(\log 2-0.0386061)$ in dimension $d$ and also treat unequal weights.
+
+For densities $f,g$ put $\TV(f,g)=\tfrac12\int_{\R}|f-g|$. The distance to the extremal family, allowing both orientations, is
+\[
+ d(f)=\inf_{u\in\R,\ v\ne0}\TV(X,u+vE).
+\]
+For differences, Han, Zhan, Zhou and Zhu \cite[\S VIII-C]{HZZZ} ask whether the Shannon deficit controls the deviations of the potential and support from the extremal ones. For positive sums on the line we have the following estimate in total variation.
+
+\begin{theorem}\label{tv}
+With $\Delta=\gamma-h_1(X+Y)+h_1(X)$ one has
+\[
+ d(f)\le640\,\Delta .
+\]
+The power one cannot be increased, even if the bound is required only for sufficiently small deficits.
+\end{theorem}
+
+\subsection{Real orders}
+Write $c=\min(a,b)/\max(a,b)$. By interchanging the copies and scaling the sum, the deficit is
+\begin{align*}
+ D_{p,c}(f)&=h_p(aE+bE')-h_p(E)-h_p(aX+bY)+h_p(X)\\
+           &=h_p(E+cE')-h_p(E)-h_p(X+cY)+h_p(X).
+\end{align*}
+Both $D_{p,c}$ and $d$ are unchanged under a common invertible affine change of the two inputs, since $h_p(u+vX)=h_p(X)+\log|v|$ and the family of comparison laws is affine invariant.
+
+\begin{theorem}\label{neigh}
+All neighbourhoods below are relative to $[1,\infty)\times(0,1]$.
+
+\noindent\textup{(a)} If $(p_*,c_*)=(1,1)$ or if $p_*$ is an integer at least two and $0<c_*\le1$, there are a neighbourhood $\mathcal U$ of $(p_*,c_*)$ and a constant $C>0$ such that
+\begin{equation}\label{linear}
+ D_{p,c}(f)\ge C\,d(f)
+\end{equation}
+for all $(p,c)\in\mathcal U$ and every log-concave density $f$ on the line.
+
+\noindent\textup{(b)} For each real $p_*>1$ there are a neighbourhood $\mathcal U$ of $(p_*,1)$ and constants $C,\eta>0$ such that \eqref{linear} holds for all $(p,c)\in\mathcal U$ and all such $f$ with $d(f)<\eta$.
+\end{theorem}
+
+Since $d(f)=0$ only for the laws of $u+vE$ with $v\ne0$ (Section~\ref{local}), these are again the only equality cases for the entropy bound in the stated ranges. Part (a) gives linear stability in Theorem~\ref{main} for every fixed $n,a,b$. For fixed $n\ge2$ the constant and the interval of orders can be taken uniform over any compact set of ratios in $(0,1]$, by a finite cover. Part (a) also includes weighted Shannon entropy for $c$ near one. At equal weights direct integration of $(x\rho(x))^p$ on the positive half-line gives
+\[
+ h_p(E+E')-h_p(E)=\frac1{p-1}\log\frac{p^p}{\Gamma(p+1)}\qquad(p>1).
+\]
+This value is sharp globally in part (a) and locally in part (b). In particular the global comparison holds throughout an interval $[1,1+\eps)$ at equal weights, whereas it fails at each $0<p<1$ by \cite{Kang}. Thus one is the sharp lower endpoint of this interval of validity.
+
+\subsection{What is new}
+To our knowledge Theorem~\ref{main} is new for every integer $n\ge3$, with positive weights and the equality cases. At order two the entire statement follows from \cite[Theorems~3 and~4]{HZZZ} as above. The two ingredients for higher orders are the reversal of the gaps of an ordered sample in \eqref{conv} and the planar comparison of Lemma~\ref{pair} for each pair of opposite gaps. Also new to our knowledge are the linear stability bound of Theorem~\ref{tv} and the uniform estimates of Theorem~\ref{neigh}. The inequality in Theorem~\ref{sh} was announced first by L\'opez-Alfonso \cite{Lopez}. At equal weights \cite[Theorem~2.1(a)]{EP} gives the strict first variation at the exponential along each admissible nonaffine convex direction with fixed support. In Section~\ref{real} we treat the first variation for unequal weights at integer orders. To obtain the uniform estimate for nearby laws we allow the support to move and control the missing mass both at zero and at infinity. The proof gives no explicit widths for the neighbourhoods. The global problem for the full range of real orders above one, the corresponding problem for more summands and the higher-dimensional problem remain open.
+
+\section{Integer orders}\label{integer}
+
+\subsection{Reversed spacings}
+We take the upper semicontinuous version of a log-concave density. Such a density is bounded and has an exponential upper bound outside a compact interval. Indeed a supporting line to its logarithm at an interior point gives a bound on bounded intervals, and on each unbounded side one can extend a descending secant outwards. This gives finiteness of the entropies in Section~\ref{intro}, also for the sums by log-concavity under convolution \cite[Theorem~6]{Prekopa73}.
+
+Fix an integer $n\ge2$. Write $m=n-1$, $\R_+=[0,\infty)$ and, for $t\in\R_+^m$, put
+\[
+ u_j(t)=\sum_{i<j}t_i\quad(1\le j\le n),\qquad (Rt)_i=t_{n-i}\quad(1\le i<n).
+\]
+In particular $u_1=0$. Define
+\[
+ T(t)=\int_{\R}\prod_{j=1}^n f(x+u_j(t))\dd x,\qquad M=T(0)=M_n(f).
+\]
+Continuity of translations in $L^n$ and H\"older's inequality give continuity of $T$. In an ordered sample of size $n$ the change of variables to the least observation and the successive gaps has Jacobian one. The joint density on the ordered chamber is $n!$ times the product density, so $n!T$ is the density of the gaps. For the standard exponential this gives the classical spacing law of R\'enyi \cite{Renyi53}, since
+\begin{equation}\label{expgaps}
+ T(t)=\frac1n\exp\left(-\sum_{i=1}^{n-1}(n-i)t_i\right).
+\end{equation}
+
+Put $\lambda=b/a$. In the power integral of the sum, the gaps occur twice, once in each order. More precisely,
+\begin{equation}\label{conv}
+ M_n(f_a*f_b)=a^{1-n}n!\int_{\R_+^m}T(t)T(\lambda Rt)\dd t .
+\end{equation}
+Indeed, expand
+\[
+ a^{-n}\int_{\R}\left(\int_{\R} f(x) f((s-bx)/a)\dd x\right)^n\dd s
+\]
+and order the $n$ variables $x_1<\dots<x_n$, gaining the factor $n!$. The arguments $(s-bx_j)/a$ occur in decreasing order. In increasing order they start at $(s-bx_n)/a$ and have gaps $\lambda Rt$. At fixed sample, changing $s$ to this least argument yields the factor $a$ and integration gives $T(\lambda Rt)$. Integration in $x_1$ at fixed gaps gives $T(t)$.
+
+\subsection{Dependence of the gaps}
+We need two properties of $T$. One compares the effect of increasing the gaps at different starting points. The other controls the relative sizes of two partial derivatives. Inequality \eqref{super} is a form of negative dependence of spacings. See Burkschat \cite{Burkschat09} and the references there. For related majorisation arguments with normalised spacings see Kochar and Kirmani \cite[\S3]{KK95}. We give a proof for the density with the sample location integrated out.
+
+\begin{lemma}\label{spac}
+The function $T$ is log-concave and nonincreasing in every coordinate. For all $z,t,w\in\R_+^m$,
+\begin{equation}\label{super}
+ T(z+t)T(z+w)\ge T(z)T(z+t+w).
+\end{equation}
+Suppose in addition that $f$ is smooth and positive, with $(\log f)''<0$, a Gaussian upper bound and polynomial bounds on the first two derivatives of $\log f$. Write $V=-\log(T/M)$. At each interior point $t$ the sequence
+\[
+ A_0=0,\qquad A_i=\partial_i V(t)\quad(1\le i<n),\qquad A_n=0
+\]
+is concave in its index and $A_i>0$ for $1\le i<n$.
+\end{lemma}
+
+\begin{proof}
+The integrand defining $T$ is jointly log-concave in $(x,t)$, so Pr\'ekopa's theorem \cite[Theorem~6]{Prekopa73} gives log-concavity of $T$. Start with the smooth case. In the probability measure on $x$ proportional to that integrand, put $s_j=(\log f)'(x+u_j(t))$. The bounds in the statement justify differentiation under the integral. The total score has mean zero by integration in $x$. Thus
+\[
+ A_i=-\E\sum_{j>i}s_j=\E\sum_{j\le i}s_j .
+\]
+The differences $A_i-A_{i-1}=\E s_i$, including the last one, decrease with $i$, strictly when the positions are distinct. This proves the claims about $A_i$ and monotonicity of $T$.
+
+For $i<j$, increase gap $i$ by moving the first $i$ positions to the left and gap $j$ by moving the positions after $j$ to the right. A common translation does not change the integral, so these motions give the two partial derivatives in question. They act on disjoint sets of factors. The mixed derivative of the logarithm of the integrand therefore vanishes, giving
+\[
+ \partial_i\partial_j\log T
+ =\operatorname{Cov}\left(-\sum_{k\le i}s_k,\sum_{k>j}s_k\right)\le0 .
+\]
+Indeed the first function of $x$ is nondecreasing and the second is nonincreasing, so their increments between two independent observations have product at most zero. The diagonal second derivatives are nonpositive by log-concavity. Integrating
+$t^{\mathsf T}(\nabla^2\log T)(z+ut+vw)w$ over $0\le u,v\le1$ now gives \eqref{super}, even when $t,w$ increase some of the same gaps.
+
+For general $f$ truncate to $[-L,L]$ with positive mass, convolve with a centred Gaussian of variance $\eps$, multiply by $e^{-\eps x^2}$ and normalise. The convolution is log-concave by Pr\'ekopa's theorem, and the last factor makes the second log derivative strictly negative. After removing the factor $e^{-x^2/(2\eps)}$ from the convolution, the first two log derivatives of the remaining integral are a tilted mean and variance of a variable in $[-L,L]$, divided by $\eps$ and $\eps^2$ respectively. This gives the required bounds. Sending $\eps$ to zero first gives the normalised truncation in $L^1$ and $L^n$ by Gaussian approximation and dominated convergence. Letting $L\to\infty$ gives $f$ in both norms. The spacing integrals converge pointwise by H\"older's inequality, which suffices to pass the inequalities to the limit.
+\end{proof}
+
+\subsection{Mixing two gaps}
+By \eqref{super} the integrand in \eqref{conv} is at least $M T(t+\lambda Rt)$. It remains to estimate the integral after mixing the two coordinates $i,n-i$ for each $i<n/2$. We first prove the planar estimate.
+
+\begin{lemma}\label{pair}
+Let $F$ be a positive continuous integrable log-concave function on $\R_+^2$, tending to zero at infinity. Suppose $F$ is smooth in the interior, with $F_x,F_y<0$ and
+\[
+ 1/r\le F_x/F_y\le r
+\]
+there for some $r\ge1$. Then for every $\lambda>0$,
+\begin{equation}\label{wedge}
+ \int_{\R_+^2}F(x+\lambda y,y+\lambda x)\dd x\dd y
+ \ \ge\ \frac{1}{(1+\lambda r)(1+\lambda/r)}
+          \int_{\R_+^2} F(x,y)\dd x\dd y .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $B_\lambda(x,y)=(x+\lambda y,y+\lambda x)$. Since $F(B_\lambda z)\le F(z)$ throughout the quadrant by monotonicity and continuity, the case $\lambda=1$ follows by dominated convergence from $\lambda\ne1$. In the latter case the image of the quadrant is the wedge $W$ between the rays $(1,\lambda)$ and $(\lambda,1)$.
+
+Fix $0<s<F(0,0)$ and let $K=\{F\ge s\}$. This is a compact convex set containing the origin. Let $P,Q$ be its last points on the two rays. Both are in the open quadrant, with $F(P)=F(Q)=s$. By Rolle's theorem the gradient at some point of the chord is normal to $PQ$. Thus its line has equation $\alpha x+\beta y=1$ with $\alpha,\beta>0$ and $1/r\le\alpha/\beta\le r$.
+
+Let $D$ be the triangle below this line in the quadrant. Inside $W$ we have $D\cap W\subset K\cap W$ by convexity, since $D\cap W$ is the triangle with vertices $0,P,Q$. Outside $W$ we have $K\setminus W\subset D\setminus W$. Indeed a point of $K$ outside $W$ and strictly above the line, joined to the opposite chord endpoint, would meet the nearer ray beyond its last point in $K$. It follows that
+\begin{align*}
+ \frac{|\{z\in\R_+^2:B_\lambda z\in K\}|}{|K|}
+ &=\frac{|K\cap W|}{|1-\lambda^2|\,|K|}
+ \ \ge\ \frac{|D\cap W|}{|1-\lambda^2|\,|D|}\\
+ &=\frac{\alpha\beta}{(\alpha+\lambda\beta)(\beta+\lambda\alpha)} .
+\end{align*}
+The last equality uses the intercepts $1/(\alpha+\lambda\beta)$ and $1/(\beta+\lambda\alpha)$ of the preimage triangle in the quadrant. Since $\alpha/\beta+\beta/\alpha\le r+1/r$, this ratio is at least the factor in \eqref{wedge}. Integration in $s$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, inequality]
+We claim that, with both integrals over $\R_+^m$,
+\begin{equation}\label{fullmix}
+ \int T(t+\lambda Rt)\dd t\ \ge\
+ \prod_{i=1}^{n-1}\left(1+\lambda\frac{n-i}{i}\right)^{-1}\int T(t)\dd t .
+\end{equation}
+First let $f$ satisfy the smooth hypotheses of Lemma~\ref{spac}. For $i<n/2$ let $r=(n-i)/i$. Interpolating the concave sequence of that lemma between $0$ and $n-i$, and then between $i$ and $n$, gives
+\[
+ A_i\ge A_{n-i}/r,\qquad A_{n-i}\ge A_i/r .
+\]
+Thus a section of $T$ in the two coordinates $i,n-i$, with the others fixed and positive, has derivative ratio in $[1/r,r]$. The section decays exponentially, as is seen by bounding the middle factors by $\|f\|_\infty$ and using the exponential bounds on the first and last factors, whose arguments differ by $\sum_j t_j$.
+
+Apply Lemma~\ref{pair} to remove the mixing of each pair in turn. The pairs are disjoint, so the other coordinates, mixed or unmixed, are fixed and positive for almost every choice of the other variables. Tonelli's theorem allows the successive integrations. If $n$ is even the sole remaining coordinate $t_{n/2}$ is dilated by $1+\lambda$, at cost $(1+\lambda)^{-1}$. This proves \eqref{fullmix}, including $n=2$.
+
+Take approximants as in Lemma~\ref{spac} and denote their spacing integrals by $T_j$. Since $n!T_j$ and $n!T$ have unit mass, pointwise convergence gives $L^1$ convergence by integrating $\min(T_j,T)$. For $Bt=t+\lambda Rt$ the functions $\min(T_j(Bt),T(t))$ converge to $T(Bt)$ and are dominated by $T(t)$. The error from this truncation is bounded by
+\[
+ (T_j(Bt)-T(t))_+\le |T_j(t)-T(t)|
+\]
+by monotonicity. This proves \eqref{fullmix} for general $f$, also when $\lambda=1$.
+
+Now \eqref{conv}, \eqref{super}, \eqref{fullmix} and $n!\int T=1$ give
+\[
+ \frac{M_n(f_a*f_b)}{M_n(f)}
+ \ \ge\ a^{1-n}n!\int T(t+\lambda Rt)\dd t
+ \ \ge\ \prod_{i=1}^{n-1}\left(a+b\frac{n-i}{i}\right)^{-1}.
+\]
+Taking logarithms and dividing by $1-n$ gives \eqref{mainf}. For $a=b=1$ the product is $(n-1)!/n^{n-1}=n!/n^n$. Formula \eqref{expgaps} gives equality in both steps for $\rho$, hence also for every invertible affine image of $E$.
+\end{proof}
+
+\subsection{Equality}
+\begin{proof}[Proof of Theorem~\ref{main}, equality]
+The first comparison has a continuous nonnegative difference, so equality forces
+\begin{equation}\label{tight}
+ T(t)T(\lambda Rt)=M T(t+\lambda Rt)\qquad(t\in\R_+^m).
+\end{equation}
+If the support interval has finite length $L$, then $T(t)>0$ exactly when $\sum_i t_i<L$. Taking this sum strictly between $L/(1+\lambda)$ and $L/\max(1,\lambda)$ contradicts \eqref{tight}. The support is therefore unbounded on at least one side and $T$ is everywhere positive.
+
+Put $V=-\log(T/M)$ and $\Psi(t,w)=V(t+w)-V(t)-V(w)$. By \eqref{super}, $\Psi$ is nonnegative and nondecreasing in each coordinate of either argument. For instance, applying \eqref{super} at base $t$ with increments $h,w$ gives $\Psi(t+h,w)\ge\Psi(t,w)$. By \eqref{tight}, $\Psi(s\one,\lambda s\one)=0$ for all $s\ge0$, where $\one$ is the vector of ones. These pairs dominate any given pair for $s$ large, so $\Psi=0$. Continuity gives
+\[
+ V(t)=\sum_{i=1}^{n-1}c_it_i,\qquad c_i>0,
+\]
+where positivity follows from integrability of $T$. With $c_0=c_n=0$ this sequence is concave. Indeed the convex functions $-\log(T_j/T_j(0))$ in the approximation above converge pointwise to $V$. At a fixed interior point their derivatives converge to those of $V$ by bounding each derivative between backward and forward difference quotients. Apply Lemma~\ref{spac} and pass to the limit.
+
+For this linear $V$ the ratio of integrals in \eqref{fullmix} is $\prod_i(1+\lambda c_{n-i}/c_i)^{-1}$. For each pair of opposite indices the two factors have product at least the corresponding product in \eqref{fullmix}, by the same ratio bounds as before. Hence equality holds for each pair. For $n\ge3$ the first pair gives
+\[
+ c_1/c_{n-1}\in\{n-1,1/(n-1)\}
+\]
+by strict increase of $r+1/r$ for $r\ge1$. Reflecting $f$ reverses the gaps and we may take $c_1/c_{n-1}=n-1$. The point $(n-1,c_{n-1})$ now lies on the chord from $(1,c_1)$ to $(n,0)$. Concavity forces $c_i=\kappa(n-i)$ for some $\kappa>0$ and $1\le i<n$. For $n=2$ this form is automatic.
+
+By normalisation and \eqref{expgaps} the spacings have the joint law for an exponential of rate $\kappa$. The labelling of the ordered sample is uniform and independent of the order statistics. Since the difference of two labelled observations depends only on this labelling and the spacings, it has the same law as for that exponential. Its continuous density is therefore
+\[
+ \mathcal A(s)=\int_{\R} f(x)f(x+s)\dd x=\frac{\kappa}{2}e^{-\kappa|s|}.
+\]
+
+To recover $f$, note that a bounded unimodal density has bounded variation. Write $\mu$ for its distributional derivative, a finite signed measure. For $s>0$,
+\begin{align*}
+ \frac{2(\mathcal A(0)-\mathcal A(s))}{s}
+ &=\frac1s\int_{\R}(f(x+s)-f(x))^2\dd x\\
+ &=\iint (1-|u-v|/s)_+\dd\mu(u)\dd\mu(v).
+\end{align*}
+For the second equality use a right-continuous representative to write the difference as $\mu((x,x+s])$, expand the square and integrate in $x$. By dominated convergence against $|\mu|\otimes|\mu|$, the limit as $s\downarrow0$ is the sum of the squared jumps of $f$. The left side tends to $\kappa^2$. As $f$ is continuous in the interior of its support and at most one endpoint is finite, there is exactly one finite endpoint and its inner limit is $\kappa$.
+
+By translation and a possible further reflection, take the support to start at zero and set $f(0)=\kappa$. Concavity of $\log f$ gives $f(x+s)/f(x)\le f(s)/\kappa$ for $x,s>0$. Integrating against $f(x)^2/\mathcal A(0)$ gives $e^{-\kappa s}\le f(s)/\kappa$. Both densities have mass one, so $f(s)=\kappa e^{-\kappa s}$ almost everywhere on the half-line.
+\end{proof}
+
+\section{The Shannon increment}\label{shannon}
+
+\begin{proof}[Proof of Theorem~\ref{sh}]
+Put $g=f*f$, $S=X+Y$, $x=\min(X,Y)$ and $y=\max(X,Y)$. We compare two probabilities attached to $[x,y]$. For the distribution function $F$ of $X$, set
+\[
+ P=F(y)-F(x),\qquad C=\frac{\int_x^y f(t)f(S-t)\dd t}{g(S)} .
+\]
+Given $S=s$ the density of $X$ is $f(t)f(s-t)/g(s)$ for almost every $s$ under the law of $S$. The condition $|2t-S|\le y-x$ says precisely that $t\in[x,y]$. Thus $C$ is the continuous conditional distribution function of $|X-Y|$ given $S$, evaluated at the observed value. It is uniform on $[0,1]$. Also $P$ is the absolute difference of two independent uniforms and has density $2(1-p)$ on $0<p<1$. In particular
+\[
+ \E\log C=-1,\qquad \E\log P=-3/2 .
+\]
+
+On $[x,y]$ write $\log f=\ell+r$ with $\ell$ the affine chord. The concave function $r$ is nonnegative and vanishes at both ends. Write $\E_0$ for uniform averaging on this interval and $\E_\ell$ for averaging with density proportional to $e^\ell$. Put
+\[
+ U(z)=\log(\|f\|_\infty/f(z)),\quad Z=|U(X)-U(Y)|,\quad
+ \phi(t)=\log\frac{\sinh(t/2)}{t/2}\quad(t>0),\quad \phi(0)=0,
+\]
+taking $U=+\infty$ where $f=0$. Since $\ell(t)+\ell(S-t)=\ell(x)+\ell(y)$, integration gives
+\begin{align*}
+ Cg(S)&=(y-x) f(x)f(y)\,\E_0\exp(r(t)+r(S-t)),\\
+ P&=(y-x)\sqrt{f(x)f(y)}\,e^{\phi(Z)}\E_\ell e^{r(t)}.
+\end{align*}
+Write $\bar r=\E_0 r$ and $r_*=\max r$. The triangle under the graph gives $2\bar r\ge r_*$. It follows by Jensen's inequality that
+\[
+ W=\log\E_0\exp(r(t)+r(S-t))-\log\E_\ell e^{r(t)}
+ \ \ge\ 2\bar r-\log\E_\ell e^{r(t)}\ \ge\ 0 .
+\]
+Dividing the two identities and averaging logarithms yields
+\begin{equation}\label{shan}
+ h_1(S)-h_1(X)=\tfrac12+\E\phi(Z)-\E W .
+\end{equation}
+All terms are integrable by the two rank distributions, finiteness of the entropies and $0\le\phi(Z)\le Z/2$.
+
+For $t\ge0$ let $L(t)=|\{U\le t\}|$. Since $U$ is convex, the interval at an intermediate level contains the corresponding convex combination of the two level intervals. Thus $L$ is concave. It is locally absolutely continuous on $(0,\infty)$ and right continuous at zero. It follows by integrating over levels that for $v,t\ge0$,
+\[
+ Q(v+t):=\Prob(U(X)>v+t)
+ =\|f\|_\infty\int_{v+t}^\infty e^{-u}L'(u)\dd u
+ \ \le\ e^{-t}Q(v).
+\]
+Here $L'$ is nonincreasing and the strict tail omits any atom at level zero. Conditioning on $Y$ and using symmetry gives
+\[
+ \Prob(Z>t)=2\E Q(t+U(Y))\le e^{-t}\Prob(Z>0)\le e^{-t}.
+\]
+As $\phi$ is strictly increasing on $(0,\infty)$, \eqref{shan} is at most $\tfrac12+\E\phi(E)$.
+
+For the standard exponential $W=0$ and $Z$ has the law of $E$, so this last bound is attained. Its value is $\gamma$ since the sum has density $se^{-s}$ on $s>0$ and $\int_0^\infty se^{-s}\log s\dd s=\Gamma'(2)=1-\gamma$. If $\log f$ is nonaffine in the interior of its support, continuity gives a positive probability of intervals on which $r$ is nonconstant. There $\log\E_\ell e^r<r_*$, so $\E W>0$. An affine log density on a bounded interval gives bounded $Z$ and hence strict inequality in the expectation of $\phi$. Integrability then leaves exactly the stated one-sided exponentials.
+\end{proof}
+
+\section{Linear stability at Shannon order}\label{stability}
+
+For both the one-sided exponential and the density $e^{-|x|}/2$, the variable $U(X)$ has the standard exponential law. Thus its distribution alone cannot distinguish the two densities. The term $W$ in \eqref{shan} measures an additional loss when the observations lie on opposite sides of a mode.
+
+\begin{proof}[Proof of Theorem~\ref{tv}]
+Normalise the peak to one and put a mode at zero. Keep $U,Z,Q,W$ from Section~\ref{shannon}. Split at zero into two sides, labelled $1,2$, and set
+\[
+ R_i(t)=e^t\Prob(X\text{ on side }i,\ U(X)>t),\qquad R(t)=R_1(t)+R_2(t)=e^t Q(t).
+\]
+Each one-sided sublevel length is concave by the same interval argument. Thus $R_i$ is nonincreasing and bounded above by the mass of its side. With $E,E'$ independent also of $X,Y$, put
+\[
+ \beta_i=\E R_i(E),\qquad \beta=\beta_1+\beta_2=\E U(X),\qquad
+ \delta=1-\beta,\qquad J=1-\E Z .
+\]
+The identity for $\beta$ follows by integrating $Q$. We first show that, with $V_i=\E|R_i(E)-\beta_i|$ and $V=V_1+V_2$,
+\begin{equation}\label{variation}
+ \Delta\ \ge\ \E W+J/14,\qquad J\ \ge\ \delta^2+\beta V .
+\end{equation}
+
+Indeed, $e^t\Prob(Z>t)=2\E[e^{-U(Y)}R(t+U(Y))]$ is nonincreasing. Thus $w(t)=1-e^t\Prob(Z>t)$ is nonnegative and nondecreasing. Also $\phi'$ is nonnegative and nondecreasing, since $\phi'(0)=0$ and $\phi''(t)=1/t^2-1/(4\sinh^2(t/2))\ge0$ for $t>0$. By \eqref{shan}, integration of the tails and positive covariance under exponential measure give
+\[
+ \Delta-\E W=\E\phi(E)-\E\phi(Z)
+ =\E[\phi'(E)w(E)]\ge \E\phi'(E)\,\E w(E)=(\gamma-1/2)J .
+\]
+Here $\E\phi'(E)=\E\phi(E)=\gamma-1/2$. To bound this constant from below, expand in powers of $u>0$ to get
+\[
+ u\cosh u-\left(1+\frac{u^2}3-\frac{u^4}{45}\right)\sinh u
+ =\frac{16}{45}\sum_{k=3}^\infty k(k-1)(k^2-4)\frac{u^{2k+1}}{(2k+1)!}\ge0 .
+\]
+Thus $\coth u-1/u\ge u/3-u^3/45$. Integration from zero to $t/2$ gives $\phi(t)\ge t^2/24-t^4/2880$, whence $\E\phi(E)\ge3/40>1/14$.
+
+Put $A=R(E)$ and $B=R(E')$. Integrating the tail of $\min(U(X),U(Y))$ gives
+\begin{align*}
+ J&=1-2\beta+2\int_0^\infty Q(t)^2\dd t\\
+  &=1-2\beta+\E\max(A,B)^2
+   =\delta^2+\E[\max(A,B)|A-B|].
+\end{align*}
+Indeed $\max(A,B)=R(\min(E,E'))$ and $\min(E,E')$ has density $2e^{-2t}$ on $t>0$, while $\E AB=\beta^2$. By positive covariance of $A$ with the increasing function $a\mapsto\E(a-B)_+$ evaluated at $A$,
+\[
+ \E[\max(A,B)|A-B|]=2\E[A(A-B)_+]\ge\beta\E|A-B|.
+\]
+Both $R_i$ are nonincreasing, so $\E|A-B|=\sum_i\E|R_i(E)-R_i(E')|\ge V$ by conditioning on $E$. This proves \eqref{variation}.
+
+We next bound the smaller of the two $\beta_i$. Let
+\[
+ p_i=\Prob(X\text{ on side }i,\ 1/2<U(X)\le3/2).
+\]
+For observations in these bands on opposite sides of zero, $1/2\le r_*\le3/2$ by evaluation at the mode and the bound $f\le1$. The oscillation of $\ell$ is at most one, so the density of $\E_\ell$ relative to uniform measure is at least $1/e$. Hence
+\begin{align*}
+ r_*-\log\E_\ell e^r
+ &\ge \E_\ell(1-e^{r-r_*})\\
+ &\ge\frac{1-e^{-3/2}}{(3/2)e}\,(r_*-\bar r)
+ \ \ge\ \tfrac16(r_*-\bar r).
+\end{align*}
+We used concavity of $1-e^{-v}$ on $[0,3/2]$. It follows that $W\ge2\bar r-r_*+(r_*-\bar r)/6\ge r_*/12\ge1/24$. The two possible orderings have total probability $2p_1p_2$. Consequently
+\begin{equation}\label{both}
+ \Delta\ge p_1p_2/12,\qquad p_i\ge(3/8)\beta_i-3V_i .
+\end{equation}
+To see the second inequality, use $p_i=e^{-1/2}R_i(1/2)-e^{-3/2}R_i(3/2)$. A shortfall of $R_i(1/2)$ below $\beta_i$ persists on $\{E\ge1/2\}$, and an excess of $R_i(3/2)$ above $\beta_i$ persists on $\{E\le3/2\}$. Thus
+\[
+ (\beta_i-R_i(1/2))_+\le e^{1/2}V_i,\qquad
+ (R_i(3/2)-\beta_i)_+\le V_i/(1-e^{-3/2}).
+\]
+The combined error after weighting is at most $V_i/(1-e^{-3/2})\le3V_i$, and $e^{-1/2}-e^{-3/2}>3/8$. The elementary estimates here follow from $8/3<e<11/4$.
+
+It suffices to consider $0<\Delta<1/640$ by Theorem~\ref{sh} and $d(f)\le1$. Then \eqref{variation} gives $\delta^2\le14\Delta$, $\beta>5/6$ and $V<17\Delta$. Choose $\beta_1\ge\beta_2$, reflecting if necessary so that side 1 is the right. By \eqref{both},
+\[
+ p_1\ge(3/8)(5/12)-51/640>3/40 .
+\]
+Thus $p_2\le160\Delta$, giving $\beta_2\le(8/3)(160+51)\Delta<563\Delta$.
+
+We now reconstruct the level intervals. Let $a_i$ be the probability on side $i$, $L_i(t)$ the length of $\{U\le t\}$ on that side, and $d_i=a_i-\beta_i\ge0$. Then $d_1+d_2=\delta$ and
+\begin{equation}\label{levels}
+ L_i(t)=a_i-R_i(t)+\int_0^t R_i(v)\dd v,\qquad
+ \int_0^\infty e^{-t}|L_i(t)-d_i-\beta_i t|\dd t\le2V_i .
+\end{equation}
+Indeed integrate $e^{U(X)}=1+\int_0^{U(X)}e^v\dd v$ on side $i$ with $U(X)\le t$, including any atom at level zero. This gives the identity. Subtract $d_i+\beta_i t$ and integrate the two errors by Tonelli's theorem to get the bound.
+
+Let $k$ equal one on $[-d_2,d_1]$, decay exponentially with scale $\beta$ to the right and vanish to the left. Its mass is $\delta+\beta=1$. The level intervals of $f$ and $k$ at height $e^{-t}$, $t\ge0$, are
+\[
+ I_t=[-L_2(t),L_1(t)],\qquad K_t=[-d_2,d_1+\beta t].
+\]
+Both contain zero, so their symmetric difference has length equal to the sum of the two endpoint errors. Replacing the slopes $\beta_2,\beta_1$ in \eqref{levels} by $0,\beta$ adds at most $2\beta_2 t$ to this sum. Integration over heights gives
+\[
+ \int_{\R}|f-k|=\int_0^\infty e^{-t}|I_t\mathbin{\triangle}K_t|\dd t\le2V+2\beta_2 .
+\]
+
+Finally take the exponential density $k_0$ starting at $-d_2$ with scale $\beta$ and height $1/\beta$. Its level interval at height $e^{-t}$ for $t\ge0$ starts at the same point and has length $\beta(t-\log\beta)$. This is at most the length $\delta+\beta t$ for $k$, since $1-\beta+\beta\log\beta\ge0$ for $0<\beta\le1$. Above height one $k$ has no excess. Integrating the one-sided difference of level intervals therefore gives
+\[
+ \TV(k,k_0)=\int_{\R}(k-k_0)_+=\delta+\beta\log\beta\le\delta^2,
+\]
+by $\log\beta\le\beta-1$. Together these estimates give
+\[
+ d(f)\le V+\beta_2+\delta^2\le(17+563+14)\Delta<640\Delta .
+\]
+
+To see that the power one is optimal, take $f_\eps$ proportional to $e^{-x-\eps x^2}$ on $[0,\infty)$ as $\eps\downarrow0$. Its deficit is $O(\eps)$ by differentiation under the integral. Indeed for $0\le\eps\le1$ the density and its parameter derivative are bounded by a fixed polynomial times $e^{-x}$ on this half-line, and the same holds for the convolution and its derivative. Their entropy integrands can be differentiated using
+\[
+ f_\eps(x)\ge e^{-x-x^2},\qquad (f_\eps*f_\eps)(x)\ge xe^{-x-x^2}\quad(x>0),
+\]
+since the normalising integral is at most one and $t^2+(x-t)^2\le x^2$ for $0\le t\le x$. Thus the absolute logarithms are bounded by a constant times $1+x^2+|\log x|$.
+
+Expanding the numerator and denominator of the survival function $S_\eps$ gives, at each fixed $t>0$,
+\[
+ S_\eps(t)=e^{-t}\big(1-\eps(t^2+2t)+O_t(\eps^2)\big).
+\]
+In particular $S_\eps(1)S_\eps(3)-S_\eps(2)^2=-2e^{-4}\eps+O(\eps^2)$. This functional of the law is $4$-Lipschitz in total variation and vanishes for any right-facing exponential starting at or before $1$. Later starts miss the mass below $1$. A left-facing exponential either has no mass above $2$ or puts at least as much mass on $[1,2]$ as on $[0,1]$. Since $f_\eps\to\rho$ in $L^1$, these last alternatives give a fixed positive separation. Hence $d(f_\eps)$ is bounded below by a positive constant times $\eps$ for small $\eps$, proving the assertion.
+\end{proof}
+
+\section{Real orders}\label{real}
+
+We first prove \eqref{linear} in a neighbourhood of the exponential family for each centre in Theorem~\ref{neigh}. The main issue is that even after a choice of location and scale, the support can change. In particular, the first variation alone does not control a sequence of densities obtained by cutting off more and more distant tails. We treat changes at the finite endpoint and at infinity separately. A compactness argument will then give part~\textup{(a)} from the equality cases in Theorems~\ref{main} and~\ref{sh}.
+
+\subsection{The first variation}
+Write $g_{f,c}=f*f_c$ and $k_c=g_{\rho,c}$. For $s>0$,
+\[
+ k_c(s)=\begin{cases}
+ (e^{-s}-e^{-s/c})/(1-c),&0<c<1,\\
+ se^{-s},&c=1 ,
+ \end{cases}
+\]
+and $k_c=0$ on $(-\infty,0]$. For $p>1$ set $q=p-1$, $N=M_p(k_c)$ and
+\begin{align*}
+ H(x)&=\frac1{2N}\int_0^\infty e^{-y}
+   \big(k_c(x+cy)^q+k_c(cx+y)^q\big)\dd y ,\\
+ B_{p,c}(x)&=\frac{1+p e^{-qx}-2H(x)}q\qquad(x\ge0).
+\end{align*}
+One has $H(0)=1$. Indeed, on the positive half-line $\rho=k_c+c k_c'$ and $\rho_c=k_c+k_c'$, while $\int_0^\infty k_c^q k_c'=0$ by the boundary values. Thus each integral in the numerator at $x=0$ is $N$.
+
+At $(1,1)$ put
+\[
+ h(x)=\int_0^\infty e^{-y}\log k_1(x+y)\dd y-\int_0^\infty k_1\log k_1,\qquad
+ B_{1,1}(x)=1-x-2h(x).
+\]
+Then $(H(x)-1)/q\to h(x)$ and $B_{p,c}(x)\to B_{1,1}(x)$ as $(p,c)\to(1,1)$ with $p>1$. In fact, the convolution formula gives
+\begin{equation}\label{kcontrol}
+ se^{-s/c}\le k_c(s)\le c^{-1}se^{-s}\qquad(s>0).
+\end{equation}
+For $c$ bounded away from zero and $q$ bounded above, $(k_c(s)^q-1)/q$ is bounded in absolute value by a constant times $1+s+|\log s|$. At $s=x+cy$ or $cx+y$ with $x\ge0$, $y>0$, this is at most a constant times $1+x+y+|\log y|$. Now use dominated convergence in both the numerator of $H$ and
+\[
+ (N-1)/q=\int_0^\infty k_c(s)\frac{k_c(s)^q-1}{q}\dd s .
+\]
+These bounds also allow passage to the limit in the zeroth and first moments of $B_{p,c}$ against $\rho$.
+
+\begin{lemma}\label{strict}
+Suppose $c=1$ and $1\le p<\infty$, or $0<c<1$ and $p$ is an integer at least two. For every nonzero nonnegative convex function $v$ on $(0,\infty)$ with $v(1)=0$ and $\int_0^\infty e^{-x}v(x)\dd x<\infty$,
+\begin{equation}\label{sign}
+ \int_0^\infty e^{-x}v(x)B_{p,c}(x)\dd x>0 .
+\end{equation}
+The value $+\infty$ is allowed.
+\end{lemma}
+
+For $c=1$ and tests finite and continuous on $[0,\infty)$ with polynomial growth, this is the case of dimension one and two summands of \cite[Theorem~2.1(a)]{EP}. For $c=1$ and $p>1$ we use Pr\'ekopa's theorem and two crossings as in \cite[Lemmas~4.1 and~4.2]{EP}, here comparing directly with a log-convex function. For the Shannon variation see also \cite[Lemma~5.1]{EP}. We need tests which may be unbounded at zero. For unequal weights at integer orders we use the difference between the two sides of \eqref{super}.
+
+\begin{proof}
+For $p>1$ and $u=\rho\exp(-\eps v)$ on the positive half-line, extended by zero elsewhere, consider
+\begin{equation}\label{functional}
+ \frac{M_p(g_{u,c})}{N\,pM_p(u)(\int u)^p}.
+\end{equation}
+The logarithm of this ratio is $q$ times the deficit for $u/\int u$, since $M_p(\rho)=1/p$. At $\eps=0+$ its derivative is
+\[
+ -2p\int \rho vH+p^2\int \rho^p v+p\int\rho v
+ =pq\int\rho v B_{p,c}.
+\]
+Indeed the input derivative is $-\rho v$ in $L^1$ by domination, and differentiating the two convolution factors gives the two terms defining $H$. The powers can be differentiated under the integral since the input is bounded by $\rho$ and the output by $k_c$, with integrable bounds for the difference quotients from $\rho v$ and its convolutions. For affine tests small two-sided perturbations are also allowed by exponential decay. They change only mass and scale, so the derivative vanishes. Thus
+\begin{equation}\label{moments}
+ \int_0^\infty \rho(x)B_{p,c}(x)\dd x
+ =\int_0^\infty x\rho(x)B_{p,c}(x)\dd x=0,
+\end{equation}
+also at $(1,1)$ by the preceding limit.
+
+For $c=1$ and $p>1$ the two integrals in $H$ coincide, so $H$ is log-concave by Pr\'ekopa's theorem \cite[Theorem~6]{Prekopa73}. The function $1+p e^{-qx}$ is strictly log-convex. Hence $\log(2H/(1+p e^{-qx}))$ is strictly concave. Since $B_{p,1}(0)=1$, $B_{p,1}(x)\to1/q$ at infinity and its integral against $\rho$ is zero, $B_{p,1}$ has successive signs $+,-,+$ with exactly two zeros. At $(1,1)$ the same assertion follows from \eqref{moments} and strict convexity of $B_{1,1}$. Indeed $h(0)=0$ by the limit at zero, and $h$ is strictly concave since $\log k_1(s)=\log s-s$. Also $h(x)=-x+O(1+\log(1+x))$ as $x\to\infty$. In either case subtract from $v$ the line through its values at the two zeros. By convexity the remainder has the sign of $B_{p,1}$ wherever it is nonzero. It cannot vanish identically, since a nonnegative affine function with an interior zero is zero. By \eqref{moments} this proves \eqref{sign}, including the case of an infinite positive integral.
+
+Now let $p=n\ge2$ be an integer and $0<c<1$. Write $T_\eps$ for the spacing integral formed with $u$, and $M_\eps=T_\eps(0)$. Put $w=cRt$. The factor on the right in \eqref{fullmix} at $\lambda=c$ is $nN$ by equality for $\rho$. Apply the spacing comparisons to the log-concave density $u/\int u$ and rescale. Since $n!\int T_\eps=(\int u)^n$, the proof of Theorem~\ref{main} gives
+\begin{align*}
+ &M_n(g_{u,c})-NnM_n(u)(\textstyle\int u)^n\\
+ &\hspace{12mm}\ge n!\int_{\R_+^{n-1}}
+ [T_\eps(t)T_\eps(w)-M_\eps T_\eps(t+w)]\dd t .
+\end{align*}
+The integrand is nonnegative and vanishes at $\eps=0$. By \eqref{expgaps}, at fixed gaps the integration variable for $T_0$, under the normalised product density, has the exponential law of rate $n$. Let $Z_n$ have this law. The right derivative of the integrand at zero, divided by $T_0(t)T_0(w)$, is
+\[
+ \sum_{j=1}^n\E\big[v(Z_n+u_j(t)+u_j(w))+v(Z_n)
+                   -v(Z_n+u_j(t))-v(Z_n+u_j(w))\big].
+\]
+The differentiations are valid since for $a\ge0$,
+$\int_0^\infty e^{-nz}v(z+a)\dd z\le e^{na}\int_0^\infty \rho v$.
+Every summand is nonnegative by convexity. To see strictness in the last one, take $0<l<r$ with $v'_+(l)<v'_+(r)$, possible since $v$ is nonaffine. For $0<Z_n<l/2$ and shifts $a=u_n(t)>r$, $b=u_n(w)>r$, the last difference equals
+\[
+ \int_0^a\big(v'_+(Z_n+b+s)-v'_+(Z_n+s)\big)\dd s>0
+\]
+by restriction to $0<s<l/2$. These shifts occur on a set of positive measure since $b=ca$. Divide the integral inequality by $\eps$ and apply Fatou's lemma. The left side before division has strictly positive right derivative at zero. As the numerator and denominator in \eqref{functional} agree and are positive at zero, this proves \eqref{sign}.
+\end{proof}
+
+\subsection{Normalisation near the exponential}\label{local}
+In the fixed-direction theorem of \cite{EP}, the size of the perturbation may depend on the direction \cite[Remark~2.2]{EP}. A uniform local theorem under a bound on weighted curvature is proposed in \cite[\S11]{EP}. Here we seek a single neighbourhood in total variation, allowing the support to move. The truncations of \cite[Theorem~2.5]{EP} and, below order one, of \cite{Kang} illustrate how missing mass can escape to infinity.
+
+We prove the local assertion for each centre $(p_*,c_*)$ of Lemma~\ref{strict}. First, $d(f)=0$ implies that $f$ is in the exponential family. Indeed take approximating exponentials of a fixed orientation along a subsequence. Their first and third quartiles converge to those of $f$, since its distribution function is continuous and strictly increasing on the interior of the support. The two quartiles determine the translation and scale, with a finite, nonzero limiting scale. This proves the assertion by uniqueness of the limiting law.
+
+If the local assertion fails, we can take a sequence with
+\[
+ (p,c)\to(p_*,c_*),\qquad 0<d(f)\to0,\qquad
+ D_{p,c}(f)<d(f)/j
+\]
+at index $j$. We may assume $p>1$. At any term with $p=1$ choose $1<p<1+1/j$ changing $D_{p,c}(f)$ by less than $d(f)/j$. Continuity for that fixed $f,c$ follows by the exponential bounds and dominated convergence for $(z^p-z)/(p-1)$, which is bounded in absolute value by a constant times $\sqrt z$ for bounded $z\ge0$ and $1<p\le2$.
+
+Choosing approximating exponentials and making affine changes gives $f\to\rho$ in $L^1$. Along a subsequence $\log f\to-x$ uniformly on compact subintervals of $(0,\infty)$. Indeed take a subsequence converging almost everywhere. For each compact interval choose two points of convergence bracketing it for a lower chord bound, and two further points of convergence on its left for an extrapolated upper chord bound. Both lines converge uniformly there to $-x$. The supporting slopes at $1$ then tend to $-1$ by the bounds from secants on either side. If a supporting line there is $A-\kappa x$, then $\kappa\to1$ and $A\to0$. In the new coordinate $z=\kappa x+\log\kappa-A$ the density is $f(x)/\kappa\le e^{-z}$. This change tends to the identity and preserves convergence to $\rho$ in $L^1$ and locally uniformly on $(0,\infty)$. Relabel the density and the coordinate so that
+\[
+ f(x)\le e^{-x}\quad(x\in\R),\qquad f(z_f)=e^{-z_f}\quad\text{for some }z_f\to1 .
+\]
+In particular, with $\tau=\TV(f,\rho)$,
+\begin{equation}\label{tau}
+ d(f)\le\tau=\int_{x<0} f(x)\dd x=\int_{x>0}(\rho(x)-f(x))\dd x\longrightarrow0.
+\end{equation}
+Write $(f-\rho)\dd x=\tau(\mu_--\mu_+)$ where $\mu_-,\mu_+$ are probability measures on the negative and positive half-lines, respectively.
+
+On $x>0$ put $f(x)=e^{-x}(1-u(x))$. Then $0\le u\le1$ and $u$ is nonincreasing up to $z_f$ and nondecreasing thereafter by log-concavity of $e^x f(x)$. For small $\tau$, $u(4\tau)(1-e^{-4\tau})\le\tau$, so $u(4\tau)\le1/3$ and $f(4\tau)\ge1/2$. We must have $f(-4\tau)\le1/4$, since otherwise by log-concavity the mass on $[-4\tau,0]$ would exceed $\tau$. Extending the secant of $\log f$ to the left gives
+\[
+ f(-4\tau-s)\le\tfrac14\exp(-s\log 2/(8\tau))\qquad(s>0).
+\]
+This also holds if $f(-4\tau)=0$, by the interval support. On the right $\mu_+([s,\infty))\le\min(1,e^{-s}/\tau)$. Integrating these bounds gives, for each fixed $K>0$,
+\begin{equation}\label{outside}
+ \int |x|e^{K|x|}\dd\mu_-(x)=O_K(\tau),\qquad
+ \int x\dd\mu_+(x)\le1+\log(1/\tau).
+\end{equation}
+
+On the compactified half-line $[0,\infty]$ take a weakly convergent subsequence of $\mu_+$. Its limit is of the form
+\begin{equation}\label{loss}
+ m_0\delta_0+v(x)e^{-x}\dd x+m_\infty\delta_\infty,
+\end{equation}
+where $v\ge0$ is convex on $(0,\infty)$ with $v(1)=0$. Indeed, on a compact interval in $(0,\infty)$ enlarged to contain $z_f$, the monotonicity on either side of $z_f$ gives $u=O(\tau)$ by integrating $ue^{-x}$ on fixed intervals just to the left and right. Thus $-\log(1-u)/\tau$ is convex and locally uniformly bounded there. Secant bounds on slightly larger compact intervals give equicontinuity. A further subsequence converges locally uniformly to a convex function $v$ with $v(1)=0$, and $u/\tau$ has the same limit. Since $\dd\mu_+=e^{-x}(u/\tau)\dd x$, this identifies the entire interior part of the limit. In particular $\int \rho v\le1$.
+
+\subsection{A lower bound uniform down to order one}\label{power}
+Recall that $q=p-1>0$ and $N=M_p(k_c)$. Write
+\[
+ A_j=\frac{M_p(g_{f,c})/N-pM_p(f)}{pq\tau}
+    =M_p(f)\frac{\exp(qD_{p,c}(f))-1}{q\tau}.
+\]
+Our sequence has $D_{p,c}(f)<2\tau/j$, so $\limsup A_j\le0$. Indeed $q$ is bounded, $pM_p(f)\to1$ by \eqref{tau}, \eqref{outside} and $f(x)\le e^{-x}$, and $(\exp(2q\tau/j)-1)/(q\tau)=O(1/j)$. For the input power convergence, on $x>0$ the difference of the powers is bounded by $p(\rho-f)$, and on $x<0$ the integral of $f^p$ is at most $\tau\int e^{q|x|}\dd\mu_-$.
+
+To bound $A_j$ from below, put
+\[
+ G(s)=k_c(s)+\tau^3e^{-|s|},\qquad
+ \widetilde H(x)=\frac1{2N}\int_0^\infty e^{-y}
+     \big(G(x+cy)^q+G(cx+y)^q\big)\dd y \quad(x\in\R).
+\]
+The positive term in $G$ will allow us to divide the error by $q$ even on the negative half-line. Define
+\[
+ L_q(u)=\frac{1-(1-u)^{1+q}}{u}\quad(0<u\le1),\qquad L_q(0)=1+q .
+\]
+We claim
+\begin{align}
+ A_j\ \ge\ &
+ \int\frac{2\widetilde H(x)-1-f(x)^q}{q}\dd\mu_-(x)\nonumber\\
+ &+\int\frac{1-2\widetilde H(x)+e^{-qx}L_q(u(x))}{q}\dd\mu_+(x)+o(1).
+ \label{dual}
+\end{align}
+
+Indeed convexity of the power gives
+\[
+ M_p(g_{f,c})\ge p\int G^q g_{f,c}-q\int G^p .
+\]
+Expand $g_{f,c}$ using $f=\rho+\xi$. The constant term is at least $N-O(q\tau^3)$, since $G\ge k_c$ and $\int(G^p-k_c^p)=O(\tau^3)$ by boundedness. The linear term is $2pN\int\widetilde H(x)\xi(x)\dd x$. In the quadratic term $p\int G^q(\xi*\xi_c)$ we may replace $G^q$ by $G^q-1$ since $\int\xi=0$. The bounds $\tau^3e^{-|s|}\le G(s)\le C$ imply
+\[
+ |G(s)^q-1|\le C' q(1+|s|+|\log\tau|).
+\]
+Throughout these estimates $p$ is bounded and $c$ bounded away from zero, so $N$ stays bounded away from zero by \eqref{kcontrol}. Since $|\xi|\dd x=\tau(\mu_-+\mu_+)$, \eqref{outside} bounds the quadratic term in absolute value by $O(q\tau^2(1+|\log\tau|))$. For the input we have the exact identity
+\[
+ pM_p(f)=1+p\tau\left(\int f(x)^q\dd\mu_-(x)
+              -\int e^{-qx}L_q(u(x))\dd\mu_+(x)\right).
+\]
+Combining and inserting cancelling unit masses gives \eqref{dual}, with errors after division bounded by $O(\tau^2+\tau(1+|\log\tau|))$.
+
+\subsection{The two endpoints}\label{ends}
+Denote the two integrals on the right of \eqref{dual} by $I_-$ and $I_+$ respectively. We show that their sum has strictly positive lower limit along a subsequence, contradicting $\limsup A_j\le0$.
+
+On compact subsets of $[0,\infty)$,
+\begin{equation}\label{kernelconv}
+ \frac{\widetilde H-1}{q}\longrightarrow
+ \begin{cases}
+ (H_*-1)/(p_*-1),&p_*>1,\\
+ h,&p_*=1,
+ \end{cases}
+\end{equation}
+uniformly, where $H_*$ is $H$ at $(p_*,c_*)$. Indeed write $G^q=1+q(G^q-1)/q$ and use the formula for $(N-1)/q$ above. At the two arguments of $G$ and for $x$ in such a compact set, \eqref{kcontrol} and $G\ge k_c$ bound the divided difference by a constant times $1+y+|\log y|$. The same domination works along every convergent sequence of $x$ in the set, giving uniformity by compactness. The limit in \eqref{kernelconv} vanishes at zero.
+
+We first consider $I_-$. For $s\ge0$, a scale $a\in\{c,1\}$ and $F_q=(G^q-1)/q$, a change of variables gives
+\[
+ \int_0^\infty e^{-y}F_q(ay-s)\dd y
+ =e^{-s/a}\int_0^\infty F_q(v)\frac{e^{-v/a}}a\dd v
+  +\int_{-s}^0 F_q(v)\frac{e^{-(v+s)/a}}a\dd v .
+\]
+The first integral on the right is bounded before its prefactor. The last term is $O(s(1+|\log\tau|))$ since $G(v)=\tau^3e^v$ there, the weight has mass at most $\min(1,s/a)$ and $|v|\le s$. Thus the difference from the value at $s=0$ is $O(s(1+|\log\tau|))$. Apply \eqref{outside} with shifts $|x|$ and $c|x|$ and then \eqref{kernelconv} at zero to obtain
+\[
+ \int\frac{\widetilde H(x)-1}{q}\dd\mu_-(x)\longrightarrow0 .
+\]
+Since $f(x)\le e^{|x|}$ on $x<0$, the negative part of $(1-f^q)/q$ has integral $O(\tau)$ by \eqref{outside}. This gives $\liminf I_-\ge0$. Moreover, if $I_-\to0$ then
+\begin{equation}\label{minus}
+ \mu_-(\{f\le3/4\})\longrightarrow0,
+\end{equation}
+since $(1-(3/4)^q)/q$ is bounded below by a positive constant for bounded $q>0$.
+
+For $I_+$ write its integrand as
+\[
+ J_0(x)+e^{-qx}\frac{L_q(u(x))-1}{q},\qquad
+ J_0(x)=\frac{1-2\widetilde H(x)+e^{-qx}}{q}.
+\]
+The second term is nonnegative. By \eqref{kernelconv}, $J_0$ converges locally uniformly on $[0,\infty)$ to a continuous function vanishing at zero. On each compact subinterval of $(0,\infty)$ the full integrand converges uniformly to $B_{p_*,c_*}$, since $u\to0$ uniformly there and
+\[
+ \frac{L_q(u)-1}{q}=(1-u)\frac{1-(1-u)^q}{qu}
+\]
+extends continuously near $u=0$ also at $q=0$, with value $1$ at $u=0$.
+
+There is a constant $\eta>0$ such that $J_0(x)\ge\eta$ for all sufficiently large $x$ and $j$. When $p_*>1$ this follows from uniform exponential decay of $\widetilde H$. For $p_*=1$ we have $c\to1$. From \eqref{kcontrol}, $G(s)\le C(1+s)e^{-s}$ on $s\ge0$, and $N^{-1}\le\exp(Cq)$ since $(N-1)/q$ is bounded. For $0<q\le1$ Jensen's inequality for the concave power, applied to the two integrals defining $\widetilde H$, gives
+\[
+ \widetilde H(x)\le\exp\big(q(C'+\log(1+x)-cx)\big)\le e^{-3qx/4}
+\]
+for large $x,j$. Indeed each argument of $G$ lies between $cx$ and $x+y$, and $c$ is eventually at least $7/8$. Thus, with $z=e^{-qx/4}$,
+\[
+ 1+e^{-qx}-2\widetilde H(x)\ge1+z^4-2z^3
+   =1-z^2+z^2(1-z)^2\ge 1-e^{-qx/2}.
+\]
+For $x\ge R>0$ the last expression divided by $q$ is at least $(1-e^{-qR/2})/q\to R/2$, as required.
+
+It follows that
+\[
+ \liminf I_+\ \ge\ \int_0^\infty e^{-x}v(x)B_{p_*,c_*}(x)\dd x+\eta m_\infty .
+\]
+Indeed first integrate on $[r,R]$ with $0<r<R$ using \eqref{loss} and uniform convergence. There are no atoms at these endpoints. Above $R$ sufficiently large retain the lower bound $\eta$, and below $r$ use the lower bound from $J_0$, whose possible negative part tends uniformly to zero as $j\to\infty$ and then $r\downarrow0$. Let $r\downarrow0$ and $R\uparrow\infty$. This also proves the assertion for an infinite interior integral.
+
+By Lemma~\ref{strict}, \eqref{dual} and $\limsup A_j\le0$, we must have $v=0$, $m_\infty=0$ and $I_-\to0$. Thus $m_0=1$. By \eqref{minus} there is a negative point with $f>3/4$ for large $j$. Since $f(1/4)\to e^{-1/4}>3/4$, log-concavity gives $f\ge3/4$ on $[0,1/4]$. Here $u\le1/4$ on the positive side, so
+\[
+ e^{-qx}\frac{L_q(u(x))-1}{q}
+\]
+is bounded below by a fixed positive constant on $(0,1/4]$ by continuity, including the limit $q=0$. This interval carries $\mu_+$-mass tending to one. The integral of $J_0$ has nonnegative lower limit by its compact convergence, its limit at zero and its tail bound. This contradicts \eqref{dual}. We have proved the local estimate at every centre in Lemma~\ref{strict}. This proves Theorem~\ref{neigh}\textup{(b)}.
+
+\subsection{From local to global}
+\begin{proof}[Proof of Theorem~\ref{neigh}\textup{(a)}]
+If the assertion fails at one of the stated centres, there is a sequence of parameters tending to that centre with $D_{p,c}(f)<d(f)/j$ at index $j$. Again $d(f)>0$. Normalise the densities to peak one and mode zero. They are unimodal, bounded by one, and $f(\pm2)\le1/2$ by integration between the mode and either point. Extrapolation of the two secants of $\log f$ therefore gives $f(x)\le2^{-|x|/2}$ for $|x|\ge2$.
+
+Monotone subsequence selection on the two half-lines and dominated convergence give convergence almost everywhere and in $L^1$ along a subsequence to a probability density $f_*$. By weak closure of log-concave measures and the density characterisation \cite[Proposition~3.6 and Theorem~2.7]{SW14}, $f_*$ has a log-concave version. The convolutions $g_{f,c}$ converge uniformly to $g_{f_*,c_*}$ by $L^1$ convergence, continuity of dilation in $L^1$ and the common uniform bounds on the factors. They have a common exponential upper bound, by splitting the convolution integral according as $|x|\ge|s|/2$ or $|s-x|\ge|s|/2$ at argument $s$. The same bounds apply to the exponential comparisons. Hence all entropy terms converge, including at order one. Indeed $(z^p-z)/(p-1)$, extended at $p=1$ by $z\log z$, is bounded by $C\sqrt z$ in absolute value for bounded $z\ge0$ and $p$ in a compact interval starting at one. At $p\to1$ use also $\log M_p/(M_p-1)\to1$ with the continuous value at one.
+
+Since $d(f)\le1$, the limiting deficit is nonpositive. By Theorem~\ref{main} or Theorem~\ref{sh} it is zero, and $f_*$ belongs to the exponential family. Thus $d(f)\to0$, contradicting the local estimate just proved.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{EP}
+Anonymous (Evidence Press),
+\emph{Exponential laws and a sharp directional transition in R\'enyi entropy growth},
+version 0.1.0-candidate, manuscript dated 25 November 2026,
+deposited on Zenodo on 1 December 2026,
+\href{https://doi.org/10.5281/zenodo.24730188}{doi:10.5281/zenodo.24730188}.
+
+\bibitem{Burkschat09}
+M.~Burkschat,
+\href{https://doi.org/10.1016/j.jmva.2008.10.008}{\emph{Multivariate dependence of spacings of generalized order statistics}},
+J. Multivariate Anal. \textbf{100} (2009), no.~6, 1093--1106.
+
+\bibitem{FL}
+Z.~Fu and J.~Li,
+\emph{A reverse entropy power inequality for i.i.d. log-concave random variables},
+preprint, \arx{2510.09206v4}, 9 November 2026.
+First version 10 October 2025.
+
+\bibitem{FL2}
+Z.~Fu and J.~Li,
+\emph{R\'enyi entropy increments of weighted log-concave sums and differences},
+\arx{2612.29233v1}, 17 December 2026.
+
+\bibitem{HZZZ}
+B.-X. Han, G.~Zhan, C.~Zhou and Z.-N. Zhu,
+\emph{Sharp Rogers--Shephard inequalities for R\'enyi entropy},
+\arx{2610.15716v1}, 11 October 2026.
+
+\bibitem{Kang}
+M.~Kang,
+\emph{Failure of the exponential R\'enyi-increment threshold below one},
+\href{https://mathdb.com/abs/2611.00031v1}{MathDB 2611.00031v1}, 4 November 2026.
+
+\bibitem{KK95}
+S.~C. Kochar and S.~N.~U.~A. Kirmani,
+\href{https://doi.org/10.1016/0378-3758(94)00095-D}{\emph{Some results on normalized spacings from restricted families of distributions}},
+J. Statist. Plann. Inference \textbf{46} (1995), no.~1, 47--57.
+
+\bibitem{Li18}
+J.~Li,
+\href{https://doi.org/10.4064/sm170521-5-8}{\emph{R\'enyi entropy power inequality and a reverse}},
+Studia Math. \textbf{242} (2018), no.~3, 303--319.
+
+\bibitem{Lopez}
+O.~L\'opez-Alfonso,
+\emph{Verification program for ``The Entropy Increment for Log-Concave Densities on the Real Line''},
+version 1.0.0 (software), Zenodo, 23 December 2026,
+\href{https://doi.org/10.5281/zenodo.25554361}{doi:10.5281/zenodo.25554361}.
+
+\bibitem{MT}
+J.~Melbourne and T.~Tkocz,
+\href{https://doi.org/10.1109/TIT.2020.3024025}{\emph{Reversal of R\'enyi entropy inequalities under log-concavity}},
+IEEE Trans. Inform. Theory \textbf{67} (2021), no.~1, 45--51.
+
+\bibitem{Prekopa73}
+A.~Pr\'ekopa,
+\href{https://rutcor.rutgers.edu/Prekopa/pdf/SCIENT2.pdf}{\emph{On logarithmic concave measures and functions}},
+Acta Sci. Math. (Szeged) \textbf{34} (1973), 335--343.
+
+\bibitem{Renyi53}
+A.~R\'enyi,
+\href{https://doi.org/10.1007/BF02127580}{\emph{On the theory of order statistics}},
+Acta Math. Acad. Sci. Hungar. \textbf{4} (1953), 191--231.
+
+\bibitem{SW14}
+A.~Saumard and J.~A. Wellner,
+\href{https://doi.org/10.1214/14-SS107}{\emph{Log-concavity and strong log-concavity: A review}},
+Statist. Surv. \textbf{8} (2014), 45--114.
+
+\end{thebibliography}
+\end{document}

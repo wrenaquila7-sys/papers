@@ -4,6 +4,8 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
+| Edge isoperimetry for permutations under all transpositions | deposit pending | 2026-12-26 | [papers/new-edge-isoperimetry-transpositions](papers/new-edge-isoperimetry-transpositions) |
+| Sharp entropy bounds at integer Rényi orders for positive sums of two i.i.d. log-concave variables | deposit pending | 2026-12-26 | [papers/new-renyi-integer-order-sums](papers/new-renyi-integer-order-sums) |
 | Sharp vertex isoperimetry for permutations under transpositions | deposit pending | 2026-12-26 | [papers/new-permutation-vertex-isoperimetry](papers/new-permutation-vertex-isoperimetry) |
 | The ball-to-shell transition for the Robin Laplacian with negative boundary parameter in high dimension | deposit pending | 2026-12-26 | [papers/new-robin-ball-to-shell](papers/new-robin-ball-to-shell) |
 | Sharp asymptotics for vertex isoperimetry in Johnson graphs | deposit pending | 2026-12-25, revised 2026-12-26 | [papers/new-johnson-vertex-isoperimetry](papers/new-johnson-vertex-isoperimetry) |
