@@ -36,7 +36,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 | Lattice points, diameter and the two radius conjectures of Wills | deposit pending | 2026-12-21 | [papers/new-wills-radius-conjectures](papers/new-wills-radius-conjectures) |
 | Unit gaps, lattice points and totally separable balls in dimension 24 | deposit pending | 2026-12-21 | [papers/new-wills-dimension-24](papers/new-wills-dimension-24) |
 | Erasure bounds for Renyi information combining with quantum side information | deposit pending | 2026-12-21 | [papers/new-renyi-erasure](papers/new-renyi-erasure) |
-| Bezdek's conjectures on the intrinsic volumes of ball bodies | deposit pending | 2026-12-21 | [papers/new-bezdek-ball-bodies](papers/new-bezdek-ball-bodies) |
+| Bezdek's conjectures on the intrinsic volumes of ball bodies | deposit pending | 2026-12-21, revised 2026-12-26 | [papers/new-bezdek-ball-bodies](papers/new-bezdek-ball-bodies) |
 | Sharp asymptotics for the log-Sobolev constant of the multislice | deposit pending | 2026-12-21 | [papers/new-multislice-log-sobolev](papers/new-multislice-log-sobolev) |
 | The Aldous–Fill stationary cover-time bound at small and large orders | [2612.05108v1](https://hexagonmath.org/abs/2612.05108v1) | 2026-12-21 | [papers/2612.05108](papers/2612.05108) |
 | Sharp entropy bounds for fermionic reduced density matrices | [2612.05730v1](https://hexagonmath.org/abs/2612.05730v1) | 2026-12-22 | [papers/2612.05730](papers/2612.05730) |
