@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Arithmetic, closures, examples and an experiment for the paper on lattice-convex sets that miss a residue class.
 
-Usage:  python3 missed.py            (prints the five parts and the checks, a few minutes on one core)
+Usage:  python3 missed.py            (prints the five parts and the checks, about one minute on one core)
 
 For a finite lattice-convex set A in Z^3 and q >= 1, N_q(A) is the number of classes modulo q that A meets. A pair
 (r, s) with r < s is monotone if N_s(A) / s^3 <= N_r(A) / r^3 for every such A.
 
 Part 1  the numerical facts quoted in the proofs
-Part 2  the finite facts quoted in the sections on the moduli 5 and 7 and on the modulus 3
+Part 2  the finite facts quoted in Section 8 on the modulus 3 and in Remark 7.6
 Part 3  the closures of Section 12 from one list of named families, computed in two ways
 Part 4  the examples and the simplices S_(3,r)
-Part 5  the ratio N_(jr) / (j^2 N_r) on families of sets given by inequalities (Section 3.7)
+Part 5  the ratio N_(jr) / (j^2 N_r) on families of sets given by inequalities (Section 3.7), then
+        N_s / s^3 <= N_r / r^3 for pairs of Theorem 1.5(b) and the cells of Proposition 13.1
 
 All tests use exact integer or rational arithmetic. Every line that begins with CHECK states a fact, and the program
 stops with the exit status 1 at the first one that does not hold.
@@ -18,6 +19,7 @@ stops with the exit status 1 at the first one that does not hold.
 import hashlib
 import sys
 from fractions import Fraction
+from functools import reduce
 from itertools import combinations, permutations, product
 from math import comb, gcd
 
@@ -115,15 +117,66 @@ def part1():
     # L_r
     print("  L_r for r = 3, ..., 13: %s" % " ".join(str(L(r)) for r in range(3, 14)))
     check("L_3 = 17, L_4 = 32, L_5 = 53, L_6 = 81", [L(r) for r in range(3, 7)] == [17, 32, 53, 81])
-    # the proof of Theorem 1.5
-    check("in the proof of Theorem 1.5: (j - 1)^3 - j^2 = j^2 (j - 4) + 3 j - 1 > 0 for j = 4, ..., 50",
+    # the proof of Theorem 1.5(a)
+    check("in the proof of Theorem 1.5(a): (j - 1)^3 - j^2 = j^2 (j - 4) + 3 j - 1 > 0 for j = 4, ..., 50",
           all((j - 1) ** 3 - j * j == j * j * (j - 4) + 3 * j - 1 > 0 for j in range(4, 51)))
-    check("Theorem 1.5: for 2 <= r < s <= 300 the condition s <= j r and s^3 >= j^2 r^3 for some j >= 2 holds exactly "
-          "when 4 r^3 <= s^3 <= 8 r^3 or s^3 >= 9 r^3",
-          all(every_multiplier(r, s) == (4 * r ** 3 <= s ** 3 <= 8 * r ** 3 or s ** 3 >= 9 * r ** 3)
-              for s in range(3, 301) for r in range(2, s)))
-    check("every pair (12, s) with 20 <= s <= 1000 is a pair of Theorem 1.5, and (12, 19) is not",
-          all(every_multiplier(12, s) for s in range(20, 1001)) and not every_multiplier(12, 19))
+    check("Theorem 1.5(a): for 2 <= r < s <= 300 the condition s <= j r and s^3 >= j^2 r^3 for some j >= 2 holds "
+          "exactly when 4 r^3 <= s^3 <= 8 r^3 or s^3 >= 9 r^3",
+          all(every_multiplier(r, s) == part_a(r, s) for s in range(3, 301) for r in range(2, s)))
+    # the proof of Theorem 1.5(b) in Section 13 and the paragraph after it
+    check("in the proof of Theorem 1.5(b) in Section 13: 19^3 = 6859 >= 5324 = 4 * 11^3 and 23^3 = 12167 "
+          ">= 11979 = 9 * 11^3",
+          19 ** 3 == 6859 >= 5324 == 4 * 11 ** 3 and 23 ** 3 == 12167 >= 11979 == 9 * 11 ** 3)
+    check("in the same proof: for 12 <= r <= 300 and 8 <= k <= 300 the inequality (r - 3) k >= 8 (r - 3) >= 6 r holds, that is, "
+          "r k >= 3 (2 r + k), and the pair (r, r + k) is one of Theorem 1.5(b)",
+          all((r - 3) * k >= 8 * (r - 3) >= 6 * r and r * k >= 3 * (2 * r + k) and part_b(r, r + k)
+              for r in range(12, 301) for k in range(8, 301)))
+    check("in the same proof: for 2 <= r <= 11 and s - r >= 8 (s <= 300) the pair is one of part (a), with s^3 >= 4 r^3 "
+          "if s <= 2 r and s^3 >= 9 r^3 if s > 2 r",
+          all(part_a(r, s) and (s ** 3 >= 4 * r ** 3 if s <= 2 * r else s ** 3 >= 9 * r ** 3)
+              for r in range(2, 12) for s in range(r + 8, 301)))
+    check("the pairs (6 k, 6 k + 6): both sides of the inequality of part (b) are equal to 36 k, for 1 <= k <= 100",
+          all(6 * k * 6 == 36 * k == 3 * (12 * k + 6 - gcd(6 * k, 6 * k + 6)) for k in range(1, 101)))
+    check("for 2 <= r < s <= 300 every pair with s - r >= 8 is a pair of part (a) or of part (b) of Theorem 1.5",
+          all(pair_of_theorem(r, s) for s in range(3, 301) for r in range(2, s - 7)))
+    mid = [(r, s) for s in range(3, 301) for r in range(2, s) if 8 * r ** 3 < s ** 3 < 9 * r ** 3]
+    check("after that proof: 25^3 = 15625 >= 15552 = 9 * 12^3, and (2 r + 1)^3 >= 9 r^3 exactly for r <= 12 (r <= 300)",
+          25 ** 3 == 15625 >= 15552 == 9 * 12 ** 3
+          and all(((2 * r + 1) ** 3 >= 9 * r ** 3) == (r <= 12) for r in range(1, 301)))
+    check("for s <= 300 every pair with 8 r^3 < s^3 < 9 r^3 is a pair of Theorem 1.5(b), the first of them is "
+          "(13, 27), and each of them has s >= 2 r + 1, r >= 13 and s - r > r (%d pairs)" % len(mid),
+          mid and all(part_b(r, s) and s >= 2 * r + 1 and r >= 13 and s - r > r for (r, s) in mid)
+          and min(mid, key=lambda p: (p[1], p[0])) == (13, 27) and min(mid) == (13, 27))
+    check("every pair (12, s) with 20 <= s <= 1000 is a pair of Theorem 1.5, and (12, 19) is a pair of neither part",
+          all(pair_of_theorem(12, s) for s in range(20, 1001)) and not pair_of_theorem(12, 19))
+    # the integers of Section 14
+    ks = range(2, 151)
+    check("in the proof of Theorem 14.1: binom(r + 2, 2) - 2 = 2 k^2 + 5 k + 1 for r = 2 k + 1, k = 2, ..., 150",
+          all(comb(2 * k + 3, 2) - 2 == 2 * k * k + 5 * k + 1 for k in ks))
+    check("in its last display, for r = 2 k + 1 with 2 <= k <= 150: 2 k^2 + 5 k + 1 + k (R - 1) - r R = 2 k^2 + 4 k + 1 - (k + 1) R "
+          ">= k for 1 <= R <= r, with equality at R = r, and 2 k^2 + 5 k + 1 + k r - r^2 = 2 k, so that binom(r + 2, 2) - 2 + "
+          "k min(r, R - 1) >= r min(r, R) for 1 <= R <= 3 r",
+          all(2 * k * k + 5 * k + 1 + k * (R - 1) - (2 * k + 1) * R == 2 * k * k + 4 * k + 1 - (k + 1) * R >= k
+              for k in ks for R in range(1, 2 * k + 2))
+          and all(2 * k * k + 4 * k + 1 - (k + 1) * (2 * k + 1) == k for k in ks)
+          and all(2 * k * k + 5 * k + 1 + k * (2 * k + 1) - (2 * k + 1) ** 2 == 2 * k for k in ks)
+          and all(comb(2 * k + 3, 2) - 2 + k * min(2 * k + 1, R - 1) >= (2 * k + 1) * min(2 * k + 1, R)
+                  for k in ks for R in range(1, 6 * k + 4)))
+    check("the case r = 5 of that proof: k = 2, h = 25, binom(7, 2) - 2 = 19 and 19 + 10 = 29 > 25",
+          comb(7, 2) - 2 == 19 and 19 + 10 == 29 > 25 == 5 ** 2)
+    tri = [(i, j) for i in range(6) for j in range(6) if i + j <= 5]
+    cls = {(i % 5, j % 5) for (i, j) in tri}
+    same = [p for p in tri if (p[0] % 5, p[1] % 5) == (0, 0)]
+    check("Lemma 14.3(b): the points 5 t_1 + i (t_2 - t_1) + j (t_3 - t_1) with i, j >= 0 and i + j <= 5 are 21, and "
+          "for a basis t_2 - t_1, t_3 - t_1 of Z^2 their classes modulo 5 are 19, the classes of (i, j) = (0, 0), (5, 0), (0, 5) "
+          "being the only ones that coincide",
+          len(tri) == 21 and len(cls) == 19 and sorted(same) == [(0, 0), (0, 5), (5, 0)]
+          and len(tri) - len(cls) == len(same) - 1)
+    check("Corollary 14.9: (r - 1) / (r - 4) is 4 for r = 5, 2 for r = 7 and less than 2 for odd r with "
+          "9 <= r <= 301, and at most r - 1 for every odd r with 5 <= r <= 301",
+          Fraction(4, 1) == Fraction(5 - 1, 5 - 4) and Fraction(7 - 1, 7 - 4) == 2
+          and all(Fraction(r - 1, r - 4) < 2 for r in range(9, 302, 2))
+          and all(Fraction(r - 1, r - 4) <= r - 1 for r in range(5, 302, 2)))
     roots = [(Fraction(4), 3), (Fraction(9), 3)]
     expected_roots = ["1.587", "2.080"]
     # Proposition 12.4 and Table 3
@@ -997,7 +1050,7 @@ def part2():
 # ------------------------------------------------------------------------------------------------------------------
 # Part 3.  The closures of Section 12.  Every generator is one entry of the list FAMILIES:
 # (name, description, predicate on (r, s), kind).  The families of kind "base" generate the base set B.  They follow
-# easily from statements that were public before this paper, and a base family is added by one more entry of this
+# easily from statements that were public before the first version of this paper, and a base family is added by one more entry of this
 # kind.  B+ is generated by
 # the families of the kinds "base" and "on".  A family of kind "off" is a consequence of an inequality that is not
 # proved here, and it is used only for the conditional counts.  The pairs that the paper obtains are those of B+
@@ -1047,6 +1100,20 @@ def every_multiplier(r, s):
     return any(s <= j * r and s ** 3 >= j * j * r ** 3 for j in range(2, s + 1))
 
 
+def part_a(r, s):
+    """the pairs of Theorem 1.5(a), by the equivalent description of that part"""
+    return 4 * r ** 3 <= s ** 3 <= 8 * r ** 3 or s ** 3 >= 9 * r ** 3
+
+
+def part_b(r, s):
+    """the pairs of Theorem 1.5(b): r (s - r) >= 3 (r + s - gcd(r, s))"""
+    return r * (s - r) >= 3 * (r + s - gcd(r, s))
+
+
+def pair_of_theorem(r, s):
+    return part_a(r, s) or part_b(r, s)
+
+
 FAMILIES = [
     ("mult", "Lemma 2.3(a)  s is a multiple of r", lambda r, s: s % r == 0, "base"),
     ("Aqu", "[Aqu]  the pair (2, 3)", lambda r, s: (r, s) == (2, 3), "base"),
@@ -1060,8 +1127,9 @@ FAMILIES = [
      from_three, "base"),
     ("caps", "Proposition 2.20  s^3 >= 13 r^3 (the caps 13 and floor(3 j^2 / 2))",
      lambda r, s: s ** 3 >= 13 * r ** 3, "base"),
-    ("TA", "Theorem 1.5, from Theorem 1.1  s <= j r and s^3 >= j^2 r^3 for some j >= 2", every_multiplier,
+    ("TA", "Theorem 1.5(a), from Theorem 1.1  s <= j r and s^3 >= j^2 r^3 for some j >= 2", every_multiplier,
      "on"),
+    ("TB", "Theorem 1.5(b), Section 13  r (s - r) >= 3 (r + s - gcd(r, s))", part_b, "on"),
 ]
 BASE = tuple(name for (name, desc, pred, kind) in FAMILIES if kind == "base")
 PRED = {name: pred for (name, desc, pred, kind) in FAMILIES}
@@ -1125,15 +1193,24 @@ def closure(S, names, label=None):
 
 
 EXPECT = {'B': (219, 859), 'Bwithout': {'mult': (219, 859), 'Aqu': (207, 836), 'AquC': (209, 833), 'pow2': (208, 830),
-          'pow3': (218, 854), 'cap7': (216, 835), 'b327': (211, 839), 'caps': (183, 635)}, 'B+': (264, 1077), 'new30':
+          'pow3': (218, 854), 'cap7': (216, 835), 'b327': (211, 839), 'caps': (183, 635)}, 'B+': (288, 1418), 'new30':
           [(5, 8), (5, 9), (5, 11), (7, 12), (7, 13), (7, 15), (7, 16), (8, 17), (9, 17), (10, 16), (10, 17), (10,
           18), (10, 19), (10, 21), (10, 22), (10, 23), (11, 18), (11, 19), (11, 20), (11, 21), (11, 23), (11, 24),
-          (11, 25), (12, 25), (13, 21), (13, 22), (13, 23), (13, 24), (13, 28), (13, 29), (13, 30), (14, 23), (14,
-          24), (14, 25), (14, 26), (14, 30), (15, 24), (15, 26), (15, 27), (15, 28), (17, 27), (17, 28), (17, 29),
-          (17, 30), (18, 29)], 'new60': 218, 'dim4': (30, 30), 'dim4print': [], 'no23': (247, 1042), 'no23lost': [],
-          'cond': [], 'rows': {4: [5], 5: [6, 7], 6: [7], 7: [8, 9, 10, 11], 8: [9, 10, 11], 9: [10, 11, 13, 14], 10:
-          [11, 12, 13, 14], 11: [12, 13, 14, 15, 16, 17], 12: [13, 14, 15, 17, 19]}, 'q12': [13, 14, 17, 19], 'q8':
-          [9, 11]}
+          (11, 25), (12, 25), (13, 21), (13, 22), (13, 23), (13, 24), (13, 27), (13, 28), (13, 29), (13, 30), (14,
+          22), (14, 23), (14, 24), (14, 25), (14, 26), (14, 29), (14, 30), (15, 23), (15, 24), (15, 26), (15, 27),
+          (15, 28), (16, 25), (17, 25), (17, 26), (17, 27), (17, 28), (17, 29), (17, 30), (18, 25), (18, 26), (18,
+          28), (18, 29), (19, 26), (19, 27), (19, 28), (19, 29), (19, 30), (20, 27), (20, 28), (20, 29), (21, 29),
+          (21, 30), (22, 29), (22, 30), (23, 30), (24, 30)], 'new60': 559, 'nota30': [(13, 27), (14, 22), (14, 29),
+          (15, 23), (16, 25), (17, 25), (17, 26), (18, 25), (18, 26), (18, 28), (19, 26), (19, 27), (19, 28), (19,
+          29), (19, 30), (20, 27), (20, 28), (20, 29), (21, 29), (21, 30), (22, 29), (22, 30), (23, 30), (24, 30)],
+          'dim4': [(5, 8), (5, 9), (7, 12), (7, 13), (9, 17), (10, 16), (10, 17), (10, 18), (10, 19), (11, 18), (11,
+          19), (11, 20), (11, 21), (13, 21), (13, 22), (13, 23), (13, 24), (14, 22), (14, 23), (14, 24), (14, 25),
+          (14, 26), (15, 23), (15, 24), (15, 26), (15, 27), (15, 28), (16, 25), (17, 25), (17, 26), (17, 27), (17,
+          28), (17, 29), (17, 30), (18, 25), (18, 26), (18, 28), (18, 29), (19, 26), (19, 27), (19, 28), (19, 29),
+          (19, 30), (20, 27), (20, 28), (20, 29), (21, 29), (21, 30), (22, 29), (22, 30), (23, 30), (24, 30)],
+          'dim4small': 22, 'gap7': [(12, 19), (13, 20), (15, 22), (16, 23), (17, 24)], 'rows': {4: [5], 5: [6, 7], 6:
+          [7], 7: [8, 9, 10, 11], 8: [9, 10, 11], 9: [10, 11, 13, 14], 10: [11, 12, 13, 14], 11: [12, 13, 14, 15, 16,
+          17], 12: [13, 14, 15, 17, 19]}, 'q12': [13, 14, 17, 19], 'q8': [9, 11]}
 
 
 def part3():
@@ -1163,7 +1240,8 @@ def part3():
           all(2 * (j - 1) ** 3 >= 3 * j * j for j in range(4, 1001))
           and all((s ** 3 >= 13 * r ** 3) == any(s <= j * r and s ** 3 >= (3 * j * j // 2) * r ** 3 for j in range(3, s + 1))
                   for s in range(3, 61) for r in range(2, s)))
-    check("B+ has %d of 406 and %d of 1711 pairs" % EXPECT["B+"], (len(P[30]), len(P[60])) == EXPECT["B+"])
+    check("B+ has %d of 406 and %d of 1711 pairs, so %d and %d pairs are not in B+" % (
+        EXPECT["B+"] + (406 - EXPECT["B+"][0], 1711 - EXPECT["B+"][1])), (len(P[30]), len(P[60])) == EXPECT["B+"])
     check("B is contained in B+", B[30] <= P[30] and B[60] <= P[60])
     new30 = sorted(P[30] - B[30])
     new60 = sorted(P[60] - B[60])
@@ -1172,37 +1250,41 @@ def part3():
         len([p for p in new60 if p[1] > 30]), pairs_text([p for p in new60 if p[1] > 30])))
     check("the %d pairs of B+ minus B with s <= 30, and %d with s <= 60" % (len(EXPECT["new30"]), EXPECT["new60"]),
           new30 == EXPECT["new30"] and len(new60) == EXPECT["new60"])
-    ta = lambda r, s: 4 * r ** 3 <= s ** 3 <= 8 * r ** 3 or s ** 3 >= 9 * r ** 3
-    closest = sorted(new30, key=lambda p: Fraction(p[1] ** 3, (4 if p[1] ** 3 <= 8 * p[0] ** 3 else 9) * p[0] ** 3))[:2]
     check("Section 12: each of the %d pairs of B+ minus B with s <= 30 is itself a pair of Theorem 1.5, "
-          "that is, 4 r^3 <= s^3 <= 8 r^3 or s^3 >= 9 r^3. The closest to the bounds are (17, 27) with 19683 >= 19652 = "
-          "4 * 17^3 and (12, 25) with 15625 >= 15552 = 9 * 12^3" % len(new30),
-          all(ta(r, s) for (r, s) in new30) and closest == [(17, 27), (12, 25)] and 27 ** 3 == 19683 >= 19652 == 4 * 17 ** 3
-          and 25 ** 3 == 15625 >= 15552 == 9 * 12 ** 3)
-    check("Section 12: each of the %d pairs of B+ minus B with s <= 60 is itself a pair of Theorem 1.5 "
-          "as well" % len(new60), all(ta(r, s) for (r, s) in new60))
+          "of part (a) or of part (b)" % len(new30), all(pair_of_theorem(r, s) for (r, s) in new30))
+    nota = [p for p in new30 if not part_a(*p)]
+    print("  the %d pairs of B+ minus B with s <= 30 that are not pairs of part (a): %s" % (len(nota), pairs_text(nota)))
+    check("the %d pairs of B+ minus B with s <= 30 that are not pairs of Theorem 1.5(a) are %s" % (
+        len(EXPECT["nota30"]), pairs_text(EXPECT["nota30"])), nota == EXPECT["nota30"] and all(part_b(*p) for p in nota))
+    check("each of the %d pairs of B+ minus B with s <= 60 is itself a pair of Theorem 1.5 as well" % len(new60),
+          all(pair_of_theorem(r, s) for (r, s) in new60))
     dim4 = [p for p in new30 if p[1] < 2 * p[0]]
     inprint = [p for p in dim4 if p[0] <= 3 or 3 * p[1] == 5 * p[0]]
-    rest = [p for p in dim4 if p not in inprint]
-    print("  the %d pairs of B+ minus B with s <= 30 and s < 2 r: %s" % (len(dim4), pairs_text(dim4)))
-    print("  of these, with r <= 3 or of the form (3 t, 5 t): %s.  The other %d: %s" % (pairs_text(inprint), len(rest),
-                                                                                    pairs_text(rest)))
-    check(("%d pairs of B+ minus B with s <= 30 and s < 2 r, of which %s have r <= 3 or the form (3 t, 5 t), and the other "
-           "%d begin with (5, 8)" % (EXPECT["dim4"][0], pairs_text(EXPECT["dim4print"]), EXPECT["dim4"][1]))
-          if EXPECT["dim4print"] else ("%d pairs of B+ minus B with s <= 30 and s < 2 r, none of them with r <= 3 or of the "
-                                       "form (3 t, 5 t), beginning with (5, 8)" % EXPECT["dim4"][0]),
-          (len(dim4), len(rest)) == EXPECT["dim4"] and inprint == EXPECT["dim4print"] and rest[0] == (5, 8))
-    check("each of the other %d satisfies s^3 >= 4 r^3" % len(rest), all(s ** 3 >= 4 * r ** 3 for (r, s) in rest))
+    small = [p for p in dim4 if p[1] ** 3 < 4 * p[0] ** 3]
+    print("  the %d pairs (q_4, q_3) of B+ minus B with q_3 <= 30 and q_4 < q_3 < 2 q_4: %s" % (len(dim4), pairs_text(dim4)))
+    print("  of these, with q_3^3 < 4 q_4^3: %s" % pairs_text(small))
+    check("the %d pairs (q_4, q_3) of B+ minus B with q_3 <= 30 and q_4 < q_3 < 2 q_4 are %s, each of them a pair of "
+          "Theorem 1.5" % (len(EXPECT["dim4"]), pairs_text(EXPECT["dim4"])),
+          dim4 == EXPECT["dim4"] and all(pair_of_theorem(*p) for p in dim4))
+    check("for %d of them q_3^3 < 4 q_4^3, and these are pairs of Theorem 1.5(b). None of the %d has q_4 <= 3 or the "
+          "form (3 t, 5 t)" % (EXPECT["dim4small"], len(EXPECT["dim4"])),
+          len(small) == EXPECT["dim4small"] and all(part_b(*p) for p in small) and inprint == [])
     no23 = [closure(S, tuple(n for n in BPLUS if n not in ("Aqu", "AquC"))) for S in (30, 60)]
-    lost23 = sorted(set(new60) - no23[1])
-    print("  without the pairs (2, 3) and (3, 4): %d and %d pairs, pairs of B+ minus B lost: %s" % (
-        len(no23[0]), len(no23[1]), pairs_text(lost23)))
-    check("without (2, 3) and (3, 4): %d and %d pairs" % EXPECT["no23"] + ", and the pairs of B+ minus B that are lost "
-          "are %s" % (pairs_text(EXPECT["no23lost"])), (len(no23[0]), len(no23[1])) == EXPECT["no23"]
-          and lost23 == EXPECT["no23lost"] and set(new30) <= no23[0])
+    lost23 = [sorted(set(new30) - no23[0]), sorted(set(new60) - no23[1])]
+    print("  without the pairs (2, 3) and (3, 4): %d and %d pairs, pairs of B+ minus B lost: %s and %s" % (
+        len(no23[0]), len(no23[1]), pairs_text(lost23[0]), pairs_text(lost23[1])))
+    check("without the pairs (2, 3) and (3, 4) as generators no pair of B+ minus B with s <= 30 or with s <= 60 is lost",
+          lost23 == [[], []])
     cons = [(r, r + 1) for r in range(2, 60) if (r, r + 1) in P[60]]
     print("  pairs (r, r + 1) in B+ with s <= 60: %s" % pairs_text(cons))
     check("the only pairs (r, r + 1) in B+ with s <= 60 are (2, 3) and (3, 4)", cons == [(2, 3), (3, 4)])
+    gap = {k: [(r, r + k) for r in range(2, 61 - k) if (r, r + k) not in P[60]] for k in range(6, 59)}
+    print("  pairs with s - r = 7 and s <= 60 not in B+: %s" % pairs_text(gap[7]))
+    print("  pairs with s - r = 6 and s <= 60 not in B+: %s" % pairs_text(gap[6]))
+    check("for s <= 60 every pair with s - r >= 8 is in B+, the pairs with s - r = 7 that are not in B+ are %s, and the pairs "
+          "with s - r = 6 that are not in B+ are the (r, r + 6) with r >= 11 for which 6 does not divide r" % pairs_text(EXPECT["gap7"]),
+          all(gap[k] == [] for k in range(8, 59)) and gap[7] == EXPECT["gap7"]
+          and gap[6] == [(r, r + 6) for r in range(11, 55) if r % 6 != 0])
     print("  pairs (r, s) with s <= 30 that are not in B+")
     rows = {}
     for r in range(2, 30):
@@ -1210,7 +1292,8 @@ def part3():
         print("    r = %2d: %s" % (r, ranges(rows[r])))
     check("Table 4: the rows r <= 12",
           all(rows[r] == EXPECT["rows"].get(r, []) for r in range(2, 13)))
-    check("%d pairs with s <= 30 are not in B+" % (406 - len(P[30])), sum(len(v) for v in rows.values()) == 406 - len(P[30]))
+    check("%d pairs with s <= 30 are not in B+, as the lists show" % (406 - len(P[30])),
+          sum(len(v) for v in rows.values()) == 406 - len(P[30]))
     print("  pairs (r, s) with 31 <= s <= 60 that are not in B+")
     for r in range(2, 60):
         miss = [s for s in range(max(r + 1, 31), 61) if (r, s) not in P[60]]
@@ -1232,8 +1315,8 @@ def part3():
           qs[12] == [13, 14, 17, 19] and qs[8] == [9, 11]
           and [s for s in range(13, 31) if (12, s) not in P[30]] == [13, 14, 15, 17, 19]
           and [s for s in range(9, 31) if (8, s) not in P[30]] == [9, 10, 11]
-          and all(every_multiplier(12, s) for s in range(20, 1001)) and not every_multiplier(12, 19)
-          and all(every_multiplier(8, s) for s in range(13, 1001)) and not every_multiplier(8, 12))
+          and all(pair_of_theorem(12, s) for s in range(20, 1001)) and not pair_of_theorem(12, 19)
+          and all(pair_of_theorem(8, s) for s in range(13, 1001)) and not pair_of_theorem(8, 12))
     print()
 
 
@@ -1483,6 +1566,47 @@ def equality_examples(rmax):
         print("    " + "  ".join(row))
 
 
+def full_remark_example():
+    """Remark 14.14: the lattice points of {0, ..., 2 r}^(d - 1) x {0, ..., r - 3}, for d = 2, 3 and r = 5, 7, 9"""
+    print("  the sets of Remark 14.14")
+    for d in (2, 3):
+        for r in (5, 7, 9):
+            k = (r - 1) // 2
+            A = [x for x in product(*([range(2 * r + 1)] * (d - 1) + [range(r - 2)]))]
+            occ = {tuple(t % r for t in x) for x in A}
+            n = len(occ)
+            G = list(product(range(r), repeat=d))
+            missed = [w for w in G if w not in occ]
+            # after the translation by -(r - 2) e_d the missed classes have the last coordinate 0 or 1, and they generate G
+            U = [tuple(w[:-1]) + ((w[-1] - (r - 2)) % r,) for w in missed]
+            span = {tuple([0] * d)}
+            while True:
+                bigger = span | {tuple((a[i] + b[i]) % r for i in range(d)) for a in span for b in U}
+                if bigger == span:
+                    break
+                span = bigger
+            fib = {}
+            for x in A:
+                fib.setdefault(tuple(t % r for t in x), set()).add(tuple(t % 2 for t in x))
+            fmax = max(len(v) for v in fib.values())
+            labels = {}
+            for x in A:
+                labels.setdefault(tuple(t % 2 for t in x), set()).add(tuple(t % r for t in x))
+            even = [pi for pi in labels if pi[-1] == 0]
+            print("    d = %d, r = %d: %d points, n = %d, %d missed classes, the largest number of classes modulo 2 in a class "
+                  "modulo r %d, the labels of the classes modulo 2 with even last coordinate %s" % (
+                      d, r, len(A), n, len(missed), fmax, sorted({len(labels[pi]) for pi in even})))
+            check("Remark 14.14, d = %d, r = %d: n = (r - 2) r^(d - 1) = %d, the missed classes are those with the last "
+                  "coordinate r - 2 or r - 1, after the translation by -(r - 2) e_d they generate G, no class modulo r meets more "
+                  "than 2^(d - 1) classes modulo 2, and each of the %d classes modulo 2 with even last coordinate has "
+                  "k r^(d - 1) = %d labels, so that 2 |Lambda_pi| - n = r^(d - 1) = %d" % (
+                      d, r, (r - 2) * r ** (d - 1), len(even), k * r ** (d - 1), r ** (d - 1)),
+                  n == (r - 2) * r ** (d - 1) and sorted(missed) == sorted(w for w in G if w[-1] in (r - 2, r - 1))
+                  and len(span) == r ** d and fmax <= 2 ** (d - 1) and len(even) == 2 ** (d - 1)
+                  and all(len(labels[pi]) == k * r ** (d - 1) for pi in even)
+                  and all(2 * len(labels[pi]) - n == r ** (d - 1) for pi in even))
+
+
 def part4(rmax_s3r):
     print("PART 4.  Examples")
     # Example 3.2
@@ -1660,6 +1784,7 @@ def part4(rmax_s3r):
             ok = ok and N(R, r) == r * (r - 1) < r * r and N(R, j * r) == j * N(R, r)
     check("%s: the rectangle {0, ..., j r - 1} x {0, ..., r - 2} misses a class modulo r and has N_jr = j N_r, for "
           "2 <= r <= 12 and j = %s" % (where, ", ".join(map(str, js))), ok)
+    full_remark_example()
     print()
 
 
@@ -1988,12 +2113,354 @@ def part5(nrandom, nsimplices):
     return total, fam
 
 
+def columns_ineq(ineqs, lo, hi):
+    """the lattice points of the box lo <= x <= hi with a . x <= b for every (a, b) in ineqs, as the columns (x, y, z_0, z_1)
+    of the points (x, y, z) with z_0 <= z <= z_1"""
+    zc = [(a, b) for (a, b) in ineqs if a[2] != 0]
+    xy = [(a, b) for (a, b) in ineqs if a[2] == 0]
+    out = []
+    for x in range(lo[0], hi[0] + 1):
+        for y in range(lo[1], hi[1] + 1):
+            if any(a[0] * x + a[1] * y > b for (a, b) in xy):
+                continue
+            z0, z1 = lo[2], hi[2]
+            for (a, b) in zc:
+                rest = b - a[0] * x - a[1] * y
+                if a[2] > 0:
+                    z1 = min(z1, rest // a[2])
+                else:
+                    z0 = max(z0, ceil_div(rest, a[2]))
+            if z0 <= z1:
+                out.append((x, y, z0, z1))
+    return out
+
+
+def N_columns(cols, q):
+    """N_q of the set given by columns (the last two entries of a column are the first and the last value of the last
+    coordinate, the other entries are the other coordinates)"""
+    full = (1 << q) - 1
+    seen = {}
+    for c in cols:
+        z0, z1 = c[-2], c[-1]
+        if z1 - z0 + 1 >= q:
+            mask = full
+        else:
+            mask = ((1 << (z1 - z0 + 1)) - 1) << (z0 % q)
+            mask = (mask | (mask >> q)) & full
+        key = tuple(x % q for x in c[:-2])
+        seen[key] = seen.get(key, 0) | mask
+    return sum(bin(v).count("1") for v in seen.values())
+
+
+def random_inequalities(gen, M, dim):
+    """the pseudo-random inequalities of the family F2, in dimension dim, for the box {0, ..., M}^dim"""
+    c = tuple(gen.randint(0, M) for _ in range(dim))
+    k = gen.randint(3, 8)
+    spread = gen.randint(1, 3)
+    ineqs = []
+    for _ in range(k):
+        a = tuple([0] * dim)
+        while a == tuple([0] * dim):
+            a = tuple(gen.randint(-4, 4) for _ in range(dim))
+        ineqs.append((a, sum(a[i] * c[i] for i in range(dim)) + gen.randint(0, spread * M)))
+    return ineqs
+
+
+def columns_ineq2(ineqs, M):
+    """the lattice points of {0, ..., M}^2 with a . x <= b, as the columns (x, y_0, y_1)"""
+    out = []
+    for x in range(M + 1):
+        y0, y1 = 0, M
+        ok = True
+        for (a, b) in ineqs:
+            rest = b - a[0] * x
+            if a[1] > 0:
+                y1 = min(y1, rest // a[1])
+            elif a[1] < 0:
+                y0 = max(y0, ceil_div(rest, a[1]))
+            elif rest < 0:
+                ok = False
+        if ok and y0 <= y1:
+            out.append((x, y0, y1))
+    return out
+
+
+# the simplex K of [Aqu, Section 4] in R^4, given by the five inequalities w . x >= c
+K4 = [((-5, -7, -8, -9), -57), ((9, 4, 2, 1), 15), ((-1, 8, 3, 1), 7), ((-1, -2, 7, 2), -1), ((-2, -3, -4, 5), -17)]
+
+
+def rank_of(vectors):
+    """the rank of a list of integer vectors, by exact elimination"""
+    rows = [[Fraction(x) for x in v] for v in vectors]
+    rank, col = 0, 0
+    ncol = len(rows[0]) if rows else 0
+    while rank < len(rows) and col < ncol:
+        piv = next((i for i in range(rank, len(rows)) if rows[i][col] != 0), None)
+        if piv is None:
+            col += 1
+            continue
+        rows[rank], rows[piv] = rows[piv], rows[rank]
+        for i in range(len(rows)):
+            if i != rank and rows[i][col] != 0:
+                f = rows[i][col] / rows[rank][col]
+                rows[i] = [rows[i][k] - f * rows[rank][k] for k in range(ncol)]
+        rank += 1
+        col += 1
+    return rank
+
+
+def part5_pairs(nsets, nplanar):
+    print("PART 5, continued.  The inequality N_s / s^3 <= N_r / r^3 for pairs of Theorem 1.5(b)")
+    pairs = EXPECT["nota30"]
+    print("  the %d pairs of B+ minus B with s <= 30 that are not pairs of part (a): %s" % (len(pairs), pairs_text(pairs)))
+    print("  F5: %d further pseudo-random polytopes of the kind F2 in the boxes {0, ..., M}^3 with 25 <= M <= 60 (seed "
+          "20261226), counted by columns. A case is nontrivial if N_s < |A| and N_r < r^3." % nsets)
+    gen = LCG(20261226)
+    moduli = sorted({q for p in pairs for q in p})
+    agree = True
+    stat = {p: [0, Fraction(0), None] for p in pairs}
+    worst = Fraction(0)
+    npoints = 0
+    for number in range(1, nsets + 1):
+        M = gen.randint(25, 60)
+        ineqs = random_inequalities(gen, M, 3)
+        cols = columns_ineq(ineqs, (0, 0, 0), (M, M, M))
+        n = sum(c[3] - c[2] + 1 for c in cols)
+        npoints += n
+        if n == 0:
+            continue
+        counts = {q: N_columns(cols, q) for q in moduli}
+        if number <= 3:
+            pts = points_ineq(ineqs, (0, 0, 0), (M, M, M))
+            agree = agree and len(pts) == n and all(N(pts, q) == counts[q] for q in moduli)
+        for (r, s) in pairs:
+            nr, ns = counts[r], counts[s]
+            q = Fraction(ns * r ** 3, nr * s ** 3)
+            worst = max(worst, q)
+            if q > 1:
+                print("  A SET WITH N_s / s^3 > N_r / r^3: F5 number %d, M = %d, inequalities %s, (r, s) = (%d, %d)" % (
+                    number, M, ineqs, r, s))
+            if ns < n and nr < r ** 3:
+                st = stat[(r, s)]
+                st[0] += 1
+                if q > st[1]:
+                    st[1], st[2] = q, (number, M, n, nr, ns)
+    print("  %d sets with %d points in all" % (nsets, npoints))
+    print("  for each pair: the nontrivial cases, and the largest ratio (N_s / s^3) / (N_r / r^3) in them (set number, M, |A|, "
+          "N_r, N_s)")
+    for p in pairs:
+        st = stat[p]
+        print("    (%d, %d): %3d nontrivial cases, largest ratio %s = %s... at %s" % (
+            p[0], p[1], st[0], frac_text(st[1]), decimal_digits(st[1], 4), st[2]))
+    check("F5: on the first three sets the counts by columns agree with the counts over the list of the points", agree)
+    check("F5: for the %d pairs and the %d sets N_s / s^3 <= N_r / r^3 holds, and every pair has nontrivial cases (%d in all, "
+          "the largest ratio in them %s...)" % (len(pairs), nsets, sum(st[0] for st in stat.values()),
+                                                decimal_digits(max(st[1] for st in stat.values()), 4)),
+          worst <= 1 and all(st[0] > 0 for st in stat.values()) and all(part_b(*p) for p in pairs))
+    # rank two: Lemma 13.2
+    pairs2 = [(r, s) for s in range(3, 31) for r in range(2, s) if r * (s - r) >= 2 * (r + s - gcd(r, s))
+              and s % r != 0]
+    print("  rank two, Lemma 13.2: the %d pairs with s <= 30, r (s - r) >= 2 (r + s - gcd(r, s)) and r not dividing "
+          "s, on %d pseudo-random polygons in the boxes {0, ..., M}^2 with 25 <= M <= 60" % (len(pairs2), nplanar))
+    gen = LCG(20261227)
+    moduli = sorted({q for p in pairs2 for q in p})
+    nontriv = 0
+    worst2 = Fraction(0)
+    worst2_nt, where2 = Fraction(0), None
+    agree2 = True
+    for number in range(1, nplanar + 1):
+        M = gen.randint(25, 60)
+        ineqs = random_inequalities(gen, M, 2)
+        cols = columns_ineq2(ineqs, M)
+        n = sum(c[2] - c[1] + 1 for c in cols)
+        if n == 0:
+            continue
+        counts = {q: N_columns(cols, q) for q in moduli}
+        if number <= 3:
+            pts = [(c[0], y) for c in cols for y in range(c[1], c[2] + 1)]
+            agree2 = agree2 and all(len({(x % q, y % q) for (x, y) in pts}) == counts[q] for q in moduli)
+        for (r, s) in pairs2:
+            q = Fraction(counts[s] * r * r, counts[r] * s * s)
+            worst2 = max(worst2, q)
+            if counts[s] < n and counts[r] < r * r:
+                nontriv += 1
+                if q > worst2_nt:
+                    worst2_nt, where2 = q, (number, M, n, r, s, counts[r], counts[s])
+    print("  %d nontrivial cases (N_s < |A| and N_r < r^2), the largest ratio (N_s / s^2) / (N_r / r^2) in them %s = %s... at "
+          "%s (set number, M, |A|, r, s, N_r, N_s)" % (nontriv, frac_text(worst2_nt), decimal_digits(worst2_nt, 4), where2))
+    check("rank two: on the first three polygons the counts by columns agree with the counts over the points", agree2)
+    check("rank two: N_s / s^2 <= N_r / r^2 holds for these %d pairs on all %d polygons, with %d nontrivial cases" % (
+        len(pairs2), nplanar, nontriv), worst2 <= 1 and nontriv > 0)
+    # the control: the simplex K of [Aqu, Section 4] in rank four and the pair (2, 3)
+    pts4 = [x for x in product(range(-1, 7), repeat=4)
+            if all(sum(w[i] * x[i] for i in range(4)) >= c for (w, c) in K4)]
+    n2 = len({tuple(t % 2 for t in x) for x in pts4})
+    n3 = len({tuple(t % 3 for t in x) for x in pts4})
+    seg = [tuple((y[i] - x[i]) // 2 for i in range(4)) for x in pts4 for y in pts4
+           if x < y and all((y[i] - x[i]) % 2 == 0 for i in range(4))]
+    check("the control, in rank four: the simplex K of [Aqu, Section 4] has %d lattice points with N_2 = %d and N_3 = %d, its "
+          "convex hull contains segments [a, a + 2 v] for vectors v of rank %d, 2 (3 - 2) < 4 (2 + 3 - 1), and N_3 / 3^4 > "
+          "N_2 / 2^4" % (len(pts4), n2, n3, rank_of(seg)),
+          len(pts4) == 125 and n2 == 15 and n3 == 76 and rank_of(seg) == 4 and 2 * (3 - 2) < 4 * (2 + 3 - 1)
+          and n3 * 16 > n2 * 81)
+    print()
+
+
+def det_and_adjugate(V):
+    """the determinant of the integer matrix V and the integer matrix W = det(V) V^(-1), by exact elimination"""
+    d = len(V)
+    A = [[Fraction(V[i][j]) for j in range(d)] + [Fraction(int(i == j)) for j in range(d)] for i in range(d)]
+    det = Fraction(1)
+    for c in range(d):
+        piv = next((i for i in range(c, d) if A[i][c] != 0), None)
+        if piv is None:
+            return 0, None
+        if piv != c:
+            A[c], A[piv] = A[piv], A[c]
+            det = -det
+        det *= A[c][c]
+        p = A[c][c]
+        A[c] = [x / p for x in A[c]]
+        for i in range(d):
+            if i != c and A[i][c] != 0:
+                f = A[i][c]
+                A[i] = [A[i][k] - f * A[c][k] for k in range(2 * d)]
+    W = [[det * A[i][d + j] for j in range(d)] for i in range(d)]
+    return int(det), [[int(x) for x in row] for row in W]
+
+
+def grid_cells(B, segs, r, moduli):
+    """the numbers n_q^i of the proof of Proposition 13.1 for the set B, the segments [a, a + r v] with (a, v) in
+    segs and each modulus q in moduli. The points of Y_q^+ in [0, 1)^d are the points theta_q(b + q w) modulo Z^d for b in
+    B and w in a set of representatives of Z^d / V Z^d, written with the common denominator 2 d q D, and the cell of such a
+    point is the class of V^(-1) (b + q w) modulo Z^d. Returns D and, for each q, N_q(B), the sum of the n_q^i, and the
+    n_q^i by cells."""
+    d = len(B[0])
+    V = [[segs[k][1][i] for k in range(d)] for i in range(d)]
+    D, W = det_and_adjugate(V)
+    if D < 0:
+        D, W = -D, [[-x for x in row] for row in W]
+
+    def mv(x):
+        return tuple(sum(W[i][k] * x[k] for k in range(d)) for i in range(d))
+    # 2 d p, with p the mean of the midpoints a + (r / 2) v of the segments
+    WP = mv(tuple(sum(2 * a[i] + r * v[i] for (a, v) in segs) for i in range(d)))
+    reps = {}
+    for w in product(range(D), repeat=d):
+        reps.setdefault(tuple(x % D for x in mv(w)), w)
+        if len(reps) == D:
+            break
+    Ww = [mv(w) for w in reps.values()]
+    Wb = [mv(b) for b in B]
+    out = {}
+    for q in moduli:
+        den = 2 * d * q * D
+        cells = {}
+        for x in Wb:
+            for y in Ww:
+                z = tuple(x[i] + q * y[i] for i in range(d))
+                cells.setdefault(tuple(t % D for t in z), set()).add(tuple((2 * d * z[i] - WP[i]) % den for i in range(d)))
+        nq = len({tuple(t % q for t in b) for b in B})
+        out[q] = (nq, sum(len(c) for c in cells.values()), dict((k, len(c)) for k, c in cells.items()))
+    return D, out
+
+
+def grid_segments(B, r):
+    """lattice segments [a, a + r v] in B, one for each primitive v in {-2, ..., 2}^d whose first nonzero entry is positive
+    and for which there is such a segment, in the order of v"""
+    S = set(B)
+    d = len(B[0])
+    out = []
+    for v in product(range(-2, 3), repeat=d):
+        if not any(v) or reduce(gcd, (abs(x) for x in v), 0) != 1 or next(x for x in v if x) < 0:
+            continue
+        for a in B:
+            if tuple(a[i] + r * v[i] for i in range(d)) in S:
+                out.append((a, v))
+                break
+    return out
+
+
+def grid_choice(segs, d, least=2):
+    """the first d of the segments, in the order of combinations, with linearly independent vectors and |det V| >= least"""
+    for pick in combinations(segs, d):
+        D, W = det_and_adjugate([[pick[k][1][i] for k in range(d)] for i in range(d)])
+        if abs(D) >= least:
+            return list(pick)
+    return None
+
+
+def part5_cells(n2, n3):
+    print("PART 5, continued.  The cells of the proof of Proposition 13.1")
+    print("  For a set B and d lattice segments [a_i, a_i + r v_i] in B with |det(v_1, ..., v_d)| = D > 1 the program computes "
+          "the numbers n_q^i for q = r and q = s.")
+    print("  It checks (13.1) for q = r and q = s and the inequalities (13.2).")
+    results = {}
+    for d, nsets, seed, mlo, mhi, smax in ((2, n2, 20261228, 12, 30, 20), (3, n3, 20261229, 12, 16, 20)):
+        pairs = [(r, s) for s in range(3, smax + 1) for r in range(2, s)
+                 if s % r != 0 and r * (s - r) >= d * (r + s - gcd(r, s))]
+        gen = LCG(seed)
+        tests, sums, cellsok, nD = 0, True, True, {}
+        reached = set()
+        for number in range(1, nsets + 1):
+            M = gen.randint(mlo, mhi)
+            ineqs = random_inequalities(gen, M, d)
+            if d == 2:
+                B = [(c[0], y) for c in columns_ineq2(ineqs, M) for y in range(c[1], c[2] + 1)]
+            else:
+                B = points_ineq(ineqs, (0, 0, 0), (M, M, M))
+            if not B:
+                continue
+            for r in sorted({p[0] for p in pairs}):
+                segs = grid_choice(grid_segments(B, r), d, 2 + number % 3)
+                if segs is None:
+                    continue
+                ss = [p[1] for p in pairs if p[0] == r]
+                D, res = grid_cells(B, segs, r, [r] + ss)
+                nr, tr, cr = res[r]
+                sums = sums and tr == D * nr
+                for s in ss:
+                    ns, ts, cs = res[s]
+                    tests += 1
+                    reached.add((r, s))
+                    nD[D] = nD.get(D, 0) + 1
+                    sums = sums and ts == D * ns
+                    ok = all(cs.get(k, 0) * r ** d <= cr.get(k, 0) * s ** d for k in set(cr) | set(cs))
+                    if not ok:
+                        print("  A CELL WITH n_s / s^d > n_r / r^d: d = %d, set number %d, (r, s) = (%d, %d)" % (
+                            d, number, r, s))
+                    cellsok = cellsok and ok
+        print("  rank %d: %d pseudo-random sets of the kind F2 in the boxes {0, ..., M}^%d with %d <= M <= %d, the %d candidate "
+              "pairs with s <= %d, r not dividing s and r (s - r) >= %d (r + s - gcd(r, s)), of which %d are reached by a test "
+              "(not reached: %s), %d tests, the values of D: %s" % (
+                  d, nsets, d, mlo, mhi, len(pairs), smax, d, len(reached), pairs_text(sorted(set(pairs) - reached)) or "none",
+                  tests, ", ".join("%d (%d times)" % (k, nD[k]) for k in sorted(nD))))
+        check("rank %d: in all %d tests, for %d of the %d candidate pairs, n_q^1 + ... + n_q^D = D N_q for q = r and q = s, and "
+              "n_s^i / s^%d <= n_r^i / r^%d for every cell i" % (d, tests, len(reached), len(pairs), d, d),
+              tests > 0 and sums and cellsok)
+        results[d] = tests
+    # the control: the simplex K of [Aqu, Section 4] and the pair (2, 3), where the inequality fails
+    pts4 = [x for x in product(range(-1, 7), repeat=4)
+            if all(sum(w[i] * x[i] for i in range(4)) >= c for (w, c) in K4)]
+    segs = grid_choice(grid_segments(pts4, 2), 4)
+    D, res = grid_cells(pts4, segs, 2, (2, 3))
+    (n2_, t2, c2), (n3_, t3, c3) = res[2], res[3]
+    bad = [k for k in c2 if c3.get(k, 0) * 16 > c2[k] * 81]
+    check("the control: for the simplex K of [Aqu, Section 4] in rank four, the segments %s with D = %d, and the pair (2, 3), "
+          "the sums are %d = %d * %d and %d = %d * %d, and the inequality n_3^i / 3^4 <= n_2^i / 2^4 fails for %d of the %d "
+          "cells" % (", ".join("[%s, %s + 2 %s]" % (a, a, v) for (a, v) in segs), D, t2, D, n2_, t3, D, n3_, len(bad), len(c2)),
+          D > 1 and t2 == D * n2_ and t3 == D * n3_ and n2_ == 15 and n3_ == 76 and len(bad) > 0)
+    print()
+
+
 def main():
     part1()
     part2()
     part3()
     part4(30)
     part5(40000, 20000)
+    part5_pairs(300, 300)
+    part5_cells(12, 6)
     print("ALL CHECKS PASSED (%d checks)" % NCHECK)
 
 

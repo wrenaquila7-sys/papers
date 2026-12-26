@@ -21,7 +21,7 @@ Requirements
 Commands, run in this directory
 
     python3 missed.py > missed.out
-        Prints five parts and ends with the line  ALL CHECKS PASSED (267 checks)  and the exit status 0.
+        Prints five parts and ends with the line  ALL CHECKS PASSED (295 checks)  and the exit status 0.
         The file missed.out then equals missed.log. Running time on one core: about one minute.
 
     python3 verify.py > verify.out
@@ -30,10 +30,14 @@ Commands, run in this directory
 
 What missed.py prints, and where the numbers appear in the paper
 
-    Part 1  The numbers L_r, the two facts used in the proof of Theorem 1.5 (the identity for (j - 1)^3 - j^2
-            and the two descriptions of its pairs for s <= 300), the pairs (12, s) with s >= 20, the table and the
-            bound of Proposition 12.4, the formula of Remark 3.10 for small groups, and the cube
-            roots quoted in the introduction.
+    Part 1  The numbers L_r, the two facts used in the proof of Theorem 1.5(a) (the identity for
+            (j - 1)^3 - j^2 and the two descriptions of its pairs for s <= 300), the integers in the proof of
+            Theorem 1.5(b) and in the paragraph after it, for s <= 300 the facts that every pair with
+            s - r >= 8 is a pair of Theorem 1.5 and that every pair with 8 r^3 < s^3 < 9 r^3 is a pair of
+            part (b), the pairs (6 k, 6 k + 6), the pairs (12, s) with s >= 20, the integers in the proof of
+            Theorem 14.1, in Lemma 14.3(b) and in Corollary 14.9, the table and the
+            bound of Proposition 12.4, the formula of Remark 3.10 for small groups, and the cube roots
+            quoted in the introduction.
 
     Part 2  The finite facts of Section 8: the dilates t K_0, the table in the proof of
             Lemma 8.3, the classes of the lattice points of 3 K_0, the bounds (C1), the set R,
@@ -46,17 +50,17 @@ What missed.py prints, and where the numbers appear in the paper
             pairs (2, 3) and (3, 4), the powers of two and of three, the caps of one fibre (the cap 7 for s <= 2 r,
             and for the pairs with s^3 >= 13 r^3 the cap 13 for s <= 3 r and the caps floor(3 j^2 / 2) for j >= 4),
             and the step from the modulus 3 with the constant 32/7 of Proposition 12.4, which all follow easily
-            from statements that were public before this paper, some of them in preprints. For s <= 60 the program
+            from statements that were public before the first version of this paper, some of them in preprints. For s <= 60 the program
             checks that the pairs with s^3 >= 13 r^3 are the pairs that Lemma 2.22 gives with the caps
-            floor(3 j^2 / 2) for j >= 3. The other families are those of the theorems of this paper, and they
-            generate with B the set B+. The
+            floor(3 j^2 / 2) for j >= 3. The other families are the two parts of Theorem 1.5, and
+            they generate with B the set B+. The
             closure under composition and multiples is computed for s <= 30 and s <= 60 in two ways, once by
             repeating the two rules until nothing changes and once in a single pass in the order of increasing s
-            and decreasing r. The output has the counts, the pairs of B+ minus B, the pairs among them with
-            r < s < 2 r, the result without the pairs (2, 3) and
-            (3, 4), the pairs (r, r + 1), the check that each pair of B+ minus B is a pair of Theorem 1.5,
-            the values of q_2 for q_3 = 12 and q_3 = 8, and the pairs outside B+ (the rows r <= 12 for s <= 30 are
-            Table 4).
+            and decreasing r. The output has the counts, the pairs of B+ minus B, among them those that are not
+            pairs of part (a) and those with r < s < 2 r, the check that each pair of B+ minus B is a pair of
+            Theorem 1.5, the result without the pairs (2, 3) and (3, 4), the pairs (r, r + 1), the pairs
+            with s - r >= 6 outside B+, the values of q_2 for q_3 = 12 and q_3 = 8, and the pairs outside B+ (the
+            rows r <= 12 for s <= 30 are Table 4).
 
     Part 4  The examples: the boxes and prisms of Example 3.2, the triangle after
             Proposition 3.4, the simplices of Example 3.6 for 2 <= r <= 8, the lattice points of
@@ -66,8 +70,9 @@ What missed.py prints, and where the numbers appear in the paper
             Lemma 4.1 for the tetrahedra conv{0, e_1, e_3, (p, q, 1)} with 0 <= p < q <= 30, the points named
             after its proof for q <= 30, the statements on the tetrahedron of Example 3.14 and on the
             polytopes with which it is compared there, and the
-            rectangles {0, ..., j r - 1} x {0, ..., r - 2} in rank two for 2 <= r <= 12 and 2 <= j <= 6, and the
-            triangle with the vertices (0, 0), (1, 3), (3, 2) after Theorem 11.7.
+            rectangles {0, ..., j r - 1} x {0, ..., r - 2} in rank two for 2 <= r <= 12 and 2 <= j <= 6, the
+            triangle with the vertices (0, 0), (1, 3), (3, 2) after Theorem 11.7, and the sets
+            {0, ..., 2 r}^(d - 1) x {0, ..., r - 3} of Remark 14.14 for d = 2, 3 and r = 5, 7, 9.
 
     Part 5  Section 3.7. For every set of the four families and every r = 2, ..., 8 and j = 2, 3 such that
             the set misses a class modulo r, the exact ratio N_jr / (j^2 N_r). The families are the lattice points
@@ -78,7 +83,18 @@ What missed.py prints, and where the numbers appear in the paper
             cases with ratio 1, the cases in which some class modulo r contains points in more than j^2 classes
             modulo jr, and the cases of sets that meet every class modulo r. On the same sets it tests the bounds of
             Proposition 2.20, Theorem 1.3(b), Theorem 2.13, and N_jr <= j^2 N_r for
-            j = 2 and 3 (Theorem 1.1).
+            j = 2 and 3 (Theorem 1.1). Then, apart from these counts, it takes 300 further pseudo-random
+            polytopes of the kind F2 in the boxes {0, ..., M}^3 with 25 <= M <= 60 (F5), whose residue classes are
+            counted column by column, and it tests N_s / s^3 <= N_r / r^3 on them for the 24 pairs of B+ minus B with
+            s <= 30 that are not pairs of Theorem 1.5(a). On 300 pseudo-random polygons in rank two it tests
+            N_s / s^2 <= N_r / r^2 (Lemma 13.2) for the pairs with s <= 30, r (s - r) >= 2 (r + s - gcd(r, s))
+            and r not dividing s. As a control, the inequality fails in rank four for the pair (2, 3) on the simplex K
+            of [Aqu, Section 4]. Last, for pseudo-random sets in ranks two and three with d segments [a_i, a_i + r v_i]
+            and |det(v_1, ..., v_d)| > 1, it computes the numbers n_q^i of the proof of Proposition 13.1 and
+            checks (13.1) and the inequalities (13.2) for those pairs with s <= 20, r not
+            dividing s and r (s - r) >= d (r + s - gcd(r, s)) that a test reaches (the output gives the numbers of the
+            candidate pairs and of the pairs reached), and as a control that one of these inequalities fails for K
+            and the pair (2, 3).
 
 Every line of the output that begins with CHECK states one fact and ends with yes. The program stops with the
 exit status 1 at the first fact that does not hold.
