@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# replay.sh.txt (a bash script, stored with .txt because the archive accepts only certain file types). Version 3 of the supplement.
+# Regenerates the certificate of Theorem 2 with the allowance 0.73458, including the added interval [159011874857757, 162224127810051],
+# from copies of the version 1 files, and compares the results with expected/. Run from any directory: bash erratum/replay.sh.txt
+# Set T2_AUDIT_PYTHON to an interpreter with python-flint, mpmath and numpy if python3 is not one.
+set -euo pipefail
+pkg=$(cd -- "$(dirname -- "$0")" && pwd -P)
+anc=$(dirname -- "$pkg")
+out=$(mktemp -d "$pkg/replay-XXXXXXXX")
+printf 'Correction run in %s\n' "$out"
+cd "$out"
+mkdir -p source/t2/anc work results tmp
+export TMPDIR="$out/tmp"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 BLIS_NUM_THREADS=1
+export PYTHONDONTWRITEBYTECODE=1
+py=$(command -v "${T2_AUDIT_PYTHON:-python3}")
+ulimit -v 2700000
+for name in audit author second third expected; do cp -R "$anc/$name" source/t2/anc/; done
+cp "$pkg"/src/*.py work/
+run() {
+    local dir=$1 label=$2
+    shift 2
+    (cd "$out/$dir" && nice -n 10 "$py" -B "$@") > "$out/results/$label.txt"
+    printf '  %s\n' "$label"
+}
+run . prepare_b work/prepare_b.py
+run . dimension work/dimension.py
+profile=budget
+for piece in low top bridge; do
+    case "$piece" in
+        low) args=(cert_qrhB3.py 14 350 51046 1.01 0.05 200) ;;
+        top) args=(cert_qrhB3p.py 14 51046 159011874857757 1.05 0.05 200) ;;
+        bridge) args=(cert_qrhB3p.py 14 159011874857757 162224127810051 1.05 0.05 200) ;;
+    esac
+    run "work/B_$profile/second" "B_${profile}_$piece" "${args[@]}"
+done
+run . "B_${profile}_frozen" "work/B_$profile/audit_v6.py"
+run . verification work/check_runs.py
+cat results/verification.txt
+status=0
+for f in B_budget_low.txt B_budget_top.txt B_budget_bridge.txt B_budget_frozen.txt verification.txt; do
+    if cmp -s "results/$f" "$pkg/expected/$f"; then echo "SAME     $f"; else echo "DIFFERS  $f"; status=1; fi
+done
+for f in "$pkg"/expected/B_budget/*.json; do
+    b=$(basename "$f")
+    if [ "$b" = frozen_recheck.json ]; then o=work/B_budget/frozen_recheck.json; else o=work/B_budget/second/$b; fi
+    if cmp -s "$o" "$f"; then echo "SAME     B_budget/$b"; else echo "DIFFERS  B_budget/$b"; status=1; fi
+done
+[ $status -eq 0 ] && echo "RESULT: ALL REPRODUCED" || echo "RESULT: SOMETHING DIFFERS"
+exit $status

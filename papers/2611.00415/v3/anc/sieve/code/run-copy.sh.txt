@@ -1,0 +1,13 @@
+#!/bin/bash
+set -eu
+base=$(cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$base"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 BLIS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export PYTHONDONTWRITEBYTECODE=1 TMPDIR="$base/work/tmp" MPLCONFIGDIR="$base/work/tmp" XDG_CACHE_HOME="$base/work/tmp"
+mkdir -p "$TMPDIR" work/executed
+ulimit -v 2700000
+src=$1
+shift
+dest="work/executed/$(basename -- "$src")"
+cp -- "code/$src" "$dest"
+exec nice -n 10 "${PYTHON:-python3}" -B "$dest" "$@"
