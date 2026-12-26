@@ -6,7 +6,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 |---|---|---|---|
 | Sharp vertex isoperimetry for permutations under transpositions | deposit pending | 2026-12-26 | [papers/new-permutation-vertex-isoperimetry](papers/new-permutation-vertex-isoperimetry) |
 | The ball-to-shell transition for the Robin Laplacian with negative boundary parameter in high dimension | deposit pending | 2026-12-26 | [papers/new-robin-ball-to-shell](papers/new-robin-ball-to-shell) |
-| Sharp asymptotics for vertex isoperimetry in Johnson graphs | deposit pending | 2026-12-25 | [papers/new-johnson-vertex-isoperimetry](papers/new-johnson-vertex-isoperimetry) |
+| Sharp asymptotics for vertex isoperimetry in Johnson graphs | deposit pending | 2026-12-25, revised 2026-12-26 | [papers/new-johnson-vertex-isoperimetry](papers/new-johnson-vertex-isoperimetry) |
 | Sharp L^q densities for non-homogeneous self-similar measures and projections without separation | deposit pending | 2026-12-25 | [papers/new-self-similar-lq-densities-projections](papers/new-self-similar-lq-densities-projections) |
 | Exponential precision for the number of antichains in every hypergrid | deposit pending | 2026-12-25 | [papers/new-antichains-every-hypergrid](papers/new-antichains-every-hypergrid) |
 | Improving the simplex bound for ball coverings in dimensions four to twenty | deposit pending | 2026-12-25 | [papers/new-coxeter-few-rogers-four-to-twenty](papers/new-coxeter-few-rogers-four-to-twenty) |
