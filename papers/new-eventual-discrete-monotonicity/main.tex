@@ -1,0 +1,1489 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+% The default is the full paper. For the shorter paper run
+% pdflatex -jobname=main_core '\def\CoreOnly{1}\input{main.tex}'
+\newif\ifallranks
+\ifdefined\CoreOnly\allranksfalse\else\allrankstrue\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\residuetitle}[1]{%
+  \title[Residue counts in #1]{Eventual monotonicity of normalised\\ residue counts in #1}%
+  \hypersetup{pdftitle={Eventual monotonicity of normalised residue counts in #1}}}
+\hypersetup{pdfauthor={Wren Aquila},
+  pdfsubject={Geometry of numbers, December 2026},
+  pdfkeywords={lattice points, residue classes, discrete monotonicity,
+  successive minima, covering radius, 11H06, 52C05, 52C07}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\noteurl}[1]{\href{https://github.com/wrenaquila7-sys/papers/tree/main/papers/#1}{\nolinkurl{#1}}}
+\renewcommand{\datename}{\textit{Dated}}
+\ifallranks
+  \title[Residue counts in every fixed rank]{Eventual monotonicity of normalised\\
+    residue counts in every fixed rank and the\\
+    Betke--Henk--Wills inequality when the\\
+    last successive minimum is small}
+  \hypersetup{pdftitle={Eventual monotonicity of normalised residue counts in every fixed rank
+    and the Betke-Henk-Wills inequality when the last successive minimum is small}}
+\else
+  \residuetitle{rank three}
+\fi
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 11H06, 52C05. Secondary 52C07, 52B20}
+\keywords{lattice points, residue classes, discrete monotonicity, successive minima, covering radius}
+\raggedbottom
+
+\begin{document}
+\begin{abstract}
+For a finite lattice-convex set $A\subset\Z^d$ let $N_q$ count the classes modulo $q$ met by $A$
+and put $m_q=q^d-N_q$. In rank three we prove that $N_q/q^3$ is non-increasing for $q\ge2500$,
+uniformly in $A$. We first prove this for $q\ge5000$ and then sharpen the count.
+For every $q\ge2$ in rank three we also prove $m_{q+1}-m_q\ge m_q^{2/3}/81$.
+We average the change in the number of occupied classes over translates of an enlarged
+body. We also vary an order on the lattice points and count the representatives of
+missed classes that cease to be first at each step.
+In dimension four we combine this comparison with earlier results to obtain the
+Betke--Henk--Wills inequality for every body except possibly those with one of
+$14{,}541$ pairs $(q_4,q_3)$, where $q_i=\floor{2/\lambda_i}+1$ and the $\lambda_i$
+are the successive minima of the half-difference body. The conjecture remains open
+in general for these pairs, all with $2\le q_4<2500$ and $1\le q_3-q_4\le7$,
+although for each of them cutoffs of Fang leave only finitely many pairs $(q_1,q_2)$.
+The case $q_4=1$ is settled. So are the pairs with gap $7$ when $q_4\ge18$
+or $7\mid q_4$, and those with gap $6$ when $6\mid q_4$.
+\ifallranks
+In each fixed rank $d$ we give an explicit $Q(d)$ such that $N_q/q^d$ is non-increasing for
+$q\ge Q(d)$. The lattice-point inequality then holds in every dimension $n\ge4$ whenever
+$q_n\ge Q(n-1)$.
+\fi
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}\label{sec:intro}
+
+Let $A$ be a finite set in $\Z^d$. For any positive integer $q$ put
+\[
+ N_q(A)=\#\{a+q\Z^d:a\in A\},\qquad m_q(A)=q^d-N_q(A).
+\]
+We call a class \emph{occupied} if it meets $A$, and \emph{missed} otherwise.
+The set $A$ is \emph{lattice-convex} if $A=\conv(A)\cap\Z^d$.
+Equivalently, it consists of all the lattice points in some compact convex set.
+The same definitions apply in a lattice of rank $d$ by choosing a basis.
+We often omit $A$ from the notation.
+
+For each fixed $A$ the count $N_q$ equals $\#A$ once $q$ exceeds all the coordinate
+diameters of $A$. We ask for a starting modulus for monotonicity of the \emph{proportion}
+of occupied classes that works for all lattice-convex $A$ at once.
+
+\begin{theorem}\label{thm:main}
+For every finite lattice-convex $A\subset\Z^3$ and every integer $q\ge5000$,
+\begin{equation}\label{eq:main}
+ \frac{N_{q+1}(A)}{(q+1)^3}\le \frac{N_q(A)}{q^3}.
+\end{equation}
+\end{theorem}
+
+A second count improves the starting modulus. We give it separately in
+Section~\ref{sec:sharp}.
+
+\begin{theorem}\label{thm:sharp}
+Inequality \eqref{eq:main} holds for every finite lattice-convex $A\subset\Z^3$
+and every integer $q\ge2500$.
+\end{theorem}
+
+By iteration, $N_s/s^3\le N_r/r^3$ whenever $2500\le r\le s$.
+Neither cutoff is claimed to be best possible. For the number of missed classes we have
+a lower bound on the increase even at small moduli.
+
+\begin{theorem}\label{thm:power}
+For every finite lattice-convex $A\subset\Z^3$ and every integer $q\ge2$,
+\[
+ m_{q+1}(A)-m_q(A)\ \ge\ \frac{m_q(A)^{2/3}}{81}.
+\]
+\end{theorem}
+
+The exponent cannot be increased with a uniform positive constant. For even $q$ take
+$A=\{0,\ldots,q/2-1\}^3$. Then $m_q=7q^3/8$ and $m_{q+1}-m_q=3q^2+3q+1$.
+
+\subsection*{Discrete monotonicity}
+Malikiosis \cite[Section~4.2]{Mal} introduced the discrete monotonicity property for the
+number of cosets of a multiple of a subgroup that meet the lattice points of a convex body.
+For a subgroup of rank $d$ the normalising factor is $q^d$. Splitting into cosets of the
+subgroup reduces the comparison to finite lattice-convex sets in $\Z^d$
+(Section~\ref{sec:flag}).
+
+In rank one the count for an interval is $\min(q,\#A)$. In rank two the comparison holds
+at all moduli. This is the planar case of Xue's theorem \cite[Theorem~1.1]{Xue},
+a preprint, and it is also \cite[Corollary~1.2]{planar}.
+In rank three Badalov \cite[Theorem~1]{Bad} proves the comparison at all moduli
+for width at most three in a primitive integral direction. Without a width restriction
+the comparisons from $2$ to $3$ and from $3$ to $4$ are proved in \cite{two,three}.
+For $2\le r<s$ the comparison holds, in particular, if
+\begin{equation}\label{eq:gap}
+ r(s-r)\ge 3\bigl(r+s-\gcd(r,s)\bigr)
+\end{equation}
+by \cite[Theorem~1.5(b)]{missed}. Together the two parts of that theorem give every pair
+with $s-r\ge8$. For $s=r+1$ condition \eqref{eq:gap} fails for every $r$.
+
+For missed classes, Malikiosis \cite[Lemma~2.4]{Mal} gives $m_s\ge m_r$ for $s>r$.
+In rank three Fang \cite[Lemma~3]{Fang} gives $m_3\ge m_2+3$ when $m_2>0$.
+In rank $d$, $m_r>0$ implies $m_{r+1}\ge d+1$ for $r\ge2$
+\cite[Section~2]{Bad}. The argument goes back to the planar construction of Xue
+\cite[Proposition~2.3]{Xue}. Theorem~\ref{thm:power} bounds the gain in terms of
+the number already missed, uniformly in the modulus.
+
+For the moduli $2$ and $3$ the property fails in every rank $d\ge4$
+\cite[Corollary~1.2]{two}.
+\ifallranks
+In Section~\ref{sec:rank} we prove that in each fixed rank $d$ it holds from some
+$Q(d)$ onwards and give a formula for $Q(d)$.
+\fi
+
+\subsection*{Successive minima}
+Let $B$ be a convex body in $\R^n$ and $\Lambda$ a lattice of rank $n$.
+A convex body is compact and convex with nonempty interior. Let $\lambda_i$ be the
+least positive number such that $\frac12\lambda_i(B-B)$ contains $i$ linearly
+independent points of $\Lambda$. Write
+\[
+ q_i=\floor{2/\lambda_i}+1,\qquad q_1\ge\cdots\ge q_n .
+\]
+Betke, Henk and Wills \cite[Conjecture~2.1]{BHW} for origin-symmetric bodies
+and Malikiosis \cite[Section~1]{Mal} for general bodies conjectured that
+\begin{equation}\label{eq:bhw}
+ \#(B\cap\Lambda)\ \le\ \prod_{i=1}^n q_i .
+\end{equation}
+It is known for $n\le3$ \cite{BHW}, \cite[Section~3.2]{Mal}.
+
+\begin{corollary}\label{cor:four}
+In dimension four \eqref{eq:bhw} holds whenever $q_4\ge5000$, and with
+Theorem~\ref{thm:sharp} whenever $q_4\ge2500$. Together with
+\cite[Theorem~1.5]{missed} this gives \eqref{eq:bhw} for every body except
+possibly those with
+\begin{equation}\label{eq:exceptions}
+ 2\le q_4<2500,\qquad 1\le q_3-q_4\le7,
+\end{equation}
+for which $(q_4,q_3)$ is not a pair of \cite[Theorem~1.5]{missed}.
+\end{corollary}
+
+Put $r=q_4$ and $h=q_3-q_4$. Condition \eqref{eq:gap} reads
+$(h-6)r\ge3(h-\gcd(r,h))$. Thus in \eqref{eq:exceptions} part~(b) of
+\cite[Theorem~1.5]{missed} covers exactly gap $7$ with $r\ge18$ or $7\mid r$,
+and gap $6$ with $6\mid r$. Some of the other pairs are settled by earlier
+results. Malikiosis \cite[Corollary~4.1.1]{Mal} treats $q_4\mid q_3$,
+Fang \cite[Theorem~1]{Fang} treats $q_3>2q_4$ and the pairs $(2,3)$ and $(3,5)$,
+and \cite[Theorem~1.2 and Corollaries~1.3 and~1.4]{four} treat the pairs
+$(3t,4t)$, $(2t,3t)$ and $(3t,5t)$. In particular every body with $q_4\le3$ is
+covered \cite[Corollary~1.3]{four}.
+
+Since $q_3\ge2q_4$ is covered, part~(a) of \cite[Theorem~1.5]{missed}
+leaves only $(r+h)^3<4r^3$. Count the integers $4\le r<2500$ satisfying
+this inequality, omitting $r=2h$ and $r=3h$ and applying the exclusions for
+gaps $6$ and $7$.
+
+For $h=1,\ldots,7$ this leaves $2496$, $2494$, $2492$, $2491$, $2489$, $2074$
+and $5$ pairs, respectively. At gap $7$ the five values of $r$ are
+$12,13,15,16,17$. For the remaining $14{,}541$ pairs the conjecture remains open in general,
+although for each of them Fang \cite[Sections~5 and~6]{Fang} proves
+\eqref{eq:bhw} for all but finitely many pairs $(q_1,q_2)$.
+By \cite[Theorem~4]{Fang}, a preprint, \eqref{eq:bhw} for all bodies with
+$q_4\le2499$ is equivalent to the absence of certain independent sets in
+finitely many explicit finite hypergraphs, so with Corollary~\ref{cor:four}
+the conjecture in dimension four is equivalent to a finite, though very
+large, check. The deduction of Corollary~\ref{cor:four} is the flag
+argument of Malikiosis, in the form of
+\cite[Proposition~13.5 and Corollary~13.6]{missed}.
+\ifallranks
+In dimension $n\ge4$ the same argument gives \eqref{eq:bhw} if
+$q_n\ge Q(n-1)$ (Corollary~\ref{cor:all}).
+\fi
+
+For fixed $B$ and $\Lambda$, \eqref{eq:bhw} holds for all large dilates $tB$.
+If $\vol(B)\lambda_1\cdots\lambda_n<2^n\det\Lambda$, this follows by counting
+fundamental cells, since
+$\#(tB\cap\Lambda)=t^n\vol(B)/\det\Lambda+O_{B,\Lambda}(t^{n-1})$
+while the product of the $q_i$ for $tB$ exceeds $2^nt^n/(\lambda_1\cdots\lambda_n)$.
+By Minkowski's second theorem \cite{BWZ} and $\vol(B)\le\vol(\frac12(B-B))$,
+the only other case is equality, as for the boxes below. The volume estimate
+gives no threshold at equality. For any $B$, however, $q_i(t)=\floor{2t/\lambda_i}+1$.
+For $3\le j<n$ the gap $q_j(t)-q_{j+1}(t)$ vanishes if
+$\lambda_j=\lambda_{j+1}$ and otherwise tends to infinity.
+At each strict descent a gap of at least $6j-1$ suffices by
+\cite[Corollaries~13.4 and~13.6]{missed}. This bound on $t$ depends on the
+positive gaps between reciprocal minima, which can be arbitrarily small.
+The condition $q_4\ge2500$ in
+Corollary~\ref{cor:four} is uniform over all bodies and lattices.
+
+For comparison, Tointon \cite[Theorem~1.3]{Tointon} gives, when $\lambda_n\le2$,
+\[
+ \#(B\cap\Lambda)\le(1+\lambda_n/2)^n\prod_{i=1}^n(2/\lambda_i).
+\]
+This yields the conjectured bound up to a factor tending to one as $\lambda_n$
+tends to zero. Rounding can still matter at every scale. For instance on the
+box $[0,m+1]^{n-1}\times[0,m]$ in the standard lattice with $m$ a positive integer,
+the count equals $\prod_i q_i$, while the displayed upper bound divided by
+the count is $((m+1)^2/(m(m+2)))^{n-1}$. For bounds involving volume as well
+as successive minima see Freyer and Lucas \cite[Theorem~1.1]{FL} and
+Wang and Xue \cite[Theorem~1.1]{WX}.
+
+\subsection*{Outline of the proof}
+Put $s=q+1$, $m=m_q$ and $D=m_s-m$. In rank three a failure of \eqref{eq:main}
+would give $D<((s/q)^3-1)m$. We need to rule out a gain this small even when only
+a few of the $q^3$ classes are missed.
+
+There are two ways to estimate $D$. In Section~\ref{sec:average} we enlarge the
+convex hull slightly and average over translations. The quantity that increases
+under enlargement is $N_s-N_q$. Averaging this difference gives a lower bound for
+$D$ in terms of the change in volume covered on a torus. In a failure, the volume
+left uncovered must be small. In particular, a small further dilation would cover
+the whole torus.
+
+In Section~\ref{sec:order} we choose the first point of each missed class in a total
+order. As the facets move outwards, we vary the order in steps. At the first step
+at which a point loses its place modulo $q$, it is still first modulo $s$, provided
+the moving facets started far enough away from it. At most $D$ such points can lose
+their places in one step. Moving all the way to a cover gives a bound for $m$ in
+terms of $D$ and the covering radius. For the numerical cutoffs we stop earlier.
+We bound the number of remaining representatives by the uncovered volume at the
+smaller of the two scales in the average. Sections~\ref{sec:piece} and
+\ref{sec:main} give the volume estimate and complete the proof of
+Theorem~\ref{thm:main}. Section~\ref{sec:sharp} improves both estimates.
+The proof of Theorem~\ref{thm:power} in Section~\ref{sec:power} uses only
+Sections~\ref{sec:average} and \ref{sec:order} and the planar comparison.
+
+\section{Two counts and their translation averages}\label{sec:average}
+
+We give the common estimates in rank $d\ge2$. Throughout the proof let
+\[
+ s=q+1,\quad \rho=\frac{s}{q},\quad \alpha=\rho^d-1,\quad
+ p=\frac{N_q}{q^d},\quad m=m_q,\quad D=m_s-m,\qquad q\ge2 .
+\]
+A \emph{failure} means $N_s/s^d>N_q/q^d$, or equivalently
+\begin{equation}\label{eq:failure}
+ D<\alpha m .
+\end{equation}
+It requires $0<p<1$, since $p=0$ implies $A=\varnothing$ and $N_s\le s^d$ always.
+For a compact convex set $P$ we use $N_j(P)$ for $N_j(P\cap\Z^d)$.
+
+\subsection{Layers and a covering radius}\label{sec:layer}
+Call $v\in\Z^d$ a direction of a $q$-chord if it is primitive and
+$x,x+qv\in A$ for some $x$. If $x,y\in A$ are distinct and congruent modulo $q$,
+write $y-x=qkv$ with $k\ge1$ an integer and $v$ primitive.
+Then $x+qv\in A$ by lattice convexity.
+
+If the directions span a proper subspace, choose a primitive integral form vanishing
+on them. This is possible since the span is rational. Write $J$ for the lattice in
+its kernel. Every nonempty layer of $A$ at a fixed height translates to a finite
+lattice-convex set $A_h$ in $J$, and $J\cap j\Z^d=jJ$ for each $j\ge1$.
+Thus congruences in a layer are intrinsic. No two layers share a class modulo $q$.
+If the comparison holds in rank $d-1$ at $q$, then
+\begin{equation}\label{eq:slice}
+ N_s(A)\le\sum_h N_s(A_h)
+ \le \rho^{d-1}\sum_h N_q(A_h)=\rho^{d-1}N_q(A).
+\end{equation}
+This includes all sets of affine dimension less than $d$.
+Compare the layer arguments of Badalov \cite[Section~1]{Bad} and
+\cite[Section~13]{missed}.
+
+Now suppose that $v_1,\ldots,v_d$ are independent directions of $q$-chords.
+Let $p_0$ be the mean of the midpoints of one such chord in each direction. Put
+\[
+ P=\conv(A),\qquad K=(P-p_0)/q,\qquad
+ \mu=\min\{t\ge0:tK+\Z^d=\R^d\}.
+\]
+Averaging a point on each chord shows that
+\[
+ \sum_{i=1}^d[-1/(2d),1/(2d)]v_i\subset K .
+\]
+In particular $0$ is interior to $K$. At scale $d$ the displayed parallelotope
+covers by translates of the sublattice generated by the $v_i$, so $\mu\le d$.
+This is the covering argument of Kannan and Lov\'asz \cite[Lemma~(2.4)]{KL},
+also used in \cite[Proposition~13.1]{missed}. The minimum is attained, since at
+each point only finitely many lattice translates can intervene for $0\le t\le d$.
+If $K$ covers, every point of the grid $(\Z^d-p_0)/q$ has a lift in $K$ modulo
+$\Z^d$. Such a lift is automatically on the grid, so every class modulo $q$ meets $A$.
+Consequently
+\begin{equation}\label{eq:mu}
+ m>0\quad\Longrightarrow\quad 1<\mu\le d .
+\end{equation}
+We use this same centre and lattice for both counts. The matrix with columns $v_i$ need not be
+unimodular and the centre $p_0$ need not be integral.
+
+\subsection{A common translation}
+Use Haar probability on $\T^d=\R^d/\Z^d$ and put
+\[
+ v(t)=|tK\bmod\Z^d|,\qquad u(t)=1-v(t) \quad(t>0).
+\]
+Here and below $|\cdot|$ denotes volume in the space in question or cardinality for a
+finite set. Assume $m>0$ and define
+\begin{equation}\label{eq:scales}
+ \begin{aligned}
+ a&=1+\mu/q, & b&=a/\rho=1+(\mu-1)/s, & z&=\mu/a,\\
+ x&=v(a), & y&=v(b), & w&=u(a)^{1/d}.
+ \end{aligned}
+\end{equation}
+Thus $a-b=a/s$, $q/s<z\le d$, $1/a=1-z/q$ and $0<y\le x\le1$.
+
+\begin{lemma}\label{lem:average}
+With the above notation,
+\begin{align}
+ D&\ge s^d u(b)-q^d u(a)=(s^d-q^d)u(b)+q^d(x-y),\label{eq:average}\\
+ p&\le x,\qquad p\ge v(1-\mu/q)\quad\text{if }q>\mu .\label{eq:contract}
+\end{align}
+Only the lower bound on $p$ requires $q>\mu$.
+\end{lemma}
+
+\begin{proof}
+First, for compact convex sets $P\subset P'$ with $P$ nonempty,
+\begin{equation}\label{eq:enlarge}
+ N_s(P)-N_q(P)\le N_s(P')-N_q(P').
+\end{equation}
+For each class newly occupied modulo $q$ choose the point $X$ of $P'\cap\Z^d$ in
+that class minimising $(\dist(X,P),X)$ in lexicographic order, with Euclidean distance.
+Suppose that $Y$ is an earlier chosen point congruent to $X$ modulo $s$, or a point of
+$P\cap\Z^d$ in that $s$-class. Then
+\[
+ X+\frac qs(Y-X)\in P'\cap(X+q\Z^d).
+\]
+It precedes $X$, by convexity of the distance function and the lexicographic rule in
+case of equality. This is impossible. Thus these choices occupy distinct new classes
+modulo $s$, which proves \eqref{eq:enlarge}.
+
+Choose a measurable fundamental domain $T\subset\mu K$ for $\Z^d$, for instance by
+selecting the lexicographically first lift of each torus point there. In a bounded
+fundamental box the choice involves only finitely many translates. This use of a tile
+in a covering dilate occurs in Freyer and Lucas \cite[Proposition~1.6]{FL}
+and Dadush \cite[Section~4]{Dad2}. For the choice by lexicographic order
+see also the proof of \cite[Lemma~7.4.1]{Dad}.
+For the comparison of a single grid with volume see \cite[Lemma~3.17]{missed}.
+Here we use one random translate for both moduli.
+
+For $t$ uniform in $T$ and $\beta>0$,
+\begin{equation}\label{eq:tile}
+ \E N_j\bigl(p_0+\beta K-t\bigr)=j^d v(\beta/j).
+\end{equation}
+Indeed a residue $c\bmod j\Z^d$ is counted if and only if
+$(c-p_0+t)/j$ belongs to the image of $(\beta/j)K$ on the torus.
+The sets $(c-p_0+T)/j$ partition the torus up to null sets and have measure $j^{-d}$.
+The same identity holds with $+t$ by using $-T$.
+
+Since $qK\subset(q+\mu)K-t$, apply \eqref{eq:enlarge} to
+$P=p_0+qK$ and $P'=p_0+(q+\mu)K-t$. Averaging gives
+\[
+ N_s-N_q\le s^d y-q^d x,
+\]
+which is \eqref{eq:average}. The same enlargement gives $p\le x$.
+For $q>\mu$ use $(q-\mu)K+t\subset qK$ and \eqref{eq:tile} at $j=q$
+to get the remaining bound.
+\end{proof}
+
+\subsection{Growth on the torus}
+For the continuous comparison of volumes modulo a lattice see Bambah, Woods and
+Zassenhaus \cite[Section~3, Lemma~1]{BWZ} and Malikiosis \cite[Section~4.2]{Mal}.
+In full rank this gives monotonicity of $v$, also immediate from inclusion.
+We need control in the other direction as well.
+
+\begin{lemma}\label{lem:torus}
+For $0<c<t$ one has
+\begin{equation}\label{eq:shrink}
+ (c/t)^d v(t)\le v(c)\le v(t).
+\end{equation}
+The function $v$ is locally Lipschitz on $(0,\infty)$ and almost everywhere
+\begin{equation}\label{eq:lw}
+ v'(t)\ \ge\
+ \max\{v(t)^{1-1/d}-v(t),\ u(t)^{1-1/d}-u(t)\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose the lexicographically first lift in $tK$ of each occupied torus point.
+For the choice of representatives compare Fang \cite[Section~3]{Fang}.
+The set of lifts is measurable as in the proof of Lemma~\ref{lem:average}.
+Shrink it by the factor $c/t$. The image in $cK$ still projects injectively
+to the torus. Indeed, if the images of $X$ and $Y$ with $Y$ earlier than $X$
+coincide modulo $\Z^d$, then $X+(c/t)(Y-X)$ is an earlier lift in $tK$
+of the class of $X$. This proves the lower bound in \eqref{eq:shrink}
+by volume scaling. The two bounds give
+$0\le v(t)-v(c)\le 1-(c/t)^d\le d(t-c)/t$.
+
+Let $U$ have columns $v_1,\ldots,v_d$. Pull the image of $tK$ back by
+$X\mapsto UX$ on $\T^d$, obtaining a set $E$ of measure $v(t)$.
+Indeed this map is a surjective group homomorphism and preserves Haar probability.
+In particular this change of variables does not require $U$ to be invertible
+modulo $q$. For each $i$ let $M_i$ be the measure of the base points of
+coordinate fibres parallel to $e_i$ on which $E$ has length strictly between
+zero and one.
+
+For each $i$ separately, $K$ contains a translate of $[0,v_i]$. Hence a translate
+of $E+[0,\eps]e_i$ lies in the pullback at $t+\eps$.
+On a mixed fibre, adding this interval increases the length by at least $\eps$
+for all sufficiently small $\eps>0$, depending on the fibre. Indeed the fibre
+is a finite union of closed intervals, possibly degenerate, and some gap has
+positive length. Fatou's lemma applied to the nonnegative length gains divided
+by $\eps$ gives $v'(t)\ge M_i$ at every differentiability point. We may now
+take the maximum over $i$.
+
+Apply Loomis--Whitney \cite[Theorem~1]{LW} to the occupied set in the unit box.
+Some coordinate projection has measure at least $v(t)^{1-1/d}$. We may use
+only fibres of positive occupied length here. In fact, in the open box the
+interior of $E$ has the same volume as $E$, since locally there are only finitely
+many polytopes. Each projected point of this interior has a fibre of positive
+length. Full fibres have base measure at most $v(t)$. Thus
+$\max_i M_i\ge v(t)^{1-1/d}-v(t)$. Applying the same argument to the complement
+gives the other bound since the mixed fibres are the same.
+\end{proof}
+
+\begin{lemma}\label{lem:cap}
+For $m>0$,
+\begin{equation}\label{eq:cap}
+ \mu-a\le\mu w,\qquad z\le\frac1{1-w},\qquad
+ \mu=\frac{z}{1-z/q},\qquad \frac{\mu-1}{\mu}\le w+\frac1q .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $a<\mu$, choose $a<t<\mu$ and a point $\xi$ of the torus missed by $tK$.
+Then $\xi-(t-a)K$ is disjoint from the image of $aK$. Letting $t$ tend to $\mu$
+and using \eqref{eq:shrink} from scale $\mu$, where $v(\mu)=1$, gives
+\[
+ w^d\ge v(\mu-a)\ge ((\mu-a)/\mu)^d .
+\]
+This proves the first assertion, which is immediate for $a\ge\mu$. The others
+follow from \eqref{eq:scales}.
+\end{proof}
+
+\subsection{What a failure implies}\label{sec:obstruction}
+We compare the contracted body with the smaller of the two averaged volumes,
+$y=v(b)$. This lets us cancel $y$ after integrating \eqref{eq:lw}.
+
+\begin{lemma}\label{lem:failure}
+Suppose $q>\mu$ and \eqref{eq:failure} holds. Put
+\[
+ \delta=x-y,\qquad g=\bigl[\rho(1-2z/q)\bigr]^d,\qquad
+ L=\frac{s\alpha}{a}(1-g).
+\]
+Then
+\begin{gather}
+ p\ge gy,\qquad
+ 0\le\delta<\alpha(y-p)\le\alpha(1-g)y,\qquad
+ 1-g\le\frac{d(2\rho z-1)}q,\label{eq:delta}\\
+ \max\left\{x^{-1/d}-1,\frac{w^{d-1}}{1+w+\cdots+w^{d-1}}\right\}
+ < L,\qquad qL\le d\,s\alpha(2\rho z-1).\label{eq:obstruction}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+We have $0<1-\mu/q<b$ and
+\[
+ \frac{1-\mu/q}{b}=\rho(1-2z/q)=1-(2\rho z-1)/q.
+\]
+Equations \eqref{eq:contract} and \eqref{eq:shrink} give $p\ge gy$.
+The last bound in \eqref{eq:delta} follows from $1-t^d\le d(1-t)$ on $[0,1]$.
+By \eqref{eq:average} and \eqref{eq:failure},
+$\alpha(1-y)+\delta\le D/q^d<\alpha(1-p)$, proving \eqref{eq:delta}.
+
+Divide the two expressions on the right of \eqref{eq:lw} by $v=v(t)$.
+Both ratios are non-increasing in $v$. The first is $v^{-1/d}-1$ and the
+second is $l^{d-1}/(1+l+\cdots+l^{d-1})$ for $l=(1-v)^{1/d}$,
+which increases with $l$ by division through by $l^{d-1}$ for $l>0$.
+On $[b,a]$ we have $y\le v\le x$, so $v'$ is at least $y$ times the maximum
+of the two ratios at $x$, almost everywhere. Integrate over length $a/s$
+and use \eqref{eq:delta}, cancelling $y>0$. This proves \eqref{eq:obstruction}.
+\end{proof}
+
+\section{Changing the order of the representatives}\label{sec:order}
+
+We next count missed classes by varying a total order. The segment argument for
+a fixed order is closely related to Malikiosis \cite[Lemmas~2.3 and 2.4]{Mal}.
+In particular Lemma~2.4 there carries a family of distinct missed classes
+to a larger modulus. Fang \cite[Sections~2 and 3]{Fang} uses a minimal convex
+hull and, for occupied classes, representatives minimising a linear form.
+We will compare the first representatives at \emph{different} orders.
+This gives a count in terms of the excess $D$.
+
+In this section it suffices that $P$ be a full-dimensional polytope,
+$A=P\cap\Z^d$, $p_0$ interior to $P$, $K=(P-p_0)/q$ and $\mu K$ a cover
+modulo $\Z^d$, with $\mu>1$. We continue to write $u(t)$ for the uncovered
+volume on the torus. Differences of sets denote sums with reflections.
+Define
+\[
+ B_d(r)=\frac{|rK-K|}{|K|}\qquad(r>0).
+\]
+
+\begin{proposition}\label{prop:order}
+Let $0<e<C$ and put
+\[
+ J=\ceil{qC},\qquad r=\frac{C\mu}{C-e},\qquad
+ r'=\frac{(C+1/q)\mu}{C-e}.
+\]
+Then
+\begin{equation}\label{eq:order}
+ m\le J B_d(r)D+B_d(r')q^d u(1+e).
+\end{equation}
+The last term vanishes for $e=\mu-1$.
+\end{proposition}
+
+\subsection{First representatives}
+Work on the single affine lattice $\cL=(\Z^d-p_0)/q$.
+For $j=q,s$, congruence at $j$ means that the difference lies in
+$(j/q)\Z^d$. The periods are therefore $\Z^d$ and $\rho\Z^d$ respectively.
+There are $j^d$ classes and $N_j$ of them meet $K$.
+
+Consider a total order on $\cL$ with a first member of every class at both moduli,
+in which all points of $K$ precede all points outside $K$. We also impose the
+\emph{strict segment property}, which means that every point of $\cL$ in the open segment between
+two points of $\cL$ precedes the later endpoint.
+Write $W_j$ for the set of first members at $j$ that lie outside $K$. Then
+\begin{equation}\label{eq:fixed}
+ |W_j|=m_j,\qquad W_q\subseteq W_s,\qquad |W_s\setminus W_q|=D .
+\end{equation}
+Indeed, if $Y$ precedes $X$ and $Y-X=(s/q)k$ for $k\in\Z^d$, then
+\begin{equation}\label{eq:move}
+ Z=\frac{X+qY}{s}=X+k
+\end{equation}
+belongs to $\cL$, precedes $X$ and is in its $q$-class. Thus a first member
+at $q$ must be first at $s$.
+
+Write $K=\{X:n\cdot X\le1,\ n\in\cF\}$ using the finitely many facet normals
+with this normalisation. Fix a translation $\tau\in\R^d$ and put
+\[
+ a_n=\max(0,e-n\cdot\tau),\qquad
+ b_t(X)=\max\bigl(0,\max_{n\in\cF}(n\cdot X-1-t a_n)\bigr),\qquad 0\le t\le1 .
+\]
+At time $t$ order the points lexicographically by
+\begin{equation}\label{eq:key}
+ \bigl(b_t(X),\,b_0(X),\,X_1,\ldots,X_d\bigr).
+\end{equation}
+The common zero set of the first two costs is $K$. Sublevel sets of $b_t$ are
+bounded since $b_t\ge b_0-\max_n a_n$, so each class has a first member.
+Convexity of the costs gives the strict segment property. Along an open segment
+the coordinates of the key tied at the endpoints cannot increase, and at the
+first unequal coordinate there is a strict improvement on the later endpoint
+if the ties have persisted. Write $W_j(t)$ for the resulting sets.
+
+At $t=0$ the order is independent of $\tau$. All $m$ members of $W_q(0)$
+belong to $\mu K$, since each class has a lift there and $b_0\le\mu-1$
+exactly on $\mu K$. For a fixed $\tau$ call $X\in W_q(0)$ \emph{eligible} if
+\begin{equation}\label{eq:elig}
+ \tau\in CX-(C-e)K .
+\end{equation}
+This gives $e-n\cdot\tau\le C(1-n\cdot X)$ for each $n$. Thus
+\begin{equation}\label{eq:slack}
+ a_n>0\quad\Longrightarrow\quad n\cdot X\le 1-a_n/C .
+\end{equation}
+All facets giving the positive maximum $b_0(X)$ stay fixed, so
+$b_t(X)=b_0(X)>0$ for the entire interval.
+
+\begin{lemma}\label{lem:step}
+Let $X$ be eligible and $X\in W_q(t)$. If $t\le t'\le1$ and $t'-t\le1/(qC)$,
+then $X\in W_s(t')$.
+\end{lemma}
+
+\begin{proof}
+Suppose $Y$ in the $s$-class of $X$ precedes it at $t'$. Then
+$b_{t'}(Y)\le b_0(X)$. Take $Z$ as in \eqref{eq:move}.
+On every facet with $a_n>0$, by \eqref{eq:slack},
+\begin{align*}
+ n\cdot Z-1-t a_n
+ &\le \frac qs b_{t'}(Y)+\frac{q(t'-t)-t-1/C}{s}\,a_n\\
+ &\le \frac qs b_{t'}(Y)<b_0(X).
+\end{align*}
+On each remaining facet,
+\[
+ n\cdot Z-1\le \frac{b_0(X)+q b_{t'}(Y)}s\le b_0(X).
+\]
+Thus $b_t(Z)\le b_t(X)$. Equality forces $b_{t'}(Y)=b_0(X)=b_{t'}(X)$.
+In this case the next comparison gives $b_0(Y)\le b_0(X)$, so that
+$b_0(Z)\le (b_0(X)+q b_0(Y))/s\le b_0(X)$. Equality here forces $b_0(Y)=b_0(X)$
+as well. Now $Y$ must be lexicographically earlier than $X$, and hence so is $Z$.
+In all cases $Z$ precedes $X$ at $t$ in the same $q$-class, a contradiction.
+\end{proof}
+
+\subsection{Departures and remaining representatives}
+\begin{proof}[Proof of Proposition~\ref{prop:order}]
+Use times $t_i=i/J$, $0\le i\le J$. For each eligible $X$ that ceases to
+belong to $W_q$ at a mesh point, take the \emph{first} such index $i$.
+Since $1/J\le1/(qC)$, Lemma~\ref{lem:step} puts $X$ in
+$W_s(t_i)\setminus W_q(t_i)$. By \eqref{eq:fixed} at most $D$ points have
+this first index. This counts at most $JD$ departures, even if some first
+representatives return later.
+
+The zero set of $b_1$ contains $(1+e)K-\tau$, by the definition of $a_n$.
+If $X$ has remained first, its $q$-class misses this translate.
+Indeed $b_1(X)>0$ and any lift of $X$ modulo $\Z^d$ is automatically in $\cL$.
+Let $H(\tau)$ count \emph{all} the $q$-classes of $\cL$ missed by
+$(1+e)K-\tau$, including any which met $K$. The eligible representatives
+were in different $q$-classes at the start, so
+\begin{equation}\label{eq:pointwise}
+ \#\{X\in W_q(0):\tau\in CX-(C-e)K\}\le JD+H(\tau).
+\end{equation}
+The function $H$ is periodic modulo $q^{-1}\Z^d$, since translating by a period
+permutes the whole grid. Its mean is $q^d u(1+e)$, by integrating the missed-point
+indicator over a translate of a fundamental domain for each grid point.
+
+All the regions \eqref{eq:elig} lie in $E=C\mu K-(C-e)K$.
+Integrating \eqref{eq:pointwise} over $E$ gives
+\[
+ m(C-e)^d|K|\le JD|E|+\int_E H(\tau)\dd\tau .
+\]
+For $f\in T/q$, where $T\subset\mu K$ is the fundamental domain used in
+\eqref{eq:tile}, we have
+\[
+ \int_E H(\tau)\dd\tau
+ =\int_{E+f} H(\tau-f)\dd\tau
+ \le\int_{E+(\mu/q)K} H(\tau-f)\dd\tau .
+\]
+Average in $f$ over $T/q$. This replaces $H(\tau-f)$ in the last integral
+by its mean. Dividing by $(C-e)^d|K|$ gives the ratios $B_d(r)$ for $E$
+and $B_d(r')$ for $E+(\mu/q)K$, as claimed.
+\end{proof}
+
+\subsection{The volume factors}
+For $r\ge1$ we will use
+\begin{equation}\label{eq:RS}
+ B_d(r)\le \binom{2d}{d}r^d,\qquad
+ B_3(r)\le B(r):=r^3+9r^2+9r+1 .
+\end{equation}
+Indeed $rK-K\subset r(K-K)$. We recall the proof of the Rogers--Shephard
+inequality \cite{RS}. For $h\in K-K$, choose a point of $K\cap(K+h)$.
+Mixing it with $K$ puts a translate of $(1-t)K$ in $K\cap(K+th)$ for
+$0\le t\le1$. Integrating by dilates of $K-K$ gives
+\[
+ |K|^2=\int_{\R^d}|K\cap(K+y)|\dd y
+ \ge |K|\,|K-K|\,d\int_0^1 t^{d-1}(1-t)^d\dd t
+ =\frac{|K|\,|K-K|}{\binom{2d}{d}}.
+\]
+In dimension three Minkowski's mixed-volume expansion gives
+\[
+ |rK-K|=(r^3+1)|K|+3r^2 V(K,K,-K)+3r V(K,-K,-K).
+\]
+Reflection and symmetry of mixed volume make the two mixed volumes equal.
+Putting $r=1$ gives $B_3(1)\le20$, so after division by $|K|$ each middle
+coefficient is at most $9$. These are also the dimension-three cases of
+Godbersen's inequality. See Kotrbat\'y and Mouamine \cite[Section~1 and Theorem~1.1]{KM}
+for the history and the result in general dimension.
+
+In particular taking $e=\mu-1$ in Proposition~\ref{prop:order} gives
+\begin{equation}\label{eq:full}
+ m\le \binom{2d}{d}\left(\frac{C\mu}{C-e}\right)^d\ceil{qC}D
+ \qquad(C>e).
+\end{equation}
+In rank three we may replace the first two factors by $B(C\mu/(C-e))$.
+Thus $m>0$ implies $D>0$ under the hypotheses of this section.
+
+\section{A piece of a covering body with small total width}\label{sec:piece}
+
+We now work in dimension three. To improve \eqref{eq:lw} when little of the
+torus is uncovered, we will cut the torus open and apply Brunn--Minkowski.
+The loss at the cut is controlled by the sum of three widths.
+
+\subsection{Choosing the coordinates}
+In this section let $L$ denote a convex body with $L+\Z^3=\R^3$, and
+let $V=|L|\ge1$.
+For a linear form $f$ its width on $L$ is
+\[
+ F(f)=\max_{X\in L-L} f(X) .
+\]
+This is a norm on the space of forms. Every nonzero integer form has width at
+least one, since its values on $L$ must cover the circle modulo one.
+
+Choose a shortest nonzero integer form $f_1$ for $F$. Next choose a shortest
+nonzero lattice vector in the quotient by $\R f_1$, using the image of the
+integer forms and the quotient norm. Repeat in the quotient by the span of
+the first two forms. At each step the shortest vector is primitive in its
+lattice, so it extends to a lattice basis. In particular the quotient lattices
+are discrete and integral lifts $f_1,f_2,f_3$ of the choices form an integral
+basis. Let $f_i^*$ be a real lift of least norm, obtained by adding a real
+combination of earlier forms to $f_i$. The minimum exists in finite dimension.
+Put $d_i=F(f_i^*)$.
+
+\begin{lemma}\label{lem:widths}
+The quotient widths satisfy
+\begin{equation}\label{eq:quotient}
+ d_1\ge1,\qquad d_2\ge d_1/2,\qquad d_3\ge d_2/2,\qquad
+ d_1d_2d_3\le6V,\qquad d_3\le3V .
+\end{equation}
+There is a choice of the integral lifts with widths $w_i=F(f_i)$ satisfying
+\begin{equation}\label{eq:rounded}
+ w_1=d_1,\qquad w_2\le d_2+d_1/2\le2d_2,\qquad
+ w_3\le d_3+(d_1+d_2)/2\le4d_3 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the quotient by the forms preceding $f_i$, lift the next chosen vector
+first with real coefficients and least norm $d_{i+1}$. Rounding the coefficient
+along $f_i$ to reach the nearest lattice lift costs at most $d_i/2$. This is a
+nonzero lattice vector, so $d_i\le d_{i+1}+d_i/2$. For \eqref{eq:rounded},
+reduce the difference $f_i-f_i^*$ by integer multiples of $f_{i-1},\ldots,f_1$
+in that order. Since $f_j$ equals $f_j^*$ plus a combination of still earlier
+forms, each coefficient on $f_j^*$ can be brought into $[-1/2,1/2]$ without
+changing the later coefficients. The triangle inequality gives \eqref{eq:rounded}.
+
+Use the real coordinates $f_i^*$, and write $S$ for their matrix of rows.
+If $U_0$ is the matrix with rows $f_i$, then
+\begin{equation}\label{eq:shear}
+ S=H U_0,\qquad H\ \text{lower triangular with diagonal entries }1 .
+\end{equation}
+Thus $|\det S|=1$. Using the lattice basis dual to the $f_i$, namely the
+columns of $U_0^{-1}$, the transformed lattice has columns those of $H$.
+In particular its projection onto the first two coordinates is a lattice of
+covolume one, since the third column projects to zero.
+
+The width $d_i$ is the largest difference in coordinate $i$ between two points
+of $SL$ agreeing in the preceding coordinates. Indeed on vectors take the
+norm with unit ball $L-L$, whose dual norm is $F$. Restrict $f_i$ to the common
+kernel of the preceding forms. The norm of the restriction is the least norm
+of an extension, by the norm-preserving extension theorem. Such extensions
+differ from $f_i$ by exactly the span of the preceding forms. The restricted
+unit ball is the section of $L-L$ by the kernel, which proves the assertion.
+
+For each $i$ we thus have a chord whose difference vector has zeros before
+coordinate $i$ and entry $d_i$ in that coordinate. The determinant of the three
+vectors has absolute value $d_1d_2d_3$. More explicitly, the projection of
+$SL$ onto the first two coordinates has area $A_2\ge d_1d_2/2$.
+Its vertical length is a nonnegative concave function over an interval of
+length $d_1$ and has maximum $d_2$. Also $A_2\ge1$ by projected coverage.
+Over this projection the third-coordinate length is concave with maximum
+$d_3$. Both concavity statements follow by combining the fibre intervals.
+The set on which the latter length is at least $t d_3$, for $0\le t\le1$,
+contains a translate of $1-t$ times the projection, by interpolation with a
+maximising fibre. Integration gives $V\ge A_2 d_3/3$, which proves both
+remaining bounds.
+\end{proof}
+
+\subsection{Cutting to prescribed widths}
+A convex body of width $w$ in a coordinate can be cut by a slab of width
+$0<R<w$ perpendicular to that coordinate axis, retaining at least $R/w$
+of its volume. Indeed the parallel section areas are unimodal by
+Brunn--Minkowski. An interval of length $R$ taking the largest values
+has mean at least the overall mean. To obtain such an interval, use a
+superlevel interval and include as much of the level set at its ends as
+needed. Cutting successively in different coordinates gives at least the
+product of the retained fractions computed with the original widths,
+since all other widths can only decrease.
+
+\begin{lemma}\label{lem:clip}
+If $L+\Z^3=\R^3$, then $L$ contains a convex body $L_0$ of volume at
+least one whose three coordinate widths in some unimodular integral
+coordinates sum to at most $15$.
+\end{lemma}
+
+\begin{proof}
+Use the integral coordinates of Lemma~\ref{lem:widths}. Then
+\[
+ w_1w_2w_3\le48V,\qquad w_1\le(48V)^{1/3},\qquad w_2\le2\sqrt{12V}.
+\]
+Indeed $d_2\ge d_1/2$, $d_3\ge d_1/4$ give the second estimate.
+For the third use $d_1\ge1$ and $d_3\ge d_2/2$.
+Choose $R\le\max_i w_i$ so that
+\[
+ b_i=\min(w_i,R),\qquad \prod_{i=1}^3\frac{b_i}{w_i}=\frac1V .
+\]
+Take $R=\max_i w_i$ when $V=1$. The product varies continuously from zero to
+one. Since $w_1w_2w_3\ge V$ by the bounding box and $w_i\ge1$, we have
+$R\ge1$. Cut to the widths $b_i$ as above. The volume retained is at least
+one, and $\prod_i b_i\le48$.
+
+If $R\le7$, all three entries are in $[1,7]$. At fixed product we can move two
+interior entries apart until one reaches an endpoint, without decreasing their
+sum. Indeed, with product $c$ the sum $t+c/t$ is convex in $t>0$.
+With at most one interior entry, two sevens are impossible. The sum is therefore
+at most $1+7+48/7<15$.
+
+If $R>7$, exactly one coordinate reaches $R$, since $R^2>48$.
+Its original width is $RV>7V$, so the bounds on $w_1,w_2$ show that it must
+be the third. Set $l=w_1 w_2$, so $1\le l\le48/7$. We have
+$d_1d_2\ge l/2$ and $d_3\le12V/l$. Hence by \eqref{eq:rounded} and $d_i\le w_i$,
+\[
+ w_1+w_2+R=w_1+w_2+w_3/V
+ \le \tfrac32(w_1+w_2)+12/l
+ \le \tfrac32(1+l)+12/l\le15 .
+\]
+Here $(w_1-1)(w_2-1)\ge0$ gives the middle bound and convexity reduces the
+last one to $l=1,48/7$.
+\end{proof}
+
+\subsection{Cutting the torus}
+We state the estimate with two parameters to allow a different choice of
+$L_0$ in Section~\ref{sec:sharp}.
+
+\begin{lemma}\label{lem:deriv}
+Let $L=\mu K$. Suppose that in linear coordinates of determinant $\pm1$
+the half-open unit box is a fundamental domain of the transformed lattice,
+and that $L$ contains a convex body of volume at least $h^3$ and sum of
+coordinate widths at most $H$. At every differentiability point $t>0$ of $v$,
+with $l=u(t)^{1/3}$, one has
+\begin{equation}\label{eq:strong}
+ v'(t)\ge \frac{l^2}{\mu}(3h-Hl).
+\end{equation}
+In particular Lemma~\ref{lem:clip} gives
+\begin{equation}\label{eq:fifteen}
+ v'(t)\ge \frac3\mu\,u(t)^{2/3}\bigl(1-5u(t)^{1/3}\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use these coordinates for both the lattice and the body, and scale the given
+subset back to $K_0\subset K$. Thus $|K_0|^{1/3}\ge h/\mu$ and its widths
+$f_i$ satisfy $\sum_i f_i\le H/\mu$. Write $U_t$ for the torus complement of
+the image of $tK$. For $0<\eps<t$,
+\[
+ U_t-\eps K_0\subset U_{t-\eps}
+\]
+on the torus, since $(t-\eps)K+\eps K_0\subset tK$. We may translate
+$K_0$ so that all its coordinate minima are zero by making the corresponding
+translation on the right.
+
+Take $\eps$ small enough that $\eps f_i<1$ for all $i$. Lift $U_t$ to a
+translated fundamental unit box. In coordinate $i$ keep only points at
+distance at least $\eps f_i$ from the lower face. Some translation leaves a
+set $E$ of volume at least
+\[
+ u(t)\prod_{i=1}^3(1-\eps f_i).
+\]
+Indeed this is the mean volume, by integrating the periodic indicator over
+the retained box and averaging its translate over the torus.
+Subtracting the translated $\eps K_0$ from $E$ stays inside the fundamental
+box, so the result projects without loss of volume.
+If $u(t)>0$, Euclidean Brunn--Minkowski therefore gives
+\[
+ u(t-\eps)^{1/3}
+ \ge l\prod_{i=1}^3(1-\eps f_i)^{1/3}+\eps |K_0|^{1/3}.
+\]
+One can first use compact subsets of $E$ and then pass to the supremum of
+their volumes. Subtract $l$, divide by $\eps$ and let $\eps$ decrease to zero.
+The left side after these operations tends to $v'(t)/(3l^2)$, and the right
+side to $|K_0|^{1/3}-l\sum_i f_i/3$. This proves \eqref{eq:strong}.
+When $u(t)=0$ it follows from monotonicity.
+\end{proof}
+
+\section{The cutoff 5000}\label{sec:main}
+
+\subsection{The planar step for both cutoffs}
+For completeness we give the lower-rank comparison in the range needed for
+Theorems~\ref{thm:main} and \ref{thm:sharp}. This makes their proofs independent
+of the all-modulus planar result.
+
+\begin{lemma}\label{lem:plane}
+For $d=2$ and $q\ge2500$ one has $N_s\le\rho^2N_q$.
+\end{lemma}
+
+\begin{proof}
+The interval formula and \eqref{eq:slice} handle a proper span.
+Otherwise, in a failure, $\mu\le2$ and \eqref{eq:obstruction} gives
+\[
+ \frac{qw}{1+w}< 2s\alpha(2\rho z-1)\le 2s\alpha(4\rho-1)<13,
+ \qquad s\alpha=2+3/q+1/q^2 .
+\]
+Hence $w<13/(q-13)<14/q$. By \eqref{eq:cap},
+$\mu<q/(q-15)<1.007$ and $\mu-1<16/q$.
+Take $e=\mu-1$ and $C=3e$ in \eqref{eq:full}. Then
+$\ceil{qC}\le48$ and $3\mu/2<1.52$. Dividing by $m>0$ and using
+\eqref{eq:failure} would give
+\[
+ 1<6\cdot1.52^2\cdot48\,(2/2500+1/2500^2)<1 .
+\]
+\end{proof}
+
+\subsection{From volume to the number of remaining representatives}
+Return to rank three. Suppose that there is a failure at $q\ge Q$, where
+$Q=5000$ or $2500$. By Lemma~\ref{lem:plane} and \eqref{eq:slice} we have
+three independent $q$-chords, so we may use all the notation of
+Section~\ref{sec:average}. Write
+\[
+ S_q=s\alpha=3+6/q+4/q^2+1/q^3,\quad
+ \rho_Q=1+1/Q,\quad \alpha_Q=\rho_Q^3-1,\quad S_Q=(Q+1)\alpha_Q.
+\]
+Throughout, $\rho,\alpha,S_q,1/q$ are bounded above by their values at $Q$.
+Every terminating decimal in the proof denotes a rational number.
+
+Here is how the derivative estimate will be used. Suppose that
+\eqref{eq:strong} holds and $l^2(3h-Hl)$ is increasing with $l$ on
+$[0,u(b)^{1/3}]$, with $3h-Hw>0$. Integrating on $[b,a]$ of length $a/s$,
+and using \eqref{eq:delta}, gives
+\begin{equation}\label{eq:integrate}
+ \frac{w^2(3h-Hw)}{s z}\le\delta
+ <\frac{3\alpha(2\rho z-1)}q .
+\end{equation}
+We use this twice. First,
+\begin{equation}\label{eq:strongw}
+ w^2<\frac{3S_q z(2\rho z-1)}{q(3h-Hw)}.
+\end{equation}
+Second, $u(b)=w^3+\delta$ and $q^3\delta\le D$ by \eqref{eq:average}, so
+\begin{equation}\label{eq:remaining}
+ \frac{q^3u(b)}m
+ \le\left(1+\frac{s w z}{3h-Hw}\right)\frac Dm
+ <\alpha+\frac{S_q w z}{3h-Hw}.
+\end{equation}
+In the last step we used both $D/m<\alpha$ and $sD/m<s\alpha=S_q$.
+No division by $w$ is necessary.
+
+For a lower bound $h_0\le h$ define
+\begin{equation}\label{eq:G}
+ G(t)=\frac{t^2(3h_0-Ht)(1-t)^2}{2\rho_Q-1+t}.
+\end{equation}
+Since $z(2\rho z-1)$ increases for $z>1/\rho$, substituting
+$z\le1/(1-w)$ in \eqref{eq:strongw} gives $G(w)<3S_Q/Q$.
+To infer $w<W$ we will check that $G(W)>3S_Q/Q$ on an interval of increase
+containing $w,W$.
+
+We always take $e=b-1=(\mu-1)/s$ in Proposition~\ref{prop:order}.
+For a positive integer $J$ put $C=J/q$. Given $w<W$, set
+\begin{equation}\label{eq:sub}
+ c=1-W-1/Q,\qquad k=(J+1)c-1,\qquad
+ F=\alpha_Q+\frac{S_Q W}{(1-W)(3h_0-HW)} .
+\end{equation}
+In all applications $k>0$ and $3h_0-HW>0$. By \eqref{eq:cap},
+$\mu<1/c$, so $qe<\mu-1<J$. Consequently
+\begin{equation}\label{eq:boundr}
+ r=\frac{J\mu}{J-qe}<\frac Jk,\qquad
+ r'=\frac{(J+1)\mu}{J-qe}<\frac{J+1}{k},\qquad
+ \frac{q^3u(b)}m<F .
+\end{equation}
+Here the last assertion uses \eqref{eq:remaining}. These substitutions
+eliminate every dependence on $q$ except through the bounds at $Q$.
+
+\subsection{The main calculation}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $Q=5000$. We have
+\[
+ \rho_Q=1.0002,\qquad \alpha_Q=0.000600120008,\qquad S_Q=3.001200160008.
+\]
+Starting with $z\le3$ in \eqref{eq:obstruction} gives
+\[
+ \frac{qw^2}{1+w+w^2}<qL\le 3 S_Q(6\rho_Q-1)<46 .
+\]
+Since $w<1$, first $w^2<138/Q$ and $w<0.167$. Substituting this in
+$w^2<46(1+w+w^2)/Q$ gives $w<0.105$. Now $z\le1/(1-w)$ by \eqref{eq:cap},
+so
+\[
+ qL\le 3 S_Q\left(\frac{2\rho_Q}{1-0.105}-1\right)<11.3,
+ \qquad w^2<\frac{11.3(1+0.105+0.105^2)}{Q}<0.051^2 .
+\]
+It follows from \eqref{eq:delta} that
+\[
+ u(b)=w^3+\delta<0.051^3+\frac{3\alpha_Q(6\rho_Q-1)}{Q}<0.06^3 .
+\]
+The function $l^2(1-5l)$ increases up to $l=2/15$.
+Thus \eqref{eq:fifteen} gives \eqref{eq:integrate}--\eqref{eq:remaining}
+with $h=h_0=1$ and $H=15$. In particular
+\[
+ qw^2<\frac{z S_q(2\rho z-1)}{1-5w}.
+\]
+Substituting $z\le1/(1-w)$ and successively $w<0.051$, $w<0.031$ gives
+$w<0.031$, $w<0.028$, respectively.
+
+For the final substitution take $W=0.0275026$.
+On $0<t\le0.028$ the logarithmic derivative of $G$ is
+\begin{equation}\label{eq:log}
+ \frac2t-\frac{H}{3h_0-Ht}-\frac2{1-t}-\frac1{2\rho_Q-1+t}>0 ,
+\end{equation}
+as is seen by bounding the last three terms in absolute value by $6,3,1$.
+Direct substitution in \eqref{eq:G} gives
+$G(W)-3S_Q/Q>10^{-10}$. Hence $w<W$.
+
+Take $J=10$, so $C=10/q$. In \eqref{eq:sub} we get $k=9.6952714$ and
+\[
+ F<0.03340259,\qquad B(10/k)<20.954805,\qquad B(11/k)<24.256970.
+\]
+Since $1+e=b$, Proposition~\ref{prop:order}, \eqref{eq:RS} and
+\eqref{eq:boundr} now yield the contradiction
+\[
+ 1<10\alpha_Q B(10/k)+F B(11/k)
+ <10\alpha_Q\cdot20.954805+0.03340259\cdot24.256970
+ <0.936 .
+\]
+\end{proof}
+
+\section{The sharper count}\label{sec:sharp}
+
+Set $Q=2500$. To make the comparison at this modulus we keep track of the
+volume of the covering body. Write
+\[
+ V=|\mu K|,\qquad h=\min(V^{1/3},1.30).
+\]
+For small $V$ we bound the number of remaining representatives by packing
+pairs of points in six dimensions. For larger $V$ we retain more volume in
+the cut of Section~\ref{sec:piece}. We also use the real minimising lifts
+as coordinates to reduce the total width.
+
+\subsection{A second count of the remaining representatives}
+Take $C=8/q$, $e=b-1$ and assume for now that $0<e<C$.
+With $r=C\mu/(C-e)$, we claim
+\begin{equation}\label{eq:pair}
+ \begin{aligned}
+ m&\le 8 B(r)D+R q^3u(b),\\
+ R&=\min\left\{B(9r/8),\
+  8V\left(1+\frac{(1+C)\mu}{q(C-e)}\right)^3\right\}.
+ \end{aligned}
+\end{equation}
+The first option is \eqref{eq:order} with \eqref{eq:RS}.
+For the second we use the same estimate for departures.
+An eligible $X$ still first at the last mesh point must have $X+\tau$ missed
+by $bK$ modulo $\Z^3$. For each $X\in W_q(0)$ change the integration variable
+from $\tau$ to $P'=X+\tau$. Integrate first over $\xi=P'\bmod\Z^3$.
+For each $\xi$ missed at scale $b$ we need only bound the number of pairs
+\begin{equation}\label{eq:pairset}
+ P'\in\xi+\Z^3,\qquad X\in\cL\cap\mu K,\qquad (1+C)X-P'\in(C-e)K .
+\end{equation}
+Indeed the last condition is \eqref{eq:elig}, and we dropped the requirement
+$X\in W_q(0)$. This gives a measurable upper bound by a finite sum of
+indicators, since the two coordinates in \eqref{eq:pairset} are bounded.
+
+For each pair take the set in $\R^6$ parametrised by $f,g\in T$,
+\[
+ Y=P'+f,\qquad Z=X+\frac f{1+C}+\frac gq .
+\]
+Its volume is $q^{-3}$ by the triangular change of variables.
+These sets are pairwise disjoint up to null sets. Different $P'$ are
+separated in the first coordinate by translates of $T$. At fixed $P'$ and
+$Y$, the value of $f$ is determined, and different $X$ are separated in the
+second coordinate by translates of $T/q$.
+
+The map $(Y,Z)\mapsto(Z,(1+C)Z-Y)$ has absolute determinant one.
+Its two components lie respectively in
+\[
+ \left(1+\frac1{1+C}+\frac1q\right)\mu K,\qquad
+ \left(C-e+\frac{(1+C)\mu}q\right)K .
+\]
+Indeed $f$ cancels in the second component. The first parenthesis is at most
+$2$ since $C=8/q$ and $q\ge2$. Thus the number of pairs is at most
+\[
+ q^3\cdot 8V\left(C-e+\frac{(1+C)\mu}q\right)^3 |K| .
+\]
+Multiply by $u(b)$ and divide by $(C-e)^3|K|$ as in the proof of
+Proposition~\ref{prop:order}. This gives the second option in \eqref{eq:pair}.
+
+\subsection{A larger piece in real coordinates}
+Use the coordinates $S=H U_0$ of \eqref{eq:shear} for $L=\mu K$.
+The half-open unit box is a fundamental domain for $H\Z^3$. In fact,
+subtract a uniquely determined integer multiple of the first column of $H$
+to reduce the first coordinate into $[0,1)$. Do the same with the second and
+third columns in turn, leaving all previously reduced coordinates unchanged.
+The widths in these coordinates are the $d_i$ of \eqref{eq:quotient}.
+
+Choose $\kappa\le\max_i d_i$ and put $b_i=\min(d_i,\kappa)$ so that
+\[
+ \prod_i(b_i/d_i)=h^3/V .
+\]
+This is possible since $h^3\le V$. Cutting to these widths as in
+Section~\ref{sec:piece} retains volume at least $h^3$. Also
+\begin{equation}\label{eq:product}
+ b_1b_2b_3\le 6h^3\le13.2 .
+\end{equation}
+We show that $b_1+b_2+b_3\le10$. This holds immediately for $\kappa\le3$.
+For $\kappa>3$ consider the first index $i$ with $d_i\ge \kappa$.
+We use the elementary inequality $a+b\le l+P/l$ for $a,b\ge l>0$ and
+$ab\le P$, obtained from $(a-l)(b-l)\ge0$.
+
+\smallskip
+\noindent
+\emph{First index $1$.}
+We have $b_2\ge \kappa/2$ and $b_3\ge \kappa/4$ by \eqref{eq:quotient}.
+Thus $\kappa^3\le8\cdot13.2$ and $\kappa<5$.
+Since $b_2 b_3\le13.2/\kappa$, the sum is at most
+$1.25\kappa+52.8/\kappa^2$. This convex function is less than $10$ at $3$ and $5$.
+
+\smallskip
+\noindent
+\emph{First index $2$.}
+Here $b_1\ge1$ and $b_3\ge \kappa/2$, so $\kappa^2\le26.4$ and $\kappa<6$.
+The sum is at most $\kappa+1+13.2/\kappa$, a convex function less than $10$ at $3$ and $6$.
+
+\smallskip
+\noindent
+\emph{First index $3$.}
+Only the third width reaches $\kappa$, so $\kappa=d_3h^3/V\le3h^3\le6.6$.
+If $d_2<1$ then $d_1\le2d_2<2$ and the sum is less than $9.6$.
+Otherwise the sum is at most $\kappa+1+13.2/\kappa$, less than $10$ at $3$ and $6.6$
+and convex in between.
+
+\smallskip
+Lemma~\ref{lem:deriv} now gives, for $l=u(t)^{1/3}$ at differentiability points,
+\begin{equation}\label{eq:ten}
+ v'(t)\ge \frac{l^2}{\mu}(3h-10l).
+\end{equation}
+
+\subsection{The calculation at 2500}
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+As in Section~\ref{sec:main}, suppose there is a failure. At $Q=2500$ we have
+\[
+ \rho_Q=1.0004,\qquad\alpha_Q=0.001200480064,\qquad S_Q=3.002400640064 .
+\]
+By \eqref{eq:obstruction}, $qL\le3S_Q(6\rho_Q-1)<46$. Thus
+$w^2<138/Q$, giving $w<0.236$. In turn
+\[
+ w^2<46(1+0.236+0.236^2)/Q<0.155^2 .
+\]
+Substituting $z\le1/(1-0.155)$ in \eqref{eq:obstruction} gives
+\[
+ w^2<\frac{3S_Q}{Q}\left(\frac{2\rho_Q}{1-0.155}-1\right)
+ (1+0.155+0.155^2)<0.077^2 .
+\]
+Now $u(b)<0.077^3+3\alpha_Q(6\rho_Q-1)/Q<0.081^3$
+by \eqref{eq:delta}. Since $0.081<h/5$, the right side of \eqref{eq:ten}
+increases with $l$ throughout the interval in question. We have
+\eqref{eq:integrate}--\eqref{eq:remaining} with $H=10$.
+
+Divide the possible values of $V^{1/3}$ into the intervals in the table below.
+Take $h_0$ to be the left endpoint of the interval, so $h\ge h_0$,
+with $h=h_0=1.30$ throughout the last interval.
+Use \eqref{eq:G}. On $0<t\le0.077$ the expression in \eqref{eq:log} is at least
+\[
+ 2/0.077-10/2.23-2/0.923-1>0 .
+\]
+For each row the third column gives a lower bound for
+$10^9(G(W)-3S_Q/Q)$. Thus $w<W$ in every row.
+
+Take $J=8$ and use $c,k,F$ of \eqref{eq:sub}. Then $k>0$, $3h_0-10W>0$
+and $qe<8$ as in \eqref{eq:boundr}. Put
+\[
+ R_1=B(9/k),\qquad R_2=8d_0^3\left(1+\frac{1+8/Q}{k}\right)^3
+\]
+where $d_0$ is a \emph{finite} right endpoint for $V^{1/3}$.
+Indeed $(1+C)\mu/(8-qe)<(1+8/Q)/k$ by the same estimate as for $r$.
+It follows from \eqref{eq:pair}, after division by $m$, that a failure requires
+\begin{equation}\label{eq:score}
+ 1<T=8\alpha_Q B(8/k)+F\min(R_1,R_2).
+\end{equation}
+In the last row use $R_1$ alone, since there is no upper bound on $V$ there.
+The last column is a strict upper bound for $T$. Both numerical columns
+follow by rational substitution in \eqref{eq:G}, \eqref{eq:sub} and \eqref{eq:score}.
+\[
+\renewcommand{\arraystretch}{1.12}
+\begin{array}{c c c c}
+ V^{1/3} & W & 10^9(G(W)-3S_Q/Q)\ \text{at least} & T\ \text{below}\\
+ \hline
+ {}[1,1.08]    & 0.039491 & 142 & 0.914784\\
+ {}[1.08,1.14] & 0.037549 &  92 & 0.926908\\
+ {}[1.14,1.19] & 0.036276 & 109 & 0.948686\\
+ {}[1.19,1.23] & 0.035313 & 154 & 0.965315\\
+ {}[1.23,1.26] & 0.034597 &  62 & 0.975864\\
+ {}[1.26,1.28] & 0.034089 &  42 & 0.979764\\
+ {}[1.28,1.30] & 0.033763 &  37 & 0.994748\\
+ {}[1.30,\infty) & 0.033447 & 129 & 0.975374
+\end{array}
+\]
+The intervals cover $[1,\infty)$ and every row contradicts \eqref{eq:score}.
+\end{proof}
+
+The script \texttt{anc/check.py} verifies the comparisons in
+Sections~\ref{sec:main} and~\ref{sec:sharp} over the rationals.
+
+\section{Growth of the number of missed classes}\label{sec:power}
+
+\begin{proof}[Proof of Theorem~\ref{thm:power}]
+Let $q\ge2$. If $m=0$ the assertion is immediate.
+When the $q$-chords do not span, use \eqref{eq:slice} with
+\cite[Corollary~1.2]{planar} or \cite[Theorem~1.1]{Xue} at all moduli. Then
+\[
+ D\ge s^3-\rho^2(q^3-m)-m=s^2+(\rho^2-1)m\ge m^{2/3}.
+\]
+
+In the spanning case we use the enlargement bound \eqref{eq:average},
+valid even if $q\le\mu$. The interval $[b,a]$ has length $a/s\ge1/q$
+since $\mu>1$. On its last subinterval of length $1/q$,
+\eqref{eq:lw} gives, almost everywhere,
+\[
+ v'(t)\ge u(t)^{2/3}-u(t)\ge w^2-u(b).
+\]
+The rest of the interval contributes a nonnegative increase. Hence
+\begin{equation}\label{eq:powerD}
+ D\ge(s^3-q^3)u(b)+q^3(x-y)
+ \ge q^2w^2+(s^3-q^3-q^2)u(b)\ge q^2w^2 .
+\end{equation}
+This holds even when $w^2-u(b)$ is negative. With $e=\mu-1$, \eqref{eq:cap} now gives
+\begin{equation}\label{eq:powere}
+ qe\le\mu(1+qw)\le\mu(1+\sqrt D).
+\end{equation}
+Taking $C=3e$ in \eqref{eq:order}, now with $u(1+e)=0$, and using
+\eqref{eq:RS} gives
+\begin{equation}\label{eq:powerm}
+ m\le B(3\mu/2)\ceil{3qe}D .
+\end{equation}
+In particular $D$ is a positive integer.
+
+If the assertion failed then $q\ge m^{1/3}>9\sqrt D$. Thus
+\[
+ \frac{\mu-1}{\mu}\le\frac{1+\sqrt D}q<\frac29,\qquad
+ \mu<\frac97,\qquad B(3\mu/2)<B(2)=63 .
+\]
+By \eqref{eq:powere} and $D\ge1$,
+\[
+ \ceil{3qe}\le 3\mu(1+\sqrt D)+1
+ <\frac{61}7\sqrt D<9\sqrt D .
+\]
+Consequently \eqref{eq:powerm} gives $m<567D^{3/2}$, whereas
+$m>729D^{3/2}$. This proves the theorem.
+\end{proof}
+
+\section{The lattice-point inequality in dimension four}\label{sec:flag}
+
+We recall precisely which comparisons are needed in the argument of Malikiosis
+\cite[Lemmas~2.1 and 4.2.1, proof of Theorem~4.2.1]{Mal}. With the notation
+of \eqref{eq:bhw}, it suffices that in rank $j$ the comparison hold for the
+single pair $(q_{j+1},q_j)$ for each $3\le j<n$. This is
+\cite[Corollary~13.6]{missed}, deduced there from
+\cite[Proposition~13.5]{missed}. We include the flag argument to make the
+role of the starting modulus explicit.
+
+For a subgroup $\Gamma\le\Lambda$ of rank $j$ put
+\[
+ F_\Gamma(r)=\#\{X+r\Gamma:X\in B\cap\Lambda\}.
+\]
+Split $B\cap\Lambda$ into its nonempty sections by cosets of $\Gamma$.
+After translation into $\Gamma$ each section is lattice-convex there, since
+it contains every point of $\Gamma$ in its translated hull.
+Different cosets remain disjoint modulo $r\Gamma$, so $F_\Gamma(r)$
+is the sum of the intrinsic counts. Thus any comparison valid for all finite
+lattice-convex sets in rank $j$ holds for $F_\Gamma$ with the same exponent.
+
+Choose independent vectors $a_1,\ldots,a_n$ of $\Lambda$ greedily, each of
+least gauge in $(B-B)/2$ outside the previous span. These gauges are non-decreasing. The gauge of $a_i$ is at least $\lambda_i$
+by independence, and at most $\lambda_i$ since among $i$ independent vectors
+attaining the $i$th minimum at least one lies outside the previous span. Set
+\[
+ \Gamma_i=\Lambda\cap\operatorname{span}_{\R}(a_1,\ldots,a_i),
+ \qquad \Gamma_0=\{0\}.
+\]
+Every lattice vector of gauge strictly below $\lambda_i$ belongs to
+$\Gamma_{i-1}$, also when some minima coincide. If $X,Y\in B\cap\Lambda$
+satisfy $X-Y=q_i v$ with $v\in\Lambda$, then $v$ has gauge at most
+$2/q_i<\lambda_i$. Hence $v\in\Gamma_{i-1}$ and
+\[
+ F_{\Gamma_i}(q_i)=F_{\Gamma_{i-1}}(q_i)\qquad(1\le i\le n).
+\]
+At rank $j<n$ we use
+\[
+ F_{\Gamma_j}(q_j)\le (q_j/q_{j+1})^j F_{\Gamma_j}(q_{j+1}).
+\]
+For $j=1$ this follows from the interval formula. For $j=2$ it follows from
+\cite[Corollary~1.2]{planar} or from Xue's theorem \cite[Theorem~1.1]{Xue}.
+Equal moduli require no comparison.
+Starting with $F_{\Gamma_n}(q_n)\le q_n^n$ and alternating the equalities
+and inequalities gives
+\begin{equation}\label{eq:flag}
+ \#(B\cap\Lambda)=F_{\Gamma_0}(q_1)
+ \le q_n^n\prod_{j=1}^{n-1}(q_j/q_{j+1})^j
+ =\prod_{i=1}^n q_i .
+\end{equation}
+
+\begin{proof}[Proof of Corollary~\ref{cor:four}]
+Only the pair $(q_4,q_3)$ in rank three remains. For $q_4\ge5000$ iterate
+Theorem~\ref{thm:main}, and for $q_4\ge2500$ iterate Theorem~\ref{thm:sharp}.
+If $q_3=q_4$ the step is an equality. If $q_4=1$ the comparison is immediate
+since $N_1=1$ for a nonempty set. Finally, for $q_4\ge2$ use
+\cite[Theorem~1.5]{missed} for the pairs listed there, which include all pairs
+with $q_3-q_4\ge8$. This proves the assertion.
+\end{proof}
+
+\ifallranks
+\section{An explicit cutoff in every fixed rank}\label{sec:rank}
+
+The separated pairs in \cite[Theorem~13.3 and Corollary~13.4]{missed}
+include all pairs $r<s$ with $s-r\ge6d-1$ in rank $d$.
+Here we treat consecutive moduli. The dependence of the threshold on $d$
+is necessary. Indeed, for each $r\ge2$ the simplices of \cite[Theorem~1.1]{two}
+have $m_r=1$ and $m_{r+1}=d+1$, giving a failure as soon as
+$(1+1/r)^d>d+1$.
+
+Define
+\begin{equation}\label{eq:threshold}
+ \begin{aligned}
+ Q(1)&=Q(2)=1,\qquad Q(3)=2500,\\
+ R_d&=68d\binom{2d}{d}(4/3)^d,\qquad
+ Q(d)=\max\left\{Q(d-1),\left\lceil4d^4 R_d^{\,d-1}\right\rceil\right\}
+ \quad(d\ge4).
+ \end{aligned}
+\end{equation}
+No attempt is made to optimise $Q(d)$ for $d\ge4$.
+
+\begin{theorem}\label{thm:rank}
+For every positive integer $d$, every finite lattice-convex set $A\subset\Z^d$
+and every integer $q\ge Q(d)$,
+\[
+ \frac{N_{q+1}(A)}{(q+1)^d}\le\frac{N_q(A)}{q^d}.
+\]
+\end{theorem}
+
+\begin{proof}
+Induct on $d$. The interval count, \cite[Corollary~1.2]{planar}
+or \cite[Theorem~1.1]{Xue}, and Theorem~\ref{thm:sharp}
+give the first three ranks. Let $d\ge4$ and $q\ge Q(d)$.
+If the directions of the $q$-chords span a proper subspace,
+\eqref{eq:slice} applies since $q\ge Q(d-1)$. Suppose then that the
+directions span and there is a failure.
+
+Use Sections~\ref{sec:average} and \ref{sec:order} in rank $d$, with the
+same $K=(P-p_0)/q$ and covering radius $\mu$ in both. We have
+$1<\mu\le d$ and $q\ge2d$, so the contraction in \eqref{eq:contract} is
+available. In particular \eqref{eq:obstruction} holds. We have
+\[
+ q\alpha=\sum_{i=0}^{d-1}\rho^i,\qquad
+ s\alpha=\sum_{i=1}^d\rho^i\le d\rho^d<2d,\qquad 2\rho z-1\le2d.
+\]
+Indeed the binomial expansion of $\rho^d$ is bounded by
+$\sum_{i=0}^d(d/q)^i<2$. Hence $qL<4d^3$ and
+\[
+ w^{d-1}<dL<4d^4/q,\qquad
+ w<\omega:=\left(\frac{4d^4}{q}\right)^{1/(d-1)}.
+\]
+The chosen threshold gives $1/q\le\omega\le1/R_d$ and $R_d\ge4d$.
+For $e=\mu-1$ the cap \eqref{eq:cap} therefore yields
+\[
+ e/\mu\le w+1/q<2\omega\le1/(2d),\qquad
+ \mu^d\le(1-1/(2d))^{-d}\le2,\qquad e\le4\omega .
+\]
+We used Bernoulli's inequality in the middle estimate.
+
+Now take $C=4e$ in \eqref{eq:full}. By \eqref{eq:failure} and
+$\ceil{4qe}\le4qe+1$ we obtain
+\begin{align*}
+ 1&<\binom{2d}{d}(4/3)^d\mu^d(q\alpha)(4e+1/q)\\
+  &\le\binom{2d}{d}(4/3)^d\cdot2\cdot2d\cdot17\omega
+   =R_d\omega\le1 .
+\end{align*}
+This contradiction proves the theorem. All estimates are uniform in $A$.
+\end{proof}
+
+\begin{corollary}\label{cor:all}
+Let $n\ge4$, let $B\subset\R^n$ be a convex body and let $\Lambda$ be a lattice
+of rank $n$. Suppose that $q_{j+1}\ge Q(j)$ for every $3\le j<n$ with
+$q_{j+1}<q_j$ and $q_{j+1}\nmid q_j$. Then \eqref{eq:bhw} holds. In particular
+$q_n\ge Q(n-1)$ suffices.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:flag} it suffices to compare $F_{\Gamma_j}(q_j)$ with
+$F_{\Gamma_j}(q_{j+1})$ for $1\le j<n$. For $j\le2$ use the interval formula and
+\cite[Corollary~1.2]{planar} or \cite[Theorem~1.1]{Xue}. Let $3\le j<n$. If
+$q_{j+1}=q_j$ there is nothing to prove. If $q_{j+1}$ divides $q_j$, each class
+modulo $q_{j+1}\Gamma_j$ is the union of $(q_j/q_{j+1})^j$ classes modulo
+$q_j\Gamma_j$. Otherwise $q_{j+1}\ge Q(j)$ and Theorem~\ref{thm:rank} can be
+iterated from $q_{j+1}$ to $q_j$ in rank $j$. The last assertion follows since
+$Q$ is non-decreasing and $q_{j+1}\ge q_n$.
+\end{proof}
+
+For $n\le3$ inequality \eqref{eq:bhw} is known \cite{BHW}, \cite[Section~3.2]{Mal},
+and the flag argument with the interval and planar comparisons gives it again.
+
+By \cite[Corollaries~13.4 and~13.6]{missed} a link also needs no condition
+if $q_{j+1}(q_j-q_{j+1})\ge j(q_{j+1}+q_j-\gcd(q_{j+1},q_j))$ or
+$q_j-q_{j+1}\ge U_j$, where $U_j=\lceil 3j+2\sqrt{2j^2-j-1}\,\rceil\le6j-1$,
+and for $j=3$ neither does a pair of \cite[Theorem~1.5]{missed}. For $n=4$
+this gives Corollary~\ref{cor:four}.
+\fi
+
+\begin{thebibliography}{planar}
+
+\bibitem[A1]{two}
+W.~Aquila, \emph{Discrete monotonicity of residue counts: failure from rank four,
+and the moduli $2$ and $3$ in rank three}, preprint (2026),
+\noteurl{new-discrete-monotonicity}.
+
+\bibitem[A2]{four}
+W.~Aquila, \emph{Residue classes of separated convex sets modulo three and four,
+and the Betke--Henk--Wills inequality for $q_4=3$}, preprint (2026),
+\noteurl{new-betke-henk-wills-dimension-four}.
+
+\bibitem[A3]{three}
+W.~Aquila, \emph{Discrete monotonicity in rank three for the moduli three and four},
+preprint (2026), \noteurl{new-discrete-monotonicity-rank-three}.
+
+\bibitem[A4]{missed}
+W.~Aquila, \emph{A missed residue class costs a dimension: residue counts of
+lattice-convex sets in ranks two and three}, preprint (2026),
+\noteurl{new-missed-residue-class}.
+
+\bibitem[planar]{planar}
+W.~Aquila, \emph{A sharp three-term inequality for the residue counts of planar
+lattice-convex sets}, preprint (2026), \noteurl{new-planar-residue-counts}.
+
+\bibitem[Bad]{Bad}
+E.~Badalov, \emph{Discrete monotonicity in rank-three lattice slabs of width at most
+three}, preprint (2026), \doi{10.6084/m9.figshare.35199991.v1}.
+
+\bibitem[BWZ]{BWZ}
+R.~P.~Bambah, A.~Woods and H.~Zassenhaus, \emph{Three proofs of Minkowski's second
+inequality in the geometry of numbers}, J. Austral. Math. Soc. \textbf{5} (1965),
+453--462. \doi{10.1017/S1446788700028482}.
+
+\bibitem[BHW]{BHW}
+U.~Betke, M.~Henk and J.~M.~Wills, \emph{Successive-minima-type inequalities},
+Discrete Comput. Geom. \textbf{9} (1993), 165--175.
+
+\bibitem[D1]{Dad}
+D.~N.~Dadush, \emph{Integer programming, lattice algorithms, and deterministic
+volume estimation}, Ph.D. thesis, Georgia Institute of Technology, 2012.
+
+\bibitem[D2]{Dad2}
+D.~Dadush, \emph{Faster deterministic volume estimation in the oracle model
+via thin lattice coverings}, Proc. 31st Sympos. Comput. Geom.,
+LIPIcs \textbf{34} (2015), 704--718. \doi{10.4230/LIPIcs.SOCG.2015.704}.
+
+\bibitem[F]{Fang}
+Y.~Fang, \emph{Four-dimensional lattice-point bounds for separated moduli and
+the pairs $(2,3)$ and $(3,5)$}, preprint (2026), \doi{10.5281/zenodo.24596241}.
+
+\bibitem[FL]{FL}
+A.~Freyer and E.~Lucas, \emph{Interpolating between volume and lattice point
+enumerator with successive minima}, Monatsh. Math. \textbf{198} (2022), 717--740.
+Numbering follows \arx{2105.13090}.
+
+\bibitem[KL]{KL}
+R.~Kannan and L.~Lov\'asz, \emph{Covering minima and lattice-point-free convex
+bodies}, Ann. of Math. (2) \textbf{128} (1988), 577--602. Numbering follows
+Technical Report TR-114-87, Department of Computer Science, Princeton University, 1987.
+
+\bibitem[KM]{KM}
+J.~Kotrbat\'y and M.~A.~Mouamine, \emph{Godbersen's conjecture and the
+$L_p$-Rogers--Shephard inequality}, preprint (2026), \arx{2607.20387v2}.
+
+\bibitem[LW]{LW}
+L.~H.~Loomis and H.~Whitney, \emph{An inequality related to the isoperimetric
+inequality}, Bull. Amer. Math. Soc. \textbf{55} (1949), 961--962.
+\doi{10.1090/S0002-9904-1949-09320-5}.
+
+\bibitem[M]{Mal}
+R.-D.~Malikiosis, \emph{A discrete analogue for Minkowski's second theorem
+on successive minima}, Adv. Geom. \textbf{12} (2012), 365--380.
+Numbering follows \arx{1001.3729v1}.
+
+\bibitem[RS]{RS}
+C.~A.~Rogers and G.~C.~Shephard, \emph{The difference body of a convex body},
+Arch. Math. (Basel) \textbf{8} (1957), 220--233. \doi{10.1007/BF01899997}.
+
+\bibitem[T]{Tointon}
+M.~Tointon, \emph{New bounds in the discrete analogue of Minkowski's second
+theorem}, Discrete Anal. (2024), Paper No.~7, 6~pp. \arx{2303.07384v2}.
+
+\bibitem[WX]{WX}
+J.~Wang and F.~Xue, \emph{Bounds for lattice points in terms of volume and
+successive minima}, preprint (2026), \arx{2610.41125}.
+
+\bibitem[X]{Xue}
+F.~Xue, \emph{The discrete monotonicity property in rank two}, preprint (2026),
+\arx{2610.39026}.
+
+\end{thebibliography}
+\end{document}
