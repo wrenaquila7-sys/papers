@@ -4,6 +4,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
+| A sharp three-term inequality for the residue counts of planar lattice-convex sets | deposit pending | 2026-12-26 | [papers/new-planar-residue-counts](papers/new-planar-residue-counts) |
 | The first minimum and the Hilbert-Samuel function on arithmetic surfaces | deposit pending | 2026-12-26 | [papers/new-first-minimum-hilbert-samuel](papers/new-first-minimum-hilbert-samuel) |
 | Edge isoperimetry for permutations under all transpositions | deposit pending | 2026-12-26 | [papers/new-edge-isoperimetry-transpositions](papers/new-edge-isoperimetry-transpositions) |
 | Sharp entropy bounds at integer Rényi orders for positive sums of two i.i.d. log-concave variables | deposit pending | 2026-12-26 | [papers/new-renyi-integer-order-sums](papers/new-renyi-integer-order-sums) |

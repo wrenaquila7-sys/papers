@@ -1,0 +1,879 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[letterpaper,textwidth=6.20in,textheight=9.20in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,106}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={Wren Aquila},pdfsubject={Geometry of numbers},
+ pdftitle={A sharp three-term inequality for the residue counts of planar lattice-convex sets},
+ pdfkeywords={Lattice points, residue classes, discrete monotonicity, lattice polygons, convex lattice sets}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\conv}{conv}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\title[Residue counts at three consecutive moduli]{A sharp three-term inequality for the residue counts of planar
+lattice-convex sets}
+
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 11H06, 52C05. Secondary 52C07, 52B20}
+\keywords{lattice points, residue classes, discrete monotonicity, lattice polygons, convex lattice sets}
+
+\begin{document}
+
+\begin{abstract}
+For a finite nonempty set $A\subset\Z^2$ with $A=\conv(A)\cap\Z^2$ let $N_q(A)$ be the number of classes of
+$\Z^2/q\Z^2$ that contain a point of $A$. We prove that
+$N_{q+1}(A)+N_{q-1}(A)\le(2+2/q^2)\,N_q(A)$ for every integer $q\ge2$, with equality exactly when $A$ meets all classes
+modulo $q+1$. More precisely, $N_{q+1}(A)+N_{q-1}(A)-2N_q(A)\le1$ whenever $A$ misses a class modulo $q$, and equality
+here forces $N_q(A)\ge q(q+1)/2$. Both statements are sharp for every $q$. It follows that the number
+$q^2-N_q(A)$ of missed classes is a convex function of $q$, strictly convex at every $q$ at which a class is missed,
+and that $(q+1)^2N_q(A)-q^2N_{q+1}(A)$ is nondecreasing in $q$. In particular $N_q(A)/q^2$ is nonincreasing, which is
+the planar case of Xue's theorem on the discrete monotonicity property of Malikiosis. The proofs of the planar results
+are elementary and self-contained.
+\end{abstract}
+
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection*{The result}
+A finite set $A\subset\Z^2$ is \emph{lattice-convex} if $A=\conv(A)\cap\Z^2$. The lattice-convex sets are the sets
+$K\cap\Z^2$ with $K\subset\R^2$ compact and convex. Indeed, take $K=\conv(A)$ in one direction, and use
+$\conv(K\cap\Z^2)\subseteq K$ in the other. For an integer $q\ge1$ the \emph{classes modulo $q$} are the cosets
+of $q\Z^2$ in $\Z^2$, and $N_q(A)$ denotes the number of the classes modulo $q$ that contain a point of $A$. A class
+that contains no point of $A$ is \emph{missed}, and $m_q(A)=q^2-N_q(A)$ is the number of the missed classes. For a
+finite nonempty set $A$ we have $N_1(A)=1$, and $N_q(A)=|A|$ whenever $q$ exceeds every absolute difference of
+coordinates of two points of $A$. This paper compares the numbers $N_q(A)$ at three
+consecutive moduli. For $q\ge2$ put
+\[
+  D_q(A)=N_{q+1}(A)+N_{q-1}(A)-2N_q(A).
+\]
+
+\begin{theorem}\label{thm:main}
+Let $A\subset\Z^2$ be a finite nonempty lattice-convex set and let $q\ge2$ be an integer.
+\begin{enumerate}
+\item[(a)] If $A$ misses at least one class modulo $q$, then $D_q(A)\le1$. If moreover $D_q(A)=1$, then
+$N_q(A)\ge q(q+1)/2$.
+\item[(b)] If $A$ meets all classes modulo $q$, then $D_q(A)\le2$.
+\item[(c)] In all cases
+\begin{equation}\label{eq:law}
+  N_{q+1}(A)+N_{q-1}(A)\le\Bigl(2+\frac{2}{q^2}\Bigr)N_q(A),
+\end{equation}
+with equality if and only if $N_q(A)=q^2$ and $N_{q+1}(A)=(q+1)^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:slack}
+Let $A\subset\Z^2$ be a finite nonempty lattice-convex set, and put $\Delta_q(A)=(q+1)^2N_q(A)-q^2N_{q+1}(A)$ for
+$q\ge1$. Then
+\[
+  0\le\Delta_1(A)\le\Delta_2(A)\le\Delta_3(A)\le\cdots .
+\]
+In particular
+\begin{equation}\label{eq:mono}
+  \frac{N_s(A)}{s^2}\le\frac{N_r(A)}{r^2}\qquad\text{for all integers }1\le r\le s .
+\end{equation}
+\end{corollary}
+
+\begin{corollary}\label{cor:holes}
+Let $A\subset\Z^2$ be a finite nonempty lattice-convex set. Then for every integer $q\ge2$
+\[
+  m_{q+1}(A)+m_{q-1}(A)-2m_q(A)\ge0,
+\]
+and the left side is at least $1$ if $A$ misses a class modulo $q$. So the number of missed classes is a convex function
+of the modulus, and it is strictly convex at every modulus at which a class is missed.
+\end{corollary}
+
+By Corollary~\ref{cor:slack} the condition for equality in \eqref{eq:law} can also be stated as
+$N_{q+1}(A)=(q+1)^2$, since this implies $N_q(A)=q^2$ by \eqref{eq:mono}. The bounds of Theorem~\ref{thm:main} are
+attained for every $q$.
+
+\begin{proposition}\label{prop:sharp}
+Let $q\ge2$, let $T_q$ be the triangle with the vertices $(q,0)$, $(-1,q)$, $(0,-1)$, and put $b=q(q+1)/2$. The set
+$A=T_q\cap\Z^2$ satisfies
+\[
+  N_{q-1}(A)=b-2,\qquad N_q(A)=b,\qquad N_{q+1}(A)=b+3 .
+\]
+So $D_q(A)=1$ and $N_q(A)=q(q+1)/2<q^2$. The set $A=\{0,1,\dots,q\}^2$ satisfies $N_k(A)=k^2$ for $1\le k\le q+1$, so
+$D_q(A)=2$, and equality holds in \eqref{eq:law}.
+\end{proposition}
+
+For each $q\ge3$ the value $D_q(A)=1$ also occurs for sets that miss a class modulo $q$ and have more than $q(q+1)/2$ classes
+(Example~\ref{ex:second}).
+
+\subsection*{Context}
+The comparison \eqref{eq:mono} of two moduli is the planar case of a theorem of Xue \cite[Theorem~1.1]{Xue}, a
+preprint, and it has the following background. A \emph{lattice} is the set of the integer combinations of a linearly
+independent family of vectors of\/ $\R^d$, a basis of the lattice, and its rank is the number of vectors of a basis.
+Every subgroup of a lattice is a lattice. Indeed, in the coordinates of a basis project the subgroup onto the first
+coordinate and use induction on the number of coordinates: if the image is not zero, a basis of the kernel together
+with an element of the subgroup with the least positive first coordinate is a basis of the subgroup. A \emph{convex
+body} is a compact convex set with nonempty interior. For a lattice $\Lambda\subset\R^d$, a compact convex set
+$K\subset\R^d$, a subgroup $\Gamma\le\Lambda$ and an integer $q\ge1$ let
+\[
+  D_\Lambda(K,q\Gamma)=\#\{x+q\Gamma: x\in K\cap\Lambda\}
+\]
+be the number of cosets of $q\Gamma$ that contain a point of $K\cap\Lambda$. Malikiosis
+\cite[Definition~4.2.1]{Mal} calls the following the \emph{discrete monotonicity property} of a convex body $K$ with
+respect to $\Lambda$: for every subgroup $\Gamma\le\Lambda$ the sequence $q\mapsto D_\Lambda(K,q\Gamma)/q^{\operatorname{rank}\Gamma}$,
+$q=1,2,3,\dots$, is nonincreasing. For the continuous analogue, a monotonicity of the volume of a convex body modulo a
+lattice, see \cite[Lemma~1]{BWZ} and \cite[Section~4.2]{Mal}. For a lattice $\Lambda$ of rank $d$ the property implies
+the bound for the number of lattice points that Betke, Henk and Wills conjectured for origin-symmetric bodies
+\cite[Conjecture~2.1]{BHW}, in the form that Malikiosis proposed for all convex bodies \cite[Section~1, (4)]{Mal}, by
+\cite[Theorem~4.2.1]{Mal}. In this form the
+bound is $\#(K\cap\Lambda)\le\prod_{i=1}^d(\lfloor2/\lambda_i\rfloor+1)$, where $\lambda_i$ is the least $t>0$ such that
+$\frac t2(K-K)$ contains $i$ linearly independent vectors of $\Lambda$. Xue \cite[Theorem~1.1]{Xue} proves the
+monotonicity for all subgroups of rank at most two.
+For the moduli $2$ and $3$ the property fails in every rank $d\ge4$ \cite[Corollary~1.2]{Aqu}.
+For $\Lambda=\Gamma=\Z^2$ and $A=K\cap\Z^2$ we have
+$D_\Lambda(K,q\Gamma)=N_q(A)$, which gives \eqref{eq:mono} when $A$ is nonempty. The inequality \eqref{eq:law} extends
+to subgroups of rank two by the decomposition of \cite[Lemma~2.1]{Xue}.
+
+\begin{corollary}\label{cor:subgroups}
+Let $\Lambda\subset\R^d$ be a lattice, let $K\subset\R^d$ be compact and convex, let\/ $\Gamma\le\Lambda$ be a subgroup of
+rank two, and write $M_q=D_\Lambda(K,q\Gamma)$. Then
+\[
+  M_{q+1}+M_{q-1}\le\Bigl(2+\frac{2}{q^2}\Bigr)M_q\qquad\text{for every integer }q\ge2,
+\]
+and the numbers $(q+1)^2M_q-q^2M_{q+1}$, $q=1,2,3,\dots$, are nonnegative and nondecreasing in $q$. In particular
+$M_q/q^2$ is nonincreasing in $q$.
+\end{corollary}
+
+The last assertion of Corollary~\ref{cor:subgroups} is the case of rank two of \cite[Theorem~1.1]{Xue}.
+The proofs of \cite[Proposition~11.8]{AquB} and of \cite[Corollaries~1.6 and~13.6]{AquD} call on that theorem in this
+case only, so Corollary~\ref{cor:subgroups}, which follows from Corollary~\ref{cor:slack} by the decomposition into
+cosets, can take its place in these proofs. For $q\ge2$
+we also have $N_{q-1}(A)\le N_q(A)$, by the argument of Fang \cite[Section~3]{Fang}. Choose the lexicographically least
+point of $A$ in each class modulo $q-1$ that meets $A$. If two chosen points $x<y$ in this order satisfied $y-x=qv$ with $v\in\Z^2$,
+the point $y-(q-1)v$ would lie in $[x,y]\cap\Z^2\subseteq A$ and would be smaller than $y$ in the class of $y$ modulo
+$q-1$. So the chosen points lie in different classes modulo $q$. Adding this bound to
+$N_{q+1}(A)\le(q+1)^2N_q(A)/q^2$ from \eqref{eq:mono} gives \eqref{eq:law} with the larger coefficient
+$2+2/q+1/q^2$. Conversely, \eqref{eq:law} at the modulus $q$ and \eqref{eq:mono} for the moduli $q-1$ and $q$ imply
+\eqref{eq:mono} for the moduli $q$ and $q+1$. For $q=2$, Theorem~\ref{thm:main}(a) gives $N_3(A)\le2N_2(A)$ when
+$N_2(A)\le3$, with equality possible only for $N_2(A)=3$. The bound in this last case is (2.3) in the proof of
+\cite[Proposition~2.3]{Xue}, and \cite[Lemma~10.5]{AquB} proves it by the reduction that is used here.
+
+\subsection*{The proof}
+Section~\ref{sec:prelim} reduces Theorem~\ref{thm:main} to its part~(a). A \emph{lattice line} is a line through two
+different points of\/ $\Z^2$, and two points of\/ $\Z^2$ are \emph{congruent modulo $k$} if both lie in one class modulo
+$k$. For the proof of part~(a) we first delete vertices of $\conv(A)$ until every lattice line contains at most $q+1$
+points of $A$. This changes none of the numbers $N_k(A)$ with $1\le k\le q+1$ (Lemma~\ref{lem:peel}). Write $A$ for the
+reduced set. Then $N_{q+1}(A)=|A|$. The case $q=2$ follows by taking midpoints (Proposition~\ref{prop:two}). Let $q\ge3$
+and suppose that $A$ misses a class modulo $q$. A \emph{full line} is a set $A\cap L$ with exactly $q+1$ points, where
+$L$ is a lattice line. Two different points of $A$ are congruent modulo $q$ exactly if these are the two ends of a full
+line. In suitable coordinates every full line lies on a row, on a column or on a diagonal $x+y=c$
+(Corollary~\ref{cor:three}). We then count twice. In the graph on $A$ that joins the two ends of every full line, the
+vertex sets of the components are the nonempty intersections of $A$ with the classes modulo $q$. The graph that joins,
+on every full line, the first point with the last but one and the second point with the last has all its edges inside
+classes modulo $q-1$. This gives
+\[
+  N_q(A)=|A|-f+\tau,\qquad N_{q-1}(A)\le|A|-2f+T,\qquad D_q(A)\le T-2\tau,
+\]
+where $f$ is the number of full lines and $\tau$ and $T$ are the numbers of triangles of the first and of the second
+graph (Lemma~\ref{lem:count}). Three full lines on $y=a$, $x=b$ and $x+y=c$ give a triangle of the first graph exactly if
+$|c-a-b|=q$ and a triangle of the second graph exactly if $|c-a-b|=q-1$, and all triangles arise in this way
+(Lemma~\ref{lem:triples}). If such triples occurred with both signs of $c-a-b$, the classes that meet $A$ would cover
+$(\Z/q\Z)^2$. So, after the map $z\mapsto-z$ of\/ $\Z^2$ if necessary, each of these triples maximises $c-a-b$ or falls
+short of the maximum by one, and this gives $T\le2\tau+1$ (Lemma~\ref{lem:extreme}).
+
+The deletion of vertices is due to Xue \cite[Lemma~3.1]{Xue} and uses the assertion on longest chords of B\'ar\'any
+and F\"uredi \cite[Lemma~1]{BF}. Lemmas~4.1 and~4.3 of \cite{Xue} are stated for a selection of the segments that join
+two points of one class modulo $q$, and we apply the arguments to all full lines. For parallel full lines we adapt
+the interpolation of \cite[Lemma~4.1]{Xue} and show that a separation of at least $q-1$ in the transverse lattice
+coordinate forces all classes modulo $q$ (Lemma~\ref{lem:spans}). We use the determinant-two argument of
+\cite[Lemma~4.2]{Xue} and the intersection argument of \cite[Lemma~4.3]{Xue} for directions that form a basis of\/
+$\Z^2$. The covering of the torus in Lemma~\ref{lem:extreme} is modelled on the covering in
+\cite[proof of Proposition~5.1]{Xue}. For $q=2$ the reduction to at most two points of $A$ in every class modulo $2$ is
+that of \cite[Lemma~10.5]{AquB}, and the argument with midpoints follows \cite[Section~3]{Fang}. The arguments needed
+for Theorem~\ref{thm:main}, its corollaries and Proposition~\ref{prop:sharp} are given in full.
+
+
+\subsection*{Organisation}
+Section~\ref{sec:prelim} contains the notation, three elementary lemmas, and the deduction of
+Theorem~\ref{thm:main}(b),(c) and of the corollaries from Theorem~\ref{thm:main}(a). Section~\ref{sec:peel} is on the
+deletion of vertices, Section~\ref{sec:two} proves part~(a) for $q=2$, Section~\ref{sec:full} studies the full lines
+for $q\ge3$, and Section~\ref{sec:count} contains the count and the proof of part~(a) for $q\ge3$.
+Section~\ref{sec:sharp} proves Proposition~\ref{prop:sharp} and gives a second family of examples.
+The accompanying script tests Theorem~\ref{thm:main} on every nonempty lattice-convex subset of two small grids
+(Section~\ref{sec:script}).
+
+
+\section{Preliminaries, and the reduction to part (a)}\label{sec:prelim}
+
+\subsection{Notation}
+Throughout Sections~\ref{sec:prelim} to~\ref{sec:count}, $A\subset\Z^2$ is a finite nonempty lattice-convex set,
+$P=\conv(A)$, and $N_k=N_k(A)$ for integers $k\ge1$. Two points of\/ $\Z^2$ are \emph{congruent modulo $k$} if
+the difference of the two points lies in $k\Z^2$. A nonzero vector $v\in\Z^2$ is \emph{primitive} if it is not of the form $gv'$ with
+$v'\in\Z^2$ and an integer $g\ge2$, that is, if its two coordinates are coprime. A primitive vector $v=(v_1,v_2)$ is part
+of a basis of\/ $\Z^2$: there are integers $r,s$ with $rv_1+sv_2=1$, and then $v$ and $(-s,r)$ have determinant $1$.
+Consequently, for a primitive vector $v$ and integers $n$ and $k\ge1$, the vector $nv$ lies in $k\Z^2$ only if $k$
+divides $n$. A \emph{lattice line} is a line through two different points of\/ $\Z^2$. Its lattice points are the points $x+jv$,
+$j\in\Z$, for a lattice point $x$ and a primitive vector $v$, which is determined up to its sign and is called a
+\emph{direction} of the line. Two points $x+iv$ and $x+jv$ of the line are $|i-j|$ \emph{steps} apart. The determinant of two
+vectors $u,v\in\Z^2$ is denoted by $\det(u,v)$, and $u,v$ form a basis of\/ $\Z^2$ exactly if $\det(u,v)=\pm1$.
+Translations by vectors of\/ $\Z^2$ and linear maps given by integer matrices of determinant $\pm1$ preserve
+lattice-convexity and every number $N_k(A)$, since these maps permute the points of\/ $\Z^2$ and induce bijections of the
+classes modulo $k$. We use such maps to change coordinates.
+
+\subsection{Three lemmas}
+
+\begin{lemma}\label{lem:lines}
+\begin{enumerate}
+\item[(a)] If $x,y\in A$, then every lattice point of the segment $[x,y]$ belongs to $A$. So a lattice line meets $A$ in
+a set of consecutive lattice points of the line.
+\item[(b)] Let $k\ge1$. Two different points $x,y\in A$ are congruent modulo $k$ if and only if $y-x=kgv$ with a primitive
+vector $v$ and an integer $g\ge1$. In this case the lattice line through $x$ and $y$ contains at least $kg+1$ points of $A$.
+\item[(c)] Let $k\ge1$. No two different points of $A$ are congruent modulo $k$ if and only if every lattice line contains at
+most $k$ points of $A$. In this case $N_k=|A|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The segment lies in $P$, and $A=P\cap\Z^2$. (b) Write $y-x=nv$ with $v$ primitive and $n\ge1$. Then $y-x\in k\Z^2$
+if and only if $k$ divides $n$, and the points $x+jv$, $0\le j\le n$, belong to $A$ by (a). (c) If a lattice line with
+direction $v$ contains $k+1$ points of $A$, then by (a) it contains two points of $A$ that are $k$ steps apart, and
+these are congruent modulo $k$. The converse follows from (b).
+\end{proof}
+
+\begin{lemma}\label{lem:line}
+If $A$ lies on a line and $n=|A|$, then $N_k=\min(n,k)$ for all $k\ge1$, and $D_q(A)\le0$ for all $q\ge2$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:lines}(a), $A=\{x+jv:0\le j\le n-1\}$ for a point $x$ and a primitive vector $v$, which is arbitrary if $n=1$. Two
+of these points are congruent modulo $k$ if and only if $k$ divides the difference of the two indices. So $N_k=\min(n,k)$. The
+function $k\mapsto\min(n,k)$ is concave on the integers $k\ge1$, which gives $D_q(A)\le0$.
+\end{proof}
+
+The formula of Lemma~\ref{lem:line} is \cite[Lemma~2.2]{Xue}.
+
+\begin{lemma}\label{lem:three}
+If $A$ does not lie on a line, then $N_2\ge3$.
+\end{lemma}
+
+\begin{proof}
+Among the triangles of positive area with vertices in $A$ choose one of least area. If two of its vertices $x$, $y$
+were congruent modulo $2$, the midpoint of $x$ and $y$ would be a point of $A$ by Lemma~\ref{lem:lines}(a), and it would
+span with $x$ and the third vertex a triangle of half the area. So the three vertices lie in three different classes
+modulo $2$.
+\end{proof}
+
+Lemma~\ref{lem:three} is contained in the proof of \cite[Proposition~2.3]{Xue}, where it is deduced from Pick's
+theorem.
+
+\subsection{The reduction to part (a)}
+
+\begin{proposition}\label{prop:reduction}
+Theorem~\ref{thm:main}(a) implies Theorem~\ref{thm:main}(b),(c) and Corollaries~\ref{cor:slack}, \ref{cor:holes}
+and~\ref{cor:subgroups}.
+\end{proposition}
+
+\begin{proof}
+Let $q\ge2$ and write $D_q=D_q(A)$ and $\Delta_q=\Delta_q(A)$.
+
+\emph{Part (b).} We have $N_{q+1}\le(q+1)^2$ and $N_{q-1}\le(q-1)^2$, and $(q+1)^2+(q-1)^2=2q^2+2$. So $N_q=q^2$
+gives $D_q\le2$.
+
+\emph{The inequality of part (c).} It is equivalent to $q^2D_q\le2N_q$. If $N_q=q^2$, this is (b). Let $N_q<q^2$, so
+that $D_q\le1$ by (a). If $D_q\le0$, then $q^2D_q\le0<2N_q$. If $D_q=1$, then $2N_q\ge q^2+q>q^2D_q$ by (a). So
+\eqref{eq:law} holds, and it holds with strict inequality if $N_q<q^2$.
+
+\emph{Corollary~\ref{cor:slack}.} For $q\ge2$,
+\[
+  \Delta_q-\Delta_{q-1}=\bigl((q+1)^2+(q-1)^2\bigr)N_q-q^2\bigl(N_{q+1}+N_{q-1}\bigr)=2N_q-q^2D_q\ge0
+\]
+by the inequality of (c). Moreover $\Delta_1=4N_1-N_2=4-N_2\ge0$. So $\Delta_q\ge0$ for all $q\ge1$, which is
+$N_{q+1}/(q+1)^2\le N_q/q^2$, and \eqref{eq:mono} follows.
+
+\emph{Equality in part (c).} Suppose that equality holds in \eqref{eq:law}. We have seen that then $N_q=q^2$, so
+$D_q=2$, that is, $N_{q+1}+N_{q-1}=(q+1)^2+(q-1)^2$. As neither summand exceeds the corresponding square,
+$N_{q+1}=(q+1)^2$. Conversely let $N_q=q^2$ and $N_{q+1}=(q+1)^2$. By \eqref{eq:mono} for the moduli $q-1$ and $q$ we
+have $N_{q-1}/(q-1)^2\ge N_q/q^2=1$, so $N_{q-1}=(q-1)^2$, hence $D_q=2$ and $q^2D_q=2N_q$.
+
+\emph{Corollary~\ref{cor:holes}.} We have $m_{q+1}(A)+m_{q-1}(A)-2m_q(A)=(q+1)^2+(q-1)^2-2q^2-D_q=2-D_q$. This is at
+least $0$ by (a) and (b), and at least $1$ by (a) if $N_q<q^2$.
+
+\emph{Corollary~\ref{cor:subgroups}.} Choose a point $z_\xi$ in every coset $\xi$ of\/ $\Gamma$ in $\Lambda$ that meets
+$K$. There are finitely many such cosets, since $K\cap\Lambda$ is finite. The set
+$A_\xi=(K\cap\xi)-z_\xi$ consists of the points of\/ $\Gamma$ in the compact convex set $(K-z_\xi)\cap V$, where $V$
+is the real span of\/ $\Gamma$. After the choice of
+a basis of\/ $\Gamma$ it is a finite nonempty lattice-convex subset of\/ $\Z^2$. Points of $K\cap\Lambda$ in different
+cosets of\/ $\Gamma$ lie in different cosets of $q\Gamma$, so
+\[
+  D_\Lambda(K,q\Gamma)=\sum_\xi N_q(A_\xi)\qquad\text{for every }q\ge1 .
+\]
+This is the decomposition of \cite[Lemma~2.1]{Xue}. The first assertion follows by summation of \eqref{eq:law} over
+$\xi$, and the second from $(q+1)^2M_q-q^2M_{q+1}=\sum_\xi\Delta_q(A_\xi)$ and Corollary~\ref{cor:slack}. If $K$ contains
+no point of $\Lambda$, all numbers are zero.
+\end{proof}
+
+So it remains to prove Theorem~\ref{thm:main}(a) and Proposition~\ref{prop:sharp}.
+
+
+\section{Deleting vertices}\label{sec:peel}
+
+\begin{lemma}\label{lem:peel}
+Let $q\ge1$ be an integer.
+\begin{enumerate}
+\item[(i)] Let $v$ be a primitive vector and suppose that $P$ contains a segment $[c,c+(q+1)v]$ with a point
+$c\in\R^2$. Then $P$ has a vertex $z$ such that, after replacing $v$ by $-v$ if necessary, the points $z+jv$,
+$0\le j\le q+1$, belong to $A$.
+\item[(ii)] For $z$ and $v$ as in (i) the set $A'=A\setminus\{z\}$ is lattice-convex and nonempty, it satisfies
+$N_k(A')=N_k(A)$ for $1\le k\le q+1$, and it lies on a line only if $A$ does.
+\item[(iii)] There is a lattice-convex set $B\subseteq A$ with $N_k(B)=N_k(A)$ for $1\le k\le q+1$ that lies on a line only
+if $A$ does, such that every lattice line contains at most $q+1$ points of $B$.
+\item[(iv)] If every lattice line contains at most $q+1$ points of $A$, then $P$ contains no segment $[c,c+(q+1)v]$ with
+$c\in\R^2$ and a primitive vector $v$.
+\end{enumerate}
+\end{lemma}
+
+For a polygon, part (i) follows from the first assertion of \cite[Lemma~1]{BF}. We give a proof, which includes the
+case of a segment. The proof of \cite[Lemma~3.1]{Xue} gives the deletion of (ii) and (iii) and shows that it keeps the
+number $N_{q+1}$. We record in addition that the deletion keeps the numbers $N_k$ for all smaller moduli, and that the
+reduced set lies on a line only if $A$ does. In (i) and (iv) the point $c$ need not be a lattice point.
+
+\begin{proof}
+(i) The set $P$ is not a point. If $P$ is a segment, it is parallel to $v$, its ends are points of $A$, and its length is
+at least that of $(q+1)v$. Let $z$ be an end and orient $v$ from $z$ into $P$. Then $z+jv\in P$ for $0\le j\le q+1$.
+
+Now let $P$ be a polygon, and let $\varphi$ be a linear form on $\R^2$ with kernel $\R v$. For $t$ in the interval
+$\varphi(P)=[t_0,t_1]$ the set $C_t=P\cap\{\varphi=t\}$ is a segment parallel to $v$ or a point, a \emph{chord}, and we
+write $\ell(t)$ for its length. Let $s_0<s_1<\dots<s_n$ be the values of $\varphi$ at the vertices of $P$, so that
+$s_0=t_0$ and $s_n=t_1$. For $s_{i-1}<t<s_i$ the two ends of $C_t$ lie on two edges of $P$ that do not depend on $t$, so
+$\ell$ is an affine function on the open interval between $s_{i-1}$ and $s_i$. Its limits at the two ends of this
+interval are at most $\ell(s_{i-1})$ and $\ell(s_i)$, because the limits of the ends of the chords are points of $P$.
+Hence $\ell$ takes its largest value at one of the points $s_i$, say at $t^*=\varphi(z)$ with a vertex $z$ of $P$. The
+point $z$ lies on the chord $C_{t^*}$ and is an extreme point of $P$, so it is an end of this chord. The chord $C_{t^*}$
+is at least as long as the chord through $c$, which contains $[c,c+(q+1)v]$. Orienting $v$ from $z$ into the chord we get
+$z+jv\in P$ for $0\le j\le q+1$.
+
+In both cases $z$ is a vertex of $P=\conv(A)$ and so a point of $A$. Hence the points $z+jv$ are lattice points of $P$,
+that is, points of $A$.
+
+(ii) As $z$ is a vertex of $P$, it does not lie in $\conv(A')$. So $\conv(A')\cap\Z^2\subset A\setminus\{z\}=A'$, and
+$A'$ is lattice-convex. For $1\le k\le q+1$ the point $z+kv$ belongs to $A'$ and is congruent to $z$ modulo $k$, so
+$A'$ meets the same classes modulo $k$ as $A$. The set $A'$ contains $z+v$ and $z+2v$. If it lies on a line, this is
+the line through these two points, which contains $z$, and then $A$ lies on it.
+
+(iii) As long as some lattice line contains at least $q+2$ points of the current set, these points are consecutive
+points $x,x+v,\dots$ of the line, the convex hull of the current set contains $[x,x+(q+1)v]$, and (i) and (ii) apply and
+remove a point. The set is finite, so the process stops, and it stops at a set $B$ as stated.
+
+(iv) By (i) such a segment would give a lattice line with $q+2$ points of $A$.
+\end{proof}
+
+
+\section{The modulus two}\label{sec:two}
+
+\begin{proposition}\label{prop:two}
+Theorem~\ref{thm:main}(a) holds for $q=2$: if $N_2\le3$, then $N_3\le2N_2$, and if moreover $N_3=2N_2$, then
+$N_2=3$.
+\end{proposition}
+
+For $q=2$ we have $D_2(A)=N_3+1-2N_2$, so the proposition is part~(a) of the theorem. As was said in the
+introduction, the bound $N_3\le6$ for sets with $N_2=3$ is (2.3) in the proof of \cite[Proposition~2.3]{Xue}. In
+\cite[Lemma~10.5]{AquB} it is proved by the reduction to sets with at most three points on every lattice line and the
+claim that a class modulo $2$ then contains at most two points of the set, which is deduced there from a unimodular
+triangle. The following proof consists of the same reduction and the same claim, and it deduces the claim from
+midpoints, in the manner of \cite[Section~3]{Fang}.
+
+\begin{proof}
+By Lemma~\ref{lem:peel}(iii) for $q=2$ we may assume that every lattice line contains at most $3$ points of $A$. Then
+$N_3=|A|$ by Lemma~\ref{lem:lines}(c). If $A$ lies on a line, then $D_2(A)\le0$ by Lemma~\ref{lem:line}, that is,
+$N_3<2N_2$. Otherwise $N_2\ge3$ by Lemma~\ref{lem:three}, so $N_2=3$, and it suffices to show that a class modulo $2$
+contains at most two points of $A$: then $N_3=|A|\le6=2N_2$.
+
+Suppose that $p$, $p+2u$, $p+2w$ are three different points of $A$ in one class modulo $2$. The lattice line through $p$
+and $p+2u$ contains at most $3$ points of $A$, and it contains the points $p+ju'$, $0\le j\le2g$, if $u=gu'$ with $u'$
+primitive. So $u$ is primitive. For the same reason $w$ and $u-w$ are primitive. A primitive vector does not lie in
+$2\Z^2$, so $u$, $w$ and $u-w$ do not lie in $2\Z^2$, and therefore $0$, $u$, $w$, $u+w$ represent the four classes modulo
+$2$. The midpoints $p+u$, $p+w$ and $p+u+w$ of the three pairs of points belong to $A$ by Lemma~\ref{lem:lines}(a).
+Together with $p$ these lie in four different classes modulo $2$, which contradicts $N_2=3$.
+\end{proof}
+
+
+\section{Full lines}\label{sec:full}
+
+From now on $q\ge3$. By Lemma~\ref{lem:peel}(iii) and Lemma~\ref{lem:line} it suffices to prove
+Theorem~\ref{thm:main}(a) for sets with the following three properties.
+\begin{itemize}
+\item[(S1)] $A$ does not lie on a line.
+\item[(S2)] Every lattice line contains at most $q+1$ points of $A$.
+\item[(S3)] $N_q<q^2$.
+\end{itemize}
+Indeed, the set $B$ of Lemma~\ref{lem:peel}(iii) has the same numbers $N_{q-1}$, $N_q$, $N_{q+1}$ as $A$ and has
+property (S2), and if it lies on a line, then $D_q(A)=D_q(B)\le0$.
+
+Under (S2) we have $N_{q+1}=|A|$ by Lemma~\ref{lem:lines}(c), and by Lemma~\ref{lem:peel}(iv) the polygon $P$ contains no
+segment $[c,c+(q+1)v]$ with $c\in\R^2$ and $v$ primitive. A \emph{full line} is a set $A\cap L$ with exactly
+$q+1$ points, where $L$ is a lattice line. The full line \emph{lies on} $L$, its \emph{directions} are those of $L$, and
+two full lines are \emph{parallel} if the two lattice lines are parallel. The points of a full line are consecutive
+points $p_0,p_1,\dots,p_q$ of $L$, with $p_i=p_0+iv$ for a direction $v$, and $p_0$ and $p_q$ are its \emph{ends}. We
+write $f$ for the number of full lines.
+
+\begin{lemma}\label{lem:det}
+Assume \textup{(S2)}. If two full lines are not parallel and have the directions $u$ and $v$, then
+$|\det(u,v)|\le2$.
+\end{lemma}
+
+\begin{proof}
+Choose $e\in\Z^2$ such that $u,e$ is a basis of\/ $\Z^2$, and write $v=au+de$ with integers $a$ and $d\ne0$, so that
+$|d|=|\det(u,v)|$. Choosing the sign of $e$ we get $d>0$, and replacing $e$ by $e+ku$ with a suitable integer $k$ we get
+$|a|\le d/2$. Suppose that $d\ge3$. Then $(1+|a|)/d\le3/4$: for $d=3$ we have $|a|\le1$, and for $d\ge4$ we have
+$1/d+1/2\le3/4$. The set $P-P=\{x-y:x,y\in P\}$ is convex, it contains $0$, and it contains $\pm qu$ and $\pm qv$,
+the differences of the ends of the two full lines. Hence it contains all vectors $\lambda qu+\mu qv$ with real numbers
+$\lambda,\mu$ such that $|\lambda|+|\mu|\le1$. Now $de=v-au$, so
+\[
+  (q+1)e=\lambda qu+\mu qv\qquad\text{with}\quad\lambda=-\frac{a(q+1)}{dq},\quad\mu=\frac{q+1}{dq},
+\]
+and $|\lambda|+|\mu|=(q+1)(1+|a|)/(dq)\le3(q+1)/(4q)\le1$ because $q\ge3$. So there are $x,y\in P$ with
+$x-y=(q+1)e$, and $P$ contains the segment $[y,y+(q+1)e]$. The vector $e$ is primitive. This contradicts
+Lemma~\ref{lem:peel}(iv).
+\end{proof}
+
+\begin{lemma}\label{lem:dettwo}
+Assume \textup{(S2)}. If two full lines have directions $u$ and $v$ with $|\det(u,v)|=2$, then $N_q=q^2$.
+\end{lemma}
+
+This is \cite[Lemma~4.2]{Xue}, and the proof is the one given there.
+
+\begin{proof}
+The vectors $u$ and $v$ do not lie in $2\Z^2$, and $\det(u,v)$ is even. As two different nonzero elements of\/
+$(\Z/2\Z)^2$ have determinant $1$, the vectors $u$ and $v$ are congruent modulo $2$. So $(u+v)/2$ and $(u-v)/2$ are
+vectors of\/ $\Z^2$. The determinant of these two vectors is $-\det(u,v)/2=\pm1$, so the two vectors form a basis. In the coordinates of this basis $u=(1,1)$ and
+$v=(1,-1)$, and after a translation the two full lines consist of the lattice points of the segments
+\[
+  [(0,0),(q,q)]\qquad\text{and}\qquad[(h,q+c),(h+q,c)]
+\]
+with integers $h$ and $c$. The exchange of the two coordinates replaces $(h,c)$ by $(c,h)$. The exchange of the two
+segments, followed by the map $(x,y)\mapsto(x-h,q+c-y)$, replaces $(h,c)$ by $(-h,c)$. So we may assume that
+$h\ge c\ge0$.
+
+The polygon $P$ contains the triangle with the vertices $(0,0)$, $(h,q+c)$ and $(h+q,c)$. The row $y=c$ meets this
+triangle in the segment from $(hc/(q+c),c)$ to $(h+q,c)$. The number of lattice points of this segment is
+$h+q-\lceil hc/(q+c)\rceil+1$, and by (S2) it is at most $q+1$. So $\lceil hc/(q+c)\rceil\ge h$, hence $hc/(q+c)>h-1$,
+which is $hq<q+c$. As $c\le h$, we get $(q-1)h<q$ and so $h\le1$, and if $h=1$, then $c>0$ and so $c=1$.
+
+If $(h,c)=(0,0)$, the two segments are the diagonals of the square $[0,q]^2$, which therefore lies in $P$. If
+$(h,c)=(1,1)$, the points $(1,1)$ and $(q,q)$ lie on the first segment, and the segments from $(1,1)$ to the ends
+$(1,q+1)$ and $(q+1,1)$ of the second segment contain $(1,q)$ and $(q,1)$. So in both cases $P$ contains the square
+$[1,q]^2$. Its $q^2$ lattice points are pairwise incongruent modulo $q$, and $N_q=q^2$.
+\end{proof}
+
+\begin{corollary}\label{cor:three}
+Assume \textup{(S2)} and \textup{(S3)}. Then the directions $u$, $v$ of any two full lines that are not parallel
+satisfy $\det(u,v)=\pm1$, and there is a basis $e_1,e_2$ of\/ $\Z^2$ such that every full line has one of the directions
+$e_1$, $e_2$ and $e_1-e_2$.
+\end{corollary}
+
+\begin{proof}
+The first assertion follows from Lemmas~\ref{lem:det} and~\ref{lem:dettwo} and (S3). If there is no full line, take
+any basis. If all full lines are parallel, take a direction $u$ of these lines and a basis $e_1=u$, $e_2$. Otherwise let $u$ and
+$v$ be the directions of two full lines that are not parallel. Then $u,v$ is a basis. If $w=xu+yv$ is the direction of a
+full line that is parallel to neither, then $|y|=|\det(u,w)|=1$ and $|x|=|\det(w,v)|=1$, so $w$ is $\pm(u+v)$ or
+$\pm(u-v)$. As $|\det(u+v,u-v)|=2$, at most one of these two cases occurs among the full lines. Take $e_1=u$ and $e_2=v$ if the direction $u+v$ does
+not occur, and $e_1=u$ and $e_2=-v$ if it occurs.
+\end{proof}
+
+In \cite[Section~4]{Xue} the two diagonal directions are excluded from occurring together by the same test on the
+determinant, starting from the four directions (4.3) there.
+
+From now on we assume (S1), (S2) and (S3), we fix a basis as in Corollary~\ref{cor:three}, and $(x,y)$ denotes the
+coordinates with respect to this basis. A full line has a \emph{type} and a \emph{level}: type $H$ and level $a$ if it lies
+on the row $y=a$, type $V$ and level $b$ if it lies on the column $x=b$, and type $D$ and level $c$ if it lies on the
+line $x+y=c$. A lattice line contains at most one full line, so a full line is determined by its type and its level. The
+directions of two full lines of different types form a basis of\/ $\Z^2$.
+
+\begin{lemma}\label{lem:cross}
+Two full lines of different types have a common point.
+\end{lemma}
+
+As full lines are subsets of $A$, the common point is a point of $A$. The proof of the first assertion of
+\cite[Lemma~4.3]{Xue}, which is stated for selected segments, applies to any two full lines with directions that form
+a basis of\/ $\Z^2$.
+
+\begin{proof}
+Let the two full lines consist of the points $p+iu$ and $p'+jv$ with $0\le i,j\le q$. As $u,v$ is a basis,
+$p'-p=\alpha u+\beta v$ with integers $\alpha,\beta$. Choose $i,j\in\{0,\dots,q\}$ with $i\equiv\alpha$ and
+$j\equiv-\beta$ modulo $q+1$. Then $(p+iu)-(p'+jv)=(i-\alpha)u-(j+\beta)v$ lies in $(q+1)\Z^2$. These are two points of $A$,
+so the two points are equal by (S2) and Lemma~\ref{lem:lines}(c).
+\end{proof}
+
+\begin{lemma}\label{lem:spans}
+Let $l\le l'$ be the levels of two full lines of the same type, where the two full lines may coincide. Then for every
+integer $l''$ with $l\le l''\le l'$ the set $A$ meets all $q$ classes modulo $q$ of the points $(x,y)$ with
+$y\equiv l''$ if the type is $H$, with $x\equiv l''$ if the type is $V$, and with $x+y\equiv l''$ if the type is $D$,
+the congruences being modulo $q$. Consequently $l'-l\le q-2$.
+\end{lemma}
+
+\begin{proof}
+Let the type be $H$. The convex hulls of the two full lines are segments $[x_0,x_0+q]\times\{l\}$ and
+$[x_1,x_1+q]\times\{l'\}$. The convex hull of the two segments lies in $P$, and it meets the row $y=l''$ in a
+segment $[t,t+q]\times\{l''\}$ with a real number $t$. This segment contains the lattice points $(x,l'')$ for the $q$ consecutive integers
+$x=\lceil t\rceil,\dots,\lceil t\rceil+q-1$, and these points lie in the $q$ classes in question. For the type $V$
+exchange the coordinates. For the type $D$ the convex hulls of the two full lines are segments
+$\{p+s(1,-1):0\le s\le q\}$ and $\{p'+s(1,-1):0\le s\le q\}$ on the lines $x+y=l$ and $x+y=l'$. So $P$ contains a
+segment $\{r+s(1,-1):0\le s\le q\}$ on the line $x+y=l''$. It contains the lattice points $(x,l''-x)$ for $q$
+consecutive integers $x$, and these lie in the $q$ classes in question.
+
+If $l'-l\ge q-1$, the levels $l,l+1,\dots,l+q-1$ lie between $l$ and $l'$, and the corresponding $q$ sets of classes
+cover all classes modulo $q$. This contradicts (S3).
+\end{proof}
+
+Xue \cite[Lemma~4.1]{Xue} interpolates in this way between two different parallel selected segments with the same
+image modulo $q$. For two different full lines of one type this equality of the images means that the levels differ by
+a nonzero multiple of $q$. Lemma~\ref{lem:spans} shows that a difference of at least $q-1$ already forces all classes,
+and this gives the uniqueness that is needed modulo $q-1$ in the next section.
+
+
+\section{The count}\label{sec:count}
+
+We keep the assumptions (S1), (S2), (S3) and $q\ge3$, and the coordinates fixed after Corollary~\ref{cor:three}.
+
+\subsection{Two graphs}
+Let $G$ be the graph with the vertex set $A$ that has, for every full line with the points $p_0,\dots,p_q$, the edge
+$\{p_0,p_q\}$. Let $G'$ be the graph with the vertex set $A$ that has, for every full line, the two edges
+$\{p_0,p_{q-1}\}$ and $\{p_1,p_q\}$. Two different points lie on only one line, so different full lines give
+different edges. Hence $G$ has $f$ edges and $G'$ has $2f$ edges. The \emph{type} of an edge is the type of its full line.
+Let $\tau$ be the number of triangles of $G$ and $T$ the number of triangles of $G'$. Both graphs are simple. We use
+the following fact about a simple graph with at most three edges: the number of its connected components is the number
+of its vertices minus the number of its edges, plus $1$ if its edges form a triangle. Indeed, start with the vertices
+and insert the edges one after the other. Each insertion joins two components, unless the two ends of the edge were
+already connected, and this happens only when the third edge completes a triangle.
+
+\begin{lemma}\label{lem:count}
+\begin{enumerate}
+\item[(i)] Two different points of $A$ are congruent modulo $q$ if and only if these are joined by an edge of $G$. So the
+connected components of $G$ are complete graphs, and the vertex sets of these components are the nonempty sets $A\cap\xi$ for the
+classes $\xi$ modulo $q$.
+\item[(ii)] For every class $\xi$ modulo $q$ the set $A\cap\xi$ contains the two ends of at most one edge of $G$ of each
+type. Every edge of $G'$ joins two points that are congruent modulo $q-1$, and for every class $\eta$ modulo $q-1$ the set
+$A\cap\eta$ contains the two ends of at most one edge of $G'$ of each type.
+\item[(iii)] $N_q=|A|-f+\tau$ and $N_{q-1}\le|A|-2f+T$. The three edges of a triangle of $G$ or of $G'$ have three
+different types.
+\item[(iv)] $D_q(A)\le T-2\tau$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The ends of a full line differ by $qv$ for a direction $v$. Conversely let $x\ne y$ be points of $A$ that are
+congruent modulo $q$. By Lemma~\ref{lem:lines}(b), $y-x=qgv$ with $v$ primitive and $g\ge1$, and the line through $x$ and
+$y$ contains at least $qg+1$ points of $A$. By (S2) this number is at most $q+1$. So $g=1$, the intersection of this line with $A$ is a full line,
+and $x$ and $y$, which are $q$ steps apart, are its ends. As congruence is an equivalence relation, the assertion on
+the components follows.
+
+(ii) Two points of one class modulo $q$ have the same coordinate $y$ modulo $q$. So if $A\cap\xi$ contains the ends of
+two edges of $G$ of type $H$, the levels of the two full lines are congruent modulo $q$. These levels differ by at most
+$q-2$ by Lemma~\ref{lem:spans}. So the levels are equal, the two full lines are equal, and the two edges are equal.
+For the types $V$ and $D$ argue in the same way with $x$ and with $x+y$. The two ends of an edge of $G'$ differ by
+$(q-1)v$. If $A\cap\eta$ contains the ends of two edges of $G'$ of type $H$, the levels of the two full lines are
+congruent modulo $q-1$ and differ by at most $q-2$, so the two edges belong to the same full line. But the two edges
+$\{p_0,p_{q-1}\}$ and $\{p_1,p_q\}$ of one full line lie in different classes modulo $q-1$, because $p_1-p_0$ is
+primitive and $q-1\ge2$. The types $V$ and $D$ are treated in the same way.
+
+(iii) By (i) and (ii) a component of $G$ is a complete graph with at most three edges, which have different types.
+So it has at most three vertices, and the fact stated before the lemma gives $1=n-e+\varepsilon$ for a component
+with $n$ vertices and $e$ edges, where $\varepsilon=1$ if it is a triangle and $\varepsilon=0$ otherwise. Summation over
+the $N_q$ components gives $N_q=|A|-f+\tau$. Now let $\eta$ be a class modulo $q-1$ that meets $A$, and consider the graph
+with the vertex set $A\cap\eta$ and with the edges of $G'$ between these points. By (ii) it has at most three edges,
+which have different types, so the number of its components is $|A\cap\eta|-e_\eta+\varepsilon_\eta$, where $e_\eta$ is
+the number of its edges and $\varepsilon_\eta$ is $1$ if these form a triangle and $0$ otherwise. This number is at
+least $1$. Every edge and every triangle of $G'$ lies in one class modulo $q-1$, so summation over the $N_{q-1}$ classes $\eta$ that
+meet $A$ gives $N_{q-1}\le|A|-2f+T$.
+
+(iv) By (S2) and Lemma~\ref{lem:lines}(c) we have $N_{q+1}=|A|$. So by (iii)
+\[
+  D_q(A)=N_{q+1}+N_{q-1}-2N_q\le|A|+\bigl(|A|-2f+T\bigr)-2\bigl(|A|-f+\tau\bigr)=T-2\tau .\qedhere
+\]
+\end{proof}
+
+For the graph $G$, part (ii) of Lemma~\ref{lem:count} follows by applying the argument of \cite[Lemma~4.1]{Xue} to
+all full lines.
+
+\subsection{Triangles and triples}
+A \emph{triple} consists of three full lines, one of each type. If the levels of its lines of the types $H$, $V$, $D$ are
+$a$, $b$, $c$, we put $\sigma=c-a-b$.
+
+\begin{lemma}\label{lem:triples}
+\begin{enumerate}
+\item[(i)] For every triple the three points
+\[
+  (b,a),\qquad(b+\sigma,a),\qquad(b,a+\sigma)
+\]
+belong to $A$. These are the common points of the lines of the types $H$ and $V$, of the types $H$ and $D$, and of the
+types $V$ and $D$. Moreover $|\sigma|\le q$.
+\item[(ii)] The number $\tau$ of triangles of $G$ is the number of triples with $|\sigma|=q$, and the number $T$ of
+triangles of $G'$ is the number of triples with $|\sigma|=q-1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The row $y=a$ meets the column $x=b$ in $(b,a)$ and the line $x+y=c$ in $(c-a,a)=(b+\sigma,a)$, and the column $x=b$
+meets the line $x+y=c$ in $(b,c-b)=(b,a+\sigma)$. By Lemma~\ref{lem:cross} any two of the three full lines have a common
+point, which is a point of $A$ and can only be the point just computed. The first two points lie on the full line of type $H$ and are
+$|\sigma|$ steps apart, so $|\sigma|\le q$.
+
+(ii) The three edges of a triangle of $G$ or of $G'$ have different types by Lemma~\ref{lem:count}(iii), so these edges
+lie on the three lines of a triple. Every vertex of the triangle lies on two of the three lines, so the vertices are
+the three points of (i). The vertices of the edge of type $H$ are $(b,a)$ and $(b+\sigma,a)$, which are $|\sigma|$ steps
+apart. The two ends of an edge of $G$ are $q$ steps apart, and those of an edge of $G'$ are $q-1$ steps apart. So
+$|\sigma|=q$ for a triangle of $G$ and $|\sigma|=q-1$ for a triangle of $G'$.
+
+Conversely consider a triple with $|\sigma|=q$ or with $|\sigma|=q-1$. The three points of (i) are different, and any two
+of these lie on one of the three full lines and are $|\sigma|$ steps apart, because the three differences are
+$\sigma e_1$, $\sigma e_2$ and $\sigma(e_1-e_2)$. Two points of a full line that are $q$ steps apart are its ends
+and are joined by an edge of $G$. Two points of a full line that are $q-1$ steps apart are $p_0$ and $p_{q-1}$, or $p_1$
+and $p_q$, and are joined by an edge of $G'$. So the three points form a triangle of $G$ if $|\sigma|=q$ and a triangle
+of $G'$ if $|\sigma|=q-1$. A triangle determines the three lines through its pairs of vertices, so different triples
+give different triangles.
+\end{proof}
+
+The bound $|\sigma|\le q$ of Lemma~\ref{lem:triples}(i) is obtained in the same way as the inequalities (5.6) in
+\cite{Xue}.
+
+\subsection{Extreme levels}
+
+\begin{lemma}\label{lem:extreme}
+We have $\tau\le1$. If $\tau=0$, then $T\le1$, and if $\tau=1$, then $T\le3$. In particular $T-2\tau\le1$.
+\end{lemma}
+
+\begin{proof}
+If there is no full line of some type, there is no triple, and $\tau=T=0$ by Lemma~\ref{lem:triples}(ii). Otherwise let
+$a_0\le a_1$ be the least and the greatest level of the full lines of type $H$, and define $b_0\le b_1$ for the type $V$
+and $c_0\le c_1$ for the type $D$ in the same way. On every triple
+\[
+  \sigma_-\le\sigma\le\sigma_+,\qquad\text{where}\quad\sigma_-=c_0-a_1-b_1,\quad\sigma_+=c_1-a_0-b_0,
+\]
+and both bounds are values of $\sigma$ on triples. So $-q\le\sigma_-$ and $\sigma_+\le q$ by
+Lemma~\ref{lem:triples}(i).
+
+\emph{Claim. The inequalities $\sigma_+\ge q-1$ and $\sigma_-\le-(q-1)$ do not both hold.} Suppose that both hold. A
+translation of $A$ by a vector of\/ $\Z^2$ changes neither the assumptions nor the values of $\sigma$, so we may assume that
+$a_0=b_0=0$. Then $c_1=\sigma_+\ge q-1$ and $c_0=\sigma_-+a_1+b_1\le a_1+b_1-q+1$. By Lemma~\ref{lem:spans}, applied to
+the full lines of the least and of the greatest level of each type, the set $A$ meets every class modulo $q$ of points
+$(x,y)$ with $y\equiv a''$ for some integer $a''$ with $0\le a''\le a_1$, with $x\equiv b''$ for some integer $b''$ with $0\le b''\le b_1$, or
+with $x+y\equiv c''$ for some integer $c''$ with $c_0\le c''\le c_1$. Let a class modulo $q$ be given, and let $(x,y)$ be its point with
+$0\le x,y\le q-1$. If $y\le a_1$ or $x\le b_1$, the class is met. Otherwise $x\ge b_1+1$ and $y\ge a_1+1$, so
+\[
+  c_0<a_1+b_1+2-q\le x+y-q\le q-2<c_1 .
+\]
+So the class is met, with $c''=x+y-q$. Hence $A$ meets all classes modulo $q$, which contradicts (S3). This proves the
+claim.
+
+The map $z\mapsto-z$ of\/ $\Z^2$ maps $A$ to a set $-A$ with the properties (S1), (S2), (S3). It maps the full lines of
+$A$ to the full lines of $-A$, it keeps the types and changes the signs of the levels, and it maps the edges of $G$ and
+of $G'$ to the edges of the corresponding graphs of $-A$. So $-A$ has the same numbers $\tau$ and $T$, and the values
+of $\sigma$ on its triples are those of $A$ with the opposite sign. By the claim we may therefore assume that
+$\sigma_-\ge-(q-2)$. Then a triple with $|\sigma|=q$ or $|\sigma|=q-1$ has $\sigma=q$ or $\sigma=q-1$. On every
+triple
+\[
+  \sigma_+-\sigma=(c_1-c)+(a-a_0)+(b-b_0)
+\]
+is a sum of three nonnegative integers.
+
+If $\sigma_+\le q-2$, then $\tau=T=0$. If $\sigma_+=q-1$, then $\tau=0$, and $\sigma=q-1$ holds only for the triple with
+the levels $(a_0,b_0,c_1)$, so $T=1$. If $\sigma_+=q$, then $\sigma=q$ holds only for the triple with the levels
+$(a_0,b_0,c_1)$, so $\tau=1$, and $\sigma=q-1$ holds only if one of the three integers $c_1-c$, $a-a_0$, $b-b_0$ is $1$
+and the other two are $0$, which leaves at most three triples, so $T\le3$.
+\end{proof}
+
+The covering of the classes modulo $q$ by rows, columns and diagonals in the proof of the claim is modelled on the covering
+(5.8) in \cite[proof of Proposition~5.1]{Xue}.
+
+\subsection{Proof of Theorem~\ref{thm:main}(a)}
+For $q=2$ this is Proposition~\ref{prop:two}. Let $q\ge3$ and let $A$ be a finite nonempty lattice-convex set with
+$N_q(A)<q^2$. As explained at the beginning of Section~\ref{sec:full}, we may assume that $A$ has the properties (S1),
+(S2), (S3). Then $D_q(A)\le T-2\tau\le1$ by Lemma~\ref{lem:count}(iv) and Lemma~\ref{lem:extreme}.
+
+Now let $D_q(A)=1$, where $A$ is the given set. If the set $B$ of Lemma~\ref{lem:peel}(iii) lay on a line, we would
+have $D_q(A)=D_q(B)\le0$. So $B$ has the properties (S1), (S2), (S3), and $T-2\tau\ge1$ for the set $B$, hence $T\ge1$.
+By Lemma~\ref{lem:triples} there is a triple with $|\sigma|=q-1$, and $B$ contains the points $p=(b,a)$,
+$p+\sigma e_1$ and $p+\sigma e_2$. Let $\varepsilon$ be the sign of $\sigma$. The triangle with these three vertices
+lies in $\conv(B)$ and contains the $q(q+1)/2$ lattice points $p+\varepsilon(ie_1+je_2)$ with integers $i,j\ge0$ and
+$i+j\le q-1$. These are points of $B$, so of $A$, and no two of these points are congruent modulo $q$. Hence $N_q(A)\ge q(q+1)/2$. \qed
+
+
+\section{Sharpness}\label{sec:sharp}
+
+\subsection{Proof of Proposition~\ref{prop:sharp}}
+Let $q\ge2$. For a point $(x,y)\in\R^2$ put $z=q-1-x-y$. The map $\varphi(x,y)=(y,z)$ is an affine map of\/ $\R^2$ that
+maps $\Z^2$ onto itself, and in terms of the three numbers it is $(x,y,z)\mapsto(y,z,x)$. So $\varphi$ has order three.
+For the vertices of $T_q$ the triples $(x,y,z)$ are
+\[
+  v_1=(q,0)\colon\ (q,0,-1),\qquad v_2=(-1,q)\colon\ (-1,q,0),\qquad v_3=(0,-1)\colon\ (0,-1,q),
+\]
+so $\varphi$ maps $v_1$ to $v_3$, $v_3$ to $v_2$ and $v_2$ to $v_1$, and $\varphi(T_q)=T_q$. The line $x-qy=q$
+passes through $v_1$ and $v_3$, and $x-qy=-1-q^2<q$ at $v_2$. Applying $\varphi$ and $\varphi^2$ we see that the lines
+$y-qz=q$ and $z-qx=q$ pass through the other two pairs of vertices, and that
+\[
+  T_q=\{(x,y): x-qy\le q,\ y-qz\le q,\ z-qx\le q\}.
+\]
+
+\emph{The lattice points.} Let $(x,y)\in\Z^2$. If $x,y,z\ge0$, the three inequalities hold, since for example
+$x-qy\le x\le q-1$. These are the $b$ points of the set
+\[
+  B_0=\{(i,j)\in\Z^2: i\ge0,\ j\ge0,\ i+j\le q-1\}.
+\]
+Let $(x,y)$ be a lattice point of $T_q$ with $y\le-1$. Then $x\le q+qy\le0$. If $y\le-2$, then $x\le-q$, so $z\ge2q+1$,
+while $z\le q+qx<0$, which is impossible. So $y=-1$ and $x\le0$, and then $z=q-x$ and the inequality $z-qx\le q$ give $x\ge0$. So the
+point is $v_3$. By the symmetry $\varphi$, the only lattice point of $T_q$ with $z\le-1$ is $v_1$ and the only one with
+$x\le-1$ is $v_2$. Hence $A=T_q\cap\Z^2=B_0\cup\{v_1,v_2,v_3\}$ and $|A|=b+3$.
+
+\emph{The modulus $q+1$.} The coordinates of the points of $A$ lie between $-1$ and $q$. If two different points of $A$ were
+congruent modulo $q+1$, some coordinate would be $-1$ at one of the two points and $q$ at the other. The only point of $A$ with $x=-1$ is $v_2$ and the
+only one with $x=q$ is $v_1$, and the coordinates $y$ of these two points differ by $q$. The only point with $y=-1$ is
+$v_3$ and the only one with $y=q$ is $v_2$, and the coordinates $x$ of these two points differ by $1$. So no two points of $A$ are
+congruent modulo $q+1$, and $N_{q+1}(A)=b+3$.
+
+\emph{The modulus $q$.} The coordinates of the points of $B_0$ lie between $0$ and $q-1$, so no two of these points are
+congruent modulo $q$. The points $v_1$, $v_2$, $v_3$ are congruent to the points $(0,0)$, $(q-1,0)$, $(0,q-1)$ of $B_0$. So
+$N_q(A)=b$.
+
+\emph{The modulus $q-1$.} If two different points of $B_0$ are congruent modulo $q-1$, some coordinate is $0$ at one of
+the points and $q-1$ at the other. The points of $B_0$ with a coordinate equal to $q-1$ are $(q-1,0)$ and $(0,q-1)$,
+and a point of $B_0$ that is congruent to one of these two has both coordinates in $\{0,q-1\}$. So the only
+congruences between different points of $B_0$ are those between the three points $(0,0)$, $(q-1,0)$, $(0,q-1)$, which
+are congruent to each other, and $B_0$ meets $b-2$ classes modulo $q-1$. The points $v_1$, $v_2$, $v_3$ are congruent to
+the points $(1,0)$, $(q-2,1)$, $(0,q-2)$ of $B_0$. So $N_{q-1}(A)=b-2$. For $q=2$ this is $N_1(A)=1$.
+
+\emph{The square.} Put $S=\{0,\dots,q\}^2$. For $1\le k\le q+1$ the set $S$ contains $\{0,\dots,k-1\}^2$, so
+$N_k(S)=k^2$. Thus $D_q(S)=(q+1)^2+(q-1)^2-2q^2=2$, and both sides of \eqref{eq:law} equal $2q^2+2$. \qed
+
+\begin{remark}\label{rem:bad}
+For $q=2$ the set $T_2\cap\Z^2$ has six points and the numbers $N_1,N_2,N_3$ are $1,3,6$. The affine map
+$(x,y)\mapsto(x-y-1,-y)$, which maps $\Z^2$ onto itself, maps this set of six points to the set
+$\{(-4,-2),(-2,-1),(-1,0),(0,0),(0,1),(1,0)\}$ of \cite[Section~3.1]{Bad}.
+\end{remark}
+
+\subsection{A second family}
+
+\begin{example}\label{ex:second}
+Let $q\ge3$, let $U=\{(x,y)\in\Z^2:x\ge0,\ y\ge0,\ x+y\le q\}$, and put
+\[
+  A=U\cup\{(q,-1),\,(1,q),\,(-1,1)\}\qquad\text{and}\qquad \beta=|U|=\frac{(q+1)(q+2)}{2}.
+\]
+Then $A$ is lattice-convex and
+\[
+  N_{q-1}(A)=\beta-6,\qquad N_q(A)=\beta-2,\qquad N_{q+1}(A)=\beta+3 .
+\]
+So $D_q(A)=1$, while $A$ misses $(q-1)(q-2)/2$ classes modulo $q$ and $N_q(A)=q(q+1)/2+q-1$.
+\end{example}
+
+\begin{proof}
+For $(x,y)\in\R^2$ put $z=q-x-y$, and let $\psi(x,y)=(y,z)$, which is $(x,y,z)\mapsto(y,z,x)$ in terms of the three
+numbers. Consider the six inequalities
+\begin{equation}\label{eq:hex}
+  x+qy\ge0,\qquad y+qz\ge0,\qquad z+qx\ge0,\qquad x\le q,\qquad y\le q,\qquad z\le q.
+\end{equation}
+The map $\psi$ permutes the solutions of \eqref{eq:hex}. The points of $U$ are the lattice points with $x,y,z\ge0$, and
+these satisfy \eqref{eq:hex}. The point $(q,-1)$, with the triple $(q,-1,1)$, satisfies \eqref{eq:hex}, and $\psi$
+maps it to $(-1,1)$, with the triple $(-1,1,q)$, and this point to $(1,q)$, with the triple $(1,q,-1)$. So all points of
+$A$ satisfy \eqref{eq:hex}, and so do all points of $\conv(A)$. Conversely let $(x,y)$ be a lattice point that
+satisfies \eqref{eq:hex}. If $y\le-1$, then $q\ge x\ge-qy\ge q$, so $x=q$ and $y=-1$, and the point is $(q,-1)$. By the symmetry
+$\psi$, if $z\le-1$ the point is $(1,q)$, and if $x\le-1$ it is $(-1,1)$. Otherwise it lies in $U$. Hence
+$\conv(A)\cap\Z^2=A$, and $|A|=\beta+3$.
+
+Modulo $q+1$: the coordinates of the points of $A$ lie between $-1$ and $q$. The only point with $x=-1$ is $(-1,1)$ and
+the points with $x=q$ are $(q,-1)$ and $(q,0)$, with coordinates $y$ that differ from $1$ by $2$ and by $1$. The only point
+with $y=-1$ is $(q,-1)$ and the points with $y=q$ are $(0,q)$ and $(1,q)$, with coordinates $x$ that differ from $q$ by $q$ and by
+$q-1$. As $q+1\ge4$, no two points of $A$ are congruent modulo $q+1$, and $N_{q+1}(A)=\beta+3$.
+
+Modulo $q$: if two different points of $U$ are congruent, some coordinate is $0$ at one of the points and $q$ at the
+other. The points of $U$ with a coordinate equal to $q$ are $(q,0)$ and $(0,q)$, and the only further point of $U$ that
+is congruent to one of these two is $(0,0)$. So $U$ meets $\beta-2$ classes. The points $(q,-1)$, $(1,q)$, $(-1,1)$ are
+congruent to the points $(0,q-1)$, $(1,0)$, $(q-1,1)$ of $U$. So $N_q(A)=\beta-2$.
+
+Modulo $q-1$: let $U'$ be the set of the points of $U$ with both coordinates at most $q-2$. No two points of $U'$ are
+congruent. As $q\ge3$, the points of $U$ outside $U'$ are the six points $(q-1,0)$, $(q-1,1)$, $(q,0)$, $(0,q-1)$,
+$(1,q-1)$, $(0,q)$, and these are congruent to the points $(0,0)$, $(0,1)$, $(1,0)$, $(0,0)$, $(1,0)$, $(0,1)$ of $U'$. The points
+$(q,-1)$, $(1,q)$, $(-1,1)$ are congruent to the points $(1,q-2)$, $(1,1)$, $(q-2,1)$ of $U'$. So
+$N_{q-1}(A)=|U'|=\beta-6$.
+\end{proof}
+
+\begin{remark}\label{rem:cases}
+Let $q\ge3$. The set $T_q\cap\Z^2$ and the set of Example~\ref{ex:second} satisfy (S1), (S2), (S3), and both cases of
+equality in $T-2\tau\le1$ occur. Indeed, each of the two sets contains $(0,0)$, $(1,0)$ and $(0,1)$, and the counts
+give $N_{q+1}=|A|$ and $N_q<q^2$, so that (S2) holds by Lemma~\ref{lem:lines}(c). In both sets there are full lines on
+$y=0$, on $x=0$ and on $x+y=q-1$. By Corollary~\ref{cor:three} these three directions are all directions of full lines,
+so the standard basis is a basis as in that corollary. For $T_q\cap\Z^2$ the three vertices are congruent modulo $q$ to
+three points of $B_0$ in three different classes. So no class modulo $q$ contains three points and $\tau=0$, and the
+levels $(0,0,q-1)$ give $\sigma=q-1$, so $T=1$ by Lemmas~\ref{lem:triples} and~\ref{lem:extreme}. In the set of
+Example~\ref{ex:second} there are also full lines on $y=1$, on $x=1$ and on $x+y=q$. The levels $(0,0,q)$ give
+$\sigma=q$, and the levels $(1,0,q)$, $(0,1,q)$, $(0,0,q-1)$ give $\sigma=q-1$, so $\tau=1$ and $T=3$ by the same
+lemmas.
+\end{remark}
+
+
+
+\section{The accompanying script}\label{sec:script}
+
+The accompanying file \texttt{verify.py} uses Python~3 and its standard library for exact checks with integers. Its
+output is the file \texttt{verify.log}. The proofs do not depend on these checks.
+
+\emph{Part 1.} There are $33366$ and $349894$ nonempty lattice-convex subsets of $\{0,\dots,4\}^2$ and of
+$\{0,\dots,5\}^2$. The script starts from each of the two grids and tries every deletion of a vertex of the convex
+hull of the current set. This reaches every nonempty lattice-convex subset of the grid: if such a subset is properly
+contained in the current set, some vertex of the convex hull of the current set lies outside it, since otherwise its
+convex hull would contain the current set, and the deletion of this vertex keeps the current set lattice-convex and
+keeps the subset inside it. The script also compares each set that it finds with the set of the lattice points of
+its convex hull. For $2\le q\le6$ on the first grid and for $2\le q\le7$ on the second it tests
+Theorem~\ref{thm:main} with the case of equality, the comparisons of Corollary~\ref{cor:slack}, and
+Corollary~\ref{cor:holes}.
+
+\emph{Part 2.} The script checks Proposition~\ref{prop:sharp} for $2\le q\le40$, Example~\ref{ex:second} for
+$3\le q\le40$, and the map of Remark~\ref{rem:bad}. It lists the lattice points of the convex hulls for the two
+families and constructs the squares directly.
+
+\emph{Part 3.} On the smaller grid the script finds counterexamples to five variants of the statements: the bound $0$
+in the place of $1$ in part~(a), the threshold $q(q+1)/2+1$ in part~(a), the bound $1$ in part~(b), the coefficient
+$2+1/q^2$ in \eqref{eq:law}, and equality in \eqref{eq:law} whenever $N_q(A)=q^2$. It also finds that part~(a) fails
+for $q=2$ on the set of the four corners of $[0,2]^2$, which is not lattice-convex, and it checks that the triangle
+$T_5$ with the vertex $(0,-1)$ replaced by $(0,0)$ has another triple of counts.
+
+
+\begin{thebibliography}{99}
+\bibitem{Aqu} W.~Aquila, \emph{Discrete monotonicity of residue counts: failure from rank four, and the moduli $2$ and $3$ in rank
+three}, preprint (2026), \url{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-discrete-monotonicity}.
+\bibitem{AquB} W.~Aquila, \emph{Residue classes of separated convex sets modulo three and four, and the Betke--Henk--Wills
+inequality for $q_4=3$}, preprint (2026),
+\url{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-betke-henk-wills-dimension-four}.
+\bibitem{AquD} W.~Aquila, \emph{A missed residue class costs a dimension: residue counts of lattice-convex sets in ranks two
+and three}, preprint (2026), \url{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-missed-residue-class}.
+\bibitem{Bad} E.~Badalov, \emph{Discrete monotonicity in rank-three lattice slabs of width at most three}, preprint (2026),
+doi:10.6084/m9.figshare.35199991.v1.
+\bibitem{BWZ} R.~P.~Bambah, A.~Woods and H.~Zassenhaus, \emph{Three proofs of Minkowski's second inequality in the
+geometry of numbers}, J. Austral. Math. Soc. \textbf{5} (1965), 453--462.
+\bibitem{BF} I.~B\'ar\'any and Z.~F\"uredi, \emph{On the lattice diameter of a convex polygon}, Discrete Math.
+\textbf{241} (2001), 41--50.
+\bibitem{BHW} U.~Betke, M.~Henk and J.~M.~Wills, \emph{Successive-minima-type inequalities}, Discrete Comput. Geom. \textbf{9}
+(1993), 165--175.
+\bibitem{Fang} Y.~Fang, \emph{Four-dimensional lattice-point bounds for separated moduli and the pairs $(2,3)$ and $(3,5)$},
+preprint (2026), doi:10.5281/zenodo.24596241.
+\bibitem{Mal} R.-D.~Malikiosis, \emph{A discrete analogue for Minkowski's second theorem on successive minima}, Adv. Geom.
+\textbf{12} (2012), 365--380. arXiv:1001.3729. Numbered citations follow arXiv:1001.3729v1.
+\bibitem{Xue} F.~Xue, \emph{The discrete monotonicity property in rank two}, preprint (2026), arXiv:2610.39026v1.
+\end{thebibliography}
+
+
+\end{document}
