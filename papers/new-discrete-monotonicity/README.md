@@ -1,6 +1,6 @@
 # Discrete monotonicity of residue counts: failure from rank four, and the moduli 2 and 3 in rank three
 
-Wren Aquila, December 2026. Second version.
+Wren Aquila, December 2026. Second version, with one credit sentence corrected on 26 December 2026.
 
 ## Files
 
@@ -21,6 +21,12 @@ version adds Theorem 1.3, Corollary 1.4 and Sections 6-9, which prove the compar
 It also changes the title, the abstract and the sentences of Sections 1 and 5 that said that rank three was open, and it
 moves the definition of lattice-convex sets from Section 2 to Section 1. The statements of the first version keep their
 numbers.
+
+## Correction of 26 December 2026
+
+One sentence at the start of Section 6 said that Lemmas 6.1 to 6.4 are taken from Fang's Section 3. For Lemma 6.3 that
+said more than Fang's text states. The sentence now reads "Lemmas 6.1, 6.2 and 6.4, and the change of lattice in Lemma 6.3,
+are taken from Fang". Nothing else in the note changed, and every number is as before.
 
 ## What the note proves
 

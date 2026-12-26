@@ -32,7 +32,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 | Polytopes with d+3 vertices of maximal volume in the unit ball | deposit pending | 2026-12-22 | [papers/new-inscribed-d-plus-3-vertices](papers/new-inscribed-d-plus-3-vertices) |
 | Bounded gaps between Goldbach numbers, or two primes in every admissible 25-tuple | deposit pending | 2026-12-22 | [papers/new-goldbach-gaps-dichotomy](papers/new-goldbach-gaps-dichotomy) |
 | Chen's theorem with a prime below N^0.908 (version 2 of 2612.01170) | revision pending | 2026-12-22 | [papers/2612.01170/v2](papers/2612.01170/v2) |
-| Discrete monotonicity of residue counts: failure from rank four, and the moduli 2 and 3 in rank three (version 2) | deposit pending | 2026-12-22 | [papers/new-discrete-monotonicity](papers/new-discrete-monotonicity) |
+| Discrete monotonicity of residue counts: failure from rank four, and the moduli 2 and 3 in rank three (version 2, corrected) | deposit pending | 2026-12-26 | [papers/new-discrete-monotonicity](papers/new-discrete-monotonicity) |
 | The optimal cosine measure of positive bases of size 2n-2 | deposit pending | 2026-12-21 | [papers/new-positive-bases-cosine-measure](papers/new-positive-bases-cosine-measure) |
 | Isoperimetry for five-polytopes and the biorthogonal code in dimension five | deposit pending | 2026-12-22 | [papers/new-five-polytope-isoperimetry](papers/new-five-polytope-isoperimetry) |
 | Isoperimetry for polytopes with d+2 facets | deposit pending | 2026-12-22 | [papers/new-polytopes-d-plus-2-facets](papers/new-polytopes-d-plus-2-facets) |
