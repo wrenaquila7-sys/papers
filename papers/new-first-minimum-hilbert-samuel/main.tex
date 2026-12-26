@@ -1,0 +1,2051 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The first minimum and the Hilbert-Samuel function on arithmetic surfaces},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Arithmetic geometry, December 2026},
+  pdfkeywords={Arakelov geometry, arithmetic volume, essential minimum, successive minima, integer Chebyshev constant, trace problem, 14G40, 11G50, 11R06}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\vol}{\widehat{\mathrm{vol}}}
+\newcommand{\hh}{\widehat h^0}
+\newcommand{\adeg}{\widehat{\deg}}
+\newcommand{\es}{e_{\mathrm{ess}}}
+\newcommand{\cL}{\overline L}
+\newcommand{\cM}{\overline M}
+\newcommand{\cP}{\overline P}
+\newcommand{\cB}{\overline B}
+\newcommand{\cE}{\overline E}
+\newcommand{\ow}{\overline\omega}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\Div}{\mathrm{div}}
+\newcommand{\dd}{dd^c}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand{\datename}{\textit{Dated}}
+\title[Small sections on arithmetic surfaces]{The first minimum and the Hilbert--Samuel function\\ on arithmetic surfaces}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 14G40. Secondary 11G50, 11R06}
+\keywords{Arakelov geometry, arithmetic volume, essential minimum, successive minima, integer Chebyshev constant, trace problem}
+
+\begin{document}
+\begin{abstract}
+Let $L$ be a line bundle of positive generic degree on a fixed regular
+arithmetic surface. Write $\lambda_n$ for minus the logarithm of the
+least sup norm of a nonzero integral section of $nL$ and
+$\gamma=\sup_n\lambda_n/n$. Uniformly over bounded H\"older families of
+metrics, $n\gamma-\lambda_n=O(\log n)$ and the arithmetic
+Hilbert--Samuel formula for the log count of small sections has error
+$O(n\log n)$. No positivity of the metrics or arithmetic bigness is
+required. Both orders are optimal for uniform families of any fixed
+H\"older exponent strictly between zero and one. For relatively nef
+bundles with semipositive metrics the first estimate gives a rate in
+Balla\"y's theorem on Chen's conjecture about the essential minimum.
+We bound the number of geometric points at least $\varepsilon$ below
+that minimum by $O(\varepsilon^{-1}\log(2/\varepsilon))$ for
+$0<\varepsilon\le1$. The proof rounds an effective divisor with a
+bound independent of the number and heights of its components.
+For log-singular metrics we obtain analogous estimates on cusp
+sections and a $1$-Wasserstein bound of order $\sqrt{(\log n)/n}$
+for their normalized successive maxima. We prove weak convergence in
+Purohit's question when the generic fibre is smooth and geometrically
+integral and the generic bundle is big. We also give explicit bounds
+for the integer Chebyshev and Schur--Siegel--Smyth trace problems.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}\label{intro}
+
+In a prescribed degree, how small can a nonzero integral section be,
+and how many sections lie in the unit ball? On an arithmetic surface
+the rank grows linearly with the degree. An error of order $n\log n$
+in the log count can hide the entire contribution of the shortest
+vector. We treat both questions by the same rounding argument.
+
+\subsection{The estimates}
+Fix a number field $K$ of degree $k$ over $\QQ$ and a regular integral
+projective flat arithmetic surface $\pi:X\to\operatorname{Spec}\OO_K$.
+Its generic fibre $C$ is a smooth geometrically connected curve of genus
+$g$. Fix a line bundle $L$ on $X$ with $d=\deg L_K>0$. We use additive
+notation. Give $L$ continuous conjugation-compatible metrics at infinity
+and write $\cL$ for the resulting hermitian line bundle. In a local frame
+$u$ the weight is $-\log\|u\|$. On a fixed finite atlas of frames, with
+relatively compact subcharts covering the complex fibres, we impose a
+common $C^{0,\alpha}$ bound on the weights, where $0<\alpha\le1$ is
+fixed. The finite places always carry the model metrics.
+
+Use the maximum of the sup norms over all embeddings. For $n\ge1$ put
+\begin{align*}
+ \lambda_n&=\max_{0\ne s\in H^0(X,nL)} -\log\|s\|_\infty,
+ & \gamma&=\sup_{D\ge1}\frac{\lambda_D}{D},\\
+ \hh(n\cL)&=\log\#\{s\in H^0(X,nL):\|s\|_\infty\le1\},
+ & \vol(\cL)&=\limsup_{D\to\infty}\frac{2\hh(D\cL)}{D^2}.
+\end{align*}
+The empty maximum is $-\infty$. For a nonzero lattice $e^{-\lambda_n}$
+is the first minimum and $\lambda_n$ the first logarithmic maximum.
+Small sections have norm at most one, including zero. Logarithms are
+natural. Heights are absolute. Intersections are taken without division
+by $k$, counting both embeddings of each complex pair.
+
+\begin{theorem}\label{main}
+For all sufficiently large $n$, uniformly in the above family,
+\begin{align}
+ 0\le n\gamma-\lambda_n &\le C_1\log(2n),\label{first}\\
+ \left|\hh(n\cL)-\tfrac12 n^2\vol(\cL)\right| &\le C_2 n\log(2n).\label{second}
+\end{align}
+\end{theorem}
+
+The upper estimate in \eqref{second} is known. For positive genus and
+small sections spanning rank at least two it is due to Yuan and Zhang
+\cite[Theorem A]{YZ}. For continuous metrics with $L_K$ big it follows
+from Chen \cite[Th\'eor\`eme 7.6]{Ch15}. For smooth arithmetically ample
+hermitian line bundles with positive curvature both bounds in
+\eqref{second} are known. See Charles \cite[Theorem 2.11(ii)]{Cha},
+building on Gillet and Soul\'e \cite[Theorem 8]{GS}. On arithmetic
+surfaces Charles \cite[Theorem 2.11(iii)]{Cha} also proves the lower
+bound in \eqref{second} for smooth arithmetically ample hermitian line
+bundles whose curvature is only semipositive. For an effective
+divisor with smooth metrics Moriwaki \cite[Proposition 9.3.3]{Mo12}
+compares the count with that of the positive part of its Zariski
+decomposition up to $O(n\log n)$.
+
+Our contribution is the reverse bound in \eqref{second} uniformly for
+the above H\"older metrics without a positivity hypothesis, together with
+the separate estimate \eqref{first}. In particular one can vary the metric
+by bounded constant shifts through the boundary of arithmetic bigness.
+The new ingredient is the uniform rounding estimate of
+Lemma~\ref{round}. Starting with a nonzero small section in arbitrarily
+high degree $D$, we round a multiple of its divisor to obtain an
+integral section in degree $n$ at a cost of $O(\log n)$ in log sup
+norm. Keeping the moving part of a small linear system gives the
+lower count with loss $O(n\log n)$. The constants are independent of
+$D$, the number of components and their heights. The examples in
+Section~\ref{sharp} show that both orders are optimal for uniform
+families of every fixed exponent $0<\alpha<1$. For the count a single
+smooth positive metric suffices.
+
+\subsection{The essential minimum}
+Write $h_{\cL}$ for the height and put
+\[
+ \es(\cL)=\sup_{T\ \mathrm{finite}}\,
+       \inf_{x\in C(\overline K)\setminus T}h_{\cL}(x).
+\]
+For relatively nef bundles with semipositive metrics, \eqref{first}
+gives a rate in Balla\"y's theorem on Chen's conjecture. In particular
+one section in each sufficiently large degree certifies a lower bound
+for heights off its zeros.
+
+\begin{corollary}\label{ess}
+Suppose $L$ has nonnegative degree on every vertical prime and the
+archimedean curvatures are positive measures. Then $\gamma=\es(\cL)$.
+For all sufficiently large $n$ there is a nonzero integral section
+$s_n$ of $nL$ such that
+\[
+ h_{\cL}(x)\ge\es(\cL)-C_1\frac{\log(2n)}n
+ \qquad(s_n(x)\ne0).
+\]
+Uniformly for $0<\varepsilon\le1$,
+\[
+ \#\{x\in C(\overline K):h_{\cL}(x)\le\es(\cL)-\varepsilon\}
+   \le C_3\varepsilon^{-1}\log(2/\varepsilon).
+\]
+This also bounds the degree over $K$ of each such point.
+\end{corollary}
+
+\begin{proof}
+For the conjecture see Chen \cite[\S5.3]{Ch18} and its equality
+form in \cite[Conjecture 4.1]{Ch19}. Apply Balla\"y
+\cite[Example 5.1, Definition 5.2 and Theorem 5.6(1)]{Ballay},
+taking the place of $\QQ$ at infinity. The finite unit balls impose
+integrality by normality. For semipositivity one may approximate the
+continuous weights uniformly by smooth semipositive ones. Indeed,
+choose a smooth probability area $\mu$ and a reference metric of
+curvature $d\cdot\mu$, where $d=\deg L_K$. Apply the heat flow for this area form to the difference
+of weights. The new curvature is the heat regularization of the positive
+curvature measure. The relatively nef model stays fixed.
+
+For any $s_n$ attaining $\lambda_n$, the height formula gives
+$h_{\cL}(x)\ge\lambda_n/n$ off its divisor since the finite orders
+are nonnegative. Apply \eqref{first}. Take
+$n=\lceil A\varepsilon^{-1}\log(2/\varepsilon)\rceil$ with $A$ large
+enough that $C_1\log(2n)/n<\varepsilon$ throughout the range. The
+zero divisor on $C$ has degree $dn$ and contains all the indicated
+geometric points, including every conjugate over $K$.
+\end{proof}
+
+Huang \cite[Proposition 10.2]{Huang} gives a bound of this shape for
+Galois orbits in an interval of length less than four, with an entire
+external field real on the real axis and a uniform regularization
+hypothesis. For the Zhang--Zagier height $H(\alpha)+H(1-\alpha)$,
+Li \cite[Theorem 3(i)]{Li} proves that the algebraic numbers below its
+essential minimum satisfy $\sum\Delta/\log(4/\Delta)\le4$, where $\Delta$
+is the deficit, hence the bound $4\delta^{-1}\log(4/\delta)$ at every
+deficit $\delta$ up to that minimum. The count in Corollary~\ref{ess}
+also follows from
+the summability estimate \eqref{sum} in Section~\ref{summ},
+which uses no rate of convergence for $\lambda_n/n$.
+
+\subsection{The argument and further results}
+Suppose for simplicity that we start with one nonzero section $s$ of $DL$.
+We set aside a fixed degree $b$ and write
+\[
+ \frac{n-b}{D}\Div(s)=J+R,\qquad
+ J=\left\lfloor\frac{n-b}{D}\Div(s)\right\rfloor.
+\]
+We keep $J$ and seek sections to supply the fractional part $R$.
+Its coefficients are less than one, but its support need not be bounded.
+We use arithmetic adjunction to compare the intersection terms of
+this divisor with the energy of its atoms averaged on small circles.
+The degree set aside absorbs the remaining diagonal terms. A weighted
+evaluation determinant then gives a convex body whose log volume
+relative to the lattice loses $O(N\log n)$, where $N$ is the dimension
+of the space still to be filled. The dependence on $N$ matters when
+this space is small.
+
+Section~\ref{laws} deduces a rate for the distribution of successive
+maxima. On $[0,1]$ let $t_n$ be the least sup norm of a nonzero
+integer polynomial of degree at most $n$ and $t_\ZZ$ the integer
+Chebyshev constant. Rounding gives $t_n\le32e^2n^5t_\ZZ^n$.
+For the Schur--Siegel--Smyth trace problem a single integer
+polynomial of degree at most $6n$, used with exponent $1/n$,
+comes within $(7\log n+16)/n$ of the limit in Smith's dual formula.
+We also obtain a rate
+in the sup norm identity of Burgos Gil, Menares, Qu and Sombra
+\cite[Theorem 6.13]{BMQS} for the Faltings height. These estimates
+in Section~\ref{affine} leave the values of the extremal constants
+undetermined.
+
+Theorem~\ref{cusp} treats logarithmically singular metrics on curves
+for both sup and $L^2$ norms. It includes a $W_1$ rate for successive
+maxima with an unbounded range allowed on the left. Theorem~\ref{all}
+answers Purohit's question \cite[Remark 1.5]{Purohit} positively
+for big generic bundles on smooth geometrically integral generic fibres
+in arbitrary positive dimension. The weak convergence assertion there
+has a short proof from the filtered series theorem of Boucksom and
+Chen \cite{BC}.
+
+Throughout the surface estimates the uniformity is over metrics on a
+fixed arithmetic surface. The constants may depend on the model,
+the line bundle and the indicated metric bounds. We make no uniformity
+assertion for varying varieties.
+
+\subsection{Elementary estimates}\label{elementary}
+There are nonzero integral
+sections in all sufficiently large degrees by Riemann--Roch and clearing
+denominators. Products give superadditivity, hence
+$\gamma=\lim_n\lambda_n/n$ by using a fixed power and finitely many
+residue classes. It is uniformly bounded below by one fixed section.
+A finite map $C\to\PP^1$ supplies infinitely many points of uniformly
+bounded height by taking inverse images of roots of unity. Indeed a large
+multiple of the pullback of $\OO(1)$ minus $L_K$ is ample and its height
+is bounded below, and the varying metrics change the heights by $O(1)$.
+The height formula thus bounds $\lambda_n$ above by $O(n)$. Packing
+translates of the half shortest ball in the real span gives
+$\hh(n\cL)=O(n^2)$, or $O(n)$ if the small sections span $K$-rank
+at most one. Indeed if $r$ is that rank then the real dimension of
+their span is at most $kr$, and the packing bound is
+$kr\log(1+2e^{\lambda_n})$ when $r>0$.
+
+We will also use the following radius comparison. In a lattice of
+rank $l$ with any norm, multiplying the radius of a ball about zero
+by $T\ge1$ increases its log count by at most $l\log(2T+1)$.
+Reduce the larger ball modulo an integer $m$ with $2T<m\le2T+1$.
+In each class subtract one element and divide by $m$ to inject
+that class into the smaller ball.
+
+\section{Intersection numbers and evaluation determinants}\label{intersections}
+\subsection{Green functions}
+Assume for now $g=g(C)\ge1$. On each complex fibre use the canonical
+Arakelov probability measure $\mu$ and the symmetric \emph{logarithmic}
+Green kernel $G$, with
+\[
+ \dd_xG(x,y)=\delta_y-\mu,\qquad \int G(x,y)d\mu(x)=0 .
+\]
+Thus in a chart $G(x,y)-\log|z(x)-z(y)|$ extends smoothly across the
+diagonal. Write $U_\tau=\int G(\cdot,y)d\tau(y)$,
+$I(\nu,\tau)=\int U_\tau d\nu$, $I(\nu)=I(\nu,\nu)$.
+For differences of positive measures with continuous potentials,
+\begin{equation}\label{negative}
+ I(\nu)\le0
+\end{equation}
+even when the mass is nonzero. Subtract $\nu(1)\mu$ without changing
+the energy, then integrate by parts to get the negative Dirichlet
+integral. Equivalently apply this to heat regularizations for the metric
+of area form $\mu$, for which potentials regularize by the same heat
+operator, and pass to the limit by uniform convergence.
+
+\subsection{Admissible metrics}
+Superscript $0$ means an admissible metric, of curvature equal to degree times
+$\mu$. For a divisor $H$ use $\overline H^{\,0}$ with the log norm of
+its canonical meromorphic section equal to $U_{H_\sigma}$ on the fibre
+at $\sigma$, taking vertical divisors to have zero archimedean part.
+Denote the relative dualizing sheaf with Arakelov metric by $\ow$.
+We use Faltings' formulas \cite{Faltings} in the regular model
+form of Lang \cite[Ch.~V, \S3, Theorems 3.2 and 3.4 and Lemma 3.3]{Lang}.
+No semistability hypothesis on the model is needed.
+For an admissible line bundle $\cM^0$,
+\begin{equation}\label{rr}
+ \adeg_F\det R\pi_* M
+     =\tfrac12\big((\cM^0)^2-\cM^0\cdot\ow\big)+c_X .
+\end{equation}
+Here $c_X$ is the same degree for the trivial bundle. We use
+the Faltings determinant norm for admissible metrics throughout.
+See also Wei He \cite[(2.4)]{WeiHe} for \eqref{rr} in these conventions.
+If $m=\deg M_K>2g-2$, $N=m+1-g$, the left hand side equals
+\[
+ \adeg_F\det H^0(X,M)-\log\# H^1(X,M)
+ \ \le\ \adeg_F\det H^0(X,M)
+\]
+since $H^1$ is torsion.
+
+For $N$ evaluations on a complex fibre in unit fibre coordinates, computed
+on a basis of Faltings determinant norm one,
+\begin{equation}\label{falt}
+ \log|\det\mathrm{ev}_{x_1,\ldots,x_N}|
+    \le C_X+\sum_{i<j}G(x_i,x_j).
+\end{equation}
+To recall the proof, put $A=M(-\sum_i x_i)$ with the induced admissible
+metric. If evaluation is invertible then $A$ is acyclic of degree $g-1$.
+The norm of $1$ in its determinant of cohomology is
+$\|\theta\|(A)^{-1}e^{-\delta/8}$, where $\|\theta\|$ is the
+norm of the theta section on $\operatorname{Pic}^{g-1}$ and $\delta$
+is the Faltings delta-invariant of the fibre.
+The Faltings isometries for adding back
+the points one at a time give the factor
+$\prod_{i<j}\exp G(x_i,x_j)$ on passing from the successive quotients
+to the evaluation fibres. Hence the absolute determinant is that product
+times $\|\theta\|(A)e^{\delta/8}$, bounded as asserted by compactness of
+the Picard variety. Singular evaluations give the inequality directly.
+See also \cite[\S3]{Wilms}, where the \emph{volume} multiplier on the
+complex vector space is the square of this absolute determinant.
+
+\subsection{Adjunction and change of metric}
+We spell out the form of arithmetic adjunction that we need.
+Compare \cite[Ch.~IV, \S5]{Lang}. A horizontal prime $H$ is finite
+flat over $\OO_K$ by properness, quasi-finiteness and torsion-freeness.
+Use the discriminant ideal of its coordinate ring, which may be a
+nonmaximal order. Then
+\begin{equation}\label{adj}
+ (\overline H^{\,0})^2+\ow\cdot\overline H^{\,0}
+  =\log\mathrm N\disc(H/\OO_K)
+       -\sum_\sigma\sum_{\substack{x,y\in H_\sigma\\x\ne y}} G(x,y).
+\end{equation}
+The inner sum is ordered. Indeed apply \eqref{rr} to
+$\OO_X$ and $\OO_X(-H)$ and subtract. For the quotient $\OO_H$ use its
+determinant of evaluations in the split algebra at infinity. With the
+ordinary product metric its degree is $-\tfrac12\log\mathrm N\disc(H/\OO_K)$
+by the trace pairing, valid also for an order. The successive point
+isometries just used give the quotient determinant norm equal to that
+product norm times $\exp(-\sum_{i<j}G(x_i,x_j))$, since evaluation
+from the successive twisted fibres multiplies norms by the corresponding
+Green factors. This proves \eqref{adj}. For distinct horizontal primes
+$H,H'$ we have
+\begin{equation}\label{distinct}
+ \overline H^{\,0}\cdot\overline {H'}^{\,0}
+ \ \ge\ -\sum_\sigma\sum_{x\in H_\sigma,\ y\in H'_\sigma}G(x,y)
+\end{equation}
+by positivity of the finite intersection and the mean-zero normalization.
+
+For later use let $\cP$ be a rational hermitian line bundle with nonnegative
+curvatures $\rho_\sigma$ and continuous local weights. Write
+$\log\|\cdot\|_{\cP}=\log\|\cdot\|_{\cP^0}-U_\rho$ at each embedding.
+Indeed the difference of weights from any admissible metric solves the
+same potential equation as $U_\rho$, so is the latter plus a constant.
+Potentials here have their continuous representatives by the local
+logarithmic potential formula. By the metric change rule,
+\begin{align}
+ \cP^2&=(\cP^0)^2+\sum_\sigma I(\rho_\sigma),\label{metric}\\
+ \cP|H
+  &=\cP^0\cdot\overline H^{\,0}
+       +\sum_\sigma\int U_{\rho_\sigma}\,dH_\sigma
+       .\label{degH}
+\end{align}
+Here $\cP|H$ denotes arithmetic degree on $H$. As an intersection of two
+metrized bundles $\cP\cdot\overline H^{\,0}$ actually equals
+$\cP^0\cdot\overline H^{\,0}$. Indeed pairing the change of metric with
+any admissible bundle gives zero by normalization. Formula
+\eqref{metric} follows by pairing it with $\cP+\cP^0$, and
+$\cP^0\cdot\overline H^{\,0}=\cP^0|H$.
+These rules also follow by smooth regularization of the continuous
+potentials and weak convergence of the curvature measures.
+
+\section{Rounding with a nef summand}\label{roundsection}
+The following construction sets aside a fixed bundle $B$ to control
+the self-intersections of the fractional part. We continue to assume
+$g\ge1$.
+Choose a fixed admissible $\cB$ of degree $\ge2g+1$ such that
+$\cB-\ow$ and $2\cB-\ow$ have nonnegative degree on all horizontal
+primes and $2\cB-\ow$ has a nonzero small section. Take a high power
+of an ample bundle and decrease its norms by a fixed constant factor,
+using boundedness below of ample heights and clearing denominators.
+Choose a fixed $b>0$ and a nonzero integral section $u$ of $bL-B$,
+possible by generic Riemann--Roch. Its norm is uniformly bounded.
+Put $n>b$, $q=n-b$. For an effective integral divisor $J$ let $\one_J$
+denote the canonical section of $\OO_X(J)$.
+
+Consider any splitting, with all identifications fixed, of the form
+\[
+ D\cL=D\cP+D\cE,\qquad
+ D\cP\ \text{nef},\qquad 0\ne e\in H^0(X,DE),\quad\|e\|_\infty\le1 .
+\]
+Here $D>0$ is an integer clearing denominators, and nef means
+semipositive metrics and nonnegative degree on every prime, vertical or
+horizontal. The symbol $\cP=0$ is allowed. Put
+\[
+ F=D^{-1}\Div(e),\qquad J=\lfloor qF\rfloor,\qquad
+ R=qF-J,\qquad M=B+qL-J .
+\]
+Floors are taken at every prime of $X$. Integral divisors here are Cartier
+by regularity. Via the section $e$ we have
+$M=B+qP+R$ rationally. Equip $M$ with the admissible metric
+\[
+ \cM^0=\cB+q\cP^0+\overline R^{\,0}.
+\]
+This means to take the induced metric on the $D$-th power and extract
+its $D$-th root. Then
+\[
+ m=\deg M_K=\deg B_K+q\deg P_K+\deg R_K,\qquad N=m+1-g.
+\]
+In particular $m>2g-2$ and
+\[
+ 1\le N\ll n,\qquad q\deg P_K+\deg R_K\le\min(N,qd).
+\]
+
+\begin{lemma}\label{round}
+There is a symmetric convex body $\mathcal U$ in
+$H^0(X,M)\otimes_{\ZZ}\RR$, with lattice $\Lambda=H^0(X,M)$, such that
+\begin{align}
+ \log\frac{\mathrm{vol}_{\RR}\mathcal U}{\mathrm{covol}\,\Lambda}
+   &\ge \tfrac12 q^2\cP^2-O(N\log(2n)),\label{body}\\
+ \|\one_J u t\|_{n\cL,\infty}&\ll1\qquad(t\in\mathcal U).\label{transfer}
+\end{align}
+All constants are independent of $D$, the splitting, the number and heights
+of the components of $F$, and the regularity of the metric of $\cP$.
+\end{lemma}
+
+\begin{proof}
+\emph{Circle averages and the body.}
+Choose finitely many coordinate discs with compact cores covering each
+fibre, including conjugate choices. At any $x$ in a core let $p_{x,s}$
+be normalized arclength on the coordinate circle of radius $s$ about $x$.
+Allow all the choices when taking suprema. The following estimates are
+uniform as $s\downarrow0$.
+\begin{align*}
+ U_{p_{x,s}}(y)&\ge G(x,y)-O(s),\\
+ I(p_{x,s})&=\log s+O(1),\qquad
+ \operatorname{Lip}(U_{p_{x,s}})\ll s^{-1}.
+\end{align*}
+Near the diagonal use the circle mean
+$\log\max(s,|z(x)-z(y)|)$ and a smooth remainder. Away from it the
+kernel is smooth. Lipschitz constants use any fixed smooth distance.
+In particular averaging both variables costs at most $O(s)$ in a
+lower bound off the diagonal.
+
+Fix $r=c n^{-A}$ with $A\ge\max(2,1/\alpha)$ and $c>0$ sufficiently
+small. On each fibre write $R_\sigma$ also for the atomic measure given
+by the divisor. Replace each of its atoms by a circle of radius $r^2$
+with its original mass, calling the result $R'_\sigma$. At a pair of
+complex embeddings use conjugate choices. Write
+\[
+ T=q\rho+R',\qquad W=qU_\rho+U_{R_\sigma},\qquad
+ W_r(x)=\int W\,dp_{x,r}.
+\]
+Indices $\sigma$ are suppressed locally. The body $\mathcal U$ is
+defined at all archimedean places by
+\begin{equation}\label{norm}
+ \|t(x)\|_{\cM^0}e^{-W_r(x)}\le1
+\end{equation}
+for every $x$ and chart choice. The averaged weights are continuous on
+the chart cores. These inequalities define the unit ball of a norm.
+
+\smallskip\noindent
+\emph{Intersection estimate.}
+We first claim that
+\begin{equation}\label{core}
+ (\cM^0)^2-\cM^0\cdot\ow+\sum_\sigma I(T_\sigma)
+   \ge q^2\cP^2-O(N\log(2n)).
+\end{equation}
+For the quadratic term in $q$ this is equality by \eqref{metric}.
+The linear term $q(2\cB-\ow)\cdot\cP^0=q(2\cB-\ow)\cdot\cP$ is
+nonnegative, by intersecting with the divisor of a small section and
+using the nonnegative curvature of $\cP$. The mixed term satisfies
+\[
+ 2q\cP^0\cdot\overline R^{\,0}
+  +2q\sum_\sigma I(\rho_\sigma,R'_\sigma)
+  \ge 2q\,\cP|R-O(N^2 r^2)\ge-O(1)
+\]
+by the first circle inequality integrated against $\rho$ and the
+degree formula \eqref{degH}, extended linearly also to the vertical part.
+Write $R=\sum_H a_H H$, $0\le a_H<1$. For the horizontal part,
+\eqref{adj} and \eqref{distinct} cancel the off-diagonal terms, giving
+\[
+ (\overline R^{\,0})^2+\sum_\sigma I(R'_\sigma)
+ \ \ge\ -\sum_{H\ \mathrm{horizontal}}a_H^2\,\ow|H-O(N\log(2n)).
+\]
+Indeed the costs are $O(N^2 r^2)$ off the diagonal and
+$O(\log(2n))\sum_H a_H^2\deg H_K$ on it. The discriminants contribute
+nonnegatively. Distinct components have nonnegative finite local
+intersection, and all but finitely many vertical primes are whole
+smooth fibres of self-intersection zero. The remaining vertical squares
+cost $O(1)$ since all coefficients are below one.
+The vertical contribution to $(2\cB-\ow)\cdot\overline R^{\,0}$ is
+bounded below for the same reason and positivity of generic degree.
+On a horizontal $H$ the remaining expression is
+\[
+ a_H(1-a_H)(2\cB-\ow)|H+2a_H^2(\cB-\ow)|H\ge0.
+\]
+This is where the inequality $a_H<1$ is used. The constant
+term from $\cB$ is fixed. This proves \eqref{core}.
+
+\smallskip\noindent
+\emph{Evaluation estimate.}
+For the use of circle averages to control energies see Favre and
+Rivera-Letelier \cite[Proposition 2.8 and Lemma 2.10]{FRL}.
+On the line Huang \cite[Propositions 2.4 and 3.1]{Huang} bounds the
+energy of circle averages at roots from below by integer discriminants
+and resultants, and uses a weighted Vandermonde determinant with a
+nearly maximal minor and Minkowski's theorem to prove energy inequalities.
+Here \eqref{adj} and \eqref{distinct} play the roles of discriminants
+and resultants. The determinant is applied to the fractional part of
+a divisor.
+
+Take $N$ evaluations, with their weights from \eqref{norm}, and put
+$\eta=\sum_i p_{x_i,r}$. At a given embedding, the circle estimates give
+\begin{align*}
+ I(\eta)&\ge 2\sum_{i<j}G(x_i,x_j)+N\log r-O(N+N^2r),\\
+ I(\eta,T)&=\sum_i W_r(x_i)+O(N^2r).
+\end{align*}
+For the second line, moving an atom of $R_\sigma$ by $O(r^2)$ costs
+$O(r)$ per unit of mass against a circle of radius $r$, by the Lipschitz
+estimate. There is no regularization error involving $\rho$.
+Apply \eqref{negative} to $\eta-T$, whose mass can be nonzero. By
+\eqref{falt}, the log absolute determinant of the weighted rows is at most
+\begin{equation}\label{det}
+ \tfrac12 I(\eta)-I(\eta,T)+O(N\log(2n))
+ \ \le\ -\tfrac12 I(T)+O(N\log(2n)).
+\end{equation}
+
+At a real place take a real basis of Faltings determinant norm one and
+use the real and imaginary parts of the weighted rows. Any determinant
+of $N$ such real rows satisfies the same bound, by multilinearity.
+Each row is a combination of a row and its conjugate with sum of absolute
+coefficients one, and conjugate choices were included. In either the real
+or complex case take $N$ rows maximizing the absolute determinant, positive
+since evaluations separate sections. The rows range over compact sets
+(allow all unit frame phases). Every other row is a linear combination
+with coefficients bounded by one in modulus, by determinant replacement.
+Thus requiring the chosen coordinates to have modulus at most $1/(2N)$
+implies \eqref{norm}. The real volume of that box or polydisc in the
+chosen coordinates has log at least $-O(N\log(2N))$. The inverse
+determinant for a complex place enters with its square. Taking the product,
+the log volume in Faltings coordinates is at least
+$\tfrac12\sum_\sigma I(T_\sigma)-O(N\log(2n))$. In those same coordinates
+the Minkowski embedding gives
+\[
+ \log\operatorname{covol}\Lambda
+ =-\adeg_F\det H^0(X,M)
+ +N\big(\tfrac12\log|\disc K|-r_2(K)\log 2\big),
+\]
+where $r_2(K)$ counts complex pairs. One can first use a free
+sublattice of finite index, since the index corrections cancel.
+Combining this with \eqref{rr} gives the lower bound
+\[
+ \log\frac{\mathrm{vol}_{\RR}\mathcal U}{\mathrm{covol}\,\Lambda}
+ \ge \tfrac12\Big((\cM^0)^2-\cM^0\cdot\ow+\sum_\sigma I(T_\sigma)\Big)
+       -O(N\log(2n)).
+\]
+Now \eqref{core} proves \eqref{body}.
+
+\smallskip\noindent
+\emph{Return to the original metric.}
+Use a fixed admissible metric on $L$ and write the given log norm as
+that log norm minus $V_L$. The $V_L$ are uniformly H\"older. At a fixed
+embedding put $f=D^{-1}\log\|e\|_{D\cE}\le0$. The identifications give
+\[
+ f=U_{F_\sigma}+U_\rho-V_L+c_\sigma ,
+\]
+because the admissible metric obtained by combining $\cP^0$ with the
+canonical admissible metric for $F$ differs from the fixed admissible one
+on $L$ by a constant. Consequently
+\[
+ \log\|\one_Jt\|_{\cB+q\cL}=\log\|t\|_{\cM^0}+qf-W,\qquad
+ qf-W=U_{J_\sigma}-qV_L+qc_\sigma .
+\]
+Use the second expression at atoms to avoid an indeterminate difference.
+The value of this last expression at $x$ is at most its circle average
+plus $O(nr+nr^\alpha)=O(1)$ by positivity of $J$ and the first circle
+estimate. The average is at most $-W_r(x)$ since $f\le0$.
+Thus \eqref{norm} bounds the log norm of the product above by $O(1)$,
+also at its zeros. Multiplication by $u$ proves \eqref{transfer}.
+\end{proof}
+
+\section{Completing the estimates}\label{completion}
+
+\subsection{Positive genus}
+Suppose $g\ge1$. For \eqref{first} take $D$ tending to infinity and
+replace the norm of $L$ by $e^{\lambda_D/D}$ times the given norm.
+These shifts are uniformly bounded once $\lambda_D/D$ is within one of
+$\gamma$. Take $\cP=0$ and $e$ a section realizing $\lambda_D$.
+By \eqref{body}, dilating $\mathcal U$ by $(2n)^A$ for a large fixed
+$A$ makes its volume exceed $2^{kN}$ times the covolume. Minkowski's
+convex body theorem and \eqref{transfer} give
+\[
+ \lambda_n\ge n\lambda_D/D-O(\log(2n)).
+\]
+Let $D\to\infty$.
+
+For \eqref{second}, for each splitting in Lemma~\ref{round}, the count
+satisfies
+\begin{equation}\label{count}
+ \hh(n\cL)\ge\tfrac12(n-b)^2\cP^2-O(n\log(2n)).
+\end{equation}
+Indeed, let $C_*\ge1$ bound the norm in \eqref{transfer}.
+A translate of $(2C_*)^{-1}\mathcal U$ contains at least its volume
+divided by the covolume in lattice points, by averaging over the torus.
+Subtract one of them. The differences yield
+distinct small integral sections by \eqref{transfer}, since the product
+map is injective. The loss in log volume is $O(kN)$.
+
+For clarity we produce the required splittings. Whenever there are
+nonzero small sections of $D\cL$, take the common divisor of all of them,
+including vertical primes. With this divisor as $DE$, divide the sections
+by its canonical section and give $DP=DL-DE$ the metric making the
+pointwise maximum of the norms of the divided sections one. There are
+no common zeros on the complex fibres, since a common closed point of
+the generic curve would have been removed. The metric has continuous subharmonic
+weights as local maxima of logarithms of absolute values of holomorphic
+functions. For each prime one of the resulting sections restricts
+nontrivially and has norm at most one, proving nefness. In the quotient
+metric the canonical section of $DE$ is small. Division and multiplication
+are inverse bijections of the small sections. This is a variant of
+the fixed part construction of Yuan and Zhang \cite[\S3, Theorem 3.1]{YZ}.
+Only the bijection of unit balls is used.
+
+If $\deg(DP)_K>1$, Yuan and Zhang \cite[Theorem B]{YZ} give
+\[
+ \hh(D\cL)=\hh(D\cP)\le\tfrac12 D^2\cP^2+O(D\log(2D))
+\]
+since $\deg(DP)_K\le Dd$. Otherwise the small sections span rank at
+most one over $K$, since two independent sections would give a map to
+$\PP^1$ of degree at most one. Thus $\hh(D\cL)=O(D)$ in this case.
+If the volume is positive take a sequence realizing its limsup.
+Along this sequence the moving degree is eventually greater than one
+and $\liminf_{D\to\infty}\cP^2\ge\vol(\cL)$ for the resulting
+splittings. Apply \eqref{count} to these splittings at fixed $n$.
+This gives the lower bound with $(n-b)^2\vol(\cL)/2$, as required
+since the volume is uniformly bounded. For zero volume the lower bound
+is immediate. The upper bound follows from \cite[Theorem A]{YZ} and
+the rank-one observation, using homogeneity of volume (even
+$\vol(n\cL)\le n^2\vol(\cL)$ from the definition suffices).
+
+\subsection{Genus zero}\label{descent}
+Take a fixed dominant generically finite projective map $p:Y\to X$ of
+degree $\ell$ with $Y$ regular as above and generic curve geometrically
+connected of positive genus. For example choose a nonconstant function
+$z$ on $C$ and adjoin $\sqrt{\prod_{i=1}^4(z-a_i)}$ for distinct
+$K$-values outside its branch locus. There are at least four geometric
+simple branch points for the double cover, so this works by Riemann--Hurwitz
+after normalization and resolution \cite{Lipman}. Pullbacks have uniformly
+H\"older metrics on fixed charts.
+
+Choose $\ell$ integral sections $v_i$ of $p^*(aL)$ for some fixed
+$a$ which form a basis at the generic point over $K(C)$. To do this,
+take a field basis, clear its poles by an ample twist on $C$, then
+clear denominators from the base. There are injections in both directions
+with a fixed degree shift,
+\begin{align*}
+ H^0(X,nL)^{\oplus\ell}&\longrightarrow H^0(Y,(n+a)p^*L),
+      & (s_i)&\longmapsto\sum v_i p^*s_i,\\
+ H^0(Y,np^*L)&\longrightarrow H^0(X,(n+a)L)^{\oplus\ell},
+      & t&\longmapsto(\operatorname{Tr}(v_i t))_i .
+\end{align*}
+The trace pairing is nondegenerate. Traces extend integrally by normality,
+since over an affine trivialization regular functions on the proper
+inverse image are integral over the affine ring by coherence. The norm
+in either direction grows by at most a fixed factor, by bounding the
+sum on the unbranched locus and using continuity. In particular, by
+the radius comparison, the log counts $H_X,H_Y$ satisfy
+\[
+ \ell H_X(n)\le H_Y(n+a)+O(n),\qquad
+ H_Y(n)\le\ell H_X(n+a)+O(n).
+\]
+Taking limsups after division by $n^2$ shows that the volume upstairs
+is $\ell$ times that downstairs. For the first maximum the analogous
+inequalities have no factor $\ell$ and error $O(1)$, so the two
+$\gamma$'s agree. Applying the second injection with $n-a$ gives the
+lower estimates downstairs from those upstairs, including the first
+maximum by taking one nonzero
+component. The first injection gives the upper count. Fixed shifts cost
+$O(n)$ in the quadratic term and $O(1)$ in the linear term. This proves
+Theorem~\ref{main}.
+
+\section{Distribution of successive maxima}\label{laws}
+For qualitative results on slopes, volumes and filtered series see
+Chen \cite[Theorems 4.2 and 5.2 and Corollary 4.4]{Ch08} and
+Boucksom and Chen \cite[Theorem 1.11 and Remark 1.12]{BC}.
+We first record the consequence of the uniform error in \eqref{second}
+when the normalized maxima have bounded support.
+
+Put $r_n=k(nd+1-g)$ for large $n$. Let $\lambda_{n,i}$ be minus
+the logarithm of the least radius containing $i$ integral sections
+independent over $\QQ$. These successive maxima are in decreasing
+order, with repetitions, and $\lambda_{n,1}=\lambda_n$. Let $\nu_n$
+give mass $1/r_n$ to each $\lambda_{n,i}/n$. Write $\cL[-t]$ for
+multiplying norms of $L$ by $e^t$, so that the maxima in degree $n$
+decrease by $nt$. We use $x_+=\max(x,0)$.
+
+\begin{corollary}\label{dist}
+There is a compactly supported probability measure $\nu$ with
+\[
+ \int (x-t)_+\,d\nu(x)=\frac{\vol(\cL[-t])}{2kd}.
+\]
+Uniformly on the real line the corresponding integrals for $\nu_n$
+differ by $O(\log(2n)/n)$. The $1$-Wasserstein distance satisfies
+$W_1(\nu_n,\nu)=O(\sqrt{\log(2n)/n})$.
+\end{corollary}
+\begin{proof}
+All $\nu_n$ have support in a fixed interval. For the upper endpoint use
+Section~\ref{elementary}. For the lower, the section algebra of an ample bundle on the
+generic curve is finitely generated, by the usual Veronese and Serre
+generation argument. Clear denominators on a finite set of homogeneous
+generators of positive degrees. Their monomials of degree $n$ span over
+$K$ and have norms $\le e^{O(n)}$. Multiply also by a fixed integral
+basis of $\OO_K$ to span over $\QQ$.
+
+We will use the lattice count of Yuan and Zhang
+\cite[Theorem 2.5]{YZ}. For a normed lattice of rank $r$ with
+successive maxima $\lambda_i$, the log count in the unit ball differs
+from $\sum_i(\lambda_i)_+$ by $O(r\log(2r))$. Together with
+\eqref{second} this gives, on every fixed bounded interval,
+\[
+ \int(x-t)_+\,d\nu_n(x)
+ =\frac{\hh(n(\cL[-t]))+O(n\log(2n))}{nr_n}
+ =\frac{\vol(\cL[-t])}{2kd}+O(\log(2n)/n).
+\]
+Shifts in such an interval preserve the requisite bounds. Any subsequential
+weak limit therefore has the displayed transform, which determines its
+tails by right differentiation. This proves uniqueness and extends the
+estimate to the real line by the common support bound.
+For the last assertion put $\delta=\log(2n)/n$. Replacing each upper tail
+by its forward average on length $h$ costs at most $h$ in $L^1$, by
+monotonicity and total drop one. The two averages differ pointwise by
+$O(\delta/h)$ by taking difference quotients of the transforms, and agree
+off a fixed interval for $h\le1$. Integrate and take $h=\sqrt\delta$.
+Here we use the one-dimensional formula
+\[
+ W_1(\mu,\nu)=\int_{\RR}|\mu((t,\infty))-\nu((t,\infty))|\,dt .
+ \qedhere
+\]
+\end{proof}
+
+\section{Sharpness}\label{sharp}
+\subsection{First minimum and exceptional set}
+On $\PP^1_\ZZ$ with $L=\OO(1)$ take the affine log weight
+\[
+ g_D(z)=\frac1D\log\max\{|z^D-1|,D^{-a}\},\qquad a>0,\quad D\ge2 ,
+\]
+so a polynomial of degree at most $n$ has norm $|P(z)|e^{-ng_D(z)}$.
+These metrics are continuous and semipositive. They are uniformly
+$1/(1+a)$-H\"older on the sphere in the stated sense. On the closed
+unit disc the difference at distance $h$ is at most
+$D^{-1}\log(1+D^{1+a}h)$ by the difference of powers. On the other disc
+the weight in coordinate $w=1/z$ uses
+$\max(|1-w^D|,D^{-a}|w|^D)$, bounded below by $D^{-a}/2$,
+so the same estimate holds with $2h$. Use
+$\log(1+x)\ll_a x^{1/(1+a)}$. Across the boundary split a short segment
+at the unit circle and change frame, a uniformly smooth adjustment on
+a fixed annulus. Boundedness follows from the formulas.
+
+The section $z^D-1$ has norm at most one, and preimages of roots of
+unity under this polynomial give infinitely many algebraic integers of
+height zero in this metric. Thus $\gamma=\es=0$. All $D$ roots of
+$z^D=1$ have height $-a\log D/D$. A nonzero section of degree $D-1$
+misses at least one, so
+$\lambda_{D-1}\le-(D-1)a\log D/D$ by the height formula.
+Taking $\varepsilon=a\log D/D$ also proves optimality of the order
+in Corollary~\ref{ess}. These lower examples concern uniform estimates
+for every fixed exponent strictly below one.
+
+\subsection{Section count for one smooth metric}
+Use the Fubini--Study norm multiplied by $e^{-1}$ on the same bundle.
+For the monomial norms and orthogonality compare
+Moriwaki \cite[Proposition 1.3]{Mo11}.
+Write $H(x)=-x\log x-(1-x)\log(1-x)$ with continuous endpoint
+values, $l_i=n+nH(i/n)/2$, and $b_i=a_i e^{-l_i}$ for integer
+coefficients $a_i$, $0\le i\le n$. The norm of the $i$-th monomial
+without coefficient is $e^{-l_i}$. Hence $|b_i|\le 1/(n+1)$ is
+sufficient (imposed for all $i$) and $|b_i|\le1$ is necessary by the
+circle coefficient bound. The two boxes give
+\[
+ \hh(n\cL)=\sum_i l_i+O(n\log(2n)),\quad
+ \sum_i l_i=\tfrac12 n^2\vol(\cL)+O(n),
+\]
+by bounded variation of $H$ and the definition of volume.
+For each $j=1,\ldots,n-1$ integrate the squared norm of a small
+section on the circle with $|z|^2/(1+|z|^2)=j/n$. Parseval gives
+\[
+ \sum_{i=0}^n b_i^2 \exp\{-n D(i/n\,\|\,j/n)\}\le1,
+ \qquad D(x\,\|\,y)=x\log(x/y)+(1-x)\log((1-x)/(1-y)).
+\]
+For $n/4\le i\le3n/4$ and $|i-j|\le\sqrt n$ the exponential is bounded
+below by a positive constant for large $n$, by Taylor's formula on a
+compact subinterval. Summing in $j$ yields
+$\sum_{\mathrm{middle}} b_i^2\ll\sqrt n$.
+In the $m\asymp n$ middle coordinates thicken each lattice point by its
+rectangular mesh cell with sides $e^{-l_i}\le e^{-n}$. The union lies
+in a ball of radius $O(n^{1/4})$, of volume at most
+$(C n^{-1/4})^m$ by the Euclidean ball formula. Using the necessary box
+on all remaining coordinates yields
+\[
+ \hh(n\cL)\le\tfrac12 n^2\vol(\cL)-\tfrac14m\log n+O(n).
+\]
+This proves sharpness of \eqref{second} even for a fixed positive metric.
+
+\section{A refinement for a fixed metric}\label{summ}
+For the bounded H\"older metrics of Section~\ref{intro} write
+$\Delta(x)=\gamma-h_{\cL}(x)$. For a sufficiently large fixed $A$,
+\begin{equation}\label{sum}
+ \sum_{\substack{x\in C(\overline K)\\ \Delta(x)>0}}
+       \frac{\Delta(x)}{\log(A/\Delta(x))}\ll 1 .
+\end{equation}
+This strengthens the counting estimate for a single metric to
+$o(\varepsilon^{-1}\log(2/\varepsilon))$ when $\gamma=\es$.
+This is the curve counterpart of the summability arguments of
+Huang \cite[Propositions 9.2 and 10.2]{Huang}. There an inequality
+from a finite certificate is averaged over the roots of each low
+orbit and combined with the integrality of resultants and
+discriminants. Here a single integral section of high degree and
+the adjunction formula take their place.
+For the Zhang--Zagier height on the line the same summability, with
+$\log(4/\Delta)$ and constant $4$, is due to Li \cite[Theorem 3(i)]{Li}.
+The proof there shows, as here, that a point below the essential minimum
+lies in the divisor of every nearly optimal auxiliary function with
+multiplicity bounded below, and that these divisors have total mass at
+most the degree of the line bundle.
+
+For $g\ge1$ choose an integral section $e$ realizing $\lambda_D$.
+Let $F=\Div(e)/D$, $a_Z$ its coefficient at a horizontal prime $Z$,
+$d_Z=\deg Z_K$. Write $\log\|\cdot\|_{\cL}=\log\|\cdot\|_{\cL^0}-V$.
+For some constants $c_\sigma$,
+\[
+ D^{-1}\log\|e\|=U_{F_\sigma}+c_\sigma-V\le-\lambda_D/D .
+\]
+On $Z$ the arithmetic degree is
+\[
+ kd_Z h_{\cL}(Z)=\overline F^{\,0}\cdot\overline Z^{\,0}
+       +\sum_\sigma\sum_{x\in Z_\sigma}(V(x)-c_\sigma).
+\]
+Average the inequality on circles of radius $r$ at all $x\in Z_\sigma$
+and insert the resulting lower bounds for $V(x)-c_\sigma$ in the degree
+formula. By \eqref{adj}--\eqref{distinct} all distinct-point terms
+cancel in a lower bound. Vertical intersections are nonnegative.
+The diagonal terms contribute at least $kd_Z a_Z(\log r-O(1))-a_Z\,\ow|Z$.
+The total averaging error is $O(kd_Z r^\alpha)$ since the mass of
+$F_\sigma$ is $d$. In particular
+\[
+ h_{\cL}(Z)\ge\lambda_D/D-C r^\alpha
+    +a_Z\left(\log r-C-\frac{\ow|Z}{kd_Z}\right).
+\]
+For $\Delta(Z)>0$, $\ow|Z/(kd_Z)$ is bounded above, by ample
+height comparison with $L_K$ and the upper bound on $\gamma$.
+Thus
+\[
+ \Delta(Z)\le\gamma-\lambda_D/D+
+        C r^\alpha+a_Z(C+\log(1/r)).
+\]
+The deficits are uniformly bounded since an ample height is bounded
+below. In any fixed finite list of positive deficits choose
+$r=c\Delta(Z)^{1/\alpha}$ separately at each prime with $c$ small
+enough that $Cr^\alpha\le\Delta(Z)/4$. Take one $D$ such that
+$\gamma-\lambda_D/D$ is at most a quarter of the smallest deficit
+in the list. This forces
+$a_Z\gg\Delta(Z)/\log(A/\Delta(Z))$. Sum using
+$\sum d_Z a_Z=d$, and exhaust the list. In genus zero pull back to
+the fixed cover of Section~\ref{descent}. Each geometric point has at
+least one lift of the same height, and $\gamma$ is unchanged. Finally, for a single metric delete a fixed finite initial
+list so the remaining sum is arbitrarily small, then use monotonicity
+of the summand. This proves the little-oh assertion.
+
+\section{Rounding integer polynomials}\label{affine}
+On the affine line one can give explicit constants. The degree of the
+polynomial that supplies the fractional part is important, especially
+for a weight singular at infinity.
+
+\begin{lemma}\label{poly}
+Let $P\in\ZZ[z]\setminus\{0\}$, $\deg P\le D$, and $D,n\ge1$.
+Let $0<r\le1/4$, $L_r=\log(1/r)$. There is a nonzero $S\in\ZZ[z]$ of
+degree at most $\lfloor n\deg P/D\rfloor$ such that, simultaneously for
+all $z\in\CC$,
+\[
+ \log|S(z)|\le
+  \frac nD\int_0^{2\pi}\log|P(z+4r e^{iu})|\frac{du}{2\pi}
+       +2L_r+\log(2n).
+\]
+\end{lemma}
+\begin{proof}
+Huang \cite[Propositions 2.4 and 3.1]{Huang} uses both ingredients of
+the proof to establish energy inequalities. The first is a lower bound
+for the energy of circle averages at roots by integer discriminants
+and resultants. The second is a weighted Vandermonde determinant with
+a nearly maximal minor, Cramer's rule and Minkowski's theorem.
+Products of fixed integer factors to
+integral powers, completed by an auxiliary polynomial from a weighted
+Hilbert--Fekete argument, occur in Pritsker's bounds for the integer
+Chebyshev constant \cite[Theorem 2.1 and (2.3)--(2.5)]{Pr}, with total
+weight less than one. Here the factors may account for the entire
+degree. Even at total weight one we complete the fractional part,
+however small, by a single polynomial of degree at most the floor of
+its mass. Lemma~\ref{round} is the version on curves.
+
+Ignore the content of $P$, whose absolute value is at least one.
+Let $P_i$ be the distinct primitive irreducible factors with positive
+leading coefficients $b_i$, degrees $d_i$ and multiplicities $m_i$. Take
+$n m_i/D=k_i+\theta_i$ with $k_i$ integral and $0\le\theta_i<1$. Put
+\[
+ t=\sum\theta_i d_i,\quad B=\sum\theta_i\log b_i,\quad
+ V(z)=B+\sum_i\theta_i\sum_{P_i(a)=0}\log\max(4r,|z-a|).
+\]
+We need an integral $Q$ of degree at most $\lfloor t\rfloor$ with
+$|Q(z)|e^{-V(z)}\le 2n e^{2L_r}$. Indeed, take $S=Q\prod P_i^{k_i}$.
+Its degree is at most $\sum k_i d_i+\lfloor t\rfloor
+=\lfloor n\deg P/D\rfloor$. The circle mean formula on every factor
+gives the desired bound since the mean of $\log|P_i|$ is at least
+its value at the centre. If $t<1$, use $Q=1$ since $V\ge B-tL_r$.
+
+For $t\ge1$ take $N=\lfloor t\rfloor$ and work in degree $<N$.
+In this proof $I$ denotes energy with kernel $\log|z-w|$ on the plane.
+Write $\sigma_i$ for the sum of radius $r$ uniform circle probabilities
+at the roots of $P_i$ and $\sigma=\sum_i\theta_i\sigma_i$.
+By the integer discriminants and pairwise resultants,
+\begin{align*}
+ I(\sigma_i)&\ge -d_iL_r-2(d_i-1)\log b_i,\\
+ I(\sigma_i,\sigma_j)&\ge-d_j\log b_i-d_i\log b_j\quad(i\ne j),\\
+ I(\sigma)&\ge -2tB-tL_r .
+\end{align*}
+Indeed circle averaging increases the off-diagonal kernel in a lower
+bound, and a circle has self-energy $\log r$. In the last inequality
+use $\sum\theta_i^2 d_i\le t$.
+
+At any $N$ points $z_j$ let $\eta$ be the sum of the corresponding
+radius $r$ circle probabilities. We have
+\[
+ I(\eta)\ge 2\log\Big|\prod_{i<j}(z_i-z_j)\Big|-NL_r,\qquad
+ I(\eta,\sigma)\le\sum_j(V(z_j)-B).
+\]
+For the upper bound, when centre distance exceeds $2r$ the double
+mean is exactly the kernel at the centres. Otherwise all distances
+are at most $4r$. Since $\eta-N\sigma/t$ has mass zero, its energy
+is nonpositive, by integration by parts (the potential is $O(1/|z|)$
+at infinity, with gradient $O(1/|z|^2)$, and circle potentials are
+locally Lipschitz). The determinant of the evaluations of
+$1,z,\ldots,z^{N-1}$ weighted by $e^{-V(z)}$ therefore has log modulus at most
+\begin{align*}
+ &\frac{NL_r}2+\frac{N^2 L_r}{2t}
+       +(N/t-1)\sum_j(V(z_j)-B)+(N^2/t-N)B\\
+ &\hspace{3em}\le \frac{NL_r}2+\frac{N^2 L_r}{2t}
+                  +(t-N)NL_r\le 2NL_r .
+\end{align*}
+Here rounding $N$ down makes the coefficient of the sum nonpositive,
+so we can use $V(z_j)-B\ge-tL_r$. Also $B\ge0$ and $N^2/t-N\le0$.
+As $V$ is invariant by conjugation the same determinant bound holds
+for $N$ real or imaginary rows. Choose maximizing real rows as in
+Lemma~\ref{round} (the rows vanish at infinity). A centred box of
+radius $e^{2L_r}$ in these coordinates pulls back to volume at least
+$2^N$. Minkowski's theorem, with a limiting enlargement if needed,
+gives a nonzero integral coefficient vector in it. All real and imaginary
+parts of weighted evaluations are bounded by $Ne^{2L_r}$ by Cramer's
+rule. Since $N\le n$, this gives the asserted bound for the modulus.
+\end{proof}
+
+\subsection{The integer Chebyshev constant}
+Let $t_n=\min_{0\ne P\in\ZZ[z],\,\deg P\le n}\|P\|_{[0,1]}$ and
+$t_\ZZ=\inf_{D\ge1}t_D^{1/D}$. Then for every $n\ge1$,
+\begin{equation}\label{cheb}
+ t_\ZZ^n\le t_n\le 32 e^2 n^5 t_\ZZ^n.
+\end{equation}
+The left inequality follows from the definition of $t_\ZZ$.
+Submultiplicativity and Fekete's lemma give $t_n^{1/n}\to t_\ZZ$. For the right
+inequality we use Bernstein--Walsh in its elementary interval form.
+Take $P$ attaining $t_D$, which exists by equivalence of norms in
+fixed degree and discreteness. At distance $\le4r$ from $[0,1]$ write
+$z=(w+2+w^{-1})/4$, $|w|\ge1$. The ellipse identity gives
+$\cosh(\log|w|)=|z|+|z-1|\le1+8r$ and hence
+$\log|w|\le4\sqrt r$. By the maximum principle applied outside the
+unit circle to $P(z(w))/w^D$,
+$|P(z)|\le\|P\|_{[0,1]} e^{4D\sqrt r}$. Use
+$r=1/(4n^2)$ in Lemma~\ref{poly}, then take the infimum over $D$.
+The two losses are $e^{4n\sqrt r}=e^2$ and $2nr^{-2}=32n^5$.
+
+By Qu and Yang \cite[Theorem 1.6]{QY}, $-\log t_\ZZ$ is the essential
+minimum of the height associated to the interval on the affine line.
+Thus \eqref{cheb} is the analogue of \eqref{first} for that height.
+For the problem with degree exactly $n$ see also Chinburg, Guignard
+and Soul\'e \cite[\S1]{CGS}.
+
+If
+$R\in\ZZ[z]$ is irreducible of degree $d\ge2$ with leading coefficient
+$a_R>0$ and all its roots in $[0,1]$, then
+\[
+ \log a_R\ge -d\log t_\ZZ
+   -\frac{d}{d-1}\log\big(32e^2(d-1)^5\big).
+\]
+Indeed for a minimizer $P$ in degree at most $d-1$ the nonzero integer
+resultant has absolute value at most $a_R^{d-1}t_{d-1}^d$. Apply
+\eqref{cheb}. Huang \cite[Theorem]{HuFS} gives an orbit inequality of
+this kind with an external field and an unspecified constant.
+
+\subsection{A quantitative form of Smith's theorem for the trace}
+Let $\lambda$ be the cofinite liminf of the normalized traces of
+totally positive algebraic integers. Thus for each such integer we
+take the mean of its conjugates and then take the supremum, over
+finite exceptional sets, of the infimum of the remaining means.
+For $n\ge1$ set
+\[
+ B_n=\max_{\substack{0\ne Q\in\ZZ[z]\\\deg Q\le6n}}
+       \ \inf_{x\ge0}\left(x-\frac1n\log|Q(x)|\right).
+\]
+Then
+\begin{equation}\label{smith}
+ 0\le\lambda-B_n\le\frac{7\log n+16}{n}.
+\end{equation}
+Indeed, by Smith \cite[Example 5.9 and Theorem 5.11]{Smith},
+$\lambda$ is the supremum of $b$ for which
+\[
+ \sum_i a_i\log|P_i(x)|\le x-b\qquad(x\ge0)
+\]
+for a finite list of nonzero integer polynomials and positive real
+coefficients. The half-line contains intervals of capacity greater than
+one and $x$ grows faster than $\log x$ at infinity, as required there.
+In particular $B_n\le\lambda$. Use $b>0$ tending to
+$\lambda$ (the arithmetic-geometric mean gives $\lambda\ge1$).
+Discard constant factors and collect primitive irreducibles with
+positive leading coefficients. The equilibrium probability on $[0,8]$
+has mean $4$ and log potential at least $\log 2$ everywhere, by the same
+circle mean formula under the map $w\mapsto 2(w+2+w^{-1})$ of the
+unit circle. Integrating gives $m=\sum_i a_i\deg P_i\le4/\log 2<6$.
+
+The proof of Lemma~\ref{poly} works with $n a_i$ in place of
+$n m_i/D$. Indeed the integral factors have total degree $nm-t$,
+the residual mass is $t=\sum_i\{n a_i\}\deg P_i$, and $N\le t\le6n$
+when a determinant is needed. It gives a
+nonzero integer polynomial $Q$ of degree at most $6n$ with
+\[
+ \log|Q(x)|\le n\sum_i a_i\int_0^{2\pi}\log|P_i(x+4r e^{iu})|
+       \frac{du}{2\pi}+2L_r+\log(12n).
+\]
+For a polynomial $P$ of degree $d$ and the interval $[x,x+1/n]$, the
+ellipse argument used for \eqref{cheb} bounds its log modulus at distance
+$\le4r$ from the interval by its log maximum there plus $4d\sqrt{nr}$.
+To use the maxima jointly, first take rational weights and apply this
+bound to the product with denominators cleared. The same bound with
+$4m\sqrt{nr}$ holds for real weights by approximation, since on this
+compact interval the products of absolute values raised to positive
+powers converge uniformly, including at zeros. The log maximum of the
+product is at most $x+1/n-b$. With $r=1/(144n^3)$ the total error in
+$\log|Q(x)|$ is therefore at most
+\[
+ 1+2+2\log(144n^3)+\log(12n)<16+7\log n.
+\]
+Take $b$ up to $\lambda$. The maximum in $B_n$ exists since $Q=1$
+gives zero, and all candidates doing at least as well satisfy
+$\|Q\|_{[0,1]}\le e^n$, bounding their integer coefficients.
+For instance $|Q(z)|\le e^n6^{6n}$ on $|z|=1$ by the ellipse formula,
+so by Cauchy's inequality a linear bit bound per coefficient suffices.
+This controls the degree and denominator of one certificate together.
+
+For a totally positive algebraic integer with minimal polynomial $R$
+of degree $d>6n$, let $m_R$ be its normalized trace. The maximizing
+polynomial $Q$ does not vanish at its conjugates. Their product of
+absolute $Q$-values is at least one by integrality. Averaging gives
+\[
+ m_R\ge B_n\ge\lambda-(7\log n+16)/n.
+\]
+Taking $n=\lfloor(d-1)/6\rfloor$ for $d\ge7$ recovers the order
+$m_R\ge\lambda-O((\log d)/d)$ of the trace bound in Huang
+\cite[Proposition 9.1]{Huang}, with an explicit error.
+Huang \cite[Proposition 9.2]{Huang} also proves summability for
+exceptional orbits.
+
+For comparison, Smith \cite[Propositions 2.12 and 3.6 and the proof of
+Corollary 3.7]{Smith} treats H\"older probability measures $\mu$ on
+finite unions $E$ of compact real intervals. Write $U_{\rm Sm}$ and
+$I_{\rm Sm}$ for the potential and energy with kernel $-\log|z-w|$.
+For $n\ge2$ Smith bounds the product of the norms
+$\|e^{nU_{\rm Sm}}Q_i\|_E$ of $n+1$ independent integer polynomials of
+degree at most $n$ by $n^{O(n)}\exp(n^2 I_{\rm Sm}(\mu)/2)$.
+Here we compare directly with a certificate for $b$, so we need no
+value of an equilibrium energy in \eqref{smith}.
+
+\subsection{Affine weights}
+For a real function $g$ on $\CC$ write
+$\|P\|_{n,g}=\sup_\CC |P|e^{-ng}$, and let
+$\lambda_n(g)$ be minus the log of its minimum for nonzero integral
+polynomials of degree at most $n$. Suppose $g$ has a uniform local
+modulus $\omega$ on the plane for distances $\le1$ and growth
+$g(z)/\log|z|\to1$. In particular constants have finite norm and the
+minimum is attained by finiteness on a fixed disc. Write
+$\gamma(g)=\sup_{D\ge1}\lambda_D(g)/D$, finite by the unit circle
+coefficient bound. Apply Lemma~\ref{poly} to a minimizer in degree
+at most $D$. In the circle integral use
+$\log|P(w)|\le Dg(w)-\lambda_D(g)$ and $g(w)\le g(z)+\omega(4r)$.
+Taking the supremum over $D$ gives, for $0<r\le1/4$,
+\begin{equation}\label{plane}
+ 0\le n\gamma(g)-\lambda_n(g)
+   \le n\omega(4r)+2\log(1/r)+\log(2n).
+\end{equation}
+For example $g=(\log^+|z|+\log^+|1-z|)/2$ is Lipschitz with
+constant one, so the right side is at most $1+\log(32n^3)$ for
+$r=1/(4n)$. With standard finite metrics this weight gives half
+the Zhang--Zagier height, since the finite local maxima for $z$ and
+$1-z$ agree by the ultrametric inequality. The metric is continuous
+and semipositive on $\OO(1)$, so $\gamma(g)$ is the essential minimum
+of this halved height by \cite{Ballay}. See \cite{Li} for the
+Zhang--Zagier height.
+
+\begin{corollary}\label{singular}
+Suppose also $g$ is subharmonic, conjugation invariant and
+$g(z)-\log|z|\to-\infty$. Equip $\mathbb A^1(\overline{\QQ})$
+with the absolute height $h_g$ given by the standard finite terms
+of the Weil height and archimedean terms $g$. Then
+$\gamma(g)=\es(h_g)$ and \eqref{plane} holds with this essential
+minimum. If $\omega(s)\ll s^\alpha$ for some $\alpha>0$, the count
+in Corollary~\ref{ess} holds on the affine line.
+\end{corollary}
+\begin{proof}
+The product formula gives $\lambda_n(g)/n\le\es(h_g)$ since a nonzero
+polynomial has only finitely many zeros. This essential minimum is
+finite since $g$ is bounded below and one may test on roots of unity.
+For $M$ sufficiently large raise $g$ to
+$g_M=\max(g,\log|z|-M)$. It agrees with $g$ on $|z|\le3$ and defines
+a continuous semipositive metric on $\OO(1)$ with standard finite terms.
+The new weight is constant in the reciprocal frame near infinity.
+Use $\omega(s)+s$ for a common modulus at distances at most one
+(the logarithm is Lipschitz away from the inner disc).
+By \cite{Ballay}, $\gamma(g_M)=\es(h_{g_M})\ge\es(h_g)$.
+Apply \eqref{plane} to $g_M$ at fixed $n,r$. On the fixed unit disc
+the resulting polynomials have bounded coefficients by Cauchy's estimate.
+Pass to a constant subsequence and let $M\to\infty$ at every finite $z$.
+This gives the upper error bound with $\omega(4r)+4r$, proving equality
+of the limiting values by first letting $n\to\infty$ and then $r\to0$.
+Now \eqref{plane} itself gives the sharper assertion. Count zeros as
+in Corollary~\ref{ess}, taking $r=n^{-1/\alpha}/4$.
+\end{proof}
+
+\subsection{The stable Faltings height}
+Use the normalization of \cite[\S\S1--2]{BMR}. In coordinate $z=j(\tau)$,
+take $g=-\log\big(|\Delta(\tau)|(4\pi\operatorname{Im}\tau)^6\big)$
+where $\Delta=q\prod_{m\ge1}(1-q^m)^{24}$, $q=e^{2\pi i\tau}$.
+Then $h_g(z)=12 h_F(z)$, since in semistable reduction the minimal
+discriminant term is the finite denominator term of $j$.
+The function descends, is invariant under conjugation, and is subharmonic
+by harmonicity of $\log|\Delta|$ and subharmonicity of
+$-\log\operatorname{Im}\tau$. It extends continuously across the finite
+branch values, with exponent at least $1/3$ locally. Indeed in a local
+coordinate the quotient map is a power of order at most three, and
+two points admit lifts at distance at most a constant times the base
+distance to the reciprocal power, by factoring the difference of powers.
+The upstairs function is smooth. Near infinity,
+$q=z^{-1}+O(z^{-2})$ is analytic in $1/z$ and $\Delta/q$ is a holomorphic
+unit at zero. Thus
+\[
+ g=\log|z|-6\log\log|z|+O(1)
+\]
+with bounded gradient for large $|z|$, by differentiation of the
+convergent expansions before taking this estimate. This proves the
+hypotheses of Corollary~\ref{singular} with $\omega(s)\le C s^{1/3}$.
+
+The integer polynomials of finite norm are exactly those of degree
+$<n$. The map $P\mapsto\Delta^nP(j)$ identifies them with the lattice
+$\mathcal S_{12n}$ of cusp forms of weight $12n$ and level one with
+integral Fourier coefficients. Indeed division by $\Delta^n$ gives a
+polynomial in $j$ by the pole order at the cusp. The forms $\Delta^n j^i$
+for $0\le i<n$ have integral expansions with leading terms $q^{n-i}$,
+so successive subtraction proves integrality of the polynomial.
+We obtain
+\[
+ 0\le 12n\,\es(h_F)
+     +\log\min_{0\ne f\in\mathcal S_{12n}}
+        \ \sup_{\tau\in\mathbb H}|f(\tau)|(4\pi\operatorname{Im}\tau)^{6n}
+   \le 7\log n+O(1).
+\]
+Here $r=n^{-3}/4$ in \eqref{plane}. There are
+$O(\varepsilon^{-1}\log(2/\varepsilon))$ geometric $j$-invariants at
+least $\varepsilon$ below $\es(h_F)$ for $0<\varepsilon\le1$.
+The limiting sup norm identity is due to Burgos Gil, Menares, Qu and
+Sombra \cite[Theorem 6.13]{BMQS}. The rate here follows by applying
+Balla\"y's theorem to the bounded truncations.
+
+\section{Logarithmic singularities and cusp sections}\label{sing}
+
+In the modular setting Chinburg, Guignard and Soul\'e
+\cite[Theorem 3.2.2]{CGS} and Purohit \cite[Theorem 1.1]{Purohit}
+prove limit theorems for the Petersson norm. Purohit
+\cite[Remark 1.5]{Purohit} asks more generally about weak convergence
+of normalized successive maxima for a logarithmically singular metric,
+a fixed smooth volume form and sections vanishing along the singular
+divisor. We first prove a quantitative result on curves. In higher
+dimension a separate argument gives weak convergence for big generic
+bundles with much less local regularity.
+
+\subsection{A rate on arithmetic surfaces}
+Keep $X,L$ as in Section~\ref{intro}. Fix a reduced divisor $S$ on $C$
+and conjugation-compatible smooth distances on the complex fibres.
+Write
+\[
+ \delta(x)=\min(1,\operatorname{dist}(x,S_\sigma)),\qquad
+ w(x)=\log(1/\delta(x))
+\]
+on the complement of $S_\sigma$, with $\delta=1$ when $S$ is empty.
+Use the fixed charts and frames as before. Require the metrics to be
+continuous off $S$, compatible with conjugation and to satisfy the
+following bounds on their weights for fixed $C_0,A_0>0$ and
+$0<\beta\le1$,
+\begin{align}
+ |\phi(x)|&\le C_0(1+\log(1+w(x))),\label{growth}\\
+ |\phi(y)-\phi(x)|&\le C_0\delta(x)^{-A_0}
+      \operatorname{dist}(x,y)^\beta
+ \quad(\operatorname{dist}(x,y)\le\delta(x)/2).\label{modulus}
+\end{align}
+These conditions include the rank one log-singular metrics of Burgos
+Gil, Kramer and K\"uhn \cite[Definition 4.29]{BKK}. Indeed the metric
+and its inverse are bounded by powers of $1+w$, and the bound on
+the logarithmic derivative gives a first derivative bound by a power
+of inverse distance on a curve.
+
+Use the saturated lattice
+\[
+ \Lambda_n^S=H^0(X,nL)\cap H^0(C,nL_K-S).
+\]
+We call its elements cusp sections. Only one copy of $S$ is imposed
+in every positive degree. Use the sup norm off $S$ or the $L^2$ norm
+for fixed smooth positive conjugation-compatible volume forms, summing
+the squared norms over the embeddings. For $\star=\infty,2$ put
+\[
+ H_{n,\star}(t)=\log\#\{s\in\Lambda_n^S:\|s\|_{n\cL,\star}\le e^{-nt}\},
+ \qquad V(t)=\vol_S(\cL[-t])=\limsup_{n\to\infty}
+                  \frac{2H_{n,\infty}(t)}{n^2}.
+\]
+Denote the first logarithmic maximum by $\lambda^S_{n,\star}$ and the
+empirical law of all the maxima divided by $n$ by $\nu^S_{n,\star}$.
+As in Section~\ref{laws} we count with multiplicities over $\ZZ$.
+The constant for both norms is defined by the sup norm,
+\[
+ \gamma_S=\sup_{D\ge1}\lambda^S_{D,\infty}/D.
+\]
+
+\begin{theorem}\label{cusp}
+For all sufficiently large $n$, uniformly over metrics satisfying
+\eqref{growth} and \eqref{modulus} with the indicated bounds,
+\[
+ 0\le n\gamma_S-\lambda^S_{n,\infty}\ll\log(2n),
+ \qquad |\lambda^S_{n,2}-n\gamma_S|\ll\log(2n).
+\]
+For $\star=\infty,2$, uniformly for $t\in\RR$,
+\begin{align}
+ \left|H_{n,\star}(t)-\tfrac12n^2V(t)\right|
+   &\ll n(\log(2n)+|t|),\label{cs1}\\
+ \left|\int (x-t)_+\,d\nu^S_{n,\star}(x)-\frac{V(t)}{2kd}\right|
+   &\ll(\log(2n)+|t|)/n .\label{cs2}
+\end{align}
+There is a common probability limit $\nu^S$ with
+\[
+ \int(x-t)_+\,d\nu^S(x)=\frac{V(t)}{2kd},\qquad
+ W_1(\nu^S_{n,\star},\nu^S)\ll\sqrt{\log(2n)/n}.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Preliminary bounds.}
+In a local frame a cusp section vanishes at least linearly at $S$,
+and for fixed $n$ the factor $e^{-w}(1+w)^{C_0 n}$ tends to zero as
+$w\to\infty$. Thus the sup norm is finite. Products are cusp sections
+and their sup norms are submultiplicative. There are nonzero integral
+sections vanishing to any prescribed fixed order on $S$ in all large
+degrees by Riemann--Roch and clearing denominators. Choosing one such
+section and filling residue classes as in Section~\ref{elementary}
+gives a uniform linear lower bound on $\lambda^S_{n,\infty}$.
+
+In a fixed smooth reference metric the sup norm is at most $e^{O(n)}$
+times the given sup norm. This follows from \eqref{growth} off fixed
+small discs about $S$ and then from the maximum principle for the
+local coefficients inside the discs. Hence $\lambda^S_{n,\infty}\le Cn$.
+In particular $\lambda^S_{n,\infty}/n\to\gamma_S$ and $|\gamma_S|\ll1$.
+The shift by $t$ replaces the first maximum by
+$\lambda^S_{n,\infty}-nt$. Packing as in Section~\ref{elementary} gives
+$V(t)\ll1+|t|$ for every $t$. If the shifted small cusp sections span
+at most one dimension over $K$, it gives $H_{n,\infty}(t)\ll n(1+|t|)$.
+
+\smallskip\noindent
+\emph{Rounding in positive genus.}
+Assume $g\ge1$. Choose integers $A,H$ with
+\[
+ A\ge2,\qquad A\beta\ge\max(1,A_0),\qquad H>A/2+\deg S.
+\]
+Let $\mathcal D$ be the closure of $S$ on $X$ with its canonical
+admissible divisor metric. Choose $\cB$ as in Section~\ref{roundsection},
+requiring in addition that $\cB-\ow-A\mathcal D$ have nonnegative
+degree on all horizontal primes. This is possible by taking the
+generic degree sufficiently large and decreasing the norms as before.
+Fix $b$ and a nonzero integral section $u$ of $bL-B$ vanishing to
+order at least $H+1$ on $S$. Then
+\[
+ \|u(x)\|_{b\cL-\cB}\ll\delta(x)^H,
+\]
+since the extra order absorbs every fixed power of $1+w(x)$.
+
+Fix $t\in\RR$. Consider any splitting
+$D\cL[-t]=D\cP+D\cE$ off $S$ as in Section~\ref{roundsection},
+with the underlying bundles and isomorphism on $X$, $D\cP$ nef
+with continuous metrics everywhere, and a nonzero integral section $e$
+of $DE$ small off $S$. Set
+\[
+ q=n-b,\quad F=D^{-1}\Div(e),\quad J=\lfloor qF\rfloor,\quad
+ R=qF-J=\sum_Z a_Z Z,\quad M=B+qL-J .
+\]
+Again $\cM^0=\cB+q\cP^0+\overline R^{\,0}$, and
+$N=h^0(C,M_K)=\deg M_K+1-g$ satisfies
+$q\deg P_K+\deg R_K\le N\ll n$. We shall construct a symmetric convex
+body $\mathcal U$ for the lattice $\Lambda=H^0(X,M)$ with
+\begin{align*}
+ \log\frac{\mathrm{vol}_{\RR}\mathcal U}{\mathrm{covol}\,\Lambda}
+    &\ge\tfrac12 q^2\cP^2-O(N\log(2n)),\\
+ \|\one_J u s\|_{n(\cL[-t]),\infty}
+    &\le C e^{b|t|}\qquad(s\in\mathcal U).
+\end{align*}
+The products belong to the real cusp space and are integral for
+$s\in\Lambda$. All constants here are independent of $D,t$ and the
+splitting.
+
+\smallskip\noindent
+\emph{The body.}
+Use the coordinate circles of Lemma~\ref{round}, now with radii
+\[
+ r_x=c n^{-A}\delta(x)^A\quad(x\notin S_\sigma),\qquad
+ s_y=\begin{cases}
+       r_y^2& y\notin S_\sigma,\\
+       c^2 n^{-2A}& y\in S_\sigma .
+     \end{cases}
+\]
+Take $c>0$ so small that every evaluation disc stays in its chart
+and within distance $\delta(x)/2$ of its centre. Replace each
+residual atom $y$ of $R_\sigma$ by its mass times $p_{y,s_y}$,
+obtaining $R'_\sigma$. Make conjugate choices at pairs of complex
+embeddings. Suppress the embedding in the notation and write
+\[
+ T=q\rho+R',\quad W=qU_\rho+U_{R_\sigma},\quad
+ W_*(x)=\int W\,dp_{x,r_x},
+\]
+where $\rho$ is the curvature of $\cP$. Impose on $s$ all inequalities
+\[
+ \|s(x)\|_{\cM^0}e^{-W_*(x)}\delta(x)^H\le1
+       \qquad(x\notin S_\sigma)
+\]
+for every embedding and chart choice. These define the unit ball
+$\mathcal U$ of a norm. Indeed for a fixed splitting the rows in
+unit fibre coordinates are continuous on each chart core off $S$.
+Near $y\in S_\sigma$ only the atom at $y$ itself can give a divergent
+term in $W_*$. If its coefficient is $a$ (zero if absent), then
+$W_*(x)=a\log\delta(x)+O(1)$ there by the circle formula and
+continuity of $U_\rho$. The constant here may depend on the splitting.
+Since $a<1<H$, the weighted rows extend by zero at $S_\sigma$.
+They range over a compact set, including all unit frame phases,
+and separate sections.
+
+\smallskip\noindent
+\emph{The intersection estimate.}
+We prove \eqref{core} for these radii. Expand its left hand side as
+\begin{align*}
+ &q^2\cP^2+q(2\cB-\ow)\cdot\cP+\cB\cdot(\cB-\ow)\\
+ &\quad+2q\Big(\cP^0\cdot\overline R^{\,0}
+                +\sum_\sigma I(\rho_\sigma,R'_\sigma)\Big)\\
+ &\quad+(\overline R^{\,0})^2+\sum_\sigma I(R'_\sigma)
+                  +(2\cB-\ow)\cdot\overline R^{\,0}.
+\end{align*}
+We used \eqref{metric} and the zero mean of $U_\rho$.
+The linear term in the first line is nonnegative by nefness and
+the small section of $2\cB-\ow$. The second line is at least
+$2q\,\cP|R-O(N^2n^{-2A})$ by \eqref{degH} and
+$U_{p_{y,s_y}}(x)\ge G(x,y)-O(s_y)$. In particular it is bounded below
+independently of the curvature distribution.
+
+For distinct atoms the double average of $G$ is at least its value
+at the centres minus $O(n^{-2A})$. Thus \eqref{adj} and
+\eqref{distinct} cancel the off-diagonal terms at total cost
+$O(N^2n^{-2A})$. Discriminants and distinct finite intersections have
+nonnegative sign. The vertical squares and the vertical part paired
+with $2\cB-\ow$ are bounded below by $-O(1)$ as in Lemma~\ref{round}.
+Each diagonal at
+$y\in Z_\sigma$ contributes $a_Z^2(\log s_y+O(1))$. The common part
+of this loss is $O(N\log(2n))$, since
+$\sum_{Z\ {\rm horizontal}} a_Z^2\deg Z_K\le N$.
+For a horizontal prime $Z$ outside the components of $\mathcal D$
+the extra loss is
+\[
+ 2A a_Z^2\sum_\sigma\sum_{y\in Z_\sigma} w(y)
+ \le 2A a_Z^2\big(\mathcal D|Z+O(k\deg Z_K)\big).
+\]
+Indeed the negative log norm of the canonical section of $\mathcal D$
+is $w+O(1)$ by the local form of $G$, and its finite intersection
+with $Z$ is nonnegative. Including the term $-a_Z^2\ow|Z$ from
+adjunction, the remaining contribution for $Z$ is bounded below,
+up to the stated errors, by
+\[
+ a_Z(1-a_Z)(2\cB-\ow)|Z+2a_Z^2(\cB-\ow-A\mathcal D)|Z\ge0 .
+\]
+For a component of $\mathcal D$ there is no extra loss, since the
+chosen radius there is $c^2n^{-2A}$. Use the same inequality with
+$A\mathcal D$ omitted. This proves \eqref{core}.
+
+\smallskip\noindent
+\emph{The evaluation determinant and volume.}
+Take $N$ evaluation rows on one fibre, at $x_i\notin S_\sigma$,
+and put $\eta=\sum_i p_{x_i,r_{x_i}}$, $w_i=w(x_i)$. The diagonal
+energies are $\log c-A\log n-Aw_i+O(1)$. The double circle lower
+bound gives
+\[
+ I(\eta)\ge 2\sum_{i<j}G(x_i,x_j)-A\sum_i w_i
+              -O(N\log(2n)+N^2n^{-A}).
+\]
+In the mixed energy we need the upper bound
+\[
+ I(\eta,T)\le\sum_i W_*(x_i)+(\deg S)\sum_i w_i+O(N+N^2n^{-A}).
+\]
+The $q\rho$ contribution is exact. For an atom $y\notin S_\sigma$
+consider its displacement to the circle of radius $s_y$ against a
+row at $x$. If $l=\operatorname{dist}(x,y)\le\delta(y)/2$ then
+$\delta(x)\asymp\delta(y)$. The Lipschitz bound on the circle
+potential gives cost $O(s_y/r_x)=O(n^{-A})$ per unit mass.
+Otherwise $\delta(y)<2l$ and $\delta(x)\le3l$. Taking $c$ sufficiently
+small makes each displacement at most $l/4$ in the fixed distance.
+The gradient bound for $G$ then gives cost $O(s_y/l)=O(n^{-2A})$.
+For $y\in S_\sigma$ the new double mean is bounded above and the old
+mean is at least $-w(x)-O(1)$ by the first circle estimate.
+There is less than one unit of mass at each of the $\deg S$ points.
+This proves the mixed bound.
+
+By \eqref{falt}, the log absolute determinant of the weighted rows
+in a basis of Faltings determinant norm one is at most
+\begin{align*}
+ &\tfrac12 I(\eta)-I(\eta,T)
+       +(A/2+\deg S-H)\sum_i w_i+O(N\log(2n))\\
+ &\hspace{4em}\le -\tfrac12 I(T)+O(N\log(2n)).
+\end{align*}
+Here $N^2n^{-A}=O(1)$ and \eqref{negative} applies to $\eta-T$.
+The inequality is automatic for dependent rows. At a real place expand
+real and imaginary rows into rows and their conjugates, with sum of
+absolute coefficients one in each expansion. The choices of evaluation
+charts and distances are conjugation-compatible, so the same determinant
+bound holds.
+
+Choose a maximizing minor at each place, using real and imaginary
+rows at a real place and complex rows at a complex place. Compactness
+and separation proved above give a nonzero maximum. Cramer's rule
+bounds all replacement coefficients by one in modulus. The box or
+polydisc of radii $1/(2N)$ in the chosen coordinates therefore pulls
+back inside the local ball. The logarithm of its volume before
+pullback is at least $-O(N\log(2n))$. The inverse absolute determinant
+enters once at a real place and twice at a complex place. The product
+has log volume at least $\tfrac12\sum_\sigma I(T_\sigma)-O(N\log(2n))$
+in Faltings coordinates. Subtract the lattice log covolume as in
+Lemma~\ref{round}. By \eqref{rr} and \eqref{core} this proves the
+asserted relative volume bound.
+
+\smallskip\noindent
+\emph{Transfer to the cusp norm.}
+Write the shifted log norm of $L$ as a fixed admissible log norm minus
+$V_L$ off $S$. The differences of $V_L$ satisfy \eqref{modulus} with
+an enlarged constant independent of $t$. For
+$f=D^{-1}\log\|e\|_{D\cE}\le0$ the same identifications as in
+Lemma~\ref{round} give
+\begin{align*}
+ \log\|\one_J s\|_{\cB+q(\cL[-t])}
+   &=\log\|s\|_{\cM^0}+qf-W,\\
+ qf-W&=U_{J_\sigma}-qV_L+qc_\sigma .
+\end{align*}
+At atoms use the second expression. Its value at $x$ is at most
+its mean on the evaluation circle plus
+\[
+ O\big(nr_x+n\delta(x)^{-A_0}r_x^\beta\big)=O(1)
+\]
+by the circle lower bound for $J$, whose generic degree is at most
+$qd$, and our choice of $A$. The mean is at most $-W_*(x)$, since
+$f\le0$ and the logarithms are integrable on the circle. Thus the
+product $\one_J s$ for $s\in\mathcal U$ has pointwise norm at most
+$C\delta(x)^{-H}$. Multiplication by $u$ gives the asserted transfer
+bound including the factor $e^{b|t|}$ and imposes vanishing on $S$.
+
+\smallskip\noindent
+\emph{The first maximum and counts in positive genus.}
+Take $t=\lambda^S_{D,\infty}/D$, $\cP=0$ and $e$ attaining this first
+maximum. Then $e$ is small in the shifted norm and $t$ is bounded
+for large $D$. Dilate $\mathcal U$ by $(2n)^{C'}$ with $C'$ large.
+The dimension is $kN$, so the volume bound and Minkowski's theorem
+give a nonzero integral vector in this dilate. Transfer gives
+$\lambda^S_{n,\infty}\ge nt-O(\log(2n))$. Let $D\to\infty$ and use
+the definition of $\gamma_S$ for the opposite inequality.
+
+For arbitrary $t$ and any splitting as above, translate
+$(2Ce^{b|t|})^{-1}\mathcal U$ to contain at least the average number
+of lattice points, taking $C\ge1$ from the transfer bound. Subtract
+one of these points. Multiplication by $\one_J u$ injects the
+differences into the shifted unit ball. The change in log volume is
+$O(N(1+|t|))$, so
+\[
+ H_{n,\infty}(t)\ge\tfrac12(n-b)^2\cP^2-O(n(\log(2n)+|t|)).
+\]
+Letting $n\to\infty$ with this splitting and $t$ fixed gives
+$V(t)\ge\cP^2$.
+
+Conversely, if there are nonzero small cusp sections in degree $D$
+at this shift, take their common divisor with all vertical
+multiplicities. The divisor includes the closure of $S$. The divided
+sections have no common zero on the complex fibres, even at $S$.
+Normalize their pointwise maximum norm to one as in
+Section~\ref{completion}. This gives a continuous nef moving bundle
+$D\cP_D$, and the canonical section of the fixed part is small off
+$S$. The unit balls of integral sections correspond bijectively since
+multiplication restores the required vanishing. When the small cusp
+sections span rank at least two, the moving degree is greater than
+one by positive genus. Yuan and Zhang \cite[Theorem B]{YZ} give
+\[
+ H_{D,\infty}(t)\le\tfrac12D^2\cP_D^2+O(D\log(2D)).
+\]
+The error is uniform since the moving degree is at most $Dd$.
+With $D=n$ use $\cP_n^2\le V(t)$, or packing for rank at most one.
+This proves the upper bound in \eqref{cs1} for sup.
+
+If $V(t)>0$, choose a sequence $D\to\infty$ realizing its limsup.
+Packing rules out ranks below two eventually along this sequence.
+The last display gives $\liminf_D\cP_D^2\ge V(t)$ along it.
+Use the lower count for these splittings at fixed $n$ and pass to
+the limit. Replacing $(n-b)^2$ by $n^2$ costs $O(n(1+|t|))$ because
+$V(t)\ll1+|t|$. For $V(t)=0$ the lower bound follows from the zero
+section. This proves the sup estimate for all shifts.
+
+\smallskip\noindent
+\emph{Descent in genus zero.}
+Use the fixed map $p:Y\to X$ of degree $\ell$ from
+Section~\ref{descent}. Upstairs impose vanishing on the reduced
+preimage $S'$ of $S$. For the upstairs distance $\delta'$ there is
+a fixed $m\ge1$ with
+\[
+ c_1\delta'(y)^m\le\delta(p(y))\le C_1\delta'(y)
+\]
+by the local power form of the map, with $m$ at least the largest
+ramification index above $S$. The growth bound follows for the pullback.
+For two points $y,z$ within distance $\delta'(y)/2$, apply
+\eqref{modulus} downstairs and Lipschitz continuity of $p$ if their
+images are within distance $\delta(p(y))/2$. Otherwise
+$\operatorname{dist}(y,z)\gg\delta'(y)^m$, and the two growth bounds,
+with $\delta'(z)\asymp\delta'(y)$, give \eqref{modulus} upstairs after
+increasing the inverse distance exponent. Thus the positive genus
+result applies to the pullback.
+
+Choose the basis sections $v_i$ of $p^*(aL)$ in
+Section~\ref{descent} to vanish on $S'$. To arrange this multiply all
+the sections of that basis by a single nonzero integral section of
+$p^*(a'L)$ vanishing on $S'$ and increase $a$ by $a'$. Such a section
+exists by positive generic degree. The basis property over $K(C)$
+is unchanged. Now $\sup_{Y(\CC)\setminus S'}\|v_i\|$ is uniformly
+bounded by \eqref{growth}. In particular the two maps
+\[
+ (s_i)\longmapsto\sum_i v_i p^*s_i,\qquad
+ s\longmapsto(\operatorname{Tr}(v_i s))_i
+\]
+on cusp lattices, from $\ell$ copies downstairs to one upstairs and
+from one upstairs to $\ell$ downstairs, increase degree by $a$ and
+have norm at most $C e^{a|t|}$ at shift $t$. Indeed the estimates
+on the unbranched locus follow by taking sums of at most $\ell$
+terms and extend by continuity off the boundary. Both injections are
+integral by Section~\ref{descent}. The first gives vanishing on $S'$.
+For the second, the finite map of smooth generic curves is flat and
+trace commutes with passage to each geometric fibre. Over a point of
+$S$ the product vanishes on the reduced fibre. Its image in the
+fibre algebra in local frames is nilpotent and multiplication by it
+has trace zero. Thus the trace vanishes even at a branch point.
+
+Omitting the norm subscript, radius comparison gives
+\begin{align*}
+ \ell H^X_n(t)&\le H^Y_{n+a}(t)+O(n(1+|t|)),\\
+ H^Y_n(t)&\le\ell H^X_{n+a}(t)+O(n(1+|t|)).
+\end{align*}
+The limsups give $V_Y(t)=\ell V_X(t)$. The first maxima at $t=0$
+compare with the same degree shifts, no rank factor and bounded
+error, so the two limiting first maxima agree after normalization.
+Use the second map from degree $n-a$ for the lower bounds downstairs
+and the first map from degree $n$ for the upper count. The shifts in
+the main terms cost $O(1)$ for the maximum and $O(n(1+|t|))$ for the
+count. This completes the sup estimates.
+
+\smallskip\noindent
+\emph{Comparison with the $L^2$ norm.}
+In any genus $\|s\|_2\ll\|s\|_\infty$. In the other direction use
+the submean inequality for the squared modulus of a local coefficient
+on a disc of radius $r_x$ as above. The volume density is bounded
+below there and the oscillation of $n\phi$ is bounded independently
+of $x,n$ by \eqref{modulus}. Consequently
+\[
+ \|s(x)\|_{n\cL}\ll r_x^{-1}\|s\|_{2,n\cL}.
+\]
+Fix a nonzero integral section $v$ of $b'L$ vanishing to order
+at least $A+1$ on $S$. Since $\|v(x)\|\ll\delta(x)^A$, we obtain
+\[
+ \|vs\|_{\infty,(n+b')(\cL[-t])}
+    \ll n^A e^{b'|t|}\|s\|_{2,n(\cL[-t])}.
+\]
+Multiplication is injective. Thus
+\begin{align*}
+ H_{n,\infty}(t)-O(n)&\le H_{n,2}(t)
+      \le H_{n+b',\infty}(t)+O(n(\log(2n)+|t|)),\\
+ \lambda^S_{n,\infty}-O(1)&\le\lambda^S_{n,2}
+      \le\lambda^S_{n+b',\infty}+O(\log(2n)).
+\end{align*}
+Use $V(t)\ll1+|t|$ and $|\gamma_S|\ll1$ to conclude both
+\eqref{cs1} and the first maximum estimate for $L^2$.
+
+\smallskip\noindent
+\emph{Transforms and the left tail.}
+For large $n$ the rank is $r_n^S=k(nd+1-g-\deg S)$ by
+Riemann--Roch. The lattice count of \cite[Theorem 2.5]{YZ} gives
+\[
+ nr_n^S\int(x-t)_+\,d\nu^S_{n,\star}(x)
+   =H_{n,\star}(t)+O(n\log(2n)).
+\]
+Inserting \eqref{cs1} proves \eqref{cs2}, with rank correction
+$O((1+|t|)/n)$ after division. The normalized maxima are bounded
+above uniformly. We will also need
+\begin{equation}\label{tail}
+ \nu^S_{n,\star}((-\infty,-u])\ll e^{-c_2 u}\qquad(u\ge0)
+\end{equation}
+for some fixed $c_2>0$. It suffices to prove this for sup by the
+one-sided comparison $\|\cdot\|_2\ll\|\cdot\|_\infty$.
+
+Use a smooth reference metric. In the full section lattice and in
+$\Lambda_n^S$ there are families spanning over $\QQ$ of sup norms at
+most $e^{O(n)}$. Indeed the section algebra and the graded module of
+$\OO_C(-S)$ are finitely generated, so the argument of
+Section~\ref{laws} applies also to the module generators. For the
+cusp family we have the pointwise reference bound $e^{O(n)}\delta(x)$
+by dividing the local coefficient by a coordinate and applying the
+maximum principle on a fixed disc. Returning to the given metric,
+the log norms are at most
+\[
+ Cn+\sup_{w\ge0}\{Cn\log(1+w)-w\}\le C' n(1+\log n).
+\]
+In particular there is no mass strictly below $-C'(1+\log n)$.
+
+For $1\le j\le n/(2b')$ multiply the full spanning family in degree
+$n-jb'$ by $v^j$. Its span in the cusp space has codimension $O(j)$
+by the rank formulas. In the reference metric there is now a factor
+$\delta(x)^j$ in the pointwise estimate. The log norms in the given
+metric are at most
+\[
+ Cn+\sup_{w\ge0}\{Cn\log(1+w)-jw\}
+       \le C''n(1+\log(n/j)).
+\]
+Thus all except $O(j/n)$ of the probability lies at or above
+$-C''(1+\log(n/j))$. For $u$ larger than a fixed constant choose
+$j=\lceil n e^{-u/(2C'')}\rceil$. This is in the required range
+for large $n$, and $C''(1+\log(n/j))\le C''+u/2<u$.
+The bound on the mass at or below $-u$ is therefore
+$O(e^{-u/(2C'')}+1/n)$. Up to $u=C'(1+\log n)$ we have
+$1/n\le e\,e^{-u/C'}$, and beyond that value there is no mass.
+Increasing the constant for bounded $u$ proves \eqref{tail}.
+
+\smallskip\noindent
+\emph{Convergence with a rate.}
+Tightness follows from \eqref{tail} and the upper support bound.
+Every subsequential limit has the same bound \eqref{tail}, by first
+using the open interval $(-\infty,-u+\eta)$ and then letting
+$\eta\downarrow0$. The transform at any fixed $t$ passes to the limit
+by the upper support bound. By \eqref{cs2} it equals $V(t)/(2kd)$.
+Right differentiation recovers the open upper tails. This proves
+uniqueness and gives the same limit $\nu^S$ for both norms.
+
+For $l=0,1,\ldots$ work on $[-l-1,-l]$. Replace the two upper tails
+by their forward averages over length $h\le1$. The integrated cost is
+at most $C h e^{-c_2 l}$, since it is bounded by $h$ times the sum
+of their variations over the interval extended one unit to the right.
+The two averages differ by $O((\log(2n)+l)/(nh))$ by differences of
+the transforms in \eqref{cs2}. Choose
+\[
+ h=\min\left(1,\sqrt{\frac{(\log(2n)+l)e^{c_2 l}}{n}}\right).
+\]
+When $h=1$ use the direct bound $O(e^{-c_2 l})$ on the original
+difference. In both cases the integrated difference is at most
+\[
+ C\sqrt{\frac{(\log(2n)+l)e^{-c_2 l}}{n}}.
+\]
+Sum over $l$ and use the bounded interval argument of
+Corollary~\ref{dist} on the positive half-line up to the common
+upper bound. The formula for $W_1$ completes the proof.
+\end{proof}
+
+\subsection{Weak convergence for big generic bundles}
+The following answers Purohit's question \cite[Remark 1.5]{Purohit}
+when $L_K$ is big and the generic fibre is geometrically integral.
+Bigness ensures in particular that the probabilities exist in every
+sufficiently large degree. Without a growth assumption this can fail,
+as for a nontrivial torsion bundle with empty boundary on a curve.
+The argument requires only \eqref{growth} and continuity off the
+boundary. Here $\delta$ again denotes distance to the boundary
+truncated at one.
+
+\begin{theorem}\label{all}
+Let $X$ be integral projective flat over $\OO_K$ with smooth geometrically
+integral generic fibre $V$ of dimension $p\ge1$. Let $L$ be a line
+bundle on $X$ with $L_K$ big, and $S$ a reduced normal crossings
+divisor on $V$. Give $L$
+conjugation-compatible metrics continuous off $S$ with \eqref{growth}
+in local frames. For the lattices
+$H^0(X,nL)\cap H^0(V,nL_K-S)$ with $L^2$ norm from a smooth positive
+conjugation-invariant volume form, the empirical probabilities of
+the normalized successive maxima over $\ZZ$ converge weakly to a
+probability on $\RR$. The limit is the same as for sup off $S$.
+\end{theorem}
+\begin{proof}
+Use the graded series $V_n=H^0(V,nL_K-S)$ in positive degrees and $V_0=K$.
+It contains an ample series. Indeed by bigness, for a fixed ample $A$
+there is some $b>0$ such that $bL_K-A-S$ has a nonzero section.
+View it as a section of $bL_K-A$ vanishing on $S$. In degree $mb$ multiplication by its
+$m$th power embeds $H^0(V,mA)$ into $V_{mb}$. In degree $mb+r$,
+$0\le r<b$, use the same multiplier on $H^0(V,mA+rL_K)$ to get
+nonvanishing for $m$ sufficiently large. In particular
+$\dim_K V_n\sim c n^p$ with $c>0$ by the graded series volume theorem
+\cite[\S1.1]{BC}. Any section is integral after clearing denominators.
+
+Filter $V_n$ by $K$-spans of integral cusp sections of sup norm
+$\le e^{-a}$ at level $a$. Give $V_0$ a single jump at zero.
+Vanishing on every branch gives a factor $O(\delta)$ in local
+frames, so the norms are finite by \eqref{growth}.
+The filtration is left-continuous by discreteness, multiplicative by
+taking products, and left-bounded in each degree since integral
+sections span. It is linearly right-bounded. Indeed sup in a smooth
+reference metric is bounded by $e^{O(n)}$ times the given sup.
+In local normal crossings polydiscs about $S$ use the maximum principle
+on the distinguished boundary, which is disjoint from $S$, making
+finitely many such comparisons. For the smooth reference use the
+height formula on a Zariski dense set of bounded above height, obtained
+by finite projection to projective space and torsion points in its
+dense torus. Such a projection follows by choosing a sufficiently high
+very ample embedding and a linear projection with centre disjoint from the variety,
+and boundedness above follows by ample height comparison.
+
+Theorem 1.11 and Remark 1.12(i) of Boucksom and Chen \cite{BC}
+give convergence for the measures with mass $n^{-p}$ at each jump
+divided by $n$. The total mass tends to that of the limit, so after
+normalization we have weak convergence of probabilities.
+One may extend the filtered vector spaces to $\overline K$
+before applying the geometric theorem. To pass to $\ZZ$-successive
+minima, the $\QQ$-rank at any level is at most $k$ times the $K$-rank
+there and, at level lowered by $O_K(1)$, at least $k$ times that
+$K$-rank. Indeed multiply independent sections by a fixed integral
+basis of $\OO_K$. The bounded shift becomes $O(1/n)$ after
+normalization. Thus the sup probabilities have a weak limit $\nu$.
+
+Let $v$ be a nonzero integral section of $b'L$ vanishing along $S$,
+and $\epsilon>0$. Put $j=\lceil\epsilon n\rceil$.
+Uniformly for cusp sections $s$ of degree $n$ we have
+\begin{equation}\label{shift}
+ \|v^j s\|_{\infty}\le e^{Cj+o_\epsilon(n)}\|s\|_2
+\end{equation}
+with $C$ independent of $\epsilon$. To see this normalize $\|s\|_2=1$.
+On each fixed compact subset away from $S$, the sup of the given norm
+is $\le e^{o(n)}$ by the submean inequality in local frames and uniform
+continuity (first prescribe the oscillation and then let it tend to zero).
+The distinguished boundary argument gives a global smooth reference
+bound $e^{C_2 n}$. Even at crossings the local coefficient of $v$ is
+divisible by the product of the boundary coordinates and hence is
+$O(\delta)$. With $w=|\log\delta|$ we have $\|v\|\le C_3 e^{-w/2}$
+by \eqref{growth} and vanishing. Thus the log norm on approaching the
+boundary is at most
+\[
+ C_2 n+C_0' n(1+\log(1+w))+j\log C_3-jw/2.
+\]
+For $w$ beyond a fixed threshold depending on $\epsilon$ this is at
+most $j\log C_3$. On the remaining compact set the first estimate applies,
+proving \eqref{shift}.
+
+At a continuity point $t$ of $\nu$, the lower limit
+of the $L^2$ probabilities of $[t,\infty)$ is at least $\nu([t,\infty))$
+by $\|\cdot\|_2\ll\|\cdot\|_\infty$. For the upper limit, multiplication
+by $v^j$ sends the vectors of norm at most $e^{-nt}$ into the sup
+ball of radius $\exp(-nt+Cj+o_\epsilon(n))$ in degree $n+b'j$
+by \eqref{shift}. It preserves independence. Thus the upper limit is
+at most
+\[
+ (1+b'\epsilon)^p\,
+ \nu\big([(t-C\epsilon)/(1+b'\epsilon),\infty)\big),
+\]
+by the rank ratio and the closed set inequality for weak convergence
+(first lower the limiting threshold by an arbitrary positive amount).
+Let $\epsilon$ decrease
+to zero. This proves convergence at all continuity points.
+\end{proof}
+
+\subsection{Fixed twists and arithmetic degrees}
+In the curve setting of Theorem~\ref{cusp} let $N$ be any fixed
+line bundle with metric satisfying \eqref{growth}--\eqref{modulus}
+off the same $S$. Give the \emph{full} lattice
+$E_n=H^0(X,nL+N)$ its $L^2$ norm for a smooth positive volume form.
+The integrals exist, since powers of $1+|\log\delta|$ are locally
+integrable. We claim
+\begin{equation}\label{degree}
+ \adeg E_n=kd\,n^2\int x\,d\nu^S(x)+O(n\log(2n)).
+\end{equation}
+For the hyperbolic metric on a pointed stable curve with smooth
+generic fibre and the Petersson $L^2$ norm, Freixas i Montplet
+\cite[Theorem B]{Fr} proves an $O(j\log j)$ remainder for the
+arithmetic degree of the determinant of cohomology of
+$\omega^{j+1}(j\sigma_1+\dots+j\sigma_m)$.
+The volume form in \eqref{degree} is smooth. For general
+log-singular data under the positivity hypotheses below, the leading
+term is due to Berman and Freixas i Montplet \cite[Theorem 1.2]{BF}.
+
+To prove \eqref{degree}, take $A$ large enough for both moduli in
+\eqref{modulus}. By Riemann--Roch and clearing denominators we may
+choose nonzero integral sections of $aL+N$ and $aL-N$ vanishing to
+order at least $A+1$ on $S$, with $a$ fixed. The first injects the
+sup cusp lattice in degree $n-a$ into $E_n$ with bounded norm.
+The second injects $E_n$ into the sup cusp lattice in degree $n+a$ at
+cost $O(n^A)$ by the same submean estimate for $nL+N$. Indeed the
+factor $\delta^A$ from the multiplier absorbs $r_x^{-1}$ up to
+$O(n^A)$. The shifts cost at most a further $e^{a|t|}$ when shifting
+just $L$.
+By radius comparison and $V(t)\ll1+|t|$ the log count for $E_n$ in
+the ball of radius $e^{-nt}$ is therefore
+$\tfrac12 n^2 V(t)+O(n(\log(2n)+|t|))$.
+All normalized maxima of $E_n$ are bounded below by $-C\log(2n)$,
+since sections spanning over $\QQ$ of smooth reference norm
+$e^{O(n)}$ exist by finite generation for the module of $N_K$, and
+\[
+ \int_0^\infty(1+w)^{C(n+1)}e^{-2w}\,dw\le e^{O(n\log(2n))}
+\]
+by the gamma integral.
+For $t=-C'\log(2n)$ sufficiently negative the positive part in the
+lattice count can be dropped, and by \eqref{tail}
+$\int (x-t)_+\,d\nu^S=\int x\,d\nu^S-t+O(1/n)$.
+Write $r=\operatorname{rank}_{\ZZ} E_n=kdn+O(1)$ and let $\lambda_i$
+be the maxima of $E_n$. The lattice count and the transform identity
+of Theorem~\ref{cusp} now give
+\[
+ \sum_{i=1}^r\lambda_i-nrt
+    =kd\,n^2\left(\int x\,d\nu^S(x)-t\right)+O(n\log(2n)).
+\]
+The terms in $t$ cancel to the stated precision. The sum of the
+maxima agrees with $\adeg E_n$ up to $O(n\log(2n))$ by Minkowski's
+second theorem, the Euclidean ball volume and the field discriminant
+factor. This proves \eqref{degree}.
+
+In particular, in dimension two over $\ZZ$ under the hypotheses of
+\cite[Theorem 1.2]{BF}, the leading coefficient in the degree formula
+is $h_{\cL}(X)/2$ and the error is $O(n\log(2n))$. Here $\cL$ is
+semipositive and log-singular, $L$ is vertically nef, $L_\QQ$ is
+semiample and big, and the twist is log-singular along the same
+allowed divisor. We explain the model comparison for this assertion.
+The integral flat projective model there need only have smooth
+generic fibre. Normalize it and take a projective regular resolution
+\cite{Lipman}, writing $f:Y\to X$ for the composite. The generic
+fibre is unchanged. Work on $Y$ over the integers of the field of
+constants of the generic curve. Indeed the integers of this field
+act on $Y$ by normality, and the smooth curve over the constant
+field is geometrically connected. Its generic degree for $L$ is
+positive by bigness.
+
+The coherent quotient $f_*\OO_Y/\OO_X$ vanishes generically over
+$\ZZ$, so is killed by a fixed integer $c>0$. For the pullback
+bundles the projection formula gives
+\[
+ c E_n(Y)\subset E_n(X)\subset E_n(Y).
+\]
+The index costs at most $\operatorname{rank}_{\ZZ} E_n\log c=O(n)$
+in log covolume. The archimedean spaces are unchanged, and passage
+between arithmetic degrees over the constant field and over $\QQ$
+costs $O(n)$ by the discriminant formula. Thus \eqref{degree} upstairs
+gives a quadratic main term with the stated error downstairs. The
+leading term of \cite[Theorem 1.2]{BF} identifies the coefficient.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ballay}
+F.~Balla\"y,
+\href{https://doi.org/10.1112/S0010437X21007156}{\emph{Successive minima and asymptotic slopes in Arakelov geometry}},
+Compos. Math. \textbf{157} (2021), no.~6, 1302--1339.
+Numbering as in \arx{2002.06026v3}.
+
+\bibitem{BF}
+R.~J. Berman and G.~Freixas i Montplet,
+\href{https://doi.org/10.1112/S0010437X14007325}{\emph{An arithmetic Hilbert--Samuel theorem for singular hermitian line bundles and cusp forms}},
+Compos. Math. \textbf{150} (2014), no.~10, 1703--1728.
+\arx{1209.0996v1}.
+
+\bibitem{BC}
+S.~Boucksom and H.~Chen,
+\href{https://doi.org/10.1112/S0010437X11005355}{\emph{Okounkov bodies of filtered linear series}},
+Compos. Math. \textbf{147} (2011), no.~4, 1205--1229.
+Theorem 1.11 and Remark 1.12 are Theorem 1.9 and Remark 1.10 in \arx{0911.2923v1}.
+
+\bibitem{BKK}
+J.~I. Burgos Gil, J.~Kramer and U.~K\"uhn,
+\href{https://doi.org/10.4171/DM/201}{\emph{Arithmetic characteristic classes of automorphic vector bundles}},
+Doc. Math. \textbf{10} (2005), 619--716.
+
+\bibitem{BMQS}
+J.~I. Burgos Gil, R.~Menares, B.~Qu and M.~Sombra,
+\emph{Closing the gap around the essential minimum of height functions with linear programming},
+\arx{2601.18978v2}.
+
+\bibitem{BMR}
+J.~I. Burgos Gil, R.~Menares and J.~Rivera-Letelier,
+\href{https://doi.org/10.1090/mcom/3286}{\emph{On the essential minimum of Faltings' height}},
+Math. Comp. \textbf{87} (2018), no.~313, 2425--2459.
+\arx{1609.00071v3}.
+
+\bibitem{Cha}
+F.~Charles,
+\href{https://doi.org/10.24033/asens.2488}{\emph{Arithmetic ampleness and an arithmetic Bertini theorem}},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{54} (2021), no.~6, 1541--1590.
+Theorem 2.11 is Theorem 2.13 in \arx{1703.02481v1}.
+
+\bibitem{Ch08}
+H.~Chen,
+\emph{Positive degree and arithmetic bigness},
+\arx{0803.2583v3}.
+
+\bibitem{Ch15}
+H.~Chen,
+\href{https://doi.org/10.1007/s00209-014-1359-6}{\emph{Majorations explicites des fonctions de Hilbert--Samuel g\'eom\'etrique et arithm\'etique}},
+Math. Z. \textbf{279} (2015), no.~1--2, 99--137.
+Numbering as in \arx{1401.7632v1}.
+
+\bibitem{Ch18}
+H.~Chen,
+\href{https://doi.org/10.5802/pmb.20}{\emph{Sur la comparaison entre les minima et les pentes}},
+Publ. Math. Besan\c con Alg\`ebre Th\'eorie Nr. (2018), 5--23.
+
+\bibitem{Ch19}
+H.~Chen,
+\href{https://webusers.imj-prg.fr/~huayi.chen/Recherche/iccm2019_chen.pdf}{\emph{Comparison of some invariants of Euclidean lattices}},
+Proceedings of the Eighth International Congress of Chinese Mathematicians, ICCM 2019.
+
+\bibitem{CGS}
+T.~Chinburg, Q.~Guignard and C.~Soul\'e,
+\href{https://doi.org/10.1016/j.jnt.2021.04.011}{\emph{On the slopes of the lattice of sections of hermitian line bundles}},
+J. Number Theory \textbf{228} (2021), 294--341.
+Numbering as in \arx{1812.06849v2}.
+
+\bibitem{Faltings}
+G.~Faltings,
+\href{https://doi.org/10.2307/2007043}{\emph{Calculus on arithmetic surfaces}},
+Ann. of Math. (2) \textbf{119} (1984), no.~2, 387--424.
+
+\bibitem{FRL}
+C.~Favre and J.~Rivera-Letelier,
+\href{https://doi.org/10.1007/s00208-006-0751-x}{\emph{\'Equidistribution quantitative des points de petite hauteur sur la droite projective}},
+Math. Ann. \textbf{335} (2006), no.~2, 311--361.
+\href{https://doi.org/10.1007/s00208-007-0130-2}{Corrigendum},
+Math. Ann. \textbf{339} (2007), 799--801.
+Numbering as in \arx{math/0407471v2}.
+
+\bibitem{Fr}
+G.~Freixas i Montplet,
+\href{https://doi.org/10.4171/JEMS/304}{\emph{An arithmetic Hilbert--Samuel theorem for pointed stable curves}},
+J. Eur. Math. Soc. \textbf{14} (2012), no.~2, 321--351.
+
+\bibitem{GS}
+H.~Gillet and C.~Soul\'e,
+\href{https://doi.org/10.1007/BF01231343}{\emph{An arithmetic Riemann--Roch theorem}},
+Invent. Math. \textbf{110} (1992), 473--543.
+
+\bibitem{WeiHe}
+W.~He,
+\emph{Numerical cohomology for arithmetic surfaces and applications},
+\arx{2512.01811v2}.
+
+\bibitem{Huang}
+Z.~Huang,
+\href{https://doi.org/10.5281/zenodo.25295277}{\emph{Arithmetic measures under logarithmic constraints: rigidity, exposed faces and the trace problem}},
+Zenodo, version 2, 16 December 2026.
+
+\bibitem{HuFS}
+Z.~Huang,
+\href{https://github.com/Moonlight-1210/arithmetic-measures/blob/41777c684e457356f9f1e13754782f49014a5daa/Manuscripts/FiniteSweep.md}{\emph{Finite orbit estimates at the weighted integer Chebyshev threshold}},
+research note, 15 December 2026, \texttt{arithmetic-measures}, revision \texttt{41777c68}.
+
+\bibitem{Lang}
+S.~Lang,
+\href{https://doi.org/10.1007/978-1-4612-1031-3}{\emph{Introduction to Arakelov theory}},
+Springer, 1988.
+
+\bibitem{Li}
+A.~S. Li,
+\href{https://www.preprints.org/manuscript/202612.0859/v2}{\emph{Points of small height and the essential minimum of the Zhang--Zagier height}},
+Preprints.org 202612.0859, version 2, 25 December 2026.
+
+\bibitem{Lipman}
+J.~Lipman,
+\href{https://doi.org/10.2307/1971141}{\emph{Desingularization of two-dimensional schemes}},
+Ann. of Math. (2) \textbf{107} (1978), no.~2, 151--207.
+
+\bibitem{Mo11}
+A.~Moriwaki,
+\href{https://doi.org/10.1215/21562261-1299882}{\emph{Big arithmetic divisors on the projective spaces over $\ZZ$}},
+Kyoto J. Math. \textbf{51} (2011), no.~3, 503--534.
+Numbering as in \arx{1003.1782v3}.
+
+\bibitem{Mo12}
+A.~Moriwaki,
+\href{https://doi.org/10.2977/PRIMS/89}{\emph{Zariski decompositions on arithmetic surfaces}},
+Publ. Res. Inst. Math. Sci. \textbf{48} (2012), no.~4, 799--898.
+Numbering as in \arx{0911.2951v4}.
+
+\bibitem{Pr}
+I.~E. Pritsker,
+\href{https://doi.org/10.1007/BF02787827}{\emph{Small polynomials with integer coefficients}},
+J. Anal. Math. \textbf{96} (2005), 151--190.
+Numbering as in \arx{math/0101166v1}.
+
+\bibitem{Purohit}
+S.~Purohit,
+\emph{Distribution of the successive minima of the Petersson norm on cusp forms},
+\arx{2309.15255v1}.
+
+\bibitem{QY}
+B.~Qu and C.~Yang,
+\emph{Limit distribution of algebraic integral points on curves},
+\arx{2609.39505v1}.
+
+\bibitem{Smith}
+A.~Smith,
+\href{https://doi.org/10.4007/annals.2024.200.1.2}{\emph{Algebraic integers with conjugates in a prescribed distribution}},
+Ann. of Math. (2) \textbf{200} (2024), no.~1, 71--122.
+Numbering as in \arx{2111.12660v2}.
+
+\bibitem{Wilms}
+R.~Wilms,
+\emph{An alternative proof of the Faltings--Elkies bound},
+\arx{2310.03648v1}.
+
+\bibitem{YZ}
+X.~Yuan and T.~Zhang,
+\href{https://doi.org/10.1215/00127094-2322779}{\emph{Effective bound of linear series on arithmetic surfaces}},
+Duke Math. J. \textbf{162} (2013), no.~10, 1723--1770.
+Numbering as in \arx{1201.2216v2}.
+
+\end{thebibliography}
+\end{document}
