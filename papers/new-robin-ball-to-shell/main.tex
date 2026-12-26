@@ -1,0 +1,1313 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The ball-to-shell transition for the Robin Laplacian with negative boundary parameter in high dimension},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Spectral theory, December 2026},
+  pdfkeywords={Robin Laplacian, negative boundary parameter, reverse Faber-Krahn inequality, spherical shell, high dimension, isoperimetric inequality, stability, 35P15, 49R05, 49Q10, 58J50}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bb}{\beta}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\sA}{\mathsf A}
+\newcommand{\sB}{\mathsf B}
+\newcommand{\sT}{\mathsf T}
+\newcommand{\fc}{\mathsf c}
+\newcommand{\fs}{\mathsf s}
+\newcommand{\fa}{\mathsf a}
+\newcommand{\Ehat}{\widehat E}
+\newcommand{\Rhat}{\widehat R}
+\newcommand{\sph}{S^{n-1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand{\datename}{\textit{Dated}}
+\title[Ball-to-shell transition for the Robin Laplacian]{The ball-to-shell transition for the Robin Laplacian with negative boundary parameter in high dimension}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 35P15. Secondary 49R05, 49Q10, 58J50}
+\keywords{Robin Laplacian, negative boundary parameter, reverse Faber-Krahn inequality, spherical shell, high dimension, isoperimetric inequality, stability}
+
+\begin{document}
+\begin{abstract}
+Let $\lambda_\bb(E)$ be the lowest eigenvalue of the Laplacian on a bounded Lipschitz domain $E\subset\R^n$ with the boundary condition $\partial_\nu u=\bb u$, $\bb>0$, and let $B$ be the unit ball. Among domains of the volume of $B$, let $\bb_n^*$ be the infimum of the couplings $\bb$ at which some domain has a larger eigenvalue than $B$. We prove that $\bb_n^*=d_n+O((\log n)^3/n^2)$, where $d_n$ is defined through a one-dimensional minimization and $d_n=\log n+\frac12\log\log n+\frac12\log(2e)+o(1)$. More precisely, for large $n$ the ball is the unique maximizer up to translation when $\bb\le d_n-C(\log n)^3/n^2$, and one spherical shell of the same volume is strictly better for every $\bb\ge d_n+C(\log n)^3/n^2$. Every domain other than a ball that does at least as well as the ball at $\bb=d_n+o(1)$ misses, around a suitable center, a set whose volume radius is asymptotic to $(2\log n)^{-1/2}$ and whose volume concentrates at that radius. For $(\bb-d_n)n^2/(\log n)^6\to+\infty$ and $\bb\le\sqrt{n\log n}/50$ we find the supremum of $\lambda_\bb(E)-\lambda_\bb(B)$ to relative error $o(1)$, show that shells attain it to this precision, and prove that near-optimal domains are close in measure to the predicted shell away from a thin collar around the unit sphere. Among convex domains the ball is the unique maximizer for all $0<\bb\le\sqrt{n\log n}/50$ when $n$ is large. All statements are asymptotic in the dimension. The order of magnitude $\bb_n^*\sim\log n$ follows quickly from recent work of Zhao and of Bucur et al., and the persistence of the advantage of a shell from work of Dai, Sun and Zhang. The new points are the next two terms against arbitrary competitors, the gain and the stability.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}\label{intro}
+
+\subsection{The problem}
+Let $n\ge2$. For a bounded Lipschitz domain $E\subset\R^n$ and a number $\bb>0$ let
+\begin{equation}\label{rayleigh}
+ \lambda_\bb(E)=\inf_{0\ne\varphi\in H^1(E)}
+ \frac{\int_E|\nabla\varphi|^2\dd x-\bb\int_{\partial E}\varphi^2\dd\cH^{n-1}}{\int_E\varphi^2\dd x}
+\end{equation}
+be the lowest eigenvalue of the Laplacian on $E$ with the Robin boundary condition $\partial_\nu\varphi=\bb\varphi$, where $\nu$ is the outer unit normal. It is negative. Write $B_r$ for the open ball of radius $r$ about the origin, $B=B_1$, $\omega=|B|$ and $S=n\omega$ for the area of the unit sphere. Throughout, the competitors are the bounded Lipschitz domains $E\subset\R^n$ with $|E|=\omega$. In the more common notation the boundary condition is $\partial_\nu\varphi+\alpha\varphi=0$ with $\alpha<0$. If $\Omega$ has volume $\omega R^n$, its first eigenvalue for the parameter $\alpha$ equals $R^{-2}\lambda_\bb(\Omega/R)$ with $\bb=-R\alpha$.
+
+Bareket \cite{Ba77} proposed that among bounded simply connected planar domains of given area with boundary consisting of finitely many regular arcs the disk maximizes this eigenvalue, and proved it under additional assumptions. The analogous statement for bounded smooth domains of given volume in $\R^n$ \cite[Conjecture 1]{FK}, or more generally for bounded Lipschitz domains \cite[Conjecture 5.5]{K}, is false: every fixed spherical shell has a larger first eigenvalue than the ball of the same volume once $\bb$ is large enough \cite[Theorem 1]{FK}. Freitas and Krej\v{c}i\v{r}\'{\i}k conjectured a transition to annuli \cite[paragraph after Theorem 2]{FK}. Antunes, Freitas and Krej\v{c}i\v{r}\'{\i}k made this conjecture more precise. The ball should be the maximizer up to a critical coupling, beyond which a spherical shell should be, with radii that increase with the coupling \cite[Section 5.3, Conjecture 1]{AFK}. The same authors conjectured that the ball remains the maximizer among convex domains at every coupling \cite[Conjecture 3]{AFK}, see also \cite[Open Problem 3]{K}, and computed numerically the crossing between the ball and the best spherical shell at fixed volume for dimensions between $2$ and $6$ \cite[Figure 7]{AFK}.
+
+Several results support this picture. For each fixed dimension and coupling the ball is the unique maximizer up to translation among Lipschitz competitors satisfying $B_{1-\delta}\subset E\subset B_{1+\delta}$ after translation, for some sufficiently small $\delta>0$ \cite[Corollary 1.1, (8)]{FNT}. It is the maximizer at weak coupling among convex domains in every dimension \cite[Theorem 1]{GKP}. At fixed perimeter in place of fixed volume, the ball is the maximizer in every dimension and at every coupling, among convex sets by \cite{BFNT} and among all bounded Lipschitz sets, with an explicit deficit, by \cite[Theorem 1.1]{Zhao} and \cite[Theorem A]{Bucur}. At fixed volume it follows that the ball is the maximizer among all bounded Lipschitz domains for $0<\bb\le1/10$, with a quantitative deficit, and strictly so for $\bb\le1/8$ \cite[Corollary B and Remark 5.3]{Bucur}. In the plane, Dai, Sun and Zhang report the sharp threshold $\bb_c\approx4.1115$ at area $\pi$: below it the disk is the unique maximizer, and above it one fixed annulus beats the disk \cite[Theorem 1.1]{DSZ}.
+
+This paper locates the first transition to within $O((\log n)^3/n^2)$, determines the size of the gain after it to leading order and describes near-optimal domains in measure when the dimension is large. The results are asymptotic versions of the two phases of \cite[Conjecture 1]{AFK} and of a growing range of couplings in \cite[Conjecture 3]{AFK}. They do not settle either conjecture in any fixed dimension, and they do not concern the planar simply connected problem of \cite{Ba77}.
+
+\subsection{The first crossing}
+For $n\ge8$ let $b=b_n>0$ and $p=p_n\in(0,1/3)$ be defined by
+\begin{equation}\label{model}
+ \min_{0<r\le 1/3} n\Big(1+\frac1r\Big)e^{-b(1-r^2)}=1,\qquad
+ \text{the minimum being attained at } r=p .
+\end{equation}
+The left side decreases continuously and strictly from $4n$ to zero as $b$ runs over $(0,\infty)$, so $b$ is well defined, and since $1+1/r\ge4$ we have $b\ge\log(4n)$. The logarithmic derivative $-1/(r(1+r))+2br$ of the function minimized in \eqref{model} is increasing in $r$ and positive at $r=1/3$ when $b>27/8$. Hence for $n\ge8$ the minimum is attained at a unique interior point $p$, and
+\begin{equation}\label{pb}
+ 2bp^2(1+p)=1,\qquad b=\log n+\log\Big(1+\frac1p\Big)+bp^2 .
+\end{equation}
+Eliminating $p$ from the logarithm gives $b=\log n+\frac12\log(2b)+\frac32\log(1+p)+1/(2(1+p))$. Since $p\le(2b)^{-1/2}$, this shows first that $b=\log n+O(\log\log n)$ and then that
+\begin{equation}\label{bexp}
+ p\sim(2\log n)^{-1/2},\qquad
+ b=\log n+\tfrac12\log\log n+\tfrac12\log(2e)+(2\log n)^{-1/2}+O\Big(\frac{\log\log n}{\log n}\Big).
+\end{equation}
+Put
+\begin{equation}\label{dn}
+ d_n=b-\frac{b^2(1-p^2)}{2n}+\frac{2b}{n(1-p)},\qquad L_n=\log n+\log\log n,\qquad U_n=\frac{\sqrt{n\log n}}{50}.
+\end{equation}
+For $0<r<1$ let $R_r=(1+r^n)^{1/n}$ and let
+\[
+ \cA_r=\{x\in\R^n:\ r<|x|<R_r\}
+\]
+be the spherical shell of inner radius $r$ and volume $\omega$. Finally let
+\[
+ \bb_n^*=\inf\{\bb>0:\ \lambda_\bb(E)>\lambda_\bb(B)\ \text{for some competitor }E\}.
+\]
+
+\begin{theorem}\label{main}
+There are an absolute constant $C$ and an integer $n_0$ such that for all $n\ge n_0$ the following holds.
+\begin{enumerate}
+\item If $0<\bb\le d_n-Cb^3/n^2$, then $\lambda_\bb(E)<\lambda_\bb(B)$ for every competitor $E$ that is not a translate of $B$.
+\item If $\bb\ge d_n+Cb^3/n^2$, then $\lambda_\bb(\cA_p)>\lambda_\bb(B)$ for the shell of inner radius $p=p_n$.
+\end{enumerate}
+In particular $\bb_n^*=d_n+O(b^3/n^2)$. The same estimate holds for the infimum of the couplings at which some shell $\cA_r$, $0<r<1$, has a larger eigenvalue than $B$.
+\end{theorem}
+
+Three comments are in order. First, an infimum such as $\bb_n^*$ does not by itself say that the ball is the unique maximizer below it, nor that some domain is strictly better at every coupling above it. Theorem~\ref{main} gives both statements outside the window $|\bb-d_n|\le Cb^3/n^2$. Inside the window we do not decide which of the two alternatives occurs, and we do not determine an exact threshold. Second, by \eqref{bexp},
+\[
+ \bb_n^*=\log n+\tfrac12\log\log n+\tfrac12\log(2e)+o(1),
+\]
+but the $o(1)$ here is of order $(2\log n)^{-1/2}$ and decays very slowly. The quantity $d_n$ is the formula to use in practice (Table~\ref{table} in Section~\ref{match}). Third, the first crossing among the shells $\cA_r$ is $d_n+(\frac56+o(1))b^3/n^2$ (Remark~\ref{shells}). Thus the scale $b^3/n^2$ is sharp for the error of $d_n$ as an approximation to the shell threshold.
+
+\subsection{The gain after the transition}
+Put $\cG(E)=\lambda_\bb(E)-\lambda_\bb(B)$. For $\bb>0$ and $x\le0$, with $r=e^x$, define
+\begin{equation}\label{fdef}
+ f_\bb(x)=\log n+\log\Big(1+\frac1r\Big)-\bb(1-r^2)
+   +\frac1n\Big(-\frac{\bb^2(1-r^2)^2}{2}+2\bb(1+r)\Big).
+\end{equation}
+In the next two theorems $\bb=\bb_n$ is a sequence of couplings, $n$ runs through an arbitrary infinite set of dimensions, and all limits are taken as $n\to\infty$.
+
+\begin{theorem}\label{phase}
+Suppose that $\bb\le L_n$ and $(\bb-d_n)n^2/b^6\to+\infty$. For large $n$ the function $r\mapsto f_\bb(\log r)$ has exactly two zeros in $(0,1/4)$. Let $s$ be the larger one and put
+\[
+ a_*=f_\bb'(\log s),\qquad t=s\,e^{-1/n}.
+\]
+Then
+\begin{equation}\label{gain}
+ \sup_E\cG(E)\ \sim\ \cG(\cA_t)\ \sim\ \frac{\bb a_* t^n}{n},
+\end{equation}
+where the supremum is over all competitors. If competitors $E$ satisfy $\cG(E)\ge(1-o(1))\sup\cG$, then after suitable translations
+\begin{equation}\label{shape1}
+ \big|(B_{1/3}\setminus E)\,\triangle\,B_t\big|=o(|B_t|).
+\end{equation}
+If moreover $\bb-b\to c\in(0,\infty)$, then $s/p\to\rho$ and $a_*\to\rho^2-1$, where $\rho>1$ is the solution of $(\rho^2-1)/2-\log\rho=c$.
+\end{theorem}
+
+The gains in \eqref{gain} are smaller than every fixed exponential in the dimension. The equation for $s$ fixes the radius to the precision that is needed before it is raised to the $n$th power, and replacing $s$ by an asymptotic equivalent need not preserve \eqref{gain}. Since $t^n=e^{-1}s^n$, the shift from $s$ to $t$ multiplies the $n$th power of the radius, and with it the right side of \eqref{gain}, by $e^{-1}$. It should not be read as a comparison of the gains of the two shells: the shell $\cA_s$ has $\cG(\cA_s)=o(\bb a_*s^n/n)$ (Remark~\ref{shift}). The hypothesis $(\bb-d_n)n^2/b^6\to\infty$ keeps $\bb$ above the window of Theorem~\ref{main} by a factor that tends to infinity. It is what the proof needs (see \eqref{slope}), and we make no claim closer to the window. The shape assertion \eqref{shape1} concerns the volume that is actually missing in a fixed ball. It does not assume that the missing set is connected, and it says nothing about its boundary.
+
+\begin{theorem}\label{extended}
+\textup{(1)} There is $n_1$ such that for all $n\ge n_1$ and all $0<\bb\le U_n$ every convex competitor $E$ that is not a translate of $B$ satisfies $\lambda_\bb(E)<\lambda_\bb(B)$.
+
+\noindent\textup{(2)} Suppose that $L_n\le\bb\le U_n$. For large $n$ the function $r\mapsto f_\bb(\log r)$ has exactly one zero $s$ in $(p,1)$, and \eqref{gain} holds with $a_*=f_\bb'(\log s)$ and $t=s\,e^{-1/n}$. Moreover $\bb(1-s^2)\sim\log n$. In particular, if $\bb/\log n\to c\in(1,\infty)$, then $t\to\sqrt{1-1/c}$.
+
+\noindent\textup{(3)} In the situation of \textup{(2)} or of Theorem~\ref{phase}, if competitors $E$ satisfy $\cG(E)\ge(1-o(1))\sup\cG$, then after suitable translations
+\begin{equation}\label{shape2}
+ \Big|\big((E\triangle B)\triangle B_t\big)\cap\big\{x:\ \big||x|-1\big|\ge\tfrac1{100n}\big\}\Big|=o(|B_t|).
+\end{equation}
+\end{theorem}
+
+The estimate \eqref{shape2} leaves out the collar around the unit sphere in which the volume removed from the interior has to be restored. It controls the interior and the far exterior together. The constant $1/50$ in $U_n$ is chosen for convenience. In the second phase of \cite[Conjecture 1]{AFK} the maximizer is expected to be a shell with radii that increase with the coupling. Theorems~\ref{phase} and~\ref{extended} prove an asymptotic form of this for the gain: shells attain the supremum of the gain to relative error $o(1)$, the radius $t$ of the hole is determined, and near-optimal domains have this hole in measure. We do not show that a maximizer exists, that a maximizer is a shell, or that the optimal radii are monotone.
+
+\begin{corollary}\label{core}
+Let $\bb=b+o(1)$ and let $E$ be competitors, not translates of $B$, with $\lambda_\bb(E)\ge\lambda_\bb(B)$. After suitable translations the sets $H=B_{1/3}\setminus E$ have positive volume,
+\[
+ \Big(\frac{|H|}{\omega}\Big)^{1/n}\sim p,
+ \qquad \frac{\big|\{x\in H:\ |\,|x|/p-1|>\eps\}\big|}{|H|}\longrightarrow0\quad\text{for every }\eps>0 .
+\]
+If moreover $|\bb-d_n|\le A b^3/n^2$ for some fixed $A>0$, then
+\[
+ \frac1{|H|}\int_H(|x|-p)^2\dd x=O_A\Big(\frac{b^2}{n^2}\Big).
+\]
+\end{corollary}
+
+\subsection{What is new and what is not}
+To our knowledge, none of the following has been stated before.
+\begin{enumerate}
+\item[(i)] The location of the first crossing in high dimension to within $o(1)$, and more precisely to within $O((\log n)^3/n^2)$, with the ball the unique maximizer below the lower cutoff and one fixed shell of inner radius $p_n\sim(2\log n)^{-1/2}$ strictly better above the upper cutoff (Theorem~\ref{main}).
+\item[(ii)] The location of the missing volume of every nonball competitor that ties with or beats the ball within $o(1)$ of the crossing (Corollary~\ref{core}).
+\item[(iii)] The optimal gain over the ball to relative error $o(1)$ above the transition, together with the stability of near-optimal domains, up to $\bb=\sqrt{n\log n}/50$ (Theorem~\ref{phase} and Theorem~\ref{extended}(2),(3)).
+\item[(iv)] The unique optimality of the ball among convex domains for $0<\bb\le\sqrt{n\log n}/50$ (Theorem~\ref{extended}(1)).
+\end{enumerate}
+The order of magnitude in (i) is not new in substance. The relation $\bb_n^*\sim\log n$ follows in a page or two from \cite{Zhao,Bucur} and a shell test, and the persistence of the advantage of one shell follows from the argument of \cite[Lemma 2.3]{DSZ} (Remark~\ref{leading}). The substance of (i) is the matching lower bound against arbitrary competitors at the precision of the second and third terms. It requires a price for the boundary of an arbitrary hole and for the response of the eigenfunction to it (Sections~\ref{near} to~\ref{potential}). For convex domains the methods of \cite{GKP}, \cite{BFNT,AGM} and \cite{Zhao,Bucur} reach couplings of order $\log n$. The comparison with a shell that carries a Neumann condition on its inner sphere \cite[Lemma 1]{GKP} ceases to imply optimality above an endpoint that is asymptotic to $\log n$ (Remark~\ref{mixed}, after \cite{DSZ,Sun}), and the deficit estimates for convex sets \cite[Theorem 1.2]{AGM}, which make the inequality of \cite{BFNT} quantitative, and for all sets \cite{Zhao,Bucur} carry the square of the ball eigenfunction at the center, a factor of order $e^{-\bb}$. Here the factor estimate refers to the boundary-normalized eigenfunction on the unit ball for $\bb=O(\log n)$, by \eqref{weight}. Already the convex estimate yields the logarithmic lower bound of Remark~\ref{leading} for convex competitors. Theorem~\ref{extended}(1) extends that range to $\sqrt{n\log n}/50$. We do not claim that the argument given here is the shortest route to (iv).
+
+All our results are asymptotic as $n\to\infty$ and far from effective. The proofs give no explicit $n_0$, and already the model intervals $(d_n,L_n]$ and $[L_n,U_n]$ are empty in low dimensions. In a floating-point scan of $8\le n\le60000$ they first become nonempty at $n=14427$ and $n=39578$, respectively (see the ancillary files). For shells the formulas are accurate much earlier (Table~\ref{table}). We do not determine the threshold in any fixed dimension, the maximizer after the transition, the monotonicity of the optimal radii, or the convex problem at all couplings \cite[Conjectures 1 and 3]{AFK}.
+
+\subsection{The scales, and the plan of the proof}
+Let $u$ be the first eigenfunction of the ball, normalized by $u=1$ on the unit sphere. For $\bb$ of order $\log n$ one has $u(r)^2\approx e^{-\bb(1-r^2)}$. Use $u$ as a trial function on a domain obtained from $B$ by removing a ball of radius $r$ about the center and adding the same volume in a concentric outer layer. Measure the shifted energy in units of $\bb$. The new inner boundary costs its area times $u(r)^2$, and the removed bulk energy contributes an additional term. Per unit of removed volume the two terms together are approximately $n(1+1/r)e^{-\bb(1-r^2)}$. Volume restored outside the unit sphere is worth approximately one per unit volume. For a shell this heuristic predicts an advantage when the cost is below one. Minimizing over $r$ leads to \eqref{model}.
+
+Two obstacles stand in the way of turning this computation into a theorem. A general competitor need not have any identifiable hole. And even for shells the eigenfunction adjusts near the inner boundary, which changes the optimal radius by more than the accuracy needed in \eqref{gain}. The proof has four steps.
+\begin{enumerate}
+\item[(a)] The enclosure argument of \cite{Zhao,Bucur}, with the radial weight kept in place, forces every competitor that is at least as good as the ball to be extraordinarily close to a ball in perimeter and, by the quantitative isoperimetric inequality, in measure (Sections~\ref{first} and~\ref{near}).
+\item[(b)] After a centering that removes translations, a single vector field measures the signed thickness of the competitor near the unit sphere, pays for protrusions and incursions by the isoperimetric inequality on spheres, and points inward in a core around the center. Its divergence prices missing volume in the core without identifying any boundary component (Sections~\ref{near} and~\ref{cal}).
+\item[(c)] A correction of the trial function by the length of the gradient of a Newtonian potential of the missing set accounts for the adjustment of the eigenfunction near an arbitrary inner boundary (Section~\ref{potential}).
+\item[(d)] The cost per unit volume of a spherical hole and the pointwise density produced by the vector field are related by a derivative (identity \eqref{density}). This derivative is the source of the factor $e^{-1/n}$ in the radius $t$. A supporting line for the logarithm of the density, as a function of $\log r$, then gives the sharp gain and charges every misplaced part of the missing volume (Sections~\ref{match} to~\ref{post}).
+\end{enumerate}
+Section~\ref{extend} repeats the steps with explicit exponential bounds in place of the soft notion of smallness used before, for couplings up to $U_n$, where the hole is no longer small and the errors on spheres near the unit sphere have to be controlled by caps of angle close to $\pi/2$.
+
+\subsection{Inputs}
+The comparison with a least-perimeter enclosure appears in Zhao's preprint \cite{Zhao} of 1 December 2026 and in the joint preprint \cite{Bucur} of 21 December 2026. Zhao used it to show that in every dimension the ball maximizes the first Robin eigenvalue at fixed perimeter, with an explicit deficit \cite[Theorem 1.1]{Zhao}. The same theorem is \cite[Theorem A]{Bucur}. That paper adds the fixed-volume consequence at small coupling \cite[Corollary B]{Bucur} and a second proof of the estimate for inner parallel sets, which uses the extended Minkowski inequality of Agostiniani, Fogagnolo and Mazzieri \cite[Theorem 1.1]{AFM} in place of a Brunn--Minkowski inequality for capacities. Both papers start from the test function of Bucur, Ferone, Nitsch and Trombetti for convex sets, the eigenfunction of a ball composed with the distance to the boundary \cite{BFNT}. We use four steps of \cite{Zhao} and \cite{Bucur}: the inner parallel sets of a least-perimeter enclosure are outward minimizing \cite[Lemma 2.1]{Zhao}, \cite[Lemma 2.5]{Bucur}, the coarea identity \cite[Lemma 2.2]{Zhao}, \cite[Lemma 2.6]{Bucur}, the comparison of the perimeters of the parallel sets with those of balls \cite[Proposition 2.4]{Zhao}, \cite[Proposition 2.7]{Bucur}, and the transfer of the boundary integral to the enclosure \cite[Lemma 3.2]{Zhao}, \cite[Lemma 3.2]{Bucur}. The persistence of the advantage of a shell is the argument of \cite[Lemma 2.3]{DSZ} with the radial weights raised to the power $n-1$.
+
+Several of these preprints are recent and unrefereed. We therefore prove all results from these preprints needed for our theorems (Sections~\ref{first} and~\ref{match} and Appendix~\ref{geometry}, which follows \cite[Appendix A]{Bucur}), and use no interval computations from \cite{DSZ}. Besides classical facts the proofs rest on two published theorems, the extended Minkowski inequality \cite{AFM} and the quantitative isoperimetric inequality of Figalli, Maggi and Pratelli with its explicit constant \cite{FMP}.
+
+\subsection{Conventions}
+All logarithms are natural, and $m=n-1$. The letters $C$, $c$, with or without indices, denote positive constants whose value may change from one occurrence to the next. Unless a dependence is indicated, these constants and those implied by $O(\cdot)$ are absolute, in particular independent of the domain, and estimates with $\bb$ in a specified range are uniform in that range. Limits are taken as $n\to\infty$, where $n$ may run through any infinite set of dimensions. A family of nonnegative quantities, which may depend on $n$, on $\bb$ in a specified range and on a competitor, is called \emph{negligible} if it is bounded by $\eps_n^n$ for a sequence $\eps_n\to0$ that depends on nothing else. Sums of boundedly many negligible quantities, fixed positive powers of them, and their products with powers of $n$ or with $C^n$ are negligible. The statements proved for all sufficiently large $n$ are obtained by contradiction: a sequence of dimensions, couplings and competitors violating one of them would contradict the estimates below, which hold along every such sequence. Statements that bound $\lambda_\bb(E)$ from above use only that $E$ is a bounded open set with Lipschitz boundary and remain valid when $E$ is not connected.
+
+\section{Radial estimates}\label{radial}
+Fix $\bb>0$ and write $\lambda_\bb(B)=-k^2$ with $k>0$. Let $u>0$ be the radial solution of
+\[
+ u''+\frac mr\,u'=k^2u,\qquad u'(0)=0,\qquad u(1)=1 .
+\]
+Its restriction to $B$ is the first eigenfunction of the ball, so $u'(1)=\bb$. The solution extends to all $r\ge0$, where it is the average of $e^{kr\,\theta\cdot e_1}$ over $\theta\in\sph$ divided by the same average at $r=1$. Put
+\[
+ q=\frac{u'}{u},\qquad w=u^2,\qquad \kappa=\frac{q'(1)}{\bb}.
+\]
+The representation gives $0\le q<k$ and, by strict logarithmic convexity, $q'>0$ on $[0,\infty)$, see \cite[Lemma 2.8]{Bucur} and also \cite[Lemma 2.3]{Zhao}. The function $q$ satisfies the Riccati equation, which we also use in integrated form:
+\begin{equation}\label{q}
+ q'=k^2-q^2-\frac{mq}{r},\qquad \frac{q(r)}{r}=\frac{k^2}{n}-\int_0^1 y^{n-1}q(ry)^2\dd y .
+\end{equation}
+The second identity follows by integrating $(r^mq)'=r^m(k^2-q^2)$ from $0$ to $r$. We record three consequences. Since $0\le q\le q(1)=\bb$ on $[0,1]$, the second identity at $r=1$ gives
+\begin{equation}\label{ksq}
+ n\bb\le k^2\le n\bb+\bb^2 .
+\end{equation}
+The first identity at $r=1$ gives
+\begin{equation}\label{kappa}
+ \kappa=\frac{k^2}{\bb}-\bb-m .
+\end{equation}
+Finally $(r^mu')'=k^2r^mu$ gives
+\begin{equation}\label{flux}
+ (r^mwq)'=r^mw\,(k^2+q^2).
+\end{equation}
+
+\begin{lemma}\label{radlem}
+Let $0<\bb\le n/2$. For $0\le r\le2$,
+\begin{align}
+ \frac{q(r)}r&=\bb+\frac{\bb^2}{n}(1-r^2)+O\Big(\frac{\bb^2(1+\bb)}{n^2}\Big),\label{qr}\\
+ \log w(r)&=\bb(r^2-1)-\frac{\bb^2}{2n}(1-r^2)^2+O\Big(\frac{\bb^2(1+\bb)|1-r|}{n^2}\Big),\label{weight}\\
+ q'(r)&=\bb+\frac{\bb^2}{n}(1-3r^2)+O\Big(\frac{\bb^2(1+\bb)}{n^2}\Big).\label{qp}
+\end{align}
+In particular $\kappa=1-2\bb/n+O(\bb(1+\bb)/n^2)$. Moreover, for all $r\ge0$,
+\begin{equation}\label{crude}
+ 0\le q'(r)\le\frac{q(r)}r\le\frac{k^2}{n}\le\bb\Big(1+\frac\bb n\Big),\qquad w(0)\ge\exp\Big(-\bb\Big(1+\frac\bb n\Big)\Big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{q} and \eqref{ksq}, $q(r)/r\le k^2/n\le\bb(1+\bb/n)$. Differentiating $q(r)=rk^2/n-r\int_0^1y^{n-1}q(ry)^2\dd y$ gives
+\begin{equation}\label{qprime}
+ q'(r)=\frac{q(r)}{r}-2r\int_0^1y^nq(ry)q'(ry)\dd y ,
+\end{equation}
+and the last integral is nonnegative. This proves the chain of inequalities in \eqref{crude}, and the bound for $w(0)$ follows from $\log w(0)=-2\int_0^1q$.
+
+Let $r\le2$. The integral in \eqref{q} is at most $r^2\bb^2(1+\bb/n)^2/(n+2)=O(\bb^2/n)$. Comparing with its value at $r=1$ we get $q(r)=r(\bb+O(\bb^2/n))$ on $[0,2]$. Substituting this into the integral gives
+\[
+ \int_0^1y^{n-1}q(ry)^2\dd y=\frac{r^2\bb^2}{n}+O\Big(\frac{\bb^2(1+\bb)}{n^2}\Big),
+\]
+and subtracting the value at $r=1$ proves \eqref{qr}. Integrating $2q$ from $1$ to $r$ gives \eqref{weight}. By \eqref{crude} and $q=r(\bb+O(\bb^2/n))$ the integral in \eqref{qprime} is $O(\bb^2/n)$, hence $q'=\bb+O(\bb^2/n)$ on $[0,2]$. Using this and \eqref{qr} once more in \eqref{qprime} gives $q'(r)=q(r)/r-2r^2\bb^2/n+O(\bb^2(1+\bb)/n^2)$, which is \eqref{qp}. The statement on $\kappa$ is \eqref{qp} at $r=1$.
+\end{proof}
+
+\section{Competitors are close to the ball in perimeter}\label{first}
+Let $E$ be a competitor with $\lambda_\bb(E)\ge\lambda_\bb(B)=-k^2$. By \eqref{rayleigh}, for every $\varphi\in H^1(E)$,
+\begin{equation}\label{test}
+ \int_E\big(|\nabla\varphi|^2+k^2\varphi^2\big)\dd x\ \ge\ \bb\int_{\partial E}\varphi^2\dd\cH^m .
+\end{equation}
+The constant function and \eqref{ksq} give
+\begin{equation}\label{consttest}
+ \frac{P(E)}{S}\le\frac{k^2}{n\bb}\le1+\frac\bb n .
+\end{equation}
+Here and below $P$ denotes perimeter. Let $\Ehat$ be a least-perimeter enclosure of $E$, that is, a bounded open set of finite perimeter that contains $E$ and has the least perimeter among all bounded sets of finite perimeter containing $E$. Define $\Rhat$ by $P(\Ehat)=S\Rhat^m$ and put
+\[
+ \zeta(x)=\Rhat-\dist(x,\R^n\setminus\Ehat)\qquad(x\in\Ehat).
+\]
+Since $|\Ehat|\ge\omega$ and $P(\Ehat)\le P(E)$, the isoperimetric inequality and \eqref{consttest} give $1\le\Rhat\le(1+\bb/n)^{1/m}$. By Proposition~\ref{enclosure} in Appendix~\ref{geometry}, $0\le\zeta\le\Rhat$, $|\nabla\zeta|=1$ almost everywhere in $\Ehat$, and the image $\mu$ of the Lebesgue measure on $\Ehat$ under $\zeta$ satisfies
+\begin{equation}\label{geom}
+ 0\le\mu\le\sigma,\qquad \sigma=S\,r^m\dd r\ \text{ on }[0,\Rhat].
+\end{equation}
+This is the comparison of \cite[Proposition 2.4]{Zhao} and \cite[Proposition 2.7]{Bucur}.
+
+\begin{lemma}\label{tiny}
+Let $0<\bb\le L_n$ and let $E$ be a competitor satisfying \eqref{test}. Then $P(E)/S-1$ is negligible.
+\end{lemma}
+\begin{proof}
+Let $\tilde u=u(\zeta)/u(\Rhat)$ in $\Ehat$ and $\tilde u=1$ outside. This function is Lipschitz, $0<\tilde u\le1$, and $|\nabla\tilde u|=q(\zeta)\tilde u$ almost everywhere in $\Ehat$. We use it in \eqref{test}.
+
+\emph{The boundary term.} We claim that
+\begin{equation}\label{bdry}
+ \int_{\partial E}\tilde u^2\dd\cH^m\ \ge\ P(\Ehat)+\frac{w(0)}{w(\Rhat)}\big(P(E)-P(\Ehat)\big)-\int_{\Ehat\setminus E}2q(\zeta)\tilde u^2\dd x .
+\end{equation}
+This is the boundary estimate of \cite[Lemma 3.2]{Zhao}, with the profile used here, and follows directly from \cite[Lemma 3.2, (3.4)]{Bucur}. For the proof put $\varsigma=\tilde u^2-w(0)/w(\Rhat)$, so that $0\le\varsigma\le1$, and consider the function $\Phi=(1-\varsigma)\one_{\Ehat}+\varsigma\one_E$ of bounded variation. It equals one on $E$, vanishes outside $\Ehat$ and takes values in $[0,1]$. Each of its superlevel sets $\{\Phi>y\}$, $0<y<1$, is a bounded set containing $E$, so its perimeter is at least $P(\Ehat)$, and the coarea formula gives $|D\Phi|(\R^n)\ge P(\Ehat)$. On the other hand, by the product rule,
+\[
+ |D\Phi|(\R^n)\le\int(1-\varsigma)\dd|D\one_{\Ehat}|+\int_{\partial E}\varsigma\dd\cH^m+\int_{\Ehat\setminus E}|\nabla\varsigma|\dd x ,
+\]
+and $1-\varsigma=w(0)/w(\Rhat)$ on the boundary of $\Ehat$, where $|D\one_{\Ehat}|$ is concentrated. Since $|\nabla\varsigma|=2q(\zeta)\tilde u^2$, this is \eqref{bdry}.
+
+\emph{The bulk term.} By \eqref{flux}, for the ball of radius $\Rhat$,
+\begin{equation}\label{ballenergy}
+ \int(k^2+q^2)w\dd\sigma=S\Rhat^m\,w(\Rhat)q(\Rhat)=P(\Ehat)\,w(\Rhat)\,q(\Rhat).
+\end{equation}
+Let $\gamma=\sigma-\zeta_\#(\dd x|_E)$. By \eqref{geom} it is a nonnegative measure on $[0,\Rhat]$, the sum of $\sigma-\mu$ and of the image of the Lebesgue measure on $\Ehat\setminus E$, and its total mass is $\omega(\Rhat^n-1)$. The left side of \eqref{test} for $\tilde u$ is $w(\Rhat)^{-1}\int(k^2+q^2)w\dd(\sigma-\gamma)$. Inserting \eqref{bdry} and \eqref{ballenergy} into \eqref{test} and multiplying by $w(\Rhat)$ we obtain
+\begin{multline*}
+ \int(k^2+q^2)w\dd(\sigma-\mu)+\int_{\Ehat\setminus E}\big(k^2+q^2-2\bb q\big)(\zeta)\,w(\zeta)\dd x+\bb w(0)\big(P(E)-P(\Ehat)\big)\\
+ \le\big(q(\Rhat)-\bb\big)w(\Rhat)P(\Ehat).
+\end{multline*}
+Both coefficients on the left are at least $k^2-\bb^2$, because $k^2+q^2-2\bb q=k^2-\bb^2+(q-\bb)^2$. Hence
+\begin{equation}\label{retained}
+ \frac{k^2-\bb^2}{\bb}\int w\dd\gamma+w(0)\big(P(E)-P(\Ehat)\big)
+ \le\frac{q(\Rhat)-\bb}{\bb}\,w(\Rhat)P(\Ehat)\le(1+o(1))\,\gamma([0,\Rhat]).
+\end{equation}
+For the last step note that $q(\Rhat)-\bb\le\bb(1+\bb/n)(\Rhat-1)$ by \eqref{crude}, that $w(\Rhat)=1+o(1)$ and $P(\Ehat)\le S(1+\bb/n)$, and that $\gamma([0,\Rhat])=\omega(\Rhat^n-1)\ge S(\Rhat-1)$.
+
+\emph{Conclusion.} Fix $0<r_0<1$. Since $\gamma\le\sigma$, the mass of $\gamma$ on $[0,r_0]$ is at most $\omega r_0^n$. On $[r_0,\Rhat]$ we have $w\ge w(r_0)$, and $(k^2-\bb^2)/\bb\ge n-\bb$ by \eqref{ksq}. By \eqref{weight}, $(n-\bb)w(r_0)\to\infty$ uniformly for $\bb\le L_n$. Hence \eqref{retained} gives $\gamma([r_0,\Rhat])\le\frac12\gamma([0,\Rhat])$ for large $n$, and therefore
+\[
+ \omega(\Rhat^n-1)=\gamma([0,\Rhat])\le2\omega r_0^n .
+\]
+As $r_0$ was arbitrary, $\Rhat^n-1$ is negligible. Finally \eqref{retained} and \eqref{crude} give
+\[
+ \frac{P(E)}{S}-1=\frac{P(E)-P(\Ehat)}{S}+\Rhat^m-1\le\Big(1+\frac{2}{n\,w(0)}\Big)(\Rhat^n-1),\qquad \frac1{w(0)}=O(n\log n),
+\]
+which proves the lemma.
+\end{proof}
+
+Lemma~\ref{tiny} is the enclosure argument of \cite[Section 3]{Zhao} and \cite[Section 3 and Remark 1.1]{Bucur} with two changes. We use the radial profile of the unit ball, which has the volume of $E$. The ball in \cite{Zhao,Bucur} has the perimeter of $E$. And in \eqref{retained} the radial weight is kept where the missing mass lies, instead of being replaced by its minimum $w(0)$.
+
+\section{Centering and angular estimates}\label{near}
+Integrals over $\sph$ use the uniform probability measure $\tau$. In polar coordinates $x=r\theta$ we write
+\[
+ \dd V=\frac{\dd x}{S}=r^m\dd r\dd\tau,\qquad \dd A=\frac{\dd\cH^m}{S},
+\]
+so that $\int_B\dd V=1/n$ and the unit sphere has $A$-measure one. For a competitor $E$, placed as specified below, let
+\[
+ e=\one_E-\one_B,\qquad
+ \cC=\Big\{x:\ \big||x|-1\big|<\frac1{100n}\Big\},\qquad
+ h(\theta)=\int_{1-1/(100n)}^{1+1/(100n)}e(r\theta)\,r^m\dd r .
+\]
+We call $\cC$ the collar and $h$ the signed thickness of $E$ in the collar. On $\partial E$ we decompose the outer unit normal as $\nu=\nu_r\theta+\nu_\perp$ with $\nu_r=\nu\cdot\theta$ and $\nu_\perp\perp\theta$. Let
+\[
+ v(r)=\int_{\sph}|e(r\theta)|\dd\tau(\theta)
+\]
+be the fraction of the sphere of radius $r$ occupied by the error set $E\triangle B$.
+
+\begin{lemma}\label{center}
+Let $E$ be competitors for which $P(E)/S-1$ is negligible. After suitable translations, $|E\triangle B|/\omega$ is negligible,
+\begin{equation}\label{moment}
+ \int_{\sph}h(\theta)\,\theta\dd\tau(\theta)=0,
+\end{equation}
+the quantity $\int_{\partial E}(1-\nu_r)\dd A$ is negligible, and there is a negligible $\delta_n$ with
+\begin{equation}\label{sections}
+ r^mv(r)\le\delta_n\qquad\text{for almost every } r\ge\tfrac13\text{ with }|r-1|\ge\tfrac1{100n} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{A first translate.} By the quantitative isoperimetric inequality of Figalli, Maggi and Pratelli \cite[Theorem 1.1]{FMP}, with the constant $C_0(n)=181\,n^7(2-2^{(n-1)/n})^{-3/2}$ given after its statement, there is a translate of $E$, again denoted by $E$, with
+\[
+ \frac{|E\triangle B|}{\omega}\le2\,C_0(n)\Big(\frac{P(E)}{S}-1\Big)^{1/2}.
+\]
+Since $C_0(n)=O(n^{17/2})$, the left side is negligible.
+
+\emph{Centering.} Put $\eps=|E\triangle B|/S$. If $\eps=0$ then $E=B$ and there is nothing to prove. Otherwise, for $y\in\R^n$ let
+\[
+ \Xi_E(y)=\int_{\sph}\theta\int_{1-1/(100n)}^{1+1/(100n)}\one_E(y+r\theta)\,r^m\dd r\dd\tau(\theta)\in\R^n .
+\]
+This map is continuous, by the continuity of translations in $L^1$, and $|\Xi_E(y)-\Xi_B(y)|\le\eps$ for all $y$. For $|y|\le1/(200n)$ the ray from $y$ in the direction $\theta$ leaves $B$ at the distance $\varrho(\theta)=-y\cdot\theta+(1-|y|^2+(y\cdot\theta)^2)^{1/2}$, which lies in the range of integration. Hence $\Xi_B(y)=\int\theta\,\varrho(\theta)^n/n\dd\tau$, and since $\varrho^n=1-n\,y\cdot\theta+O(n^2|y|^2)$ and $\int\theta\otimes\theta\dd\tau$ is the identity divided by $n$,
+\[
+ \Xi_B(y)=-\frac yn+O(n|y|^2).
+\]
+For large $n$ we have $3n\eps\le1/(200n)$, and on the sphere $|y|=3n\eps$ we get $\Xi_E(y)\cdot y\le|y|\,(-3\eps+\eps+O(n^3\eps^2))<0$, because $n^3\eps\to0$. A continuous vector field on a closed ball that points strictly inward on the boundary has a zero in the ball, by Brouwer's theorem. Let $y_0$ be such a zero and replace $E$ by $E-y_0$. Since $\int\theta\int\one_B(r\theta)r^m\dd r\dd\tau=0$ by symmetry, \eqref{moment} holds. The translation increases $|E\triangle B|/\omega$ by at most $|B\triangle(B+y_0)|/\omega\le n|y_0|\le3n^2\eps$, so this quantity remains negligible.
+
+\emph{The normal.} The field $\theta=x/|x|$ has divergence $m/r$. The divergence theorem on $E$ and on $B$ gives
+\[
+ \int_{\partial E}\nu_r\dd A=m\int_E\frac{\dd V}{r}=1+m\int\frac er\dd V ,
+\]
+and therefore
+\begin{equation}\label{normal}
+ \int_{\partial E}(1-\nu_r)\dd A=\frac{P(E)}{S}-1-m\int\frac er\dd V .
+\end{equation}
+The integral of $1/r$ over a set of given volume is largest for the centered ball of that volume, so $m\int|e|/r\dd V\le(|E\triangle B|/\omega)^{m/n}$. Thus \eqref{normal} is negligible.
+
+\emph{Counting crossings.} On each annulus $1/j\le r\le j$, $j=2,3,\ldots$, radial projection is Lipschitz. By the area formula, almost every ray has only finitely many boundary intersections there and avoids the images of the exceptional points of the Lipschitz charts where the graph is not differentiable or $\nu_r=0$. At each remaining intersection the ray is transverse to the graph, so $r\mapsto\one_E(r\theta)$ jumps. These conclusions hold on all these annuli simultaneously for almost every $\theta$. Call such a point an \emph{entry} if $\nu_r<0$, that is, if the ray enters $E$ there as $r$ increases. The area formula for the radial projection of $\partial E$ onto $\sph$, whose Jacobian is $|\nu_r|r^{-m}$, gives by monotone convergence as $j\to\infty$
+\begin{equation}\label{entries}
+ \int_{\partial E}(-\nu_r)_+\dd A=\int_{\sph}\ \sum_{\text{entries } r\theta}r^m\dd\tau(\theta).
+\end{equation}
+Since $(-\nu_r)_+\le1-\nu_r$, the left side is negligible. Now let $r\ge1+1/(100n)$ and $r\theta\in E$. Either the ray stays in $E$ on the whole interval $[r-1/(200n),r]$, which contributes at least $cr^m/n$ to $\int|e(y\theta)|y^m\dd y$, or it has an entry in this interval, which contributes at least $cr^m$ to the sum in \eqref{entries}. For $\frac13\le r\le1-1/(100n)$ and $r\theta\notin E$ the same alternative holds on the interval $[r,r+1/(200n)]$, where the ray either stays outside $E$ or has an entry. Integrating over $\theta$ we find
+\[
+ r^mv(r)\le C\Big(\frac{n|E\triangle B|}{S}+\int_{\partial E}(-\nu_r)_+\dd A\Big),
+\]
+and the right side is negligible.
+\end{proof}
+
+The estimate \eqref{sections} says that almost every nonempty error section outside the collar at radii $r\ge1/3$ has very small measure on its sphere, and hence a very large perimeter in comparison with its measure. Let $I(r)$ denote the perimeter in $\sph$ of the section $\{\theta:\ r\theta\in E\triangle B\}$, divided by $S$. Under \eqref{sections} there are numbers $M_n\to\infty$, depending only on $\delta_n$, such that
+\begin{equation}\label{angular}
+ I(r)\ge n\,M_n\,r\,v(r)\qquad\text{for almost every } r\ge\tfrac13\text{ with }|r-1|\ge\tfrac1{100n} .
+\end{equation}
+Indeed, by the isoperimetric inequality on the sphere \cite{Sch}, in the perimeter formulation of \cite[Section 5.5, (5.35)]{Fusco}, $I(r)$ is at least the normalized perimeter of a spherical cap of measure $v(r)$, of geodesic radius $\vartheta$ say. By \eqref{sections}, $v(r)<1/2$, so $\vartheta<\pi/2$. A cap of radius $\vartheta$ in $\sph$ has measure $c_m\int_0^\vartheta\sin^{m-1}$ and perimeter $c_m\sin^{m-1}\vartheta$, with $c_m\ge1/\pi$. Since
+\begin{equation}\label{capderiv}
+ \frac{\dd}{\dd\vartheta}\big(\tan\vartheta\,\sin^{m-1}\vartheta\big)=m\sin^{m-1}\vartheta+\frac{\sin^{m+1}\vartheta}{\cos^2\vartheta}\ \ge\ m\sin^{m-1}\vartheta ,
+\end{equation}
+the ratio of perimeter to measure is at least $m\cot\vartheta$. Integrating $\sin^{m-1}$ over $[\vartheta/2,\vartheta]$ and using $\sin y\ge2y/\pi$ shows that the measure of the cap is at least $(\vartheta/(2\pi))^m$. Hence $\vartheta\le2\pi v(r)^{1/m}\le2\pi\delta_n^{1/m}/r$, which tends to zero uniformly, and $I(r)\ge m\cot\vartheta\,v(r)\ge m\,v(r)/(2\vartheta)$ gives \eqref{angular}. The coarea formula on $\partial E$ for the function $x\mapsto|x|$, whose tangential gradient has length $|\nu_\perp|$, gives for every nonnegative function $\phi$ of $r$
+\begin{equation}\label{coarea}
+ \int_{\partial E}\phi(r)\,|\nu_\perp|\dd A\ \ge\ \int_0^\infty\phi(r)\,r^{m-1}I(r)\dd r .
+\end{equation}
+
+\begin{lemma}\label{z}
+Let $n\ge3$ and let $h$ be a bounded measurable function on $\sph$ with $\int h\,\theta\dd\tau=0$ and mean $\bar h=\int h\dd\tau$. There is a continuous tangential vector field $Z$ on $\sph$ with
+\[
+ \Div_{\sph}Z=n(h-\bar h),\qquad
+ \int|Z|^2\dd\tau\le\frac n2\int h^2\dd\tau,
+ \qquad \|Z\|_\infty\le\frac{\pi n\,\|h\|_\infty}{2\sqrt{n-2}} .
+\]
+For the signed thickness $h$ of Lemma~\ref{center} one has $\|h\|_\infty\le3/(100n)$, hence $\|Z\|_\infty\le1/(20\sqrt{n-2})$.
+\end{lemma}
+\begin{proof}
+Let $\Delta$ be the Laplace--Beltrami operator of $\sph$ and take $Z=-n\nabla(-\Delta)^{-1}(h-\bar h)$. The first property is immediate, and continuity follows from elliptic regularity. The function $h-\bar h$ is orthogonal to the spherical harmonics of degrees zero and one, and those of degree two have eigenvalue $2n$. Hence $\int|Z|^2\dd\tau=n^2\int(h-\bar h)(-\Delta)^{-1}(h-\bar h)\dd\tau\le\frac n2\int h^2\dd\tau$.
+
+For the uniform bound let $P_y=e^{y\Delta}$ be the heat semigroup and $K=n-2$, so that the Ricci curvature of $\sph$ is $K$ times the metric. The gradient estimate of Bakry and \'Emery states that $|\nabla P_y\phi|^2\le e^{-2Ky}P_y|\nabla\phi|^2$. It follows by differentiating $y\mapsto e^{-2Ky}P_y|\nabla P_{y_0-y}\phi|^2$ and using Bochner's formula. For bounded $\phi$ and $0<y<y_0$ apply it to $P_{y_0-y}\phi$, multiply by $2e^{2Ky}$ and integrate over $y\in(0,y_0)$. Since $\frac{\dd}{\dd y}P_y(P_{y_0-y}\phi)^2=2P_y|\nabla P_{y_0-y}\phi|^2$, this gives
+\[
+ \frac{e^{2Ky_0}-1}{K}\,|\nabla P_{y_0}\phi|^2\le P_{y_0}(\phi^2)-(P_{y_0}\phi)^2\le\|\phi\|_\infty^2 .
+\]
+Because $(-\Delta)^{-1}(\phi-\bar\phi)=\int_0^\infty(P_y\phi-\bar\phi)\dd y$ and $\int_0^\infty(e^{2y}-1)^{-1/2}\dd y=\pi/2$, we conclude that $|\nabla(-\Delta)^{-1}(\phi-\bar\phi)|\le\pi\|\phi\|_\infty/(2\sqrt K)$. We apply this to $\phi=h$ itself. The bound for the signed thickness holds because the radial integral of $r^m$ over the collar is at most $3/(100n)$.
+\end{proof}
+
+\section{A comparison field that is reversed in the core}\label{cal}
+In this section and the next the profile $u$ is kept on $[0,11/10]$ and continued by the constant $u(11/10)$ for $r\ge11/10$. We write $w=u^2$ and $q=u'/u$ for this modified profile, so that $q=0$ for $r>11/10$, and
+\[
+ g=\frac{k^2u^2+u'^2}{\bb}=\frac{w\,(k^2+q^2)}{\bb} .
+\]
+For a competitor $E$ let
+\begin{equation}\label{Edef}
+ \cE(E)=\int_{\partial E}w\dd A-\int_Eg\dd V .
+\end{equation}
+Testing \eqref{test} with the modified $u$ shows that $\cE(E)\le0$ whenever $E$ satisfies \eqref{test}, and $\cE(B)=0$ because $\int_Bg\dd V=1$ by \eqref{flux}. Before the constant continuation of $u$, the quantity $\cE$ agrees, after scaling by $k$ and up to a positive factor, with the weighted isoperimetric functional of Ferone, Nitsch and Trombetti \cite[(10)]{FNT}. Those authors used a barycenter normalization and the gap of the spherical harmonics of degree two \cite[Lemma 2.4]{FNT} to prove that the ball is a local maximizer \cite[Theorem 1.4 and Corollary 1.1]{FNT}. The next lemma bounds $\cE$ from below under the smallness and centering assumptions of Lemma~\ref{center}. Holes and remote pieces are allowed, and Lipschitz regularity suffices. For $0<r\le1/3$ let
+\begin{equation}\label{Ddef}
+ D_-(r)=w(r)\Big(\frac mr+2q(r)+\frac{k^2+q(r)^2}{\bb}\Big).
+\end{equation}
+
+\begin{lemma}\label{calibration}
+Let $0<\bb\le L_n$, and let $E$ be competitors that satisfy the conclusions of Lemma~\ref{center}. Put
+\[
+ H=\{x\notin E:\ |x|\le\tfrac13\},\qquad \cT=\{x\notin\cC:\ |x|>\tfrac13\},\qquad \xi_n=n|\bar h| .
+\]
+Then $\xi_n\le|E\triangle B|/\omega$ is negligible, and for all sufficiently large $n$
+\begin{align}
+ \cE(E)\ \ge{}&\int_H(D_--\kappa-\xi_n)\dd V
+     +\frac12\int_{\cT}|e|\dd V
+     +\frac n{20}\int h^2\dd\tau
+      +\frac1{100}\int_{\partial E\cap\cC}(1-\nu_r)\dd A\nonumber\\
+ &+\int_{\partial E\cap\{|x|<1/3\}}w\,(1+\nu_r)\dd A .\label{calibrationeq}
+\end{align}
+\end{lemma}
+\begin{proof}
+\emph{The field.} Let $Z$ be the field of Lemma~\ref{z} for the signed thickness $h$, extended to $\R^n\setminus\{0\}$ so as to be constant along rays. Let
+\[
+ \psi(r)=
+ \begin{cases}
+ \min\big(\pi,\tfrac{3\pi}2(1-r)\big),&r\le1,\\[2pt]
+ \min\big(\tfrac\pi2,\tfrac{3\pi}2(r-1)\big),&r\ge1,
+ \end{cases}
+\]
+and fix a Lipschitz function $\chi$ of $r$ with $0\le\chi\le1$, equal to one for $|r-1|\le1/40$ and to zero for $|r-1|\ge1/20$. Put
+\[
+ \fc=\cos\psi-\tfrac{13}{20}\chi^2|Z|^2,\qquad
+ Y=w\,(\fc\,\theta+\chi Z),\qquad
+ \fs=\tfrac16\sin\psi .
+\]
+Thus $\fc=-1$, $\fs=0$ and $Y=-w\theta$ for $r\le1/3$: the field is reversed in the core. We claim that for large $n$, at every point and for every unit vector $\nu=\nu_r\theta+\nu_\perp$,
+\begin{equation}\label{vector}
+ w\ \ge\ Y\cdot\nu+w\,\fs\,|\nu_\perp|+\tfrac1{20}\one_{\cC}\,w\,(1-\nu_r).
+\end{equation}
+Where $\chi=0$ this follows from the Cauchy--Schwarz inequality, since $\cos^2\psi+\fs^2\le1$. Where $\chi\ne0$ we have $|r-1|<1/20$, hence $\psi<3\pi/40$ and $v_0:=\cos\psi\ge0.97$. Put $z=\chi|Z|\le1/10$ and $\iota=\frac1{20}\one_{\cC}$. By the Cauchy--Schwarz inequality it suffices that $(\fc-\iota)^2+(z+\fs)^2\le(1-\iota)^2$. This holds because
+\[
+ (1-\iota)^2-(v_0-\iota)^2\ge0.9\sin^2\psi,\qquad
+ (v_0-\iota)^2-(\fc-\iota)^2\ge1.18\,z^2,\qquad
+ (z+\fs)^2\le1.15\,z^2+0.22\sin^2\psi .
+\]
+The first inequality uses $1-\cos\psi\ge\frac12\sin^2\psi$ and $1+v_0-2\iota\ge1.87$, the second $v_0-\fc=\frac{13}{20}z^2$ and $v_0+\fc-2\iota\ge1.83$, and the third the inequality $(z+\fs)^2\le1.15\,z^2+(1+1/0.15)\,\fs^2$. For $|x|<1/3$ the difference of the two sides of \eqref{vector} is exactly $w(1+\nu_r)$.
+
+\emph{The divergence.} Let $D=\Div Y-g$. Since $Z$ is tangential and constant along rays,
+\begin{equation}\label{D}
+ D=w\Big[\Big(\frac mr+\frac{w'}{w}\Big)\fc+\partial_r\fc+\frac\chi r\,n(h-\bar h)\Big]-g .
+\end{equation}
+For $r\le1/3$ this is $-D_-$. We apply the divergence theorem to $Y$ on $E$ and on $B$. This is legitimate: near the origin $Y$ is bounded with integrable divergence, and elsewhere one may first replace $h$ by its image under the heat semigroup of the sphere, for which $Z$ is smooth, and pass to the limit, in which the fields converge uniformly and their divergences in $L^1$. At $r=1$ we have $w=1$ and $Y\cdot\theta=1-\frac{13}{20}|Z|^2$, and $\int_Bg\dd V=1$. Hence $\int_BD\dd V=-\frac{13}{20}\int|Z|^2\dd\tau$, and integrating \eqref{vector} over $\partial E$ gives
+\begin{align}
+ \cE(E)\ \ge{}&-\frac{13}{20}\int|Z|^2\dd\tau+\int e\,(D+\kappa)\dd V
+ +\int_{\partial E}w\,\fs\,|\nu_\perp|\dd A\nonumber\\
+ &+\frac1{20}\int_{\partial E\cap\cC}w\,(1-\nu_r)\dd A+\int_{\partial E\cap\{|x|<1/3\}}w\,(1+\nu_r)\dd A .\label{master}
+\end{align}
+Here we have added $\kappa\int e\dd V=0$, which is the volume constraint. In the core $e=-\one_H$ and $D=-D_-$, so the core contributes $\int_H(D_--\kappa)\dd V$ to the second term.
+
+\emph{Outside the collar.} For $\frac13\le r\le\frac12$ we have $e\le0$, $\cos\psi\le-1/\sqrt2$, $\chi=0$ and $0\le\partial_r\cos\psi\le3\pi/2$. Since $g\ge0$ and $n\,w(1/3)\to\infty$ by \eqref{weight}, \eqref{D} gives $D+\kappa\le-1$ for large $n$, and hence $e(D+\kappa)\ge|e|$ there. For $r\ge\frac12$ outside the collar we claim that
+\begin{equation}\label{tails}
+ |D+\kappa|+1\le C\,n\,w\,\fs .
+\end{equation}
+Consider first $\frac12\le r\le\frac{11}{10}$. The expression \eqref{D} with $\fc$ replaced by one and $Z$ by zero is, by \eqref{kappa},
+\begin{equation}\label{Dr}
+ D_0=w\Big[m\Big(\frac1r-1\Big)-\kappa-\frac{(q-\bb)^2}{\bb}\Big].
+\end{equation}
+By \eqref{crude}, $|q-\bb|\le C\bb|r-1|$, so that $|D_0+\kappa|\le C\,w\,n|r-1|+|1-w|$. Moreover $|D-D_0|\le Cw(1+n|r-1|^2)$, because $1-\cos\psi\le C|r-1|^2$, $|\partial_r\cos\psi|\le C|r-1|$, $|Z|^2=O(1/n)$ and $n|h-\bar h|=O(1)$ by Lemma~\ref{z}. Next, $n|r-1|\,w$ is bounded below by a positive constant outside the collar. For $r>1$ this is clear. For $r<1$ and $1-r\le1/L_n$ it holds because $w\ge c$ there by \eqref{weight}, and for $1-r\ge1/L_n$ because $n\,w(1/2)/L_n\to\infty$. Altogether $|D+\kappa|+1\le C\,n|r-1|\,w$, and $\fs\ge c|r-1|$ on this range, which gives \eqref{tails}. For $r>\frac{11}{10}$ the profile is constant, $w\ge1$, $\chi=0$, $\fs$ is bounded below, $g=k^2w/\bb\le2nw$ and thus $|D|\le Cnw$, which gives \eqref{tails} again.
+
+By \eqref{coarea} and \eqref{angular},
+\[
+ \int_{\partial E}w\,\fs\,|\nu_\perp|\dd A\ \ge\ \int w\,\fs\,r^{m-1}I(r)\dd r\ \ge\ M_n\int_{\cT\cap\{|x|\ge1/2\}}n\,w\,\fs\,|e|\dd V ,
+\]
+and by \eqref{tails} this exceeds $\int(|D+\kappa|+1)|e|\dd V$ over the same set as soon as $M_n\ge C$. Hence the second and third terms of \eqref{master} together contribute at least $\int_{\cT}|e|\dd V$ from $\cT$.
+
+\emph{In the collar.} Here $\chi=1$, $w=1+o(1)$ and $w/r=1+o(1)$ uniformly, and $\fc=\cos\psi-\frac{13}{20}|Z|^2$. By \eqref{Dr} and \eqref{D},
+\begin{align}
+ |D_0+\kappa|&\le(1+o(1))\,n|r-1|,\nonumber\\
+ \Big|D-D_0-\frac wr\,n(h-\bar h)\Big|&\le C\big(|r-1|+n|r-1|^2\big)+(0.65+o(1))\,n|Z|^2 .\label{collarerrors}
+\end{align}
+Along every ray the integral of $r^m$ over the collar is at most $3/(100n)$. Hence the term with $|Z|^2$ in \eqref{collarerrors}, integrated against $|e|\dd V$, is at most $0.03\int|Z|^2\dd\tau$.
+
+Let $N$ be the set of directions $\theta$ whose ray has an entry in the collar, and put $h_1(\theta)=\int|e(r\theta)|r^m\dd r$, the integral being over the collar. For almost every $\theta\notin N$ the function $r\mapsto\one_E(r\theta)$ is nonincreasing on the collar interval. On such a ray the error set in the collar is an interval with one endpoint at $r=1$, $e$ has one sign on it, and $h_1=|h|$. In the collar $0.98\le r^m\le1.02$. Using the $r^m$-mass counted from $r=1$ as the variable on rays outside $N$, and the bounds $|r-1|\le1/(100n)$ and $h_1\le3/(100n)$ on the others, we get
+\begin{equation}\label{firstmoment}
+ \int_{\cC}|r-1|\,|e|\dd V\le\frac1{2\cdot0.98}\int h^2\dd\tau+\frac{3}{10^4n^2}\,\tau(N).
+\end{equation}
+Replacing $w/r$ by one in the term $\int_{\cC}e\,\frac wr\,n(h-\bar h)\dd V$ costs at most
+\[
+ o(1)\,n\int(|h|+|\bar h|)\,h_1\dd\tau\le o(1)\,n\Big(\int h^2\dd\tau+\frac{\tau(N)}{n^2}\Big),
+\]
+by the Cauchy--Schwarz inequality and $h_1=|h|$ outside $N$. After the replacement the term equals $n\int(h-\bar h)h\dd\tau=n\int h^2\dd\tau-n\bar h^2$. By \eqref{collarerrors}, \eqref{firstmoment} and Lemma~\ref{z}, the collar therefore contributes to the first two terms of \eqref{master} at least
+\[
+ \Big(1-0.52-\frac{0.65+0.03}{2}-o(1)\Big)\,n\int h^2\dd\tau-n\bar h^2-\frac{C}{n}\,\tau(N),
+\]
+and the coefficient in parentheses exceeds $1/20$. Finally, the area formula used for \eqref{entries}, applied to $\partial E\cap\cC$, gives $\int_{\partial E\cap\cC}(1-\nu_r)\dd A\ge0.98\,\tau(N)$. Thus the fourth term of \eqref{master} absorbs the error $C\tau(N)/n$ and still leaves $\frac1{100}\int_{\partial E\cap\cC}(1-\nu_r)\dd A$.
+
+\emph{The mean.} By the volume constraint, $|\bar h|=|\int_{\cC}e\dd V|=|\int_{\R^n\setminus\cC}e\dd V|\le\int_H\dd V+\int_{\cT}|e|\dd V$. Hence
+\[
+ n\bar h^2\le\xi_n\Big(\int_H\dd V+\int_{\cT}|e|\dd V\Big),\qquad \xi_n=n|\bar h|\le\frac{|E\triangle B|}{\omega} ,
+\]
+and $\xi_n$ is negligible. Collecting the contributions of the core, of $\cT$ and of the collar, and using $1-\xi_n\ge\frac12$, we obtain \eqref{calibrationeq}.
+\end{proof}
+
+\begin{corollary}\label{rigid}
+Let $0<\bb\le L_n$, let $n$ be sufficiently large, and let $E$ be a competitor that satisfies \eqref{test}, translated as in Lemma~\ref{center}. In each of the following cases $E=B$.
+\begin{enumerate}
+\item[(a)] The set $H=\{x\notin E:|x|\le\frac13\}$ has measure zero.
+\item[(b)] $D_-(r)\ge\kappa+n^{-2}$ for all $0<r\le\frac13$.
+\item[(c)] $E$ is convex.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+By Lemmas~\ref{tiny} and~\ref{center} the hypotheses of Lemma~\ref{calibration} hold, and $\cE(E)\le0$. In case (b) the first term on the right of \eqref{calibrationeq} is at least $\frac12n^{-2}\int_H\dd V$ for large $n$, so all terms vanish and in particular $|H|=0$. In case (c), if some point $x_0$ with $|x_0|\le\frac13$ were not in $E$, a closed half-space with $x_0$ on its boundary would be disjoint from $E$. This half-space contains a ball of radius $\frac13$ that lies in $B$, so that $|B\setminus E|\ge3^{-n}\omega$, which contradicts the negligibility of $|E\triangle B|/\omega$ for large $n$. Hence $H$ is empty.
+
+It remains to treat case (a). All terms on the right of \eqref{calibrationeq} are then nonnegative, hence zero. Thus $e=0$ almost everywhere in $\cT$, $h=0$ almost everywhere, and $\tau(N)=0$ by the last step of the proof of Lemma~\ref{calibration}. Since $h_1=|h|$ outside $N$, also $e=0$ almost everywhere in the collar. So $E$ and $B$ differ by a null set, and two open sets with Lipschitz boundary that differ by a null set coincide.
+\end{proof}
+
+In particular part (1) of Theorem~\ref{extended} holds for $0<\bb\le L_n$.
+
+\section{The correction for a missing core}\label{potential}
+We modify the radial trial function in order to recover the effect of an inner boundary on the eigenfunction. Fix a smooth radial function $\eta$ with $0\le\eta\le1$, equal to one on $B_{1/4}$ and to zero outside $B_{1/3}$, and for $0<r\le\frac13$ let
+\begin{equation}\label{Dc}
+ D_c=D_-+\eta^2\,\frac{(\bb+q)^2w}{\bb} .
+\end{equation}
+
+\begin{lemma}\label{newton}
+There is an absolute constant $C_1$ with the following property. Let $b-1\le\bb\le L_n$ and let $E$ be competitors with $\cG(E)=\lambda_\bb(E)-\lambda_\bb(B)\ge0$, translated as in Lemma~\ref{center}. With $H$, $\cT$ and $h$ as in Lemma~\ref{calibration}, for all sufficiently large $n$,
+\begin{equation}\label{corrected}
+ -(1-o(1))\,\frac{\cG(E)}{n\bb}\ \ge\ \int_H\Big(D_c-\kappa-\frac{C_1b^2}{n^2}\Big)\dd V
+ +\frac12\int_{\cT}|e|\dd V+
+ \frac{n}{20}\int h^2\dd\tau+
+ \frac1{100}\int_{\partial E\cap\cC}(1-\nu_r)\dd A .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $\cG(E)\ge0$, \eqref{test} holds, and by \eqref{rayleigh} it holds in the stronger form
+\begin{equation}\label{testgain}
+ \int_E\big(|\nabla\varphi|^2+k^2\varphi^2\big)\dd x-\bb\int_{\partial E}\varphi^2\dd\cH^m\ \ge\ \cG(E)\int_E\varphi^2\dd x .
+\end{equation}
+Lemmas~\ref{tiny}, \ref{center} and~\ref{calibration} apply, and $\cE(E)\le0$. As $D_-\ge mw/r\ge3mw$ on the core, \eqref{calibrationeq} implies
+\begin{equation}\label{rough}
+ \int_HD_-\dd x\le(\kappa+\xi_n)|H|,\qquad
+ \int_Hw\dd x\le\frac{C|H|}{n} .
+\end{equation}
+
+\emph{The correction.} Let
+\[
+ \fa=\eta\,(\bb+q)\,u,\qquad f_H=\fa\,\one_H,\qquad
+ V(x)=\frac1S\int_{\R^n}\frac{x-y}{|x-y|^n}\,f_H(y)\dd y,\qquad z_H=\eta\,|V| .
+\]
+Thus $V$ is the gradient of the Newtonian potential of $f_H$, and $\Div V=f_H$. In this proof norms are those of $L^2(\R^n)$ for the Lebesgue measure. The matrix of second derivatives of the potential is obtained from $f_H$ by a Fourier multiplier of Hilbert--Schmidt norm one, so $\|DV\|_2=\|f_H\|_2$. Writing $V=\nabla\phi$ with $\Delta\phi=f_H$, Hardy's inequality gives
+\[
+ \|V\|_2^2=-\int\phi\,f_H\dd x\le\Big\|\frac{\phi}{|x|}\Big\|_2\,\big\||x|f_H\big\|_2\le\frac{2}{n-2}\,\|V\|_2\cdot\frac13\,\|f_H\|_2 ,
+\]
+so that $\|V\|_2\le\|f_H\|_2/n$ for $n\ge6$. Since the Euclidean length is a contraction, $|\nabla z_H|\le|DV|+C|V|$. With \eqref{ksq}, \eqref{rough} and $q\le\bb$ on the core we obtain
+\begin{equation}\label{zenergy}
+ \int_E\big(|\nabla z_H|^2+k^2z_H^2\big)\dd x\le\Big(1+O\Big(\frac bn\Big)\Big)\|f_H\|_2^2,
+ \qquad \|f_H\|_2^2\le\frac{Cb^2|H|}{n} .
+\end{equation}
+Next we bound $V$ pointwise. Let $|x|\le\frac13$ and let $e_0$ be a unit vector. In polar coordinates $y=x-\varrho\theta$ centered at $x$,
+\[
+ V(x)\cdot e_0=\int_{\sph}(\theta\cdot e_0)\int_0^{2/3}f_H(x-\varrho\theta)\dd\varrho\dd\tau(\theta),
+ \qquad\text{hence}\qquad |V(x)|\le\frac{2}{3\sqrt n}\,\|f_H\|_\infty ,
+\]
+because $\int|\theta\cdot e_0|\dd\tau\le n^{-1/2}$. The field $V$ is continuous. By \eqref{crude}, $u(1/3)/u(0)\le e^{\bb/17}$ for large $n$, and therefore, uniformly on the core,
+\begin{equation}\label{zsmall}
+ \frac{z_H}{u}\le\frac{C\,b\,u(1/3)}{\sqrt n\,u(0)}=o(1).
+\end{equation}
+
+\emph{The test.} We use $\varphi=u+z_H$ in \eqref{testgain}. The function $z_H$ is supported in $\overline B_{1/3}$, in a neighborhood of which $u$ solves $\Delta u=k^2u$. Thus the mixed term in the bulk is a boundary integral, $\int_E(\nabla u\cdot\nabla z_H+k^2uz_H)\dd x=\int_{\partial E}z_H\,u\,q\,\nu_r\dd\cH^m$. Let $\nu_H=-\nu$ on $\partial E\cap B_{1/3}$. This is the outer normal of $H$ there. Dropping the favorable term $\bb\int_{\partial E}z_H^2$ and recalling \eqref{Edef}, we get from \eqref{testgain}
+\[
+ -\cG(E)\int_E(u+z_H)^2\dd x\ \ge\ \bb S\,\cE(E)+2\int_{\partial E\cap B_{1/3}}(\bb+q\,\nu_H\cdot\theta)\,u\,z_H\dd\cH^m
+     -\Big(1+O\Big(\frac bn\Big)\Big)\|f_H\|_2^2 .
+\]
+In the boundary integral we replace $\nu_H\cdot\theta$ by one. Since $1-\nu_H\cdot\theta=1+\nu_r$ and $2qz_H/(\bb u)=o(1)$ by \eqref{zsmall}, the cost is at most $o(1)\,\bb S\int_{\partial E\cap B_{1/3}}w(1+\nu_r)\dd A$, which is less than half of the last term of \eqref{calibrationeq} times $\bb S$. After the replacement the integral is
+\[
+ \int_{\partial E\cap B_{1/3}}\fa\,|V|\dd\cH^m\ \ge\ \int_{\partial E\cap B_{1/3}}\fa\,V\cdot\nu_H\dd\cH^m
+ =\int_H\Div(\fa V)\dd x
+ =\|f_H\|_2^2+\int_H\nabla\fa\cdot V\dd x .
+\]
+The middle identity is the divergence theorem on $E$ for the compactly supported field $\fa V$, subtracted from the integral of its divergence over $\R^n$, which is zero. No regularity of $H$ is needed. Since $|\nabla\fa|\le Cb^2u$, the last integral is at most $Cb^2(\int_Hw\dd x)^{1/2}\|V\|_2=O(b^3|H|/n^2)$ in absolute value, by \eqref{rough} and \eqref{zenergy}. Combining these estimates with \eqref{calibrationeq}, dividing by $\bb S$ and using that $\xi_n\le b^2/n^2$ for large $n$, we arrive at
+\begin{multline*}
+ -\frac{\cG(E)}{\bb}\int_E(u+z_H)^2\dd V\ \ge\ \int_H\Big(D_c-\kappa-\frac{C_1b^2}{n^2}\Big)\dd V
+ +\frac12\int_{\cT}|e|\dd V\\
+ +\frac{n}{20}\int h^2\dd\tau+\frac1{100}\int_{\partial E\cap\cC}(1-\nu_r)\dd A .
+\end{multline*}
+Finally $z_H\ge0$, and $\int_Ew\dd V\ge\int_Bw\dd V-|B\setminus E|/S=(1-o(1))/n$, because $0\le1-w(r)\le2\bb(1+\bb/n)(1-r)$ on $B$ by \eqref{crude}, so that $n\int_B(1-w)\dd V=O(\bb/n)$. This proves \eqref{corrected}.
+\end{proof}
+
+\section{The first crossing}\label{match}
+In this section we prove Theorem~\ref{main}. The functions $u$, $w$ and $q$ are those of Section~\ref{radial}. The modified profile of Section~\ref{cal} enters only through $D_-$ and $D_c$ at radii at most $\frac13$, where the two profiles coincide.
+
+\subsection{The cost of a hole}
+For $\bb>0$ and $0<r\le\frac13$ let
+\[
+ F_\bb(r)=\log n+\log\Big(1+\frac1r\Big)-\bb(1-r^2),\qquad
+ J_\bb(r)=\frac{n}{r}\Big(1+\frac{q(r)}{\bb}\Big)w(r).
+\]
+The quantity $J_\bb(r)$ is the cost of a spherical inner boundary of radius $r$ in the test with the eigenfunction of the ball, per unit of removed volume (see Lemma~\ref{shellcrit}). The field of Section~\ref{cal} produces a volume density instead. The two are linked by
+\begin{equation}\label{density}
+ D_-=J_\bb+\frac{r}{n}\,J_\bb',\qquad
+ \frac{D_-}{J_\bb}=1+\frac1n\Big(2rq+\frac{rq'}{\bb+q}-1\Big),
+\end{equation}
+which follows from \eqref{flux}, since $(r^nJ_\bb/n)'=(r^mw(\bb+q)/\bb)'=r^mD_-$. In particular $D_-\ge(1-1/n)J_\bb$. By \eqref{Dc}, $D_c-D_-=\eta^2\,r(\bb+q)J_\bb/n$.
+
+\begin{lemma}\label{costs}
+Uniformly for $0<r\le\frac13$,
+\begin{equation}\label{logjcoarse}
+ \log\frac{J_\bb(r)}{\kappa}=F_\bb(r)+O\Big(\frac{L_n^2}{n}\Big)\qquad(0<\bb\le L_n),
+\end{equation}
+and, for $b-1\le\bb\le L_n$,
+\begin{equation}\label{logj}
+ \log\frac{J_\bb(r)}{\kappa}=F_\bb(r)-\frac{\bb^2}{2n}(1-r^2)^2
+       +\frac{2\bb}{n}+\frac{\bb r(1-r)}n+O\Big(\frac{b^3}{n^2}\Big).
+\end{equation}
+For $b-1\le\bb\le L_n$ and $0<r\le\frac14$,
+\begin{equation}\label{logDc}
+ \log\frac{D_c(r)}{\kappa}=f_\bb(\log r)+\frac1n\Big(2\bb r^2-\frac1{1+r}\Big)+O\Big(\frac{b^3}{n^2}\Big),
+\end{equation}
+with $f_\bb$ as in \eqref{fdef}.
+\end{lemma}
+\begin{proof}
+We have $\log(J_\bb/\kappa)=\log n-\log r+\log(1+q/\bb)+\log w-\log\kappa$. By Lemma~\ref{radlem}, $q/\bb=r(1+\bb(1-r^2)/n+O(\bb(1+\bb)/n^2))$, hence $\log(1+q/\bb)=\log(1+r)+\bb r(1-r)/n+O(\bb(1+\bb)/n^2)$, and $-\log\kappa=2\bb/n+O(\bb(1+\bb)/n^2)$. Together with \eqref{weight} this gives \eqref{logj}, and \eqref{logjcoarse} after discarding the terms of order $1/n$. For $r\le\frac14$ we have $\eta=1$ and, by \eqref{density},
+\[
+ \frac{D_c}{J_\bb}=1+\frac1n\Big(2rq+\frac{rq'}{\bb+q}-1+r(\bb+q)\Big)
+ =1+\frac1n\Big(2\bb r^2-\frac1{1+r}+\bb r(1+r)\Big)+O\Big(\frac{b^2}{n^2}\Big).
+\]
+The bracket is $O(b)$. Taking logarithms and adding \eqref{logj} gives \eqref{logDc}, because $\bb r(1-r)+\bb r(1+r)=2\bb r$.
+\end{proof}
+
+Note that $2\bb r^2-1/(1+r)=rF_\bb'(r)$. Replacing $rF_\bb'(r)/n$ in \eqref{logDc} by $f_\bb'(\log r)/n$ costs $O(b^2/n^2)$. The full remainder in \eqref{logDc} is $O(b^3/n^2)$. This is the shift by $1/n$ in the variable $\log r$ that reappears in Section~\ref{post}.
+
+\subsection{The ball below the lower cutoff}
+\begin{proof}[Proof of Theorem~\ref{main}\,\textup{(1)}]
+By the definition of $b$ and $p$,
+\begin{equation}\label{Fb}
+ F_b(p)=0,\qquad F_b'(p)=0,\qquad F_b''(r)=\frac{1+2r}{r^2(1+r)^2}+2b\ge2b,\qquad\text{hence}\quad F_b(r)\ge b(r-p)^2
+\end{equation}
+on $(0,\frac13]$. Let $C_0$ be a large absolute constant.
+
+\emph{Couplings $0<\bb\le b-C_0b^2/n$.} Here $F_\bb=F_b+(b-\bb)(1-r^2)\ge\frac89C_0b^2/n$ on the core. By \eqref{density} and \eqref{logjcoarse}, $\log(D_-/\kappa)\ge\frac89C_0b^2/n-CL_n^2/n-2/n>0$ if $C_0$ is large, and then $D_-\ge\kappa+n^{-2}$. Corollary~\ref{rigid}(b) shows that every competitor satisfying \eqref{test} is a translate of $B$.
+
+\emph{Couplings with $|\bb-b|\le C_0b^2/n$.} For $0<r\le\frac14$, replacing $\bb$ by $b$ in the terms of order $1/n$ of \eqref{logDc} costs $O(b^3/n^2)$, and $F_\bb=F_b-(\bb-b)(1-r^2)$. Hence
+\begin{align}
+ \log\frac{D_c(r)}{\kappa}&=F_b(r)+G(r)+O\Big(\frac{b^3}{n^2}\Big),\label{expansion}\\
+ G(r)&=-(\bb-b)(1-r^2)+
+ \frac1n\Big(-\frac{b^2(1-r^2)^2}{2}+2b(1+r)+rF_b'(r)\Big).\nonumber
+\end{align}
+Since $rF_b'(r)=2br^2-1/(1+r)$, we have $G'=O(b^2/n)$ uniformly on $(0,\frac14]$. By \eqref{Fb},
+\[
+ F_b(r)+G(r)\ge G(p)+b(r-p)^2-\|G'\|_\infty|r-p|\ge G(p)-\frac{\|G'\|_\infty^2}{4b}=G(p)-O\Big(\frac{b^3}{n^2}\Big).
+\]
+On $[\frac14,\frac13]$ we use $D_c\ge D_-$ and \eqref{logjcoarse}: there $\log(D_c/\kappa)\ge F_b-O(b^2/n)$, and $F_b\ge\log n-\frac{15}{16}b$ tends to infinity. Since $F_b'(p)=0$,
+\begin{equation}\label{critical}
+ \min_{0<r\le1/3}\log\frac{D_c(r)}{\kappa}\ \ge\ G(p)-O\Big(\frac{b^3}{n^2}\Big),\qquad
+ G(p)=(1-p^2)(d_n-\bb).
+\end{equation}
+The second identity is the definition \eqref{dn} of $d_n$. Now let $\bb\le d_n-Cb^3/n^2$ with $C$ large. Then $\log(D_c/\kappa)\ge cCb^3/n^2$ on the core, and the coefficient $D_c-\kappa-C_1b^2/n^2$ of the missing volume in \eqref{corrected} is strictly positive for large $n$. For a competitor with $\cG(E)\ge0$ all terms on the right of \eqref{corrected} are then nonnegative and the left side is nonpositive. Hence $|H|=0$, and $E$ is a translate of $B$ by Corollary~\ref{rigid}(a). Since $d_n-b=O(b^2/n)$, the two ranges of couplings cover $0<\bb\le d_n-Cb^3/n^2$.
+\end{proof}
+
+\subsection{Shells}
+\begin{lemma}\label{shellcrit}
+Let $n\ge2$, $\bb>0$, $0<r<1$ and $R=R_r$. Put
+\[
+ \sA=R^mw(R)\big(q(R)-\bb\big),\qquad \sB=r^mw(r)\big(q(r)+\bb\big),\qquad
+ \sT=\int_r^R\frac{\dd\varrho}{\varrho^mw(\varrho)} .
+\]
+Then $\sA>0$ and
+\begin{equation}\label{shell}
+ \lambda_\bb(\cA_r)>\lambda_\bb(B)\qquad\text{if and only if}\qquad\frac{\sB}{\sA}+\sB\sT<1 .
+\end{equation}
+Equality in the comparison with $1$ corresponds to a tie. For $n>2$ we have $\sB\sT\le r(q(r)+\bb)/(n-2)$. If $\bb\le U_n$ then $\sA=(\bb\kappa r^n/n)(1+O(r^n))$, and if $r\le\frac13$ then $\sB=\bb r^nJ_\bb(r)/n$.
+\end{lemma}
+\begin{proof}
+Write a function in $H^1(\cA_r)$ as $u\phi$. Since $\Delta u=k^2u$, integration by parts gives the ground state identity
+\begin{align}
+ \int_{\cA_r}\big(|\nabla(u\phi)|^2&+k^2u^2\phi^2\big)\dd x-\bb\int_{\partial\cA_r}u^2\phi^2\dd\cH^m\nonumber\\
+ &=S\int_{\sph}\Big[\int_r^R\varrho^mw\Big((\partial_\varrho\phi)^2+\frac{|\nabla_\theta\phi|^2}{\varrho^2}\Big)\dd\varrho
+   +\sA\,\phi(R\theta)^2-\sB\,\phi(r\theta)^2\Big]\dd\tau(\theta).\label{groundstate}
+\end{align}
+On the inner sphere the outer normal is $-\theta$, which explains the sign of $\sB$. Since $q'>0$ and $R>1$, $\sA>0$. For fixed endpoint values the integral of the radial derivative term is at least $(\phi(R\theta)-\phi(r\theta))^2/\sT$, with equality when $\partial_\varrho\phi$ is proportional to $1/(\varrho^mw)$. The quadratic form $\sA x^2-\sB y^2+(x-y)^2/\sT$ is positive definite if and only if $\sA-\sB>\sA\sB\sT$, which is the inequality in \eqref{shell}. If it holds, the left side of \eqref{groundstate} is positive for every nonzero function, because vanishing endpoint values leave the positive gradient term. As the lowest eigenvalue of $\cA_r$ is attained, $\lambda_\bb(\cA_r)>-k^2$. If it fails, a radial $\phi$ with $\partial_\varrho\phi$ proportional to $1/(\varrho^mw)$ and suitable endpoint values makes \eqref{groundstate} nonpositive, and $\lambda_\bb(\cA_r)\le-k^2$. At equality the endpoint form is positive semidefinite with a nontrivial kernel, so this construction gives a tie. If $\sB/\sA+\sB\sT>1$ the form takes negative values.
+
+For $n>2$, since $w$ is increasing, $\sT\le w(r)^{-1}\int_r^\infty\varrho^{-m}\dd\varrho=r^{1-m}/((m-1)w(r))$, which is the bound for $\sB\sT$. The identity for $\sB$ is the definition of $J_\bb$. Finally suppose $\bb\le U_n$. We have $R-1=(r^n/n)(1+O(r^n))$. By \eqref{qprime} and \eqref{crude}, $0\le q/\varrho-q'\le C\bb^2/n$ on $[1,2]$, so the derivative $q''=-2qq'+(m/\varrho)(q/\varrho-q')$ of the Riccati equation is $O(\bb^2)$ there. Hence $q(R)-\bb=\bb\kappa(R-1)(1+O(\bb(R-1)))$, while $R^mw(R)=1+O(r^n)$. This gives the formula for $\sA$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}\,\textup{(2)} at the upper cutoff]
+Let $\bb=d_n+Cb^3/n^2$ and $r=p$. By \eqref{logj}, $F_\bb(p)=-(\bb-b)(1-p^2)$ and \eqref{dn},
+\[
+ \log\frac{J_\bb(p)}{\kappa}=(1-p^2)(d_n-\bb)-\frac{bp(1+p)}{n}+O\Big(\frac{b^3}{n^2}\Big).
+\]
+The right side is $O(\sqrt b/n)$, so its square is within the error. By Lemma~\ref{shellcrit} and \eqref{qr},
+\[
+ \frac{\sB}{\sA}+\sB\sT\le\frac{J_\bb(p)}{\kappa}\,(1+O(p^n))+\frac{p\,(q(p)+\bb)}{n-2}
+ =1+(1-p^2)(d_n-\bb)+O\Big(\frac{b^3}{n^2}\Big).
+\]
+The terms $-bp(1+p)/n$ and $p(q(p)+\bb)/(n-2)=bp(1+p)/n+O(b^2/n^2)$ cancel. The constant in the error does not depend on $C$ once $n$ is large, depending on $C$. Hence the right side is below one if $C$ is large, and $\lambda_\bb(\cA_p)>\lambda_\bb(B)$ by \eqref{shell}.
+\end{proof}
+
+\subsection{Persistence}
+The next lemma is the argument of Dai, Sun and Zhang \cite[Lemma 2.3]{DSZ} with the radial weights raised to the power $m$. We give it in full.
+
+\begin{lemma}\label{persist}
+Let $n\ge2$ and $0<r_0<1$. If $\lambda_{\bb_1}(\cA_{r_0})>\lambda_{\bb_1}(B)$ for some $\bb_1>0$, then $\lambda_\bb(\cA_{r_0})>\lambda_\bb(B)$ for all $\bb\ge\bb_1$.
+\end{lemma}
+\begin{proof}
+Let $X$ be $B$ or $\cA=\cA_{r_0}$, and for $k>0$ let
+\[
+ \bb_X(k)=\min\Big\{\int_X\big(|\nabla\varphi|^2+k^2\varphi^2\big)\dd x\Big/\int_{\partial X}\varphi^2\dd\cH^m:\ \varphi\in H^1(X),\ \varphi|_{\partial X}\ne0\Big\}.
+\]
+The function $\bb\mapsto\lambda_\bb(X)$ is continuous and strictly decreasing from $0$ to $-\infty$, and $\bb_X(k)$ is the unique coupling with $\lambda_{\bb_X(k)}(X)=-k^2$. So $\bb_X$ is the inverse of the increasing function $\bb\mapsto(-\lambda_\bb(X))^{1/2}$. The minimizer $\varphi_k$ is the first eigenfunction at that coupling. It is positive and simple, hence radial, and $\bb_X$ is differentiable with
+\begin{equation}\label{betaprime}
+ \bb_X'(k)=2k\int_X\varphi_k^2\dd x\Big/\int_{\partial X}\varphi_k^2\dd\cH^m ,
+\end{equation}
+compare \cite[(2.12)]{DSZ}. With $\bb=\bb_B(k)$ we have $\lambda_\bb(\cA)>\lambda_\bb(B)=-k^2$ if and only if $\bb<\bb_{\cA}(k)$. It therefore suffices to show that $\bb_{\cA}'(k)>\bb_B'(k)$ at every $k$ with $\bb_{\cA}(k)=\bb_B(k)$: then $\bb_{\cA}-\bb_B$, which is positive at the value of $k$ belonging to $\bb_1$, cannot vanish at any larger $k$.
+
+Fix such a $k$ and let $\bb$ be the common value. Let $R=R_{r_0}$ and let $\varphi$ be the radial eigenfunction of the shell. Since $(\varrho^m\varphi')'=k^2\varrho^m\varphi>0$, $\varphi'(r_0)=-\bb\varphi(r_0)<0$ and $\varphi'(R)=\bb\varphi(R)>0$, the function $\varphi$ has exactly one critical point $\varrho_*\in(r_0,R)$, a minimum. It splits the shell into an inner and an outer layer. In each layer let $y$ be the distance from the boundary sphere of the layer, let $\ell_0$ be the width of the layer, and let $U(y)$ be $\varphi$ divided by its value on that sphere. The area of the sphere at depth $y$, divided by the area of the boundary sphere, is
+\[
+ W(y)=\Big(1-\frac yR\Big)^m\ \text{ in the outer layer},\qquad W(y)=\Big(1+\frac y{r_0}\Big)^m\ \text{ in the inner layer}.
+\]
+For the ball let $W_B(y)=(1-y)^m$ and $U_B(y)=u(1-y)$, $0\le y\le1$. Then
+\[
+ (WU')'=k^2WU,\quad U(0)=1,\quad U'(0)=-\bb,\quad U'(\ell_0)=0,
+\]
+and the same holds for $(W_B,U_B)$ with $1$ in place of $\ell_0$. Note that $\ell_0<R-r_0<1$.
+
+The functions $Q=-U'/U$ and $Q_B=-U_B'/U_B$ satisfy $Q'=Q^2-(W'/W)Q-k^2$ and the analogous equation, and $Q(0)=Q_B(0)=\bb$. For $0<y<\ell_0$ we have $Q>0$ and
+\[
+ -\frac{W_B'}{W_B}=\frac{m}{1-y}\ >\ -\frac{W'}{W}\in\Big\{\frac m{R-y},\ -\frac m{r_0+y}\Big\}.
+\]
+The difference $Q_B-Q$ therefore solves a linear equation with positive forcing and vanishes at $y=0$, so $Q_B>Q$ and consequently $U_B<U$ on $(0,\ell_0]$. Integrating the equations for $U$ and $U_B$ gives
+\begin{equation}\label{firstmom}
+ \int_0^{\ell_0}WU\dd y=\frac\bb{k^2}=\int_0^1W_BU_B\dd y .
+\end{equation}
+Let $c=U_B(\ell_0)>0$. Subtracting $c$ times \eqref{firstmom} we find
+\[
+ \int_0^{\ell_0}WU^2\dd y-\int_0^1W_BU_B^2\dd y=\int_0^{\ell_0}\big(WU(U-c)-W_BU_B(U_B-c)\big)\dd y-\int_{\ell_0}^1W_BU_B(U_B-c)\dd y .
+\]
+On $(0,\ell_0)$ we have $U>U_B\ge c$ and $W>W_B$, and $x\mapsto x(x-c)$ is increasing for $x\ge c$. On $(\ell_0,1)$ we have $U_B<c$. Hence both terms on the right are positive, and $\int_0^{\ell_0}WU^2>\int_0^1W_BU_B^2$ for each of the two layers. By \eqref{betaprime}, $\bb_{\cA}'(k)/(2k)$ is an average of the two layer integrals $\int_0^{\ell_0}WU^2\dd y$, with weights proportional to $R^m\varphi(R)^2$ and $r_0^m\varphi(r_0)^2$, while $\bb_B'(k)/(2k)=\int_0^1W_BU_B^2\dd y$. This proves the claim.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{main}]
+Part (2) for all $\bb\ge d_n+Cb^3/n^2$ follows from the case of equality and Lemma~\ref{persist}. Parts (1) and (2) give $|\bb_n^*-d_n|\le Cb^3/n^2$, and the same for the infimum over shells.
+\end{proof}
+
+\subsection{Remarks on the leading order and on shells}
+\begin{remark}\label{leading}
+The leading order of Theorem~\ref{main} is not new in substance. The deficit estimate \cite[Theorem 1.1]{Zhao}, \cite[Theorem A]{Bucur}, combined with a change of constraint as in the proof of \cite[Corollary B]{Bucur}, gives a range of order $\log n$ in which the ball is the unique maximizer. In the present notation this can be seen from \eqref{retained}. Replace $w$ by its minimum $w(0)$ on the left. By \eqref{ksq} and \eqref{weight} the coefficient $(k^2-\bb^2)w(0)/\bb$ is $ne^{-\bb}(1+O((\log n)^2/n))$ uniformly for $0<\bb\le\log n+1$, while the factor on the right is at most $1+O((\log n)^2/n)$. Thus, if $\bb\le\log n-C(\log n)^2/n$, then $\gamma=0$, $P(E)=P(\Ehat)=S$ and $E$ is a ball. Hence $\bb_n^*\ge\log n-O((\log n)^2/n)$. For convex $E$ the same lower bound also follows from \cite[Theorem 1.2, $p=2$]{AGM}. Write $P(E)=S R^m$ and let $w_R$ be the squared first eigenfunction on $B_R$ with boundary value one. If $E$ does at least as well as $B$, then $1\le R\le(1+\bb/n)^{1/m}$ by \eqref{consttest}. Scaling and concavity of the ball eigenvalue in the coupling give
+\[
+ k^2(1-1/R)\ge\lambda_\bb(B_R)-\lambda_\bb(E)
+ \ge |\lambda_\bb(E)|w_R(0)(1-R^{-n}),
+\]
+where the second inequality uses $\int_{B_R}w_R\dd x\le |B_R|$ in the cited estimate. For $0<\bb\le\log n+1$, we have $|\lambda_\bb(E)|\ge n\bb$ by the constant test, $w_R(0)=e^{-\bb}(1+O((\log n)^2/n))$ by scaling and \eqref{weight}, and $R^n=1+O(\bb/n)$. Thus $R>1$ would imply $ne^{-\bb}\le1+O((\log n)^2/n)$ after cancellation of $R-1$.
+
+In the other direction the criterion \eqref{shell} at the inner radius $(2\log n)^{-1/2}$, with \eqref{logjcoarse}, gives $\bb_n^*\le\log n+\frac12\log\log n+O(1)$, and the argument of \cite[Lemma 2.3]{DSZ} shows that a strict advantage of a shell persists at all larger couplings. The content of Theorem~\ref{main} is the matching lower bound at the precision of the second and third terms, against arbitrary competitors.
+\end{remark}
+
+\begin{remark}\label{shells}
+We refine the crossing estimate for shells. Let $\bb_n^{\mathrm{sh}}$ be the infimum of the couplings $\bb$ at which $\lambda_\bb(\cA_r)>\lambda_\bb(B)$ for some $0<r<1$, and let
+\[
+ K_n=\frac{(1-p^2)^2}{2}+\frac{1}{1-p^2}\Big(\frac13-p^4+\frac{2p^6}{3}\Big)=\frac56+O\Big(\frac1b\Big).
+\]
+We claim that there is an absolute constant $C$ such that for large $n$ no shell $\cA_r$ has a larger eigenvalue than $B$ when $\bb\le d_n+K_nb^3/n^2-Cb^2/n^2$, and $\cA_p$ has a larger eigenvalue than $B$ when $\bb\ge d_n+K_nb^3/n^2+Cb^2/n^2$. In particular
+\[
+ \bb_n^{\mathrm{sh}}=d_n+\frac56\,\frac{b^3}{n^2}+O\Big(\frac{b^2}{n^2}\Big).
+\]
+Here is the derivation. Let $0<\bb\le L_n$. A shell with $r>\frac13$ has $P(\cA_r)/S-1\ge3^{-m}$, which is not negligible, so by Lemma~\ref{tiny} it does not satisfy \eqref{test} when $n$ is large. For $\bb\le b-C_0b^2/n$ no shell beats the ball by Theorem~\ref{main}. So let $0<r\le\frac13$ and $|\bb-b|\le C_0b^2/n$. By \eqref{shell} the shell $\cA_r$ beats the ball if and only if
+\[
+ \Sigma(\bb,r):=\log\frac{\sB}{\sA}-\log(1-\sB\sT)<0 .
+\]
+We expand $\Sigma$ to second order. The following expansion through the display for $\Sigma$ holds throughout $b-1\le\bb\le L_n$, since $\sB\sT=O(b/n)$ there. Inserting \eqref{qr} into the integral in \eqref{q} gives $\int_0^1y^{n-1}q(ry)^2\dd y=r^2\bb^2/(n+2)+2\bb^3r^2(1-r^2)/n^2+O(\bb^4/n^3)$, hence
+\[
+ \frac{q(r)}{r}=\bb+\frac{\bb^2(1-r^2)}{n}-\frac{2\bb^3r^2(1-r^2)}{n^2}+O\Big(\frac{\bb^2}{n^2}\Big)\qquad(0\le r\le1),
+\]
+and, integrating $2q$ from $r$ to $1$,
+\[
+ \log w(r)=-\bb(1-r^2)-\frac{\bb^2}{2n}(1-r^2)^2+\frac{\bb^3}{n^2}\Big(\frac13-r^4+\frac{2r^6}{3}\Big)+O\Big(\frac{\bb^2}{n^2}\Big).
+\]
+The other terms of $\log(J_\bb/\kappa)$ have errors $O(\bb^2/n^2)$ in the proof of Lemma~\ref{costs}. Since $w(r)/w(\varrho)\ge1-4\bb(\varrho-r)$ for $r\le\varrho\le R$, the bound for $\sB\sT$ in Lemma~\ref{shellcrit} is attained up to a factor $1-O(\bb r/n)-r^{n-2}$, so that $\sB\sT=\bb r(1+r)/n+O(b^2/n^2)$. With Lemma~\ref{shellcrit} we obtain, uniformly in $0<r\le\frac13$,
+\[
+ \Sigma(\bb,r)=f_\bb(\log r)+\frac{\bb^3}{n^2}\Big(\frac13-r^4+\frac{2r^6}{3}\Big)+O\Big(\frac{b^2}{n^2}\Big).
+\]
+Write $x=\bb-b$ and $A_b(r)=-\frac12b^2(1-r^2)^2+2b(1+r)$. Expanding in $x=O(b^2/n)$ gives $\Sigma(\bb,r)=F_b(r)+G_2(r)+O(b^2/n^2)$ with
+\[
+ G_2(r)=-x(1-r^2)\Big(1+\frac{b(1-r^2)}{n}\Big)+\frac{A_b(r)}{n}+\frac{b^3}{n^2}\Big(\frac13-r^4+\frac{2r^6}{3}\Big),\qquad |G_2'(r)|\le C\Big(\frac{b^2r}{n}+\frac bn\Big).
+\]
+Since $p=O(b^{-1/2})$, the bound for $G_2'$ and \eqref{Fb} give $F_b(r)+G_2(r)\ge G_2(p)-Cb^2/n^2$ for all $0<r\le\frac13$: for $|r-p|\le p$ one completes the square in $b(r-p)^2-C(b^{3/2}/n)|r-p|$, and for $|r-p|>p$ the term $b(r-p)^2$ dominates. As $A_b(p)=n(1-p^2)(d_n-b)$ and $d_n-b=-b^2(1-p^2)/(2n)+O(b/n)$,
+\[
+ \frac{G_2(p)}{1-p^2}=\Big(1+\frac{b(1-p^2)}{n}\Big)\Big(d_n+K_n\frac{b^3}{n^2}-\bb\Big)+O\Big(\frac{b^2}{n^2}\Big).
+\]
+Hence $\Sigma(\bb,r)>0$ for all $0<r\le\frac13$ below the first cutoff, and $\Sigma(\bb,p)<0$ at the second. Lemma~\ref{persist} extends the latter to all larger couplings.
+\end{remark}
+
+\begin{table}[ht]
+\caption{The model quantities of \eqref{model} and \eqref{dn}, the scaled difference $c_n=(\bb_n^{\mathrm{tie}}-d_n)n^2/b^3$, where $\bb_n^{\mathrm{tie}}$ is the coupling at which the shell $\cA_p$ ties with the ball, the number $K_n$ of Remark~\ref{shells}, and the difference between $d_n$ and the three-term expression $\log n+\frac12\log\log n+\frac12\log(2e)$. Floating-point values, not used in any proof.}\label{table}
+\begin{tabular}{rccccccc}
+\hline
+$n$ & $b_n$ & $p_n$ & $d_n$ & $c_n$ & $K_n$ & $(c_n-K_n)\,b_n$ & $d_n-$ three terms\\
+\hline
+$2^{7}$ & $6.891143$ & $0.241728$ & $6.858482$ & $0.1449$ & $0.7938$ & $-4.47$ & $0.3702$\\
+$2^{10}$ & $9.083124$ & $0.213026$ & $9.067210$ & $0.3050$ & $0.8027$ & $-4.52$ & $0.3211$\\
+$2^{13}$ & $11.251559$ & $0.193000$ & $11.247524$ & $0.4090$ & $0.8083$ & $-4.49$ & $0.2908$\\
+$2^{16}$ & $13.404864$ & $0.177947$ & $13.404034$ & $0.4786$ & $0.8121$ & $-4.47$ & $0.2641$\\
+$2^{20}$ & $16.259958$ & $0.162631$ & $16.259872$ & $0.5421$ & $0.8156$ & $-4.45$ & $0.2357$\\
+$2^{30}$ & $23.348814$ & $0.137224$ & $23.348814$ & $0.6324$ & $0.8207$ & $-4.40$ & $0.1905$\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{remark}\label{numerics}
+Table~\ref{table} illustrates the formulas for shells. The ancillary program computes the table in floating-point arithmetic. In \eqref{shell} it replaces $\sA$ by $\bb\kappa p^n/n$ and truncates the transformed integral for $\sT$ at $(n-2)\log(\varrho/p)=160$. The values agree with Remark~\ref{shells}: the differences $c_n-K_n$ are $O(1/b)$ and $(c_n-K_n)b_n$ lies between $-4.53$ and $-4.39$ in these rows. Already for $n=128$ the shell $\cA_p$ ties with the ball at a coupling that differs from $d_n$ by less than $0.003$, whereas the three-term expression is off by $0.37$. With the further term $(2\log n)^{-1/2}$ of \eqref{bexp} the difference drops to between $0.03$ and $0.06$ in all rows.
+\end{remark}
+
+\begin{remark}\label{mixed}
+The comparison of \cite[Lemma 1]{GKP} bounds the eigenvalue of a convex domain by that of a shell of the same volume and outer perimeter with a Neumann condition on the inner sphere and the Robin condition on the outer one. For such a mixed shell the criterion \eqref{shell} holds with $\sB$ replaced by $\sB_N=r^mw(r)q(r)$, by the same proof. For fixed $n$ and $\bb$, as $r\downarrow0$,
+\[
+ \frac{\sB_N}{\sA}\longrightarrow\frac{k^2w(0)}{\bb\kappa},\qquad \sB_N\sT\le r^m q(r)\int_r^R\varrho^{-m}\dd\varrho\longrightarrow0 ,
+\]
+because $q(r)/r\to k^2/n$ and $w$ is increasing. Thus mixed shells with small holes beat the ball if $k^2w(0)<\bb\kappa$. The endpoint slope appears in the plane in \cite[Theorem 2.1, proof, (2.8)]{DSZ} and in every dimension in \cite[Lemma 3.1 and Theorem 2(3)]{Sun}. Sun reports certified brackets in dimensions two through five.
+To see that the sign changes just once, let $X,Y$ be independent copies of the first coordinate of a uniform point on $\sph$ and put $M(k)=\mathbb E e^{kX}$. Since $u(r)=M(kr)/M(k)$,
+\[
+ \frac{\bb\kappa}{k^2w(0)}=M(k)M''(k)-M'(k)^2
+ =\frac12\,\mathbb E\big[(X-Y)^2\cosh(k(X+Y))\big].
+\]
+The right side increases strictly from $1/n$ to infinity, and $k$ increases strictly with $\bb$. For $\bb=\log n+O(1)$ Lemma~\ref{radlem} gives $k^2w(0)/(\bb\kappa)=ne^{-\bb}(1+O((\log n)^2/n))$. The sign therefore changes at $\log n+O((\log n)^2/n)$. Above it this comparison alone cannot show that the ball is optimal among convex domains. Indeed, ellipsoids of fixed volume with eccentricity tending to zero realize outer perimeters arbitrarily close to $S$ from above.
+\end{remark}
+
+\section{Where a first competitor differs from the ball}\label{ties}
+\begin{proof}[Proof of Corollary~\ref{core}]
+Let $\bb=b+o(1)$ and let $E$ be competitors, not translates of $B$, with $\lambda_\bb(E)\ge\lambda_\bb(B)$, translated as in Lemma~\ref{center}. Then \eqref{test} holds and Lemmas~\ref{tiny} to~\ref{newton} apply. By Corollary~\ref{rigid}(a), $|H|>0$.
+
+\emph{Concentration.} By \eqref{density} and \eqref{logjcoarse}, $\log(D_-/\kappa)=F_b+o(1)$ uniformly on the core. Since $F_b\ge0$, we have $D_-/\kappa\ge1-o(1)$ there, while the mean of $D_-/\kappa$ over $H$ is at most $1+o(1)$ by \eqref{rough}. Hence
+\begin{equation}\label{L1}
+ \frac1{|H|}\int_H\Big|\frac{D_-}{\kappa}-1\Big|\dd x\longrightarrow0 .
+\end{equation}
+Fix $\eps>0$. Where $|r/p-1|>\eps$ we have $F_b\ge b(r-p)^2\ge bp^2\eps^2$ by \eqref{Fb}, and $bp^2\to\frac12$, so $D_-/\kappa\ge e^{\eps^2/3}$ there for large $n$. With \eqref{L1} this proves the concentration statement. It also gives the upper bound for the volume radius, because $|H|\le(1+o(1))\,\omega\,((1+\eps)p)^n$.
+
+\emph{The volume radius from below.} By \eqref{model} and \eqref{weight}, $w(0)\sim e^{-1/2}p/n$. Since $D_-\ge m\,w(0)/r$, we get $p/r\le CD_-/\kappa$ on the core. By \eqref{L1} the functions $p/r$ are therefore uniformly integrable for the normalized Lebesgue measures on the sets $H$, and they tend to one in measure by the concentration. Hence
+\begin{equation}\label{pr}
+ \int_H\frac pr\dd x=(1+o(1))\,|H| .
+\end{equation}
+Next, \eqref{calibrationeq}, $\cE(E)\le0$ and \eqref{L1} give $\int_{\partial E\cap B_{1/3}}w(1+\nu_r)\dd\cH^m\le\int_H(\kappa+\xi_n-D_-)\dd x=o(|H|)$, and since $w\ge w(0)$,
+\begin{equation}\label{normalcore}
+ \int_{\partial E\cap B_{1/3}}(1+\nu_r)\dd\cH^m=o\Big(\frac{n|H|}{p}\Big).
+\end{equation}
+Choose $\varrho_0\in(2p,3p)$ with $\cH^m(\partial E\cap\partial B_{\varrho_0})=0$ and put $H_0=B_{\varrho_0}\setminus E$. The boundary of $H_0$ consists of $\partial E\cap B_{\varrho_0}$, with outer normal $-\nu$, and of a part of $\partial B_{\varrho_0}$, with outer normal $\theta$. The divergence theorem for the field $\theta$ on $H_0$, together with \eqref{pr} and \eqref{normalcore}, gives
+\[
+ P(H_0)=m\int_{H_0}\frac{\dd x}{r}+\int_{\partial E\cap B_{\varrho_0}}(1+\nu_r)\dd\cH^m\le(1+o(1))\,\frac{n|H|}{p} .
+\]
+By the concentration, $|H_0|=(1-o(1))|H|$. The isoperimetric inequality states that $P(H_0)\ge n|H_0|\,(\omega/|H_0|)^{1/n}$. Together these give $(|H_0|/\omega)^{1/n}\ge(1-o(1))p$, which is the lower bound.
+
+\emph{The second moment.} Let $|\bb-d_n|\le A b^3/n^2$. Then $G(p)=O_A(b^3/n^2)$ in \eqref{critical}. Keeping half of the term $b(r-p)^2$ in the argument that led to \eqref{critical} we get $\log(D_c/\kappa)\ge\frac12b(r-p)^2-C_A b^3/n^2$ on the core. With $e^y\ge1+y$ and \eqref{corrected}, where $\cG(E)\ge0$,
+\[
+ 0\ge\int_H\Big(D_c-\kappa-\frac{C_1b^2}{n^2}\Big)\dd x\ge\kappa\int_H\Big(\frac b2(r-p)^2-\frac{C_A b^3}{n^2}\Big)\dd x ,
+\]
+which is the last assertion.
+\end{proof}
+
+\section{The optimal gain after the transition}\label{post}
+We prove Theorem~\ref{phase}, and the estimate \eqref{shape2} in its range. Throughout this section $\bb=\bb_n\le L_n$ and $\varDelta=\bb-d_n$ satisfies $\varDelta n^2/b^6\to\infty$. In particular $b-1\le\bb\le L_n$ for large $n$, and $\varDelta=O(\log b)$.
+
+\subsection{The model}
+By \eqref{fdef}, for $r=e^x$,
+\begin{align}
+ f_\bb'(x)&=2\bb r^2-\frac{1}{1+r}+\frac{2\bb^2r^2(1-r^2)+2\bb r}{n},\label{fprime}\\
+ f_\bb''(x)&=4\bb r^2+\frac{r}{(1+r)^2}+\frac{4\bb^2r^2(1-2r^2)+2\bb r}{n}.\label{fsecond}
+\end{align}
+For $r\le\frac13$ we have $0<f_\bb''\le Cb$.
+
+\begin{lemma}\label{modellem}
+For large $n$ the function $r\mapsto f_\bb(\log r)$ has exactly two zeros in $(0,\frac14)$. The larger one, $s$, satisfies $s>p$ and $\bb s^2=O(\log b)$, and $a_*=f_\bb'(\log s)$ satisfies
+\begin{equation}\label{slope}
+ c\sqrt{\varDelta}\le a_*\le C\log b,\qquad\text{so that}\qquad\frac{b^3}{n^2}=o\Big(\frac{a_*}{n}\Big).
+\end{equation}
+If $\varDelta\to c_0\in(0,\infty)$, then $s/p\to\rho$ and $a_*\to\rho^2-1$, where $\rho>1$ solves $(\rho^2-1)/2-\log\rho=c_0$.
+\end{lemma}
+\begin{proof}
+With $A_\bb(r)=-\frac12\bb^2(1-r^2)^2+2\bb(1+r)$ we have $f_\bb(\log r)=F_\bb(r)+A_\bb(r)/n$. At $r=p$, $F_\bb(p)=-(\bb-b)(1-p^2)$, $A_\bb(p)=A_b(p)+O(b|\bb-b|)$ and $A_b(p)=n(1-p^2)(d_n-b)$. Since $|\bb-b|\le\varDelta+O(b^2/n)$,
+\begin{equation}\label{fatp}
+ f_\bb(\log p)=-(1-p^2)\varDelta+O\Big(\frac{b^3}{n^2}+\frac{b\varDelta}{n}\Big)=-(1+o(1))\,\varDelta<0 .
+\end{equation}
+The function is convex in $x$, tends to infinity as $r\to0$, and at $r=\frac14$ it is at least $\log n-\frac{15}{16}L_n-O(1)$, which tends to infinity. Hence it has exactly two zeros in $(0,\frac14)$, one on each side of $p$. At the larger one $f_\bb'>0$. The equation $f_\bb(\log s)=0$ and $\log(1+1/s)>0$ give $\bb s^2\le\bb-\log n+\bb^2/(2n)\le\log\log n+o(1)$. Hence $s\to0$, and $a_*=O(\log b)$ by \eqref{fprime}.
+
+On $[\log p,\log s]$ we have $f_\bb''\ge4\bb p^2\ge1$ for large $n$, because $bp^2\to\frac12$. Taylor's formula at $\log s$ gives $f_\bb(\log p)\ge-a_*y+\frac12y^2\ge-\frac12a_*^2$ with $y=\log(s/p)$. With \eqref{fatp} this proves $a_*\ge c\sqrt{\varDelta}$, and $b^3/n=o(\sqrt{\varDelta})$ is the hypothesis on $\varDelta$.
+
+Let $\varDelta\to c_0$, so that $\bb-b\to c_0$. For fixed $\rho_1>0$, \eqref{pb} gives
+\[
+ f_\bb(\log(\rho_1p))=F_b(\rho_1p)-(\bb-b)(1-\rho_1^2p^2)+o(1)=\frac{\rho_1^2-1}{2}-\log\rho_1-c_0+o(1).
+\]
+The limit is a strictly convex function of $\log\rho_1$ that is negative at $\rho_1=1$ and vanishes at exactly one $\rho>1$. Hence $s/p\to\rho$, and $a_*\to\rho^2-1$ by \eqref{fprime}.
+\end{proof}
+
+\subsection{The upper bound and stability}
+By \eqref{logDc}, \eqref{fprime} and Taylor's formula with $f_\bb''=O(b)$, uniformly for $0<r\le\frac14$,
+\begin{equation}\label{translate}
+ \log\frac{D_c(r)}{\kappa}=f_\bb(\log r)+\frac1n\,f_\bb'(\log r)+O\Big(\frac{b^3}{n^2}\Big)
+               =f_\bb\Big(\log r+\frac1n\Big)+O\Big(\frac{b^3}{n^2}\Big).
+\end{equation}
+By convexity, $f_\bb(y)\ge a_*(y-\log s)$ for all $y\le\log\frac13$. Recall that $t=se^{-1/n}$. With $e^y\ge1+y$ we get from \eqref{translate}
+\begin{equation}\label{tangent}
+ D_c-\kappa-\frac{C_1b^2}{n^2}\ \ge\ \kappa\,a_*\log\frac{r}{t_+},
+ \qquad t_+=t\,\exp\Big(\frac{C_2b^3}{n^2a_*}\Big),
+\end{equation}
+for $0<r\le\frac14$, where $C_1$ is the constant of \eqref{corrected} and $C_2$ is a large absolute constant. By \eqref{slope}, $t_+^n\sim t^n$. The inequality \eqref{tangent} also holds for $\frac14\le r\le\frac13$, since there $D_c\ge D_-\ge(1-1/n)J_\bb$ exceeds a fixed positive power of $n$ by \eqref{logjcoarse}, while the right side is $O((\log b)^2)$.
+
+Now let $E$ be a competitor with $\cG(E)\ge0$, translated as in Lemma~\ref{center}. We insert \eqref{tangent} into \eqref{corrected}. The function $\log(r/t_+)$ is negative exactly in $B_{t_+}$, and
+\[
+ \int_{B_{t_+}}\log\frac r{t_+}\dd V=\int_0^{t_+}r^{n-1}\log\frac r{t_+}\dd r=-\frac{t_+^n}{n^2} .
+\]
+Therefore
+\begin{equation}\label{stable}
+ (1-o(1))\,\frac{\cG(E)}{n\bb}
+  +\kappa a_*\int_{H\triangle B_{t_+}}\Big|\log\frac r{t_+}\Big|\dd V
+  +\frac12\int_{\cT}|e|\dd V+\frac{n}{20}\int h^2\dd\tau
+  \ \le\ \frac{\kappa\,a_*\,t_+^n}{n^2} .
+\end{equation}
+Since $\kappa\to1$, this gives $\sup_E\cG(E)\le(1+o(1))\,\bb a_*t^n/n$.
+
+Suppose now that $\cG(E)\ge(1-o(1))\,\bb a_*t^n/n$. Then \eqref{stable} shows that $\int_{H\triangle B_{t_+}}|\log(r/t_+)|\dd V=o(t^n/n^2)$. Fix $\eps>0$. The part of $H\triangle B_{t_+}$ where $|\log(r/t_+)|>\eps/n$ has volume $o(|B_t|)$, and the rest lies in a layer of volume $(e^{\eps}-e^{-\eps})|B_{t_+}|$. Letting $\eps\to0$ we obtain $|H\triangle B_{t_+}|=o(|B_t|)$, and since $|B_{t_+}\triangle B_t|=o(|B_t|)$ this is \eqref{shape1}. Moreover \eqref{stable} gives $\int_{\cT}|e|\dd V\le2a_*t_+^n/n^2$, that is, $|(E\triangle B)\cap\cT|=O(a_*|B_t|/n)=o(|B_t|)$. Outside the collar, $E\triangle B$ is the union of $H$ and of $(E\triangle B)\cap\cT$. This proves \eqref{shape2} in the range of Theorem~\ref{phase}.
+
+\begin{remark}\label{shift}
+In fact $\cG(\cA_s)<0$ for large $n$. By Remark~\ref{shells}, since $f_\bb(\log s)=0$ and $s\to0$,
+\[
+ \Sigma(\bb,s)=\Big(\frac13+o(1)\Big)\frac{\bb^3}{n^2}>0 .
+\]
+This gives the sign by Lemma~\ref{shellcrit}. We give a lower bound as well. Use \eqref{gainform} below with $s$ in place of $t$, $R=R_s$ and $\eps_0=n^{-3}$. Since $\sB\sT=O(b/n)$, replacing $\sB\sT$ in $\Sigma$ by $\sB\sT/(1-\eps_0)$ changes the logarithm by $O(b/n^4)$. Thus the endpoint coefficient in \eqref{gainform} is bounded below by $-C\sA b^3/n^2$. Put $I_\theta=\int_s^R\varrho^mw\phi^2\dd\varrho$. The Cauchy--Schwarz estimate following \eqref{gainform} gives
+\[
+ \phi(R\theta)^2\int_s^R\varrho^mw\dd\varrho
+ \le 2I_\theta+C Q_\theta/n .
+\]
+The integral on the left is at least $c/n$ by restriction to $[1-1/n,1]$. Since $\sA=O(\bb s^n/n)$ and $s^n$ is negligible, $\eps_0 Q_\theta$ absorbs the resulting multiple of $Q_\theta$. Integrating in \eqref{groundstate} gives
+\[
+ 0>\cG(\cA_s)\ge -C\bb s^n b^3/n^2 .
+\]
+By \eqref{slope} this proves $\cG(\cA_s)=o(\bb a_*s^n/n)$.
+\end{remark}
+
+\subsection{Attainment by a shell}
+We use Lemma~\ref{shellcrit} with $r=t$ and $R=R_t$. Let $\eps_0=n^{-3}$ and, for a function $u\phi$ on $\cA_t$ and a direction $\theta$, let $Q_\theta=\int_t^R\varrho^mw(\partial_\varrho\phi)^2\dd\varrho$. We keep $\eps_0Q_\theta$ and use $(1-\eps_0)Q_\theta\ge(1-\eps_0)(\phi(R\theta)-\phi(t\theta))^2/\sT$. Minimizing over the value at the inner endpoint, which is possible because $\sB\sT=O(b/n)$, we see that the integrand in \eqref{groundstate} is at least
+\begin{equation}\label{gainform}
+ \eps_0Q_\theta+\Big(\sA-\frac{\sB}{1-\sB\sT/(1-\eps_0)}\Big)\phi(R\theta)^2 .
+\end{equation}
+By Lemma~\ref{shellcrit}, \eqref{logj} and \eqref{qr},
+\[
+ \log\Big(\frac{J_\bb(t)/\kappa}{1-\sB\sT/(1-\eps_0)}\Big)
+ \le\log\frac{J_\bb(t)}{\kappa}+\frac{\bb t(1+t)}{n}+O\Big(\frac{b^2}{n^2}\Big)=f_\bb(\log t)+O\Big(\frac{b^3}{n^2}\Big),
+\]
+and $f_\bb(\log t)=f_\bb(\log s-1/n)=-a_*/n+O(b/n^2)$. By \eqref{slope} the right side is $-(1-o(1))a_*/n$. Since $\sA=(\bb\kappa t^n/n)(1+O(t^n))$, $\sB=\bb t^nJ_\bb(t)/n$ and $t^n$ is negligible, the coefficient of $\phi(R\theta)^2$ in \eqref{gainform} is at least $(1-o(1))\,\bb\kappa a_*t^n/n^2$.
+
+It remains to compare with $\int_{\cA_t}u^2\phi^2\dd x=S\int\int_t^R\varrho^mw\phi^2\dd\varrho\dd\tau$. By the Cauchy--Schwarz inequality and the monotonicity of $w$,
+\[
+ \int_t^R\varrho^mw\,\big(\phi-\phi(R\theta)\big)^2\dd\varrho
+ \le Q_\theta\int_t^R\varrho^mw(\varrho)\int_\varrho^R\frac{\dd y}{y^mw(y)}\dd\varrho
+ \le\frac{R^2}{2(m-1)}\,Q_\theta ,
+\]
+and $\int_t^R\varrho^mw\dd\varrho\le w(R)R^n/n=(1+o(1))/n$. Hence $\int_t^R\varrho^mw\phi^2\dd\varrho\le(1+o(1))\phi(R\theta)^2/n+CQ_\theta$. Since $\bb a_*t^n/n$ is far smaller than $\eps_0$, integrating \eqref{gainform} over $\theta$ gives
+\[
+ \cG(\cA_t)\ \ge\ (1-o(1))\,\frac{\bb a_*t^n}{n} .
+\]
+Together with the upper bound this proves \eqref{gain}, and Theorem~\ref{phase} is proved.
+
+\section{Couplings up to \texorpdfstring{$\sqrt{n\log n}/50$}{sqrt(n log n)/50}}\label{extend}
+We prove Theorem~\ref{extended}. Part (1) for $\bb\le L_n$ is Corollary~\ref{rigid}(c), and part (3) in the range of Theorem~\ref{phase} was proved in Section~\ref{post}. Throughout this section
+\[
+ L_n\le\bb\le U_n=\frac{\sqrt{n\log n}}{50},\qquad
+ \ell=\frac{\log n}{\bb}\le1,\qquad \frac{\bb}{n\ell}=\frac{\bb^2}{n\log n}\le\frac1{2500} .
+\]
+Note that $n\ell\ge50\sqrt{n\log n}$, so $n\ell/\log n\to\infty$, and that $\bb/n\to0$, so Lemma~\ref{radlem} applies and $\kappa\to1$. Two things change in comparison with the earlier sections. The missing volume need no longer be negligible, so the soft notion of smallness is replaced by explicit exponential bounds. And the error sections on spheres near the unit sphere can be caps of angle close to $\pi/2$, so \eqref{angular} is replaced by an estimate with an explicit constant.
+
+\subsection{Preliminary bounds}
+\begin{lemma}\label{quantbig}
+Let $E$ be a competitor satisfying \eqref{test}. For large $n$, after a suitable translation, \eqref{moment} holds and
+\begin{equation}\label{quantbigeq}
+ \frac{|E\triangle B|}{\omega}\le e^{-n\ell/50},\qquad \int_{\partial E}(1-\nu_r)\dd A\le e^{-n\ell/50},\qquad
+ r^mv(r)\le e^{-n\ell/50}
+\end{equation}
+for almost every $r\ge\frac13$ with $|r-1|\ge1/(100n)$. Moreover, with $\sigma=1-\ell/1000$,
+\begin{equation}\label{Kbound}
+ I(r)\ge m\,K(r)\,v(r),\qquad K(r)=\sqrt{(r/\sigma)^2-1}\ \ge\sqrt{\ell/1000},
+\end{equation}
+for almost every $r\ge1-\ell/2000$ with $|r-1|\ge1/(100n)$.
+\end{lemma}
+\begin{proof}
+The inequality \eqref{retained} holds, with the same proof. Let $r_1=1-\ell/10$. By \eqref{crude}, $\log w(r_1)\ge-2\bb(1+\bb/n)(1-r_1)=-\frac15(1+\bb/n)\log n$, so $(n-\bb)w(r_1)\ge n^{3/4}$ for large $n$. As in the proof of Lemma~\ref{tiny}, \eqref{retained} gives $\gamma([0,\Rhat])\le2\gamma([0,r_1])\le2\omega r_1^n$, that is, $\Rhat^n-1\le2e^{-n\ell/10}$. By \eqref{crude}, $1/w(0)\le e^{2\bb}$, and $2\bb\le2n\ell/2500$. Since $\frac1{10}-\frac2{2500}>\frac1{12}$, the last display of that proof gives
+\[
+ \frac{P(E)}{S}-1\le e^{-n\ell/12}.
+\]
+We now repeat the proof of Lemma~\ref{center}. The first translate has $|E\triangle B|/\omega\le2C_0(n)e^{-n\ell/24}$. The centering needs $n^3\eps\to0$, which holds, and multiplies this bound by at most $1+3n^2$. The quantity \eqref{normal} is at most $e^{-n\ell/12}+(|E\triangle B|/\omega)^{m/n}$, and $r^mv(r)$ is at most $C$ times the sum of the bounds just obtained for $|E\triangle B|/\omega$ and for \eqref{normal}. All factors that are polynomial in $n$ are absorbed, because $n\ell/\log n\to\infty$, and \eqref{quantbigeq} follows.
+
+For \eqref{Kbound} let $r\ge1-\ell/2000$. By \eqref{quantbigeq}, $v(r)\le e^{-n\ell/50}(1-\ell/2000)^{-n}<\frac12$. If $v(r)>0$, the cap of measure $v(r)$ has a geodesic radius $\vartheta<\pi/2$, and its measure is at least $c_m\int_0^\vartheta\sin^{m-1}\cos=c_m\sin^m\vartheta/m\ge\sin^m\vartheta/(\pi m)$. Hence
+\[
+ \sin\vartheta\le\frac{(\pi m)^{1/m}e^{-\ell/50}}{r}\le\frac\sigma r
+\]
+for large $n$, again because $n\ell/\log n\to\infty$. Thus $\cot\vartheta\ge K(r)$, and the isoperimetric inequality on the sphere with \eqref{capderiv} gives $I(r)\ge m\cot\vartheta\,v(r)$. Finally $(r/\sigma)^2-1\ge\ell/1000$ for $r\ge1-\ell/2000$.
+\end{proof}
+
+We also need the logarithmic cost on the whole unit interval. Let $J_\bb(r)$ be defined by the formula of Section~\ref{match} for $0<r\le1$. The identity \eqref{density} and the relation $\sB=\bb r^nJ_\bb(r)/n$ of Lemma~\ref{shellcrit} remain valid there. Uniformly for $0<r\le1$,
+\begin{equation}\label{logbig}
+ \log\frac{J_\bb(r)}{\kappa}
+ =f_\bb(\log r)-\frac{r(\bb+q)}{n}
+   +O\Big(\frac{\bb^2}{n^2}+\frac{\bb^3(1-r^2)}{n^2}\Big).
+\end{equation}
+This follows as in the proof of Lemma~\ref{costs}. The remainder of \eqref{weight} is $O(\bb^3(1-r^2)/n^2)$, the other remainders are $O(\bb^2/n^2)$, and $r(\bb+q)/n=\bb r(1+r)/n+O(\bb^2/n^2)$.
+
+\subsection{The field}
+Let $M$ be a large absolute constant, to be fixed in the proof of the next lemma, and put
+\[
+ \Lambda=\frac{M}{\sqrt\ell},\qquad x_0=\Lambda^{-2}=\frac{\ell}{M^2},\qquad r_c=1-2x_0 .
+\]
+The ball $B_{r_c}$ replaces the core $B_{1/3}$. Note that $r_c\ge1-\ell/2000$ and that $nx_0\to\infty$.
+
+\begin{lemma}\label{calbig}
+Let $E$ be a competitor satisfying \eqref{test}, translated as in Lemma~\ref{quantbig}. Put
+\[
+ H=\{x\notin E:\ |x|\le r_c\},\qquad\cT=\{x\notin\cC:\ |x|>r_c\},\qquad\xi_n=n|\bar h|\le e^{-n\ell/50},
+\]
+and let $D_-$ be defined by \eqref{Ddef} for $0<r\le r_c$. For large $n$ the inequality \eqref{calibrationeq} holds with these $H$, $\cT$ and $\xi_n$, and with $\{|x|<r_c\}$ in place of $\{|x|<\frac13\}$ in its last term.
+\end{lemma}
+\begin{proof}
+We use the constant continuation of Section~\ref{cal} for $\cE$ and the comparison field throughout this section, keeping the unmodified solution for shell computations. We follow the proof of Lemma~\ref{calibration} with a different field, and write $x=|r-1|$. The pair $(\cos\psi,\frac16\sin\psi)$ is replaced by a pair $(\fc_0,\fs)$ of functions of $r$ with values in the closed unit disk:
+\begin{itemize}
+\item for $x\le x_0$, $(\fc_0,\fs)=(\cos(\Lambda x),\frac16\sin(\Lambda x))$,
+\item for $x\ge2x_0$, $(\fc_0,\fs)=(-1,0)$ if $r<1$, and $(\fc_0,\fs)=(\sigma/r,(1-\sigma^2/r^2)^{1/2})$ if $r>1$,
+\item for $x_0\le x\le2x_0$, with $j=(x-x_0)/x_0$, the pair is $1-j$ times the pair of the first line plus $j$ times the pair of the second line, both evaluated at $r$.
+\end{itemize}
+Let $\chi$ be a Lipschitz function of $r$ with $0\le\chi\le1$, equal to one for $x\le x_0/4$ and to zero for $x\ge x_0/2$, with $|\chi'|\le5/x_0$. Put $\fc=\fc_0-\frac{13}{20}\chi^2|Z|^2$ and $Y=w(\fc\,\theta+\chi Z)$. Where $\chi\ne0$ we have $\Lambda x\le1/(2\Lambda)$, which is small if $M$ is large, so $\cos(\Lambda x)\ge0.97$ and the proof of \eqref{vector} applies with $\Lambda x$ in place of $\psi$. Where $\chi=0$, \eqref{vector} follows from $\fc_0^2+\fs^2\le1$. The collar lies in the set where $\chi=1$. For $r<r_c$ the field is $-w\theta$. Hence \eqref{D} and \eqref{master} hold, with $r_c$ in place of $\frac13$, and the core contributes $\int_H(D_--\kappa)\dd V$.
+
+\emph{In the collar.} Here $w=1+o(1)$ and $w/r=1+o(1)$ because $\bb/n\to0$, and the first line of \eqref{collarerrors} holds. In the second line the term $C(|r-1|+n|r-1|^2)$ becomes $C\Lambda^2(x+nx^2)$, because $1-\cos(\Lambda x)\le\frac12\Lambda^2x^2$ and $|\partial_r\cos(\Lambda x)|\le\Lambda^2x$. Since $\Lambda^2/n=M^2\bb/(n\log n)\to0$, this is $o(nx)$. The rest of the collar argument, and the treatment of the mean with $\xi_n=n|\bar h|\le|E\triangle B|/\omega$, are unchanged.
+
+\emph{Outside the collar.} Let $\Pi=(m/r)\,w\,\fs\,K$. By \eqref{coarea} and \eqref{Kbound},
+\[
+ \int_{\partial E}w\,\fs\,|\nu_\perp|\dd A\ \ge\ \int_{\cT}\Pi\,|e|\dd V .
+\]
+Since $e$ has the sign of $r-1$, it suffices to show that for $r\ge r_c$ and $x\ge1/(100n)$
+\begin{equation}\label{tailsbig}
+ \sgn(r-1)\,(D+\kappa)+\Pi\ \ge\ 1 .
+\end{equation}
+Then the second and third terms of \eqref{master} contribute at least $\int_{\cT}|e|\dd V$ from $\cT$, as before.
+
+Let first $x\le2x_0$. There the profile is unmodified, and by \eqref{D} and \eqref{kappa},
+\begin{equation}\label{Dsplit}
+\begin{aligned}
+ D+\kappa&=\frac mr\,w\,(\fc_0-r)+\cR,\\
+ \cR&=w\Big[-\frac{(q-\bb)^2}{\bb}-2q(1-\fc)+\partial_r\fc+\frac\chi r\,n(h-\bar h)-\frac{13m}{20r}\chi^2|Z|^2\Big]+\kappa(1-w).
+\end{aligned}
+\end{equation}
+By Lemma~\ref{z}, \eqref{crude} and $|\chi'|\le5\Lambda^2$,
+\begin{equation}\label{Rbound}
+ |\cR|\le Cw\Big(1+\bb x^2+\bb|1-\fc_0|+|\partial_r\fc_0|+\frac{\Lambda^2}{n}\Big)+2 .
+\end{equation}
+The expression $\sgn(r-1)(\fc_0-r)+\fs K$ is affine in the pair $(\fc_0,\fs)$. For the pair of the first line, and $x\le2x_0$, it is at least
+\[
+ -x-\tfrac12\Lambda^2x^2+\tfrac1{12}\Lambda x\,K\ \ge\ \Big(\frac{M}{380}-2\Big)x\ \ge\ \frac{M}{400}\,x ,
+\]
+by $\Lambda^2x\le2$, $\sin(\Lambda x)\ge\frac12\Lambda x$, $K\ge\sqrt{\ell/1000}$ and $M$ large. For the pair of the second line it equals $1+r$ if $r<1$ and $r/\sigma-r\ge\ell/1000$ if $r>1$, and both are at least $\frac{M}{200}x$ for $x\le2x_0$. Hence, on $x\le2x_0$,
+\begin{equation}\label{margin}
+ \sgn(r-1)(\fc_0-r)+\fs K\ \ge\ \frac{M}{400}\,x+\frac j2\,\mu_2,\qquad\mu_2=1+r\ \text{ if }r<1,\quad\mu_2=\frac{\ell}{1000}\ \text{ if }r>1,
+\end{equation}
+where $j=0$ for $x\le x_0$. We also use that $n\,w\,x\ge c_1$ for an absolute $c_1>0$ when $r\ge r_c$ and $x\ge1/(100n)$. For $r>1$ this is clear, for $r<1$ and $x\le1/\bb$ it holds because $w\ge e^{-3}$ by \eqref{crude}, and for $r<1$ and $x\ge1/\bb$ because $nw(r_1)/\bb\to\infty$.
+
+For $1/(100n)\le x\le x_0$ we have $|1-\fc_0|\le\frac12\Lambda^2x^2$ and $|\partial_r\fc_0|\le\Lambda^2x$. Since $\bb/n\to0$, $\bb\Lambda^2x_0/n=\bb/n\to0$ and $\Lambda^2/n\to0$, \eqref{Rbound} gives $|\cR|\le(C+o(1))\,n\,w\,x+2$, and by \eqref{Dsplit} and \eqref{margin} the left side of \eqref{tailsbig} is at least $(M/1000-C-o(1))\,n\,w\,x-2$. This is at least one if $M$ is large.
+
+For $x_0\le x\le2x_0$ we have $\chi=0$, $|\partial_r\fc_0|\le4\Lambda^2$ and $|1-\fc_0|\le\frac12\Lambda^2x^2+j|1-\fc_2|$, where $\fc_2$ is the first component of the second pair, so that $|1-\fc_2|=2$ if $r<1$ and $|1-\fc_2|\le\ell/500$ if $r>1$. The term $C\bb j|1-\fc_2|w$ of \eqref{Rbound} is at most half of $(m/r)w\,\frac j2\mu_2$, because $\bb/n\to0$. Next, $\Lambda^2/(nx)\le\Lambda^4/n=M^4\bb^2/(n(\log n)^2)\le M^4/(2500\log n)\to0$. The remaining terms are treated as before, and \eqref{tailsbig} follows for $M$ large. We now fix $M$.
+
+Let finally $r\ge1+2x_0$. Then $\chi=0$, $\fc_0+\fs K=r/\sigma$, $\partial_r\fc_0\ge-1$, $w'\ge0$ and $w\ge1$, so \eqref{D} gives
+\[
+ D+\kappa+\Pi\ \ge\ w\Big(\frac m\sigma-1-\frac gw\Big)+\kappa .
+\]
+For $r\le\frac{11}{10}$ we have $q\le\frac{11}{10}\bb(1+\bb/n)$ by \eqref{crude}, hence $g/w=(k^2+q^2)/\bb\le n+2.3\,\bb$ for large $n$ by \eqref{ksq}. For $r>\frac{11}{10}$ the profile is constant and $g/w\le n+\bb$. Since $m/\sigma\ge m(1+\ell/1000)$ and $2.3\,\bb\le2.3\,n\ell/2500$,
+\[
+ \frac m\sigma-1-\frac gw\ \ge\ n\ell\Big(\frac1{1000}-\frac{2.3}{2500}\Big)-3=\frac{8\,n\ell}{10^5}-3\ \longrightarrow\ \infty .
+\]
+This proves \eqref{tailsbig} in all cases.
+\end{proof}
+
+\subsection{Convex domains}
+\begin{proof}[Proof of Theorem~\ref{extended}\,\textup{(1)} for $L_n\le\bb\le U_n$]
+Let $E$ be a convex competitor satisfying \eqref{test}, translated as in Lemma~\ref{quantbig}. The origin lies in $E$, since otherwise a half-space through the origin would be disjoint from $E$ and $|B\setminus E|\ge\omega/2$, contrary to \eqref{quantbigeq}. Let $\Theta$ be the set of directions $\theta$ for which some point $r\theta$ with $r\le r_c$ is not in $E$. By convexity the ray then leaves $E$ at or before $r_c$ and stays outside, so $e=-1$ on it for $r_c<r<1-1/(100n)$. Therefore
+\[
+ \int_{\cT}|e|\dd V\ \ge\ \tau(\Theta)\,\frac{(1-1/(100n))^n-r_c^n}{n},\qquad\int_H\dd V\le\tau(\Theta)\,\frac{r_c^n}{n},
+\]
+and $r_c^n\le e^{-2n\ell/M^2}\to0$. In \eqref{calibrationeq}, in the form of Lemma~\ref{calbig}, we have $D_-\ge0$, so the first two terms on the right are together at least $(\frac12e^{-1/100}-o(1))\,\tau(\Theta)/n$, and the other terms are nonnegative. Since $\cE(E)\le0$, all terms vanish. Thus $\tau(\Theta)=0$, $H$ is a null set, and the argument for Corollary~\ref{rigid}(a) shows that $E=B$.
+\end{proof}
+
+\subsection{The gain}
+\begin{lemma}\label{rootbig}
+For large $n$ the function $r\mapsto f_\bb(\log r)$ has exactly one zero $s$ in $(p,1)$. It satisfies
+\begin{equation}\label{rootprops}
+ \frac sp\to\infty,\qquad\bb(1-s^2)\sim\log n,\qquad1-s\ge\frac\ell3,\qquad a_*=f_\bb'(\log s)\sim2\bb s^2\to\infty ,
+\end{equation}
+and
+\begin{equation}\label{smallbig}
+ \frac{\bb^2\log n}{n^2}+\frac{\bb^5}{n^4}=o\Big(\frac{a_*}{n}\Big).
+\end{equation}
+For $0<r\le1$ we have $3\bb r^2\le f_\bb''(\log r)\le C\bb$.
+\end{lemma}
+\begin{proof}
+The bounds for $f_\bb''$ follow from \eqref{fsecond} and $\bb/n\to0$. Thus $f_\bb$ is convex on $(-\infty,0]$. For fixed $\rho_1\ge1$, as in the proof of Lemma~\ref{modellem},
+\[
+ f_\bb(\log(\rho_1p))\le F_b(\rho_1p)-(\bb-b)(1-\rho_1^2p^2)+\frac{4\bb}{n}\longrightarrow-\infty ,
+\]
+because $F_b(\rho_1p)$ is bounded and $\bb-b\ge L_n-b\to\infty$ by \eqref{bexp}. On the other hand $f_\bb(0)>0$. Hence there is exactly one zero $s$ in $(p,1)$, and $s/p\to\infty$. In the equation $f_\bb(\log s)=0$, that is,
+\[
+ \bb(1-s^2)=\log n+\log\Big(1+\frac1s\Big)+\frac1n\Big(-\frac{\bb^2(1-s^2)^2}{2}+2\bb(1+s)\Big),
+\]
+we have $\log(1+1/s)\le\log(1+1/p)=O(\log\log n)$, and the last term is $O(\bb/n)$ times $\bb(1-s^2)$ plus $O(\bb/n)$. This gives $\bb(1-s^2)\sim\log n$, hence $1-s\ge\frac12(1-s^2)\ge\ell/3$ for large $n$. By \eqref{fprime}, $a_*=2\bb s^2(1+o(1))-1/(1+s)+o(1)$, and $\bb s^2\ge(b-1)\rho_1^2p^2$ for every fixed $\rho_1$, so $a_*\sim2\bb s^2\to\infty$. For \eqref{smallbig}: if $\bb\ge2\log n$ then $s^2\ge\frac13$ and $a_*\ge c\bb$, and the claim follows from $\bb\log n/n\to0$ and $\bb^4/n^3\to0$. If $\bb\le2\log n$ it follows from $a_*\to\infty$.
+\end{proof}
+
+In particular, if $\bb/\log n\to c\in(1,\infty)$ then $s\to\sqrt{1-1/c}$, and if $\bb/\log n\to\infty$ then $1-s\sim\ell/2$.
+
+Let $K_0$ be a large absolute constant and put $\eta_0=K_0/\sqrt n+1/\bb$. Let $\eta$ be a radial function with $0\le\eta\le1$, equal to one for $|r-s|\le\eta_0$ and to zero for $|r-s|\ge2\eta_0$, with $|\eta'|\le2/\eta_0\le2\bb$. Since $\eta_0/\ell\le K_0/(50\sqrt{\log n})+1/\log n\to0$ and $1-s\ge\ell/3$, the support of $\eta$ lies in $B_{r_c}$, and it stays away from the origin because $\eta_0=o(p)$. Define $D_c$ by \eqref{Dc} with this $\eta$, for $0<r\le r_c$.
+
+\begin{lemma}\label{newtonbig}
+There is an absolute constant $C_1$ such that for competitors $E$ with $\cG(E)\ge0$, translated as in Lemma~\ref{quantbig}, and with $H$, $\cT$ as in Lemma~\ref{calbig}, the inequality \eqref{corrected} holds for large $n$ with $C_1\bb^2/n^2$ in place of $C_1b^2/n^2$.
+\end{lemma}
+\begin{proof}
+We indicate the changes in the proof of Lemma~\ref{newton}. From Lemma~\ref{calbig} and $D_-\ge mw/r\ge mw$ we get \eqref{rough} again. Define $\fa$, $f_H$, $V$ and $z_H$ as before, with the new $\eta$. The source $f_H$ is supported in $B_1$, so Hardy's inequality gives $\|V\|_2\le2\|f_H\|_2/(n-2)$. Since $|\nabla z_H|\le|DV|+2\bb|V|$ and $k^2\le2n\bb$, we get \eqref{zenergy} with $\bb$ in place of $b$.
+
+For the pointwise bound let $x$ lie in the support of $\eta$, a spherical band of radii $s\pm2\eta_0$. Every line meets this band in a set of length at most $2((s+2\eta_0)^2-(s-2\eta_0)^2)^{1/2}\le6\sqrt{\eta_0}$. On the band the ratio of the largest to the smallest value of $u$ is at most $e^{5\bb\eta_0}$ by \eqref{crude}, and $\|f_H\|_\infty\le3\bb\max u$. The formula for $V(x)\cdot e_0$ in the proof of Lemma~\ref{newton} therefore gives
+\[
+ \frac{z_H}{u}\le18\,\bb\sqrt{\frac{\eta_0}{n}}\,e^{5\bb\eta_0}=o(1)
+\]
+on the support of $z_H$, because $\bb\sqrt{\eta_0/n}=O(n^{-1/4}\sqrt{\log n})$ and $\bb\eta_0=O(\sqrt{\log n})$.
+
+The test with $u+z_H$ is as before. The function $z_H$ is supported in $B_{r_c}$, where the profile is unmodified. The replacement of $\nu_H\cdot\theta$ by one costs $o(1)$ times the last term of \eqref{calibrationeq}, by \eqref{crude}. In the flux identity $|\nabla\fa|\le C\bb^2u$, so $|\int_H\nabla\fa\cdot V\dd x|\le C\bb^3|H|/n^2$. Finally $\xi_n\le e^{-n\ell/50}\le\bb^2/n^2$, and $n\int_Ew\dd V\ge1-o(1)$ as before, by \eqref{quantbigeq} and $\bb/n\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{extended}\,\textup{(2)} and \textup{(3)}]
+The statements about $s$ are in Lemma~\ref{rootbig}. Let $0<r\le r_c$ and $r^+=re^{1/n}<1$. By \eqref{density} and \eqref{Dc},
+\[
+ \log\frac{D_c}{J_\bb}=\frac1n\Big(2rq+\frac{rq'}{\bb+q}-1+\eta^2r(\bb+q)\Big)+O\Big(\frac{\bb^2}{n^2}\Big),\qquad
+ 2rq+\frac{rq'}{\bb+q}-1=f_\bb'(\log r)+O\Big(\frac{\bb^2}{n}\Big),
+\]
+the latter by Lemma~\ref{radlem} and \eqref{fprime}. With \eqref{logbig} and Taylor's formula with $f_\bb''\le C\bb$ we obtain
+\begin{equation}\label{logDcbig}
+ \log\frac{D_c}{\kappa}\ \ge\ f_\bb(\log r^+)-C\Big(\frac{\bb^2}{n^2}+\frac{\bb^3(1-r^2)}{n^2}+(1-\eta^2)\frac\bb n\Big).
+\end{equation}
+The function $y\mapsto f_\bb(y)-\frac34\bb e^{2y}$ is convex on $(-\infty,0]$ by Lemma~\ref{rootbig}. Its tangent at $\log s$ and the inequality $R^2-s^2-2s^2\log(R/s)\ge(R-s)^2$ for $R>0$ give
+\begin{equation}\label{tangentbig}
+ f_\bb(\log r^+)\ \ge\ a_*\log\frac{r^+}{s}+\frac34\,\bb\,(r^+-s)^2 .
+\end{equation}
+We absorb the errors of \eqref{logDcbig} into the quadratic term. Where $\eta<1$ we have $|r^+-s|\ge\eta_0/2\ge K_0/(2\sqrt n)$, so $C(1-\eta^2)\bb/n\le\frac38\bb(r^+-s)^2$ if $K_0$ is large. We now fix $K_0$. Next, $1-r^2\le C(\ell+|r^+-s|+1/n)$ by \eqref{rootprops}, and $C\bb^3|r^+-s|/n^2\le\frac38\bb(r^+-s)^2+C\bb^5/n^4$. Hence
+\[
+ \log\frac{D_c}{\kappa}\ \ge\ a_*\log\frac{r^+}{s}-C\Big(\frac{\bb^2\log n}{n^2}+\frac{\bb^5}{n^4}\Big),
+\]
+and by \eqref{smallbig} and $e^y\ge1+y$, for all $0<r\le r_c$,
+\[
+ D_c-\kappa-\frac{C_1\bb^2}{n^2}\ \ge\ \kappa\,a_*\log\frac r{t_+},\qquad t_+=s\exp\Big(-\frac1n+o\Big(\frac1n\Big)\Big).
+\]
+This is \eqref{tangent} on the new core, with $t_+^n\sim t^n$. Inserting it into the inequality of Lemma~\ref{newtonbig} gives \eqref{stable}, with the present $H$ and $\cT$. As in Section~\ref{post} this yields the upper bound $\sup\cG\le(1+o(1))\bb a_*t^n/n$ and, for competitors with $\cG(E)\ge(1-o(1))\bb a_*t^n/n$, the estimates $|H\triangle B_t|=o(|B_t|)$ and $|(E\triangle B)\cap\cT|=O(a_*|B_t|/n)=o(|B_t|)$, since $a_*=O(\bb)=o(n)$. This is \eqref{shape2}.
+
+For the lower bound we argue as in Section~\ref{post} with the shell $\cA_t$. By Lemma~\ref{shellcrit} and \eqref{logbig} at $r=t$,
+\[
+ \log\Big(\frac{J_\bb(t)/\kappa}{1-\sB\sT/(1-\eps_0)}\Big)\le f_\bb(\log t)+O\Big(\frac{\bb^2\log n}{n^2}\Big)=-\frac{a_*}{n}+O\Big(\frac{\bb^2\log n}{n^2}\Big),
+\]
+because $1-t^2=O(\ell)$ and $f_\bb''\le C\bb$. By \eqref{smallbig} the right side is $-(1-o(1))a_*/n$. Moreover $t^n\le e^{-n\ell/3}$ is smaller than every power of $1/n$, which suffices for the formula for $\sA$, for $\int_t^R\varrho^mw\dd\varrho=(1+o(1))/n$ and for the comparison of $\bb a_*t^n/n$ with $\eps_0=n^{-3}$. Hence $\cG(\cA_t)\ge(1-o(1))\bb a_*t^n/n$, and \eqref{gain} is proved in the range $L_n\le\bb\le U_n$.
+\end{proof}
+
+\appendix
+\section{The least-perimeter enclosure}\label{geometry}
+We prove the geometric facts used in Section~\ref{first}. Part (a) is standard, and part (b) is due to Zhao \cite{Zhao} and to Bucur et al.\ \cite{Bucur}. The proof of part (b) below follows \cite[Appendix A]{Bucur}. A bounded set $G$ of finite perimeter is called outward minimizing if $P(G)\le P(F)$ for every bounded set $F$ of finite perimeter that contains $G$ up to a null set. We use three standard properties of the perimeter: lower semicontinuity under convergence in $L^1$, the inequality $P(F\cap G)+P(F\cup G)\le P(F)+P(G)$, and the fact that intersecting a set with a ball does not increase its perimeter.
+
+\begin{proposition}\label{enclosure}
+Let $n\ge3$ and let $E\subset\R^n$ be a bounded open set of finite perimeter.
+\begin{enumerate}
+\item[(a)] There is a bounded open set $\Ehat\supseteq E$ of finite perimeter such that $P(\Ehat)\le P(F)$ for every bounded set $F$ of finite perimeter that contains $E$ up to a null set.
+\item[(b)] Let $\delta(x)=\dist(x,\R^n\setminus\Ehat)$, $\Ehat_y=\{\delta>y\}$ and $a(y)=P(\Ehat_y)$, and define $\Rhat$ by $P(\Ehat)=S\Rhat^m$. Then $|\nabla\delta|=1$ almost everywhere in $\Ehat$, the image of the Lebesgue measure on $\Ehat$ under $\delta$ is $a(y)\dd y$, and
+\begin{equation}\label{parallel}
+ a(y)\le S\,(\Rhat-y)_+^m\qquad(y>0).
+\end{equation}
+In particular $\delta\le\Rhat$, and the image of the Lebesgue measure on $\Ehat$ under $\zeta=\Rhat-\delta$ is at most $S\,r^m\dd r$ on $[0,\Rhat]$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Existence and openness are standard, see \cite[Proposition 2.5 and Theorem 2.16]{FM} in the numbering of the arXiv version. Here is a direct argument. Minimize the perimeter among the bounded sets of finite perimeter that contain $E$ up to a null set. Intersecting a competitor with a fixed ball containing $E$ does not increase its perimeter, so compactness in $BV$ and lower semicontinuity give a minimizer $\Ehat$ inside that ball. It is outward minimizing. We take for $\Ehat$ the set of its points of density one and show that this set is open. Let $x$ be such a point and $\phi(\varrho)=|B_\varrho(x)\setminus\Ehat|$. Comparing $\Ehat$ with $\Ehat\cup B_\varrho(x)$ shows that the perimeter of $\Ehat$ inside $B_\varrho(x)$ is at most $\cH^m(\partial B_\varrho(x)\setminus\Ehat)=\phi'(\varrho)$ for almost every $\varrho$, hence $P(B_\varrho(x)\setminus\Ehat)\le2\phi'(\varrho)$. If $\phi(\varrho)>0$ for all $\varrho>0$, the isoperimetric inequality gives $(\phi^{1/n})'\ge\frac12\omega^{1/n}$ and $\phi(\varrho)\ge\omega(\varrho/2)^n$, which contradicts the density of $\Ehat$ at $x$. So some ball about $x$ lies in $\Ehat$ up to a null set, and all its points have density one. The open set $\Ehat$ contains $E$, since every point of $E$ has density one.
+
+(b) \emph{Parallel sets.} This step is \cite[Lemma 2.1]{Zhao} and \cite[Lemma 2.5]{Bucur}. Fix $y>0$ and a countable dense subset $\{z_i\}$ of $B_y$, and let $I=\bigcap_i(\Ehat-z_i)$. If $F$ is a bounded set of finite perimeter and $G$ is a translate of $\Ehat$, then $P(F\cap G)\le P(F)$, because $P(F\cup G)\ge P(G)$. By induction and lower semicontinuity, $P(F\cap I)\le P(F)$. Taking for $F$ a large ball shows that $I$ has finite perimeter, and taking for $F$ any bounded set containing $I$ shows that $I$ is outward minimizing. Clearly $\{\delta\ge y\}\subseteq I$. Conversely, the function $z\mapsto|I\setminus(\Ehat-z)|$ is continuous and vanishes on a dense subset of $B_y$, hence on $B_y$, and by Fubini's theorem almost every $x\in I$ has $|B_y(x)\setminus\Ehat|=0$. Then every point of $B_y(x)$ has density one for $\Ehat$, so $B_y(x)\subseteq\Ehat$ and $\delta(x)\ge y$. Since $|\nabla\delta|=1$ almost everywhere in $\Ehat$, the level sets of $\delta$ at positive levels are null sets. Thus $\Ehat_y$ coincides with $I$ up to a null set and is outward minimizing. Consequently $a$ is nonincreasing on $(0,\infty)$, $a\le P(\Ehat)$, and $a$ is continuous from the right by lower semicontinuity. The coarea formula gives the statement on the image of the Lebesgue measure, as in \cite[Lemma 2.2]{Zhao} and \cite[Lemma 2.6]{Bucur}.
+
+\emph{Superharmonicity.} Extend $\delta$ by zero outside $\Ehat$. Let $0\le\phi\in C_c^\infty(\Ehat)$ and $\vartheta>0$. Every superlevel set $\{\delta+\vartheta\phi>y\}$, $y>0$, is bounded and contains $\Ehat_y$, so its perimeter is at least $a(y)$. By the coarea formula, $\int|\nabla(\delta+\vartheta\phi)|\dd x\ge\int_0^\infty a(y)\dd y=\int|\nabla\delta|\dd x$. Since $|\nabla\delta|=1$ almost everywhere in $\Ehat$, the derivative at $\vartheta=0$ gives $\int\nabla\delta\cdot\nabla\phi\dd x\ge0$, that is, $-\Delta\delta\ge0$ in $\Ehat$ in the sense of distributions.
+
+\emph{Mollification.} Let $\delta_\eps$ be the convolution of $\delta$ with $\eps^{-n}\rho(\cdot/\eps)$ for a fixed nonnegative $\rho\in C_c^\infty(B_1)$ of integral one. On a fixed compact subset of $\Ehat$ and for small $\eps$ we have $\Delta\delta_\eps\le0$ and $D^2\delta_\eps\le C$, the latter because $\delta$ is locally semiconcave, being an infimum of distances to points outside $\Ehat$. Let $N_\eps$ be the second derivative of $\delta_\eps$ in the direction of $\nabla\delta_\eps$, or in a fixed direction where $\nabla\delta_\eps=0$, and let $T_\eps=\Delta\delta_\eps-N_\eps$. Then
+\begin{equation}\label{Tbound}
+ |T_\eps|\le-\Delta\delta_\eps+(N_\eps)_++2(T_\eps)_+,\qquad(N_\eps)_++2(T_\eps)_+\longrightarrow0\ \text{ in }L^1_{\mathrm{loc}}(\Ehat).
+\end{equation}
+The inequality is elementary. For the convergence note that a semiconcave function has a second-order Taylor expansion at almost every point, and that at such a point the gradients and Hessians of the mollifications converge to its coefficients. The second derivative of $\delta$ in the direction of its gradient vanishes there, because $\delta$ is affine on the segment to a nearest point of the complement, and the trace of the Hessian is nonpositive because $-\Delta\delta\ge0$. The positive parts are bounded on compact sets, and dominated convergence applies.
+
+\emph{The Minkowski inequality.} For a bounded open set $\Omega\subset\R^n$ with smooth boundary, $n\ge3$, the extended Minkowski inequality \cite[Theorem 1.1]{AFM} states that the integral over $\partial\Omega$ of the absolute value of the mean curvature, the sum of the principal curvatures, is at least $\Gamma(|\partial\Omega^*|)$, where $\Gamma(y)=mS^{1/m}y^{(m-1)/m}$ and $\Omega^*$ is the strictly outward minimizing hull of $\Omega$. Let $y>\eps$ be a regular value of $\delta_\eps$ and $\Omega=\{\delta_\eps>y\}$. Since $|\delta_\eps-\delta|\le\eps$, the closure of $\Omega$ lies in $\Ehat$ and $\Omega$ contains $\Ehat_{y+\eps}$. Thus $\Omega^*$ is a bounded set containing $\Ehat_{y+\eps}$, which is outward minimizing, so $|\partial\Omega^*|\ge a(y+\eps)$. The mean curvature of $\partial\Omega$ is $T_\eps/|\nabla\delta_\eps|$ in absolute value. For a nonnegative $\varphi\in C_c^\infty(0,\infty)$ the coarea formula, \eqref{Tbound} and an integration by parts give
+\[
+ \int_0^\infty\varphi(y)\,\Gamma(a(y+\eps))\dd y\le\int\varphi(\delta_\eps)\,|T_\eps|\dd x
+ \le\int\varphi'(\delta_\eps)\,|\nabla\delta_\eps|^2\dd x+o(1)
+\]
+as $\eps\to0$. All integrands are supported in a fixed compact subset of $\Ehat$. In the limit, by the continuity of $a$ from the right, $\int\varphi\,\Gamma(a)\dd y\le\int\varphi'\,a\dd y$. So the distributional derivative of $a$ on $(0,\infty)$ is at most $-\Gamma(a)\dd y$. Where $a>0$ this gives $(a^{1/m})'\le-S^{1/m}$ for the absolutely continuous part, and the singular part is nonpositive. With $a\le P(\Ehat)=S\Rhat^m$ we obtain $a(y)\le S(\Rhat-y)^m$ as long as $a>0$, and $a$ must vanish for $y\ge\Rhat$. This is \eqref{parallel}. A bounded set of zero perimeter is a null set, and $\Ehat_y$ is open, so $\Ehat_y$ is empty for $y\ge\Rhat$. The last statement follows by the change of variable $r=\Rhat-y$.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{AFM}
+V.~Agostiniani, M.~Fogagnolo and L.~Mazzieri,
+\href{https://doi.org/10.1007/s00205-022-01756-6}{\emph{Minkowski inequalities via nonlinear potential theory}},
+Arch. Ration. Mech. Anal. \textbf{244} (2022), 51--85.
+\arx{1906.00322}.
+
+\bibitem{AGM}
+V.~Amato, A.~Gentile and A.~L. Masiello,
+\href{https://doi.org/10.1016/j.jmaa.2023.128002}{\emph{Estimates for Robin $p$-Laplacian eigenvalues of convex sets with prescribed perimeter}},
+J. Math. Anal. Appl. \textbf{533} (2024), 128002.
+\arx{2206.11609}.
+
+\bibitem{AFK}
+P.~R.~S. Antunes, P.~Freitas and D.~Krej\v{c}i\v{r}\'{\i}k,
+\href{https://doi.org/10.1515/acv-2015-0045}{\emph{Bounds and extremal domains for Robin eigenvalues with negative boundary parameter}},
+Adv. Calc. Var. \textbf{10} (2017), 357--379.
+\arx{1605.08161}.
+
+\bibitem{Ba77}
+M.~Bareket,
+\href{https://doi.org/10.1137/0508020}{\emph{On an isoperimetric inequality for the first eigenvalue of a boundary value problem}},
+SIAM J. Math. Anal. \textbf{8} (1977), 280--287.
+
+\bibitem{BFNT}
+D.~Bucur, V.~Ferone, C.~Nitsch and C.~Trombetti,
+\href{https://doi.org/10.4171/rlm/866}{\emph{A sharp estimate for the first Robin--Laplacian eigenvalue with negative boundary parameter}},
+Rend. Lincei Mat. Appl. \textbf{30} (2019), 665--676.
+\arx{1810.06108}.
+
+\bibitem{Bucur}
+D.~Bucur, G.~Dai, V.~Ferone, P.~Freitas, R.~Laugesen, V.~Lotoreichik, C.~Nitsch, C.~Trombetti and L.~Zhao,
+\emph{Isoperimetric inequalities for the first Robin eigenvalue with negative boundary parameter},
+\arx{2612.34539v1}, 21 December 2026.
+
+\bibitem{DSZ}
+G.~Dai, Y.~Sun and Y.~Zhang,
+\emph{The sharp planar threshold in Bareket's conjecture},
+\arx{2612.09325v1}, 6 December 2026.
+
+\bibitem{FNT}
+V.~Ferone, C.~Nitsch and C.~Trombetti,
+\href{https://doi.org/10.3934/cpaa.2015.14.63}{\emph{On a conjectured reverse Faber--Krahn inequality for a Steklov-type Laplacian eigenvalue}},
+Commun. Pure Appl. Anal. \textbf{14} (2015), 63--82.
+\arx{1307.3788}.
+
+\bibitem{FMP}
+A.~Figalli, F.~Maggi and A.~Pratelli,
+\href{https://doi.org/10.1007/s00222-010-0261-z}{\emph{A mass transportation approach to quantitative isoperimetric inequalities}},
+Invent. Math. \textbf{182} (2010), 167--211.
+
+\bibitem{FM}
+M.~Fogagnolo and L.~Mazzieri,
+\href{https://doi.org/10.1016/j.jfa.2022.109638}{\emph{Minimising hulls, $p$-capacity and isoperimetric inequality on complete Riemannian manifolds}},
+J. Funct. Anal. \textbf{283} (2022), 109638.
+\arx{2012.09490}.
+
+\bibitem{FK}
+P.~Freitas and D.~Krej\v{c}i\v{r}\'{\i}k,
+\href{https://doi.org/10.1016/j.aim.2015.04.023}{\emph{The first Robin eigenvalue with negative boundary parameter}},
+Adv. Math. \textbf{280} (2015), 322--339.
+\arx{1403.6666}.
+
+\bibitem{Fusco}
+N.~Fusco,
+\href{https://doi.org/10.1007/s13373-015-0074-x}{\emph{The quantitative isoperimetric inequality and related topics}},
+Bull. Math. Sci. \textbf{5} (2015), 517--607.
+\href{https://cvgmt.sns.it/media/doc/paper/2774/111-Fusco.pdf}{Author's version}.
+
+\bibitem{GKP}
+N.~Gavitone, D.~Krej\v{c}i\v{r}\'{\i}k and G.~Paoli,
+\emph{A reverse Faber--Krahn inequality for the Robin Laplacian with negative boundary parameter: small coupling in all dimensions},
+\arx{2606.24341v1}, 23 June 2026.
+
+\bibitem{K}
+D.~Krej\v{c}i\v{r}\'{\i}k,
+\emph{Spectral geometry: old questions and new answers},
+\arx{2609.28602v1}, 23 September 2026.
+
+\bibitem{Sch}
+E.~Schmidt,
+\emph{Die Brunn--Minkowskische Ungleichung und ihr Spiegelbild sowie die isoperimetrische Eigenschaft der Kugel in der euklidischen und nichteuklidischen Geometrie. I, II},
+Math. Nachr. \textbf{1} (1948), 81--157, and \textbf{2} (1949), 171--244.
+
+\bibitem{Sun}
+H.~Sun,
+submission of 26 December 2026 to problem PC-90894 of Physics Commons,
+issue 8592 of the public repository \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/8592}{\nolinkurl{github.com/OpenRSI-Foundation/physics-commons}},
+with the proof in the directory pc-90894 of \href{https://github.com/DavetheSlayer/physics-commons-solutions/tree/ef945046e886295ea0431bc6a07f242953a3f02a/pc-90894}{\nolinkurl{github.com/DavetheSlayer/physics-commons-solutions}} at commit ef945046.
+
+\bibitem{Zhao}
+L.~Zhao,
+\emph{An isoperimetric inequality for the first Robin eigenvalue with a negative boundary parameter},
+\arx{2612.01460v1}, 1 December 2026.
+
+\end{thebibliography}
+\end{document}
