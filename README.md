@@ -4,6 +4,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
+| Sharp Rényi entropy bounds for sums of two independent copies of a log-concave variable | deposit pending | 2026-12-27 | [papers/new-renyi-entropy-sums-real-orders](papers/new-renyi-entropy-sums-real-orders) |
 | Every even integer greater than 2 is a prime plus a product of at most 18 primes (version 3 of 2611.00415) | revision pending | 2026-12-26 | [papers/2611.00415/v3](papers/2611.00415/v3) |
 | Eventual monotonicity of normalised residue counts in every fixed rank and the Betke-Henk-Wills inequality when the last successive minimum is small | deposit pending | 2026-12-26 | [papers/new-eventual-discrete-monotonicity](papers/new-eventual-discrete-monotonicity) |
 | A sharp three-term inequality for the residue counts of planar lattice-convex sets | deposit pending | 2026-12-26 | [papers/new-planar-residue-counts](papers/new-planar-residue-counts) |

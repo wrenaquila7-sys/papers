@@ -1,0 +1,1294 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Sharp R\'enyi entropy bounds for sums of two independent copies of a log-concave variable},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Probability and information theory, December 2026},
+  pdfkeywords={R\'enyi entropy, reverse entropy power inequality, log-concavity, convolution, conditional quantiles, exponential distribution, 94A17, 60E15}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand{\datename}{\textit{Dated}}
+\title[Sharp R\'enyi entropy bounds for sums]{Sharp R\'enyi entropy bounds for sums of two independent copies of a log-concave variable}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 94A17. Secondary 60E15}
+\keywords{R\'enyi entropy, reverse entropy power inequality, log-concavity, convolution, conditional quantiles, exponential distribution}
+
+\begin{document}
+\begin{abstract}
+Let $X,Y$ be independent with common log-concave density on the line.
+For every real $p>1$ the R\'enyi entropy increment $h_p(X+Y)-h_p(X)$
+is at most $(p-1)^{-1}\log(p^p/\Gamma(p+1))$. Equality holds precisely
+for invertible affine images of a one-sided exponential. For $p\ge2$
+we prove the corresponding sharp comparison for every pair of positive
+weights. In this range conditional quantiles give a supporting measure
+for the convolution integral, and powers of concave profiles decompose
+into powers of tents. For $1<p<2$ we use the conditional rank of the
+gap between the two observations. A moving cutoff proves the inequality
+for monotone densities. For pairs lying on opposite sides of a mode
+we reduce the comparison to three edges of a triangle and verify the
+remaining scalar inequalities by a finite calculation with rational
+bounds.
+\end{abstract}
+\maketitle
+
+\section*{Introduction and results}
+
+Let $X,Y$ be independent with common log-concave probability density
+$f$ on $\R$. Let $E,E'$ be independent with density
+$\rho(x)=e^{-x}\one_{\{x\ge0\}}$. For $1<p<\infty$ put
+\[
+ M_p(f)=\int_{\R}f(x)^p\dd x,\qquad
+ h_p(X)=h_p(f)=\frac{\log M_p(f)}{1-p}.
+\]
+We use natural logarithms. At orders one and infinity we write
+$h_1(X)=-\int f\log f$ and $h_\infty(X)=-\log\|f\|_\infty$.
+The question is how much entropy can be gained by adding an independent copy.
+
+\begin{theorem}\label{summary}
+For every real $1<p<\infty$,
+\begin{equation}\label{sum}
+ M_p(f*f)\ \ge\ \frac{\Gamma(p+1)}{p^p} M_p(f).
+\end{equation}
+Equivalently,
+\[
+ h_p(X+Y)-h_p(X)\ \le\ h_p(E+E')-h_p(E)
+ =\frac{1}{p-1}\log\frac{p^p}{\Gamma(p+1)}.
+\]
+For every real $2\le p<\infty$ and every $r_1,r_2>0$,
+\begin{equation}\label{pos}
+ h_p(r_1 X+r_2 Y)-h_p(X)
+ \ \le\ h_p(r_1 E+r_2 E')-h_p(E).
+\end{equation}
+In each comparison equality holds if and only if $X$ has the law
+of $\xi+\zeta E$ with $\xi\in\R$ and $\zeta\ne0$.
+\end{theorem}
+
+Indeed $M_p(\rho)=1/p$ and $(\rho*\rho)(x)=xe^{-x}$ for $x>0$,
+giving $M_p(\rho*\rho)=\Gamma(p+1)/p^{p+1}$. The increments are
+unchanged by a common invertible affine change of the inputs.
+The general case of unequal positive weights for $1<p<2$ remains open.
+
+\subsection*{The question and earlier results}
+Li \cite[Section~3.1]{Li18} records the Shannon question for
+log-concave vectors of given covariance and attributes the conjecture
+that exponentials maximise the increment to E.~Abbe.
+Fu and Li \cite{FL} state the Shannon conjecture as Conjecture~1.1.
+In each of the four versions, the text following (1.2) suggests
+a transition for R\'enyi entropy at some $p_0\in(0,1)$, with
+exponential maximisers above the transition. Theorem~\ref{summary}
+proves the one-dimensional prediction for all finite orders above
+one. Below one, Kang \cite{Kang} shows that for each $0<p<1$ a
+suitable finite truncation of the exponential, normalised
+to have mass one, gives a strictly larger increment. Thus no such
+$p_0$ exists.
+
+Fu and Li \cite[Theorem~4.4]{FL2} bound the weighted Shannon increment
+in dimension $d$, giving $d(\log 2-0.0386061)$ for unit weights. On the line L\'opez-Alfonso \cite{Lopez}
+announced the sharp bound $h_1(X+Y)-h_1(X)\le\gamma$, where $\gamma$
+is Euler's constant. The deposit supplies the verification program. For a direct proof with equality cases and
+a linear stability estimate in total variation see
+\cite[Theorems~2 and~3]{Aq}.
+
+At order two Fu and Li \cite[Proposition~3.1]{FL} prove the
+unit-weight bound $d\log 2$ in dimension $d$. On the line the
+weighted bound $\log(r_1+r_2)$ also follows from the convexity
+of the cross-section body $C_1$ in Li \cite[Theorem~3.3]{Li18},
+applied to the joint law of $(X,Y)$ as in \cite[Remark~3.3]{FL}.
+Melbourne and Tkocz \cite[Theorem~6.1 of the preprint]{MT}
+prove the sharp bound $d\log 2$ for the increment under subtraction
+of an independent copy for $2\le p\le\infty$. Han, Zhan, Zhou and
+Zhu \cite[Theorems~3 and~4]{HZZZ} prove the weighted difference
+bound $d\log(r_1+r_2)$ for $1\le p\le\infty$ and characterise equality
+at finite orders. At $p=2$ this gives \eqref{pos} including equality.
+Indeed
+\[
+ h_2(r_1 X+r_2 Y)=h_2(r_1 X-r_2 Y)
+\]
+by Plancherel's theorem, as reflection preserves the Fourier modulus of a real density.
+
+At order infinity Fu and Li \cite[Theorems~1.2 and~3.4]{FL} prove
+the scalar bound for two independent, possibly different, inputs
+by matching each density's essential supremum to that of an exponential.
+The generalisation to any finite number of such inputs appears
+in \cite{LE,Kojima}. For at least two inputs Kojima's Lean proof
+\cite{Kojima} characterises equality by translated exponentials with
+the prescribed scales and a common sign.
+
+For equally weighted copies the Evidence Press manuscript
+\cite[Theorem~2.1(a) and Remark~2.2]{EP} gives a first variation
+result at the product exponential in every dimension for
+$1\le p\le\infty$. Adding a small positive multiple of a fixed
+nonaffine finite continuous convex potential of polynomial growth
+to the negative log-density on the same orthant, and renormalising,
+strictly decreases the increment to first order.
+
+On the line \cite[Theorem~1]{Aq} proves \eqref{pos} and the equality
+statement at every integer order at least two by reversing spacings.
+There are also real-order results in \cite[Theorem~4]{Aq}. Write
+$\lambda=\min(r_1,r_2)/\max(r_1,r_2)$. In the parameter space
+$[1,\infty)\times(0,1]$, the comparison with linear stability holds
+for all log-concave inputs near $(1,1)$ and near each $(n,\lambda)$
+with $n\ge2$ an integer.
+Near each $(p,1)$ with $p>1$ it holds for inputs sufficiently close
+in total variation to the affine exponential family.
+
+To our knowledge the comparisons with equality cases over the
+full ranges $1<p<\infty$ for equal weights and $2\le p<\infty$
+for arbitrary positive weights are new. Our proof is independent
+of the integer-order inequality.
+
+\subsection*{Outline}
+Put $q=p-1$. If $I_f$ is the density evaluated at its own quantiles,
+then $M_p(f)$ is the integral of $I_f^q$. In Sections~\ref{support}--\ref{atleasttwo} we
+construct a measure which gives an upper bound on the output power
+integral by integration against the same profile power, with equality
+at the chosen input. When $q\ge1$, $I_f^q$ is a positive mixture of
+powers of tents. The direction of the upper bound then lets us
+transfer a lower bound from the tents of Section~\ref{asym} to $f$.
+
+For $0<q<1$ even a constant profile does not admit this decomposition.
+In Sections~\ref{intervals}--\ref{modes} we condition on the sum and use the rank of $|X-Y|$,
+as in the Shannon argument of \cite{Aq}. An estimate on the interval
+between the observations yields an analytic proof at all $p>1$ for
+monotone inputs. For a pair straddling a mode the estimate includes
+an extra term measuring the difference of the log-density heights.
+Keeping part of this term lets us compare two branches using just
+their masses and power integrals. Section~\ref{triangle} reduces the problem to
+scalar inequalities, and Section~\ref{crosscalculation} gives their computer-assisted
+proof. The calculation uses only integers and rational numbers.
+
+\section{A supporting measure for the convolution integral}\label{support}
+
+By scaling the output and interchanging the summands it suffices in
+\eqref{pos} to use weights $1,\lambda$ with $0<\lambda\le1$. Write
+\[
+ f_\lambda(x)=\lambda^{-1}f(x/\lambda),\qquad
+ \mathcal M_{p,\lambda}(f)=M_p(f*f_\lambda).
+\]
+For a density positive and continuous on the interior of its support
+interval, write $F_f$ for the distribution function, $Q_f$ for its
+inverse there and $I_f(u)=f(Q_f(u))$ for $0<u<1$. Then
+\begin{equation}\label{profile}
+ Q_f'=1/I_f,\qquad M_p(f)=\int_0^1 I_f(u)^q\dd u.
+\end{equation}
+Values of densities at support endpoints do not matter.
+
+A log-concave probability density has this continuity and is bounded.
+Indeed an interior supporting line to $\log f$ bounds it above on
+bounded intervals. On each infinite side integrability supplies a
+secant of $\log f$ descending outwards, which one can extend as an
+upper bound. Thus $\mathcal M_{p,\lambda}(f)$ is finite as well.
+The profile $I_f$ is concave by Bobkov's characterisation
+\cite[Proposition~2.21]{SW14}. Directly, it is locally absolutely
+continuous with a.e. derivative $(\log f)'\circ Q_f$, which has a
+nonincreasing version. We use the finite nonnegative one-sided
+limits of $I_f$ at zero and one.
+
+\begin{lemma}\label{majorant}
+Let $f$ be log-concave, $p>1$ and $0<\lambda\le1$.
+There is a positive locally finite measure $\mu_{f,\lambda}$ on $(0,1)$
+such that, for every probability density $\varphi$ positive and
+continuous inside its support interval and zero outside its closure,
+\begin{equation}\label{linear}
+ \mathcal M_{p,\lambda}(\varphi)\le\int_0^1 I_\varphi^q\dd\mu_{f,\lambda},
+ \qquad
+ \mathcal M_{p,\lambda}(f)=\int_0^1 I_f^q\dd\mu_{f,\lambda}.
+\end{equation}
+The inequality is in $[0,\infty]$. The equality is finite.
+\end{lemma}
+
+\begin{proof}
+Let $S=X+\lambda Y$ have density $\pi_\lambda=f*f_\lambda$. For $s$
+in the open support of $\pi_\lambda$ and $0<r<1$, let $x=x(s,r)$
+be the $r$-quantile of the conditional density
+\[
+ v\longmapsto \frac{f(v)f((s-v)/\lambda)}{\lambda \pi_\lambda(s)},
+ \qquad y=y(s,r)=\frac{s-x(s,r)}{\lambda}.
+\]
+Then $y$ is the conditional $(1-r)$-quantile of $Y$. The conditional
+distribution functions are jointly measurable by integration. Their
+inverses are measurable by testing the distribution functions at
+rational arguments. For uniform $r$ independent of $S$, the pair
+$(x(S,r),y(S,r))$ therefore has the law of $(X,Y)$.
+
+For fixed $r$ both coordinates are nondecreasing in $s$. This is
+the two-variable case of Efron's monotonicity property
+\cite{Efron,SW14}. For a direct proof, let $(\alpha_f,\beta_f)$
+be the open support of $f$. The endpoints of
+\[
+ (\alpha_f,\beta_f)\cap(s-\lambda\beta_f,s-\lambda\alpha_f)
+\]
+are nondecreasing in $s$. For $s_2>s_1$ the ratio
+$f((s_2-v)/\lambda)/f((s_1-v)/\lambda)$ is nondecreasing in $v$
+on the common interior by concavity of $\log f$. Thus the difference
+of the normalised densities, later minus earlier, can change sign
+only from negative to positive, including the parts off the overlap.
+Integration gives the quantile order, also immediate for disjoint
+intervals. Applying the same argument to $\lambda Y$ gives the
+order for the other coordinate.
+
+Since $x+\lambda y=s$, both $x$ and $\lambda y$ are $1$-Lipschitz
+in $s$. Write $\theta=\partial_s x$, so that
+$\lambda\partial_s y=1-\theta$ a.e. with $0\le\theta\le1$.
+Use difference quotients to choose a jointly measurable version,
+setting $\theta=0$ where the derivative fails to exist.
+The increasing transport $\tau=Q_\varphi\circ F_f$ has continuous
+positive derivative $\tau'=f/(I_\varphi\circ F_f)$ on the open support
+of $f$. For each $r$ put
+\[
+ \mathcal T_r(s)=\tau(x(s,r))+\lambda \tau(y(s,r)),\qquad
+ \mathcal T_r'(s)=\theta \tau'(x)+(1-\theta)\tau'(y)\quad\text{a.e.}
+\]
+On each compact subinterval of the open support of $\pi_\lambda$ the
+coordinates stay in compact subsets of $(\alpha_f,\beta_f)$.
+The map $\mathcal T_r$ is absolutely continuous there with derivative
+bounded above and away from zero, hence bi-Lipschitz. Exhaustion by
+such intervals gives a density $\pi_{\lambda,r}$ for $\mathcal T_r(S)$
+and
+\[
+ M_p(\pi_{\lambda,r})=\int \pi_\lambda(s)^p
+       [\theta \tau'(x)+(1-\theta)\tau'(y)]^{-q}\dd s .
+\]
+For a jointly measurable density use $\pi_\lambda/\mathcal T_r'$
+evaluated at the monotone inverse on the image interval and zero
+elsewhere. Inversion and the image endpoints are measurable by
+rational tests as above.
+
+The uniform mixture of these densities is $\varphi*\varphi_\lambda$.
+By convexity of $z^p$ and then of $z^{-q}$,
+\begin{align}
+ \mathcal M_{p,\lambda}(\varphi)
+ &\le\int_0^1 M_p(\pi_{\lambda,r})\dd r \nonumber\\
+ &\le\int_0^1\!\int \pi_\lambda(s)^p\left[
+ \theta\frac{I_\varphi(F_f(x))^q}{f(x)^q}+
+ (1-\theta)\frac{I_\varphi(F_f(y))^q}{f(y)^q}
+ \right]\dd s\dd r .\label{double}
+\end{align}
+Push forward the two measures with weights $\pi_\lambda^p\theta/f(x)^q$
+and $\pi_\lambda^p(1-\theta)/f(y)^q$ against $\dd s\dd r$ by $F_f(x)$
+and $F_f(y)$ respectively. Their sum is $\mu_{f,\lambda}$, with the
+dependence on $p$ suppressed. For $\varphi=f$, $\mathcal T_r$ is the
+identity and both inequalities are equalities. Local finiteness follows
+from the positive minimum of $I_f$ on each compact rank interval.
+\end{proof}
+
+\subsection*{Finite supporting integrals}
+The measure itself may have infinite mass. For instance, take the
+standard normal density, $\lambda=1$ and $p=3$. Given $S=s$, $X$
+is normal with mean $s/2$ and variance $1/2$, so $\theta=1/2$ and
+$\E[f(X)^{-2}\mid S=s]=\infty$. The first term of \eqref{double}
+already diverges for the unit uniform target.
+
+Only tent profiles will be needed as targets below. There is also
+an infimum formulation with finite measures. Restrict $f$ to the
+quantile interval of ranks $[\eps,1-\eps]$, $0<\eps<1/2$, and
+renormalise to obtain $f^{(\eps)}$. By concavity,
+\[
+ I_{f^{(\eps)}}(u)
+ =\frac{I_f((1-2\eps)u+2\eps\cdot\frac12)}{1-2\eps}
+ \ \ge\ I_f(u).
+\]
+The left side is bounded away from zero, so the supporting measure
+$\mu_{f^{(\eps)},\lambda}$ is finite. By \eqref{linear},
+\[
+ \mathcal M_{p,\lambda}(f)\le
+ \int_0^1 I_f^q\dd\mu_{f^{(\eps)},\lambda}
+ \le \mathcal M_{p,\lambda}(f^{(\eps)}).
+\]
+The right side tends to the left since the densities and their weighted
+convolutions converge in $L^1$ and remain uniformly bounded as
+$\eps\downarrow0$. Thus on log-concave inputs $\mathcal M_{p,\lambda}$
+is the infimum of positive linear functionals of $I_f^q$ obtained
+from all log-concave sources with profiles bounded away from zero.
+
+\section{Powers of tents}
+For a peak at rank $t$ define the tent
+\[
+ T_t(u)=\min\left\{\frac{u}{t},\frac{1-u}{1-t}\right\}\quad(0<t<1),
+ \qquad T_0(u)=1-u,\quad T_1(u)=u .
+\]
+\begin{lemma}\label{tent}
+If $q\ge1$ and $I$ is bounded, positive and concave on $(0,1)$, there is a
+finite positive measure $\nu$ on $[0,1]$ such that
+\begin{equation}\label{mixture}
+ I(u)^q=\int_{[0,1]} T_t(u)^q\dd\nu(t).
+\end{equation}
+Its mass is $(q+1)\int_0^1 I^q$. If $q>1$ and $\nu$ is supported on
+$\{0,1\}$, then $I$ is a positive multiple of $T_0$ or $T_1$.
+\end{lemma}
+\begin{proof}
+Use right derivatives, writing $\delta_I=I'_+$, and put
+\begin{align*}
+ P_+(u)&=(I(u)/u)^{q-1}\big(I(u)+(1-u)\delta_I(u)\big),\\
+ P_-(u)&=(I(u)/(1-u))^{q-1}\big(I(u)-u\delta_I(u)\big).
+\end{align*}
+The first factors are nonnegative and respectively nonincreasing and
+nondecreasing by concavity and the nonnegative endpoint limits of $I$.
+The second factors are the heights at 1 and 0 of the right supporting
+line. They are nonnegative, with differentials $(1-u)\dd \delta_I$ and $-u\dd \delta_I$
+as measures, so have the same respective monotonicities. Consequently $P_+$
+decreases weakly, $P_-$ increases weakly, and
+\[
+ u^q P_+ +(1-u)^q P_-=I^q,\qquad
+ q u^{q-1}P_+ -q(1-u)^{q-1}P_-=q I^{q-1} \delta_I .
+\]
+Differentiating the first identity on the open interval in the sense of
+measures and using the second gives $-u^q\dd P_+=(1-u)^q\dd P_-$.
+Use this common positive measure for $\nu$ inside $(0,1)$, placing masses
+$P_-(0+)$ at 0 and $P_+(1-)$ at 1. The latter limits are finite by monotonicity.
+By right continuity of $P_+$ and $P_-$,
+\[
+ P_+(u)=\int_{(u,1]}t^{-q}\dd\nu(t),\qquad
+ P_-(u)=\int_{[0,u]}(1-t)^{-q}\dd\nu(t),
+\]
+which proves \eqref{mixture} also at atoms. Integration gives the mass
+formula since $\int T_t^q=1/(q+1)$ for every $t$. If there are only endpoint
+masses, $I(u)=(c(1-u)^q+d u^q)^{1/q}$ with $c,d\ge0$. For $q>1$ and
+$c,d>0$ this is strictly convex by strict convexity of the unit ball
+of $\ell^q$ applied to nonparallel vectors, contradicting concavity.
+\end{proof}
+
+The condition $q\ge1$ is essential here. If \eqref{mixture} holds,
+right differentiation recovers $P_+$ and $P_-$ from the two displayed
+identities in the proof. Indeed the right derivatives of $T_t^q$
+are uniformly bounded in $t$ on compact rank intervals, and an atom
+at $t=u$ contributes to the decreasing side. In particular $P_+$
+must be nonincreasing. For $I=1$ and $0<q<1$ one gets
+$P_+(u)=u^{1-q}$, a contradiction.
+
+\section{The exponential comparison for a tent}\label{asym}
+
+For $0\le t\le1$ write $\sigma=1-t$ and let $\ell_t$ denote the
+density of $\sigma E-tE'$. Direct convolution gives
+\[
+ \ell_t(x)=
+ \begin{cases}
+ e^{-x/\sigma}&x>0,\\
+ e^{x/t}&x<0,
+ \end{cases}
+\]
+with $\ell_t(0)=1$ and density zero on any side of zero scale.
+Integrating on each side shows that $I_{\ell_t}=T_t$ and
+$M_p(\ell_t)=1/p$.
+
+\begin{lemma}\label{single}
+For all $p>1$, $0<\lambda\le1$ and $0\le t\le1$,
+\[
+ \mathcal M_{p,\lambda}(\ell_t)\ge\mathcal M_{p,\lambda}(\rho),
+\]
+with equality precisely at $t=0,1$.
+\end{lemma}
+
+\begin{proof}
+Let $Z=E+\lambda E'$ and let $Z'$ be an independent copy.
+The weighted sum of two independent variables with density $\ell_t$
+has the law of $\sigma Z-tZ'$. For $0<t<1$ the conclusion follows
+already from \cite[Theorems~3 and~4]{HZZZ} since $\sigma+t=1$ and
+$Z$ is log-concave with a density tending to zero at the finite
+endpoint of its support. We give the short calculation to keep the proof self-contained.
+
+Write $\chi_\lambda$ for the density of $Z$ and $j_{\lambda,t}$ for
+that of $\sigma Z-tZ'$. For $v>0$,
+\[
+ \chi_\lambda(v)=
+ \begin{cases}
+ (e^{-v}-e^{-v/\lambda})/(1-\lambda)&0<\lambda<1,\\
+ ve^{-v}&\lambda=1.
+ \end{cases}
+\]
+For $0<t<1$ and $\lambda<1$ the Laplace transform
+$\E e^{-sZ'}=1/((1+s)(1+\lambda s))$ gives
+\begin{align*}
+ j_{\lambda,t}(\sigma v)
+ &=\sigma^{-1}\E \chi_\lambda(v+(t/\sigma)Z')\\
+ &=\frac{1}{1-\lambda}\left(
+     \frac{\sigma}{\sigma+\lambda t}e^{-v}
+    -\frac{\lambda\sigma}{\lambda\sigma+t}e^{-v/\lambda}
+     \right).
+\end{align*}
+Interchanging $\sigma,t$ gives $j_{\lambda,t}(-tv)$. Combining,
+\begin{align}
+ \sigma j_{\lambda,t}(\sigma v)+t j_{\lambda,t}(-tv)
+ &=\chi_\lambda(v)+c_{\lambda,t} \chi_\lambda'(v),\label{tentmix}\\
+ c_{\lambda,t}&=\lambda\sigma t
+ \left(\frac1{\sigma+\lambda t}+\frac1{t+\lambda\sigma}\right)>0.
+ \nonumber
+\end{align}
+At $\lambda=1$ direct integration gives
+$j_{1,t}(\sigma v)=(\sigma v+2\sigma t)e^{-v}$, hence
+\eqref{tentmix} with $c_{1,t}=2\sigma t$.
+
+Changing variables separately on the two half-lines and using
+convexity followed by the strict tangent inequality for $z^p$, we get
+\begin{align*}
+ M_p(j_{\lambda,t})
+ &\ge\int_0^\infty (\chi_\lambda+c_{\lambda,t}\chi_\lambda')^p\dd v\\
+ &>\int_0^\infty
+ (\chi_\lambda^p+c_{\lambda,t}p \chi_\lambda^{p-1}\chi_\lambda')\dd v
+ = M_p(\chi_\lambda).
+\end{align*}
+Indeed \eqref{tentmix} is nonnegative, $\chi_\lambda'$ is nonzero
+on a set of positive measure, and $\chi_\lambda$ vanishes at zero
+and infinity. At $t=0,1$ we have $Z$ or $-Z$.
+\end{proof}
+
+For $0<\lambda<1$ the substitution $v\mapsto
+\exp(-(1-\lambda)v/\lambda)$ gives the explicit constant
+\[
+ \frac{\mathcal M_{p,\lambda}(\rho)}{M_p(\rho)}
+ =\frac{p\lambda}{(1-\lambda)^{p+1}}
+ \operatorname{Beta}\left(\frac{p\lambda}{1-\lambda},p+1\right),
+\]
+where $\operatorname{Beta}$ denotes the beta function.
+
+\section{Proof for positive weights at orders at least two}\label{atleasttwo}
+
+\begin{proof}[Proof of Theorem~\ref{summary} for $p\ge2$]
+Apply Lemma~\ref{tent} to $I_f$ with $q=p-1\ge1$. The order of
+the next steps is important. Use the equality in \eqref{linear} at $f$, then the inequality for
+each tent with the same measure from Lemma~\ref{majorant}. Tonelli's theorem and Lemma~\ref{single} give
+\begin{align*}
+ \mathcal M_{p,\lambda}(f)
+ &=\int_{[0,1]}\left(\int_0^1 T_t^q\dd\mu_{f,\lambda}\right)\dd\nu(t)\\
+ &\ge\int_{[0,1]} \mathcal M_{p,\lambda}(\ell_t)\dd\nu(t)\\
+ &\ge\mathcal M_{p,\lambda}(\rho)\,\nu([0,1])
+ =p\,\mathcal M_{p,\lambda}(\rho) M_p(f).
+\end{align*}
+This proves \eqref{pos}. Equality requires $\nu((0,1))=0$. For $p>2$
+Lemma~\ref{tent} forces $I_f$ to be a multiple of $T_0$ or $T_1$.
+Integrating $Q_f'=1/I_f$ in \eqref{profile} gives exactly a translated and scaled
+exponential, possibly reflected.
+
+At $p=2$ it remains to rule out $I_f(u)=c(1-u)+du$ with $c,d>0$.
+In this case $1/I_f$ is bounded, so $\alpha_f,\beta_f$ are finite,
+and $\log f$ is affine on the open support by the derivative formula
+in Section~\ref{support}. Use $\varphi=\rho$ in \eqref{double},
+corresponding to the mass $c$ of $\nu$ at zero. Then
+\[
+ \tau'(v)=c+d\,\frac{F_f(v)}{1-F_f(v)}
+\]
+is strictly increasing. For $(1+\lambda)\alpha_f<s<\alpha_f+\lambda\beta_f$
+the conditional law of $X-\alpha_f$ is an exponential tilt of the
+uniform law on $[0,L_s]$, where $L_s=s-(1+\lambda)\alpha_f$.
+The tilt parameter $\beta_*$ is the slope of $\log f$ times
+$1-1/\lambda$, independent of $s$. Thus
+\[
+ x(s,r)-\alpha_f=
+ \begin{cases}
+ \beta_*^{-1}\log(1-r+r e^{\beta_* L_s})&\beta_*\ne0,\\
+ rL_s&\beta_*=0 .
+ \end{cases}
+\]
+In either case $0<\theta<1$ and $x\ne y$ except at one rank for
+each such $s$. Strict convexity of $z^{-q}$ gives strict inequality
+in the second step of \eqref{double} on a set of positive measure,
+excluding equality. Conversely, affine invariance gives equality
+for all stated laws.
+\end{proof}
+
+\section{A conditional rank and an interval estimate}\label{intervals}
+Keep $q=p-1$ and put $C=\Gamma(p)/p^p$, so that the desired factor in
+\eqref{sum} is $pC$.
+For independent copies $X,Y$ with common density $f$ let
+\[
+ B_f(x,y)=\int_{\min(x,y)}^{\max(x,y)} f(v)f(x+y-v)\dd v .
+\]
+Then
+\begin{equation}\label{central}
+ M_p(f*f)=p\,\E B_f(X,Y)^q .
+\end{equation}
+Indeed conditionally on $X+Y=s$ the first point has density
+$f(v)f(s-v)/(f*f)(s)$ for almost every $s$ under the law of the sum.
+The condition $|2v-s|\le |X-Y|$ places $v$ exactly between
+$X$ and $Y$. Thus $B_f(X,Y)/(f*f)(s)$ is the conditional distribution function of
+$|X-Y|$ evaluated at the observed gap. The conditional gap has no atoms,
+so this rank is uniform given $s$ and has conditional $q$th moment $1/p$. Integrating gives \eqref{central}.
+
+The identity requires no shape assumption. To use log-concavity
+we introduce four functions of $v\ge0$,
+\[
+ R(v)=\frac{1-e^{-v}}{v},\quad L(v)=\frac{e^v-1}{v},
+ \quad \Phi(v)=L(v)^{-q},\qquad
+ \psi(v)=(\log L)'(v)=\frac1{1-e^{-v}}-\frac1v .
+\]
+All values at zero are taken by continuity. The function $\psi$ increases
+strictly from $1/2$ as the derivative of the log moment generating function
+of the uniform law on $[0,1]$. Thus $\Phi'=-q\psi\Phi$. We also use
+$w(v)=\Phi(v)(-R'(v))$, positive and decreasing since
+$-R'(v)=\int_0^1 r e^{-rv}\dd r$.
+
+\begin{lemma}\label{chord}
+Suppose $f$ is a log-concave density on the line. For $x<y$
+inside its open support let $m_*$ be the
+maximum of $f$ on $[x,y]$, attained at $c$, possibly an endpoint. Write
+\[
+ U=\log\frac{m_*}{f(x)},\qquad V=\log\frac{m_*}{f(y)},\qquad
+ z=\max(U,V),\quad d_1=\int_x^c f,\quad d_2=\int_c^y f,\quad d=d_1+d_2 .
+\]
+Then
+\begin{equation}\label{rankloss}
+ B_f(x,y)^q\ge (m_*d)^q\left[\Phi(z)
+       +q w(z)\frac{d_1(z-U)+d_2(z-V)}{d}\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $W$ be $\log(m_*/f)$ evaluated at a uniform spatial point of
+$[x,y]$. On each subinterval ending at $c$ its law is a mixture of
+uniform laws on $[0,j]$, with $j$ no greater than the outer endpoint
+value $U$ or $V$, respectively. Omit a subinterval of zero length.
+Indeed the distribution function on each side is the relative length of a
+sublevel set, concave on $[0,\infty)$ by convexity of $-\log f$.
+Thus there can be an atom at zero, and the density on the positive
+half-line is nonincreasing. Such a density is an integral of indicators
+of initial intervals by integration over its levels. Normalising each
+indicator to unit mass and absorbing its length in the mixing measure
+gives the stated mixture. Include point mass
+at zero as the uniform law of length zero.
+
+Consequently for a mixing variable $\Delta$ in $[0,z]$,
+$2\E W=\E \Delta$, $\E e^{-W}=\E R(\Delta)=d/(m_*(y-x))$.
+Since reflection about the midpoint preserves uniform measure,
+Jensen's inequality on the central integral gives
+$\log B_f(x,y)\ge\log(m_*^2(y-x))-\E \Delta$.
+Using $\log L(z)=z+\log R(z)$, the supporting line for $\log$ at
+$R(z)$ and the upper chord of the convex function $R$ give, for $z>0$,
+\begin{align*}
+ \log\frac{B_f(x,y)L(z)}{m_*d}
+ &\ge \E\left[z-\Delta+1-\frac{R(\Delta)}{R(z)}\right]\\
+ &\ge \frac{1-1/L(z)}{z}\,\E(z-\Delta).
+\end{align*}
+Here $z+1-1/R(z)=1-1/L(z)$. The weights of the two subintervals
+in the mixture are at least $R(z)d_i/d$, since their lengths are at
+least $d_i/m_*$ and $d/(m_*(y-x))\ge R(z)$.
+In particular
+\[
+ \E(z-\Delta)\ge \frac{R(z)}{d}
+ \big[d_1(z-U)+d_2(z-V)\big].
+\]
+Use $R(z)(1-1/L(z))/z=-R'(z)$ and exponentiate with $e^v\ge1+v$.
+This proves \eqref{rankloss}. At $z=0$ it holds directly.
+\end{proof}
+
+\section{A moving cutoff for monotone inputs}
+\begin{theorem}\label{mono}
+For $p>1$ and $f$ log-concave and monotone on the interior of its
+support, $M_p(f*f)\ge p C M_p(f)$, with equality precisely for affine
+images of the one-sided exponential.
+\end{theorem}
+\begin{proof}
+By reflection suppose $f$ is nonincreasing. In tail ranks write
+$J(t)=I_f(1-t)$ for $0<t<1$. Then $J$ is positive, nondecreasing,
+bounded and concave. For any such profile, set
+\[
+ \mathcal U(J)=2\int_{0<y<x<1}
+ (x-y)^q J(x)^q \Phi\left(\log\frac{J(x)}{J(y)}\right)\dd y\dd x .
+\]
+Using just the first term of \eqref{rankloss} gives
+$M_p(f*f)\ge p\,\mathcal U(J)$ by \eqref{central}. Indeed $x-y$ is the
+probability between two quantiles, $J(x)$ is the peak on that interval,
+and the two ranks are independent uniforms. The input power integral is
+$M_p(f)=\int_0^1 J(t)^q\dd t$.
+
+Put $D(t)=(J(t)/t)^q$. This is nonincreasing by concavity and
+nonnegativity of $J(0+)$. For $0<c\le1$ set
+\[
+ J_c(t)^q=t^q D(\max(c,t)),
+\]
+using the left limit at 1. Each $J_c$ is nondecreasing, agrees with
+$J$ above $c$ and is linear below $c$. At $c=1$ this gives a one-sided
+exponential profile and
+$\mathcal U(J_1)=C\int_0^1 J_1^q$. Indeed, putting $y=xv$ gives
+$2D(1)\int_0^1 x^{2q+1}\dd x$ times the integral
+\begin{equation}\label{rankgamma}
+ \int_0^1(1-v)^q \Phi(\log(1/v))\dd v
+ =\int_0^1(-v\log v)^q\dd v=C .
+\end{equation}
+
+We differentiate $\mathcal U(J_c)-C\int_0^1 J_c^q$ in $c$.
+The variation of $\log J_c(t)^q$ is $D'(c)/D(c)$ for $t<c$ and
+zero for $t>c$, at almost every $c$. For pairs $y<x<c$, the coefficient
+of $D'(c)/D(c)$ in the derivative of $\mathcal U$ is their entire
+contribution, equal to $CD(c)c^{2p}/p$ by \eqref{rankgamma}.
+For $y<c<x$ the coefficient, including the factor 2, is the integral of
+\[
+ 2(x-y)^q J_c(x)^q \Phi(z) \psi(z),\qquad z=\log(J_c(x)/J_c(y)).
+\]
+For fixed $y$ the factor $J_c(x)^q \Phi(z)\psi(z)$ is increasing in $J_c(x)$,
+since it equals $J_c(y)^q R(z)^{-q}\psi(z)$. Thus it is bounded below
+by the value obtained replacing $J_c(x)$ by $J(c)$. Put $y=cv$.
+Now $x-cv\ge x(1-v)$, and the new $z$ is $\log(1/v)$, at which
+$\psi(z)>1/2$ for $0<v<1$. By \eqref{rankgamma} this part of the coefficient
+is strictly greater than
+\[
+ c J(c)^q C\int_c^1 x^q\dd x= CD(c)c^p(1-c^p)/p.
+\]
+Pairs above $c$ contribute no derivative. Adding the two estimates gives
+a coefficient strictly greater than $CD(c)c^p/p$, the coefficient for
+$C\int_0^1 J_c^q$. Since $D'\le0$, the difference of the two functionals
+is nonincreasing in $c$, strictly wherever $D'<0$ in the derivative
+comparison.
+
+For justification, $J$ and $D$ are locally Lipschitz on $(0,1)$.
+On compact $c$ intervals inside $(0,1)$ the log derivatives above are
+bounded uniformly in $t$ wherever defined. Both integrands for the
+functionals have bounded derivatives there for almost every $c$,
+since $J_c\le J(1-)$, $0\le \Phi,\psi\le1$ and $|\Phi'|\le q$.
+They are absolutely continuous in $c$ for fixed positive ranks,
+including across the moving cutoff by continuity. Thus the differentiation
+and integration are justified by Fubini. For each fixed $t>0$ we have $J_c(t)=J(t)$ once $c<t$.
+Even when $J(0+)>0$ and $D(c)\to\infty$, the bound
+$J_c(t)\le J(1-)$ is uniform. Dominated convergence therefore
+gives the limits at $c=0,1$, with $J_0=J$.
+It follows that $\mathcal U(J)\ge C\int J^q$,
+strictly unless $D$ is constant. Indeed a nonconstant $D$ has
+$D'<0$ on a set of positive measure in some compact subinterval. For constant $D$, $J(t)$ is proportional to
+$t$, giving an affine exponential by quantile integration. Direct
+calculation gives equality for that law.
+\end{proof}
+
+\clearpage
+\section{Pairs separated by a mode}\label{modes}
+
+\begin{theorem}\label{both}
+For every log-concave probability density $f$ on the line and
+$1<p\le 2$,
+\[
+ M_p(f*f)\ \ge\ \frac{\Gamma(p+1)}{p^p} M_p(f).
+\]
+Equality holds only for affine images of the one-sided exponential, all
+of which attain equality.
+\end{theorem}
+
+We give the proof in this section and the next two.
+We may assume $f$ has peak one, by rescaling the spatial coordinate.
+If $f$ is monotone inside its support, Theorem~\ref{mono} applies.
+Otherwise take an interior mode at zero and write $a,b$ for the left and
+right masses, so $a,b>0$, $a+b=1$. Define the two probability densities on
+the positive half-line
+\[
+ f_-(z)=f(-az),\qquad f_+(z)=f(bz),
+\]
+extended by zero to the other half-line. Both are log-concave, nonincreasing on their
+positive supports and have peak one. Write
+$\mathcal N_-=M_p(f_-)$ and $\mathcal N_+=M_p(f_+)$.
+
+Let $-x,y$ be independent draws from $f$ on the two respective sides,
+conditioned on being there, with $x,y>0$. Write $\E_\times$ for their
+expectation. Pairs on the same side contribute
+$a^{p+1} M_p(f_- *f_-)+b^{p+1} M_p(f_+ *f_+)$ to \eqref{central},
+by scaling $B_f$ on each side. For instance,
+$B_f(-ax,-ay)=a B_{f_-}(x,y)$ for $x,y>0$, and both observations
+are on the left with probability $a^2$. Also
+$M_p(f)=a\mathcal N_- +b\mathcal N_+$. By Theorem~\ref{mono}, it therefore
+suffices to prove
+\begin{equation}\label{crosstarget}
+ \E_\times B_f(-x,y)^q >
+ C\left(\frac{1-a^p}{2b}\mathcal N_- +\frac{1-b^p}{2a}\mathcal N_+\right).
+\end{equation}
+Indeed multiplying by $2abp$ and adding the two same-side bounds gives
+a strict inequality for the full functional.
+
+Use uniform ranks measured outwards from the mode, so
+\[
+ at=\int_{-x}^0 f,\quad bs=\int_0^y f,\qquad
+ U=-\log f(-x),\quad V=-\log f(y).
+\]
+The variables $t,s$ are independent uniforms on $(0,1)$, and $U,V$ are
+nondecreasing functions of their respective ranks. Put $z=\max(U,V)$,
+and $d=at+bs$. Using $d^{q-1}\ge1$ since $0<q\le1$ and $d\le1$,
+we obtain from Lemma~\ref{chord}
+\begin{equation}\label{rankcross}
+ B_f(-x,y)^q\ \ge\ d^q \Phi(z)+
+ q\,w(z)\{at(z-U)+bs(z-V)\}.
+\end{equation}
+
+\subsection{Two numbers describing the branches}
+Write the strict tails as
+\[
+ \Prob(U>u)=e^{-u}r_-(u),\qquad \Prob(V>u)=e^{-u}r_+(u)
+ \quad(u\ge0).
+\]
+Both $r_-$ and $r_+$ are nonincreasing with values in $[0,1]$.
+Indeed if
+$W_-(u)=|\{z\ge0:f_-(z)\ge e^{-u}\}|$, then
+$\Prob(U>u)=\int_u^\infty e^{-v}W_-'(v)\dd v$ by integration over log
+levels. The width $W_-$ is concave on $[0,\infty)$ by convexity
+of $-\log f_-$. More explicitly, push forward length on the positive
+support by $-\log f_-$. The resulting measure assigns mass $W_-(u)$
+to $[0,u]$ and has density $W_-'$ on $(0,\infty)$. A possible atom
+at zero from a plateau is excluded from the strict tail. Consequently
+\[
+ r_-(u)=\int_0^\infty e^{-v} W_-'(u+v)\dd v
+\]
+is nonincreasing and $r_-(0)\le1$. The other branch is identical. Put
+\begin{equation}\label{kl}
+ k=\int_0^\infty pe^{-pu}r_-(u)\dd u,\qquad
+ l=\int_0^\infty pe^{-pu}r_+(u)\dd u .
+\end{equation}
+Then $k,l\in[0,1]$, and integration of the tails gives
+$\mathcal N_-=\E_\times e^{-qU}=1-qk/p$, $\mathcal N_+=1-ql/p$.
+
+Define
+\begin{align*}
+ G(t,s)&=\int_0^t\!\int_0^s(av+br)^q\dd r\dd v\\
+ &=\frac{(at+bs)^{p+1}-(at)^{p+1}-(bs)^{p+1}}{abp(p+1)},\\
+ g(u)&=\psi(u)\Phi(u)=-\Phi'(u)/q .
+\end{align*}
+Thus $e^{qu}g(u)=\psi(u)R(u)^{-q}$ increases.
+Since $U,V$ are nondecreasing in their ranks, $\{z\le u\}$
+is a rectangle with side lengths $1-e^{-u}r_-(u)$ and
+$1-e^{-u}r_+(u)$ up to null sets. Using
+$\Phi(z)=q\int_z^\infty g(u)\dd u$ gives
+\begin{align}
+ \E_\times d^q \Phi(z)
+ &=q\int_0^\infty g(u)
+ G(1-e^{-u}r_-(u),1-e^{-u}r_+(u))\dd u \nonumber\\
+ &\ge q\int_0^\infty g(u)G(1-ke^{-u},1-le^{-u})\dd u .
+ \label{rankred}
+\end{align}
+To verify the comparison, use the supporting line of $G$ in its first
+argument at $1-ke^{-u}$. The first partial derivative of $G$ is
+nonnegative and increasing in both arguments. The integrated linear
+term has the sign of the integral of $k-r_-(u)$ against $pe^{-pu}\dd u$
+weighted by
+\[
+ e^{qu}g(u)\,\partial_1 G(1-ke^{-u},1-e^{-u}r_+(u)).
+\]
+Both the weight and $k-r_-(u)$ are nondecreasing, and the latter has mean
+zero by \eqref{kl}. Thus the term is nonnegative by Chebyshev's covariance
+inequality \cite{Schmidt}. Indeed for nondecreasing functions
+$\phi_1,\phi_2$ of a variable $D_*$ with independent copy $D_*'$,
+twice the covariance equals
+\[
+ \E\big[(\phi_1(D_*)-\phi_1(D_*'))(\phi_2(D_*)-\phi_2(D_*'))\big]\ge0.
+\]
+Here one function is bounded and the other is integrable since
+$\partial_1G\le1$ and $\int_0^\infty g=1/q$. Repeating in the
+second argument proves \eqref{rankred}.
+
+\subsection{The extra term in the rank bound}
+By reflection we may assume $k\ge l$. For the second term in
+\eqref{rankcross} use only the part with $U>V$. We have
+\begin{equation}\label{gain}
+ \E_\times s(U-V)_+ w(U)\ \ge\ .011 k-.024 l .
+\end{equation}
+In fact, given $U>u$, the excess $U-u$ is stochastically bounded above
+by a standard exponential $E$ since
+$\Prob(U>u+v)/\Prob(U>u)\le e^{-v}$ for $v\ge0$ whenever the
+denominator is positive. Thus the conditional expectation of the
+decreasing function $w(U)$ is at least $\E w(u+E)$. Also
+$\E_\times[s\one_{\{V\le u\}}]=(1-e^{-u}r_+(u))^2/2$ by uniform ranks.
+Integrating over $V\le u<U$ and using independence bounds the left side
+of \eqref{gain} below by
+\[
+ \int_0^\infty pe^{-pu} r_-(u)(1-e^{-u}r_+(u))^2
+ \frac{e^{qu}}{2p}\E w(u+E)\dd u .
+\]
+On $0\le u\le1$ the last factor is at least $.024$. Indeed,
+$e^{qu} \Phi(u+v)=e^{-qv}R(u+v)^{-q}\ge e^{-v}$, so it is at least
+\[
+ \frac14\int_0^\infty e^{-2v}(-R'(1+v))\dd v
+ \ \ge\ \frac18\sum_{i=1}^{32}
+ \left(e^{-(i-1)/4}-e^{-i/4}\right)(-R'(1+i/8))>.024 .
+\]
+The final finite comparison is included in the rational calculation below.
+Now $(1-x)^2\ge3/4-x$, and $\int_0^1 pe^{-pu}r_-(u)\dd u\ge
+(1-e^{-p}) k$ by monotonicity. Also
+$\int_0^1 pe^{-pu}r_-(u)r_+(u)\dd u\le l$ since $r_-\le1$.
+Using $.024(3/4)(1-e^{-1})>.011$ proves \eqref{gain}.
+
+\section{The comparison on a triangle}\label{triangle}
+Keep $a,b$ fixed, with $a+b=1$. Define
+\begin{align}
+ \mathcal P(k,l)&=\int_0^\infty g(u)G(1-ke^{-u},1-le^{-u})\dd u \nonumber\\
+ &\qquad-\frac Cq\left[\frac{1-a^p}{2b}(1-qk/p)
+                    +\frac{1-b^p}{2a}(1-ql/p)\right].\label{triP}
+\end{align}
+We retain a fraction $\omega$ of the gain in \eqref{gain}.
+It will help at the corner $(1,0)$, at a cost on the diagonal. Set
+\[
+ \omega=\begin{cases}
+ 1 & 0<q\le1/2,\\
+ 1/2 & 1/2<q\le5/8,\\
+ 1/4 & 5/8<q\le11/16,\\
+ 0 & 11/16<q\le1,
+ \end{cases}
+ \qquad \eta_1 = .011\omega,\quad \eta_2 = .024\omega .
+\]
+Because the left side of \eqref{gain} is also nonnegative, the bounds
+\eqref{rankcross}, \eqref{rankred} and \eqref{gain} reduce
+\eqref{crosstarget} to the strict inequality
+\begin{equation}\label{trin}
+ \mathcal P(k,l)+b(\eta_1k-\eta_2l)>0,\qquad 0\le l\le k\le1 .
+\end{equation}
+Along every line $ak+bl=\mathrm{constant}$, the left side of
+\eqref{trin} is concave. Indeed, in the formula for $G$ the positive
+power term is fixed along the line and the two subtracted powers are
+convex. Every such line cuts the closed triangle in a segment,
+possibly a single point, whose endpoints lie on the boundary.
+It therefore suffices to check the three edges.
+
+\subsection{Scalar estimates}
+We collect the estimates here and verify them in Section~\ref{crosscalculation}.
+Put
+\begin{align*}
+ (m_1,m_2,m_3)&=\int_0^\infty g(u)(e^{-u},e^{-2u},e^{-3u})\dd u,\quad
+ \mathcal D=(1-C)/q,\\
+ \Xi_0&=\left(\mathcal D-C(p+1)/2-m_1\right)/p,\quad
+ \kappa=q(m_2-m_3),\\
+ H_0&=C/2-m_1+m_2,\quad H_1=C/4-m_1/2+m_3/2,\\
+ \mathcal A&=\left(\frac1{p+1}-\frac{pC}{2}\right)/q,\qquad
+ \alpha=C\left(\frac12-\left(\frac{p}{p+1}\right)^p\right).
+\end{align*}
+\begin{lemma}\label{smalltests}
+For $0<q\le1$ we have
+\begin{align}
+ \mathcal A&>.036,\quad
+ \frac{\alpha}{3q}>
+ \frac{(.060-\mathcal A)_+}{3}+\frac{(.045-\mathcal A)_+}{2}, \label{raytest}\\
+ \Xi_0+\eta_1&>0,\qquad
+ (\omega>0\ \Longrightarrow\ H_0>\eta_2),\label{edgeone}\\
+ H_0-qH_1&>0,\quad 2\kappa\Xi_0>(-H_0)_+^2
+       \qquad\text{if }\omega=0. \label{edgetwo}
+\end{align}
+For $0\le k\le1$ we also have
+\begin{multline}
+ \mathcal D-C(p+2)/2+(p+1)(C/2-m_1)k\\
+ +\tfrac{p(p+1)}2 m_2 k^2-\tfrac{pq}2 m_3 k^3
+ >p(\eta_2-\eta_1)k .\label{diagtest}
+\end{multline}
+\end{lemma}
+
+\subsection{The common corner of the two outer edges}
+We first prove
+\begin{equation}\label{corner}
+ \Xi(a):=\mathcal P(1,0)\ \ge\ b \Xi_0 .
+\end{equation}
+Let $\widehat\Phi(t)=\Phi(-\log(1-t))$ for $0\le t<1$.
+By integrating first in $u$ in \eqref{triP} and using
+$(1-a^p)/(bp)=\int_0^1(a+bv)^q\dd v$ and its reflection we obtain
+\begin{align*}
+ q \Xi(a)=
+ &\int_0^1\int_0^1(at+bs)^q\widehat\Phi(t)\dd s\dd t\\
+ &-\frac C2\int_0^1(a+bv)^q\dd v-\frac{pC}2\int_0^1(av+b)^q\dd v .
+\end{align*}
+This representation extends continuously to $a=0,1$.
+Here $\int_0^1 t^q\widehat\Phi(t)\dd t=C$ by $t=1-e^{-u}$, and
+$\int_0^1\widehat\Phi(t)\dd t=1-qm_1$ by integration by parts.
+Thus $\Xi(1)=0$ and $\Xi(0)=\Xi_0$.
+
+Split the square according to $s<t$ and $t<s$, and use respectively
+$(t,s)=(r,rv)$ and $(rv,r)$. Since
+$\int_0^1 r^p\widehat\Phi(r)\dd r=C-\Gamma(p)/(p+1)^p$, this gives
+\begin{align*}
+ q\Xi(a)&=\alpha\int_0^1(a+bv)^q\dd v+
+        \int_0^1(av+b)^q \Psi(v)\dd v,\\
+ \Psi(v)&=\int_0^1 r^p\widehat\Phi(rv)\dd r-pC/2 .
+\end{align*}
+We prove concavity of $\Xi$ in $a$. For $q=1$ this is immediate. For
+$q<1$ differentiate twice on compact subintervals of $0<a<1$.
+It suffices to prove
+\begin{equation}\label{raypos}
+ \int_0^1(1-v)^2
+ [\alpha(a+bv)^{q-2}+\Psi(v)(1-a(1-v))^{q-2}]\dd v\ge0.
+\end{equation}
+The first term contributes at least $\alpha/3$.
+For $j\ge2$ set $\Psi_j=\int_0^1(1-v)^j\Psi(v)\dd v$. We claim that
+\[
+ (j+1)\Psi_j\ge q(\mathcal A-c_j),\qquad
+ c_2=.060,\quad c_3=.045,\quad c_j=.036\ (j\ge4).
+\]
+Indeed for $0\le z<1$,
+\[
+ \log\frac{-\log(1-z)}{z}
+ =\log\int_0^1\frac{\dd t}{1-tz}\ge z/2
+\]
+by Jensen's inequality, with the limiting interpretation at zero.
+Since
+$\widehat\Phi(z)=((1-z)(-\log(1-z))/z)^q$, it follows that
+$\widehat\Phi(z)\ge 1-q[-\log(1-z)-z/2]$.
+The constant term contributes $q\mathcal A$ to $(j+1)\Psi_j$.
+For the nonnegative error, use $r^p\le r$, expand $-\log(1-rv)$
+and integrate, using
+$(j+1)\int_0^1(1-v)^j v^i\dd v=\binom{i+j+1}{i}^{-1}$.
+The needed upper bounds $c_j$ are for the decreasing sequence
+\[
+ \sum_{i=1}^\infty\frac1{i(i+2)\binom{i+j+1}{i}}
+  -\frac1{6(j+2)} .
+\]
+The decrease follows on combining the $i=1$ term with the subtraction.
+For $j=2,3,4$ sum through 40 and bound the remaining series by
+$1/(40\binom{41+j}{40})$, using $\sum_{i>40} i^{-2}\le 1/40$.
+The program \texttt{anc/rational.py} checks these three rational comparisons.
+
+Expand $(1-a(1-v))^{q-2}$ in powers of $a(1-v)$, with positive
+coefficients, the first two equal to $1,2-q$. For fixed $a<1$
+the series converges uniformly. The terms from degree two onward
+integrate against $(1-v)^2 \Psi$ to nonnegative quantities by
+\eqref{raytest}. For the first two terms the possible negative
+contribution is bounded in magnitude by
+$q[(.060-\mathcal A)_+/3+(.045-\mathcal A)_+/2]$. This proves \eqref{raypos}
+and hence \eqref{corner} by the endpoint values.
+
+\subsection{The edge \texorpdfstring{$l=0$}{l = 0}}
+Here $\mathcal P(k,0)$ is convex in $k$. Its derivative at $k=1$ is negative.
+In fact writing $t_u=1-e^{-u}$ gives
+\begin{align*}
+ -\partial_k\mathcal P(1,0)
+ &=\int_0^\infty e^{-u}g(u)\int_0^1(at_u+bs)^q\dd s\dd u
+   -\frac C2\int_0^1(a+bs)^q\dd s\\
+ &\ge\left(\int_0^\infty e^{-u}g(u) t_u^q\dd u-C/2\right)
+      \int_0^1(a+bs)^q\dd s>0 .
+\end{align*}
+Indeed $at_u+bs\ge t_u(a+bs)$. For the size of the parenthesis observe that
+\[
+ \int_0^\infty e^{-u}g(u)t_u^q\dd u-C/2
+ =\int_0^\infty e^{-pu}u^{p-1}(\psi(u)-1/2)\dd u .
+\]
+In particular it is positive. We will use the quantitative bound
+\begin{equation}\label{slope}
+ -\partial_k\mathcal P(1,0)\ge \eta_1 .
+\end{equation}
+By convexity, $\mathcal P(k,0)\ge \Xi(a)+\eta_1(1-k)$, so the left side of
+\eqref{trin} on this edge is at least $b(\Xi_0+\eta_1)>0$ by
+\eqref{corner} and \eqref{edgeone}.
+
+To prove \eqref{slope}, use
+$\psi(u)-1/2=\frac12\coth(u/2)-1/u\ge u/12-u^3/720$.
+This follows on multiplying
+$\coth t\ge1/t+t/3-t^3/45$ by $t\sinh t$ and expanding. The
+coefficient at $t^{2j+1}$ of the difference, after multiplication,
+is $16j(j-1)(j^2-4)/(45(2j+1)!)$ for $j\ge1$, with zero at $j=0$.
+Thus the parenthesis is at least
+\[
+ C\left(\frac1{12}-\frac{(p+1)(p+2)}{720p^2}\right)
+ \ge .075 C\ge .075/4>.011 .
+\]
+Here $C=\int_0^\infty e^{-u}(ue^{-u})^q\dd u$ decreases to $1/4$
+at $q=1$. Since $a+bs\ge s$, the last integral in the derivative bound
+is at least $1/p$. For $q\le1/2$, $.075/(4p)\ge .0125>.011$.
+For $q>1/2$ we have $.075/(4p)\ge .009375>.0055\ge \eta_1$.
+This proves \eqref{slope}.
+
+\subsection{The edge \texorpdfstring{$k=1$}{k = 1}}
+Let $\mathcal S=\partial_l\mathcal P(1,0)$. Differentiation in \eqref{triP} and
+interchange of integrals give
+\[
+ \mathcal S=\int_0^1(b+at)^q H(t)\dd t,\qquad
+ H(t)=C/2-\int_{-\log(1-t)}^\infty e^{-u}g(u)\dd u .
+\]
+The function $H$ is increasing, and
+$\int_0^1 H=H_0$, $\int_0^1(1-t)H=H_1$.
+If $H_0\ge0$, positive covariance gives $\mathcal S\ge bH_0$ as
+$(b+at)^q\ge b$. Otherwise $\omega=0$ by \eqref{edgeone}.
+All the integrals $\int_0^1 (1-t)^jH(t)\dd t$ for $j\ge1$ are
+at most $H_0/(j+1)<0$ by opposite monotonicity. Expanding $(1-a(1-t))^q$,
+whose nonconstant coefficients are nonpositive, gives
+$\mathcal S\ge H_0-qa H_1\ge bH_0$ by \eqref{edgetwo}.
+
+For $0\le l<1$, differentiating twice shows
+\[
+ \partial_l^2 \mathcal P(1,l)=qb\int_0^\infty e^{-2u}g(u)
+ \int_0^{1-e^{-u}} (at+b(1-le^{-u}))^{q-1}\dd t\dd u
+ \ge b\kappa .
+\]
+Indeed the base of the power $q-1$ is at most one. The first
+derivatives on both edges are justified by $\partial_iG\le1$ and
+$\int g=1/q$, using one-sided limits at the endpoints. For the second
+derivative keep $l$ bounded away from one, so the base is also bounded
+away from zero by $b(1-l)$. Thus, also at $l=1$
+by continuity, \eqref{trin} has left side at least
+\[
+ b[\Xi_0+\eta_1+(H_0-\eta_2)l+\kappa l^2/2].
+\]
+This is positive by \eqref{edgeone} for $\omega>0$. For $\omega=0$
+use $\kappa>0$ and complete the square using \eqref{edgetwo}.
+
+\subsection{The diagonal}
+Let $G_0=G(1,1)$. Then $G_0\ge1/p$ by concavity of the power $q$
+applied to $at+bs$. By homogeneity of $G$ and the identity
+\[
+ \frac{1-a^p}{2b}+\frac{1-b^p}{2a}
+ =\frac{1-a^{p+1}-b^{p+1}}{2ab}=\frac{p(p+1)}2 G_0,
+\]
+we have
+\[
+ \mathcal P(k,k)=G_0\left[\int_0^\infty g(u)(1-ke^{-u})^{p+1}\dd u
+              -\frac{Cp(p+1)}{2q}(1-qk/p)\right].
+\]
+For $0\le x\le1$,
+\[
+ (1-x)^{p+1}\ge 1-(p+1)x+\frac{p(p+1)}2 x^2-\frac{pq}2 x^3 .
+\]
+Indeed in the binomial series the coefficients from degree three on
+are nonpositive and sum to $-pq/2$ by taking $x$ up to 1.
+Use this inequality inside the integral and $\int g=1/q$.
+The bracket is bounded below by the left side of \eqref{diagtest},
+which exceeds $p(\eta_2-\eta_1)k\ge0$. Thus
+$\mathcal P(k,k)>(\eta_2-\eta_1)k\ge b(\eta_2-\eta_1)k$.
+This proves \eqref{trin} on the
+last edge and hence throughout the triangle. We have proved
+Theorem~\ref{both} subject to Lemma~\ref{smalltests}.
+
+\clearpage
+\section{Rational verification of the scalar estimates}\label{crosscalculation}
+The accompanying \texttt{anc/rational.py} is part of the proof of
+Lemma~\ref{smalltests}. Run it with
+Python 3.10 or later and no arguments, with assertions enabled. It uses
+only the standard library. Every comparison is made with integers
+or rational numbers. Conversion to floating point is only for displaying
+the results.
+
+\subsection{Covering the parameter range}
+Divide $[0,1]$ into $N=2048$ equal intervals for $q$.
+On each closed interval use $\omega$ at its right endpoint.
+The division points include all three changes of $\omega$.
+Both adjacent tests pass at a shared endpoint.
+We use $K=256$ equal intervals for $k$ in \eqref{diagtest}.
+On each closed rectangle we bound each monomial of the cubic from
+below by using the lower endpoint of $k$ for its positive quadratic
+term and the upper endpoint for its negative linear and cubic terms,
+after subtracting the right side. The other tests require only the
+$q$ intervals.
+
+The functions $C,\mathcal D,\alpha/q,m_1,m_2,m_3$ are all nonincreasing in $q$.
+For $C,\mathcal D$ this follows from $C=\int_0^\infty e^{-u}(ue^{-u})^q\dd u$
+and the monotonicity in $q$ of $(1-e^{-qv})/q$ for $v\ge0$.
+For $\alpha/q$ note that
+\[
+ \frac{\alpha}{q}=\frac C2\frac{1-e^{-qz}}{q},
+ \qquad z=\frac{p\log(1+1/p)-\log 2}{q}.
+\]
+The function $p\log(1+1/p)$ is increasing and concave, so $z$ decreases
+from $\log 2-1/2$ and stays positive. The three integrals decrease
+by $L(u)\ge1$. We need only the lower bounds for $\mathcal D$ and $\alpha/q$,
+so we evaluate them at the positive right endpoint of each interval.
+At the left endpoint zero we use $C=1$ and $\Phi=1$ for the
+moments. No division by $q$ at zero is required.
+
+\subsection{Enclosing the constants}
+Use $n_0=256$ in Euler's limit formula for the gamma function. With $v=q(1-q)/2$ we have
+\[
+ C=\frac1p\left(\frac{n_0+1}{p}\right)^q
+    \prod_{i=1}^{n_0}\frac{i}{i+q}\,\exp(-\delta),
+ \qquad \frac{v}{n_0+2}\le\delta\le\frac v{n_0} .
+\]
+Indeed $(n_0+1)^q\prod_{i=1}^{n_0} i/(i+q)$ tends to $\Gamma(1+q)$
+as $n_0$ tends to infinity. The beta integral identifies the product including
+the factor $(n_0+1)^q$ with
+\[
+ \int_0^{n_0+1}x^q\frac{n_0}{n_0+1}(1-x/(n_0+1))^{n_0-1}\dd x .
+\]
+For $n_0\ge3$ the integrand extended by zero is bounded by
+$x^q e^{-x/2}$, giving the limit by dominated convergence.
+In the logarithm the omitted terms are
+$q\log(1+1/i)-\log(1+q/i)$ for $i>n_0$. By the error in linear
+interpolation of $\log(1+t/i)$ between 0 and 1 their negatives lie
+in $[v/(i+1)^2,v/i^2]$. Summing and comparing to integrals gives the
+bounds. Use $1-v/n_0$ and $1-v/(n_0+2)+(v/(n_0+2))^2/2$ as the two bounds
+on $\exp(-\delta)$.
+
+Positive dyadic powers at the mesh points are enclosed by repeated
+integer square roots and binary powering. Specifically, fixed-point
+quantities have denominator $s_*=2^{128}$. For $\sqrt{j/s_*}$ take
+$\lfloor\sqrt{j s_*}\rfloor/s_*$ as lower bound and add $1/s_*$ for an
+upper bound. For products and quotients use integer divisions rounded
+outwards. The bases in these fixed-point operations are nonnegative.
+For the exponentials in the finite sum in the proof of \eqref{gain} use the Taylor
+polynomials for $e^{-x}$ through degrees 37 and 36 for lower and upper
+bounds, respectively, and $-R'(t)=(1-(1+t)e^{-t})/t^2$.
+Taylor's remainder has the required sign for every $x\ge0$.
+The two factors in each summand are bounded below separately and
+the lower bounds checked positive. For the last comparison with
+$.011$ use $e>\sum_{j=0}^4 1/j!$.
+
+\subsection{Enclosing the three moments}
+For each of $m_1,m_2,m_3$ apply the composite midpoint rule with step
+$1/M$, $M=128$, on $[0,24]$.
+The three integrands are
+$\varpi_i(u)=\psi(u)e^{-iu}\Phi(u)$ for $i=1,2,3$.
+The function $\psi$ and its first two derivatives are the mean, variance
+and third central moment of a variable supported in $[0,1]$ with
+density proportional to $e^{ut}$. Their absolute values are at most 1.
+Since $\Phi'=-q\psi\Phi$, it follows that
+\[
+ |\varpi_i''(u)|\le [1+2(i+q)+(i+q)^2+q]e^{-u}\le26e^{-u}.
+\]
+On each interval of length $1/M$ the error is at most the supremum
+of this bound times $1/(24M^3)$. Summing gives total error at most
+$26(1+1/M)/(24M^2)$ since the left sum for $e^{-u}$ is at most $1+1/M$. The positive
+omitted tail is at most $e^{-24}<2^{-34}$, as certified by
+$(\sum_{j=0}^6 1/j!)^{24}>2^{34}$. Enclose $e^{-1/(2M)}$
+by Taylor polynomials through degrees 17 and 16, then use repeated
+multiplication for the odd powers at the midpoints. At each midpoint the factors
+$\Phi(u)$ for successive $q$ endpoints are computed starting from 1 and
+multiplying by $[u e^{-u}/(1-e^{-u})]^{1/N}$, with interval operations
+throughout. In particular, with $z=e^{-u}$ the two expressions
+$\psi(u)=1/(1-z)-1/u$ and $uz/(1-z)$ increase with $z$ for fixed $u$.
+The program propagates bounds for $\psi(u)e^{-u}\Phi(u)$, then
+uses one or two more factors $e^{-u}$ for the other two moments.
+
+\subsection{Endpoint choices in the eight tests}
+Use subscripts $-,+$ for lower and upper bounds on a closed $q$
+interval. For $q,p$ these are its endpoints and their translates
+by one. For $C,m_1,m_2,m_3$ take lower enclosures at the right
+endpoint and upper enclosures at the left endpoint. For $\mathcal D_-$ use
+$(1-\overline C(q_+))/q_+$, where $\overline C(q_+)$ is an upper
+enclosure at the right endpoint alone. For $\alpha/q$ at that same
+endpoint use a lower bound on $C$ and an upper bound on
+$(p/(p+1))^p$, checking positivity of the difference from $1/2$.
+
+For \eqref{raytest}, the identity
+$\mathcal A=p\mathcal D/2-(p+2)/(2(p+1))$ and $\mathcal D_->0$ give the lower bound
+\[
+ \mathcal A_-=\frac{p_-\mathcal D_-}2-\frac{p_-+2}{2(p_-+1)}.
+\]
+Use this in both tests, with the lower bound on $\alpha/q$ in
+the second. For \eqref{edgeone} and \eqref{edgetwo}, put
+\begin{align*}
+ y_*&=\mathcal D_--(p_++1)C_+/2-m_{1,+},&
+ \Xi_{0,-}&=
+ \begin{cases}
+ y_*/p_-&y_*<0,\\
+ y_*/p_+&y_*\ge0,
+ \end{cases}\\
+ H_{0,-}&=C_-/2-m_{1,+}+m_{2,-},&
+ H_{1,+}&=C_+/4-m_{1,-}/2+m_{3,+}/2 .
+\end{align*}
+Check $\Xi_{0,-}+\eta_1>0$ throughout and $H_{0,-}>\eta_2$ when
+$\omega>0$. When $\omega=0$, check
+$\kappa_-=q_-(m_{2,-}-m_{3,+})>0$. Bound $qH_1$ above by
+$q_-H_{1,+}$ if $H_{1,+}\le0$ and by $q_+H_{1,+}$ otherwise.
+In the last comparison use $2\kappa_-\Xi_{0,-}$, both factors
+positive, against $(-H_{0,-})_+^2$.
+
+For \eqref{diagtest}, move the right side to the left. Lower
+bounds on the coefficients in ascending degree are
+\begin{align*}
+ &\mathcal D_--C_+(p_++2)/2,\qquad
+ (p_++1)(C_-/2-m_{1,+})-p_+(\eta_2-\eta_1),\\
+ &p_-(p_-+1)m_{2,-}/2,\qquad -p_+q_+m_{3,+}/2 .
+\end{align*}
+The program checks $C_-/2-m_{1,+}<0$, $m_{2,-}>0$ and the
+signs of the three nonconstant coefficients. After clearing
+denominators it applies the endpoint rule for $k$ above.
+
+The following are strict lower bounds on the resulting margins.
+The last column gives an interval index attaining the smallest
+computed lower bound, starting at one from the left.
+\begin{center}
+\small
+\begin{tabular}{llrr}
+Test in the program & Quantity & Bound & Index\\
+\hline
+\texttt{ray4} & $\mathcal A-.036$ & .0022 & 1\\
+\texttt{rays} & second margin in \eqref{raytest} & .0046 & 2048\\
+\texttt{corner} & $\Xi_0+\eta_1$ & .00068 & 434\\
+\texttt{slope} & $H_0-\eta_2$ for $\omega>0$ & .0044 & 1408\\
+\texttt{diagonal} & difference in \eqref{diagtest} & .0197 & 2048\\
+\texttt{curvature} & $\kappa$ for $\omega=0$ & .0477 & 1409\\
+\texttt{first moment} & $H_0-qH_1$ for $\omega=0$ & .0205 & 2048\\
+\texttt{curved edge} & $2\kappa\Xi_0-(-H_0)_+^2$ for $\omega=0$ & .00015 & 1409
+\end{tabular}
+\end{center}
+Every unresolved sign causes failure. This proves
+Lemma~\ref{smalltests}, completing Theorem~\ref{both} and hence
+Theorem~\ref{summary}.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{EP}
+Anonymous (Evidence Press),
+\emph{Exponential laws and a sharp directional transition in R\'enyi entropy growth},
+version 0.1.0-candidate, manuscript dated 25 November 2026,
+deposited on Zenodo on 1 December 2026,
+\href{https://doi.org/10.5281/zenodo.24730188}{doi:10.5281/zenodo.24730188}.
+
+\bibitem{Aq}
+W.~Aquila,
+\href{https://github.com/wrenaquila7-sys/papers/tree/6be99b9288c7b2573f8dbf6f8bdc922db3a2d6f2/papers/new-renyi-integer-order-sums}{\emph{Sharp entropy bounds at integer R\'enyi orders for positive sums of two i.i.d. log-concave variables}},
+GitHub, 26 December 2026.
+
+\bibitem{Efron}
+B.~Efron,
+\href{https://doi.org/10.1214/aoms/1177700288}{\emph{Increasing properties of P\'olya frequency functions}},
+Ann. Math. Statist. \textbf{36} (1965), no.~1, 272--279.
+
+\bibitem{FL}
+Z.~Fu and J.~Li,
+\emph{A reverse entropy power inequality for i.i.d. log-concave random variables},
+preprint, \arx{2510.09206v1}, 10 October 2025,
+\arx{2510.09206v2}, 27 October 2025,
+\arx{2510.09206v3}, 21 July 2026 and
+\arx{2510.09206v4}, 9 November 2026.
+Numbered references are to version 4.
+
+\bibitem{FL2}
+Z.~Fu and J.~Li,
+\emph{R\'enyi entropy increments of weighted log-concave sums and differences},
+\arx{2612.29233v1}, 17 December 2026.
+
+\bibitem{HZZZ}
+B.-X. Han, G.~Zhan, C.~Zhou and Z.-N. Zhu,
+\emph{Sharp Rogers--Shephard inequalities for R\'enyi entropy},
+\arx{2610.15716v1}, 11 October 2026.
+
+\bibitem{Kang}
+M.~Kang,
+\emph{Failure of the exponential R\'enyi-increment threshold below one},
+\href{https://mathdb.com/abs/2611.00031v1}{MathDB 2611.00031v1}, 4 November 2026.
+
+\bibitem{Kojima}
+Y.~Kojima,
+\href{https://github.com/YK-math/reverse-rogozin/tree/64a9523aeeee885b67c6ae75e809cba25d7e7fe6}{\emph{A sharp reverse Rogozin inequality for sums of log-concave variables}},
+Lean formalisation, GitHub, 26 December 2026.
+
+\bibitem{Li18}
+J.~Li,
+\href{https://doi.org/10.4064/sm170521-5-8}{\emph{R\'enyi entropy power inequality and a reverse}},
+Studia Math. \textbf{242} (2018), no.~3, 303--319. Numbering as in \arx{1704.02634v2}.
+
+\bibitem{Lopez}
+O.~L\'opez-Alfonso,
+\emph{Verification program for ``The Entropy Increment for Log-Concave Densities on the Real Line''},
+version 1.0.0 (software), Zenodo, 23 December 2026,
+\href{https://doi.org/10.5281/zenodo.25554361}{doi:10.5281/zenodo.25554361}.
+
+\bibitem{LE}
+73is37backwards,
+\href{https://github.com/73is37backwards/loose-ends/pull/134}{\emph{Full sharp scalar reverse Rogozin for arbitrary independent summands}},
+\texttt{loose-ends}, GitHub pull request 134, 25 December 2026.
+
+\bibitem{MT}
+J.~Melbourne and T.~Tkocz,
+\href{https://doi.org/10.1109/TIT.2020.3024025}{\emph{Reversal of R\'enyi entropy inequalities under log-concavity}},
+IEEE Trans. Inform. Theory \textbf{67} (2021), no.~1, 45--51. See also \arx{2005.10930v1}, Theorem~6.1.
+
+\bibitem{SW14}
+A.~Saumard and J.~A. Wellner,
+\href{https://doi.org/10.1214/14-SS107}{\emph{Log-concavity and strong log-concavity: A review}},
+Statist. Surv. \textbf{8} (2014), 45--114.
+
+\bibitem{Schmidt}
+K.~D. Schmidt,
+\href{https://tu-dresden.de/mn/math/stochastik/ressourcen/dateien/schmidt/dsvm/dsvm2003-4.pdf}{\emph{On the covariance of monotone functions of a random variable}},
+Technische Universit\"at Dresden, 2003.
+
+\end{thebibliography}
+\end{document}
