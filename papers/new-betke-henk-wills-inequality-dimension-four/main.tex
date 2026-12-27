@@ -1,0 +1,3043 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Betke-Henk-Wills inequality in dimension four},
+ pdfauthor={Wren Aquila},
+ pdfsubject={Geometry of numbers, December 2026},
+ pdfkeywords={lattice points, successive minima, residue classes,
+ discrete monotonicity, 11H06, 52C05, 52C07}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\vol}{vol}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\noteurl}[1]{\href{https://github.com/wrenaquila7-sys/papers/tree/9ee0bb8c2ae942141a05c2daa05e39a93692f7b2/papers/#1}{\nolinkurl{#1}}}
+\newcommand{\kiwi}[2]{\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/90fc73b245b69b2faff08456727df63197d698ae/results/discrete-geometry-and-tilings/#1/PROOF.md}{Kiwi #2}}
+\renewcommand{\datename}{\textit{Dated}}
+\title[The Betke--Henk--Wills inequality in dimension four]{The Betke--Henk--Wills inequality\\ in dimension four}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{Primary 11H06, 52C05. Secondary 52C07, 52B20}
+\keywords{lattice points, successive minima, residue classes, discrete monotonicity, covering radius}
+\raggedbottom
+
+\begin{document}
+\begin{abstract}
+Let $K$ be a convex body in $\R^4$, let $\Lambda$ be a lattice
+of rank four and let $\lambda_i$ be the successive minima of
+$(K-K)/2$ with respect to $\Lambda$. We prove
+$\#(K\cap\Lambda)\le\prod_{i=1}^4(\lfloor 2/\lambda_i\rfloor+1)$.
+This includes the conjectured bound of Betke, Henk and Wills
+for origin-symmetric bodies. The proof groups parallel sections
+by the residue of their height. Their images on a three-dimensional
+torus are disjoint even on real points. We bound the growth of
+these images from below by the distribution function of a sum
+of independent uniform variables. Averaging over translations then
+relates the increase in occupied classes to the volume left for
+the other sections. For the small moduli we use planar slices,
+projections of lattice columns and finite integer certificates.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $K$ be a convex body, that is, a compact convex set with
+nonempty interior, and let $\Lambda$ be a full lattice. Write
+$\lambda_i$ for the least $\lambda$ such that $\lambda(K-K)/2$
+contains $i$ linearly independent lattice vectors. Put
+\[
+                q_i=\floor{2/\lambda_i}+1 .
+\]
+In particular $q_1\ge q_2\ge\cdots$.
+
+\begin{theorem}\label{main}
+For every convex body $K\subset\R^4$ and every lattice
+$\Lambda\subset\R^4$ of rank four,
+\[
+                       \#(K\cap\Lambda)\le q_1q_2q_3q_4 .
+\]
+\end{theorem}
+
+For $K=-K$ this is the floor product of Betke, Henk and Wills
+\cite[Conjecture~2.1]{BHW}. Malikiosis \cite[Section~1]{Mal}
+formulated the general version using the half difference body.
+The result in the plane goes back to \cite[Theorem~2.2]{BHW}
+in the symmetric case. Malikiosis \cite[Section~3.2 and
+Corollary~4.1.1]{Mal} proved the general inequality through
+dimension three and, in dimension four, when $q_4$ divides
+$q_3$. For a survey of the conjecture and earlier bounds see
+Aliev and Henk \cite[Section~5]{AH}. For origin-symmetric bodies
+in dimension four, Eriksson \cite[Theorem~5]{Er} recently obtained
+the bounds $3q_1q_2q_3q_4$ and
+$\tfrac{11}{5}\prod_{i=1}^4(2/\lambda_i+1)$ for $\#(K\cap\Lambda)$
+by compression alone, and noted \cite[Section~1]{Er} that
+\cite[Corollary~4.1.1]{Mal}, with the case of dimension three,
+already gives $2q_1q_2q_3q_4$ there.
+Boxes $K=\prod[-a_i,a_i]$ with positive integral $a_i$ and lattice
+$\Z^4$ give equality in Theorem~\ref{main}. We do not classify
+equality cases.
+
+For special bodies in arbitrary dimension the exact product
+is known for ellipsoids with arbitrary centres
+\cite[Theorem~1.1]{ell}. In two preprints Wang \cite{W1,W2}
+studies boxes, small rotations of integral boxes and weighted
+$\ell_p$ balls in the standard lattice. We use no stability or
+integer-hull assertion from these preprints.
+The draft \cite{perm} gives the floor product for translates
+of real submodular base polytopes with the compatible type $A$
+lattice. For lattice parallelepipeds and origin-symmetric
+lattice-face polytopes, the Ehrhart coefficient bounds of
+Bey, Henk, Henze and Linke \cite[Theorems~1.2 and~1.4(i)]{BHHL} give the
+unrounded product $\prod_i(2/\lambda_i+1)$ by summation.
+The coefficient bounds of \cite{zono} give the same product
+for lattice zonotopes, and hence the floor product when all
+$2/\lambda_i$ are integral.
+
+\subsection{What has to be compared}
+For a compact convex set $P$ in lattice coordinates write
+$N_j(P)$ for the number of classes modulo $j$ of its lattice
+points. We use the same notation for a finite lattice-convex
+set, one containing all lattice points of its convex hull.
+Malikiosis \cite[Theorem~4.2.1]{Mal} showed how monotonicity
+of $N_j/j^d$ in ranks $d$ below the ambient dimension
+implies the product bound. Xue \cite[Theorem~1.1]{Xue}
+proved discrete monotonicity for subgroups of rank at most
+two. In the plane a sharper three-term inequality
+\cite[Theorem~1.1]{planar} also controls the increase in missed classes.
+The general comparison fails from rank four already at
+two and three \cite{two}. In rank three the comparisons
+from two to three and three to four hold \cite{two,three}.
+
+In dimension four there is a single comparison still needed
+in rank three, from $q=q_4$ to $s=q_3$. We will work with
+sections of one body. The real separation of such sections was
+used in the translation problem of Malikiosis \cite[Section~4.1]{Mal}
+and in the results for separated families of Fang
+\cite[Theorem~2]{Fang} and \cite[Theorem~1.1]{four}.
+The draft \cite{shift} gives three congruent ellipsoids in rank
+three obstructing simultaneous lattice translation from four
+to five. Our proof requires no such translations. It proves the
+total count needed for the flag and leaves open the unrestricted
+rank three consecutive comparison. Convexity between heights is
+used in the proof, so we make no claim for all separated families.
+
+Here are the reductions we use. The case $q_4=q_3$ is contained
+in \cite[Corollary~4.1.1]{Mal} and also follows from
+\eqref{disjoint} below. Fang \cite[Theorems~1 and~4]{Fang}
+proves the product for $s>2q$ and $(q,s)=(2,3),(3,5)$, and
+gives a finite hypergraph criterion at any fixed upper bound
+on $q_4$. The result for $q_4\le3$ and the pairs $(2t,3t)$
+and $(3t,4t)$ is recorded in \cite[Corollaries~1.3 and~1.4]{four}.
+For the latter two families one can also use the single-set
+comparisons \cite{two,three}. Split into classes modulo $t$,
+translate and divide by $t$. In each fibre compare at two and
+three, or at three and four, and add. The gap theorem \cite[Theorem~1.5]{M}
+covers $s-q\ge8$ and also $4q^3\le s^3\le8q^3$.
+For eventual monotonicity from 2500 and the resulting list of
+$14{,}541$ candidate pairs see \cite[Theorem~2, Corollary~4
+and the count following it]{E}. We can therefore restrict attention to
+\begin{equation}\label{range}
+ \begin{gathered}
+ 4\le q<2500,\qquad s=q+h,\qquad 1\le h\le7,\\
+ s^3<4q^3,\qquad q\notin\{2h,3h\}.
+ \end{gathered}
+\end{equation}
+At gaps six and seven we have kept the pairs removed in
+\cite{E} by the additional gcd criterion of \cite{M}, to give
+uniform ranges for the tests.
+
+\subsection{Plan of the proof}
+We reduce to a single residue of heights in Section~\ref{sec:flag}.
+A section is called spanning when it has lattice segments of
+$q$ steps in three independent directions. We shall bound
+the increase $N_s-N_q$ of a spanning section by two methods.
+Theorem~\ref{low} in Section~\ref{sec:low} controls it when the
+count at $q$ is small. In Section~\ref{sec:volume},
+Proposition~\ref{profile} and the partial average \eqref{partial}
+give a lower bound on the torus volume needed for any prescribed
+increase. The volumes sum to at most one.
+
+The other sections can be sliced into planes with additive
+counts at $q$. Sections~\ref{sec:bands}--\ref{sec:distance}
+show how to charge their increases against the remaining classes
+and volume. In particular, convexity in the height variable
+limits the number of sections which can contribute.
+Section~\ref{sec:bounds} treats $q\ge256$ directly and gives
+a uniform interval calculation for the smaller moduli.
+Sections~\ref{sec:lists} and \ref{sec:solo} finish all but
+$(4,5),(5,6)$. For these last pairs the key is to project
+along a chord in another section and compare first representatives
+in the resulting columns. Sections~\ref{sec:small}
+and \ref{sec:columns} give the counts and the finite certificates.
+Section~\ref{sec:assembly} returns to the flag.
+The proof is computer-assisted. All numerical exclusions use
+integer or rational arithmetic. The programs and certificates
+are in the accompanying directory \texttt{anc}.
+
+
+\section{Height residues and real separation}\label{sec:flag}
+
+We recall the flag argument of Malikiosis \cite{Mal}, in the
+form of \cite{M,E}. Choose successively a lattice vector of
+least gauge in $(K-K)/2$ outside the span of the preceding
+vectors. Its gauge at step $i$ is $\lambda_i$, by independence
+and because one of any $i$ independent vectors lies outside
+the previous span. Let $\Gamma_i$ be the intersection of $\Lambda$ with
+the resulting $i$-space, $\Gamma_0=\{0\}$. Every lattice vector of gauge
+strictly below $\lambda_i$ belongs to $\Gamma_{i-1}$, also for
+repeated minima. In particular
+\begin{equation}\label{flag}
+ (K-K)\cap q_i\Lambda\subset q_i\Gamma_{i-1},
+\end{equation}
+since $2/q_i<\lambda_i$. This is a statement about real points
+of $K$.
+
+Choose lattice coordinates with the fourth coordinate vanishing
+on $\Gamma_3$. Fix one integer $a$ modulo $q=q_4$ and consider
+the real sections $P_i$ of $K$ at heights $a+iq$, in common
+horizontal coordinates. Keep every nonempty section, including
+those without lattice points. The indices are consecutive by
+convexity. For $i\ne j$,
+\begin{equation}\label{disjoint}
+                   (P_i-P_j)\cap q\Z^3=\varnothing
+\end{equation}
+by \eqref{flag}, since the fourth component of a corresponding
+difference would be a nonzero multiple of $q$. We shall prove
+for each such residue, with $s=q_3$,
+\begin{equation}\label{goal}
+                        \sum_i N_s(P_i)\le s^3 .
+\end{equation}
+The height modulus remains $q$ throughout. In particular an
+intermediate section in our proof lies in this same residue.
+The last section of the paper gives the assembly through the flag.
+
+\subsection{First representatives}
+We use $x_+=\max(x,0)$. A $j$-fibre consists of all lattice
+points under consideration in one class modulo $j$.
+Its divided fibre is obtained by subtracting a point of the
+fibre and dividing by $j$. It is again lattice-convex.
+Order a finite lattice-convex set by a generic linear form.
+As in Fang \cite[Section~3]{Fang}, firsts modulo $q$ are firsts
+modulo any $s>q$. Indeed, from $X$ towards an earlier $s$-congruent
+$Y$ we could move the fraction $q/s$ to obtain an earlier point
+in the $q$-class.
+Thus unnormalised counts are nondecreasing. Moreover for compact
+convex sets $P\subset P'$ the increase $N_s-N_q$ can only
+grow under enlargement, as in \cite{E}. In each new $q$-class
+choose the lattice point of $P'$ minimising the distance to $P$,
+with lexicographic ties. In a collision at $s$, move from
+the later point in this order towards the earlier one by the
+same fraction. This either reduces distance, by convexity,
+or improves the tie. The same argument excludes a collision
+with a point of $P$. The empty case follows
+from monotonicity. Enlarging to a full box gives, in rank three,
+\[
+ Q=q^3,\qquad M=s^3-Q,\qquad p=N_q,\qquad
+                  0\le I=N_s-p\le M .
+\]
+We use the covering lemma \cite[Lemma~2.7]{M} in a plane. If a lattice
+polygon meets all parities then its translates by the lattice
+cover. Indeed for any vector, round a multiple $2^j$ of it to a
+lattice point and successively divide that point by two after
+subtracting a digit in the polygon of the required parity.
+After rescaling this represents the rounded approximation modulo
+the lattice by a sum of digits with coefficients $2^{-1},\ldots,2^{-j}$.
+Translate the polygon by a lattice point to contain zero and
+pass to the limit.
+
+\subsection{Three sums}
+A $q$-chord is a segment joining $x,x+qv$ for lattice points
+$x$ and primitive lattice steps $v$. Call $P_i$ spanning if
+its $q$-chord directions span three dimensions. Otherwise take
+a primitive integral height on the horizontal lattice killing
+all these directions. Two $q$-congruent lattice points have
+equal height by subdivision along their line. Hence $p$ adds
+over the integer plane slices. The $s$-count is at most the sum
+of their $s$-counts
+and the planar comparison
+\cite[Theorem~1.1]{Xue}, \cite[Corollary~1.2]{planar} gives
+$N_s\le(s/q)^2p$. We use the term section for $P_i$ and slice
+for a plane within it. Planar congruences are intrinsic since
+the direction lattice is saturated.
+
+Assume \eqref{goal} fails. Then $\sum p\le Q$ by
+\eqref{disjoint}, and $\sum N_s\ge s^3+1$. For
+$H=q^2 I-(s^2-q^2)p$ and $G=qI-p$ this gives
+\begin{align}
+ \sum I&\ge M+1,\qquad \sum H\ge q^2(hs^2+1),\label{threshold}\\
+ \sum G&\ge q(s(s+q)+1)\qquad (h=1).\notag
+\end{align}
+Only spanning sections can have positive $H$, so at least
+one spans. No section has $p=Q$, since all the other sections
+would then have no lattice points. With just one spanning
+section put $D=M-I$ on it. The other sections must give at
+least $D+1$ increase between them.
+
+Scale horizontal coordinates by $1/q$ and take volumes on
+$\T^3=\R^3/\Z^3$ of mass one. By the lattice hull of a set
+we mean the convex hull of its lattice points. For spanning sections use the
+image of the scaled lattice hull, of volume $V$ for an individual
+section. Put $W=1-\sum V$ over all spanning sections.
+For the other sections use the entire scaled real sections,
+of volumes $U$. By \eqref{disjoint} we have $\sum U\le W$.
+We keep original lattice units for integer counts.
+
+Here is how the three sums enter the proof. If each spanning
+section satisfied $H\le q^2 hs^2 V$, the sum of the $H$ would
+already contradict \eqref{threshold}. This suffices in much
+of the range. When this estimate is too weak we use the actual
+increase or the bound on $G$. In the latter case a planar slice
+with only parallel long lines costs at least $q$ classes per
+unit of increase and so contributes nothing positive. We can
+then concentrate on slices with two independent long lines.
+
+A primitive height is an integral linear form onto $\Z$.
+Widths are differences between extreme values of the form.
+
+\begin{lemma}\label{height}
+For $q\ge4$ a spanning lattice hull meets all height residues
+modulo $q$ in every primitive integral height. In a failure
+with just one spanning section its lattice hull has width at
+least $s+1$ in every such height.
+\end{lemma}
+\begin{proof}
+Among three independent directions choose $v$ minimising
+$g=\gcd(H_0(v),q)$, where $H_0$ is the height. If $g=1$ use
+that chord. Otherwise in a convex combination of the three
+chords put weight $1/g$ on this one and divide the remainder
+equally between the other two. In the quotient by $v$ we have
+a translated parallelogram with sides the projected steps
+multiplied by $(q-q/g)/2$. Above each point there is length
+at least $q/g$ along $v$. Above a lattice point this gives
+$q/g$ consecutive lattice points, thus every height modulo $q$
+in its residue modulo $g$. On the quotient lattice the height
+modulo $g$ is well defined and surjective.
+
+If $g\le q/3$ the coefficient is at least $g$, except at
+$q=6,g=2$. The parallelogram then meets every class modulo $g$
+since it contains a fundamental parallelogram for the sublattice
+generated by $g$ times the projected steps. If $g>q/3$ the
+only possible gcds are $q/2,q$, and both other heights are
+divisible by $g$. Coefficient one suffices by the same argument
+with the unmultiplied steps. At six with $g=2$ this also works
+if both other heights are even. Otherwise use coefficients
+two and one in the quotient, doubling a step of odd height.
+A translated unit parallelogram on the two steps contains a
+lattice point, and a further step within the larger parallelogram
+changes its parity.
+
+For the width assertion suppose the occupied heights lie in
+$0,\ldots,s$ after translation. Keep the $q$ heights
+$1,\ldots,q$, whose counts at $q$ add. Their combined $s$-count
+is at most $(s/q)^2p$ by planar comparison. The remaining
+heights give at most $h$ distinct residues modulo $s$, since
+the two ends agree. They add at most $hs^2$. With all other
+sections the sum is at most $(s/q)^2Q+hs^2=s^3$, impossible.
+\end{proof}
+
+\section{A low count theorem in rank three}\label{sec:low}
+
+The translation estimates are weakest when an increase is achieved
+with few classes. We first treat that situation by counting planes.
+In this section only, $k=q-1$, $s=q+1$ and
+\[
+ B=q(q+1)/2,\qquad L_q=\binom{q+2}3,\qquad e=N_k+N_s-2N_q .
+\]
+We write $\Delta^2$ for this second difference operator.
+
+\begin{theorem}\label{low}
+For a finite lattice-convex set in rank three, $q\ge2$, if
+$N_q<L_q$ and $e>0$, then
+\[
+           N_q\ge\frac{e B^2}{B+(e-1)q},\qquad e\le q+1 .
+\]
+Either $N_q<L_q$ or $e\le q+3$ suffices for $q^2e\le6N_q$.
+By induction on $q$, $N_q<L_q$ also implies
+$N_{q+1}/(q+1)^3\le N_q/q^3$.
+\end{theorem}
+
+\subsection{A three-dimensional fibre}
+A $k$-fibre of affine dimension three implies $N_q\ge L_q$.
+After translation and division by $k$ take a tetrahedron of
+minimum positive determinant in the fibre. It is empty, since
+another lattice point would cut off a smaller positive determinant.
+Each face is unimodular in its plane. Indeed a nonzero lattice
+point in the half-open parallelogram of two face edges, or its
+reflection about the centre, would contradict emptiness.
+Extend a face basis to obtain vertices
+$0,e_1,e_2,(a,b,D)$, $D\ge1$. The three numbers $a,b,a+b-1$
+are coprime to $D$ by the other face cross products.
+
+In the $r$-fold dilate the slice at height $j$, $0\le j\le rD$,
+has lattice points forming a translated standard integer triangle
+of side $r-J(j)$, empty for a negative side, where
+\[
+ J(j)=\ceil{aj/D}+\ceil{bj/D}-\floor{(a+b-1)j/D}.
+\]
+Round the lower bounds on the two coordinates and the upper bound
+on their sum. We have $J(0)=0$, $J(j+D)=J(j)+1$ and
+$J(j)=2$ for $0<j<D$, since emptiness gives $J(j),J(D-j)\ge2$
+and their sum is four by coprimality.
+
+Take $r=k$. Each row gives distinct classes. Compare rows
+$0,\ldots,k$ with the standard $k$-simplex, contributing
+$\binom{k+2-j}2$ at height $j$ and $L_q$ altogether. For $D=1$
+there is equality. For $D\ge2$ only height one can lose, by $k$,
+since $J(j)\le j$ for $j\ge2$. If $q\nmid D$ take height $D$
+in place of the row in the same nonzero residue. For $D\le k$
+this is the row itself. Its $\binom{k+1}2$ points either restore
+height one or gain at least $k$ against the standard row.
+
+If $q\mid D$ the positive rows through $k$ all have $J=2$.
+For $k\ge4$ the gains in rows three and four are at least
+$(k-1)+(k-2)\ge k$. For $k=1,2,3$ the deficits are $1,2,1$.
+The extra row at $D$ starts at $(a,b)$ and has side $k-1$.
+The residues $a',b'$ are both nonzero. If their sum is at least
+$q$ the start is outside the bottom triangle modulo $q$.
+Otherwise move $q-a'-b'$ steps in the first coordinate to get
+outside. At $k=2$ the allowed pairs are $(1,1),(1,2),(2,1)$
+by coprimality of $a+b-1$ with three. In each case at least two
+of the three points are outside. This proves the assertion.
+
+For $q=2$, below $L_2=4$ the set is planar and misses a planar
+class modulo two. If nonempty it satisfies $e\le1$, with
+$N_2\ge3$ when $e=1$, by \cite[Theorem~1.1(a)]{planar}.
+This proves the first assertion at two, the empty case being
+immediate. Henceforth take $q\ge3$.
+
+\subsection{A common grid in a lattice plane}
+In passing to rank three we cannot simply add the planar
+second differences. An endpoint pair may lie in many of the
+planes under consideration. We will count these pairs separately.
+The adjustment to the planar inequality needed here keeps track
+of the lines available to other planes. We give its proof.
+
+\begin{lemma}\label{grid}
+For the lattice points of a compact planar convex set there is
+a basis $u,v$ such that in every occupied class modulo every
+$t\ge1$ the graph with steps $t$ times $u,v,u-v$ and their
+negatives is connected.
+\end{lemma}
+\begin{proof}
+Call a basis $U,V$ alternating if at some positive integral scale
+$t$ the two points $p,p+t(U+V)$ are present but $p+tU,p+tV$
+are missing, for some lattice point $p$. The hull throughout
+this proof is that of the lattice points. We claim that then no
+basis in the closed cone of $U,-V$ is alternating.
+Translate by $-p$ and use $tU,-tV$ as coordinates. The hull
+contains $(0,0),(1,-1)$ but avoids the closed quadrants
+\[
+                 x\ge1,\ y\ge0,\qquad x\le0,\ y\le-1.
+\]
+A point there would force the respective missing corner by
+convexity. Write the second basis in $U,-V$ as columns
+$(a,b),(c,d)$ with nonnegative entries and $ad-bc=1$,
+interchanging if necessary. In the coordinates given by these
+columns the old points are $0,(W,-H)$, $W=c+d$, $H=a+b$.
+A second alternation has present corners $(r,s),(r+z,s+z)$,
+$z>0$. Its own forbidden quadrants applied to the old points
+forbid both
+\[
+ r\ge0,\ s+z\le0,\qquad r+z\le W,\ s\ge-H .
+\]
+If $r\ge0$ then $s+z>0$. The old first quadrant forces
+$r+z<1$ since $a\ge1$. Hence $z<1$, $s>-1$, contradicting
+the second prohibition. If $r<0$, the old second quadrant gives
+$s>-1$ since $d\ge1$. Thus $r+z>W$, $z>1$ and $s+z>0$,
+again impossible by the old first quadrant.
+
+Start with any basis $u,v$ and the sectors bounded by
+$(u,v),(v,v-u),(v-u,-u)$ up to sign. Split each sector
+$(U,V)$ at $U+V$ and iterate. Each primitive ray in its interior
+occurs exactly once as a splitting ray, by successive subtraction
+on the two positive coefficients. Only finitely many splits
+are alternating since $U+V$ is then bounded in length. If none
+is alternating use the starting grid. Otherwise take an alternating
+split of greatest depth and use the grid with directions $U,V,U+V$.
+The sectors $(U,U+V),(U+V,V)$ have no deeper alternating splits,
+and $(U,-V)$ has none by the claim. Simultaneous reversal does
+not affect alternation. Every primitive displacement outside this
+grid is therefore a sum of the two parent steps, one of whose
+intermediate points at the given scale is present. Recursion on
+depth gives a path. Nonprimitive displacements are first subdivided
+along the line.
+\end{proof}
+
+Let $X$ be the set in the plane, $P=\conv X$. Let $\iota(X)$
+count the lines with exactly $q$ lattice points of $X$ whose
+two endpoints make up their entire $k$-fibre. Put
+$c(X)=\Delta^2N(X)+\iota(X)$. We show
+\begin{equation}\label{adjust}
+ c(X)\le\begin{cases}1& N_q(X)<q^2,\\2& N_q(X)=q^2.\end{cases}
+\end{equation}
+Moreover if $c(X)>0$ then $P$ contains in integral affine
+coordinates at least one polygon in the table.
+\[
+\begin{array}{c|l|cc}
+ &\text{vertices or square}&\text{classes at least}&
+                       \text{minimum width at least}\\\hline
+ T&(0,0),(q,0),(0,q)&B+q-1&q\\
+ Y&(-1,0),(0,q),(q,-1)&B&q+1\\
+ P_0&[0,k]^2&q^2&k
+\end{array}
+\]
+The triangle $T$ loses just two by identification. The polygon
+$Y$ contains the standard $k$-triangle. The forms $x,y,x+y$
+have width $q+1$ on $Y$ and other primitive forms up to sign
+have width at least $2k$ on the smaller triangle.
+
+\subsection{Counting small triangles}
+For the grid just constructed write $T_1=\{0,u,v\}$ and let
+$B_\pm(t)$ count the translates of $\pm t T_1$ in $X$.
+With $f_w(t)$ the number of segments of $t$ steps in grid
+direction $w$, Euler's formula gives
+\[
+ N_t=|X|-\sum_w f_w(t)+B_+(t)+B_-(t).
+\]
+Indeed every bounded face of a connected class graph is filled
+by elementary triangles, since every grid vertex enclosed by
+a cycle belongs to the class and to $P$. A line with $n$ points
+contributes $(n-t)_+$ to $f_w(t)$. Hence
+\begin{equation}\label{planarEuler}
+ \Delta^2N=\Delta^2 B_++\Delta^2 B_- -\lambda ,
+\end{equation}
+where $\lambda$ counts grid lines with exactly $q$ points.
+
+Use integer barycentric coordinates $\sum x_i=k$ for one orientation,
+so the small triangle has vertices $k e_i$. Let $C$ consist of
+the placements $c$ with $c+q e_i\in X$ for all $i$,
+and $B_0$ of $b$ with $b+k e_i\in X$ for all $i$.
+With $E=\{e_1,e_2,e_3\}$ put $R=B_0\setminus(C+E)$.
+Convexity gives $C+E\subset B_0$. In the grid complex of $C$
+with steps $e_i-e_j$ include all available elementary faces.
+Then
+\begin{equation}\label{placements}
+ \Delta^2 B_+=|R|+\chi(C)\le |R|+\#\{\text{components of }C\}.
+\end{equation}
+Indeed inclusion and exclusion gives $|C+E|$ as $3|C|$ minus
+the edges plus the faces $z-E$. The faces $z+E$ count exactly
+$B_+(s)$ since requiring all $z+e_i+q e_j$ in $X$ is equivalent
+to requiring the three $z+s e_i$. This proves the formula and
+the bound by the planar Euler formula.
+
+Each orientation will be treated separately.
+For $b\in R$ draw $i\to j$, $i\ne j$, when the least integral
+$x_j$ among the points of $X$ on the row $x_i=b_i$ equals $b_j$. It is always at most
+$b_j$. Every $j$ has an incoming arrow, since otherwise the
+other two rows extend one step decreasing $x_j$, giving
+$b-e_j\in C$. Two outgoing arrows at $i$ give exactly $q$
+points on that row. Assign the placement to this line. Such a
+line determines its small placement uniquely in this orientation.
+The remaining placements have a directed three-cycle. Each
+of the three sides then extends by a step on one end, giving
+the three vertices of $Y$ after permuting coordinates.
+
+This already proves the shape assertion. If neither orientation
+has a large placement or cycle, \eqref{placements} counts only
+assigned lines. An isolated line counted by $\iota$ is a grid
+line by connectivity and cannot carry a side of a small triangle.
+By \eqref{planarEuler}, positivity would require a line used
+in both orientations. The reflected pair with the same base
+gives $P_0$.
+
+
+\subsection{The bound when a planar class is missing}
+In any one primitive direction the heights of integral rows
+of real length at least $q$ differ by at most $q-2$.
+Otherwise interpolation gives $q$ consecutive full rows.
+
+When $C$ is nonempty we can connect its components at a cost
+of one further line per added edge. For each coordinate $i$
+consider consecutive occupied heights of $C$ with gap at least
+two. Add one edge across the gap if there are $c,c'$ with
+\[
+                c'-c=(-d,a,b),\qquad d=a+b\ge2,\quad a,b\ge0
+\]
+in coordinates $i,j,l$. Points on one row are already connected.
+In fact $a,b\ge1$, or there would be intermediate integer points.
+Also $d\le q-2$ by the row observation. To see connectivity
+take any two placements, whose difference has this form up
+to ordering and reversal, allowing $d=1$. Induct on $d$.
+If there is an occupied intermediate row, its convex placement
+interval contains the point of the joining segment. At least
+one adjacent rounding on this row belongs to $C$, since the
+interval contains an integer point. Both roundings lie in the
+coordinate box between the placements, giving two smaller
+maximum differences. Otherwise the added edge and row paths
+suffice.
+
+The row $x_i=c'_i+1$ carries the side of $c'+e_i$. It has
+exactly $q$ points. One more would extend a side and give the
+two base vertices of the larger placement $c''=c'+e_i-e_j$
+or $c'+e_i-e_l$. Its third vertex $c''+q e_i$ lies in
+$c+q\conv E$ since the changes from $c$ in coordinates $j,l$
+are nonnegative and sum to $d-1\le q$. This puts $c''$ in the
+gap. The added edges thus use distinct lines, each carrying
+a placement in $C+E$, disjoint from those assigned to $R$.
+
+A cyclic placement precludes both $C$ and any other cyclic
+placement in this orientation. Translate it to zero.
+For an arrow $i\to j$, using coordinates $i,j,l$, the point
+$(0,-1,q)$ is missing while $(-1,0,q)$ is present, by absence
+of the reverse arrow. Strict separation of the missing point
+gives
+\[
+                    x_j+\gamma x_i>-1,\qquad -1/k<\gamma<1
+\]
+on $P$. Normalise using $(0,0,k)$ and test $(k,0,0),(-1,0,q)$.
+Let $z$ be another cyclic placement or one in $C$, of size $h$
+equal to $k$ or $q$. Thus $\sum z_i=k-h$, $|z_i|\le q-2$
+by the long rows. Two negative coordinates are impossible.
+Order them by their arrow $i\to j$. At one of $z+h e_l,z+h e_i$
+the term $\gamma x_i$ is nonpositive, and $x_j\le-1$ at both.
+If only $z_j=-d<0$, take the incoming arrow $i\to j$ and
+test $z+h e_l$. Then $\gamma z_i>d-1$, so $z_i\ge d$.
+This forces $h=k$, $z=(d,-d,0)$. The same cycle at $z$
+would violate its inequality for $l\to i$ at $k e_j$.
+The reversed cycle gives $(d,-d-1,q)$, whose join to
+$(-1,0,q)$ contains the missing point. Nonnegative coordinates
+give only the original placement.
+
+Thus at most one unit per orientation remains after paying
+with lines in \eqref{placements}. Such a unit has a reference
+triangle of size $h=k$ or $q$ whose three side rows all have
+real length at least $q$. There is no double assignment of a
+line across orientations since $P_0$ would give full coverage.
+Nor can both reference triangles exist. Take the first vertices
+as $h_+ e_i$, the opposite ones as $z-h_- e_i$. Then
+$\sum z_i=h_++h_-$ and $|z_i|\le q-2$ by the long rows,
+so every $z_i$ is positive. All integral rows from zero to $z_i$
+are full. The least nonnegative coordinates $r_i$ of a missing
+class would satisfy $r_i>z_i$, $\sum r_i\equiv h_+\pmod q$.
+Thus $\sum r_i\ge h_++h_-+3>h_++q$, whereas
+$h_++2q>3(q-1)$. This proves the first bound in \eqref{adjust}.
+
+\subsection{Full planes and the sum over planes}
+The bound $\iota\le s^2-N_s$ holds without any hypothesis on $N_q$.
+For each isolated line $x,x+u,\ldots,x+ku$ its gap
+$x-u\equiv x+qu\bmod s$ is missing. Otherwise combine
+$x-u+s v\in X$ with $x+(k/2)u$ using weight $k/s$ on the
+former. This gives $x+k v$, forcing $v=0$ or $u$, both impossible.
+Distinct parallel lines have distinct gaps by interpolating
+corresponding endpoints at fraction $k/s$ if the gaps agree.
+For nonparallel lines the two directions form a basis by the grid.
+If their gaps agree, move the first gap to zero and choose signs
+so that the lines run from $(1,0)$ to $(q,0)$ and from
+$(-s a,s b+1)$ to $(-s a,s b+q)$, $a,b\ge0$.
+Indeed for an initial second gap $(s A,s B)$, reversal changes
+$A$ to $1-A$ or $B$ to $-1-B$ respectively. Interchanging the
+lines exchanges $a,b$, so take $a\le b$. The hull contains
+$(1,k)$. For $b\ge1$ the joins of the respective starts and
+ends cross height $k$ at first coordinates at most one and at
+least $q-k(sa+q)/(sb+q)\ge1$. For $a=b=0$ join $(q,0)$
+to $(0,q)$. This contradicts isolation and proves the claim.
+When $N_q=q^2$ this gives $c(X)\le k^2+s^2-2q^2=2$.
+
+Return to the rank three set $A$, with $N_q<L_q$.
+Let $H$ range over the distinct actual planes of two-dimensional
+$k$-fibres. Then
+\begin{equation}\label{planesum}
+                  e=\sum_H c(A\cap H)-\iota(A)
+\end{equation}
+with the same isolation convention. Indeed draw all $t$-chords
+on $A$ as edges, taking the points of $A$ as vertices. Count
+edges in every primitive direction, including directions outside
+the grids. Components are $t$-fibres by subdivision. The cycle rank
+is the number of edges minus $|A|$ plus $N_t$. Its second
+difference is $e$ plus the number of lines with exactly $q$
+points. For $t=k,q,s$ each noncollinear fibre spans one of
+the planes $H$, by shortening two displacements from a single
+point to $k$ primitive steps. Three independent displacements
+are excluded by the tetrahedron count. Thus cycle ranks add
+over $H$, since all other intersections with a fibre are collinear
+and contribute no cycles. A line of exactly $q$ points is either
+isolated or its endpoint fibre selects exactly one plane in which
+it is nonisolated. This proves \eqref{planesum}.
+
+
+\subsection{Intersections of positive planes}
+Call a plane in \eqref{planesum} positive if $c(A\cap H)>0$.
+We prove that two distinct positive planes have at most $q$
+classes in common, even using their entire plane lattices.
+
+Write each plane by a primitive integral equation. For nonparallel
+planes the restriction of the first normal to the second direction
+lattice takes values in $D\Z$, where $D$ is the gcd of the entries
+of the cross product of the normals. This follows on making the
+first normal a coordinate. Thus with $g=\gcd(D,q)$ the intersection
+modulo $q$ is empty or has $gq$ points, and each plane is confined
+to one height modulo $g$ in the coordinates of the other.
+If $g\ge2$, the spread in the first height is at least $g$
+times the listed minimum width of the second polygon.
+For parallel planes we need consider only distances that are
+positive multiples of $q$. In either case we show $N_q\ge L_q$.
+
+Every listed polygon contains a unimodular $k$-triangle.
+At integral distance $i$ towards a point at height distance $d$
+we have a translate of the polygon scaled by $\alpha=1-i/d$,
+even for a real apex. A translated triangle of side $\alpha k$
+gives at least $\binom{\floor{\alpha k}}2$ classes by rounding
+up two lower bounds and down the upper bound on their sum.
+No congruences are lost since the side is at most $k$.
+
+In the nonparallel case cut down the two available distances from
+the first plane to integral $l,r$ with $l+r=2k$. Among the
+positive fractions $i/l,i/r$ up to one, omitting a zero side,
+the $j$th is at most $(j+1)/(2k)$ by summing the two floors.
+The first $q-1$ choices with the centre are consecutive heights
+up to tie order. For parallel planes use in each nonzero residue
+the closer of the heights at distances $i$ from the bottom and
+$q-i$ from the top. The $j$th fraction is at most
+$\ceil{j/2}/d\le(j+1)/(2k)$. Thus
+\[
+ N_q\ge B+\sum_{j=1}^{q-1}\binom{k-\ceil{(j+1)/2}}2 .
+\]
+By summing even and odd indices the excess of the right side
+over $L_q$ for $q=14+2t,15+2t$ respectively is
+$t^3+13t^2+44t+11$ and $t^3+(29t^2+115t)/2+35$.
+
+Here are the details of the small table in \texttt{planes.py}.
+For a listed type $X$ write $b_X,w_X$ for its two numerical
+bounds. Put $C_X(d,0)=b_X$ and $C_X(d,i)=0$ for $i\ge d$,
+$i>0$. For $0<i<d$ take
+\[
+ C_T(d,i)=\binom{\floor{q\alpha}}2,\qquad
+ C_{P_0}(d,i)=\floor{k\alpha}^2 .
+\]
+For $Y$ put $D_0=q^2+q+1$, $n=\floor{\alpha D_0}-2$.
+Count all pairs $a,b\ge0$ of integers with $a+b\le n$ by the
+residue of $a+(q+1)b$ modulo $D_0$, and take the least count.
+Indeed in coordinates $x_1+x_2+x_3=k$ the nonnegative slacks
+for $Y$ are $x_i+(q+1)x_{i+1}+1$ cyclically, summing to $D_0$.
+After scaling and translating, keep the linear parts and adjust
+the constants so the sum is $\alpha D_0$. The fractional parts
+are fixed on the lattice. Subtracting them leaves integer slacks
+of sum at least $n$. The first two vary by the matrix with rows
+$(1,q+1),(-q-1,-q)$, of determinant $D_0$. Its image is exactly
+the kernel of the second coordinate plus $q+1$ times the first
+modulo $D_0$. Thus with $b,a$ the first two integer slacks, one
+residue gives lattice points. These are distinct modulo $q$.
+The ranges of $x,y,x+y$ have length below $q+1$, so any collision
+would require a difference of $q$ grid steps in a grid direction.
+In each such direction the longest chord of $Y$ has length
+$q+1/(q+1)$, by taking the line through the vertex at intermediate
+height. In the table $d\le q(q+1)$, so contraction makes it
+strictly shorter than $q$.
+
+For ordered types $X,Z$ and each divisor $g\ge2$ of $q$, use
+$w=g w_Z$ and split as $l,w-l$ for $0\le l\le w$. Put
+\[
+ a_i=\max\{C_X(l,q-i),C_X(w-l,i)\}\quad(0\le i<q).
+\]
+Select $a_i$ classes in each residue. Adding the second polygon
+gives at least
+\[
+ \sum_i a_i+\max\left(0,b_Z-
+       \max_{0\le j<g}\sum_{i\equiv j\bmod g}\min(a_i,gq)\right)
+\]
+by the intersection count. Minimise over $l$, take the better
+bound after interchanging types and minimise over types and $g$.
+For parallel planes take the minimum over types of
+\[
+ \sum_{i=0}^{q-1}\max\{C_X(d,i),C_Z(d,(-i)\bmod q)\}
+\]
+at $d=q,2q$. The latter covers larger multiples by cutting down
+the distance separately at each end. The results are
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ q&3&4&5&6&7&8&9&10&11&12&13\\\hline
+ L_q&10&20&35&56&84&120&165&220&286&364&455\\
+ g\ge2&10&22&43&59&124&126&217&248&526&434&895\\
+ d=q&8&19&37&61&96&141&201&274&366&474&605\\
+ d\ge2q&10&22&43&72&114&172&249&341&456&597&767
+\end{array}
+\]
+The only shortfalls are $Y,Y$ at distance $q$ for $q=3,4$.
+If $\ell$ horizontal classes coincide at the ends, and $r_i$ classes
+occur in height residue $i$ from the bottom, then $r_0\ge2B-\ell$
+and $r_i r_{i+1}\ge\ell$ on consecutive intermediate heights.
+Indeed for endpoints $x,x+q v$ the residues of $x+i v,x+(i+1)v$
+recover $x$ modulo $q$. For $q=3$ a count below $L_3=10$ forces
+$r_0\le9$, hence $\ell\ge12-r_0\ge3$. Thus $r_1+r_2\ge4$,
+sufficient with $r_0\ge6$. At four the table gives lower bounds
+$10,4,1,4$ for $r_0,\ldots,r_3$. A total below $L_4=20$ would
+force equality throughout, giving $\ell\ge20-r_0=10$ but
+$r_1r_2=4$, impossible. This completes the intersection bound.
+
+\subsection{Second moment and induction}
+Give the $m$ positive planes weight two when full and one otherwise.
+Let $W$ be the weight sum. By \eqref{adjust} and \eqref{planesum},
+$W\ge e$. Assume $e>0$. Their incidence count $S$ with occupied
+classes satisfies $S\ge S_0=W(B-q)+mq$, using $q^2=2B-q$.
+The second moment of the multiplicities is at most $S+m(m-1)q$.
+Hence
+\[
+  1/N_q\le1/S_0+m(m-1)q/S_0^2.
+\]
+At fixed $W$ the right side increases weakly with $m\ge1$, its derivative
+being $2q(m-1)(S_0-mq)/S_0^3$. Use $m\le W$ and then $W\ge e$
+to obtain the first bound of Theorem~\ref{low}. At $e=q+2$
+that bound equals $L_q$, so $e\le q+1$.
+Now $6B^2\ge q^2(B+(e-1)q)$ in this range. For $N_q\ge L_q$
+use $6N_q/q^2\ge q+3+2/q$ to obtain the other assertion on $e$.
+
+For the comparison put $\delta_j=(j+1)^3N_j-j^3N_{j+1}$.
+Then $\delta_1\ge0$ and $\delta_q-\delta_k=6qN_q-q^3e$.
+When $N_q<L_q$, either $N_k<L_k$ and induction applies, or
+$N_k/k^3\ge L_k/k^3>L_q/q^3>N_q/q^3$. Thus $\delta_q\ge0$.
+This proves the theorem.
+
+We note, without later use, that if also $N_q-N_k\le B$, the
+deficit $L_j-N_j$ stays positive and nondecreasing thereafter,
+since $\Delta^2 L_q=q+1$ and our bound on $e$ propagates that
+property. This extra hypothesis follows from
+$N_q<(B+1)q^3/(q^3-k^3)$ in the low range by the same estimate
+on $N_k$.
+
+\subsection{Counts to use with the volume estimate}
+Return to $s=q+h$ as in the reduction. For a spanning section
+with $I\ge i$ we use
+\begin{equation}\label{lowercounts}
+\begin{aligned}
+ p&\ge\min\{\ceil{Qi/M},L_q\} &&(h=1),\\
+ p&\ge\min\{\ceil{i/2},\tbinom{q+3}3-q-3\}
+                   &&(h\ge2,\ \text{several spanning}).
+\end{aligned}
+\end{equation}
+The first follows directly. For the second, $s<2q$, so
+$N_s\le N_{2q}$. Each $q$-class contributes to $N_{2q}$
+the number of parities of its divided fibre. Four parities
+in a plane imply covering by the digit lemma of \cite{M},
+giving a whole affine two-torus after scaling, impossible by a
+transverse chord of another spanning section. In dimension three
+use the tetrahedron calculation with $r=q$. Compare heights
+$0,\ldots,q-1$ with the standard $q$-simplex. The bottom loses
+two classes by identification, at height one the loss is at most
+$q$, and omitting height $q$ costs one. This gives the second
+bound since otherwise $I\le2p$.
+
+\section{The volume of a spanning section}\label{sec:volume}
+
+The continuous estimate we need is a perimeter inequality on a torus.
+It uses just two long segments and a width. The segments can be skew.
+For a compact convex set $K$ put $v(t)=|tK\bmod\Z^n|$, using Haar
+measure of mass one. We can translate $K$ to contain zero.
+For $0<c\le t$ we have
+\begin{equation}\label{shrink}
+ (c/t)^n v(t)\le v(c)\le v(t).
+\end{equation}
+Indeed, as in \cite{E}, take the lexicographically first lift in $tK$
+of each point of its image. This is measurable since on a bounded box
+there are only finitely many possible translations. The lifts still
+project injectively after contraction by $c/t$. A collision of $X$
+with an earlier $Y$ would give the earlier lift $X+(c/t)(Y-X)$
+of the class of $X$ in $tK$. In particular $v$ is locally Lipschitz
+on $(0,\infty)$.
+
+\begin{proposition}\label{profile}
+Let $K$ be a three-dimensional polytope containing translates of the
+segments $[0,u],[0,w]$ for independent primitive lattice vectors $u,w$.
+Let the width normal to their plane, in primitive lattice heights,
+be at least $1/d$, where $0<d\le1$. Let $F$ be the distribution
+function of the sum of independent uniform variables on $[0,1]$,
+$[0,1]$ and $[0,d]$. Then for $t>0$, $r\ge0$,
+\begin{equation}\label{growth}
+ v(t)\ge F(t),\qquad v(t+r)\ge R(v(t),r),\qquad
+ R(y,r)=F(F^{-1}(y)+r).
+\end{equation}
+Use $F^{-1}(0)=0$, $F^{-1}(1)=2+d$. The map $R(y,r)$ increases
+weakly in both variables and $R(y,r)/y$ decreases weakly in $y>0$.
+\end{proposition}
+
+\subsection{A one-dimensional estimate}
+For a distribution function $A$ of a uniform variable or a sum of
+such variables as below put $\phi=A'\circ A^{-1}$ on $(0,1)$
+and set its two endpoint values to zero. We use cases where $\phi$
+is concave. Suppose $f$ takes values in $[0,1]$ with essential
+extrema $a,b$ and mean $x$ on an interval of length one.
+Write $l$ for the line joining the values of $\phi$ at $a,b$.
+When $a=b=x$ in the interior take a supporting line from above.
+For $\eta>0$ let $B$ be the convolution of $A$ with the uniform
+probability measure on $[0,\eta]$. Then
+\begin{equation}\label{chord}
+ l(x)+\eta^{-1}\int_a^b (1-l(z)/\phi(z))\dd z
+       \ \ge\ B'(B^{-1}(x))\qquad(0<x<1).
+\end{equation}
+In fact the integrand is nonnegative inside $[a,b]$ and nonpositive
+outside. With $y=B^{-1}(x)$ replace $[a,b]$ by
+$[A(y-\eta),A(y)]$, which can only decrease the left side.
+The length of this new interval is $\eta B'(y)$. Also
+\[
+ \int_{A(y-\eta)}^{A(y)}l(z)\frac{\dd z}{\phi(z)}
+ \le\int_{y-\eta}^{y}l(A(t))\dd t=\eta l(x).
+\]
+This is substitution on the increasing part of $A$. The omitted
+constant parts give nonnegative terms since $l\ge0$ throughout
+$[0,1]$.
+
+For a regular closed polyhedral set $E$ on a torus (the closure
+of its interior) use the perimeter
+\[
+ \mathcal P_K(E)=\int_{\partial E} h_K(n)\dd S,\qquad
+ h_K(n)=\max_{z\in K}\langle n,z\rangle ,
+\]
+on the exposed faces with exterior unit normal $n$. Translation
+of $K$ has no effect by the flux identity. This is the right
+derivative of $|E+\epsilon K|$ at zero. Indeed, translate $K$
+to contain zero. Away from a strip of width $O(\epsilon)$ along
+the boundary of each face the added thickness is exactly
+$\epsilon h_K(n)$. The exceptional neighbourhood of the lower
+dimensional faces has volume $O(\epsilon^2)$. This argument works
+in torus charts and for finite polyhedral unions. We may choose
+lattice coordinates before computing the perimeter, by its
+description as a volume derivative.
+
+\subsection{A planar perimeter}
+Suppose a polygon $B$ contains a horizontal unit segment in
+lattice coordinates and has vertical width at least $1/d$.
+Then for every regular closed polyhedral $E$ on the two-torus,
+\begin{equation}\label{per2}
+ \mathcal P_B(E)\ge \phi_2(|E|),
+\end{equation}
+where $\phi_2$ is the profile of the sum with lengths $1,d$.
+Translate the segment to contain the origin, and
+write $[-c,e]$ for the vertical extent of $B$. Let $f$ be the
+horizontal length of $E$ at a given height on the circle.
+Project the perimeter measure to that circle. Its density dominates
+\[
+ \phi_1(f),\quad c f',\quad -e f',\qquad
+ \phi_1(z)={\bf1}_{0<z<1}.
+\]
+The first follows by counting entrances and exits using the
+segment. The projection of the vector normal measure has horizontal
+part zero and vertical part $-Df$, by the divergence theorem on
+test fields depending only on height. Testing extreme points
+of $B$ gives the other two bounds and also a mass at a jump of
+at least $c(\Delta f)_++e(-\Delta f)_+$. Here $Df$ denotes
+the distributional derivative, which for this piecewise affine
+function is just slope times length measure together with the
+jumps.
+
+For $a<f<b$ give weight $1-l(f)/\phi_1(f)$ to the appropriate
+directed variation and the complementary weight to $\phi_1(f)$,
+using the notation of \eqref{chord}. At the extrema use the latter
+bound alone. Its weighted integral is $l(x)$, $x=|E|$.
+The positive and negative variations of the primitive of
+$1-l/\phi_1$ evaluated along $f$ are each at least its increment
+from $a$ to $b$. Follow the circle between the two extrema
+in both directions, allowing one-sided limits.
+The changes at jumps cost at most the jump sizes. Since
+$c+e\ge1/d$, \eqref{chord} with $\eta=d$ gives \eqref{per2}.
+For constant $f$ use just the first bound. Throughout, sets of
+volume zero or one give the endpoint inequalities directly.
+
+\subsection{Projection along a segment}
+Take the last axis along $u$ and project $K$ to a polygon $B$ on
+the first two coordinates. The projected $w$ gives a segment
+of at least one primitive step. The transverse width in the quotient
+is the given width. Thus \eqref{per2} applies.
+Translate the first segment to lie over zero and contain zero.
+For a three-dimensional polyhedral $E$ as above let $f(y)$ denote
+the length in the circle over $y$. The pushforward of its perimeter
+measure to the base dominates both
+\[
+ {\bf1}_{0<f<1}\dd y,\qquad h_B(-Df).
+\]
+The latter means the support function applied to the vector density
+with respect to total variation, times that variation. For the first
+bound use the segment. For the second, the projected vector normal
+measure now has horizontal part $-Df$ and vertical part zero,
+again by testing fields pulled back from the base. Test each vertex
+of $K$ and take the maximum of the resulting densities.
+
+Let $g(r)=|\{f>r\}|$ for $0<r<1$. There is a measure on this
+interval of mass at most $\mathcal P_K(E)$ dominating both
+\begin{equation}\label{level}
+                 -Dg,\qquad \phi_2(g(r))\dd r .
+\end{equation}
+Here are details accounting for discontinuities. The projection
+of a polyhedral subdivision partitions the base into polygons on
+which $f$ is affine, by taking differences of upper and lower
+heights. Map the mass on their interiors to the value of $f$,
+discarding the endpoint levels. This includes the distribution
+of the interior values of $f$, namely $-Dg$, with atoms for flat
+pieces. On a jump edge distribute the contribution of $h_B(-Df)$
+uniformly through the jump at each point of the edge. On each
+nonconstant affine piece, integration along parallel level lines
+gives the perimeter density with integrand $h_B$ of the superlevel
+sets, the exterior normal pointing towards decreasing $f$.
+The jump allocation gives exactly the additional edge contribution
+to this same density. For almost every level the superlevel set
+can be taken regular closed without changing these counts. This
+proves the second bound of \eqref{level} by \eqref{per2}.
+
+Use \eqref{chord} with $f$ there replaced by $g$, $\phi=\phi_2$
+and $\eta=1$. The profile $\phi_2$ is concave by the trapezoidal
+density. Weight the continuous variation bound in \eqref{level}
+by $1-l(g)/\phi_2(g)$ between extrema, as before. There is now
+just one variation, from the upper to the lower essential extremum,
+since $g$ decreases. The function is piecewise polynomial with jumps,
+as is seen by cutting each polygon by a moving line. The atoms pay
+for the changes of the primitive at the jumps. The constant case
+again uses the density alone. Since $\int g=|E|$, we get
+\[
+                 \mathcal P_K(E)\ge F'(F^{-1}(|E|)).
+\]
+Apply this to the image of $tK$. The right derivative is that of
+$v$ by convexity. Integration up to volume one using \eqref{shrink}
+proves \eqref{growth}, starting also at times decreasing to zero.
+Up to its midpoint the density of $F$ is successively
+\[
+ t^2/(2d),\qquad t-d/2,\qquad t-d/2-(t-1)^2/d
+\]
+with changes at $d,1$. Reflect for the other half. Its logarithm
+is concave with matching slopes at the joins. Thus the derivative
+of $F'\circ F^{-1}$, which is the logarithmic derivative of the
+density at the inverse time, is nonincreasing. Concavity of this
+profile implies that $F'/F$ decreases wherever $F>0$. This proves
+the ratio assertion and completes the proof of Proposition~\ref{profile}.
+
+\subsection{Two uses of a partial fundamental domain}
+Let $P$ be the lattice hull of a spanning section, $K=P/q$,
+$V=v(1)$, $m=Q-p$. By Proposition~\ref{profile} with $d=1$ we
+have $V\ge1/6$ and $v(3)=1$. The width assumption holds because
+the third independent chord projects to at least one step.
+For $\ell>0$ and $t=(q+\ell)/s$ we have
+\begin{align}
+ s^3v(t)&\ge I v(\ell)+Q v(1+\ell/q),\label{partial}\\
+ (m/Q)v(z)&\le 1-v(1-z/q)\qquad(0<z<q).\label{tile}
+\end{align}
+For \eqref{partial} take a uniform torus point $f$ lifted to
+$\ell K$ whenever possible, using first lifts and a bounded
+fundamental box as fallback. On that event $(q+\ell)K-f$ contains
+$P$, so its increase is at least $I$ by enlargement. Otherwise
+its increase is nonnegative. The mean $j$-count of the translated
+set is $j^3 v((q+\ell)/j)$. Indeed the count is periodic in $f$
+modulo the unit lattice, and averaging over a unit cube and summing
+over $j$-classes integrates the indicator of the image modulo $j$
+over a cube of side $j$. This extends the translation average
+of \cite{E} to partial coverage.
+For \eqref{tile} subtract from each missing grid point modulo one
+a copy of the set of first lifts in $zK$, divided by $q$.
+These pieces are disjoint since equality after subtraction implies
+that the lifts are congruent modulo one. All pieces miss
+$(1-z/q)K$ modulo one since adding back the subtracted point
+would place the missing grid point in $K$.
+
+\section{The planar information left by a long line}\label{sec:bands}
+
+In a failing height residue call the nonspanning sections the
+outside sections. The word outside refers to the list of spanning
+sections, so an outside section can lie between two of them.
+Use in each outside section an integral primitive height killing
+all its $q$-chords. The planar slices at integer heights have
+additive $q$-counts. By Lemma~\ref{height} each misses at least one
+$q$-class for each spanning section.
+
+\subsection{Holes in a projection}
+Take a spanning hull $P$ and a primitive direction $v$.
+Let $F_j$ be the number of missed classes at $j$ of the
+\emph{real} projection of $P$ along $v$, counted on the
+quotient lattice. Set $D=M-I$ on $P$. Then
+\begin{equation}\label{projection}
+ D\ge sF_s-qF_q=hF_q+s(F_s-F_q)
+       \ \ge\ h+s h(h+3)/2\qquad\text{if } F_q>0 .
+\end{equation}
+For the first inequality take each missing $q$-class above a
+met base class. Among its lifts whose projections belong to
+the projection of $P$, minimise the vertical distance to the
+interval in $P$, breaking ties lexicographically. These minima
+exist by compactness of the sublevel sets, which are sums of $P$
+and vertical segments. The distance on this cylinder of definition
+is convex, by interpolation. A collision at $s$ with a point of
+$P$ or an earlier choice gives a better lift by moving the fraction
+$q/s$ towards it. We have therefore injected the $m_q-qF_q$
+holes over met bases into the $m_s-sF_s$ such holes at $s$,
+where $m_j=j^3-N_j(P)$.
+
+By the planar corollary on holes \cite[Corollary~1.3]{planar}, the successive
+differences of $F_j$ are nondecreasing and increase by at least
+one wherever $F_j>0$. Since $F_1=0$, the first positive difference
+is at least one, proving \eqref{projection}. In particular, with
+$d=F_{q+1}-F_q$,
+\begin{equation}\label{holecount}
+                     F_q\le\binom d2
+\end{equation}
+by summing backwards. A real segment of length $q$ in direction
+$v$ in another section excludes its base modulo $q$ from the
+projection, since it fills its fibre circle. In a failure with
+just one spanning section some outside increase is positive
+and hence such a direction with $F_q>0$ exists.
+
+\subsection{Bands and openings}
+For the rest of this section take $s=q+1$. For any nonempty
+planar lattice-convex set missing a $q$-class write $j=N_s-N_q$,
+$d=2q+1-j$. Equation \eqref{holecount} applies with $F_q=q^2-N_q$.
+In particular $j\le2q-1$, and $j\le2q-2$ if at least two
+classes are missing.
+
+Fix any peeling at $s$ by the deletion lemma
+\cite[Lemma~3.1]{planar}. That is, successively delete vertices
+as there until each lattice line contains at most $s$ points.
+We recall precisely the facts used from its sections on full
+lines and triples. The resulting set preserves the counts through
+$s$, and is injective at $s$. Its full lines have $q+1$ points
+and at most three types, which can be written in lattice coordinates
+\[
+                y=a,\qquad x=b,\qquad x+y=c .
+\]
+For each present type all levels from the least through the greatest
+support real segments of length $q$ in the real hull by interpolation.
+We call this a band and count its size in integer levels including
+the ends and any gaps. It has size at most $q-1$. If $f$ is the
+number of full lines, then $j=f-\tau$ where $\tau$ counts triples
+with $|c-a-b|=q$, and every triple satisfies $|c-a-b|\le q$.
+For these statements use \cite[Corollary~5.3 and
+Lemmas~5.5, 6.1 and 6.2]{planar}, which apply since $q\ge3$,
+the count at $q$ is nonfull and the line bound holds. For a
+collinear set the statements follow directly. Only positive increases need be counted. Call a positive
+slice \emph{charged} if at least two types occur, and otherwise
+call it single. For a single slice $N_q\ge qj$ by the band.
+
+For $d\le q$ there must be two types. Translate the two level
+ranges to $[0,A]$ and $[0,B]$ for $y$ and $x$. On the real torus
+of periods $q$ the whole complement of the polygon lies in the
+open rectangle $(B,q)\times(A,q)$, using this choice of lifts.
+With two types its side lengths are at least two and sum to at
+most $d+1$, since $A+B\ge f-2$. With three, let the diagonal
+levels range from $c_0$ to $c_1$. Avoiding also the closed band
+$c_0\le x+y-q\le c_1$ leaves two open right triangles in opposite
+corners, possibly clipped by the rectangle. Their leg parameters
+are
+\[
+              R=q-c_1,\qquad T=q+c_0-A-B.
+\]
+They are nonnegative by the extreme triples,
+$R+T\le d+2-\tau$, and a zero parameter forces $\tau\ge1$.
+Thus each parameter is at most $d+1$.
+These open regions also contain all holes of the original set.
+For the three-type case the total missing area is at most
+$((d+1)^2+1)/2$ before division by $q^2$, by the bounds on
+the two parameters. The same holds for the rectangle by its
+side sum.
+
+A connected interval missed on the real torus with $a>0$
+consecutive lattice points lies in one such open region in the
+covering plane. Hence $a\le d-1$ by counting possible integer
+values of a nonconstant coordinate. In particular a band on
+$a$ levels in an outside slice forces $a$ missed classes in
+the corresponding projection of $P$. The entire segment
+joining these bases is missed on the real torus since each
+fibre over it is filled by the outside slice. Thus $d\ge a+1$
+there,
+also when $d>q$ since $a\le q-1$. For a single spanning
+section, \eqref{projection} gives the bound on every band
+\begin{equation}\label{bandcap}
+         a\le k=\min\{q-1,\floor{(D-s)/(s+1)}\}.
+\end{equation}
+For several spanning sections use $k=q-1$.
+
+\subsection{Whole rows of misses}
+For $4\le q\le17$, $2\le d\le q$, we also have
+\begin{equation}\label{rowmiss}
+ \text{any primitive row modulo }q\text{ has at most }d-1
+                       \text{ missed classes}.
+\end{equation}
+For $q\le9$ at most one parallel row can attain $d-1$.
+Here a row is a coset of the cyclic group generated by a
+primitive step. In the triangles at least one of the changes
+in $x,y,x+y$ is a unit modulo $q$. Each prime divisor rules
+out at most one and there are at most two such divisors.
+Thus the bound is $(R-2)_++(T-2)_+\le d-1$.
+Equality requires a parameter $d+1$ and the other at most one.
+In that triangle the chosen coordinate has a level occupied
+by just one lattice point. Every maximising row must contain it.
+For rectangles the check in \texttt{openings.py} takes all
+side lengths $a,b\ge2$, $a+b\le q+1$ and all pairs $x,y$
+modulo $q$ with $\gcd(x,y,q)=1$. Count the interior integer
+points $(i,l)$ by $xi+yl\bmod q$. The largest count is at most
+$a+b-2$, and for $q\le9$ at most one row attains $a+b-2$.
+These forms include all the row partitions. This proves the
+claims, since $a+b-1\le d$.
+
+With one spanning section, a slice of increase $j>q+1$ in
+another section restricts its opponent as well. Project $P$
+along a full line of this slice, choosing that type horizontal.
+On the row of the slice height the possibilities for integral
+$y$ in the projection are confined to the openings just described
+for the slice, with $d'=2q+1-j$. Here $x$ may be real.
+The rectangle permits at most $d'-2$ integral $y$, and the two
+triangles at most $(R-1)_++(T-1)_+\le d'$ together.
+Thus at least $j-q-1$ classes of this row are missed.
+When $D<s^2$ we have $d\le q$ on this projection by
+\eqref{projection}. Equations \eqref{rowmiss} and \eqref{projection}
+therefore give $j-q-1\le k$. When $D\ge s^2$, $k=q-1$
+already. Consequently the bounds we can use on a charged
+increase are
+\begin{equation}\label{J}
+ J=\begin{cases}
+ \min(3k,2q-1,q+1+k)&\text{one spanning},\ 4\le q\le17,\\
+ \min(3k,2q-1)&\text{one spanning},\ q\ge18,\\
+ 2q-2&\text{several spanning}.
+ \end{cases}
+\end{equation}
+The bounds for six and seven will be improved below.
+
+\subsection{Prices}
+Let $p_j$ be a lower bound on the $q$-count of a positive slice
+of increase at least $j$, with band cap $k$. In \texttt{prices.py}
+try one, two or three bands with sizes $a,b,c$ from one to $k$,
+using zero for absent trailing bands. For each choice count
+the union modulo $q$ of the rows
+\[
+    0\le y<a,\quad 0\le x<b,\quad t\le x+y<t+c .
+\]
+With a third type try $a+b-2-q\le t\le q-c+1$. The upper
+increase is $a+b+c$ reduced by one if $c>0$ and $t$ is an
+endpoint, since then an extreme triple gives a triangle.
+Minimise the union size over choices with upper increase at
+least $j$, starting with $q^2$, and take the maximum with
+$q^2-\binom{2q+1-j}2$ by \eqref{holecount}. The algorithm
+simply counts the points of these unions. For a list with
+increments at most $J$, the maximum affordable sum at budget $m$
+is bounded by
+\begin{equation}\label{bill}
+ b(0)=0,\quad b(m)=\max\big(\{b(m-1)\}\cup
+       \{j+b(m-p_j):1\le j\le J,\ p_j\le m\}\big).
+\end{equation}
+This follows by removing one entry. Equivalently the price to
+reach at least $r$ is $B(r)=0$ for $r\le0$ and
+$\min_{1\le j\le J}(p_j+B(r-j))$ otherwise.
+
+\section{Large increases in an outside slice}\label{sec:limits}
+
+Here $h=1$. We first give a restriction on the directions used in
+a single outside section. Consider all its primitive $q$-chord
+directions in the plane of the slicing, using its saturated lattice.
+For any two independent directions of absolute determinant $n$,
+coordinates and signs can be chosen so that they are $(1,0),(1,n)$.
+Indeed write the second as $(a,n)$ with $0\le a<n$. For $n=1$
+use a shear. For $2\le a\le n-2$ combine the two unit segments
+after scaling with coefficients $1-2/n,2/n$. Even when the
+segments are in different parallel planes the resulting parallelogram
+covers a translate of the plane torus. Over each second coordinate
+modulo one it has two consecutive lifts, with horizontal intervals
+of length $1-2/n$ shifted by $a/n$. This would meet a transverse
+chord of a spanning section. The remaining choices give the claim
+by primitivity.
+
+Consequently two triples of directions, pairwise unimodular within
+each triple, have a direction in common. To see this choose a pair
+maximising $n$. For $n=1$ reduce modulo two, since distinct
+directions have determinant one in absolute value. Otherwise
+in the coordinates just obtained a further primitive vector
+$(a,b)$ up to sign has $a\ge0$ and $|b|,|b-na|\le n$. Thus
+the possibilities are
+\[
+             (0,1),\quad(1,j)\ (0\le j\le n),\quad
+             (2,n)\ \text{only for } n=3 .
+\]
+The exception follows from the pair restriction with $(1,0)$.
+Without it every triple uses $(0,1)$. The only triple using
+$(2,3)$ has other members $(1,1),(1,2)$, and meets each
+possible triple on the rest of the list.
+
+\subsection{Two high charges}
+Suppose there is one spanning section, $6\le q\le9$, $D<s^2$,
+$W<3/8$. For charges $i,j>2k$ in the same outside section put
+$x=i-\min(2k,q+1)$, $y=j-\min(2k,q+1)$. Then
+\begin{equation}\label{pairforbid}
+             D\ge x+y+s(1+\max(x,y)+{\bf1}_{x=y}).
+\end{equation}
+Indeed both slices have triples, hence a common type. In the
+projection along it the band forces at least $i-2k$ misses on
+the corresponding row, and the opening argument for \eqref{J}
+gives also $i-q-1$. The other charge gives the analogous bounds.
+These rows are distinct since the scaled distance of charged
+slices is less than one by \eqref{halfarea} below. Now use
+\eqref{rowmiss}, including the assertion that at most one parallel
+row attains $d-1$, and \eqref{projection}.
+
+\subsection{Two exceptional individual bounds}
+We prove
+\begin{equation}\label{specialJ}
+ \begin{array}{ll}
+ q=6:&j\le9\quad\text{in every failure},\\
+ q=7:&j\le12\quad\text{in a failure with one spanning section}.
+ \end{array}
+\end{equation}
+For any spanning hull $P$ and any primitive height put
+$O=\sum_l N_q(P_l)-N_q(P)$ with $P_l$ its slices at integer
+heights, and let $T$ be its width in these units. By planar
+comparison $H(P)\le s^2 O$. Thus a failure needs
+\begin{equation}\label{overlap}
+                   \sum_P O\ge q^2(s^2+1)/s^2>q^2 ,
+\end{equation}
+even if the heights are chosen separately.
+
+Suppose a charge violates \eqref{specialJ}. Use its height and
+two of its types as planar axes. At every lift of the charge
+height modulo $q$ the real slice of $P$ must fit into an open
+integral right triangle of side at most $2q+2-j$, by the opening
+description of Section~\ref{sec:bands} and connectedness.
+A rectangle of side sum at most that number fits as well.
+The reflected orientation is allowed.
+
+At seven, if $T<14$, overlaps come from at most $T-q+1\le7$
+pairs of lattice layers $q$ apart. Between each pair interpolate
+the convex hulls of their lattice points to a lift of the charge
+height, allowing endpoints. In the signed coordinates of the
+triangle the functional $\max(x+y)-\min x-\min y$ is additive
+under Minkowski sum and homogeneous under positive scaling.
+Its value there is strictly below three, hence below three at
+one endpoint. At that endpoint it is integral, giving at most
+six lattice points by translation to nonnegative coordinates.
+Thus $O\le42$, impossible.
+
+At six consider all $P$ with $T<12$. The charge plane leaves
+at most three classes in total by \eqref{holecount} with $d\le3$.
+For each pair of congruent points six heights apart the
+interpolant at the lift is integral. Index by its class and by
+the distance $r=0,\ldots,5$ of the lift above the lower end.
+For fixed class and distance there is only one possible spanning
+section by separation, one height pair by the width, and one
+interpolated point $c$ since the opening has side at most four.
+At zero distance there is at most one overlapping class.
+
+For $1\le r\le5$ write the ends as $c-rv,c+(6-r)v$.
+If $w$ is another such displacement, crossing the pairs gives
+the two points $c\pm r(6-r)(v-w)/6$ in the open triangle.
+The three integral slacks of $c$ are positive and sum to at
+most four. At least two are one and their linear parts are
+independent in the plane. For $r=2,3,4$ both forms vanish
+on $v-w$, leaving only one choice. At $r=1,5$ each form has
+spread at most one on the displacements, leaving at most four.
+Thus the sum of overlaps from these hulls is at most
+$3(1+4+1+1+1+4)=36$.
+
+\subsection{Long widths in the exceptional bounds}
+It remains to treat $T\ge2q$ in each case. One band has at
+least four levels at six, five at seven. In a primitive transverse
+coordinate $x$ in the plane all points of $P$ on each lift of
+the charge height lie in an interval
+$(b+q i,b+q i+3)$, with $b$ fixed and integral. This follows by
+avoiding that real band. For three consecutive lifts the midpoint
+of any two points on the outer lifts belongs to the middle one.
+The indices $i$ must therefore form an arithmetic progression,
+as a discrepancy would give a shift of at least $q/2\ge3$
+between open intervals of length three. There are at least two
+lifts. After an integral shear by height and translation all these
+intervals are $(0,3)$.
+
+With three or more lifts, a point off the lifts can be interpolated
+through one towards the next beyond it, at initial distance
+$r<q$ from the first. This works also outside the outer lifts.
+It gives $-3r/q<x<3+3r/q$, so integer $x$ lies in $[-2,5]$.
+At seven this width contradicts the one-section width bound.
+At six there are no two congruent points with distinct $x$.
+Otherwise the difference in $x$ has absolute value six.
+At equal heights interpolation towards a common point beyond
+the lift gives width below $3(1+5/6)<6$. At height difference
+$6m$, $m\ge2$, the joining segment meets at least $m$ consecutive
+lifts with $x$-spread at least $6(m-1)/m\ge3$. At difference
+six an endpoint must have $x=-2$ or $5$, which by the strict
+bound above requires distance five from a lift. But on the
+segment the intermediate lift has $x=1$ or $2$ and the slope
+has absolute value one. This requires distance three or four,
+a contradiction modulo six.
+
+For exactly two lifts the following finite check in
+\texttt{openings.py} gives the same conclusions. Put the lifts
+at $0,q$ and the extremes at $-l,q+r$ with
+$1\le l,r<q$, $l+r\ge q$. Both extreme $x$ values lie in
+$[-2,5]$ by the outer interpolation. Try all pairs of such
+integer values requiring the segment of the extremes to have
+$x$ in $(0,3)$ at each lift. There are 286 endpoint choices
+at six and 404 at seven. For a candidate point require the same
+for the joins to both extremes at every lift between the joined
+heights. At heights $1,\ldots,q-1$ neither $-3$ nor 6 is
+possible. This bounds the integer range since the feasible
+interval contains the interpolant of the extremes in $(0,3)$.
+At six, over all heights from $-l$ through $q+r$ for each
+endpoint choice, the feasible height residues at $-2,4$ are
+disjoint and likewise at $-1,5$. Thus at six we may use the
+primitive height $x$ itself for each long hull, giving zero
+overlaps. This finishes the contradiction to \eqref{overlap}.
+
+\section{Volume costs within a section}\label{sec:costs}
+
+We work after division by $q$ on the unit torus. Write $U$
+for the volume of an entire real outside section, and measure
+its width in the chosen normal in the same coordinates.
+We continue with $h=1$, unless stated otherwise. Only positive
+increases in the fixed peelings are used. We call their full
+lines active. A list of charges means the increases in the
+charged slices in order of height. The purpose of the next
+estimates is to bound both the sum of increases and
+$G=qI-p$ on the section. A single slice contributes at most
+zero to $G$, so only the list matters for this second bound.
+
+\subsection{Area and addition}
+In one circle adding a segment of length $r$ to a nonempty
+compact set of length $a$ gives length at least $\min(1,a+r)$,
+by considering the gaps. The area of a sum of two nonempty
+polygonal sets on the two-torus is at least the sum of the
+areas capped at one. This is the planar case of Macbeath's sum
+theorem on the torus \cite[Theorem~3.15]{M}. Here is an
+elementary justification.
+For positive areas sample at the points
+$(i,\floor{\sqrt p}\,i)/p$ modulo one, $0\le i<p$, through
+primes $p$ tending to infinity. Each nonconstant Fourier character
+has average zero for large enough $p$, hence the samples are
+uniformly distributed by trigonometric approximation. All three
+boundaries have measure zero. By the Cauchy--Davenport theorem
+the sum of nonempty sets of sizes $a,b$ in $\Z/p\Z$ has size at
+least $\min(p,a+b-1)$. Indeed if $a+b>p$ use intersection with
+each reflected translate.
+Otherwise, if the sum were in a set $C$ of size $a+b-2$, then
+$\prod_{c\in C}(x+y-c)$ vanishes on the product. The coefficient
+of $x^{a-1}y^{b-1}$ would vanish by interpolation, contrary to
+the nonzero binomial coefficient. Explicitly, sum evaluations
+divided by the two products of differences from the other points
+in the respective sets. By one-variable interpolation all
+monomials of this total degree or less except the indicated one
+contribute zero. Passing to the limit proves the area assertion,
+and a zero area summand is handled by translation.
+The same proof applies to the images of compact convex planar
+slices. Each slice and their Minkowski sum have boundaries of
+area zero, and only finitely many translates meet a fundamental
+square.
+
+Thus at fraction $t$ between slices of areas $f,g$ the area
+is at least $(1-t)^2f+t^2g$ by \eqref{shrink}. In particular
+the integral in relative height is at least $(f+g)/3$.
+A slice of area $f$ in a section of width $T$ gives
+$U\ge f\min(T,1)/3$ by extending a height interval of length
+$\min(T,1)$ about the slice within the section and interpolating
+to a point at each end. Only intervals of length at most one
+are integrated, so different interior heights do not coincide
+on the torus.
+
+Two independent unit lattice segments in a planar convex set give
+area at least $1/2$. More generally suppose the first occurs
+over a transverse interval of length $D_0\le1$. The measure
+of bases with fibre length at least $r$, $0<r<1$, is at least
+$rD_0+1-r$, by adding $r$ times the band to $1-r$ times the
+transverse segment. Integrate in $r$. Thus for a charge of
+increase $i$ we use the lower area
+\begin{equation}\label{fi}
+ f_i=\max\left\{
+       \frac{1+\floor{(i-1)/3}/q}{2},
+       1-\frac{(d+1)^2+1}{2q^2}\right\},\quad d=2q+1-i ,
+\end{equation}
+omitting the second term when $d>q$. Indeed some band has at
+least $\ceil{i/3}$ levels. The other term comes from the
+openings in Section~\ref{sec:bands}.
+
+\subsection{Two charged slices}
+Consider the half of the intervening interval nearer the first
+charge. At relative position $0\le t\le1/2$ use a band of
+$x$ levels on that charge and put $D_0=(x-1)/q$. The area is
+at least
+\begin{equation}\label{halfarea}
+          (1-t)-(1-D_0)(1-t)^2/2+t^3/2\ \ge\ 3/8 .
+\end{equation}
+Indeed for length at least $r$, $0<r<1-t$, project along the
+band direction. Add $r$ times its band, $1-t-r$ times a
+transverse segment of the first slice and $t$ times a transverse
+segment of the second. The base measure is at least
+$rD_0+(1-t-r)+t$. For lengths above $1-t$ add a single
+segment of length $1-t$ to the $t$-scaled second slice.
+Over a fibre of length $b$ this gives upper tail integral at
+least $\min(t,b)\ge tb$. The scaled area is at least $t^2/2$,
+giving the last term. In particular if $U<3/8$ the extreme
+charged slices have distance less than one.
+
+For twice the integral on this half we have three useful lower
+bounds
+\begin{align*}
+ B(x)&=(11+7D_0)/24+1/64,\\
+ G(x)&=3/4-(1-D_0)^2/(3(2-D_0))+1/64,\\
+ H(x,y)&=1/2+(3x+y-4)/(8q).
+\end{align*}
+The letters $G,H$ with arguments in this paragraph stand for
+area bounds. The first follows by integration of \eqref{halfarea}.
+Use the second if some direction of the opposite charge has
+absolute determinant at least two with the chosen one. The base
+bound then becomes $\min(1,1+t-(1-D_0)r)$, giving the stated
+integral with the same upper tail. In detail the loss from
+area $1-t$ below the tail is
+\[
+             \int_0^{1-t}((1-D_0)r-t)_+\dd r
+                 =\frac{(1-D_0-(2-D_0)t)_+^2}{2(1-D_0)}.
+\]
+Twice its integral from zero to $1/2$ is the subtracted term. Use the third if the direction
+is shared with a band on $y$ levels. The interpolated band has
+width at least $(1-t)D_0+t(y-1)/q$ and the transverse projection
+has length at least one. Use the preceding band area calculation
+and integrate.
+
+If a direction is unmatched and the opposite slice has three
+types, it always has the $G(x)$ bound. The only primitive vectors
+having absolute determinant at most one with all three members
+of a unimodular triple are the members up to sign. With two
+opposite types, at most one unmatched direction can lack this
+bound, since the two possible new directions have determinant
+two with each other. These facts follow by taking the first two
+types as axes. In particular on each side some direction has
+a bound at least $1/2$, since $G(1)>1/2$. This conclusion
+uses that the two slices are in the same outside section.
+
+For increases $i,j$ denote the resulting lower bound for the
+integral on the whole interval in relative height by $B_{ij}$,
+with the current $q,k$ understood. We can always take $1/2$.
+For $4\le q\le14$ the program \texttt{paired.cpp} does the
+following.
+\begin{enumerate}
+\item Form sorted lists of two or three sizes between one and
+$q-1$. For each unordered pair of lists try every partial
+matching of positions. Two triples must have a match by
+Section~\ref{sec:limits}.
+\item On each side take the maximum of the applicable half
+bounds, using $H$ on matched types, $G$ on unmatched types
+except for one possible use of $B$ if the other list has
+length two. It suffices to allow the exception at the largest
+unmatched size since $B,G$ are increasing and $B\le G$.
+Round each fraction down in units of $10^{-5}$.
+\item Average the two maxima and minimise over choices with
+each size at most $k$ and the two sums of sizes at least $i,j$.
+This is implemented by minima from larger sums and smaller
+caps. Store symmetrically in units of $1/200000$.
+\end{enumerate}
+There are $392{,}920$ list pairs and $10{,}277{,}388$ matchings. All the
+resulting bounds used are at least $1/2$.
+
+\subsection{The list and the unused width}
+Assume $U<3/8$ and write $i_1,\ldots,i_t$ for a nonempty list.
+For any lower bound $a/q$ on the width, $0\le a\le q$, we have
+\begin{align}
+ qU&\ge \sum_{\nu<t}B_{i_\nu i_{\nu+1}}
+       +(a+1-t)_+\min(f_{i_1},f_{i_t})/3,\label{listcost}\\
+ t-1&\le\min(2qU,3qU-a/2).\label{listlength}
+\end{align}
+Indeed each spacing is at least $1/q$. Extend the interval
+between extreme charges to length $a/q$ if needed, within the
+section. The added lengths pay at least one third of the smaller
+endpoint area. Excess length within the list already pays at
+least $1/2$ per unit. This proves both inequalities also when
+$t=1$. With $a_i=qi-p_i$ we have $G\le\sum_\nu a_{i_\nu}$,
+including the empty list.
+
+
+\subsection{Parallel lines and wide sections}
+If all active lines are parallel, the convex hull of their
+projected bases after scaling is injective modulo one. In fact
+over each base in the hull there is a full unit segment. A
+collision of two different real bases would therefore fill a
+translate of a plane torus by interpolation, impossible by the
+transverse chord in a spanning section. The base area in original
+units is at most $q^2 U$. In dimension two there are at most
+$2q^2 U+2$ lattice bases, by triangulating with all the lattice
+points, since each triangle has area at least $1/2$. In dimension
+at most one there are at most $q$ bases by injectivity, or at
+most $k$ when \eqref{bandcap} gives $k<q-1$ by the same missed
+interval argument. Indeed the whole segment of bases in the
+quotient is missed modulo $q$. The number of bases bounds the
+increase since each line occurs on one slice.
+
+For independent active directions use the chosen height killing
+the chords. Call the section wide if its scaled width is at
+least one, and narrow otherwise. Put the parallel case with
+the narrow cases when taking alternatives. A wide section with
+independent active directions has $U\ge1/12$. Indeed the midpoint
+of two such unit segments contains a parallelogram of area at
+least $1/4$ on the torus by projection along one side, at a
+possibly nonintegral height. A wide section with a charge has
+$U\ge1/6$. In the absence of charges a wide section with
+independent directions satisfies
+\begin{equation}\label{wide}
+         I\le p/q\le q^2(1+3/q)^3 U .
+\end{equation}
+For the last bound apply Proposition~\ref{profile} with $d=1$
+to the scaled real section. For a general convex section one
+may use the polytope spanned by the two segments and the
+extreme points for the width. Three times this polytope covers.
+Attach a fundamental domain from it, divided by $q$, to each
+occupied grid point. These disjoint pieces are in the
+$(1+3/q)$-dilate of the section, so \eqref{shrink} gives
+the assertion.
+
+\subsection{Single slices in a narrow section}
+Assume independent active directions. Without charges,
+\begin{equation}\label{narrow}
+                    I\le (3q/2+6)qU+k .
+\end{equation}
+The extreme active slices have scaled distance at most $6U$.
+Between nonparallel segments the area at fraction $t$ is at
+least $t(1-t)$ by projection. For parallel extreme lines use
+also an intermediate line of different direction. Thus at most
+$1+6qU$ slices are active. A single slice of increase $n$ has
+area at least $(n-1)/q$ by its band. Summing the integrals
+between successive active slices gives
+$\sum(n-1)\le3q^2 U/2+k-1$, allowing for two half endpoints.
+This proves \eqref{narrow}.
+
+Now suppose there are charges. For each single slice between
+two successive charges, add $1/2$ to the cost in $qU$ beyond
+the cost $B_{ij}$ and allow $k$ units of increase. This follows
+by multiplying $B_{ij}$ by the actual distance in lattice steps.
+On an exterior side let $r>0$ single slices have total increase
+$n$, the last one out having increase $m$. Write $f$ for the
+lower area of the adjacent charge and $U'$ for the volume in
+the interval from it to the last active slice. Then
+\begin{equation}\label{exterior}
+ qU'\ge\max\left\{
+ r\left(\frac16+\frac f4+\frac{m-1}{3q}\right),
+ \frac{f+(2(n-r)-(m-1))/q}3\right\}.
+\end{equation}
+For the first bound take fraction $t$ from the last slice
+towards the charge. The area is at least
+\[
+       t(1-t)+(1-t)^2(m-1)/q+t^3 f .
+\]
+The last slice supplies a band and the charge a transverse
+segment, giving fibres of length at least $1-t$ over base
+length at least $t+(1-t)(m-1)/q$. Use the upper tail argument
+of \eqref{halfarea} for lengths beyond $1-t$. Integrate and
+use distance at least $r$ in lattice steps. For the second
+bound sum the integrals between consecutive active slices.
+
+\subsection{A convenient linear bound}
+Suppose $q\ge6$, $U<1/6$ and $J$ is the charge bound in
+\eqref{J}, with the applicable improvements \eqref{specialJ}.
+In the parallel case the additive allowance below is sufficient
+since $J\ge\max(2,k)$ and $J\ge q$ when $k=q-1$.
+Take $C$ satisfying
+\begin{align}
+ C&\ge\max\{2q,3q/2+6+3(k-1-q/2)_+\},\notag\\
+ i+j&\le2C B_{ij}\qquad(1\le i,j\le J).\label{linearcheck}
+\end{align}
+Then $I\le CqU+J$ for narrow or parallel sections.
+Indeed summing the pair inequalities bounds the charges with
+two half endpoint allowances totalling at most $J$.
+An interior single costs at least $1/2$ in $qU$.
+For exterior singles \eqref{exterior} gives
+\[
+ n\le r+3q^2 U'/2+(k-1-q/2)/2\le CqU'
+\]
+since $qU'\ge r/6$. Intervals within the section used for
+these payments are disjoint up to endpoints. Use \eqref{narrow}
+in the absence of charges. For a wide section with independent
+directions use \eqref{wide}, so the bound holds also if
+\begin{equation}\label{widecheck}
+             (q(1+3/q)^3-C)_+ qU\le J.
+\end{equation}
+
+In particular $C=4q$ always suffices by $B_{ij}\ge1/2$,
+$J\le2q-1$, and $(1+3/q)^3<4$. If just one section spans
+and $W<1/6$, only its two immediate neighbours can carry chords
+by \eqref{midpoint} and scaling, as detailed below. Thus
+\begin{equation}\label{simple}
+         \sum_{\rm outside} I\le 2J+4q^2 W .
+\end{equation}
+Smaller coefficients in the finite tests will be checked against
+\eqref{linearcheck} and \eqref{widecheck}.
+
+\section{Volume between sections}\label{sec:distance}
+
+Distance in this section is the difference of indices within
+one residue of the fourth coordinate. One step is $q$ lattice
+heights. Between a scaled spanning hull $S$ of volume $V$ and
+a real section $T$ at distance $l$, the real intermediate at
+distance $i$ contains $(1-i/l)S+(i/l)T$. In particular its
+volume is at least $(1-i/l)^3 V$ by \eqref{shrink}.
+We need some estimates that also use a chord at the far section.
+
+\subsection{An integer subdivision}
+Let $a=1/j$, $j\ge2$ integral, $b=1-a$ and let $U$ be the
+volume modulo one at $aS+bT$. For one unit lattice segment in
+$T$, or two independent such segments, we have respectively
+\begin{equation}\label{midpoint}
+ U\ \ge\ a^3 V+a^2 b\max(V,1/2)
+       +\begin{cases}0&\text{one segment},\\
+                     ab^2/2&\text{two segments}.\end{cases}
+\end{equation}
+Use a primitive first direction as fibre. The projection of
+$S$ has area at least $V$ and at least $1/2$ by the two
+remaining independent directions in the quotient.
+For fibre lengths above $b$, add the first segment scaled by
+$b$ to $aS$. Over the $j^2$ inverse bases under multiplication
+by $j$ the lengths in $aS$ sum to at least $ap$ for a fibre
+of length $p$ in $S$, since multiplication covers that fibre.
+Truncating each length at $a$ preserves this lower bound.
+The contribution above $b$ is thus at least $a^3 V$ including
+the base scaling factor. Below $b$ the scaled projection area
+alone gives $a^2 b\max(V,1/2)$.
+
+For the additional term take the second segment in the first
+two coordinates. At each third coordinate modulo one of $S$
+let $c$ be the length of its second-coordinate projection there.
+Every such slice is nonempty by width. At the $j$ inverse
+heights in $aS$ these lengths sum to at least $ac$. To attain
+first-coordinate length at least $r$, $0<r<b$, add $r$ times
+the first segment and $b-r$ times the second. The shift in
+the third coordinate is fixed at each $r$, even for skew
+segments. The sum of lengths in the base is now at least
+$ac+b-r$ by circle addition, since this is at most one.
+Integrate in $r$ and in height with factor $a$, proving
+\eqref{midpoint}.
+
+If $T$ has a planar slice of scaled area $f$, another bound
+on the sum of the intermediate volumes is
+\begin{equation}\label{distant}
+             f\sum_{i=1}^{l-1}(i/l)^2(1-i/l)
+                        =f(l^2-1)/(12l).
+\end{equation}
+Use a transverse unit segment in $S$ to give an interval of
+heights of length at least $1-i/l$ with area at least
+$(i/l)^2 f$.
+
+
+\subsection{A half segment in the middle}
+With just one spanning section suppose a chord occurs at
+distance two and the middle section has a nonempty charge
+list. In the normal of this list the spanning width in lattice
+units is at least $q+2$. If the middle section is narrow, the
+far chord must be parallel to its slices. A transverse chord
+would give width at least $(q+2+q)/2$ in the middle.
+Consequently the middle has an interval of at least
+$a=(q+2)/2$ lattice heights with a segment of scaled length
+$1/2$ at every height, by interpolation. In \eqref{listcost}
+we can then add
+\begin{equation}\label{halfsegment}
+                        (a+1-t)_+/24 .
+\end{equation}
+Take the hull of this interval and the list. At each new
+endpoint there is the half segment. At fraction $x$ from
+there towards an extreme charge of area at least $f$, the
+area is at least
+\[
+                        x^2 f+(1-x)(x-x^2 f)/2 .
+\]
+Indeed the scaled charge has area at least $x^2f$ and transverse
+projection of length at least $x$. Adding a segment of length
+$(1-x)/2$ to a nonempty fibre of length $c$ gains at least
+$(1-x)(1-c)/2$, which gives the display by integration.
+Its integral is $f/3+1/12-f/24\ge f/3+1/24$.
+Excess internal spacing already pays $1/2$ per unit, sufficient
+for the same improvement. There is no wrap since the middle
+section is narrow.
+
+
+\subsection{Distances used in the tests}
+All volume lower bounds here cost part of $W$ on intervening
+indices without spanning sections. We always include the real
+intermediate even when its lattice hull is empty.
+
+With just one spanning section, distance two to a chord
+requires $W\ge V/4$ by \eqref{midpoint}. At distance three
+the two intermediates cost at least $8V/27$ and $V/9$,
+and a charge at the far end adds $2/27$ to the latter cost.
+At distance four or more the first two already cost at least
+$35V/64$ by scaling. Thus below $W=1/5$ only immediate
+neighbours can carry chords. For $W<1/3$ a chord can be at
+most three steps away, with at most one side reaching two,
+since otherwise $W\ge V/2$.
+
+With several spanning sections measure exterior distances
+from the extreme spanning section on that side, with its own
+volume $V\ge1/6$. Call an outside section paying when it has
+a charge. The following bounds work also for a planar slice
+with two independent $q$-chords before peeling, using its
+area at least $1/2$.
+\begin{itemize}
+\item If $W<1/12$, only the two immediate exterior neighbours
+can have chords. Distance two costs $V/8+1/16\ge1/12$.
+Distance three costs $V/3+1/27\ge5/54$ and larger distances
+at least $35V/64$. The same arguments between successive
+spanning sections force them to be adjacent.
+\item If $W<7/48$ the spanning sections are still consecutive
+and only the immediate exterior neighbours can pay. Indeed
+distance two to two independent chords costs
+$V/8+1/16+1/16\ge7/48$, and distance three at least
+$V/3+1/9\ge1/6$. For a gap of at least four between consecutive
+spanning sections use the first and last intermediates each at
+cost at least $27/(64\cdot6)$ and one further at least $1/48$.
+For exterior distances of four or more use the next item.
+If more than two other sections carry chords, one immediate
+exterior neighbour has a farther chord on its side. In every
+primitive height the spanning hull has a $q$-chord outside the
+kernel, hence width at least $q$ in lattice units and at least
+one after scaling. Interpolating towards a chord at distance
+$\ell\ge2$ gives width at least $1-1/\ell\ge1/2$ in that height at
+the immediate neighbour.
+\item For $W<.24$ no exterior payment occurs at distance
+four or more. At four use the three costs
+$27V/64,V/4+1/16,9/128$, by scaling, \eqref{midpoint}
+and the last summand of \eqref{distant}. At five use
+$91V/125+17/125$ by scaling on the first two and
+\eqref{distant} on the last two. From six on use
+\eqref{distant} alone. When there are two spanning sections,
+payments at distance at least two on both exterior sides would
+cost at least $(1-W)/4+1/8$, impossible. Indeed the bound
+$V/4+1/16$ at two also holds at three.
+Any section between spanning sections has width at least one
+in every primitive height, by interpolation.
+\end{itemize}
+
+
+\subsection{A sharper midpoint estimate}
+At distance two suppose the far section has in a single planar
+slice a band of transverse scaled width at least $D_0\le1/2$
+and a transverse unit segment. For the volume of the middle
+section we use
+\begin{equation}\label{sharpmid}
+                   U\ge V/4+(1+D_0(1+V))/16 .
+\end{equation}
+In the proof of \eqref{midpoint} take $a=b=1/2$, with the band
+horizontal and the third coordinate normal to the slice.
+At an original third coordinate of $S$ write $h_0$ for the
+area on that fibre torus. Over the two inverse heights in $S/2$
+let $c$ be the sum of the lengths of the second-coordinate
+projections. Then $c\ge h_0/2$. The part of the integral below
+horizontal fibre length $1/2$, before the height factor $1/2$,
+is at least
+\[
+                  \int_0^{1/2}\min(1,c+1/2-(1-D_0)r)\dd r .
+\]
+Indeed use $r$ times the band and $1/2-r$ times the other
+segment. Substitution of $h_0/2$ for $c$ gives
+$h_0/4+(1+D_0)/8$. In the upper tail the earlier argument
+gives at least $h_0/4$.
+
+We can add $h_0D_0/8$ to these combined bounds. If $c\le3/4$,
+at each inverse height and threshold $0<r<1/2$ in $S/2$
+take the set of second coordinates where horizontal length
+is at least $r$. Its length $m$ is at most $c$. Adding half
+the band gives length at least $r+1/2$ on its sum with an
+interval of length $D_0/2$. For $m>0$ this sum has length
+at least $m+D_0/2\ge (1+D_0/2)m$. This gains the factor
+$1+D_0/2$ in the upper tail. If $c>3/4$, the lower integral
+alone improves over its value at $c=1/2$ by at least
+\[
+                   1/8-1/(32(1-D_0))\ge1/16\ge h_0D_0/8 .
+\]
+Integrate with the height factor, proving \eqref{sharpmid}.
+
+\section{Bounding the spanning contributions}\label{sec:bounds}
+
+We give first a calculation with no subdivision. It explains how
+the estimates work together. The same estimates at a number of times
+will then take us down to a short list of small moduli.
+
+\subsection{The range from 256 onwards}
+Write $\theta=h/q$, $\beta=(1+\theta)^2-1$ and use $d=1$.
+For $V\le5/6$ we claim
+\begin{equation}\label{allocation}
+              I\le \beta p+h s^2 V.
+\end{equation}
+If every spanning section has $V\le5/6$, summation and the
+planar bound suffice. This includes the case of several spanning
+sections, since each has $V\ge1/6$ and their volumes sum to at
+most one. Use $\ell=3$ in \eqref{partial}. We have
+\[
+ y=v((q+3)/s)\le (1+2/q)^3V<1.024 V<F(2.06),
+ \qquad p/Q\ge (1-3/q)^3 V>.965V
+\]
+by \eqref{shrink} and \eqref{tile}. For $r=h(q+3)/(qs)$ we have
+$.98\theta\le r<.03$. Since $y<F(2.06)$, the ratio property
+gives $R(y,r)/y\ge F(2.06+r)/F(2.06)$. Thus $F'\ge.4$ on
+$[2.06,2.09]$ gives $R(y,r)-y\ge.4 r y$. Consequently
+\[
+ \frac{I-\beta p}{Q\theta V}
+ \le 1.024(3+3\theta+\theta^2-.392)-.965(2+\theta)
+ <(1+\theta)^2
+\]
+for $0<\theta\le7/256$, as claimed.
+
+There remains a single spanning section with $V>5/6$.
+For $h\ge2$ take $t=\ell=q/(s-1)$ and $y=v(t)$.
+Then $1-t/q\ge t$ and $y\ge t^3 V>F(1.85)$.
+Equations \eqref{partial} and \eqref{tile} give
+\[
+  D/Q\ge(R(y,t\theta)-y)/y,\qquad m/Q\le(1-y)/y .
+\]
+Here $y\le V<1$, since a compact torus image of measure one
+is the whole torus and would give $p=Q$. By reflection and
+log concavity of $F$, the ratio $(1-F(x+r))/(1-F(x))$
+decreases weakly for $x<3$ at each fixed $r\ge0$.
+For $r=t\theta<.03$ use $F'(x)\ge.60$ on $[1.85,1.88]$
+and $1-F(1.85)<.26$. We get
+$R(y,r)-y\ge 2.3 r(1-y)\ge\beta(1-y)$.
+Thus $D\ge\beta m$, whereas failure requires at least $D+1$
+additional units of increase from sections contributing at most
+$\beta m$.
+
+For $h=1$ put $W=1-V=z^3/6$, $0\le z<1$.
+At $t=\ell=1$ the same two estimates give
+\[
+ DV/Q\ge W-(z-1/q)_+^3/6,\qquad mV/Q\le W+3/q.
+\]
+The condition $D<\beta m$ forces $z<1/2$. Indeed on $[1/2,1]$,
+\[
+ z^2/2-z/(2q)>(2+1/q)(z^3/6+3/q),
+\]
+as follows by replacing $z^3$ by $z^2$ and $1/q$ by $1/256$
+on the adverse terms. Hence $D\ge5q^2 W$, since
+$q(1-(1-1/(qz))_+^3)$ decreases in $z>0$ and exceeds five
+at $1/2$. By the neighbourhood bound \eqref{simple},
+the additional increase is at most
+$4q^2 W+6D/(q+2)<D+1$. This proves the assertion in this range.
+
+\subsection{Lower bounds at specified times}
+Here and below each finite calculation is specified by its inequalities
+and loop ranges. The accompanying programs implement the calculations
+with integers or rationals. We give file names so that individual
+checks can be repeated independently.
+
+For $4\le q<256$ consider $1\le h\le7$, $s^3<4q^3$,
+$q\notin\{2h,3h\}$. In \texttt{growth.cpp} use two profiles,
+indexed by $b=q$ for several spanning sections and $b=s+1$ for
+just one. Take $d=q/b$. For $b=q$ the third chord gives the
+width required by Proposition~\ref{profile}, as in
+Section~\ref{sec:volume}. For $b=s+1$ use Lemma~\ref{height}.
+Given $I\ge i$, the program obtains lower bounds on $V,p$.
+We describe the iteration explicitly because it allows comparison
+at many times without locating the first covering time.
+
+Denote stored lower bounds for $v(x)$ by $L_x$, initially $F(x)$.
+At a stored time $\ell$ put $t=(q+\ell)/s$, $r=ht/q$.
+A direct lower bound for $v(t)$ is
+\[
+               (i L_\ell+Q L_{1+\ell/q})/s^3,
+\]
+where for $L_{1+\ell/q}$ we take the last stored time at or
+before $1+\ell/q$ and use the larger of its stored bound and
+the bound obtained by forward growth from it to $1+\ell/q$.
+For a second lower bound put $z=F^{-1}(v(t))$. Necessarily
+\begin{align}
+  s^3 F(z)-Q F(z+r)&\ge i L_\ell,\label{inverse}\\
+  (s^3-i)F(z)&\ge Q F(z+r)\quad\text{if }\ell\ge t .\notag
+\end{align}
+Both follow from \eqref{partial} and \eqref{growth}, the second
+also using $v(\ell)\ge v(t)$ when $\ell\ge t$. A strict failure
+excludes all smaller positive $z$ by the ratio property, since
+the first left side is nondecreasing once nonnegative.
+Bisect from zero to $2+d$ and use $F$ of the lower endpoint.
+Record both bounds by taking maxima at the first stored time
+at least $t$. In particular times below one are allowed.
+
+The following are precise choices in the check.
+\begin{enumerate}
+\item Time is in units of $1/S$, $S=6000b$ for $q\le22$
+and $1000b$ otherwise. Store volumes in units of $10^{-9}$.
+Start with $1+j/a$ rounded down, $0\le j\le2a$, and include
+the first three iterates of $x\mapsto(q+x)/s$ from these starts,
+rounding each iterate up. Include $q/(s-1),q/(q+1)$ rounded up,
+the latter only for $h>1$. Sort and remove duplicates.
+\item In each pass do the two updates in descending order of $\ell$.
+Round the time $1+\ell/q$ and growth durations down. For the
+second inequality in \eqref{inverse} use the test that $\ell$
+is at least the receiving stored time. All stored times are at
+least the fixed point $q/(s-1)$ of $x\mapsto(q+x)/s$, so
+$t\le\ell$. Since $\ell$ itself is stored, the test always
+succeeds. Then propagate by \eqref{shrink} to consecutive
+earlier times in descending order.
+Finally scan forwards, using at time $x$ the bound
+$F(x+\max_{u\le x}(F^{-1}(L_u)-u)_+)$.
+Bounds can be reused immediately. No convergence test is required.
+\item Volume lower bounds and inverse times round down. At grid
+argument $X/S$ put $d_0=dS$. In the first half the exact value of
+$6q S^3 F(X/S)$ is
+\[
+ b\big(X^3-(X-d_0)_+^3-2(X-S)_+^3\big).
+\]
+Use reflection in the second half and the constant extension
+outside the support. Bisections stop at adjacent grid points.
+The largest $S$ is $263000$, and $6qS^3<3\cdot10^{19}$.
+Products for the mass tests are below $10^{36}$, including
+the volume denominator and $s^3$. Cubic scaling uses lengths
+at most $3qS$, with cubes times $10^9$ below $10^{35}$.
+These products use signed 128-bit integers. The remaining
+count and index operations fit signed 64-bit integers
+($Q,s^3<2\cdot10^7$, $M<1.5\cdot10^6$).
+\item Use $V\ge\max(1/6,L_1)$ rounding down. At each stored $z$ use
+\[
+         p\ge Q-\floor{Q(1-L_{1-z/q})/L_z}
+\]
+from \eqref{tile}, taking the maximum of contraction from time
+one, the bound at the previous grid observation if present,
+and contraction from the next observation for the numerator's
+volume bound. Use also $p\ge q$ and the count bounds
+\eqref{lowercounts}.
+\end{enumerate}
+
+\subsection{The interval check}
+For an integer interval $i\le I\le j$ take the preceding bounds
+$V_0,p_0$ at $i$ and put $H_0=q^2j-(s^2-q^2)p_0$.
+For several spanning sections accept the interval if $6V_0>5$
+or $H_0\le q^2 h s^2 V_0$. The former excludes the interval,
+since another spanning section needs volume at least $1/6$.
+The latter gives \eqref{allocation}. For one spanning section
+accept if
+\[
+ H_0<q^2(h s^2+1)\quad\text{or}\quad M-i<h+s h(h+3)/2
+\]
+by \eqref{projection}. At $h=1$ also accept if $6V_0>5$ and
+\[
+  2\min\{2q-1,3\floor{(M-i-s)/(s+1)}\}
+           +4q^2(1-V_0)< M-j+1
+\]
+by \eqref{simple}. Start with $[0,M]$, bisecting at the integer
+midpoint when the tests fail. Use three passes, $a=5$ for
+$q\le22$ and $a=2$ otherwise. The following table gives the
+ranges \emph{reserved} for separate tests. On every other
+profile the recursion succeeds, with 52864 interval tests in all.
+\[
+\begin{array}{c|cc}
+ h&\text{one spanning}&\text{several spanning}\\ \hline
+ 1&4\le q\le17&4\le q\le21\\
+ 2&\text{none}&q=5,\ 7\le q\le13\\
+ 3,\ldots,7&\text{none}&\text{none}
+\end{array}
+\]
+For the reserved profiles take $a=12$ and four passes, tabulating
+the lower bounds at every $i=0,\ldots,M$. There are 21874 rows.
+The two calculations together use 3454 profiles.
+For several spanning sections we use these rows in
+Section~\ref{sec:lists}, and for one in Section~\ref{sec:solo}.
+Both refer the consecutive pairs at four and five to
+Section~\ref{sec:small}.
+
+\section{Several spanning sections at the reserved pairs}\label{sec:lists}
+
+We describe the remaining finite tests. Throughout them $W$ means
+the actual volume left after the spanning hulls, $w$ a computed
+upper bound. No assertion about a lower bound on $W$ will be
+inferred from a large $w$.
+
+\subsection{Enumerating increases}
+For $2\le t\le6$ enumerate nonincreasing lists $i_1,\ldots,i_t$
+of spanning increases in $[0,M]$, including zero. Write $n=\sum i_j$,
+$P_0$ for the sum of their lower counts from Section~\ref{sec:bounds},
+and $w$ for one minus the sum of their lower volumes. Retain only
+lists satisfying
+\begin{equation}\label{Htest}
+ P_0\le Q,\qquad w\ge0,\qquad
+ q^2 n-(s^2-q^2)P_0\ge q^2(hs^2+1).
+\end{equation}
+Indeed all outside $H$ are nonpositive. The programs
+\texttt{small.py} and \texttt{multiple.py} may stop extending a
+partial list if $w<1/6$ or if the missing amount in the last test
+exceeds $w$ times the largest nonnegative upper ratio of $H$
+to volume still available. This ratio is the maximum of zero
+and the individual upper scores divided by the corresponding
+lower volumes, through the largest allowed next increase.
+This eliminates only impossible extensions. The bound of six
+follows from $V\ge1/6$.
+
+\subsection{Gap two}
+For $q=5$ and $7\le q\le13$, only $5,7$ leave
+lists, respectively 67 and 219, all of length two. At five,
+$n\le159$, $w\le.035400034$, and at seven,
+$n\le252$, $w\le.012063303$. In particular $W<.04$.
+For this paragraph take all planar slices of outside sections
+before peeling. If their $q$-chords are parallel, the increase
+in a slice is at most $2p/q$ on its own count, by the line
+comparison. Otherwise it is at most $4q-1$ since the first
+increase is at most $2q-1$ and the second at most one larger
+by \cite[Theorem~1.1(a)]{planar}. Indeed a miss at $q$
+persists at $q+1$ by the planar comparison. Such a slice uses at least $2q-1$ classes.
+Indeed a noncollinear $q$-fibre supplies a $q$-triangle.
+If all fibres are collinear two independent directions form a
+basis by Lemma~\ref{grid}, giving two full lines with just one
+common class.
+
+There are at most two such exceptional slices. Their area is
+at least $1/2$. They can occur only in the two immediate
+exterior neighbours by the distance bounds. The containing
+section has width less than one by $U\ge\min(T,1)/6$ at width
+$T$. Two such slices in it would cost at least $1/(3q)>.04$
+by the two-area integral. Thus it suffices to add two allowances
+above the line comparison. The maxima over the retained lists of
+\[
+ n+2(Q-P_0)/q+2\big(4q-1-2(2q-1)/q\big)-(M+1)
+\]
+are $-18/5,-29$ respectively. This disposes of all remaining
+nonconsecutive pairs.
+
+\subsection{Consecutive pairs from six}
+Only $6\le q\le11$ leave lists in \eqref{Htest} among $6\le q\le21$.
+All have $w<.24$, and $w<1/12$ whenever at least three sections
+span. Use $k=q-1$, $J=2q-2$ except $J=9$ at six. Here are the
+tests and their results.
+
+\smallskip
+\noindent\emph{At most two other chord-bearing sections and
+$W<7/48$.}
+Use $C=3q$ in \eqref{linearcheck} and \eqref{widecheck}.
+The program checks the pair inequalities for all $1\le i,j\le J$
+and the wide estimate at $U=7/48$. The bound for the total
+increase is
+\[
+                     n+2J+\floor{3q^2 w}.
+\]
+At six omit the floor term if $w<7/144$. A charge and a second
+active slice would cost $qU\ge7/24$ by \eqref{exterior} or
+\eqref{listcost}. Without a charge the wide independent case
+costs at least $1/12$ in volume, \eqref{narrow} gives less than
+ten, and the parallel bound suffices as well.
+
+\smallskip
+\noindent\emph{All other configurations.}
+Use $G=qI-p$. For a fixed weight $z$ let $E(a,L)$ be an
+upper bound for $G-zqU$ on an outside section of width at
+least $a/q$ and $U\le L$. Allow the empty list with value zero.
+For nonempty lists impose \eqref{listlength} with $L$ in place
+of $U$. For every first increase $i$ initialise just its entry
+to $a_i=qi-p_i$. Append charges by
+\[
+                   b'_j=a_j+\max_l(b_l-z B_{lj}).
+\]
+At each allowed length $t$ take the largest entry minus
+$z(a+1-t)_+ f_i/3$. Maximise over first entries and lengths.
+This suffices by \eqref{listcost}, orienting each list with its
+smaller endpoint area bound \eqref{fi} first. We need only a few values
+of $E$. In each alternative write $E_a=E(a,L)$.
+\begin{enumerate}
+\item For more than two other chord-bearing sections with
+$W<7/48$ require $w\ge1/12$. Use $L=7/48$ and
+$z=40,60,80,100$ at $q=6,7,8,9$ respectively. Allow
+$E_0+E_{q/2}$ by the immediate neighbour width bound.
+\item For $W\ge7/48$ require $w\ge7/48$, leaving just two
+spanning sections. Use $L=.24$ and $z=50,60,80$ at
+$q=6,7,8$ respectively. The check gives $E_q=0$, so we need
+only exterior payments. When their distances are at most two,
+allow $2E_0+E_{q/2}$. There can be a distance two on just one side,
+and the intermediate has at least half the spanning width.
+\item With the same $L,z$ and a payment at distance three,
+require also $w\ge1/6$. Allow $2E_0+E_{2q/3}+E_{q/3}$ by
+the two intermediate widths. The distance results exclude all
+further cases.
+\end{enumerate}
+For total allowance $E_*$ the test is
+\[
+              qn-P_0+\floor{zqw+E_*}<q(s(s+q)+1).
+\]
+The floor uses integrality of the score, with exact rational
+$w$. The following table gives the largest upper bounds less
+the required thresholds, for the increase test and the three
+$G$ tests. A dash means no list needs that test. The increase
+expression is checked on all lists, used only under its stated
+hypotheses. If the upper bound $w$ crosses a threshold, all
+applicable alternatives are included.
+\[
+\begin{array}{c|rrc|rrrr}
+ q&\text{lists}&\max n&w\text{ below}& I&G_1&G_2&G_3\\\hline
+ 6&2078&109&.231&-1&-9&-13&-19\\
+ 7&2743&138&.219&-8&-54&-42&-48\\
+ 8&2586&174&.170&-16&-130&-131&-129\\
+ 9&2801&213&.115&-27&-251&-&-\\
+ 10&2325&257&.073&-39&-&-&-\\
+ 11&718&306&.019&-52&-&-&-
+\end{array}
+\]
+Allowing ten in place of nine at six in the increase test gives
+a difference of $+1$. The two smaller moduli will be handled
+by counting projected columns.
+
+\section{One spanning section at the reserved pairs from six}
+\label{sec:solo}
+
+Here $6\le q\le17$, $s=q+1$. Test each $D=2s+1,\ldots,M$
+by \eqref{projection}. From the table at $I=M-D$, $b=s+1$
+in Section~\ref{sec:bounds}, take lower bounds $p_0,V_0$ and put
+\[
+                   m=Q-p_0,\qquad w=1-V_0,\qquad u=qw .
+\]
+Thus $m$ now denotes an upper bound for the outside count.
+Use $k,J$ from \eqref{bandcap}, \eqref{J}, \eqref{specialJ}.
+In particular at $D\ge s^2$ we use $k=q-1$, without any
+restriction based on \eqref{rowmiss}. The outside sections
+must supply at least $D+1$ increase and $q(D+1)-m$ in $G$.
+The check is \texttt{solo.py}.
+
+\subsection{First tests}
+Reject in succession by the following tests.
+\begin{enumerate}
+\item The spanning $H$ at count $p_0$ falls below $q^2(s^2+1)$.
+\item The recurrence \eqref{bill} gives $b(m)\le D$.
+\item For $w<1/6$ try $2J+Cu<D+1$. Use $C=3q$ through
+14 and $4q$ thereafter, except $C=16$ for $D=15,16$ at six.
+Check \eqref{linearcheck} and \eqref{widecheck} at the allowance
+$u$ for $qU$. This is the proof of \eqref{simple} with
+the indicated coefficient.
+\item When $w<1/5$ there can be just the two neighbours.
+For $a_i=qi-p_i$ take
+\[
+            z=\max_{1\le i,j\le J}(a_i+a_j)/(2B_{ij}).
+\]
+Reject if $2\max_i a_i+zu<q(D+1)-m$.
+Indeed sum over neighbouring charges in each list and allow
+two half endpoints, also covering a singleton list.
+\end{enumerate}
+After the first three tests all remaining rows have $q\le10$,
+$w<1/3$, $u<9/4$. The fourth finishes ten. We give the
+remaining procedure in detail.
+
+\subsection{The lists}
+Enumerate lists with entries from one to $J$ of length
+$t\le1+\floor{2u}$. Keep first and last entries, length, total
+increase, total $\sum a_i$ and cost $\sum B_{ij}$ over consecutive
+pairs. Apply \eqref{pairforbid} to consecutive entries under its
+hypotheses. At six remember whether a nine has occurred and apply
+the same test also to repeated nines. This is valid even with
+other entries between them. Use cost units $1/6000000$ for
+$qU$, rounding each lower cost down and comparing to exact
+allowances. The pair entries in these units are integers.
+
+The following two reductions shorten this enumeration.
+Reversal preserves the tests, so store the final lists with first
+entry at most last. During extension, for fixed endpoints,
+length and the indicator at six, scan by increasing cost and keep
+a state if it improves either the maximum increase or the maximum
+sum of $a_i$. This is sufficient since the two objectives will
+be used separately. For each objective a discarded state has a
+predecessor at no higher cost with the same permitted extensions
+and at least as large an objective. These predecessors need not
+coincide.
+
+For the $G$ test a list with endpoints $i,j$ has value $\sum a_i$
+and the cost in \eqref{listcost} for any assigned width $a/q$,
+increased by \eqref{halfsegment} when specified. Take the maximum
+with any separate lower bound on $qU$. An empty list gives zero
+value but still pays this separate cost. At each value keep the
+least cost, discarding entries dominated by a larger value at no
+greater cost. For two sections maximise the sum over all pairs
+within the combined allowance. Denote by a free list one with
+$a=0$ and no separate lower bound.
+
+\subsection{Only immediate neighbours with chords}
+First try two free lists, requiring the total $G$ bound to reach
+$q(D+1)-m$ at cost at most $u$. If it can, try one free list
+and one at $a=q$ with minimum cost $q/12$, for the case of a
+wide section with independent active lines. For the two narrow
+cases, including parallel lines, use instead total increases
+as follows.
+
+Without charges allow every integer increase $n$ with cost
+\[
+       \frac{(n-A)_+}{3q/2+6},\qquad
+       A=\begin{cases}\max(2,k)&k<q-1,\\ q&k=q-1.\end{cases}
+\]
+This follows from \eqref{narrow} and the parallel base bound
+since $3q/2+6\ge2q$ here. With charges use the list sum of
+increases and its cost $\sum B_{ij}$. For each single between
+charges add $k$ to the increase and $1/2$ to the cost. On either
+exterior end try zero or $r$ singles with last increment
+$m'\in[1,k]$ and sum between $r-1+m'$ and $(r-1)k+m'$.
+Use \eqref{exterior} with $m'$ in place of $m$.
+At most seven singles on either exterior end and four in the
+interior need be tried, since each costs at least $7/24$ or
+$1/2$ respectively and $u<9/4$. Retain minimum costs at fixed
+increase as before. For two neighbours the maximum combined
+increase must reach $D+1$.
+
+\subsection{A chord farther away}
+Only one side can reach distance two, and neither can reach
+four. In the following put $V_0=1-w$ and define
+\[
+ b_j=\min\{1/2,\floor{(j-1)/3}/q\},\qquad
+ L_j=V_0/4+(1+b_j(1+V_0))/16\quad(j>0),\qquad L_0=V_0/4 .
+\]
+At distance two try the largest charged increase $j=1,\ldots,J$
+or zero if there are no charges. The middle volume is at least
+$L_j$ by \eqref{midpoint} and \eqref{sharpmid}. With $j>0$ try
+$t=1,\ldots,1+\floor{2q(w-L_j)}$ far charges. Allow $t a_j$
+in $G$, checking that $a_i$ are nondecreasing, and deduct
+$(t-1)/2$ from $u$ by \eqref{listcost}. At $j=0$ allow zero
+without a deduction. Test one free list on the opposite side and
+one middle list at minimum cost $qL_j$. For the latter try
+width parameter $a=q$, or $a=(q+2)/2$ with \eqref{halfsegment}.
+These cover respectively a wide middle and a narrow middle with
+charges, and the empty middle list is always allowed.
+
+Distance three requires $w\ge11V_0/27$. The check gives
+$w<11V_0/27+2/27$, so no far charge is possible. Reserve
+$8V_0/27,V_0/9$ in volume at the first two intermediates.
+Any charge $j$ in the second requires $L_j+V_0/9\le w$ by
+the midpoint estimate on the first. Use the largest such $j$,
+including zero with $a_0=0$, and allow
+$(1+\floor{2q(w-8V_0/27)})a_j$ for the second. For the first
+use $a=2(q+2)/3$ with its volume reserve and a free list on the
+opposite side. Deduct $qV_0/9$ from $u$ for the second.
+As in the preceding case require the combined values to reach
+$q(D+1)-m$.
+
+\subsection{Results}
+The entries below count values of $D$ eliminated in the four
+initial tests and the remaining list tests. The latter column
+includes the alternatives with farther sections whenever the
+volume bound allows them. No value remains.
+\[
+\begin{array}{c|rrrr|r}
+ q&H&\text{price}&\text{linear}&\text{pairs}&\text{lists}\\\hline
+ 6&71&11&8&0&23\\
+ 7&93&17&9&3&31\\
+ 8&127&16&18&4&34\\
+ 9&168&25&28&15&15\\
+ 10&216&44&38&11&0\\
+ 11&272&64&37&0&0\\
+ 12&335&81&27&0&0\\
+ 13&405&87&27&0&0\\
+ 14&483&92&26&0&0\\
+ 15&567&95&27&0&0\\
+ 16&656&100&27&0&0\\
+ 17&752&102&29&0&0
+\end{array}
+\]
+For example, deleting the product $b_j V_0$ in $L_j$ leaves
+$D=40$ at six in the narrow middle test.
+
+\section{The two smallest consecutive pairs}\label{sec:small}
+
+We use two bounds from projecting columns of lattice points. They are
+proved in Section~\ref{sec:columns}. An affine two-torus here means
+the image modulo $q$ of a real plane of rational direction, or its
+rescaling to the unit torus. A \emph{covering slice} is a real
+slice in an integral plane whose translates by $q$ times the
+saturated plane lattice cover the plane.
+
+\begin{proposition}\label{columns}
+Let $A$ be a lattice hull in dimension three with $p=N_q(A)$ and
+$I=N_{q+1}(A)-p$.
+\begin{enumerate}
+\item For $q=4,5$, if $A$ avoids another spanning lattice hull
+modulo $q$ on real points, then $I\le p$.
+\item At $q=5$ assume $p\ge35$ and that $A$ has no covering slice.
+If $A$ contains a lattice translate of five times a unimodular triangle
+in a saturated plane lattice, and the projection along some
+transverse primitive lattice direction misses a class modulo five
+on the quotient lattice, then $I\le p$.
+\item At $q=5$ suppose $A$ spans, avoids another spanning hull as
+in part 1, and its projection along some primitive lattice
+direction misses two classes modulo five. Then $13I\le11p$.
+\end{enumerate}
+The projection in these assertions is the real projection, tested
+on all points of the quotient lattice.
+\end{proposition}
+
+\subsection{Several spanning sections}
+The list test of Section~\ref{sec:lists} gives the following
+numbers in \texttt{small.py}. Write $n$ for the sum of the
+spanning increases.
+\[
+\begin{array}{c|rr|rr}
+ &\multicolumn{2}{c|}{\text{two spanning}}&
+   \multicolumn{2}{c}{\text{three spanning}}\\
+ q&\text{lists}&\max n&\text{lists}&\max n\\ \hline
+ 4&368&60&440&53\\
+ 5&721&83&643&69
+\end{array}
+\]
+No longer list passes. Each spanning section uses at least its
+increase in classes by Proposition~\ref{columns}.
+At four the total increase must be at least 62. Since $n\le60$,
+at least one nonspanning slice contributes positively, at a cost exceeding its
+increase by at least three, by the prices
+$4,7,9,11,12,13$ through increase six. Thus at least 65 classes
+are needed.
+
+At five at least $92-n$ more units are needed with at most $125-n$
+classes. Every outside slice misses at least two classes, so
+its increase is at most eight. The prices through eight are
+$5,9,12,15,17,18,20,22$. Even the weaker bound of $9/24$
+per class excludes $n\le69$. So there are two spanning sections.
+We claim that some other section contains two distinct parallel
+lines carrying $5$-chords. Otherwise the band sizes in each
+positive slice are at most one, giving increases at most three
+with prices $5,9,12$. The price recurrence leaves only $n=82,83$.
+For these lists $W\le 13683368/10^9<1/30$. The two spanning
+sections must be adjacent. If separated, the first intermediate
+from the larger has volume at least $(1-W)/16$ by \eqref{shrink}.
+On either exterior side a distance of at least three to a point
+would cost at least $(2/3)^3/6$ at the first intermediate. A
+chord at distance two costs at least $1/16$ there, since half the
+projection of the nearer spanning hull along the chord has area
+at least $1/8$ by two independent segments, and the added segment
+has length $1/2$. These arguments use real sections even at
+heights with no lattice points.
+
+In either of the two remaining neighbours, two positive slices
+would now have nonparallel chords. Between them the area at
+relative position $t$ is at least $t(1-t)$ by the sum of two
+segments. Their scaled distance is at least $1/5$. Integrating
+over their interval, or over its central unit interval if longer,
+costs at least $1/30$. Thus at most two slices pay, giving at most
+six, a contradiction. This proves the claim.
+
+The bases of the two parallel lines are distinct modulo five.
+Otherwise interpolation gives a covering slice, impossible in
+the presence of a transverse chord of a spanning section.
+Both bases are missed by both projected spanning hulls, so
+Proposition~\ref{columns} gives $13I\le11p$ on each. Using the same
+prices through eight and writing $B(j)$ for the minimum price
+of at least $j$ units, the recurrence now gives
+\[
+      \min_{0\le n\le83}\big(\ceil{13n/11}+B(92-n)\big)
+                   =99+27=126 .
+\]
+This exceeds the available 125. Replacing $11/13$ by $17/20$
+would leave $n=83$.
+
+\subsection{One spanning section. Initial counts}
+Denote its hull by $P$. Take
+$k=\min(q-1,\floor{(D-s)/(s+1)})$. This bound on the band sizes
+can be used for \emph{any} choice of the primitive heights
+annihilating the outside chords. In the next table we list prices
+through $J=\min(3k,2q-1)$, the first possible $D=s+(s+1)k$,
+and the upper bound $Q-B(D+1)$ for $p$ there.
+\[
+\begin{array}{cc|l|rr}
+ q&k&\text{prices}& D& p\text{ at most}\\ \hline
+ 4&1&4,7,9&11&28\\
+ 4&2&4,7,9,11,12,13&17&25\\
+ 4&3&4,7,9,11,12,13,15&23&12\\
+ 5&1&5,9,12&13&68\\
+ 5&2&5,9,12,15,17,18&20&59\\
+ 5&3&5,9,12,15,17,18,20,22,24&27&48\\
+ 5&4&5,9,12,15,17,18,20,22,24&34&31
+\end{array}
+\]
+At five compare $Q-B(D+1)$ with the lower count in the row at
+$I=M-D$ for each $D$ from 13 to 91. The surviving rows in
+\texttt{small.py} satisfy
+\begin{equation}\label{fiveinitial}
+ 13\le D\le32,\quad p\ge35,\quad I-p\ge10,\quad
+ k=3\ \Longrightarrow\ p\le48,\ I-p\ge16.
+\end{equation}
+At $k=1$ they give $W<1/5$. Imposing also $p+5(D+1)\le125$
+gives $D\le17$ and $W<.18$.
+
+At five the outside chords cannot all be parallel. Otherwise
+$p+5(D+1)\le125$ and only the two immediate neighbours can carry
+chords by the distance bound below \eqref{midpoint}. On either
+neighbour the parallel base estimate of Section~\ref{sec:costs}
+gives at most $50U+2$ since $k=1$. In the collinear case even
+two bases would force two misses on a primitive row. Then
+$F_q\ge2$ gives $d\ge3$ by \eqref{holecount}, hence
+$D\ge2+3s=20$ by \eqref{projection}, contradicting $k=1$
+in \eqref{bandcap}. Thus the total is less than
+$50(.18)+4=13$, whereas $D+1\ge14$.
+
+\subsection{When the outside chords are parallel to a plane}
+Use a common primitive normal as height in all the other sections.
+Suppose a residue of this height has $u$ classes occupied by $P$.
+There is a budget of $q^2-u$ shared by all the outside slices
+in this residue. At five a charged slice is the only positive
+slice there if it occurs. Indeed two
+of its directions form a basis, and every other primitive long
+line meets at least one of them modulo five.
+With no charge, a unit
+of increase costs at least five.
+
+Here is a refinement at five when $k=1$. At most three units
+can come from a residue, since a charge contributes at most
+three, and without a charge each of the two immediate neighbours
+can contribute at most one. To see the latter, take two active
+lines in a neighbour at heights agreeing modulo five. If parallel,
+their distinct bases give two misses on a projection row,
+again forcing $D\ge20$ contrary to $k=1$. In this argument the
+base residues are distinct by disjointness across slices and the
+band size bound in a single slice. If nonparallel they must be in different
+slices in the uncharged case. Their determinant must be divisible
+by five, or the lines would meet modulo five. At fractional
+distance $t\le1/2$ the area is at least
+$(1-t)\min(1,5t)$ by projection along the nearer line, and
+symmetrically on the other half. The scaled separation is at least
+one. The minorant $\min(1/2,5t(1-t))$ on the first half is
+increasing, so integration on the central unit interval costs
+more than $1/3$, impossible. For instance on $[1/8,1/2]$
+this minorant is $1/2$.
+
+We can now exclude a covering slice of $P$ at either modulus.
+Every outside chord must be parallel to it by real separation.
+Set its height to zero. The width bound allows us to cut the
+distances to the extremes down to integers $l,q+2-l$.
+For each other residue take at least one class by the height
+lemma, and at distance $i$ towards an extreme at distance $a$
+take also the lower bound
+\[
+                           \floor{q(1-i/a)}^2.
+\]
+Indeed convexity gives a copy of the covering slice scaled by
+$1-i/a$ in the intermediate plane. For $m=\floor{q(1-i/a)}>0$
+this copy contains one scaled by $m/q$ from the original slice.
+The latter covers the plane modulo $m$, so it contains a lattice
+point in every class modulo $m$. Use unnormalised monotonicity
+up to $q$.
+Use the maximum of the bounds in each residue. At four apply the
+price recurrence to each remaining budget. At five allow three
+per residue for $k=1$, and for $k=2$ take the larger of the
+greatest affordable single charge through six and the budget
+divided by five rounded down. For larger $k$ use the recurrence.
+Maximising the sums over $0\le l\le q+2$ gives respectively
+\[
+       (10,16,17)\quad\text{and}\quad (12,20,24,24)
+\]
+in increasing order of $k$, all less than the required $D+1$.
+
+
+\subsection{One spanning section at four}
+We have $p\le28$. No $4$-fibre can have dimension three.
+Indeed the fourfold empty tetrahedron count in the proof of
+\eqref{lowercounts} gives 13 classes in the bottom layer, with
+the next three contributions $(10,6,3)$ at determinant one,
+$(6,10,3)$ at two, $(6,6,10)$ at three and $(6,6,6)$ thereafter.
+These layers alone give a lower bound of 31. The sharper
+bound 32 follows from \cite[Theorem~2.13]{M}.
+If a divided fibre meets four parities, the planar digit
+covering lemma gives a covering slice, already excluded.
+
+Mark the first of each $5$-class in a generic linear order.
+The marks remain distinct at six and eight, since firsts
+modulo five are firsts modulo any larger modulus. Thus each
+$4$-class contains at most three marks. For each of the eight parities,
+translate its points to even coordinates and divide by two,
+giving a lattice-convex set $X$ with $j=N_2(X)$. The eight
+values of $j$ sum to $p$. The marks in $X$ are distinct at three.
+For $j=0,\ldots,8$ bounds for their numbers are
+\[
+                      0,1,4,6,9,14,18,21,24.
+\]
+For $j=4$ use \cite[Lemma~6.4]{two} on at most four classes
+modulo two, which gives $N_3(X)\le9$.
+Within one parity of $X$ the marks are distinct at four.
+Two marks give another parity by their midpoint. Three force
+an affine plane of parities through their own by taking the three
+midpoints. This proves the bounds at $j=1,2,3$ and also at five,
+since two distinct affine planes would use at least six parities.
+At most four parities can then carry three marks. For $j\ge6$
+use three per parity.
+
+If any $j\ge5$ then all eight $j$ are positive. Indeed five
+elements of $\mathbb F_2^3$ have the whole group as sumset,
+so taking midpoints back in $P$ gives every parity. In
+\texttt{small.py} enumerate nondecreasing octuples of integers
+from zero to eight with this restriction. For each $p\le28$
+let $R_p$ be the maximum sum of the displayed entries for
+octuples of sum $p$. For each $D$ in its range for $k$,
+\[
+ R_p<61+p-D\qquad(1\le p\le64-B(D+1)).
+\]
+For example $R_{28}=76<78$ at the first endpoint. This
+excludes failure. Omitting the sumset restriction would leave
+$D=11,17$.
+
+\subsection{One spanning section at five}
+Mark the firsts at six. They are distinct at ten.
+Here a fivefold triangle means a lattice translate of five
+times a unimodular triangle in its plane lattice.
+Any such triangle in $P$ must be parallel to
+every outside chord. Otherwise its transverse projection misses
+the base class of that chord and Proposition~\ref{columns},
+part 2, contradicts \eqref{fiveinitial}. Since two outside
+directions are independent, all these triangles are parallel
+to the same plane. A divided fibre cannot be three-dimensional,
+since its empty tetrahedron would supply nonparallel triangles.
+Four parities in a planar fibre would give a covering slice.
+Thus there are at most three marks in a $5$-class and at least
+$I-p$ classes contain three. Such a triple is noncollinear,
+by distinctness at ten. Taking an empty triangle of the divided
+fibre shows that its actual plane contains a fivefold unimodular
+triangle. In particular the outside chords are all parallel to
+the common plane direction just found.
+
+Use the primitive normal to this direction. In an actual plane carrying
+$t$ triples let $b$ be its count at five. The triangle gives
+$b\ge19$. The local firsts at five and all global marks in the
+plane are among its local firsts at six. The triples alone add
+at least $2t$ beyond the $b$ local firsts at five. Hence
+$2t\le11b/25$ by planar comparison and $t\le5$.
+Group these planes by their height modulo five. In a group
+using $u$ classes with $T$ triples, every member satisfies
+\[
+                         u\ge b+T-t .
+\]
+Indeed the class of a triple cannot occur in another parallel
+plane since its fibre would then have dimension three.
+Since $u\le25$ and $b\ge19$, we have $T\le t+6$ for each
+member. If $T\ge10$, every plane carrying a triple in the group
+has $t=4$ or $5$. A member with $t=5$ has $b\ge23$, giving
+$T\le7$. Otherwise all the members have $t=4$, forcing $T=10$
+although $T$ must be divisible by four. Thus $T\le9$.
+
+There are at least two groups by \eqref{fiveinitial}.
+Each leaves at most six classes for the outside sections in
+its residue, allowing at most one unit of increase. For $k=1$
+the other residues contribute at most three each, giving at
+most eleven in total. For $k=2$ they contribute at most six
+each, giving at most twenty. Both contradict the table.
+For $k=3$ we have $p\le48$, so there are exactly two groups,
+and at least sixteen triples between them. Each has at least
+seven triples and thus at least two members. Applying the last
+display to a member with $t\le T/2$ gives $u\ge19+T/2$.
+The two groups together use at least 46 classes and the three
+other height residues at least one each, again impossible.
+
+\section{Counting marks in projected columns}\label{sec:columns}
+
+We prove Proposition~\ref{columns}. Choose a generic linear order
+and mark the first lattice point of $A$ in each $s$-class,
+$s=q+1$. We use a primitive direction as vertical and let $D_0$
+be the real projection of $A$ to the horizontal plane. A
+\emph{site} is an integer point of $D_0$. Its vertical interval
+may have no lattice point. The key distinction in the calculation
+is between sites and sites known to have a lattice lift in $A$.
+
+\subsection{The triangle in parts 1 and 2}
+In part 1 the low count theorem gives $I\le p$ below
+$\binom{q+2}3$, since $M<Q$. Suppose $I>p$. There are more
+than $2p$ marks, so three belong to a common $q$-class. They
+cannot be collinear since marks on a lattice line lie among its
+first $s$ lattice positions. Taking a minimum area triangle
+in the divided fibre gives a translate in $A$ of $q$ times a
+unimodular triangle in a saturated plane. Take a transverse
+$q$-chord of the other spanning hull and use its direction as
+vertical. The chord fills its circle, so $D_0$ misses its base
+class modulo $q$. In part 2 this starting configuration is given.
+
+The projected triangle is $qT$ up to integral translation, for a
+nondegenerate integral triangle $T$. Its unit lattice translates
+before dilation cannot cover. By the rank two noncovering lemma
+\cite[Lemma~11.2]{M} all but one of its lattice points lie on a line.
+We can take the line through two vertices, using any edge when
+there are just three points. The remaining vertex has lattice
+height one since a triangle on a unit subedge is empty.
+After an integral affine change the projected triangle has vertices
+\[
+                    (0,0),\quad (nq,0),\quad(0,q).
+\]
+The horizontal lengths at heights $0,\ldots,q-1$ are at least $n$,
+so $1\le n\le q-2$. In the calculation all points of this
+triangle on the planar lattice are required as real sites.
+The set of required sites with lattice lifts, called the panel,
+is only
+\[
+                 \{(ni,j):i,j\ge0,\ i+j\le q,\ i,j\in\Z\}.
+\]
+Indeed these are the projections of the points in the original
+unimodular triangle dilated by $q$.
+
+List potential misses $(x,y)$ with $0\le x,y<q$
+and $x+ny>nq$. At $n=1$ permute the three barycentric
+coordinates, including the slack. For a miss the least positive
+residues of the three sum to $2q$, so it suffices to use two
+smallest residues as $x,y$. At $q=5,n=2$ we retain both
+possibilities even though $x\mapsto10-2y-x$ exchanges them.
+This gives the following cases and numbers of lists by the
+construction below.
+\[
+ \begin{array}{cc|c|r}
+ q&n&\text{one miss}&\text{lists}\\\hline
+ 4&1&(2,3)&130\\
+ 4&2&(3,3)&16\\
+ 5&1&(2,4)&388\\
+ 5&1&(3,3)&358\\
+ 5&2&(3,4)&38\\
+ 5&2&(4,4)&38\\
+ 5&3&(4,4)&20
+ \end{array}
+\]
+
+\subsection{Two misses in part 3}
+We can again assume $p\ge35$ by the low count theorem.
+The polygon $D_0$ contains two independent segments of five
+primitive steps by projection. It then contains two such segments
+in basis directions meeting at a lattice point of both.
+Indeed if a $5$-fibre in $D_0$ is noncollinear, take a minimum
+triangle after division. Otherwise every chord direction is
+a step of the common planar grid of Lemma~\ref{grid}, since
+each collinear fibre is connected by grid steps. The two lines
+therefore meet modulo five. If the segments do not meet, join
+two congruent points, one on each. The joining line gives a
+segment of five steps by subdivision, transverse to at least one
+of the two original lines and meeting it at a lattice point.
+The grid applies to this segment as well.
+
+By reflection and interchange the endpoints can be written
+\[
+          (0,b),(5,b),\qquad (a,0),(a,5),\qquad 0\le a\le b\le2.
+\]
+Write $T_0$ for the convex hull of the two segments.
+Here every lattice point of $T_0$ is a required real site and
+the panel is empty. The segments came from the projection.
+Take every unordered pair of missed classes outside $T_0$ modulo
+five, keeping the lexicographically lesser choice under exchange
+of axes if $a=b$.
+
+\subsubsection*{A strip of width five}
+If both misses have first coordinate zero and $D_0$ lies in
+$0\le x\le5$, there is no need for a finite list. This case
+also treats exchanged coordinates. At the two ends the $y$-intervals
+avoid every lift of a common missed value modulo five. An integral
+shear $y\mapsto y+kx$ puts them in the same open interval of
+length five. Congruent integral $y$ at the ends now agree exactly.
+
+Let $L$ be the number of common classes modulo five in the two
+end layers of $A$. We claim $p\ge11L/3$. Fix an end ordinate $y$
+and let $l$ count the common vertical residues there. They give
+at least $l$ classes in the end residue and at least $l-1$ in
+each intermediate layer by interpolation of lengths, enough
+when $l\ge3$. For $l=1$ join congruent points to get a point
+in every layer. For $l=2$ we get two per layer if each interval
+has at least three lattice points or if two pairs can be matched
+by the same vertical shift divisible by five. Otherwise one
+interval has two consecutive lattice points and the representatives
+of these two residues in the other are at least four apart.
+From the shorter end the intermediate lengths are at least
+$1+3i/5$, $1\le i\le4$. The floors sum to eight.
+This proves the claim since the different ordinates contribute
+in distinct residues. The six layer counts at five sum to $p+L$,
+so by planar comparison
+\[
+                  I\le(11p+36L)/25\le229p/275<11p/13 .
+\]
+
+\subsubsection*{Bounding the remaining sites}
+Still with a common zero first coordinate, require a lattice point
+outside $0\le x\le5$, which exists by integrality if the strip
+case does not apply. For the calculation of a bound only, reflect
+if necessary so this point is $(-m,y)$, $m\ge1$. The first
+coordinate $a$ of the vertical segment, after any reflection,
+lies between one and four since it cannot fill the missed line.
+If $m\ge41$, at $x=-5$ interpolation gives length
+$5(m-5)/(m+a)\ge4$, hitting one of the two misses.
+At $x=0$ interpolation towards $(5,b)$ gives $|y-b|<m+5$
+since the interval there contains $b$ and has length below
+four, as it misses two classes.
+These bounds apply to every outside point. For $(i,z)$ with
+$0\le i\le5$, interpolate with one outside point through $x=0$.
+This gives $|z-b|<5+i+10i/m\le60$. Thus the square of radius
+66 in the original coordinates suffices. Require at least one
+outside point as a witness. Discard any optional site in the
+strip incompatible with every witness.
+
+For misses with no common zero coordinate use the boundary
+test below with radius 29. The resulting counts, combining
+the choices of misses at each $(a,b)$, are
+\[
+\begin{array}{c|rrrrrr}
+ (a,b)&(0,0)&(0,1)&(0,2)&(1,1)&(1,2)&(2,2)\\ \hline
+ \text{pairs}&9&45&45&25&55&25\\
+ \text{lists}&457&1073&1221&941&2149&1365 .
+\end{array}
+\]
+
+\subsection{Producing lists of sites}
+For the triangles use the square $[-R,R]^2$ with $R=25,40$
+at four and five respectively. In each case requiring a boundary
+test, let $T_0$ denote the required polygon. For every unit
+boundary interval check that some lift $z$ of a prescribed miss
+lies in \emph{both} hulls obtained by adjoining one endpoint
+to $T_0$. This rules out the entire interval, since the set of
+$x$ with $z\in\conv(T_0\cup\{x\})$ is the convex cone
+\[
+             z+\{t(z-y):t\ge0,\ y\in T_0\}.
+\]
+Convexity now rules out all points beyond the square as well.
+All hull tests use integer cross products. One may also scan
+integer rows of a hull, intersecting each with the edge half
+planes and rounding the two bounds inwards. For classes modulo
+five only the first five integers in a row need be tested.
+
+Keep lattice sites outside $T_0$ which are individually safe
+to adjoin. Join two when safe together. Any actual choice is
+contained in a maximal clique. To list the maximal cliques we
+use the Bron--Kerbosch algorithm with pivoting \cite{BK}.
+Maintain the possible and excluded common neighbours of a partial
+clique, initially all vertices and the empty set. Choose a pivot
+in their union.
+A maximal extension avoiding excluded vertices must use a possible
+vertex outside the pivot's open neighbourhood, possibly the pivot
+itself, since otherwise the pivot could be added. Branch on each
+such vertex, intersecting the two sets with its neighbourhood and
+then moving that vertex from possible to excluded on return.
+Output at two empty sets.
+
+Pairwise compatibility suffices. Indeed fan the hull from
+an interior point of $T_0$. Each fan triangle lies in the hull
+of $T_0$ with at most two adjoined sites. The programs also
+check the clique hulls directly. In the witness case discard
+cliques with no witness. Drop contained lists and take lattice
+hulls. The programs check lattice convexity or
+complete the list by taking all lattice sites of its hull.
+Every possible site set is contained in one of these lists.
+To represent the actual configuration in the system below, set
+$a_x=y_x=0$ at sites outside the actual projection and $p_b=f_b=0$
+at bases absent from it. Required real sites and the panel are
+unchanged when the list is enlarged.
+
+
+\subsection{One integer system per list}
+For a list $C$ write $b(x)=x\bmod q$. Use the following integer
+variables, including binary variables as indicated.
+\begin{itemize}
+\item For each base $b$ modulo $q$ in the list, $0\le p_b\le q$
+counts the $q$-classes of $A$ above it and $f_b={\bf1}_{p_b=q}$.
+Equivalently $q f_b\le p_b\le q-1+f_b$.
+\item For $x\in C$ let $0\le y_x\le s$ count global marks at
+$x$, and let $a_x$ indicate membership of $x$ in $D_0$.
+\end{itemize}
+Require $p_b\ge1$ for bases of the panel, $a_x=1$ on required
+real sites, $y_x\le s a_x$ and $\binom{q+2}3\le\sum p_b\le Q$.
+Over any base modulo $s$ the sum of the $y_x$ is at most $s$.
+We have $p_b\le\sum_{b(x)=b}y_x$ by the first-mark property.
+For each nonempty subset $U$ over $b$ we also have
+\begin{equation}\label{vertical}
+                    \sum_{x\in U}y_x\le |U|p_b+f_b .
+\end{equation}
+Indeed an excess at a site requires a vertical $q$-chord there,
+in which case $p_b=q$. Two such sites over $b$ give a covering
+slice by interpolating between their chords, since their bases
+are separated by a positive multiple of $q$ primitive steps.
+This is excluded in part 2 by hypothesis, and in parts 1 and 3
+by a transverse chord of the other hull.
+
+Take all maximal rows $X_i=X_0+i u$ of $C$, $u$ primitive,
+$0\le i\le h_0$, $h_0\ge2$. In subscripts use $i$ for $X_i$.
+For $i<k<j$ write $d=j-i$, $r=j-k$, $t=k-i$.
+When $a_i=a_j=1$, real vertical length at $k$ is at least
+$(r y_i+t y_j)/d-1$. Taking its floor, clipped at $q$, gives
+\begin{equation}\label{inter}
+             r y_i+t y_j-dp_{b(k)}\le 2d-1 .
+\end{equation}
+Even for two counts $s$ the required lower bound on $p_{b(k)}$
+does not exceed $q$. We keep the slack in \eqref{inter} from
+using real lengths at the ends and rounding once in the middle. For absent
+endpoints add to the right side
+$(st-2d+1)_+(1-a_i)+(sr-2d+1)_+(1-a_j)$, valid since
+the corresponding mark count vanishes.
+
+For $j-i=qL$, $L>0$, $b=b(i)=b(j)$ and
+$k=i+mL$, $1\le m<q$, impose
+\begin{equation}\label{unwrap}
+               y_i+y_j\le p_b+2f_b+p_{b(k)} .
+\end{equation}
+If $p_b<q$, cut the two intervals of integer heights at a common
+missing residue and shift one by a multiple of $q$ to put them
+in the same period. They have at least $y_i+y_j-p_b$ common
+heights. In the original coordinates the corresponding pairs
+differ by the same multiple of $q$ vertically and interpolate
+to distinct residues at $k$. For $p_b=q$, at most one endpoint
+has more than $q$ marks. If both counts are positive, interpolation
+gives length at least $\min(y_i,y_j)-1$, which suffices since
+the larger count is at most $q+1$. With a zero count the bound
+is immediate.
+
+For $h_0\ge q$ let $B$ be the set of bases modulo $q$ on the row
+and $B_2$ the bases repeated there. In the tests at four and
+in part 3 impose $\sum_B p_b\le q^2-1$ by the height lemma
+on the other hull. The triangle tests at five allow the full $q^2$.
+For $T=B,B_2$ in every case impose
+\begin{equation}\label{rowplane}
+    \sum_{i:b(i)\in T} y_i\le
+    \sum_{b\in T} p_b+\frac{2q+1}{q^2}\sum_{b\in B}p_b .
+\end{equation}
+In the vertical plane over this actual row all global marks are
+local $s$-firsts. At most the first sum on the right are local
+$q$-firsts among the selected marks. All remaining marks together
+are bounded by the local increase, hence by the second term
+by planar comparison. The step is primitive so the intrinsic
+plane congruences are exactly the ambient ones.
+
+\subsection{Exact exclusions}
+In the triangle cases exclude $\sum y_x-2\sum p_b\ge1$.
+In part 3 exclude $13\sum y_x-24\sum p_b\ge1$.
+Since $\sum y_x=N_s(A)$ these are exactly the required tests.
+For clarity, the supplied trees certify an upper bound for an
+integer linear objective $c z$ with rows $Az\le b$ and a box
+$l\le z\le u$. Each node either splits an integer coordinate at
+$k$ into $\le k$ and $\ge k+1$ within its range or supplies a
+nonnegative integer vector $\lambda$ of row weights. In the latter
+case check
+\[
+ \lambda b+\sum_j\max\{l_j e_j,u_j e_j\}<10^9,\qquad
+                       e=10^9 c-\lambda A .
+\]
+This certifies $cz<1$ throughout the feasible part of the box.
+The rows include the basic bounds, the two interpolation
+tests \eqref{inter} and \eqref{unwrap}, and the inequalities
+\eqref{vertical} and \eqref{rowplane} with the specified plane cap. The lists, required sites
+and panel determine all row coefficients and variable bounds.
+The program \texttt{verify.py} reconstructs them and checks
+both children of every split and the strict integer comparison
+at every leaf. The totals are $8194$ systems,
+$7{,}878{,}746$ rows besides variable bounds and $22{,}024$ nodes.
+The check needs no optimisation software. This proves
+Proposition~\ref{columns}.
+
+\section{Assembly through the flag}\label{sec:assembly}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We have proved \eqref{goal} for the pairs \eqref{range}.
+Indeed the volume and interval bounds of Section~\ref{sec:bounds}
+leave just the indicated finite ranges. Section~\ref{sec:lists}
+disposes of gap two and of the cases with several spanning
+sections for $q\ge6$. Section~\ref{sec:solo} treats the remaining
+cases with one spanning section for $q\ge6$.
+Sections~\ref{sec:small} and
+\ref{sec:columns} exclude failure at four and five. These are
+all possibilities by \eqref{threshold}.
+
+For pairs outside \eqref{range}, the results in Section~1
+either give Theorem~\ref{main} directly or give the comparison
+$N_s(A)/s^3\le N_q(A)/q^3$ for every finite lattice-convex
+$A\subset\Z^3$. In the latter case apply it to the lattice
+points of each $P_i$. By \eqref{disjoint},
+\[
+             \sum_i N_s(P_i)\le (s/q)^3\sum_i N_q(P_i)\le s^3 ,
+\]
+which is \eqref{goal}. When $s=q$, \eqref{goal} follows from
+\eqref{disjoint} alone.
+
+\newpage
+It remains to deduce the product from \eqref{goal}. For the flag
+in Section~\ref{sec:flag} write
+$F_i(j)=\#\{X+j\Gamma_i:X\in K\cap\Lambda\}$.
+By \eqref{flag}, $F_i(q_i)=F_{i-1}(q_i)$.
+At rank three $F_3(s)$ adds the $s$-counts of the individual
+horizontal sections. Summing \eqref{goal} over the $q$ height
+residues gives $F_3(q_3)\le q_4 q_3^3$.
+At ranks one and two split into cosets of $\Gamma_i$ and
+translate the nonempty lattice sections to that lattice.
+Different cosets remain disjoint modulo $j\Gamma_i$. The
+interval count in rank one and the planar comparison in rank
+two therefore give
+\[
+             F_i(q_i)\le(q_i/q_{i+1})^i F_i(q_{i+1})
+                         \qquad(i=1,2).
+\]
+Consequently
+\[
+ \#(K\cap\Lambda)=F_0(q_1)
+       \le (q_1/q_2)(q_2/q_3)^2 q_4 q_3^3
+       =q_1q_2q_3q_4 .
+\]
+This completes the proof.
+\end{proof}
+
+\begin{thebibliography}{BHHL}
+\raggedright
+\bibitem[AH]{AH}
+I.~Aliev and M.~Henk, \emph{Minkowski's successive minima in convex
+and discrete geometry}, Commun. Math. \textbf{31} (2023), no.~2,
+35--59. \doi{10.46298/cm.11155}.
+
+\bibitem[A1]{two}
+W.~Aquila, \emph{Discrete monotonicity of residue counts: failure from rank four,
+and the moduli $2$ and $3$ in rank three}, preprint (2026),
+\noteurl{new-discrete-monotonicity}.
+
+\bibitem[A2]{four}
+W.~Aquila, \emph{Residue classes of separated convex sets modulo three and four,
+and the Betke--Henk--Wills inequality for $q_4=3$}, preprint, version 2 (2026),
+\noteurl{new-betke-henk-wills-dimension-four}.
+
+\bibitem[A3]{three}
+W.~Aquila, \emph{Discrete monotonicity in rank three for the moduli three and four},
+preprint (2026), \noteurl{new-discrete-monotonicity-rank-three}.
+
+\bibitem[M]{M}
+W.~Aquila, \emph{A missed residue class costs a dimension: residue counts of
+lattice-convex sets in ranks two and three}, preprint (2026),
+\noteurl{new-missed-residue-class}.
+
+\bibitem[P]{planar}
+W.~Aquila, \emph{A sharp three-term inequality for the residue counts of planar
+lattice-convex sets}, preprint (2026), \noteurl{new-planar-residue-counts}.
+
+\bibitem[E]{E}
+W.~Aquila, \emph{Eventual monotonicity of normalised residue counts in every
+fixed rank and the Betke--Henk--Wills inequality when the last successive
+minimum is small}, preprint (2026), \noteurl{new-eventual-discrete-monotonicity}.
+
+\bibitem[BHW]{BHW}
+U.~Betke, M.~Henk and J.~M.~Wills, \emph{Successive-minima-type inequalities},
+Discrete Comput. Geom. \textbf{9} (1993), 165--175.
+\doi{10.1007/BF02189316}.
+
+\bibitem[BHHL]{BHHL}
+C.~Bey, M.~Henk, M.~Henze and E.~Linke, \emph{Notes on lattice
+points of zonotopes and lattice-face polytopes}, Discrete Math.
+\textbf{311} (2011), 634--644. \doi{10.1016/j.disc.2011.01.006}.
+Numbering follows \arx{1006.5574v2}.
+
+\bibitem[BK]{BK}
+C.~Bron and J.~Kerbosch, \emph{Algorithm 457: Finding all cliques
+of an undirected graph}, Commun. ACM \textbf{16} (1973), 575--577.
+\doi{10.1145/362342.362367}.
+
+\bibitem[Er]{Er}
+L.~Eriksson, \emph{Truncated minima, coset collapse and cone
+compression for the Betke--Henk--Wills conjecture}, working paper,
+\href{https://airr.science/papers/ARR-2026-1KSSM69MYG985A2A/ARR-2026-1KSSM69MYG985A2A-v1.pdf}{AIRR ARR-2026-1KSSM69MYG985A2A},
+version~1 (26 December 2026).
+
+\bibitem[F]{Fang}
+Y.~Fang, \emph{Four-dimensional lattice-point bounds for separated moduli and
+the pairs $(2,3)$ and $(3,5)$}, preprint (2026), \doi{10.5281/zenodo.24596241}.
+
+\bibitem[Ma1]{Mal}
+R.-D.~Malikiosis, \emph{A discrete analogue for Minkowski's second theorem
+on successive minima}, Adv. Geom. \textbf{12} (2012), 365--380.
+Numbering follows \arx{1001.3729v1}.
+
+\bibitem[Ma2]{ell}
+R.-D.~Malikiosis, \emph{Lattice-point enumerators of ellipsoids},
+\arx{1202.3876v1} (2012).
+
+\bibitem[K1]{perm}
+Kiwi repository of A.~V\'azquez Velasco, \emph{Sharp lattice-point bound and exact successive
+minima for generalized permutohedra}, \kiwi{s0664-bhw-generalized-permutohedra}{S0664},
+proof draft (2026).
+
+\bibitem[K2]{zono}
+Kiwi repository of A.~V\'azquez Velasco, \emph{Sharp Ehrhart coefficient bounds for lattice
+zonotopes}, \kiwi{r283-sharp-zonotope-ehrhart}{R283}, proof draft (2026).
+
+\bibitem[K3]{shift}
+Kiwi repository of A.~V\'azquez Velasco, \emph{Three congruent ellipsoids obstruct simultaneous
+lattice translation}, \kiwi{r352-malikiosis-simultaneous-translations}{R352},
+proof draft (2026).
+
+\bibitem[W1]{W1}
+C.~Wang, \emph{Quantitative stability of the Betke--Henk--Wills conjecture},
+preprint (2026), \arx{2602.06662v2}.
+
+\bibitem[W2]{W2}
+C.~Wang, \emph{Local stability and quantitative bounds for the
+Betke--Henk--Wills conjecture}, preprint (2026), \arx{2603.00007v2}.
+The article itself is headed \emph{Quantitative stability of the
+Betke--Henk--Wills conjecture}.
+
+\bibitem[X]{Xue}
+F.~Xue, \emph{The discrete monotonicity property in rank two}, preprint (2026),
+\arx{2610.39026}.
+\end{thebibliography}
+\end{document}
