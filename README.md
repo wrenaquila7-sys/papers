@@ -4,6 +4,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
+| The thinnest ball covering in three dimensions with at most three sites per period | deposit pending | 2026-12-28 | [papers/new-ball-covering-three-sites](papers/new-ball-covering-three-sites) |
 | Ball coverings with the triangulation type of the lattice A<sub>d</sub><sup>*</sup> and the body-centred cubic covering | deposit pending | 2026-12-28 | [papers/new-bcc-triangulation-type-coverings](papers/new-bcc-triangulation-type-coverings) |
 | The Betke-Henk-Wills inequality in dimension four | deposit pending | 2026-12-27 | [papers/new-betke-henk-wills-inequality-dimension-four](papers/new-betke-henk-wills-inequality-dimension-four) |
 | Sharp Rényi entropy bounds for sums of two independent copies of a log-concave variable | deposit pending | 2026-12-27 | [papers/new-renyi-entropy-sums-real-orders](papers/new-renyi-entropy-sums-real-orders) |

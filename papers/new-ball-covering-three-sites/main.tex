@@ -1,0 +1,612 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The thinnest ball covering in three dimensions with at most three sites per period},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Discrete geometry, December 2026},
+  pdfkeywords={sphere covering, periodic set, body-centred cubic lattice, 52C17, 52C07}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm{d}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\vol}{vol}
+\renewcommand{\datename}{\textit{Dated}}
+\title[Ball coverings with three sites per period]{The thinnest ball covering in three dimensions\\
+  with at most three sites per period}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{52C17, 52C07}
+
+\begin{document}
+\begin{abstract}
+The least density of a periodic covering of Euclidean three-space by
+equal balls with at most three centres per period is \(5\sqrt5\,\pi/24\).
+The body-centred cubic lattice attains this value. The cases of one and
+two centres are due to Bambah and to Bambah and Woods, respectively.
+For three centres we argue by contradiction. If the short periods
+span a line, the Delaunay tetrahedra fill triangular prisms. If they
+span a plane, we first rule out a layer covering its own plane.
+A four-way tie for the nearest site then bounds the area per site
+in a layer. Four points on the boundary of the holes give bounds
+on sums of consecutive layer gaps.
+\end{abstract}
+\maketitle
+
+\section{The determinant bound}\label{sec:det}
+
+Let \(L\) be a full-rank lattice in \(\R^3\), with determinant
+\(W=\det L\) equal to the volume of a fundamental region. A periodic
+point set with \(m\) sites per period is a union of \(m\) distinct cosets
+of such a lattice. We ask that the closed unit balls about these sites
+cover every point at least once. The covering density is \(4\pi m/(3W)\).
+Put
+\[
+ S=\frac{32}{5\sqrt5}.
+\]
+This is the volume per site of the body-centred cubic lattice at
+covering radius one.
+
+\begin{theorem}\label{thm:three}
+If the closed unit balls centred at \(L\cup(L+p)\cup(L+q)\) cover \(\R^3\), then
+\[
+                         W\le 3S .
+\]
+Among periodic coverings with at most three sites per period the least
+density is \(5\sqrt5\,\pi/24\).
+\end{theorem}
+
+Bambah \cite[Theorem~1, pp.~25--26]{B} proved \(W\le S\) for a
+lattice covering. Bambah and Woods \cite[p.~321, Section~1]{BW} recall this normalisation and
+prove \(W\le 2S\) for a lattice and a translate. Thus the first assertion
+of Theorem~\ref{thm:three} gives the lower bound in the second for
+the remaining case \(m=3\). The determinant assertion allows coincident
+cosets. For attainment, take the body-centred cubic covering
+\[
+ \frac{2}{\sqrt5}\bigl(2\mathbb Z^3\cup((1,1,1)+2\mathbb Z^3)\bigr)
+\]
+and use any sublattice of index three as the period lattice.
+
+The corresponding assertion for general coverings is conjectural
+\cite[p.~51, Conjecture~5]{BMP}. For that problem the simplex bound
+of Coxeter, Few and Rogers \cite[p.~147]{CFR} gives
+\(1.432282\) to six decimal places. See also B\"or\"oczky
+\cite[Theorem~8.2.1, p.~222]{Bo}. Counting tetrahedra at the vertices
+gives lower bounds \(>1.43271779978\) in \cite[Theorem~1]{A} and
+\(>1.433001\) in Eriksson \cite[Theorem~1]{E}.
+
+Pullagurla \cite[Theorem~1 and Remark~2(c)]{P} gives exact covering
+data for three Frank--Kasper point sets and reports numerical searches
+with up to six cosets, which found no thinner covering than the
+body-centred cubic lattice. Of the one-site and two-site theorems, only
+the former is needed to prove \(W\le3S\). We use it to rule out a
+layer covering its own plane in Section~\ref{sec:layers}.
+
+\subsection*{Short periods}
+Suppose henceforth that \(W>3S\). A small uniform contraction makes
+the covering radius strictly less than one while preserving the strict
+determinant inequality. We can now perturb the two shifts, since the
+covering radius changes by at most the largest displacement. Take
+distinct cosets and give them three colours. Each further generic
+condition below excludes only countably many proper affine subspaces
+of the pair of shifts for fixed \(L\).
+
+Call a nonzero vector of \(L\) short if its length is at most two.
+Three independent short vectors would span a parallelepiped of
+volume at most \(8<3S<W\), whereas the volume is a positive integer
+multiple of \(W\). On the other hand any Delaunay tetrahedron has two
+vertices of one colour, giving a short period. Thus the short vectors
+span a line or a plane.
+
+\subsection*{Triangulation}
+We use an \(L\)-periodic face-to-face Delaunay triangulation without
+additional vertices. We recall the covering argument of
+\cite[Section~2]{A} and specify the triangulation in the presence of ties.
+For a sphere with no site in its open ball take the hull of the sites
+on the sphere. Its radius, when the hull is nonempty, is less than
+one. Lifting \(p\) to \((p,|p|^2)\) gives lower faces of a convex
+hull, by expansion of the sphere equation. Hence these cells meet in
+common faces. For coverage, write \(\mathcal P\) for the set of sites
+and maximise
+\[
+          \operatorname{dist}(c,\mathcal P)^2-|c-x|^2
+\]
+over \(c\) for fixed \(x\). The function tends to \(-\infty\) at
+infinity and locally is the minimum of finitely many affine functions.
+At a maximum the convex hull of the active gradients \(2(x-p)\)
+contains zero, since a separating direction would increase all the
+active functions. Thus \(x\) lies in the hull of the nearest sites.
+Local finiteness follows from the radius bound, so the full-dimensional
+cells cover by closure.
+
+Order the sites lexicographically. In each cell cone from its least
+vertex over the recursively triangulated facets missing that vertex.
+This rule restricts to the same rule on every face, by induction on
+dimension, and translations preserve the order. Each tetrahedron
+inherits the empty circumsphere of its cell.
+
+\section{One short direction}\label{sec:prisms}
+
+Take the short direction as vertical and let \(h\) be the length of
+its primitive period. Projection along this period gives a planar
+lattice of area \(W/h\), as in the projection following Lemma~3
+of Bambah and Woods \cite[p.~323]{BW}. Indeed a primitive period
+extends to a basis. The three projected cosets may be taken distinct,
+with heights in different colours distinct modulo \(h\) for every
+choice of lifts. Each projected site represents a column of spacing
+\(h\).
+
+A tetrahedron must have colour multiplicities \(2,1,1\). Three sites of
+one colour would be collinear and two pairs would give parallel edges.
+The doubled column supplies consecutive sites, since an intermediate
+site would be inside the circumsphere. The circumcentre is at the
+mid-height of the pair. Each of the other two columns supplies its
+nearest representative to that height. Hence both remaining sites
+are strictly between the two heights of the pair.
+
+\subsection*{The prisms}
+The projection of a tetrahedron is a nondegenerate triangle. Over an
+interior point of this triangle the vertical line cuts the tetrahedron
+in a segment whose endpoints are interior to the two faces with three
+colours. Across either face the adjacent tetrahedron uses the very
+same three columns, since its fourth vertex repeats a colour. By local
+finiteness the segments continue in both directions along the whole
+line. It follows that distinct projected triangles have disjoint
+interiors, and they cover the plane.
+
+Fix a triangle. Each choice of doubled column determines at most one
+tetrahedron modulo the vertical period, by the height rule. Over the
+centroid of the triangle the segment has length \(h/3\), since the
+total barycentric weight of the doubled column is \(1/3\). The segments
+fill a period of length \(h\) without interior overlap. Thus there are
+exactly three tetrahedra per vertical period, one for each choice of
+doubled column.
+
+\subsection*{Averaging over the three tetrahedra}
+Let \(K\) be the triangle area and \(B\) the sum of its squared side
+lengths. Four points in a unit ball satisfy
+\[
+ \sum_{r<s}|P_r-P_s|^2=4\sum_r|P_r-\overline P|^2\le16,
+ \qquad \overline P=\tfrac14\sum_r P_r .
+\]
+Average the left side over the three tetrahedra. The horizontal part
+has mean \(5B/3\), each side occurring with multiplicities \(2,2,1\).
+Let \(\alpha,\beta,\gamma\) be the cyclic gaps of the three heights
+modulo \(h\), divided by \(h\), so their sum is one. In units of \(h\)
+the heights for one choice are \(0,\alpha,1-\gamma,1\), up to
+translation. Their six squared differences sum to
+\[
+                  1+2\beta+2\alpha^2+2\gamma^2+\beta^2 .
+\]
+The cyclic mean is \(\tfrac53(1+\alpha^2+\beta^2+\gamma^2)\ge20/9\).
+Using also the triangle area inequality from Heron's formula gives
+\[
+  4\sqrt3 K\le B\le\frac{48}{5}-\frac43 h^2,\qquad
+  2Kh\le\frac{h}{2\sqrt3}\left(\frac{48}{5}-\frac43 h^2\right)\le S .
+\]
+The maximum in the last step is at \(h^2=12/5\).
+
+There are at most six triangles per planar period. Indeed each
+contributes \(\pi\) in corner angles, and disjoint interiors allow
+at most \(2\pi\) at each of the three projected sites, counting
+incidences modulo periods. This count needs no assumption about
+subdivisions of the projected sides. Consequently \(W=h\sum K\le3S\),
+a contradiction.
+
+\section{Two independent short periods}\label{sec:layers}
+
+Let \(M\) be the intersection of \(L\) with the plane spanned by its
+short vectors. Its area \(A=\det M\) is at most four. Take the normal
+to the plane as vertical. Since \(M\) is primitive in \(L\), the
+heights of \(L\) are the multiples of
+\[
+                   H=W/A>3S/A>2 .
+\]
+Take the three coset heights distinct modulo \(H\). In any
+half-open interval of heights of length \(H\) there are then three
+layers, each projecting onto a translate of \(M\). The gaps repeat
+cyclically, though a vertical displacement of \(H\) may be accompanied
+by a horizontal shift. Take distinct horizontal cosets for consecutive
+layers. We may also assume that no horizontal difference between sites
+in consecutive layers is perpendicular to any nonzero vector of \(M\).
+
+Let \(g\) be a largest gap, with preceding and following gaps \(u,v\).
+Then
+\[
+                  u+g+v=H,\qquad g\ge H/3>S/A .
+\]
+Write \(R\) for the planar covering radius of \(M\). A layer covers
+its own plane if and only if \(R\le1\).
+
+\subsection*{A layer covering its plane}
+Suppose \(R\le1\). The planar lattice bound is
+\[
+                  A\le A_0R^2,\qquad A_0=3\sqrt3/2 .
+\]
+Indeed a Delaunay triangle has area at least \(A/2\) by integrality
+and at most \(3\sqrt3 R^2/4\) by the equilateral maximum for a given
+circumradius. Hence \(H>3S/A_0>3\) and \(g>1\).
+
+We claim that \(u+g>2\) and \(g+v>2\). If \(u+g\le2\), then
+\(g\ge v\ge H-2\). The layer between the gaps \(g,v\) must by itself
+cover every parallel slice at distance less than \(H-3\) from its
+plane, since the other layers are more than one away. The same holds
+with \(u,v\) exchanged if \(g+v\le2\). Thus \(H-3\le t=\sqrt{1-R^2}\)
+in either case, giving
+\[
+ W=AH\le A_0(1-t^2)(3+t)\le A_0(3+1/12)<3S
+\]
+by \(t-3t^2\le1/12\). This proves the claim.
+
+On any vertical line, take the union of the intervals cut out by
+balls at or below the lower endpoint layer of \(g\), and the analogous
+union at or above the upper endpoint layer. Both unions are closed
+by local finiteness, both are nonempty and together they cover the
+line. They must meet. The two strict inequalities just proved allow
+only the endpoint layers to meet across the gap. The two overlapping
+intervals cover the segment between the layer heights, since each
+contains its own layer height.
+
+We now use the slab repetition in the proof of Bambah and Woods
+\cite[Lemma~1, pp.~321--322]{BW}. Translate this slab by all integer
+multiples of a vector taking the lower layer onto the upper one. This
+gives a lattice covering of determinant \(Ag>S\), contrary to Bambah's
+lattice theorem \cite[Theorem~1, pp.~25--26]{B}.
+
+\subsection*{Holes in a layer}
+We are left with \(R>1\). Call the complement of the closed unit
+disks about the sites in a layer its holes. The vertical line through
+a hole misses every ball of that layer. The same closed-union
+argument forces an overlap on this line between a lower layer and an
+upper one. Only the immediate neighbours can meet, since every three
+consecutive gaps sum to \(H>2\). Applying this at every layer shows
+that any two consecutive gaps sum to at most two. In particular
+\[
+                  H\le3,\qquad A>S,\qquad u,v\le1 ,
+\]
+the last inequalities following from maximality of \(g\).
+
+\begin{lemma}\label{lem:cut}
+In the case of holes, \(A<16/5\).
+\end{lemma}
+
+\begin{proof}
+Take the endpoint layers of \(g\) at heights \(0,g\). For
+\[
+              z\in I=(1-u,g+v-1)\subseteq(0,g)
+\]
+only those two layers can meet the slice at height \(z\). The interval
+has length \(H-2>0\). Each layer must contribute since the other has
+holes.
+
+Let \(a\le b\) be the successive minima of \(M\), so \(b\le2\) and
+\(ab\ge A\). No three closed unit disks of one layer have a common
+point. Three collinear sites have span at least \(2a>2\), since
+\(a\ge A/2>1\). Three noncollinear sites have triangle area at least
+\(A/2>A_0/2\), impossible inside a unit disk. Also any two sites of
+one layer with intersecting disks differ by a primitive vector,
+since \(2a>2\). Compare Bambah and Woods
+\cite[Lemmas~3(a), 3(b) and 4]{BW}.
+
+\smallskip
+\noindent\emph{A four-way tie.}
+At each \(z\in I\) divide the plane into cells according to the
+nearest three-dimensional site. These are power cells, obtained by
+minimising
+\[
+                  |x-p|^2+(z-h)^2
+\]
+over sites \((p,h)\) in the two layers. Each cell is contained in
+the unit disk about \(p\), by coverage. Only finitely many cells can
+meet a given bounded region, uniformly in \(z\). In each layer the
+cells are translates under \(M\), with one cell per period. Each
+has interior, since the opposite layer misses an open set and the
+bisectors in the given layer are locally a finite family of lines
+among the candidate sites.
+
+Suppose no four sites tie for nearest anywhere in these slices.
+Three collinear projections cannot tie for nearest. After subtraction
+of \(|x|^2\), the affine function for the middle site would be a
+convex combination of the outer two, by its gradient and equality at
+the tie. Its cell could have no interior. Thus every triple tie has
+noncollinear projections and is an ordinary trivalent vertex. Every
+edge separates two cells.
+
+We give the persistence argument in detail. Fix a height in \(I\).
+Work in a compact period window enlarged by a margin, with all
+translates of cells meeting the window included. Only finitely many
+labels can occur there. Each vertex persists locally with the same
+three labels, by the nonsingular linear bisector equations and the
+strict inequalities against the other candidates. No new vertices
+can appear modulo periods at heights tending to the fixed one.
+Otherwise a subsequence, translated into the window, has constant
+labels and a limit which is a nearest triple, already accounted for
+by the unique solution of those equations. Two distinct vertices
+cannot coalesce without a fourth nearest site. For two given site
+labels the common edge is a bounded segment by convexity, and its
+endpoints are the two triple vertices with these labels. Hence edges
+and their labels persist as well. By connectedness the edge orbits
+with their labels are constant throughout \(I\).
+
+Euler's formula on the planar torus and trivalence now give two cells,
+four vertices and six edges per period. One may count on a sufficiently
+large multiple of the period and divide. Each vertex has exactly one
+incident edge between cells from the same layer, since three sites of
+one layer cannot tie. There are exactly two orbits of such edges.
+Put \(s_l=\sqrt{1-l^2/4}\).
+
+If each layer has one such orbit then \(z\le s_a\) and
+\(g-z\le s_a\) throughout \(I\), since the two balls of each pair
+meet in the slice. Taking the respective limits at the upper and
+lower endpoints yields \(H+g-2\le2s_a\). As \(g\ge H/3\) and
+\(A\le 2a\), we obtain
+\[
+ 2S<2AH/3\le A(1+s_a)
+ \le4\sqrt{1-s_a^2}(1+s_a)\le3\sqrt3<2S .
+\]
+The maximum occurs at \(s_a=1/2\).
+
+If both orbits belong to one layer, the corresponding difference
+vectors are independent. Parallel vectors would be the same primitive
+vector up to sign and would give the same edge orbit, by translation
+and convexity of the cells. Thus at least one vector has length at
+least \(b\). The interval \(I\) lies on one side of this layer within
+distance \(s_b\), so \(H-2\le s_b\). As \(A\le b^2\), we get
+\[
+ 3S<W\le A(2+s_b)\le4(1-s_b^2)(2+s_b)\le17/2<3S ,
+\]
+using \(s_b-2s_b^2\le1/8\). Both possibilities are excluded. This
+proves that a four-way tie occurs.
+
+\smallskip
+\noindent\emph{The area at the tie.}
+There must be two sites from each layer. Their two same-layer
+difference vectors are independent. Otherwise they are the same
+primitive vector up to sign. Orienting both alike, the bisectors
+through the tie would force the horizontal difference of the two
+initial sites to be perpendicular to that vector, excluded by the
+choice of shifts.
+
+At the tie height \(z\) these vectors have lengths at most
+\(2\sqrt{1-z^2}\) and \(2\sqrt{1-(g-z)^2}\), respectively. Therefore
+\[
+ A\le4\sqrt{(1-z^2)(1-(g-z)^2)}
+ \le4-2\bigl(z^2+(g-z)^2\bigr)\le4-g^2 .
+\]
+Since \(g>S/A\), we have \(A^2(4-A)>S^2\). The left side decreases
+on \(A>S>8/3\) and equals \(S^2\) at \(A=16/5\).
+\end{proof}
+
+\section{Four points on the planar torus}\label{sec:torus}
+
+Suppose that \(S<A\le16/5\) and \(M\) has two independent periods
+of length at most two. Write
+\[
+              D=A/4,\qquad \frac{8}{5\sqrt5}<D\le\frac45 .
+\]
+Choose a shortest vector \(2U\) and a shortest vector \(2V\)
+independent of it, of lengths \(2x,2y\), respectively. They form
+a basis since the index \(|\det(2U,2V)|/A\le4/A<2\). Change a
+sign so that \(k=U\cdot V\ge0\). From \(|V-U|\ge y\) and the
+area identity we have
+\[
+     D\le x\le y\le1,\qquad 0\le k\le x^2/2,\qquad
+     k^2+D^2=x^2y^2 .
+\]
+Let \(s=\sqrt{1-x^2}\), \(t=\sqrt{1-y^2}\), and take unit normals
+\(n,m\) in the plane to \(U,V\), respectively. Our four test points,
+counted with repetitions, are
+\[
+                   X_1^\pm=U\pm s n,\qquad X_2^\pm=V\pm t m .
+\]
+These are intersections of the unit circles at \(0,2U\) and at
+\(0,2V\), respectively. They are in the closure of the holes of \(M\).
+Indeed the disk argument in Lemma~\ref{lem:cut} excludes any third
+disk, and even at a tangency there are exterior points arbitrarily
+nearby.
+
+Bambah and Woods \cite[Case~1, Subcase~(i), pp.~328--329]{BW}
+use the same four points modulo their projected lattice to estimate
+the diameter of a hole. Their representatives give both pairs the
+same midpoint, in the class \(U+V\) below. Here we allow independent
+lattice translations of the four points.
+
+\begin{lemma}\label{lem:four}
+For any point \(p\) in the plane, with \(\xi\) uniform on the four
+test points,
+\begin{equation}\label{eq:four}
+             D^2\bigl(1-\E\operatorname{dist}(\xi,p+M)^2\bigr)
+                 \le\frac{64}{125}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:three} assuming Lemma~\ref{lem:four}]
+The only remaining case is that of holes in Section~\ref{sec:layers},
+where Lemma~\ref{lem:cut} gives the required area range. Translate
+the layer between any two consecutive gaps to \(M\) at height zero.
+Write \(G\) for their sum, and \(p+M,q+M\) for the horizontal
+projections of the neighbouring layers. At every point \(\xi\) of a
+hole the vertical overlap proved in Section~\ref{sec:layers} requires both planar
+distances to be at most one and
+\[
+ G\le\sqrt{1-\operatorname{dist}(\xi,p+M)^2}
+      +\sqrt{1-\operatorname{dist}(\xi,q+M)^2}.
+\]
+These inequalities extend by continuity to the four test points.
+Average and apply Jensen's inequality to each square root.
+By \eqref{eq:four} each mean is at most \(8/(5\sqrt5 D)=S/A\).
+Adding \(G\le 2S/A\) over the three layers gives \(2H\le6S/A\),
+contrary to \(W>3S\).
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:four}]
+Put \(X=x^2,\ Y=y^2\) and
+\[
+       P=1-X+Y-2Ds/x,\qquad Q=1-Y+X-2Dt/y .
+\]
+For each test point choose a representative modulo \(M\) nearest
+to \(p\). Write the pairs as \(C_i\pm r_i\), \(i=1,2\). Minimising
+the average squared distance to a common centre shows that the average
+in \eqref{eq:four} is at least
+\[
+             F=\tfrac12(|r_1|^2+|r_2|^2)+\tfrac14|C_1-C_2|^2 .
+\]
+If \(F\ge1/5\) the result follows from \(D\le4/5\). Otherwise both
+\(|r_i|<\sqrt{2/5}\).
+
+\smallskip
+\noindent\emph{Centre classes.}
+Each centre belongs modulo \(M\) to one of the four classes in the
+following table. The entries are lower bounds in terms of the class
+of the respective centre.
+\begin{equation}\label{eq:table}
+\begin{array}{c|cccc}
+       &0&U&V&U+V\\ \hline
+ |r_1|^2&1&1-X&P+X-2k&P\\
+ |r_2|^2&1&Q+Y-2k&1-Y&Q
+\end{array}
+\end{equation}
+Indeed \(r_1=sn+iU+jV\) and \(C_1\equiv U+iU+jV\bmod M\)
+for integers \(i,j\), by taking the half-difference and half-sum
+of the two translates. If \(|j|\ge2\), the normal component of
+\(r_1\) has magnitude at least \(2D/x-s>\sqrt{2/5}\), using
+\(D>7/10\) and \(s<\sqrt{51}/10\). With \(|j|\le1\), if
+\(|i|\ge2\) the tangential component has magnitude at least
+\(2x-k/x\ge3x/2\ge3D/2>\sqrt{2/5}\). Thus \(i,j\) are in
+\(\{0,\pm1\}\). Bounding the cross terms from below in
+\[
+ |r_1|^2=1-X+i^2X+j^2Y+2ijk+2js(n\cdot V),
+ \qquad |n\cdot V|=D/x ,
+\]
+gives the first row. Interchange \(U,V\) for the second row, using
+also \(k\le y^2/2\). In particular neither centre is in the zero
+class.
+
+Different centre classes have distance at least \(x\), since twice
+the difference is a nonzero lattice vector. For classes \(U,V\)
+the difference has the form \(iU+jV\) with both coefficients odd.
+In this case we have the stronger bound
+\[
+       |iU+jV|^2\ge i^2X+j^2Y-2|ij|k\ge X+Y-2k ,
+\]
+since \(X,Y\ge k\) and \(i^2+j^2\ge2|ij|\).
+
+\smallskip
+\noindent\emph{The nine pairs.}
+We list the classes in row order. First suppose that the first
+class is \(V\) or \(U+V\), and the second \(U\) or \(U+V\).
+As \(X,Y\ge2k\), the entries in \eqref{eq:table} give
+\[
+             1-F\le 1-(P+Q)/2=D(s/x+t/y).
+\]
+Put \(x=\cos\alpha,\ y=\cos\beta\) with both angles in
+\([0,\pi/2)\). Then \(D(s/x+t/y)\le\sin(\alpha+\beta)\), since
+\(D\le xy\), and
+\[
+ \cos(\alpha+\beta)=2xy-\cos(\alpha-\beta)\ge2D-1>0 .
+\]
+Hence \(1-F\le2\sqrt{D(1-D)}\).
+
+For the pair \(V,V\) we have
+\[
+         1-F\le k+Ds/x\le\sqrt{x^2-D^2}+Ds/x .
+\]
+With \(\cos\alpha=x,\ \cos\beta=D/x\) the right side is
+\(\sin(\alpha+\beta)\), bounded as above. The pair \(U,U\) follows
+by exchanging \(x,y\). In all six cases
+\[
+          D^2(1-F)\le 2\sqrt{D^5(1-D)}\le64/125 ,
+\]
+since \(D^5(1-D)\) increases up to \(5/6\).
+
+For \(U,V\), use the stronger bound on the centre distance to obtain
+\[
+ 1-F\le\frac{X+Y}{2}-\frac{X+Y-2k}{4}
+         =\frac{X+Y+2k}{4}\le\frac34 .
+\]
+This gives \(D^2(1-F)\le12/25<64/125\).
+
+For \(U+V,V\), using \(|C_1-C_2|\ge x\) gives
+\[
+            1-F\le 1-\frac{P+1-Y}{2}-\frac X4=\frac X4+\frac{Ds}{x}.
+\] For \(U,U+V\) the difference belongs to
+\(V+M\), so has length at least \(y\), since twice the difference
+is a lattice vector independent of \(2U\). Thus
+\(1-F\le Y/4+Dt/y\). For \(Z=X\) or \(Y\) we have
+\[
+      Z/4+D\sqrt{(1-Z)/Z}\le D^2/4+\sqrt{1-D^2}.
+\]
+Indeed the derivative on \(D^2<Z<1\) is
+\(1/4-D/(2Z^{3/2}\sqrt{1-Z})<0\), since \(Z^{3/2}\sqrt{1-Z}<1<2D\).
+After multiplication by \(D^2\)
+the right side increases up to \(D=4/5\) on our interval, since
+even \(D^2\sqrt{1-D^2}\) increases there. Its endpoint value is
+\(304/625<64/125\). This exhausts the pairs and proves
+\eqref{eq:four}.
+\end{proof}
+
+\subsection*{Acknowledgement}
+We thank Fei Xue for suggesting a direct attack on the body-centred cubic covering.
+
+\begin{thebibliography}{99}
+
+\bibitem{A}
+W.~Aquila,
+\href{https://hexagonmath.org/pdf/2612.08801}{\emph{An improved lower
+bound for the density of ball coverings in three dimensions}},
+hexagon:2612.08801, December 2026.
+
+\bibitem{B}
+R.~P. Bambah,
+\href{https://insa.nic.in/writereaddata/UpLoadedFiles/PINSA/Vol20_1954_1_Art04.pdf}{\emph{On
+lattice coverings by spheres}},
+Proc. Nat. Inst. Sci. India \textbf{20} (1954), 25--52.
+
+\bibitem{BW}
+R.~P. Bambah and A.~C. Woods,
+\href{https://doi.org/10.4064/aa-18-1-321-336}{\emph{The thinnest
+double lattice covering of three-spheres}},
+Acta Arith. \textbf{18} (1971), 321--336.
+
+\bibitem{Bo}
+K.~B\"or\"oczky, Jr.,
+\href{https://doi.org/10.1017/CBO9780511546587.010}{\emph{Packings and
+coverings by unit balls}}, Chap.~8 of \emph{Finite Packing and
+Covering}, Cambridge University Press, Cambridge, 2004, 220--242.
+
+\bibitem{BMP}
+P.~Brass, W.~O.~J. Moser and J.~Pach,
+\href{https://doi.org/10.1007/0-387-29929-7}{\emph{Research Problems
+in Discrete Geometry}}, Springer, New York, 2005.
+
+\bibitem{CFR}
+H.~S.~M. Coxeter, L.~Few and C.~A. Rogers,
+\href{https://doi.org/10.1112/S0025579300002059}{\emph{Covering space
+with equal spheres}}, Mathematika \textbf{6} (1959), 147--157.
+
+\bibitem{E}
+L.~Eriksson,
+\href{https://airr.science/papers/ARR-2026-3Y73FJGZ6K8CJBV4/ARR-2026-3Y73FJGZ6K8CJBV4-v1.pdf}{\emph{A
+strict improvement of the simplex bound for covering Euclidean
+three-space by equal balls}}, AIRR, ARR-2026-3Y73FJGZ6K8CJBV4,
+26 December 2026.
+
+\bibitem{P}
+A.~R. Pullagurla,
+\href{https://doi.org/10.5281/zenodo.24611091}{\emph{Exact covering
+data for three Frank--Kasper point sets, and certificates for the initial
+steps of the lattice covering problem in dimension 7}},
+Zenodo, 28 November 2026.
+
+\end{thebibliography}
+\end{document}
