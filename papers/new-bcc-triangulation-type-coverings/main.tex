@@ -1,0 +1,2145 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Ball coverings with the triangulation type of the lattice Ad* and the body-centred cubic covering},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Discrete geometry, December 2026},
+  pdfkeywords={sphere covering, lattice covering, Delaunay triangulation, body-centred cubic lattice, uniform stability, 52C17, 52C07}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Lam}{\Lambda}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\defect}{def}
+\renewcommand{\datename}{\textit{Dated}}
+\title[Ball coverings of the type of $A_d^*$]{Ball coverings with the
+  triangulation type of the lattice $A_d^*$\\
+  and the body-centred cubic covering}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{52C17, 52C07}
+
+\begin{document}
+\begin{abstract}
+Let \(K_d\) be the Delaunay triangulation of the lattice \(A_d^*\), scaled
+to covering radius one. Suppose that a point set \(P\subset\R^d\) is the
+vertex set of a triangulation that is abstractly isomorphic to \(K_d\) and
+in which every simplex is contained in a ball of radius one. We prove that
+the unit balls centred at \(P\) then cover \(\R^d\) with lower density at
+least that of the lattice covering by \(A_d^*\). No periodicity is assumed.
+Among periodic sets, equality holds only for congruent copies of the
+lattice. This recovers the classical result for lattices of Voronoi's
+first type. For periodic labellings the bound and rigidity follow from
+the energy theorem of Kotani and Sunada and a simplex estimate. We use
+averaging to treat arbitrary realizations, also for triangulations that
+refine the Delaunay subdivision of a locally optimal lattice covering,
+add no vertices and are invariant under the lattice translations.
+As a consequence
+the covering by \(A_d^*\) is locally optimal among all coverings, in a
+neighbourhood that allows strain and nonperiodic displacements, and it is
+uniformly stable in the sense of A.~Bezdek, K.~Bezdek and Connelly.
+In dimension three we give a second, independent route. For a tetrahedron
+\(T\) in a unit ball with dihedral angles \(\alpha,\alpha'\) at two
+opposite edges we prove the sharp inequality
+\(\vol(T)\le \vol(D_0)\,(1+(\pi-\alpha-\alpha')/5)\), where \(D_0\) is the
+Delaunay tetrahedron of the body-centred cubic lattice with covering
+radius one. It gives the
+density bound under a local condition on edge valences, again with every
+tetrahedron in a ball of the common radius, with an explicit count in
+every ball. It also gives another proof of Bambah's theorem and shows that
+\(\eps=\sqrt{8/5}-1\) works in the definition of uniform stability for the
+body-centred cubic covering. Whether this covering is the thinnest among
+all coverings of space by congruent balls remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Kershner \cite{K} proved in 1939 that the hexagonal lattice attains the
+minimum covering density for congruent discs in the plane.
+In 1954 Bambah \cite{Bam} proved that the body-centred cubic lattice
+gives the thinnest covering of \(\R^3\) by congruent balls among all
+lattice coverings. Its density is \(5\sqrt5\,\pi/24\approx1.463503\).
+Other proofs were given by Barnes \cite{Bar} and by Few \cite{Few}, and a
+proof through a triangulation and moments of inertia is written out in
+Vallentin's thesis \cite[Theorem~8.4.1 and Section~9.3]{V}.
+Bambah and Woods \cite{BW} proved that no covering by congruent balls
+whose centres form the union of two translates of a lattice is thinner.
+Whether the body-centred cubic covering is the thinnest among all
+coverings by congruent balls is a well-known open problem
+\cite[p.~51, Conjecture~5]{BMP}. G.~Fejes T\'oth \cite{F2} calls
+\(5\sqrt5\,\pi/24\) the conjectured value of the covering density of the
+ball, and Sch\"urmann and Vallentin \cite{SV1} wrote that no attempt at a
+proof without the lattice restriction was known to them. The lower bounds
+that are known for arbitrary coverings of \(\R^3\) are close to the
+simplex bound of Coxeter, Few and Rogers \cite{CFR}, approximately
+\(1.432282\). It was
+recently improved to \(1.43271779978\) in \cite{Aq} and to \(1.433001\)
+in \cite{E}.
+
+In every dimension \(d\) the lattice \(A_d^*\), which is the hexagonal
+lattice for \(d=2\) and the body-centred cubic lattice for \(d=3\), gives
+a locally optimal lattice covering, and the thinnest covering among the
+lattices of Voronoi's first type. This is due to Gamecki\u{\i} \cite{G1,G2}
+and Bleicher \cite[Theorem~2]{Bl}, see \cite[Theorem~8.4.1]{V}. By
+results of Barnes and Dickson \cite{BD,Di}, in the form given in
+\cite[Proposition~2.1]{SV2}, a locally optimal lattice covering is
+optimal, and unique up to similarity, among the lattices whose Delaunay
+subdivisions have a common Delaunay refinement with its own, after
+identifying the lattices with \(\Z^d\) by choices of bases. The lattice
+\(A_d^*\) gives the thinnest lattice covering also for \(d=4\), by
+Delone and Ryshkov \cite{DR}, and for \(d=5\), by Ryshkov and
+Baranovskii \cite{RB}. For \(d=6,7,8\) there are lattice coverings
+thinner than \(A_d^*\) \cite{SV1}.
+
+This paper removes the lattice restriction while keeping the
+combinatorial type. We prove that the covering by \(A_d^*\) is the
+thinnest among all coverings by congruent balls whose centres are the
+vertices of a triangulation of the same combinatorial type, with every
+simplex in a ball of the covering radius. The centres need not be
+periodic. The unrestricted problem is not settled by this, and it stays
+open. What remains of it concerns coverings whose Delaunay triangulations
+are of other types.
+
+\subsection*{Definitions}
+Write \(B(x,r)\) for the closed ball of centre \(x\) and radius \(r\) in
+\(\R^d\), \(\kappa_d\) for the volume of the unit ball and \(|\cdot|\) for
+the Euclidean norm. A \emph{triangulation} of \(\R^d\) is a locally finite
+family \(\cT\) of \(d\)-simplices that covers \(\R^d\) and in which any
+two simplices are disjoint or meet in a common face of both. Its
+\emph{vertex set} is the set of all vertices of its simplices. Two
+triangulations are \emph{abstractly isomorphic} if there is a bijection
+between their vertex sets under which the vertex sets of the simplices
+of one correspond exactly to the vertex sets of the simplices of the
+other. For a locally finite set \(P\subset\R^d\) put
+\(N_P(x,r)=\#(P\cap B(x,r))\) and
+\[
+ \delta_*(P)=\liminf_{r\to\infty}\ \inf_{x\in\R^d}
+   \frac{N_P(x,r)}{\kappa_d r^d},\qquad
+ \mu(P)=\sup_{x\in\R^d}\dist(x,P).
+\]
+These are the \emph{uniform lower density} and the \emph{covering radius}
+of \(P\). A \emph{Delaunay triangulation} of \(P\) is a triangulation
+with vertex set \(P\) such that the open circumball of each simplex
+contains no point of \(P\). The balls of radius \(\rho\) centred at the points of \(P\)
+cover \(\R^d\) exactly when \(\rho\ge\mu(P)\), and the lower density of
+this family of balls is at least \(\kappa_d\rho^d\delta_*(P)\). The
+uniform lower density is at most the lower density taken with any fixed
+centre, so a lower bound for \(\delta_*\) is the strongest statement of
+its kind. Throughout, a lattice in \(\R^d\) has rank \(d\).
+A set is \emph{periodic} if it is invariant under the translations
+of such a lattice.
+
+Let \(\Lam_d\) denote the lattice \(A_d^*\) in the scale in which its
+covering radius is one, let \(V_d\) be its covolume and \(K_d\) its
+Delaunay triangulation. Section~\ref{sec:lattice} recalls them. There
+\begin{equation}\label{eq:Vd}
+ V_d=(d+1)^{(d-1)/2}\Bigl(\frac{12}{d(d+2)}\Bigr)^{d/2},
+ \qquad
+ \Theta_d=\frac{\kappa_d}{V_d}
+   =\kappa_d\sqrt{d+1}\,\Bigl(\frac{d(d+2)}{12(d+1)}\Bigr)^{d/2},
+\end{equation}
+and \(\Theta_d\) is the density of the covering by unit balls centred at
+\(\Lam_d\). Thus \(\Theta_2=2\pi/(3\sqrt3)\),
+\(V_3=32/(5\sqrt5)\), \(\Theta_3=5\sqrt5\,\pi/24\) and
+\(\Theta_4=2\pi^2/(5\sqrt5)\). The triangulation \(K_d\) is the one cut
+out by \(d(d+1)/2\) families of parallel hyperplanes. It is also known
+as the Coxeter triangulation of type \(\tilde A_d\), see \cite{CKW}.
+
+\subsection*{Coverings of the type of \texorpdfstring{\(A_d^*\)}{Ad*}}
+
+\begin{theorem}\label{thm:A}
+Let \(d\ge2\) and \(\mu>0\). Let \(\cT\) be a triangulation of \(\R^d\)
+with vertex set \(P\) that is abstractly isomorphic to \(K_d\), and
+suppose that every simplex of \(\cT\) is contained in a closed ball of
+radius \(\mu\). Then
+\begin{enumerate}
+\item[(i)] \(\delta_*(P)\ge 1/(\mu^dV_d)\). Hence the balls of radius
+ \(\mu\) centred at the points of \(P\) cover \(\R^d\) with lower density
+ at least \(\Theta_d\).
+\item[(ii)] If \(P\) is periodic and \(\delta_*(P)=1/(\mu^dV_d)\), then
+ \(P\) is congruent to \(\mu\Lam_d\).
+\end{enumerate}
+\end{theorem}
+
+The simplices need not be inscribed in spheres of radius \(\mu\), and
+the centre of the ball containing a simplex need not lie in the simplex.
+If \(P\) is the set of centres of a covering of \(\R^d\) by balls of
+radius \(\mu\) and \(\cT\) is a Delaunay triangulation of \(P\), then the
+circumradius of every simplex is at most \(\mu\)
+(Lemma~\ref{lem:delaunay}), so the metric hypothesis holds. Therefore:
+\emph{a covering of \(\R^d\) by congruent balls whose centres have a
+Delaunay triangulation abstractly isomorphic to \(K_d\) has lower density
+at least \(\Theta_d\).} The metric hypothesis cannot be dropped. Every
+lattice is the vertex set of a triangulation abstractly isomorphic to
+\(K_d\), namely the image of \(K_d\) under a linear map that takes the
+superbase of \(\Lam_d\) to a superbase of the lattice
+(Lemma~\ref{lem:chambers}), and for \(d=6,7,8\) there are lattice
+coverings thinner than \(A_d^*\) \cite{SV1}. The hypothesis is a
+condition on the triangulation and not only on its vertex set. The
+centres of a covering by unit balls may carry a triangulation abstractly
+isomorphic to \(K_d\) whose simplices do not fit into unit balls
+(Remark~\ref{rem:scope}), and the theorem then says nothing about this
+triangulation. It is also essential that \(\cT\) is a genuine
+triangulation (Remark~\ref{rem:fold}).
+
+For the triangulation from an obtuse superbase,
+Theorem~\ref{thm:A} recovers the theorem of Gamecki\u{\i} and Bleicher
+quoted above (Remark~\ref{rem:firstkind}). For realizations periodic
+together with their labelling by \(\Lam_d\), the bound and rigidity follow
+from Lemma~\ref{lem:ball}(b) and the energy theorem of Kotani and Sunada
+\cite{KS}, see also \cite{Su}. For a fixed period group and period volume,
+the standard realizations of a periodic graph are exactly the minimisers
+of the sum of squared edge lengths per period (Remark~\ref{rem:KS}).
+Proposition~\ref{prop:energy} gives a direct quantitative argument.
+The contribution of this paper to Theorem~\ref{thm:A} is the
+passage to arbitrary, nonperiodic realizations, which is done by
+averaging over large boxes of lattice translations, and the rigidity of
+periodic point sets whose labelling is not assumed periodic.
+The averaging argument uses only that the condition ``the vertices lie in
+a common ball of radius \(\mu\)'' is convex. It applies to every \emph{lattice
+triangulation}, by which we mean a triangulation whose vertex set is a
+lattice and which is invariant under the translations by this lattice.
+
+\begin{theorem}\label{thm:B}
+Let \(L\subset\R^d\) be a lattice and \(K\) a triangulation of \(\R^d\)
+with vertex set \(L\) that is invariant under the translations by \(L\).
+Let \(\cA(K)\) be the set of real \(d\times d\) matrices \(A\) such that
+for every simplex \(S\) of \(K\) the image \(A(S)\) is contained in a
+closed unit ball, and put \(M(K)=\max\{|\det A| : A\in\cA(K)\}\).
+Let \(\cT\) be a triangulation of \(\R^d\) with vertex set \(P\) that is
+abstractly isomorphic to \(K\) and in which every simplex is contained
+in a closed ball of radius \(\mu\). Then
+\begin{enumerate}
+\item[(i)] \(\delta_*(P)\ge 1/(\mu^d\,M(K)\covol(L))\), with equality
+ for the lattice \(P=\mu A_0L\) when \(A_0\in\cA(K)\) and
+ \(|\det A_0|=M(K)\).
+\item[(ii)] Suppose that \(\mu(L)=1\), that every simplex of \(K\) is
+ contained in a closed unit ball, and that the covering by unit balls
+ centred at \(L\) is locally optimal among lattice coverings. Then
+ \(M(K)=1\). Hence
+ \(\delta_*(P)\ge 1/(\mu^d\covol(L))\), and the balls of radius \(\mu\)
+ centred at \(P\) cover \(\R^d\) with lower density at least the density
+ \(\kappa_d/\covol(L)\) of the lattice covering.
+\end{enumerate}
+\end{theorem}
+
+Here \emph{locally optimal} means that the covering density
+\(\kappa_d\mu(L')^d/\covol(L')\) of the lattices \(L'=AL\) has a local
+minimum at \(A=I\). Part~(i) says that within the combinatorial type of a
+lattice triangulation, with the metric hypothesis, no nonlattice point
+set is thinner than the best lattice of the same type. In part~(ii) the triangulation
+\(K\) can be the Delaunay triangulation of \(L\) when the Delaunay
+subdivision of \(L\) is a triangulation, or any refinement of the
+Delaunay subdivision that is invariant under \(L\) and has no new
+vertices. Such a refinement can be obtained by ordering lattice points
+lexicographically in a basis and triangulating each cell by pulling
+in that order. The orders are preserved by translations and the
+triangulations agree on shared faces. Examples of locally optimal lattice coverings other than
+\(A_d^*\) are in \cite{SV1}, and the Leech lattice is one \cite{SV2}.
+Equality for periodic sets is not claimed in part~(ii).
+Part~(i) also shows that a covering by congruent balls that is thinner
+than every lattice covering cannot have a Delaunay triangulation that is
+abstractly isomorphic to a lattice triangulation. Periodic coverings
+thinner than the best known lattice coverings were constructed recently
+in dimensions six and seven \cite{ADS}.
+
+\subsection*{Local optimality and uniform stability}
+Moving the points of a set with a density by uniformly bounded amounts
+preserves its number density if their new positions are distinct. So
+for small displacements of a lattice the
+meaningful statement is about the covering radius. For displacements
+combined with strain it is about the product \(\mu(P)^d\delta_*(P)\).
+Let \(b_0,\dots,b_d\) be the superbase of \(\Lam_d\) defined in
+Section~\ref{sec:lattice}. The sum of these vectors is zero,
+\(b_1,\dots,b_d\) is a basis of \(\Lam_d\), and the segments from \(x\)
+to \(x+b_i\), \(x\in\Lam_d\), are edges of \(K_d\).
+
+\begin{theorem}\label{thm:C}
+For every \(d\ge2\) there is a number \(\delta_d>0\) with the following
+property. Let \(f\colon\Lam_d\to\R^d\) satisfy
+\begin{equation}\label{eq:bond}
+ |f(x+b_i)-f(x)-b_i|\le\delta_d\qquad(x\in\Lam_d,\ 1\le i\le d),
+\end{equation}
+and let \(P=f(\Lam_d)\). Then
+\begin{enumerate}
+\item[(a)] \(f\) is injective, and the images of the simplices of
+ \(K_d\) under the extension of \(f\) that is affine on each simplex form
+ a Delaunay triangulation of \(P\) that is abstractly isomorphic to
+ \(K_d\).
+\item[(b)] \(\delta_*(P)\ge 1/(\mu(P)^dV_d)\). Hence every covering of
+ \(\R^d\) by congruent balls centred at the points of \(P\) has lower
+ density at least \(\Theta_d\).
+\item[(c)] If \(P\) is periodic and equality holds in (b), then \(P\) is
+ congruent to \(\mu(P)\Lam_d\).
+\item[(d)] If \(f(x)=x\) for all but finitely many \(x\) and
+ \(\mu(P)\le1\), then \(f\) is the identity.
+\end{enumerate}
+\end{theorem}
+
+Condition~\eqref{eq:bond} bounds the changes of the vectors between
+neighbouring centres. It allows \(f(x)=Ax+u(x)\) with a linear map \(A\)
+close to the identity and a displacement field \(u\) whose increments are
+small, periodic or not. The total displacement \(|f(x)-x|\) may be
+unbounded. If \(|f(x)-x|\) is bounded then \(P\) has density \(1/V_d\)
+and (b) says that \(\mu(P)\ge1\): no such rearrangement of the centres
+of the lattice covering decreases the covering radius.
+In (c) the equality case cannot be extended to nonperiodic sets.
+Example~\ref{ex:tanh} gives sets \(P\) as in the theorem, arbitrarily
+close to \(\Lam_d\), with \(\mu(P)=1\) and density \(1/V_d\) that are not
+congruent to \(\Lam_d\).
+
+Part (d) is a statement about uniform stability. For packings this
+notion was studied by B\'ar\'any and Dolbilin \cite{BaDo}, who proved
+that the densest packing of the plane by congruent circles remains
+uniformly stable when one circle is removed.
+A.~Bezdek, K.~Bezdek and Connelly \cite[p.~314]{BBC1} call a covering
+\(\mathcal C\) of \(\R^d\) by unit balls \emph{uniformly stable} if there
+is an \(\eps>0\) such that no finite subset of the balls of
+\(\mathcal C\) can be rearranged, each ball being moved by a distance less
+than \(\eps\), so that the rearranged balls together with the remaining
+ones form a covering different from \(\mathcal C\). They proved that the
+thinnest lattice covering of \(\R^3\) by unit balls is finitely stable
+\cite[Corollary~1]{BBC1}, a weaker property in which the admissible
+distance may depend on the finite subset \cite[Remark~2]{BBC1}, and
+conjectured that it is uniformly stable \cite[Remark~1]{BBC1}. The companion conjecture for the
+densest lattice packing \cite[Remark~5]{BBC1} was proved in \cite{BBC2}.
+In the plane the answer was known earlier in a stronger form.
+L.~Fejes T\'oth \cite{LFT} called a covering by circles \emph{solid} if
+no finite subset of the circles can be rearranged at all so that the
+resulting covering is not congruent to the original one. It follows from
+a theorem of Imre \cite{I} that the circles circumscribed about the
+faces of the regular hexagonal tiling form a solid covering, see
+\cite[Section~3]{FFK}.
+
+\begin{corollary}\label{cor:stable}
+For every \(d\ge2\) the covering of \(\R^d\) by unit balls centred at the
+points of \(A_d^*\), scaled to covering radius one, is uniformly stable.
+For \(d=3\), the body-centred cubic covering, \(\eps=\sqrt{8/5}-1
+=0.2649\ldots\) works in the definition.
+\end{corollary}
+
+The first sentence follows from Theorem~\ref{thm:C}(d) with
+\(\eps=\delta_d/2\), and the second from Theorem~\ref{thm:F}(c) below.
+For \(d=3\) this answers the question in \cite[Remark~1]{BBC1}. We do not
+claim that \(\sqrt{8/5}-1\) is the largest admissible \(\eps\).
+For a lattice covering \(\mathcal C\) it makes no difference whether the
+definition asks for a covering different from \(\mathcal C\) or for one
+not congruent to \(\mathcal C\) (Remark~\ref{rem:different}).
+
+\subsection*{Three dimensions}
+For \(d=3\) there is a second route to most of these results, through
+an inequality for a single tetrahedron. It does not give
+Theorem~\ref{thm:A}(ii) for point sets whose triangulation is not
+periodic. Let \(D_0\) be the tetrahedron with
+vertices
+\[
+ (\pm2/\sqrt5,\,0,\,1/\sqrt5),\qquad (0,\,\pm2/\sqrt5,\,-1/\sqrt5).
+\]
+Its vertices lie on the unit sphere about the origin. It has two opposite
+\emph{long} edges of length \(4/\sqrt5\), with dihedral angle \(\pi/2\),
+and four \emph{short} edges of length \(\sqrt{12/5}\), with dihedral
+angle \(\pi/3\). Its volume is \(16/(15\sqrt5)=0.477027\ldots\), and
+\(V:=V_3=6\vol(D_0)\). The tetrahedra of \(K_3\) are congruent to \(D_0\).
+Two edges of a tetrahedron are \emph{opposite} if they have no common
+vertex.
+
+\begin{theorem}\label{thm:D}
+Let \(T\subset\R^3\) be a tetrahedron contained in a closed ball of
+radius one, and let \(\alpha,\alpha'\) be the interior dihedral angles of
+\(T\) at two opposite edges \(e,e'\). Then
+\begin{equation}\label{eq:edge}
+ \vol(T)\ \le\ \vol(D_0)\Bigl(1+\frac{\pi-\alpha-\alpha'}{5}\Bigr).
+\end{equation}
+Equality holds if and only if \(T\) is congruent to \(D_0\) by a
+congruence that takes \(e\) and \(e'\) to the two long edges.
+\end{theorem}
+
+By homogeneity a tetrahedron in a ball of radius \(\mu\) satisfies
+\eqref{eq:edge} with the right side multiplied by \(\mu^3\). A
+tetrahedron of circumradius at most one is contained in a unit ball, so
+\eqref{eq:edge} holds for it. The simplex bound of Coxeter, Few and
+Rogers \cite{CFR} corresponds to a local inequality that bounds the
+volume of a tetrahedron of circumradius at most one by a multiple of the
+sum of its four solid angles, with equality for the regular tetrahedron,
+see \cite[Lemma~1]{Aq}. Inequality \eqref{eq:edge} is of a different
+kind. It involves two dihedral angles only, and its extremal tetrahedron
+tiles space. Up to
+scale, the same tetrahedron is extremal in Lemma~1 of B\"or\"oczky's
+paper \cite{Bo},
+which bounds the circumradius of a tetrahedron with edges of length at
+least \(2\) and one dihedral angle at most \(\pi/3\) from below, and
+which leads there to the theorem that the body-centred cubic lattice has
+the smallest ratio of covering radius to packing radius among all point
+sets.
+Inequalities for a single cell with linear terms in solid or dihedral
+angles, whose sums around a vertex or an edge are known and whose
+coefficients are fixed by equality and stationarity at the extremal
+cell, are a standard device in the theory of sphere packings, see for
+instance \cite[Section~3]{H}.
+
+The \emph{valence} of an edge of a triangulation of \(\R^3\) is the
+number of tetrahedra that contain it. We say that a triangulation of
+\(\R^3\) is \emph{of bcc type} if every tetrahedron has exactly two edges
+of valence \(4\), these two edges are opposite, and its other four edges
+have valence \(6\). The triangulation \(K_3\) is of bcc type. This is a
+local condition. It implies that the triangulation is abstractly
+isomorphic to \(K_3\), as sketched in Remark~\ref{rem:valence}, but the
+proof of the next theorem does not use this.
+
+\begin{theorem}\label{thm:E}
+Let \(\cT\) be a triangulation of \(\R^3\) of bcc type with vertex set
+\(P\), and suppose that every tetrahedron of \(\cT\) is contained in a
+closed ball of radius \(\mu\). Then for every \(x\in\R^3\) and every
+\(r\ge2\mu\)
+\begin{equation}\label{eq:count}
+ N_P(x,r)\ \ge\ \frac{(4\pi/3)\,(r-2\mu)^3}{\mu^3\,V},\qquad
+ V=\frac{32}{5\sqrt5}.
+\end{equation}
+In particular \(\delta_*(P)\ge1/(\mu^3V)\), and the balls of radius
+\(\mu\) centred at \(P\) cover \(\R^3\) with lower density at least
+\(5\sqrt5\,\pi/24\). If \(\cT\) is invariant under a lattice of
+translations, then \(P\) has density \(1/(\mu^3V)\) only if \(P\) is
+congruent to \(\mu\Lam_3\).
+\end{theorem}
+
+The count \eqref{eq:count} has no error term apart from the loss of the
+boundary layer of width \(2\mu\), and some loss at the boundary is
+necessary (Remark~\ref{rem:eight}).
+
+\begin{theorem}\label{thm:F}
+Let \(\Lam=\Lam_3\) be the body-centred cubic lattice with covering
+radius one. Let \(\eta,\rho_1\ge0\), let \(A\) be a real \(3\times3\)
+matrix with operator norm \(\|A-I\|\le\eta\), let \(e\colon\Lam\to\R^3\)
+satisfy \(|e_\lambda|\le\rho_1\) for all \(\lambda\), and put
+\(P=\{A\lambda+e_\lambda : \lambda\in\Lam\}\). Suppose that
+\begin{equation}\label{eq:radius}
+ \sqrt{10}\,\rho_1<1-\eta\qquad\text{and}\qquad
+ (1-\eta)\sqrt{8/5}-\rho_1>(\det A)^{1/3}.
+\end{equation}
+Then
+\begin{enumerate}
+\item[(a)] \(\mu(P)^3\ge\det A\). Since \(P\) has density
+ \(1/(V\det A)\), every covering of \(\R^3\) by congruent balls centred
+ at the points of \(P\) has density at least \(5\sqrt5\,\pi/24\).
+\item[(b)] If \(e\) is periodic with respect to a sublattice of finite
+ index in \(\Lam\), then \(\mu(P)^3=\det A\) only if \(P\) is similar to
+ \(\Lam\). For \(A=I\) this happens only if \(e\) is constant.
+\item[(c)] If \(A=I\) and \(e_\lambda=0\) for all but finitely many
+ \(\lambda\), then \(\mu(P)\le1\) only if \(e=0\).
+\end{enumerate}
+For \(A=I\) we may take \(\eta=0\). Then \eqref{eq:radius} reads
+\(\rho_1<\sqrt{8/5}-1=0.2649\ldots\), which is about \(17.1\) per cent of the
+length \(\sqrt{12/5}\) of the shortest lattice vectors.
+\end{theorem}
+
+Theorem~\ref{thm:F} does not assert that the Delaunay triangulation of
+\(P\) has bcc type for all displacements of this size. Its proof only has
+to consider sets \(P\) whose covering radius is small. Finally the lattice
+case of Theorem~\ref{thm:E} gives another proof of Bambah's theorem
+(Theorem~\ref{thm:Bambah}). It is not the first proof by a triangulation,
+since Vallentin's is one \cite[Section~8.4.1]{V}. In the lattice case
+the route through Theorem~\ref{thm:A} is Vallentin's argument, and the
+route through Theorem~\ref{thm:D} is different.
+
+\subsection*{Organisation}
+Section~\ref{sec:prelim} contains preliminaries.
+Section~\ref{sec:lattice} recalls lattices with an obtuse superbase and
+the lattice \(A_d^*\). Section~\ref{sec:average} proves
+Theorem~\ref{thm:B}, Section~\ref{sec:type} proves Theorem~\ref{thm:A},
+and Section~\ref{sec:local} proves Theorem~\ref{thm:C} and gives the
+examples. Sections~\ref{sec:edge} to \ref{sec:bambah} treat dimension
+three: Theorem~\ref{thm:D}, Theorem~\ref{thm:E}, Theorem~\ref{thm:F} and
+Bambah's theorem. Section~\ref{sec:anc} describes the scripts that
+accompany the paper. They check identities and finite facts used in the
+text in exact arithmetic, and no proof depends on them.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection*{Triangulations and realization maps}
+Let \(K\) and \(\cT\) be abstractly isomorphic triangulations of
+\(\R^d\) with vertex sets \(L\) and \(P\), and let \(f\colon L\to P\) be
+the bijection. Extend \(f\) to \(\R^d\) so that it is affine on every
+simplex of \(K\). The extension is well defined and continuous, because
+two simplices of \(K\) meet in a common face, on which the two affine
+maps agree. We call it the \emph{realization map}.
+
+\begin{lemma}\label{lem:homeo}
+The realization map \(f\) is a homeomorphism of \(\R^d\). It maps every
+simplex of \(K\) affinely onto the corresponding simplex of \(\cT\).
+\end{lemma}
+
+\begin{proof}
+The second statement holds by construction, and \(f\) is onto since
+\(\cT\) covers \(\R^d\). Let \(f(x)=f(x')\) with \(x\in S\), \(x'\in S'\)
+for simplices \(S,S'\) of \(K\). The simplices \(f(S)\) and \(f(S')\) of
+\(\cT\) meet in a common face \(F\), which contains \(f(x)\). The
+vertices of \(F\) are common vertices of \(f(S)\) and \(f(S')\), so they
+are the images of common vertices of \(S\) and \(S'\). Writing \(f(x)\)
+in barycentric coordinates of \(F\) and using that \(f\) is affine and
+injective on \(S\) and on \(S'\), we see that \(x\) and \(x'\) are the
+same point of \(S\cap S'\). Thus \(f\) is a continuous bijection. A
+bounded set meets only finitely many simplices of \(\cT\), so preimages
+of bounded sets are bounded and \(f^{-1}\) is continuous.
+\end{proof}
+
+\subsection*{Density of the balls}
+Let \(P\) be locally finite and \(\rho>0\). The lower density of the
+family of balls \(B(p,\rho)\), \(p\in P\), is
+\[
+ \liminf_{r\to\infty}\ \inf_x\ \frac1{\kappa_dr^d}
+   \sum_{p\in P}\vol\bigl(B(p,\rho)\cap B(x,r)\bigr)
+ \ \ge\ \kappa_d\rho^d\,\delta_*(P),
+\]
+because the balls with centre in \(B(x,r-\rho)\) lie in \(B(x,r)\). If
+\(N_P(x,r)/(\kappa_dr^d)\) converges to a number \(\delta\) uniformly in
+\(x\) as \(r\to\infty\), we say that \(P\) has \emph{density} \(\delta\).
+Then the family of balls has density \(\kappa_d\rho^d\delta\), by the
+same comparison at the radii \(r-\rho\) and \(r+\rho\). Periodic sets and
+the sets \(P\) of Theorem~\ref{thm:F} have a density.
+
+\subsection*{Simplices in balls}
+
+\begin{lemma}\label{lem:ball}
+Let \(p_0,\dots,p_d\in B(z,\rho)\subset\R^d\).
+\begin{enumerate}
+\item[(a)] Every point \(x\) of \(\conv(p_0,\dots,p_d)\) satisfies
+ \(\min_i|x-p_i|\le\rho\).
+\item[(b)] \(\sum_{i<j}|p_i-p_j|^2\le(d+1)^2\rho^2\).
+\item[(c)] Let \(c_1,\dots,c_n\ge0\) with \(\sum_sc_s=1\), and for
+ \(1\le s\le n\) let \(p_0^s,\dots,p_d^s\in B(z^s,\rho)\). Then the
+ points \(\sum_sc_sp_i^s\), \(0\le i\le d\), lie in the ball
+ \(B(\sum_sc_sz^s,\rho)\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write \(x=\sum t_ip_i\) with \(t_i\ge0\), \(\sum t_i=1\). Then
+\(\min_i|x-p_i|^2\le\sum_it_i|x-p_i|^2
+ =\sum_it_i|p_i-z|^2-|x-z|^2\le\rho^2\).
+(b) With the centroid \(\bar p\) of the points,
+\(\sum_{i<j}|p_i-p_j|^2=(d+1)\sum_i|p_i-\bar p|^2
+ \le(d+1)\sum_i|p_i-z|^2\).
+(c) is the triangle inequality.
+\end{proof}
+
+By (a), if every simplex of a triangulation with vertex set \(P\) is
+contained in a ball of radius \(\rho\), then \(\mu(P)\le\rho\). This is
+why the conclusions of Theorems \ref{thm:A}, \ref{thm:B} and \ref{thm:E}
+speak of coverings.
+
+Recall that in a Delaunay triangulation of \(P\) the open circumball of
+each simplex contains no point of \(P\).
+
+\begin{lemma}\label{lem:delaunay}
+Let \(P\) have finite covering radius. In a Delaunay triangulation of
+\(P\) every simplex has circumradius at most \(\mu(P)\), and \(\mu(P)\)
+is the supremum of the circumradii.
+\end{lemma}
+
+\begin{proof}
+The circumcentre \(z\) of a simplex with circumradius \(R\) has
+\(\dist(z,P)=R\), so \(R\le\mu(P)\). The reverse inequality is
+Lemma~\ref{lem:ball}(a).
+\end{proof}
+
+\section{Lattices with an obtuse superbase and the lattice
+\texorpdfstring{\(A_d^*\)}{Ad*}}\label{sec:lattice}
+
+The facts in this section are classical. They go back to Selling
+\cite{Sel} and Voronoi, see \cite{CS} and \cite[Chapters~2 and~8]{V}.
+Lattices with an obtuse superbase are also called lattices of Voronoi's
+first type or of the first kind.
+We include the short proofs because the same identities are used later.
+
+Let \(L\) be a lattice in \(\R^d\). A \emph{superbase} of \(L\) is a
+family \(v_0,\dots,v_d\) of lattice vectors with \(v_0+\dots+v_d=0\) such
+that \(v_1,\dots,v_d\) is a basis of \(L\). Then any \(d\) of the \(v_i\)
+form a basis of \(L\). Put \(\lambda_{ij}=-v_i\cdot v_j\) for \(i\ne j\).
+The superbase is \emph{obtuse} if all \(\lambda_{ij}\ge0\).
+
+Every \(x\in\R^d\) can be written as \(x=\sum_{i=0}^dn_iv_i\) with real
+\(n_i\), uniquely up to adding the same constant to all \(n_i\). The
+point \(x\) is in \(L\) exactly when the \(n_i\) can be chosen to be
+integers. The differences \(n_i-n_j\) are linear functions of \(x\).
+Since \(|v_i|^2=\sum_{j\ne i}\lambda_{ij}\), expanding the square gives
+\begin{equation}\label{eq:selling}
+ |x|^2=\sum_{i<j}\lambda_{ij}\,(n_i-n_j)^2 .
+\end{equation}
+
+For a permutation \(\pi\) of \(\{0,\dots,d\}\) put \(w_0^\pi=0\) and
+\(w_k^\pi=v_{\pi(0)}+\dots+v_{\pi(k-1)}\) for \(1\le k\le d\), and let
+\(T_\pi=\conv(w_0^\pi,\dots,w_d^\pi)\). In the coordinates \(n_i\),
+\[
+ T_\pi=\{x :\ n_{\pi(0)}\ge n_{\pi(1)}\ge\dots\ge n_{\pi(d)}\ge
+   n_{\pi(0)}-1\}.
+\]
+Let \(\cT(v)\) be the set of all simplices \(T_\pi+\lambda\) with
+\(\lambda\in L\).
+
+\begin{lemma}\label{lem:chambers}
+For every superbase \(v\) of \(L\) the set \(\cT(v)\) is a
+triangulation of \(\R^d\) with vertex set \(L\), invariant under the
+translations by \(L\). The simplices of \(\cT(v)\) with vertex \(0\) are
+the \((d+1)!\) simplices \(T_\pi\), and they are distinct. Two of them
+are translates of each other exactly when the permutations differ by a
+cyclic rotation. Each simplex has volume \(\covol(L)/d!\). The edges at
+\(0\) are the vectors \(\sum_{i\in I}v_i\), where \(I\) runs over the
+nonempty proper subsets of \(\{0,\dots,d\}\).
+\end{lemma}
+
+\begin{proof}
+The hyperplanes \(\{n_i-n_j=k\}\), \(i<j\), \(k\in\Z\), form a locally
+finite arrangement. Let \(x\) lie on none of them. Write \(n_i=m_i+f_i\)
+with integers \(m_i\) and \(0\le f_i<1\). The \(f_i\) are distinct. Let
+\(\lambda=\sum m_iv_i\) and let \(\pi\) be the permutation with
+\(f_{\pi(0)}>\dots>f_{\pi(d)}\). Then
+\(x-\lambda=\sum_{k=1}^dt_kw_k^\pi\) with
+\(t_k=f_{\pi(k-1)}-f_{\pi(k)}>0\) and \(\sum_kt_k<1\), so \(x\) is an
+interior point of \(T_\pi+\lambda\). Conversely, in the interior of
+\(T_\pi+\lambda\) no difference \(n_i-n_j\) is an integer, since up to
+sign and an integer it is a sum of consecutive \(t_k\) and lies strictly
+between \(0\) and \(1\). The facets of \(T_\pi+\lambda\) lie in
+hyperplanes of the arrangement. Hence the open simplices are exactly the
+connected components of the complement of the arrangement, and their
+closures meet in common faces. So \(\cT(v)\) is a triangulation. Its
+vertices are the points with integral \(n_i\).
+
+The simplex \(T_\pi-w_k^\pi\) has the vertices \(w_j^\pi-w_k^\pi\), which
+are the partial sums for the cyclically rotated order
+\(\pi(k),\dots,\pi(d),\pi(0),\dots,\pi(k-1)\). So the simplices with
+vertex \(0\) are the \(T_\pi\), and translates correspond to cyclic
+rotations. The vectors \(\sum_{i\in I}v_i\) for different nonempty proper
+subsets \(I\) are different, because the only linear relations among the
+\(v_i\) are the multiples of \(\sum v_i=0\). The vertex set of \(T_\pi\)
+therefore determines the chain of sets
+\(\{\pi(0)\}\subset\{\pi(0),\pi(1)\}\subset\cdots\) and with it \(\pi\).
+Finally \(w_1^\pi,\dots,w_d^\pi\) is a basis of \(L\), which gives the
+volume.
+\end{proof}
+
+\begin{lemma}\label{lem:empty}
+Let \(v\) be an obtuse superbase of \(L\) and \(\pi\) a permutation.
+Write \(i\prec j\) if \(i\) comes before \(j\) in the order
+\(\pi(0),\dots,\pi(d)\), and let
+\(\ell_\pi(x)=\sum_{i\prec j}\lambda_{ij}(n_i-n_j)\), a linear function
+of \(x\). Then for every \(x\in L\), with the integers \(d_{ij}=n_i-n_j\),
+\begin{equation}\label{eq:power}
+ |x|^2-\ell_\pi(x)=\sum_{i\prec j}\lambda_{ij}\,d_{ij}(d_{ij}-1)\ \ge0,
+\end{equation}
+with equality at the vertices of \(T_\pi\). Consequently the open
+circumball of every simplex of \(\cT(v)\) contains no point of \(L\), and
+every simplex of \(\cT(v)\) has circumradius at most \(\mu(L)\). If all
+\(\lambda_{ij}\) are positive, then equality in \eqref{eq:power} holds
+only at the vertices of \(T_\pi\), and \(\cT(v)\) is the Delaunay
+triangulation of \(L\).
+\end{lemma}
+
+\begin{proof}
+The identity is \eqref{eq:selling} minus \(\ell_\pi\). The sum is
+nonnegative because \(m(m-1)\ge0\) for integers \(m\). At the vertex
+\(w_k^\pi\) the \(n_i\) are the indicator function of the set
+\(\{\pi(0),\dots,\pi(k-1)\}\), so \(d_{ij}\in\{0,1\}\) for \(i\prec j\).
+Write \(\ell_\pi(x)=2c\cdot x\). Then
+\(|x|^2-\ell_\pi(x)=|x-c|^2-|c|^2\). So the sphere with centre \(c\)
+through \(0\) passes through all vertices of \(T_\pi\) and has no lattice
+point inside, and \(|c|=\dist(c,L)\le\mu(L)\). If all \(\lambda_{ij}>0\),
+equality forces \(d_{ij}\in\{0,1\}\) for all \(i\prec j\). Then the
+\(n_{\pi(k)}\) are nonincreasing in \(k\) and take at most two
+consecutive values, so \(x\) is a vertex of \(T_\pi\).
+To see uniqueness, let a second Delaunay simplex overlap one of these
+simplices in their interiors. Each sphere gives an affine function
+equal to squared norm at its vertices and at most squared norm on
+\(L\). At an interior point of the overlap, interpolation over each
+simplex gives opposite inequalities between the two functions,
+one strict if the second simplex has a different vertex set.
+\end{proof}
+
+\subsection*{The lattice \texorpdfstring{\(A_d^*\)}{Ad*}}
+Let \(v_0,\dots,v_d\in\R^d\) be vectors with
+\begin{equation}\label{eq:gram}
+ |v_i|^2=d,\qquad v_i\cdot v_j=-1\quad(i\ne j).
+\end{equation}
+For instance, take \(\sqrt{d+1}\) times the orthogonal projections of the
+standard basis vectors of \(\R^{d+1}\) to the hyperplane of vectors with
+coordinate sum zero. Their sum is zero and they generate a lattice
+\(L_d\), which is the lattice \(A_d^*\) up to scale, with the obtuse
+superbase \(v\). All \(\lambda_{ij}\) are equal to one. For every
+permutation \(\tau\) of \(\{0,\dots,d\}\) there is an orthogonal map
+\(O_\tau\) with \(O_\tau v_i=v_{\tau(i)}\), because \eqref{eq:gram} is
+invariant under permutations. It maps \(T_\pi\) to \(T_{\tau\pi}\). So
+all simplices of \(\cT(v)\) are congruent.
+
+\begin{lemma}\label{lem:adstar}
+For the lattice \(L_d\) and \(w_k=w_k^\pi\):
+\begin{enumerate}
+\item[(a)] \(w_j\cdot w_k=j(d+1-k)\) for \(0\le j\le k\le d\). The
+ centroid \(g\) of \(T_\pi\) is its circumcentre, and the squared
+ circumradius is \(\rho_d^2=d(d+2)/12\).
+\item[(b)] \(\cT(v)\) is the Delaunay triangulation of \(L_d\). Every
+ lattice point that is not a vertex of \(T_\pi\) has squared distance at
+ least \(\rho_d^2+2\) from \(g\). The covering radius of \(L_d\) is
+ \(\rho_d\), and \(\covol(L_d)=(d+1)^{(d-1)/2}\).
+\item[(c)] For
+ \(M_\pi=\sum_{j<k}(w_j^\pi-w_k^\pi)(w_j^\pi-w_k^\pi)^{\mathsf T}\),
+ \[
+  \tr M_\pi=(d+1)^2\rho_d^2,\qquad
+  \frac1{(d+1)!}\sum_\pi M_\pi=\frac{(d+1)^2\rho_d^2}{d}\,I .
+ \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For \(j\le k\) the product \(w_j\cdot w_k\) is a sum of \(j\) terms
+\(|v_i|^2=d\) and \(jk-j\) terms \(-1\). With \(n=d+1\) and
+\(g=n^{-1}\sum_jw_j\),
+\[
+ 2g\cdot w_k=\frac2n\Bigl((n-k)\sum_{j\le k}j+k\sum_{j>k}(n-j)\Bigr)
+  =\frac{k(n-k)}n\bigl((k+1)+(n-k-1)\bigr)=k(n-k)=|w_k|^2 .
+\]
+So \(|w_k-g|=|g|\) for all \(k\), and \(g\) is the circumcentre.
+Averaging \(|w_k-g|^2=|g|^2\) over \(k\) gives
+\(2|g|^2=n^{-1}\sum_kk(n-k)=(n^2-1)/6\).
+
+(b) Lemma~\ref{lem:empty} applies with all \(\lambda_{ij}=1\). The
+centre \(c\) there equals \(g\), and the right side of \eqref{eq:power}
+is an even integer, hence at least \(2\) when it is not zero. The
+covering radius is at least \(|g|=\dist(g,L_d)\) and at most \(\rho_d\)
+by Lemma~\ref{lem:ball}(a). The Gram matrix of \(v_1,\dots,v_d\) is
+\((d+1)I\) minus the matrix of ones, with determinant \((d+1)^{d-1}\).
+
+(c) The trace is \(\sum_{j<k}|w_j-w_k|^2=(d+1)\sum_k|w_k-g|^2\). Let
+\(\bar M\) be the average. Since \(O_\tau M_\pi O_\tau^{\mathsf T}
+=M_{\tau\pi}\), the matrix \(\bar M\) commutes with all \(O_\tau\). Hence
+\(v_i^{\mathsf T}\bar Mv_i=a\) does not depend on \(i\) and
+\(v_i^{\mathsf T}\bar Mv_j=b\) does not depend on the pair \(i\ne j\).
+From \(\sum_jv_j=0\) we get \(a+db=0\). So
+\(v_i^{\mathsf T}\bar Mv_j=(a/d)\,v_i\cdot v_j\) for all \(i,j\), that
+is \(\bar M=(a/d)I\), and the trace determines \(a\).
+\end{proof}
+
+We now fix the scale. Put \(\Lam_d=\rho_d^{-1}L_d\),
+\(b_i=\rho_d^{-1}v_i\) and \(K_d=\rho_d^{-1}\cT(v)\). Then \(\Lam_d\) has
+covering radius one, its covolume is the number \(V_d\) of \eqref{eq:Vd},
+and \(K_d\) is its Delaunay triangulation. Every simplex of \(K_d\) is
+inscribed in a unit sphere whose centre is the centroid of the simplex,
+and by Lemma~\ref{lem:adstar}(b)
+\begin{equation}\label{eq:gap}
+ |\lambda-z|\ \ge\ \gamma_d:=\Bigl(1+\frac{24}{d(d+2)}\Bigr)^{1/2}>1
+\end{equation}
+for the circumcentre \(z\) of a simplex of \(K_d\) and every
+\(\lambda\in\Lam_d\) that is not one of its vertices. The number
+\(\gamma_d-1\) is the relative protection of this triangulation in
+\cite[Theorem~8]{CKW}. The \emph{chambers}
+of \(K_d\) at a vertex \(x\) are the simplices \(x+T_\pi\), where now
+\(T_\pi\) is formed with the \(b_i\). In this scale the sum of the
+squared edge lengths of each chamber is \((d+1)^2\), and
+\begin{equation}\label{eq:frame}
+ \frac1{(d+1)!}\sum_\pi\sum_{j<k}|A(w_j^\pi-w_k^\pi)|^2
+   =\frac{(d+1)^2}{d}\,\|A\|_F^2
+\end{equation}
+for every real \(d\times d\) matrix \(A\), where \(\|A\|_F\) is the
+Frobenius norm. This is Lemma~\ref{lem:adstar}(c), since the left side
+is the trace of \(A^{\mathsf T}A\) times the averaged matrix.
+
+For \(d=3\) the vectors \((1,1,1)\), \((1,-1,-1)\), \((-1,1,-1)\),
+\((-1,-1,1)\) satisfy \eqref{eq:gram}. So
+\(L_3=\{x\in\Z^3 : x_1\equiv x_2\equiv x_3 \bmod 2\}\),
+\(\rho_3^2=5/4\) and \(\Lam_3=(2/\sqrt5)L_3\) is the body-centred cubic
+lattice with covering radius one. The edges of \(T_\pi\) between
+consecutive vertices \(w_0,w_1,w_2,w_3,w_0\) are translates of the
+\(v_{\pi(k)}\), of squared length \(3\). The two remaining edges
+\(w_0w_2\) and \(w_1w_3\) are opposite and are translates of
+\(v_{\pi(0)}+v_{\pi(1)}\) and \(v_{\pi(1)}+v_{\pi(2)}\), of squared
+length \(4\). After scaling, every tetrahedron of \(K_3\) is congruent to
+\(D_0\), and \(V_3=6\vol(D_0)=32/(5\sqrt5)\).
+
+\section{Averaging over lattice translations}\label{sec:average}
+
+In this section \(L\) is a lattice in \(\R^d\) and \(K\) is a
+triangulation of \(\R^d\) with vertex set \(L\) that is invariant under
+the translations by \(L\). Every simplex of \(K\) is a translate of a
+simplex of \(K\) with vertex \(0\), and there are finitely many of
+these. We call their vertices the \emph{star vertices}. Let \(\cA(K)\)
+and \(M(K)\) be as in Theorem~\ref{thm:B}.
+
+\begin{lemma}\label{lem:admissible}
+\begin{enumerate}
+\item[(a)] The set \(\cA(K)\) is compact and convex, it contains \(QA\)
+ for every \(A\in\cA(K)\) and every orthogonal \(Q\), and it contains
+ \(tI\) for small \(t>0\). In particular \(M(K)\) is attained and
+ positive.
+\item[(b)] The volumes of the simplices of \(K\) with vertex \(0\) add up
+ to \((d+1)\covol(L)\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Convexity is Lemma~\ref{lem:ball}(c). The set is closed, because
+only the finitely many simplices with vertex \(0\) matter and the set of
+\((d+1)\)-tuples of points that lie in a common closed unit ball is
+closed. It is bounded
+because the edges at \(0\) of one such simplex span \(\R^d\) and
+\(|Ae|\le2\) for every edge vector \(e\) of \(K\). The other statements
+are clear. (b) The lattice acts freely on the simplices of \(K\), and the
+volumes of a set of representatives of the orbits add up to
+\(\covol(L)\). The simplices with vertex \(0\) are the simplices \(S-w\),
+where \(S\) runs over the representatives and \(w\) over the \(d+1\)
+vertices of \(S\), and these are distinct.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}(i)]
+By scaling we may assume \(\mu=1\). Let \(f\) be the realization map of
+\(\cT\) (Lemma~\ref{lem:homeo}). It is a homeomorphism of \(\R^d\) with
+\(f(L)=P\). Fix a basis \(b_1,\dots,b_d\) of \(L\). For
+\(s=\sum_is_ib_i\in L\) write \(|s|_1=\sum_i|s_i|\). The letter \(C\)
+denotes constants that depend only on \(K\) and on the basis.
+
+\emph{Step 1. Bounded increments.} If \(y,y'\in L\) are joined by an edge
+of \(K\), then \(f(y),f(y')\) lie in a common unit ball, so
+\(|f(y)-f(y')|\le2\). The graph of the edges of \(K\) is connected and
+invariant under \(L\). Let \(\ell\ge1\) be such that every \(b_i\) can be
+joined to \(0\) by a path of at most \(\ell\) edges. Then
+\begin{equation}\label{eq:incr}
+ |f(y+b_i)-f(y)|\le2\ell\qquad(y\in L,\ 1\le i\le d).
+\end{equation}
+
+\emph{Step 2. The averaged map.} For an integer \(m\ge1\) let
+\(Q_m=\{\sum_it_ib_i : t_i\in\{0,\dots,m-1\}\}\) and
+\[
+ g_m(y)=m^{-d}\sum_{t\in Q_m}f(y+t)\qquad(y\in\R^d).
+\]
+Each map \(y\mapsto f(y+t)\) is affine on every simplex of \(K\), so
+\(g_m\) is affine on every simplex of \(K\). By \eqref{eq:incr},
+\(|f(y+t)-f(y)|\le2\ell d(m-1)\) for \(y\in L\) and \(t\in Q_m\). Hence
+\begin{equation}\label{eq:close}
+ |g_m(y)-f(y)|\le2\ell d(m-1)\qquad(y\in\R^d),
+\end{equation}
+first at the points of \(L\) and then everywhere, since \(g_m-f\) is
+affine on every simplex. The map \(g_m\) is onto. Indeed
+\(h=g_m\circ f^{-1}-\mathrm{id}\) is continuous and bounded by
+\(H=2\ell d(m-1)\). For \(y\in\R^d\) the map \(z\mapsto y-h(z)\) takes
+the ball \(B(y,H)\) into itself, so by Brouwer's theorem it has a fixed
+point \(z\), and then \(g_m(f^{-1}(z))=z+h(z)=y\). Finally, if
+\(w_0,\dots,w_d\) are the vertices of a simplex \(S\) of \(K\), then for
+every \(t\) the points \(f(w_i+t)\) lie in a closed unit ball, so by
+Lemma~\ref{lem:ball}(c)
+\begin{equation}\label{eq:avball}
+ \text{the points } g_m(w_0),\dots,g_m(w_d)
+ \text{ lie in a closed unit ball.}
+\end{equation}
+In particular \(g_m(S)\) has diameter at most \(2\). We do not need
+\(g_m\) to be injective.
+
+\emph{Step 3. The local linear part.} For \(x\in L\) let \(A_x\) be the
+linear map with \(A_xb_i=g_m(x+b_i)-g_m(x)\) for \(1\le i\le d\). Put
+\(D_i(y)=f(y+b_i)-f(y)\). For \(s\in L\),
+\[
+ g_m(x+s+b_i)-g_m(x+s)=m^{-d}\sum_{t\in Q_m+s}D_i(x+t).
+\]
+The sets \(Q_m+s\) and \(Q_m\) differ in at most \(2|s|_1m^{d-1}\)
+points, and \(|D_i|\le2\ell\). So the left side differs from
+\(A_xb_i\) by at most \(4\ell|s|_1/m\). Going from \(x\) to \(x+v\) along
+a path of \(|v|_1\) steps \(\pm b_i\) we obtain
+\begin{equation}\label{eq:linear}
+ |g_m(x+v)-g_m(x)-A_xv|\le C/m
+ \qquad(x\in L,\ v\text{ a star vertex}).
+\end{equation}
+Let \(S_0\) be a simplex of \(K\) with vertex \(0\). By
+\eqref{eq:avball} for the simplex \(x+S_0\) and by \eqref{eq:linear},
+the map \(A_x\) takes the vertices of \(S_0\) into a ball of radius
+\(1+C/m\). Therefore
+\begin{equation}\label{eq:adm}
+ (1+C/m)^{-1}A_x\in\cA(K),\qquad |\det A_x|\le M(K)\,(1+C/m)^d .
+\end{equation}
+Let \(\Phi_S\) denote the linear part of \(g_m\) on the simplex
+\(S=x+S_0\). By \eqref{eq:linear} the maps \(\Phi_S\) and \(A_x\) differ
+by at most \(C/m\) on the edges of \(S_0\) at \(0\), which form a basis
+of \(\R^d\). There are finitely many simplices \(S_0\), and the maps
+\(A_x\) are bounded by \eqref{eq:adm}. Hence
+\begin{equation}\label{eq:det}
+ \|\Phi_S-A_x\|\le C/m,\qquad
+ s_m:=\sup_S|\det\Phi_S|\ \le\ M(K)\,(1+C/m),
+\end{equation}
+where the supremum is over all simplices \(S\) of \(K\).
+
+\emph{Step 4. Counting.} Fix \(x_0\in\R^d\) and \(r>0\). Let \(\cS\) be
+the set of simplices \(S\) of \(K\) such that \(g_m(S)\) meets
+\(B(x_0,r)\). Since \(g_m\) is onto, the sets \(g_m(S)\), \(S\in\cS\),
+cover \(B(x_0,r)\). Hence
+\[
+ \kappa_dr^d\le\sum_{S\in\cS}\vol(g_m(S))
+   =\sum_{S\in\cS}|\det\Phi_S|\vol(S)\le s_m\sum_{S\in\cS}\vol(S).
+\]
+Overlaps of the sets \(g_m(S)\) only help. If \(w\) is a vertex of
+\(S\in\cS\), then \(g_m(w)\in B(x_0,r+2)\), so
+\(f(w)\in B(x_0,r+2\ell dm)\) by \eqref{eq:close}. Give each vertex of
+\(S\) the share \(\vol(S)/(d+1)\) of the volume of \(S\). By
+Lemma~\ref{lem:admissible}(b) a vertex receives at most \(\covol(L)\) in
+total. Since \(f\) is a bijection from \(L\) to \(P\),
+\begin{equation}\label{eq:countB}
+ \kappa_dr^d\ \le\ s_m\,\covol(L)\,N_P(x_0,r+2\ell dm).
+\end{equation}
+With \eqref{eq:det} this gives, for all \(x_0\), all \(r>0\) and all
+\(m\ge1\),
+\[
+ N_P(x_0,r+2\ell dm)\ \ge\
+  \frac{\kappa_dr^d}{M(K)\,(1+C/m)\covol(L)} .
+\]
+Let \(r\to\infty\) and then \(m\to\infty\). This proves the inequality in
+(i). If \(A_0\in\cA(K)\) and \(|\det A_0|=M(K)\), then \(A_0K\) is a
+triangulation abstractly isomorphic to \(K\) with simplices in unit
+balls, and its vertex set \(A_0L\) has density
+\(1/(M(K)\covol(L))\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}(ii)]
+Since every simplex of \(K\) lies in a unit ball, \(I\in\cA(K)\) and
+\(M(K)\ge1\). Suppose that \(|\det A|>1\) for some \(A\in\cA(K)\). Write
+\(A=QS\) with \(Q\) orthogonal and \(S\) symmetric and positive definite.
+Then \(S\in\cA(K)\), and \(A_t=(1-t)I+tS\in\cA(K)\) for \(0\le t\le1\) by
+convexity. Since \(\log\det\) is concave on the positive definite
+matrices, \(\det A_t\ge(\det S)^t>1\) for \(0<t\le1\). The lattice
+\(A_tL\) is the vertex set of the triangulation \(A_tK\), whose simplices
+lie in unit balls. So \(\mu(A_tL)\le1\) by Lemma~\ref{lem:ball}(a), and
+the covering density of \(A_tL\) is at most
+\(\kappa_d/(\det A_t\covol(L))\), which is smaller than the covering
+density \(\kappa_d/\covol(L)\) of \(L\). As \(t\to0\) this contradicts
+local optimality. So \(M(K)=1\), and the rest follows from (i).
+\end{proof}
+
+\begin{remark}\label{rem:fold}
+The proof uses that the realization map is onto. This is where the
+hypothesis that \(\cT\) is a triangulation enters, and it cannot be
+weakened to a labelling of a point set by \(L\) under which the vertices
+of every simplex of \(K\) go to points in a common unit ball. Take
+\(L=\Lam_d\), choose \(a\) with \(2a\notin\{x_1+y_1:x,y\in L\}\), and
+put \(f(x)=(|x_1-a|,x_2,\dots,x_d)\). The restriction to \(L\) is
+injective. The map does not increase distances, so the image of every
+chamber lies in a unit ball.
+But \(f(\Lam_d)\) lies in a half-space, and its uniform lower density is
+zero.
+\end{remark}
+
+\section{The type of \texorpdfstring{\(A_d^*\)}{Ad*}}\label{sec:type}
+
+\begin{lemma}\label{lem:AMGM}
+Every \(A\in\cA(K_d)\) satisfies \(\|A\|_F^2\le d\) and \(|\det A|\le1\),
+and \(|\det A|=1\) only if \(A\) is orthogonal. In particular
+\(M(K_d)=1\).
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:ball}(b), \(\sum_{j<k}|A(w_j^\pi-w_k^\pi)|^2\le(d+1)^2\)
+for every \(\pi\). Averaging over \(\pi\) and using \eqref{eq:frame}
+gives \(\|A\|_F^2\le d\). If \(\sigma_1,\dots,\sigma_d\) are the singular
+values of \(A\), then by the inequality between the arithmetic and the
+geometric mean
+\(|\det A|^{2/d}=(\prod\sigma_i^2)^{1/d}\le d^{-1}\sum\sigma_i^2
+=\|A\|_F^2/d\le1\), and equality forces all \(\sigma_i=1\). The identity
+is in \(\cA(K_d)\).
+\end{proof}
+
+Theorem~\ref{thm:A}(i) is now Theorem~\ref{thm:B}(i) for \(K=K_d\).
+Before proving part~(ii) we record the case of periodic labellings, which
+is used again in Section~\ref{sec:local}.
+
+\begin{proposition}\label{prop:energy}
+Let \(\mu>0\). Let \(\Gamma\subset\Lam_d\) be a sublattice of finite
+index, \(A\) a real
+\(d\times d\) matrix and \(u\colon\Lam_d\to\R^d\) a map with
+\(u(x+\gamma)=u(x)\) for \(\gamma\in\Gamma\). Put \(f(x)=Ax+u(x)\), and
+suppose that for every chamber of \(K_d\) the images under \(f\) of its
+vertices lie in a closed ball of radius \(\mu\). Then
+\begin{equation}\label{eq:energy}
+ \frac{\|A\|_F^2}{d}+\frac{E(u)}{(d+1)^2}\ \le\ \mu^2,
+ \qquad
+ E(u)=\frac1{[\Lam_d:\Gamma]\,(d+1)!}
+  \sum_{x\in\Lam_d/\Gamma}\ \sum_\pi\ \sum_{j<k}
+  |u(x+w_j^\pi)-u(x+w_k^\pi)|^2 .
+\end{equation}
+Consequently \(|\det A|\le\mu^d\), and \(|\det A|=\mu^d\) only if \(u\)
+is constant and \(\mu^{-1}A\) is orthogonal.
+\end{proposition}
+
+\begin{proof}
+For every \(x\) and \(\pi\), Lemma~\ref{lem:ball}(b) gives
+\(\sum_{j<k}|f(x+w_j^\pi)-f(x+w_k^\pi)|^2\le(d+1)^2\mu^2\). Expand the
+squares and average over \(x\in\Lam_d/\Gamma\) and over \(\pi\). The
+terms with \(A\) alone give \((d+1)^2\|A\|_F^2/d\) by \eqref{eq:frame},
+and the terms with \(u\) alone give \(E(u)\). The mixed terms vanish.
+Indeed, for fixed \(\pi,j,k\) the average over \(x\) of
+\(u(x+w_j^\pi)-u(x+w_k^\pi)\) is zero, because translation by a lattice
+vector permutes \(\Lam_d/\Gamma\). This is \eqref{eq:energy}. The
+inequality between the arithmetic and the geometric mean gives
+\(|\det A|^{2/d}\le\|A\|_F^2/d\). If \(|\det A|=\mu^d\), then \(E(u)=0\),
+so \(u\) takes the same value at the two ends of every edge of \(K_d\)
+and is constant, and \(\mu^{-1}A\) is orthogonal as in
+Lemma~\ref{lem:AMGM}.
+\end{proof}
+
+\begin{remark}\label{rem:KS}
+For \(u=0\) this is the argument by moments of inertia for lattices of
+the first type, see Ryshkov and Baranovskii \cite{RB} and the account in
+\cite[Chapter~8]{V}. For periodic \(u\), the determinant bound and
+rigidity also follow from the theorem of Kotani and Sunada
+\cite{KS,Su} on standard realizations when \(A\) is invertible.
+Consider the graph with vertex
+set \(\Lam_d\) in which two lattice points are joined by one edge for
+every chamber that contains both. The edge vectors at each vertex of the
+identity realization add up to zero, and they form a tight frame. Indeed
+by Lemma~\ref{lem:adstar}(c) the sum of the matrices
+\(ee^{\mathsf T}\) over the edges \(e\) of all chambers at a vertex is
+a multiple of the identity, and this sum is \((d+1)/2\) times the sum
+over the edges at that vertex. Thus the edge vectors over a period
+form a tight frame. This frame condition, together with balance
+at each vertex, characterises standard realizations. Counting each edge
+once per incident chamber, write \(E_f\) for the sum of squared edge
+lengths per period. By Lemma~\ref{lem:ball}(b), \(E_f\le\mu^2E_{\mathrm{id}}\).
+At the period volume of \(f\), the identity scaled by
+\(|\det A|^{1/d}\) minimises the sum, so
+\(E_f\ge|\det A|^{2/d}E_{\mathrm{id}}\).
+Uniqueness up to congruence at that volume gives rigidity at equality.
+The mean squared deviation of the edge vectors from their affine images
+is \(E(u)/\binom{d+1}{2}\). For an injective \(f\) with
+\(\det A\ne0\) the set
+\(f(\Lam_d)\) has density \(1/(|\det A|V_d)\), and \eqref{eq:energy} bounds this density
+from below by \((\mu^2-E(u)/(d+1)^2)^{-d/2}/V_d\).
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}(ii)]
+Scale to \(\mu=1\). We use the proof of Theorem~\ref{thm:B}(i) and its
+notation for \(L=\Lam_d\), \(K=K_d\), with the basis \(b_1,\dots,b_d\) of
+Section~\ref{sec:lattice}. Then \(\ell=1\), and \(M(K_d)=1\). The set
+\(P\) is periodic, so \(N_P(x,r)/(\kappa_dr^d)\) converges uniformly in
+\(x\), and by assumption the limit is \(1/V_d\). The labelling \(f\) of
+\(P\) by \(\Lam_d\) is not assumed to be periodic.
+
+\emph{Step 1.} Dividing \eqref{eq:countB} by \(r^d\) and letting
+\(r\to\infty\) gives \(s_m\ge1\) for every \(m\). Choose a simplex
+\(S_m\) of \(K_d\) with \(|\det\Phi_{S_m}|\ge1-1/m\), let \(x_m\) be one
+of its vertices and \(A_m=A_{x_m}\). By \eqref{eq:adm}, \eqref{eq:det}
+and Lemma~\ref{lem:AMGM},
+\[
+ \|A_m\|_F^2\le d\,(1+C/m)^2,\qquad |\det A_m|\ge1-C/m .
+\]
+Pass to a subsequence along which \(A_m\) converges to a matrix \(U\).
+Then \(\|U\|_F^2\le d\) and \(|\det U|\ge1\), so \(U\) is orthogonal by
+the inequality between the arithmetic and the geometric mean.
+
+\emph{Step 2.} Fix a permutation \(\pi\), write \(w_j=w_j^\pi\), and for
+\(j<k\) and \(t\in Q_m\) let
+\(e_{jk}(t)=f(x_m+t+w_j)-f(x_m+t+w_k)\). The mean of \(e_{jk}(t)\) over
+\(t\in Q_m\) is \(g_m(x_m+w_j)-g_m(x_m+w_k)\), and by
+\eqref{eq:linear} it converges to \(U(w_j-w_k)\). For every \(t\) the
+points \(f(x_m+t+w_j)\), \(0\le j\le d\), are the vertices of a simplex
+of \(\cT\), so \(\sum_{j<k}|e_{jk}(t)|^2\le(d+1)^2\) by
+Lemma~\ref{lem:ball}(b). On the other hand
+\(\sum_{j<k}|U(w_j-w_k)|^2=(d+1)^2\). The mean of \(|e_{jk}(t)|^2\)
+is the squared norm of the mean plus the variance. Summing over \(j<k\)
+we see that the sum of the variances tends to zero. Applying this to a
+permutation with \(\pi(0)=i\) and to the edge from \(w_0\) to
+\(w_1=b_i\), we get for \(1\le i\le d\)
+\begin{equation}\label{eq:var}
+ m^{-d}\sum_{t\in Q_m}\bigl|f(x_m+t+b_i)-f(x_m+t)-Ub_i\bigr|^2\ \to\ 0 .
+\end{equation}
+
+\emph{Step 3.} Since \(P\) is periodic and locally finite, the set
+\(D\) of the vectors \(p-q\) with \(p,q\in P\), \(|p-q|\le2\), is
+finite. All increments \(f(y+b_i)-f(y)\) belong to \(D\). By
+\eqref{eq:var} the vector \(Ub_i\) is a limit of points of \(D\), so it
+belongs to \(D\), and the proportion of \(t\in Q_m\) with
+\(f(x_m+t+b_i)-f(x_m+t)\ne Ub_i\) tends to zero. Fix \(k\ge1\). Every
+\(t\in Q_m\) lies in at most \(k^d\) of the boxes \(t_0+Q_k\) with
+\(t_0\in Q_{m-k}\). So for large \(m\) there is a \(t_0\) such that
+\(f(y+b_i)-f(y)=Ub_i\) for all \(y\in x_m+t_0+Q_k\) and all \(i\). With
+\(y_k=x_m+t_0\) this gives \(f(y_k+s)=f(y_k)+Us\) for all \(s\in Q_k\).
+Thus \(P\) contains the set \(f(y_k)+U(Q_k)\). Recentring, for every
+\(j\ge1\) there is a point \(p_j\in P\) such that \(P\) contains
+\(p_j+U(C_j)\), where \(C_j\) is the set of the \(\sum_it_ib_i\) with
+integers \(|t_i|\le j\). Translating by periods of \(P\) we may take the
+\(p_j\) in a finite set, and then \(p_j=p_*\) for infinitely many \(j\).
+Hence \(P\supset p_*+U\Lam_d\).
+
+\emph{Step 4.} Let \(L_P\) be a lattice of periods of \(P\). The map
+\(\lambda\mapsto p_*+\lambda\) from \(U\Lam_d\) to the finite set
+\(P/L_P\) identifies two points exactly when they differ by an element
+of \(U\Lam_d\cap L_P\). So \(U\Lam_d\cap L_P\) has finite index in
+\(U\Lam_d\). It is a common lattice of periods of \(P\) and of
+\(p_*+U\Lam_d\). Both sets have density \(1/V_d\), so they have the same
+number of points per period, and \(P=p_*+U\Lam_d\).
+\end{proof}
+
+\begin{remark}\label{rem:firstkind}
+Let \(L\) be a lattice in \(\R^d\) with an obtuse superbase \(v\). The
+linear map that takes the superbase \(b\) of \(\Lam_d\) to \(v\) takes
+\(K_d\) to \(\cT(v)\). So \(\cT(v)\) is abstractly isomorphic to \(K_d\),
+and by Lemma~\ref{lem:empty} its simplices have circumradius at most
+\(\mu(L)\). Theorem~\ref{thm:A}, or already Lemma~\ref{lem:AMGM}, gives
+\(\covol(L)\le V_d\,\mu(L)^d\), with equality only if \(L\) is similar to
+\(A_d^*\). This is the theorem of Gamecki\u{\i} and Bleicher in the form of
+\cite[Theorem~8.4.1]{V}. Every lattice in \(\R^3\) has an obtuse superbase
+(Lemma~\ref{lem:selling}), so for \(d=3\) this is Bambah's theorem. For \(d=6,7,8\) the lattice \(A_d^*\) is not the thinnest
+lattice covering \cite{SV1}. There is no conflict. By
+Lemma~\ref{lem:chambers} the thinner lattices \(L\) carry triangulations
+abstractly isomorphic to \(K_d\), but by Theorem~\ref{thm:A} none whose
+simplices all fit into balls of radius \(\mu(L)\). In particular these
+lattices have no obtuse superbase.
+\end{remark}
+
+\section{Local optimality and uniform stability}\label{sec:local}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Let \(h_d\) be the smallest altitude of a chamber of \(K_d\). All
+chambers are congruent. Let \(f\) satisfy \eqref{eq:bond} with a number
+\(\delta\) in place of \(\delta_d\), and put \(u(x)=f(x)-x\) for
+\(x\in\Lam_d\).
+
+\emph{Edges.} Every edge vector of \(K_d\) is a sum \(\sum_{i\in I}b_i\)
+over a nonempty proper subset \(I\) of \(\{0,\dots,d\}\). Since
+\(\sum_ib_i=0\), it is plus or minus a sum of at most \(d\) of the
+vectors \(b_1,\dots,b_d\). Hence
+\begin{equation}\label{eq:edgedev}
+ |u(y)-u(y')|\le d\,\delta\qquad\text{for every edge } yy' \text{ of } K_d .
+\end{equation}
+
+\emph{The interpolated map.} Let \(g\) be the map that is affine on each
+simplex of \(K_d\) and equal to \(u\) on \(\Lam_d\). On a chamber with
+vertices \(w_0,\dots,w_d\) and barycentric coordinates
+\(l_0,\dots,l_d\),
+\[
+ g(x)-g(y)=\sum_{i=1}^d\bigl(l_i(x)-l_i(y)\bigr)
+   \bigl(u(w_i)-u(w_0)\bigr),\qquad
+ |l_i(x)-l_i(y)|\le|x-y|/h_d .
+\]
+So \(|g(x)-g(y)|\le\theta|x-y|\) with \(\theta=d^2\delta/h_d\), on each
+chamber and then for all \(x,y\), by cutting the segment from \(x\) to
+\(y\) at the faces it crosses. Assume \(\theta<1\). We denote the map
+\(x\mapsto x+g(x)\) again by \(f\). For every \(y\) the map
+\(x\mapsto y-g(x)\) is a contraction, so \(f(x)=y\) has exactly one
+solution, and \(|f(x)-f(x')|\ge(1-\theta)|x-x'|\). Thus \(f\) is a
+homeomorphism of \(\R^d\). On each chamber it is affine and injective.
+So the images of the chambers are simplices, they cover \(\R^d\), and
+two of them meet in the image of the common face. They form a
+triangulation \(f(K_d)\) with vertex set \(P\), abstractly isomorphic to
+\(K_d\). Every point of \(\R^d\) is within \(1+\theta\) of \(P\), so
+\(\mu(P)\) is finite.
+
+\emph{Empty spheres.} Let \(S\) be a chamber with vertices \(w_i\) and
+circumcentre \(z\), and let \(c'\) and \(R'\) be the circumcentre and the
+circumradius of \(f(S)\). By \eqref{eq:edgedev} the vectors
+\(f(w_i)-f(w_0)\) differ from \(w_i-w_0\) by at most \(d\delta\). The
+circumcentre of a nondegenerate simplex is a continuous function of its
+vertices, and the chambers are congruent. So there is a function
+\(\omega(\delta)\), depending only on \(d\), with
+\(\omega(\delta)\to0\) as \(\delta\to0\), such that
+\[
+ \bigl|(c'-f(w_0))-(z-w_0)\bigr|\le\omega(\delta),\qquad
+ |R'-1|\le\omega(\delta).
+\]
+Let \(\lambda\in\Lam_d\) be a point that is not a vertex of \(S\). Then
+\[
+ f(\lambda)-c'=(\lambda-z)+\bigl(g(\lambda)-g(w_0)\bigr)
+   -\bigl((c'-f(w_0))-(z-w_0)\bigr),
+\]
+and \(|g(\lambda)-g(w_0)|\le\theta|\lambda-w_0|\le\theta(|\lambda-z|+1)\).
+With \eqref{eq:gap},
+\[
+ |f(\lambda)-c'|\ \ge\ (1-\theta)\gamma_d-\theta-\omega(\delta).
+\]
+Since \(\gamma_d>1\) we can choose \(\delta_d>0\) so small that for
+\(\delta=\delta_d\) we have \(\theta<1\) and
+\((1-\theta)\gamma_d-\theta-2\omega(\delta)\ge1\). Then
+\(|f(\lambda)-c'|\ge1+\omega(\delta)\ge R'\). So no point of \(P\) lies
+in the open circumball of \(f(S)\). This proves (a).
+
+(b) and (c). By (a) and Lemma~\ref{lem:delaunay} every simplex of
+\(f(K_d)\) lies in a ball of radius \(\mu(P)\). Apply
+Theorem~\ref{thm:A} with \(\mu=\mu(P)\). A covering by balls of radius
+\(\rho\) centred at \(P\) has \(\rho\ge\mu(P)\) and lower density at
+least \(\kappa_d\rho^d\delta_*(P)\ge\Theta_d\).
+
+(d) Let \(u\) vanish outside a finite set \(F\) and let \(\mu(P)\le1\).
+By (a) and Lemma~\ref{lem:delaunay}, for every chamber the images of its
+vertices lie in a closed unit ball. Choose an integer \(N\) so large
+that the sets \(F+\lambda\), \(\lambda\in N\Lam_d\), have mutual
+distances greater than \(2\), and put
+\(u_N(x)=\sum_{\lambda\in N\Lam_d}u(x-\lambda)\). The vertices of a
+chamber have mutual distances at most \(2\), so they meet at most one of
+the sets \(F+\lambda\). If they meet none, \(u_N\) vanishes on them. If
+they meet \(F+\lambda\), then their images under \(x\mapsto x+u_N(x)\)
+are the translates by \(\lambda\) of the images under \(f\) of the
+vertices of the chamber translated by \(-\lambda\). In both cases the
+images lie in a closed unit ball. Proposition~\ref{prop:energy} with
+\(A=I\), \(\Gamma=N\Lam_d\) and \(\mu=1\) gives \(E(u_N)=0\). So \(u_N\)
+is constant, and since it vanishes somewhere, \(u_N=0\) and \(u=0\).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:stable} for general \(d\)]
+Let finitely many balls of the covering be moved, the ball with centre
+\(\lambda\) to the centre \(\lambda+u(\lambda)\) with
+\(|u(\lambda)|<\delta_d/2\), and put \(u=0\) at the other lattice
+points. Then \(f=\mathrm{id}+u\) satisfies \eqref{eq:bond}. If the new
+family of balls is a covering, then \(\mu(f(\Lam_d))\le1\), and
+Theorem~\ref{thm:C}(d) gives \(u=0\). So no ball has moved.
+\end{proof}
+
+\begin{remark}\label{rem:different}
+Let \(\mathcal C\) be a lattice covering with set of centres \(L\), and
+let \(\mathcal C'\) be obtained from it by rearranging finitely many
+balls. If \(\mathcal C'\) is congruent to \(\mathcal C\), then
+\(\mathcal C'=\mathcal C\). Indeed the centres of \(\mathcal C'\) then
+form a set \(QL+t\) with \(Q\) orthogonal, and this set contains all
+points of \(L\) outside a bounded set. The differences of such points
+generate \(L\). So \(QL\supset L\), hence \(QL=L\) by equality of the
+covolumes, and \(QL+t=L\) because the two sets have a common point. Thus
+for lattice coverings ``different from \(\mathcal C\)'' in the
+definition of \cite{BBC1} is the same as ``not congruent to
+\(\mathcal C\)'', the wording in the definition of a solid covering.
+\end{remark}
+
+\begin{example}\label{ex:tanh}
+Strictness in Theorem~\ref{thm:C}(b) fails without periodicity. Let
+\(0<\tau<1\) and \(\phi(x)=(x_1-\tau\tanh x_1,x_2,\dots,x_d)\). The map
+\(\phi\) is a bijection of \(\R^d\) that does not increase distances,
+and \(|\phi(x)-x|<\tau\). Let \(L\) be a lattice with \(\mu(L)=1\) and
+\(P=\phi(L)\). For \(y=\phi(x)\) choose \(\lambda\in L\) with
+\(|x-\lambda|\le1\). Then \(|y-\phi(\lambda)|\le1\). So the unit balls
+centred at \(P\) cover \(\R^d\), and \(P\) has the same density as
+\(L\). But \(P\) is not congruent to \(L\). To see this take
+\(\lambda_0\in L\) with first coordinate \(a>0\). The vectors
+\[
+ \phi((n+1)\lambda_0)-\phi(n\lambda_0)
+  =\lambda_0-\tau\bigl(\tanh((n+1)a)-\tanh(na)\bigr)(1,0,\dots,0),
+ \qquad n\ge0,
+\]
+are differences of points of \(P\). They are pairwise distinct and
+converge to \(\lambda_0\). The differences of the points of a congruent
+copy of \(L\) form a lattice, which has no accumulation point.
+For \(L=\Lam_d\) and \(\tau\le\delta_d/2\) the restriction of \(\phi\) to
+\(\Lam_d\) satisfies \eqref{eq:bond}, and Theorem~\ref{thm:C}(b) gives
+\(\mu(P)=1\).
+
+A second example is a slide of a half-space. Let \(n\) be a unit vector,
+\(a\in\R\) and \(\eps>0\) with \(\eps n\notin L\). Replace every
+\(\lambda\in L\) with \(\lambda\cdot n>a\) by \(\lambda-\eps n\) and keep
+the other points of \(L\). The unit balls centred at the new set \(P\)
+still cover. Let \(y\in\R^d\) and \(\zeta=y\cdot n-a\). If
+\(\zeta\le-\eps/2\), take \(\lambda\in L\) with \(|y-\lambda|\le1\). If
+\(\lambda\) was moved, its new position is not farther from \(y\). If
+\(\zeta>-\eps/2\), take \(\lambda\in L\) with
+\(|y+\eps n-\lambda|\le1\). If \(\lambda\) was moved, its new position is
+at distance at most \(1\) from \(y\), and if it was not moved, it is
+closer to \(y\) than to \(y+\eps n\). The set \(P\) has the density of
+\(L\). It is not congruent to \(L\). Otherwise its differences would
+form a lattice \(QL\), which contains \(L\) because of the unmoved
+points, hence equals \(L\), and which contains the vector
+\(\lambda-\eps n-\lambda'\) for a moved \(\lambda\) and an unmoved
+\(\lambda'\), so that \(\eps n\in L\). For \(L=\Lam_d\) and
+\(\eps\le\delta_d\) this set is again as in Theorem~\ref{thm:C}.
+\end{example}
+
+\section{The opposite-edge inequality}\label{sec:edge}
+
+From here on \(d=3\). For an edge \(e\) of a tetrahedron \(T\) we write
+\(\alpha_e(T)\in(0,\pi)\) for the interior dihedral angle of \(T\) at
+\(e\). Put
+\[
+ c=\frac{\vol(D_0)}5=\frac{16}{75\sqrt5},\qquad
+ V=6\vol(D_0)=\frac{32}{5\sqrt5},\qquad
+ \frac{4\pi/3}{V}=\frac{5\sqrt5\,\pi}{24}.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Let \(e=AB\), \(e'=CD\), \(a=|AB|\), \(b=|CD|\). The lines \(AB\) and
+\(CD\) are skew. Let \(h>0\) be their distance and
+\(\theta\in(0,\pi/2]\) the angle between them. Let \(M,M'\) be the
+midpoints of \(AB\) and \(CD\).
+
+\emph{Step 1. The volume.} Since \(|(B-A)\times(D-C)|=ab\sin\theta\) and
+the component of \(C-A\) along the common normal of the two lines is
+their distance,
+\[
+ \vol(T)=\tfrac16\bigl|\bigl((B-A)\times(D-C)\bigr)\cdot(C-A)\bigr|
+   =\tfrac16\,ab\,h\sin\theta .
+\]
+
+\emph{Step 2. The two angles.} Project orthogonally along the direction
+of \(AB\) to a plane \(E\) perpendicular to \(AB\). The line \(AB\) goes
+to a point \(O\), and \(C,D\) go to points \(C',D'\). The two faces of
+\(T\) at \(AB\) are perpendicular to \(E\) and are projected into the
+rays \(OC'\) and \(OD'\). So \(\alpha\) is the angle \(C'OD'\). The
+segment \(C'D'\) has length \(b\sin\theta\). It lies on a line \(m\) at
+distance \(h\) from \(O\), because the distance of a point of the line
+\(CD\) from the line \(AB\) is the distance of its image from \(O\). Let
+\(F\) be the foot of the perpendicular from \(O\) to \(m\), and let
+\(x\) and \(x+\ell_0\), with \(\ell_0=b\sin\theta\), be the coordinates
+of \(C'\) and \(D'\) on \(m\) measured from \(F\), after naming the
+points suitably. Then
+\(\alpha=\arctan((x+\ell_0)/h)-\arctan(x/h)\). As a function of \(x\)
+this has the derivative \(h/(h^2+(x+\ell_0)^2)-h/(h^2+x^2)\), which is
+positive for \(x<-\ell_0/2\) and negative for \(x>-\ell_0/2\). Hence
+\begin{equation}\label{eq:angle}
+ \alpha\le2\arctan\frac{b\sin\theta}{2h},
+\end{equation}
+with equality if and only if \(F\) is the midpoint of \(C'D'\). The point
+\(F\) is the image of the point where the common perpendicular of the
+two lines meets the line \(CD\), and the projection is injective on this
+line. So equality holds if and only if the common perpendicular meets
+\(CD\) in \(M'\). In the same way
+\(\alpha'\le2\arctan(a\sin\theta/(2h))\), with equality if and only if
+the common perpendicular meets \(AB\) in \(M\).
+
+\emph{Step 3. The ball.} Let \(O^*\) be the centre of a unit ball that
+contains \(T\). The median formula gives
+\(|O^*M|^2=(|O^*A|^2+|O^*B|^2)/2-a^2/4\le1-a^2/4\), and likewise
+\(|O^*M'|^2\le1-b^2/4\). In particular \(a,b\le2\). Since \(M\) and
+\(M'\) lie on the two lines,
+\begin{equation}\label{eq:through}
+ h\le|MM'|\le|MO^*|+|O^*M'|\le\sqrt{1-a^2/4}+\sqrt{1-b^2/4}
+  \le2\sqrt{1-m^2/4},\qquad m:=\frac{a+b}2 .
+\end{equation}
+The last step holds because \(x\mapsto\sqrt{1-x^2}\) is concave on
+\([0,1]\). So \(m^2+h^2\le4\), and \(h<2\).
+
+\emph{Step 4. Two more convexity steps.} We use \(\sin\theta\le1\),
+\(ab\le m^2\), and that \(\arctan\) is increasing and concave on
+\([0,\infty)\). With Steps 1 and 2,
+\[
+ \vol(T)+c(\alpha+\alpha')
+ \le\frac{abh}6+2c\Bigl(\arctan\frac b{2h}+\arctan\frac a{2h}\Bigr)
+ \le\frac{m^2h}6+4c\arctan\frac m{2h}.
+\]
+The right side increases with \(m\), and \(m\le\sqrt{4-h^2}\) by
+\eqref{eq:through}. Write \(h=2\cos\sigma\) with
+\(\sigma\in(0,\pi/2)\). Then
+\begin{equation}\label{eq:phi}
+ \vol(T)+c(\alpha+\alpha')\le\varphi(\sigma)
+ :=\tfrac43\sin^2\sigma\cos\sigma
+   +4c\arctan\bigl(\tfrac12\tan\sigma\bigr).
+\end{equation}
+
+\emph{Step 5. One variable.} Let \(s=\sin\sigma\in(0,1)\). Since
+\((\sin^2\sigma\cos\sigma)'=s(2-3s^2)\) and
+\((\arctan(\tfrac12\tan\sigma))'=2/(4-3s^2)\),
+\[
+ (4-3s^2)\,\varphi'(\sigma)=\psi(s):=\tfrac43\,p(s)+8c,\qquad
+ p(s)=s(2-3s^2)(4-3s^2)=9s^5-18s^3+8s .
+\]
+For \(s^2\le2/3\) we have \(p(s)\ge0\) and \(\psi(s)>0\). Further
+\(p'(s)=q(s^2)\) with \(q(t)=45t^2-54t+8\). The function \(q\) is convex
+with \(q(2/3)=-8\) and \(q(1)=-1\), so \(q<0\) on \([2/3,1]\), and
+\(\psi\) is strictly decreasing for \(s^2\ge2/3\). Finally
+\[
+ \psi(2/\sqrt5)=\frac43\cdot\frac2{\sqrt5}\cdot\Bigl(-\frac25\Bigr)
+   \cdot\frac85+8c=-\frac{128}{75\sqrt5}+\frac{128}{75\sqrt5}=0 .
+\]
+Hence \(\varphi'>0\) for \(\sin\sigma<2/\sqrt5\) and \(\varphi'<0\) for
+\(\sin\sigma>2/\sqrt5\). So \(\varphi\) has a unique maximum, at
+\(\tan\sigma=2\), with the value
+\(\tfrac43\cdot\tfrac45\cdot\tfrac1{\sqrt5}+4c\cdot\tfrac\pi4=5c+\pi c\).
+With \eqref{eq:phi} this gives
+\(\vol(T)\le5c+c(\pi-\alpha-\alpha')\), which is \eqref{eq:edge}.
+
+\emph{Equality.} Equality in \eqref{eq:edge} forces equality in every
+step. So \(\tan\sigma=2\), \(h=2/\sqrt5\) and \(m=\sqrt{4-h^2}=4/\sqrt5\).
+Further \(a=b\), \(\sin\theta=1\), equality holds in \eqref{eq:angle} for
+both angles, so that the common perpendicular joins the midpoints
+\(M\) and \(M'\), and equality holds in \eqref{eq:through}, so that
+\(O^*\) lies on the segment \(MM'\) and all four vertices have distance
+one from \(O^*\). In coordinates with origin \(O^*\) and the common
+perpendicular as third axis, \(A,B=(\pm2/\sqrt5,0,1/\sqrt5)\) and
+\(C,D=(0,\pm2/\sqrt5,-1/\sqrt5)\). This is \(D_0\), with \(e,e'\) its
+long edges. Conversely \(D_0\) with its long edges gives equality.
+\end{proof}
+
+\begin{remark}\label{rem:cases}
+The proof makes no distinction of cases. Obtuse or acute dihedral
+angles, a centre \(O^*\) outside \(T\), edges of length \(2\), and
+tetrahedra that are nearly flat or needle-shaped are all covered,
+because only \(a,b,h>0\) and \(0<\sin\theta\le1\) were used. The right
+side of \eqref{eq:edge} is larger than \(\vol(D_0)(1-\pi/5)>0\) for
+every tetrahedron. For the pair of two opposite short edges of \(D_0\)
+the two sides of \eqref{eq:edge} differ by \(\pi\vol(D_0)/15\).
+\end{remark}
+
+\begin{remark}\label{rem:family}
+For \(0<\sigma<\pi/2\) let \(D(\sigma)\) be the tetrahedron with vertices
+\((\pm\sin\sigma,0,\cos\sigma)\), \((0,\pm\sin\sigma,-\cos\sigma)\), and
+let \(e\) join the two upper vertices and \(e'\) the two lower ones.
+Both edges have length \(2\sin\sigma\). For this pair all
+inequalities in Steps 1 to 4 are equalities. So for every real \(k\)
+\[
+ \vol(D(\sigma))+k(\alpha+\alpha')=\varphi_k(\sigma)
+ :=\tfrac43\sin^2\sigma\cos\sigma+4k\arctan\bigl(\tfrac12\tan\sigma\bigr),
+\]
+and \((4-3s^2)\varphi_k'(\sigma)=\tfrac43p(s)+8k\) as in Step 5.
+At \(\tan\sigma=2\), where \(D(\sigma)=D_0\), this gives
+\(\varphi_k'=5(k-c)\). Hence the coefficient \(1/5\) in \eqref{eq:edge}
+cannot be replaced by any other number. Scaling \(D_0\) shows that the radius one cannot be
+replaced by a larger number.
+
+For \(k\ge0\), Steps 1 to 4 show that
+\(\vol(T)+k(\alpha+\alpha')\le\sup_\sigma\varphi_k(\sigma)\) for every
+tetrahedron \(T\) in a unit ball and every pair of opposite edges. Since
+\(p(s)+1=(1-s)(1+9s(s+1)^2(1-s))>0\) on \([0,1)\), the situation is as
+follows. For \(0\le k<1/6\) the supremum is a maximum, attained at a
+unique \(\sigma\) and by the tetrahedron \(D(\sigma)\). For \(k\ge1/6\)
+the function \(\varphi_k\) is strictly increasing, the supremum is
+\(2\pi k\), and approaching this value requires
+\(h\to0\) by \eqref{eq:phi} with \(k\) in place of \(c\). Thus
+\(\vol(T)\to0\). The coefficient \(c\approx0.0954\) of
+Theorem~\ref{thm:D} is in the first range.
+
+Put \(t=4\arctan(\tfrac12\tan\sigma)\) and
+\(w=\tfrac43\sin^2\sigma\cos\sigma\). Then \(t'=8/(4-3s^2)>0\)
+and \(dw/dt=p(s)/6\). This slope vanishes at \(s^2=2/3\)
+and decreases strictly thereafter by Step~5. The graph of \(w\) against \(t\) made constant
+to the left of this maximum is therefore concave and nonincreasing,
+and any nonincreasing majorant must be at least this high there.
+By Steps 1 to 4 we have \(\alpha+\alpha'\le t\) and \(\vol(T)\le w\)
+at the parameter determined by \(h\). At the volume maximum equality
+forces perpendicular equal edges and equality in \eqref{eq:through},
+hence the regular tetrahedron. Thus \(\vol(T)\le m_0(\alpha+\alpha')\),
+where \(m_0\) is the least concave nonincreasing function that is at
+least \(\tfrac43\sin^2\sigma\cos\sigma\) at
+\(4\arctan(\tfrac12\tan\sigma)\) for all \(\sigma\). It is equal to
+\(8/(9\sqrt3)\), the volume of the regular tetrahedron inscribed in the
+unit sphere, on \((0,2\arccos(1/3)]\) and follows the curve after that.
+The bound is attained for every value of \(\alpha+\alpha'\) in
+\([2\arccos(1/3),2\pi)\) and for no smaller value. Inequality
+\eqref{eq:edge} is the tangent to \(m_0\) at \(\alpha+\alpha'=\pi\).
+\end{remark}
+
+\section{Triangulations of bcc type}\label{sec:bcc}
+
+Let \(\cT\) be a triangulation of \(\R^3\) of bcc type, as defined in the
+introduction. Its edges of valence \(4\) are called \emph{L-edges}. Every
+tetrahedron has two L-edges, they are opposite, and so every vertex of a
+tetrahedron lies on exactly one of its two L-edges. Every triangle of
+\(\cT\) contains exactly one L-edge. The dihedral angles of the
+tetrahedra around an edge add up to \(2\pi\).
+
+\begin{lemma}\label{lem:24}
+In a triangulation of bcc type every vertex lies in exactly \(24\)
+tetrahedra, on exactly \(6\) L-edges and on \(8\) other edges.
+\end{lemma}
+
+\begin{proof}
+Let \(t\) be the number of tetrahedra at a vertex \(v\), and \(n_4,n_6\)
+the numbers of edges at \(v\) of valence \(4\) and \(6\). The solid
+angles at \(v\) add up to \(4\pi\). The solid angle of a tetrahedron at a
+vertex is the sum of its dihedral angles at the three edges through that
+vertex, minus \(\pi\). Summing gives \(4\pi=2\pi(n_4+n_6)-\pi t\). Each
+tetrahedron at \(v\) has one L-edge and two other edges through \(v\), so
+\(t=4n_4\) and \(2t=6n_6\). Hence \(t=24\), \(n_4=6\), \(n_6=8\).
+\end{proof}
+
+\begin{lemma}\label{lem:Tv}
+Let \(v\) be a superbase of a lattice \(L\subset\R^3\). Then \(\cT(v)\) is
+of bcc type. Its L-edges are the translates of the six vectors
+\(v_i+v_j\), \(i\ne j\), and its other edges are translates of the
+\(v_i\). In particular \(K_3\) is of bcc type, and each of its tetrahedra
+is congruent to \(D_0\) by a congruence that takes the L-edges to the
+long edges.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:chambers} the tetrahedra at \(0\) are the \(24\)
+tetrahedra \(T_\pi\). The vertices of \(T_\pi\) other than \(0\) are
+\(v_{\pi(0)}\), \(v_{\pi(0)}+v_{\pi(1)}\) and \(-v_{\pi(3)}\). The \(14\)
+vectors \(v_i\), \(-v_i\) and \(v_i+v_j\) are distinct. The vector
+\(v_i\) is a vertex of \(T_\pi\) for the \(6\) permutations with
+\(\pi(0)=i\), the vector \(-v_i\) for the \(6\) permutations with
+\(\pi(3)=i\), and \(v_i+v_j\) for the \(4\) permutations with
+\(\{\pi(0),\pi(1)\}=\{i,j\}\). So the edges at \(0\) along \(\pm v_i\)
+have valence \(6\) and those along \(v_i+v_j\) have valence \(4\). By
+translation the same holds at every vertex. In \(T_\pi\) the two edges
+that are translates of some \(v_i+v_j\) are \(w_0w_2\) and \(w_1w_3\),
+and they are opposite. The statement about \(K_3\) was shown at the end
+of Section~\ref{sec:lattice}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:count}]
+For an L-edge \(e\) of a tetrahedron \(T\) of \(\cT\) put
+\[
+ \beta(T,e)=\frac12+\frac{\pi/2-\alpha_e(T)}5\ >\ \frac12-\frac\pi{10}\ >0 .
+\]
+If \(e,e'\) are the two L-edges of \(T\), Theorem~\ref{thm:D} in the
+scale \(\mu\) reads
+\(\vol(T)\le\mu^3\vol(D_0)\,(\beta(T,e)+\beta(T,e'))\). The four
+tetrahedra around an L-edge \(e\) have angles adding up to \(2\pi\), so
+\(\sum_{T\ni e}\beta(T,e)=2\). Since the weights are positive, the sum
+over any subset of these four tetrahedra is at most \(2\).
+
+Let \(r\ge2\mu\) and let \(\cS\) be the set of tetrahedra of \(\cT\) that
+meet \(B(x,r-2\mu)\). They cover this ball. Each has diameter at most
+\(2\mu\) and so lies in \(B(x,r)\). Let \(\mathcal E\) be the set of the
+L-edges of the members of \(\cS\). Their endpoints are in
+\(P\cap B(x,r)\), and every point lies on \(6\) L-edges
+(Lemma~\ref{lem:24}), so \(\#\mathcal E\le3N_P(x,r)\). Summing edge by
+edge,
+\[
+ \frac{4\pi}3(r-2\mu)^3\le\sum_{T\in\cS}\vol(T)
+ \le\mu^3\vol(D_0)\sum_{e\in\mathcal E}\ \sum_{T\in\cS,\,T\ni e}\beta(T,e)
+ \le2\mu^3\vol(D_0)\,\#\mathcal E\le\mu^3V\,N_P(x,r).
+ \qedhere
+\]
+\end{proof}
+
+The statements of Theorem~\ref{thm:E} about \(\delta_*(P)\) and about
+the covering follow from \eqref{eq:count} and from
+Lemma~\ref{lem:ball}(a). For the periodic case we use a sharper
+identity. For a tetrahedron \(T\) of \(\cT\) with L-edges \(e,e'\) put
+\[
+ \defect(T)=\vol(D_0)\Bigl(1+\frac{\pi-\alpha_e(T)-\alpha_{e'}(T)}5\Bigr)
+   -\frac{\vol(T)}{\mu^3}\ \ge0 .
+\]
+
+\begin{proposition}\label{prop:defect}
+In the situation of Theorem~\ref{thm:E} let \(\cT\) be invariant under
+the translations of a lattice \(\Gamma\), and let \(N_\Gamma\) be the
+number of points of \(P\) modulo \(\Gamma\). Then
+\[
+ \covol(\Gamma)=\mu^3\Bigl(V\,N_\Gamma-\sum_{T \bmod \Gamma}\defect(T)\Bigr).
+\]
+So the density \(N_\Gamma/\covol(\Gamma)\) of \(P\) is at least
+\(1/(\mu^3V)\), with equality if and only if \(P\) is congruent to
+\(\mu\Lam_3\).
+\end{proposition}
+
+\begin{proof}
+The volumes of the tetrahedra in a set of representatives modulo
+\(\Gamma\) add up to \(\covol(\Gamma)\). There are \(24N_\Gamma/4
+=6N_\Gamma\) classes of tetrahedra. The angle terms, collected by the
+classes of L-edges, give \(4\cdot\pi/2-2\pi=0\) for each class. This is
+the identity. Equality in the density bound means \(\defect(T)=0\) for
+all \(T\). By Theorem~\ref{thm:D} this holds exactly when every \(T\) is
+congruent to \(\mu D_0\) by a congruence taking its L-edges to the long
+edges, and then Lemma~\ref{lem:rigid} below shows that \(P\) is congruent
+to \(\mu\Lam_3\). Conversely \(\mu\Lam_3\) has density \(1/(\mu^3V)\).
+\end{proof}
+
+\begin{lemma}\label{lem:rigid}
+Let \(\cT\) be of bcc type, and suppose that every tetrahedron of \(\cT\)
+is congruent to \(\mu D_0\) by a congruence that takes its L-edges to the
+long edges. Then \(\cT\) is the image of \(K_3\) under a similarity of
+ratio \(\mu\). In particular its vertex set is congruent to
+\(\mu\Lam_3\).
+\end{lemma}
+
+\begin{proof}
+Let \(\mu=1\). Let \(T_1,T_2\in\cT\) share a triangle \(F\). The triangle
+contains exactly one L-edge \(pq\). Let \(r\) be its third vertex and
+\(t_1,t_2\) the fourth vertices of \(T_1,T_2\). In both tetrahedra the
+L-edges are \(pq\) and \(rt_i\). So \(|t_ip|=|t_iq|=\sqrt{12/5}\) and
+\(|t_ir|=4/\sqrt5\). A point is determined by its distances from
+\(p,q,r\) up to reflection in the plane of \(F\), and \(t_1,t_2\) lie on
+different sides of \(F\). So \(T_2\) is the mirror image of \(T_1\) in
+the plane of \(F\). The same holds in \(K_3\) by Lemma~\ref{lem:Tv}. Fix
+tetrahedra \(S_0\in K_3\) and \(T_0\in\cT\) and an isometry \(\iota\)
+with \(\iota(S_0)=T_0\) that takes long edges to L-edges. If
+\(\iota(S)\in\cT\) for some \(S\in K_3\), then for each neighbour \(S'\)
+of \(S\) across a triangle, \(\iota(S')\) is the mirror image of
+\(\iota(S)\) in the corresponding triangle, hence belongs to \(\cT\). Any
+two tetrahedra of a triangulation of \(\R^3\) are joined by a chain of
+tetrahedra in which consecutive ones share a triangle. So
+\(\iota(K_3)\subset\cT\). Both families tile \(\R^3\), so they are equal.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:E}.
+
+\begin{remark}\label{rem:scope}
+The metric hypothesis in Theorems \ref{thm:A} and \ref{thm:E} is a
+condition on the triangulation, not only on its vertex set. The lattice
+\(\Z^3\) is the set of centres of a covering by unit balls, since its
+covering radius is \(\sqrt3/2\). The vectors \((1,0,0)\), \((10,1,0)\),
+\((0,0,1)\) and minus their sum form a superbase of \(\Z^3\). By
+Lemma~\ref{lem:Tv} the triangulation \(\cT(v)\) is of bcc type, and it is
+a linear image of \(K_3\). It has edges of length \(\sqrt{101}\), so its
+tetrahedra do not fit into unit balls, and the theorems do not apply to
+it with \(\mu=1\).
+\end{remark}
+
+\begin{remark}\label{rem:eight}
+Some loss at the boundary in \eqref{eq:count} is necessary. Let
+\(P=\Lam_3\) and let \(x\) be the circumcentre of a tetrahedron of
+\(K_3\). The points of \(\Lam_3\) nearest to \(x\) are the four vertices,
+at distance \(1\), then four points at distance \(\sqrt{13/5}\), and the
+next ones are at distance \(\sqrt{21/5}>2\). So \(N_P(x,2)=8\), while
+\((4\pi/3)\,2^3/V=11.708\ldots\).
+\end{remark}
+
+\begin{remark}\label{rem:weaker}
+The proof of \eqref{eq:count} uses less than bcc type. It is enough to
+have a set of edges, called L-edges, such that every tetrahedron has
+exactly two L-edges and these are opposite, every L-edge has valence at
+most \(4\), and every vertex lies on at most \(6\) L-edges. For an
+L-edge of valence \(k\le4\) the weights of all tetrahedra around it add
+up to \(k/2+(k\pi/2-2\pi)/5\le2\).
+\end{remark}
+
+\begin{remark}\label{rem:valence}
+A triangulation \(\cT\) of bcc type is abstractly isomorphic to \(K_3\).
+We sketch the reason, which is not used in this paper. Replace every
+tetrahedron of \(\cT\) by a copy of \(D_0\) whose long edges correspond
+to the L-edges, and glue the copies along their faces as in \(\cT\). The
+gluing maps are isometries, since every triangle contains exactly one
+L-edge. Around every edge the dihedral angles of the copies add up to
+\(4\cdot\pi/2\) or \(6\cdot\pi/3\), that is to \(2\pi\), and by
+Lemma~\ref{lem:24} the solid angles at a vertex add up to \(4\pi\). So
+the link of every vertex is a sphere with a spherical metric without
+singular points, hence a round sphere. The glued space is locally
+Euclidean and is simply connected since the underlying complex is
+unchanged. For completeness, each barycentric coordinate extended by
+zero off its vertex star has the same Lipschitz bound in the path
+metric, by the fixed shape of \(D_0\). Some coordinate at any point is
+at least \(1/4\), so a Cauchy tail lies in one compact finite star.
+The space is therefore isometric to \(\R^3\), and the copies of \(D_0\)
+form a triangulation of \(\R^3\) to which Lemma~\ref{lem:rigid} applies.
+Conversely a triangulation abstractly isomorphic to \(K_3\) is of bcc
+type, since valences are preserved. For \(d=3\) the combinatorial
+hypothesis of Theorem~\ref{thm:A} is thus equivalent to the local
+condition of Theorem~\ref{thm:E}.
+\end{remark}
+
+\section{An explicit neighbourhood of the body-centred cubic lattice}
+\label{sec:explicit}
+
+In this section \(\Lam=\Lam_3\), and \(A\), \(e\), \(\eta\), \(\rho_1\),
+\(P\) are as in Theorem~\ref{thm:F}.
+
+\begin{lemma}\label{lem:interp}
+Let \(g\colon\R^3\to\R^3\) be affine on each tetrahedron of \(K_3\) with
+\(g(\lambda)=e_\lambda\) for \(\lambda\in\Lam\), where
+\(|e_\lambda|\le\rho_1\). Then \(|g(x)-g(y)|\le\sqrt{10}\,\rho_1|x-y|\)
+for all \(x,y\). If \(\|A-I\|\le\eta<1\) and \(\sqrt{10}\,\rho_1<1-\eta\),
+then \(f(x)=Ax+g(x)\) is a homeomorphism of \(\R^3\), \(\det A>0\), and
+the tetrahedra \(f(T)\), \(T\in K_3\), form a triangulation \(f(K_3)\)
+with vertex set \(P\) that is abstractly isomorphic to \(K_3\). In
+particular it is of bcc type, and its L-edges are the images of the
+L-edges of \(K_3\).
+\end{lemma}
+
+\begin{proof}
+On a tetrahedron with vertices \(v_i\) and barycentric coordinates
+\(l_i\) we have \(g(x)-g(y)=\sum_i(l_i(x)-l_i(y))e_{v_i}\) and
+\(|l_i(x)-l_i(y)|\le|x-y|/h_i\), where \(h_i\) is the altitude from
+\(v_i\). All altitudes of \(D_0\) are equal to \(\sqrt{8/5}\). So
+\(|g(x)-g(y)|\le4\sqrt{5/8}\,\rho_1|x-y|=\sqrt{10}\,\rho_1|x-y|\) on
+each tetrahedron, and then for all \(x,y\). The matrix \(A\) is
+invertible with \(\|A^{-1}\|\le1/(1-\eta)\), and \(\det A>0\) because
+\(\det(I+t(A-I))\) does not vanish for \(0\le t\le1\). For
+\(y\in\R^3\) the map \(x\mapsto A^{-1}(y-g(x))\) is a contraction, so
+\(f(x)=y\) has exactly one solution. Also
+\(|f(x)-f(x')|\ge(1-\eta-\sqrt{10}\,\rho_1)|x-x'|\). So \(f\) is a
+homeomorphism. It is affine and injective on each tetrahedron \(T\), so
+\(f(T)\) is a tetrahedron, these tetrahedra cover \(\R^3\), and
+\(f(T)\cap f(T')=f(T\cap T')\) is a common face. Local finiteness and
+all incidences are preserved.
+\end{proof}
+
+Call two points of \(\Lam\) \emph{adjacent} if their distance is
+\(\sqrt{12/5}\) or \(4/\sqrt5\), and call a set of pairwise adjacent
+points a \emph{clique}. The endpoints of every edge of \(K_3\) are
+adjacent.
+
+\begin{lemma}\label{lem:clique}
+Two distinct points of \(\Lam\) that are not adjacent have distance at
+least \(2\sqrt{8/5}\). Every clique has at most four points, and the
+cliques of four points are exactly the vertex sets of the tetrahedra of
+\(K_3\).
+\end{lemma}
+
+\begin{proof}
+We use the unscaled lattice \(L_3\) of integer vectors whose coordinates
+are all even or all odd. A nonzero vector with even coordinates has
+squared length \(4,8,12,\ldots\), and a vector with odd coordinates has
+squared length congruent to \(3\) modulo \(8\). So the squared lengths
+are \(3,4,8,11,\ldots\), and none lies strictly between \(4\) and \(8\).
+The scale factor is \(2/\sqrt5\). This proves the first statement, and
+adjacent means squared length \(3\) or \(4\) of the unscaled difference.
+Two adjacent points with a difference of even coordinates differ by
+\(\pm2\) in one coordinate. The points of one parity class with these
+adjacencies form the graph of a cubic grid, which contains no triangle.
+So a clique contains at most two points of each parity class. In a
+clique of four points, two points belong to one class. By a symmetry of
+the lattice we may take them to be \((0,0,0)\) and \((2,0,0)\). Their
+common neighbours in the other class are the four points
+\((1,\pm1,\pm1)\), and two of these are adjacent exactly when they differ
+in one sign. Each of the four cliques obtained in this way is the vertex
+set of a tetrahedron of \(K_3\): for \((1,1,1)\) and \((1,1,-1)\) it is
+the tetrahedron \(T_\pi\) for the superbase of
+Section~\ref{sec:lattice} in the order \((1,1,1)\), \((1,-1,-1)\),
+\((-1,1,-1)\), \((-1,-1,1)\), and the other three are its images under
+symmetries of the lattice that fix the first axis. Such symmetries map
+\(K_3\) to itself, because \(K_3\) is the Delaunay triangulation.
+Conversely the edges
+of the tetrahedra of \(K_3\) have unscaled squared lengths \(3\) and
+\(4\).
+\end{proof}
+
+\begin{lemma}\label{lem:small}
+Assume \eqref{eq:radius}, and let \(f\) be the map of
+Lemma~\ref{lem:interp}. If \(\mu(P)^3\le\det A\), then every tetrahedron
+\(f(T)\), \(T\in K_3\), is inscribed in a sphere of radius at most
+\(\mu(P)\) whose open ball contains no point of \(P\). In particular
+every \(f(T)\) is contained in a closed ball of radius \(\mu(P)\).
+\end{lemma}
+
+\begin{proof}
+If \(\lambda\ne\lambda'\) are not adjacent, then by
+Lemma~\ref{lem:clique} and \eqref{eq:radius}
+\[
+ |A\lambda+e_\lambda-A\lambda'-e_{\lambda'}|
+ \ \ge\ (1-\eta)\,2\sqrt{8/5}-2\rho_1\ >\ 2(\det A)^{1/3}\ \ge\ 2\mu(P).
+\]
+So any set of points of \(P\) with mutual distances at most \(2\mu(P)\)
+is the image of a clique. Fix \(T\in K_3\) and choose a point \(y\) in
+the interior of \(f(T)\) that lies on no line through two points of
+\(P\) and in no plane through three points of \(P\) that are not
+collinear. There are countably many such lines and planes. The function
+\[
+ H(z)=\dist(z,P)^2-|z-y|^2
+   =\min_{p\in P}\bigl(2z\cdot(y-p)+|p|^2-|y|^2\bigr)
+\]
+is continuous and tends to \(-\infty\) as \(|z|\to\infty\), since
+\(\dist(z,P)\le\mu(P)\). Let \(z\) be a point where it is maximal, and
+let \(W\) be the finite set of the points of \(P\) nearest to \(z\).
+Near \(z\) the function \(H\) is the minimum of finitely many affine
+functions, and those attaining the minimum at \(z\) belong to the
+points \(p\in W\) and have gradients \(2(y-p)\). If \(y\) were not in
+\(\conv W\), there would be a direction in which all of them increase,
+and \(H\) would increase. So \(y\in\conv W\). The points of \(W\) lie on
+the sphere about \(z\) of radius \(\dist(z,P)\le\mu(P)\), so their mutual
+distances are at most \(2\mu(P)\) and \(W\) is the image of a clique. It has at least four points. Indeed its points lie on a sphere, so no
+three of them are collinear, and a set \(W\) of at most three points
+would put \(y\) on one of the excluded lines or planes. By
+Lemma~\ref{lem:clique} it is the vertex set of \(f(T')\) for a
+tetrahedron \(T'\) of \(K_3\). Then \(y\in f(T')\), and \(T'=T\) because
+\(y\) is an interior point of \(f(T)\) and \(f(K_3)\) is a
+triangulation. The sphere about \(z\) through \(W\) has the required
+properties.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+By Lemma~\ref{lem:interp}, \(f(K_3)\) is a triangulation of bcc type with
+vertex set \(P\), and \(\lambda\mapsto A\lambda+e_\lambda\) is
+injective. Let \(d_0\) be the diameter of a fundamental parallelepiped
+of the lattice \(A\Lam\), whose covolume is \(V\det A\). The translates
+of the parallelepiped by \(A\Lam\) tile \(\R^3\). Comparing volumes
+gives
+\[
+ \frac{(4\pi/3)(r-\rho_1-d_0)^3}{V\det A}\le N_P(x,r)
+ \le\frac{(4\pi/3)(r+\rho_1+d_0)^3}{V\det A}
+\]
+for \(r\ge\rho_1+d_0\). So \(P\) has density \(1/(V\det A)\).
+
+(a) Let \(\mu=\mu(P)\) and suppose \(\mu^3<\det A\). By
+Lemma~\ref{lem:small} every tetrahedron of \(f(K_3)\) lies in a ball of
+radius \(\mu\). Theorem~\ref{thm:E} gives
+\(\delta_*(P)\ge1/(\mu^3V)>1/(V\det A)\), a contradiction. A covering by
+balls of radius \(\rho\ge\mu\) centred at \(P\) has density
+\((4\pi/3)\rho^3/(V\det A)\ge(4\pi/3)/V\).
+
+(b) Let \(e\) be periodic under \(\Gamma\) and \(\mu^3=\det A\). Then
+\(f(x+\gamma)=f(x)+A\gamma\) for \(\gamma\in\Gamma\), so \(f(K_3)\) is
+invariant under the lattice \(A\Gamma\), with
+\([\Lam:\Gamma]=\covol(\Gamma)/V\) points of \(P\) per period. By
+Lemma~\ref{lem:small}, Proposition~\ref{prop:defect} applies. It gives
+\(\det A\covol(\Gamma)=\mu^3(\covol(\Gamma)-\sum\defect)\), so
+\(\defect(f(T))=0\) for all \(T\). Hence every \(f(T)\) is congruent to
+\(\mu D_0\) with its L-edges long, and the restriction of \(f\) to \(T\)
+multiplies the lengths of all six edges by \(\mu\). So it is a
+similarity of ratio \(\mu\). Two such similarities on tetrahedra with a
+common triangle agree on the triangle, and they do not differ by the
+reflection in it because \(f\) is injective. So they coincide, and \(f\)
+is a similarity. If \(A=I\), then \(|f(\lambda)-\lambda|\) is bounded,
+which for a similarity means that \(f\) is a translation.
+
+(c) Let \(A=I\), let \(e\) have finite support and \(\mu(P)\le1\). Let
+\(\cS_0\) be the finite set of the tetrahedra of \(K_3\) that have a
+vertex \(\lambda\) with \(e_\lambda\ne0\), and let \(G\) be their union.
+The map \(f\) is the identity on every tetrahedron outside \(\cS_0\), and
+it is a bijection. So \(f(G)=G\) and
+\(\sum_{T\in\cS_0}\vol(f(T))=\vol(G)=\#\cS_0\vol(D_0)\). By
+Lemma~\ref{lem:small} every \(f(T)\) lies in a unit ball. So
+\(\defect(f(T))\ge0\) for all \(T\), with \(\mu=1\) in the definition,
+and \(\defect(f(T))=0\) for \(T\notin\cS_0\). Consider the sum of
+\(\pi/2-\alpha_{f(E)}(f(T))\) over \(T\in\cS_0\) and the L-edges
+\(E\) of \(T\). Adding the terms of the tetrahedra outside \(\cS_0\)
+around the same L-edges does not change it, since they are unmoved and
+have the angle \(\pi/2\). After that every L-edge contributes
+\(4\cdot\pi/2-2\pi=0\). Hence
+\(\sum_{T\in\cS_0}\defect(f(T))=\#\cS_0\vol(D_0)-\vol(G)=0\), and
+\(\defect(f(T))=0\) for every \(T\). So \(f\) is an isometry on every
+tetrahedron. If \(T\) shares a triangle with a tetrahedron on which
+\(f\) is the identity, then \(f\) on \(T\) is an isometry that fixes this
+triangle. It is not the reflection, so it is the identity. Since any two
+tetrahedra are joined by a chain in which consecutive ones share a
+triangle, \(f\) is the identity and \(e=0\).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:stable} for \(d=3\)]
+Let finitely many balls be moved, each by less than \(\sqrt{8/5}-1\).
+The displacements form a finitely supported \(e\) with
+\(\rho_1=\max|e_\lambda|<\sqrt{8/5}-1\), and \eqref{eq:radius} holds with
+\(A=I\) and \(\eta=0\), because
+\(\sqrt{10}\,(\sqrt{8/5}-1)=4-\sqrt{10}<1\). If the new balls form a
+covering, then \(\mu(P)\le1\), and \(e=0\) by Theorem~\ref{thm:F}(c).
+\end{proof}
+
+\begin{remark}\label{rem:periodicP}
+Let \(A=I\) and \(\rho_1<\sqrt{8/5}-1\), and let \(P\) be periodic. Then
+its periods belong to \(\Lam\) and \(e\) is periodic, so
+Theorem~\ref{thm:F}(b) applies to all periodic sets \(P\) of this form.
+Indeed let \(\gamma\) be a period of \(P\). The bijection
+\(\lambda\mapsto f^{-1}(f(\lambda)+\gamma)\) of \(\Lam\) moves every
+\(\lambda\) by a lattice vector within \(2\rho_1\) of \(\gamma\). There
+is only one such vector \(\gamma_0\), since
+\(4\rho_1<\sqrt{12/5}\). Applying this to the period \(n\gamma\) gives
+\(n|\gamma_0-\gamma|\le2\rho_1\) for all \(n\ge1\). So
+\(\gamma=\gamma_0\in\Lam\) and \(e_{\lambda+\gamma}=e_\lambda\).
+\end{remark}
+
+\begin{remark}\label{rem:tworoutes}
+Once Lemma~\ref{lem:small} is known, Theorem~\ref{thm:F} also follows
+from the results of Sections \ref{sec:average} and \ref{sec:type}: part
+(a) from Theorem~\ref{thm:A}(i), part (b) from
+Proposition~\ref{prop:energy}, and part (c) as in the proof of
+Theorem~\ref{thm:C}(d). The proof given above uses
+Theorem~\ref{thm:D} instead and is independent of those sections.
+
+The number \(\sqrt{8/5}-1\) is where the distance argument of
+Lemma~\ref{lem:small} stops. We do not know the largest \(\eps\) for
+which the body-centred cubic covering is uniformly stable, nor whether
+this covering is solid in the sense recalled in the introduction.
+\end{remark}
+
+\section{Bambah's theorem}\label{sec:bambah}
+
+\begin{lemma}[Selling, Voronoi]\label{lem:selling}
+Every lattice in \(\R^3\) has an obtuse superbase.
+\end{lemma}
+
+See \cite[Theorem~8]{CS}. The proof by Selling's reduction is short.
+
+\begin{proof}
+Start with any superbase. If \(v_i\cdot v_j>0\) for some \(i\ne j\), let
+\(k,l\) be the other two indices and replace \((v_i,v_j,v_k,v_l)\) by
+\((-v_i,v_j,v_k+v_i,v_l+v_i)\). The sum is still zero, and
+\(-v_i,v_j,v_k+v_i\) is a basis of the lattice, so this is a superbase.
+The sum of the four squared lengths changes by
+\(2|v_i|^2+2v_i\cdot(v_k+v_l)=-2v_i\cdot v_j<0\). Only finitely many
+quadruples of lattice vectors have a sum of squared lengths below a
+given bound. So the procedure stops, and it stops at an obtuse
+superbase.
+\end{proof}
+
+\begin{theorem}[Bambah \cite{Bam}]\label{thm:Bambah}
+For every lattice \(L\) in \(\R^3\),
+\[
+ \covol(L)\le V\mu(L)^3,\qquad\text{that is}\qquad
+ \frac{(4\pi/3)\,\mu(L)^3}{\covol(L)}\ \ge\ \frac{5\sqrt5\,\pi}{24}.
+\]
+Equality holds if and only if \(L\) is similar to the body-centred cubic
+lattice.
+\end{theorem}
+
+\begin{proof}
+Scale to \(\mu(L)=1\) and take an obtuse superbase \(v\) of \(L\). The
+triangulation \(\cT(v)\) is of bcc type (Lemma~\ref{lem:Tv}), each of its
+tetrahedra has circumradius at most one (Lemma~\ref{lem:empty}), and it
+is invariant under \(L\) with one vertex per period.
+Proposition~\ref{prop:defect} with \(\Gamma=L\) gives
+\(\covol(L)\le V\), with equality if and only if \(L\) is congruent to
+\(\Lam_3\). Explicitly, the six tetrahedra \(T_\pi\) with \(\pi(3)=3\)
+represent all classes. Their volumes add up to \(\covol(L)\). Their
+twelve pairs of a tetrahedron and one of its L-edges run four times
+around each of the three classes of L-edges, so the angle terms cancel
+when Theorem~\ref{thm:D} is applied to the six tetrahedra.
+\end{proof}
+
+\begin{remark}\label{rem:proofs}
+Bambah's proof \cite{Bam} and the proof of Barnes \cite{Bar} use the
+reduction theory of ternary quadratic forms, and Few \cite{Few} gave an
+elementary proof, see \cite[Section~3]{SV1}. Vallentin
+\cite[Section~8.4.1 and Section~9.3]{V} proves the theorem with the
+triangulation \(\cT(v)\) and the moments of inertia of its simplices.
+In our notation that proof is Lemma~\ref{lem:AMGM}, applied to the linear
+map that takes the superbase of \(\Lam_3\) to \(v\). The proof above
+uses the same triangulation, with Theorem~\ref{thm:D} in place of the
+moments of inertia. The fact that for an obtuse superbase of a lattice
+in \(\R^3\) the tetrahedra \(T_\pi\) have circumspheres with no lattice
+point inside, some \(\lambda_{ij}\) being allowed to vanish, is also in
+the proof of \cite[Proposition~3.10]{LX}, see (3.12) there. For
+coverings by regular octahedra, Lian and Xue \cite{LX2} reduce a lattice
+covering of small density to six tetrahedra that triangulate a
+fundamental parallelepiped, each contained in a translate of the body,
+and conclude with a sharp determinant bound
+\cite[Theorem~7.1]{LX2}. The proof of Theorem~\ref{thm:Bambah} has the
+same structure for the ball.
+\end{remark}
+
+\section{Verification scripts}\label{sec:anc}
+
+The directory \texttt{anc} contains four scripts that check, in exact
+arithmetic, identities and finite facts stated above. No proof depends
+on them. They use only the Python standard library, and compute with
+integers, rational numbers, numbers \(p+q\sqrt5\) and \(p+q\sqrt{10}\)
+with rational \(p,q\), and rational functions with rational coefficients.
+\begin{itemize}
+\item \texttt{check\_inequality.py}: the data of \(D_0\) given in the
+ introduction, the identities of Step~5 of the proof of
+ Theorem~\ref{thm:D}, written in the variable \(\tan(\sigma/2)\), the
+ algebraic identities for \(\varphi_k\) and \(p\) in
+ Remark~\ref{rem:family}, and the weights \(\beta\) of Section~\ref{sec:bcc}.
+\item \texttt{check\_adstar.py}: the star incidences, translation
+ classes and volumes of Lemma~\ref{lem:chambers} for \(A_d^*\), the
+ identities and gap in Lemma~\ref{lem:adstar}, \eqref{eq:power} and
+ the squared covolume formula in \eqref{eq:Vd} for \(2\le d\le6\).
+ It checks all \((d+1)!\) permutations and a box of lattice points.
+\item \texttt{check\_bcc.py}: the valences in \(K_3\), the squared
+ lengths and the cliques of Lemma~\ref{lem:clique}, the count of
+ Remark~\ref{rem:eight}, and the comparisons of square roots used in
+ Section~\ref{sec:explicit}.
+\item \texttt{check\_selling.py}: Lemmas \ref{lem:selling},
+ \ref{lem:empty} and \ref{lem:Tv} and the inequality of
+ Theorem~\ref{thm:Bambah}, in the form
+ \(125\covol(L)^2\le1024\,\mu(L)^6\), for a fixed list of \(169\)
+ three-dimensional lattices with integral Gram matrices.
+\end{itemize}
+From the source directory, each script is run as
+\mbox{\texttt{python3 -I -B anc/NAME.py}}. The expected last line for
+each script is listed in \texttt{anc/README.md}.
+
+\raggedbottom
+\begin{thebibliography}{99}
+
+\bibitem{ADS}
+S.~Ahrend and M.~Dutour Sikiri\'c, \emph{New best-known coverings,
+packing-coverings and quantizers in low dimensions},
+\href{https://arxiv.org/abs/2609.30513v2}{arXiv:2609.30513v2} (2026).
+
+\bibitem{Aq}
+W.~Aquila,
+\href{https://hexagonmath.org/2612.08801v1}{\emph{An improved lower
+bound for the density of ball coverings in three dimensions}},
+version~1, hexagon:2612.08801 (2026).
+
+\bibitem{Bam}
+R.~P. Bambah, \emph{On lattice coverings by spheres},
+Proc. Nat. Inst. Sci. India \textbf{20} (1954), 25--52.
+
+\bibitem{BW}
+R.~P. Bambah and A.~C. Woods,
+\href{https://doi.org/10.4064/aa-18-1-321-336}{\emph{The thinnest double
+lattice covering of three-spheres}}, Acta Arith. \textbf{18} (1971),
+321--336.
+
+\bibitem{BaDo}
+I.~B\'ar\'any and N.~P. Dolbilin,
+\href{https://doi.org/10.1007/BF01298832}{\emph{A stability property of
+the densest circle packing}}, Monatsh. Math. \textbf{106} (1988),
+107--114.
+
+\bibitem{Bar}
+E.~S. Barnes,
+\href{https://doi.org/10.4153/CJM-1956-033-4}{\emph{The covering of space
+by spheres}}, Canad. J. Math. \textbf{8} (1956), 293--304.
+
+\bibitem{BD}
+E.~S. Barnes and T.~J. Dickson,
+\href{https://doi.org/10.1017/S1446788700005140}{\emph{Extreme coverings
+of \(n\)-space by spheres}}, J. Austral. Math. Soc. \textbf{7} (1967),
+115--127. Corrigendum, ibid. \textbf{8} (1968), 638--640.
+
+\bibitem{BBC1}
+A.~Bezdek, K.~Bezdek and R.~Connelly,
+\href{https://doi.org/10.1007/BF02574047}{\emph{Finite and uniform
+stability of sphere coverings}}, Discrete Comput. Geom. \textbf{13}
+(1995), 313--319.
+
+\bibitem{BBC2}
+A.~Bezdek, K.~Bezdek and R.~Connelly,
+\href{https://doi.org/10.1007/PL00009374}{\emph{Finite and uniform
+stability of sphere packings}}, Discrete Comput. Geom. \textbf{20}
+(1998), 111--130.
+
+\bibitem{Bl}
+M.~N. Bleicher,
+\href{https://doi.org/10.4153/CJM-1962-054-7}{\emph{Lattice coverings of
+\(n\)-space by spheres}}, Canad. J. Math. \textbf{14} (1962), 632--650.
+
+\bibitem{Bo}
+K.~B\"or\"oczky, \emph{Closest packing and loosest covering of the space
+with balls}, Studia Sci. Math. Hungar. \textbf{21} (1986), 79--89.
+
+\bibitem{BMP}
+P.~Brass, W.~O.~J. Moser and J.~Pach,
+\href{https://doi.org/10.1007/0-387-29929-7}{\emph{Research Problems in
+Discrete Geometry}}, Springer, New York, 2005.
+
+\bibitem{CKW}
+A.~Choudhary, S.~Kachanovich and M.~Wintraecken,
+\href{https://doi.org/10.1007/s11786-020-00461-5}{\emph{Coxeter
+triangulations have good quality}}, Math. Comput. Sci. \textbf{14}
+(2020), 141--176.
+
+\bibitem{CS}
+J.~H. Conway and N.~J.~A. Sloane,
+\href{https://doi.org/10.1098/rspa.1992.0004}{\emph{Low-dimensional
+lattices. VI. Voronoi reduction of three-dimensional lattices}},
+Proc. Roy. Soc. London Ser. A \textbf{436} (1992), 55--68.
+
+\bibitem{CFR}
+H.~S.~M. Coxeter, L.~Few and C.~A. Rogers,
+\href{https://doi.org/10.1112/S0025579300002059}{\emph{Covering space with
+equal spheres}}, Mathematika \textbf{6} (1959), 147--157.
+
+\bibitem{DR}
+B.~N. Delone and S.~S. Ryshkov, \emph{Solution of the problem on the
+least dense lattice covering of a \(4\)-dimensional space by equal
+spheres} (Russian), Dokl. Akad. Nauk SSSR \textbf{152} (1963),
+523--524. English translation in Soviet Math. Dokl. \textbf{4} (1963),
+1333--1334.
+
+\bibitem{Di}
+T.~J. Dickson,
+\href{https://doi.org/10.1017/S1446788700004602}{\emph{A sufficient
+condition for an extreme covering of \(n\)-space by spheres}},
+J. Austral. Math. Soc. \textbf{8} (1968), 56--62.
+
+\bibitem{E}
+L.~Eriksson, \emph{A strict improvement of the simplex bound for covering
+Euclidean three-space by equal balls}, version~1, 26 December 2026,
+AIRR.SCIENCE
+\href{https://airr.science/papers/ARR-2026-3Y73FJGZ6K8CJBV4/}{ARR-2026-3Y73FJGZ6K8CJBV4}.
+
+\bibitem{F2}
+G.~Fejes T\'oth, \emph{Packing and covering in higher dimensions},
+\href{https://arxiv.org/abs/2202.11358}{arXiv:2202.11358} (2022).
+
+\bibitem{FFK}
+G.~Fejes T\'oth, L.~Fejes T\'oth and W.~Kuperberg, \emph{Ball packings
+in hyperbolic space},
+\href{https://arxiv.org/abs/2202.10797}{arXiv:2202.10797} (2022).
+
+\bibitem{LFT}
+L.~Fejes T\'oth, \emph{Solid circle-packings and circle-coverings},
+Studia Sci. Math. Hungar. \textbf{3} (1968), 401--409.
+
+\bibitem{Few}
+L.~Few,
+\href{https://doi.org/10.1112/S0025579300001819}{\emph{Covering space by
+spheres}}, Mathematika \textbf{3} (1956), 136--139.
+
+\bibitem{G1}
+A.~F. Gamecki\u{\i}, \emph{On the theory of covering Euclidean \(n\)-space by
+equal spheres} (Russian), Dokl. Akad. Nauk SSSR \textbf{146} (1962),
+991--994. English translation in Soviet Math. Dokl. \textbf{3} (1962),
+1410--1414.
+
+\bibitem{G2}
+A.~F. Gamecki\u{\i}, \emph{The optimality of Voronoi's principal lattice of
+first type among lattices of first type of arbitrary dimension}
+(Russian), Dokl. Akad. Nauk SSSR \textbf{151} (1963), 482--484. English
+translation in Soviet Math. Dokl. \textbf{4} (1963), 1014--1016.
+
+\bibitem{H}
+T.~C. Hales,
+\href{https://doi.org/10.1007/978-3-319-00200-2_8}{\emph{The strong
+dodecahedral conjecture and Fejes T\'oth's conjecture on sphere packings
+with kissing number twelve}}, in \emph{Discrete Geometry and
+Optimization}, Fields Inst. Commun. \textbf{69}, Springer, 2013,
+121--132. \href{https://arxiv.org/abs/1110.0402}{arXiv:1110.0402}.
+
+\bibitem{I}
+M.~Imre,
+\href{https://doi.org/10.1007/BF01897027}{\emph{Kreislagerungen auf
+Fl\"achen konstanter Kr\"ummung}}, Acta Math. Acad. Sci. Hungar.
+\textbf{15} (1964), 115--121.
+
+\bibitem{K}
+R.~Kershner,
+\href{https://doi.org/10.2307/2371320}{\emph{The number of circles
+covering a set}}, Amer. J. Math. \textbf{61} (1939), 665--671.
+
+\bibitem{KS}
+M.~Kotani and T.~Sunada,
+\href{https://doi.org/10.1090/S0002-9947-00-02632-5}{\emph{Standard
+realizations of crystal lattices via harmonic maps}},
+Trans. Amer. Math. Soc. \textbf{353} (2001), 1--20.
+
+\bibitem{LX}
+Y.~Lian and F.~Xue, \emph{Minimal covering bodies and a Minkowski-type
+criterion for lattice coverings},
+\href{https://arxiv.org/abs/2606.14584v3}{arXiv:2606.14584v3} (2026).
+
+\bibitem{LX2}
+Y.~Lian and F.~Xue, \emph{Lattice coverings and periodic simplicial
+chains: the thinnest covering density of the regular octahedron},
+\href{https://arxiv.org/abs/2609.23210v3}{arXiv:2609.23210v3} (2026).
+
+\bibitem{RB}
+S.~S. Ryshkov and E.~P. Baranovskii, \emph{\(C\)-types of
+\(n\)-dimensional lattices and \(5\)-dimensional primitive
+parallelohedra (with application to the theory of coverings)},
+Trudy Mat. Inst. Steklov. \textbf{137} (1976), 3--131 (Russian). English
+translation in Proc. Steklov Inst. Math. \textbf{137} (1976), 1--140,
+issued as 1978, no.~4.
+
+\bibitem{SV1}
+A.~Sch\"urmann and F.~Vallentin,
+\href{https://doi.org/10.1007/s00454-005-1202-2}{\emph{Computational
+approaches to lattice packing and covering problems}},
+Discrete Comput. Geom. \textbf{35} (2006), 73--116.
+
+\bibitem{SV2}
+A.~Sch\"urmann and F.~Vallentin,
+\href{https://doi.org/10.1155/IMRN.2005.1937}{\emph{Local covering
+optimality of lattices: Leech lattice versus root lattice \(E_8\)}},
+Int. Math. Res. Not. \textbf{2005}, no.~32, 1937--1955.
+
+\bibitem{Sel}
+E.~Selling,
+\href{https://doi.org/10.1515/crll.1874.77.143}{\emph{Ueber die
+bin\"aren und tern\"aren quadratischen Formen}}, J. Reine Angew. Math.
+\textbf{77} (1874), 143--229.
+
+\bibitem{Su}
+T.~Sunada,
+\href{https://doi.org/10.1007/s11537-012-1144-4}{\emph{Lecture on
+topological crystallography}}, Jpn. J. Math. \textbf{7} (2012), 1--39.
+
+\bibitem{V}
+F.~Vallentin,
+\href{https://mediatum.ub.tum.de/602017}{\emph{Sphere
+coverings, lattices, and tilings (in low dimensions)}}, Dissertation,
+Technische Universit\"at M\"unchen, 2003.
+
+\end{thebibliography}
+\end{document}

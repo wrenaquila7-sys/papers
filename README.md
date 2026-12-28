@@ -4,6 +4,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
+| Ball coverings with the triangulation type of the lattice A<sub>d</sub><sup>*</sup> and the body-centred cubic covering | deposit pending | 2026-12-28 | [papers/new-bcc-triangulation-type-coverings](papers/new-bcc-triangulation-type-coverings) |
 | The Betke-Henk-Wills inequality in dimension four | deposit pending | 2026-12-27 | [papers/new-betke-henk-wills-inequality-dimension-four](papers/new-betke-henk-wills-inequality-dimension-four) |
 | Sharp Rényi entropy bounds for sums of two independent copies of a log-concave variable | deposit pending | 2026-12-27 | [papers/new-renyi-entropy-sums-real-orders](papers/new-renyi-entropy-sums-real-orders) |
 | Every even integer greater than 2 is a prime plus a product of at most 18 primes (version 3 of 2611.00415) | revision pending | 2026-12-26 | [papers/2611.00415/v3](papers/2611.00415/v3) |
