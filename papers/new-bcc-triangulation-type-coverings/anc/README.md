@@ -13,6 +13,9 @@ All four programs use only the Python standard library (integers, `fractions.Fra
 Tested with Python 3.14.4. Runtimes are CPU times measured with `nice -n 10 python3 -I -B` on one core, from both directories, with
 identical output.
 
+The subdirectory `lean/` contains a formalisation in Lean 4, with the Mathlib library, of Theorem 4 and of Theorem 5 without
+its last sentence (Remark 8.9 of the paper). It has its own `lean/README.md` and is described in the last section of this file.
+
 ## Which statements are checked
 
 | statement of the paper | script |
@@ -101,3 +104,16 @@ squared circumradius is compared with the squared norm of the centre computed in
 Runtime: about 5 to 10 seconds. Expected last line:
 
     check_selling.py: all 17 checks passed, 2 controls detected
+
+## lean/ (Lean 4 and Mathlib)
+
+    cd anc/lean
+    lake exe cache get
+    lake build
+
+Lean 4.36.0 and Mathlib at commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, with the revisions of all dependencies pinned in
+`lean/lake-manifest.json`. The 24 modules formalise Theorem 4, including the case of equality in the words of the paper (the
+theorem `BCC.sharp_congruence`, with `BCC.sharp` for the labelled form and `BCC.attained` for the equality configuration), and
+Theorem 5 without its last sentence (the theorem `BCC.Mesh.nonperiodic`). `#print axioms` on these theorems reports exactly
+`propext`, `Classical.choice` and `Quot.sound`. The command that prints them, the expected output and the correspondence
+between the formal statements and the theorems of the paper are in `lean/README.md`.
