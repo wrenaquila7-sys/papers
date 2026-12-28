@@ -22,7 +22,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 | The equality cases of the even functional Mahler inequality | deposit pending | 2026-12-25 | [papers/new-even-functional-mahler-equality](papers/new-even-functional-mahler-equality) |
 | The simplex bound for spherical coverings through dimension 39 and in large dimensions (version 5) | deposit pending | 2026-12-25, revised 2026-12-26, version 5 2026-12-27 | [papers/new-five-to-ten-sphere-covering](papers/new-five-to-ten-sphere-covering) |
 | Entropic transport and the Blaschke-Santaló inequality in Funk geometry | deposit pending | 2026-12-25, revised 2026-12-25 | [papers/new-funk-blaschke-santalo](papers/new-funk-blaschke-santalo) |
-| The Kleitman-West edge count at all ranks | deposit pending | 2026-12-25 | [papers/new-kleitman-west-all-ranks](papers/new-kleitman-west-all-ranks) |
+| The Kleitman-West edge count at all ranks | [2612.09758v1](https://hexagonmath.org/abs/2612.09758v1) | 2026-12-25 | [papers/2612.09758](papers/2612.09758) |
 | Rényi information combining above order four: a Mellin reduction | deposit pending | 2026-12-23 | [papers/new-renyi-mellin-reduction](papers/new-renyi-mellin-reduction) |
 | Fractional moments of the sharp Möbius divisor sum on integers and reflected primes (version 2 of 2611.01098) | revision pending | 2026-12-23 | [papers/2611.01098/v2](papers/2611.01098/v2) |
 | A missed residue class costs a dimension: residue counts of lattice-convex sets in ranks two and three | deposit pending | 2026-12-23, revised 2026-12-26 | [papers/new-missed-residue-class](papers/new-missed-residue-class) |
