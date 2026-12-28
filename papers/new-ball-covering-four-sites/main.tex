@@ -1,0 +1,1433 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The thinnest ball covering in three dimensions with at most four sites per period},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Discrete geometry, December 2026},
+  pdfkeywords={sphere covering, periodic set, body-centred cubic lattice, 52C17, 52C07}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathcal D}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\renewcommand{\datename}{\textit{Dated}}
+\title[Ball coverings with four sites per period]{The thinnest ball covering in three dimensions\\
+  with at most four sites per period}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{52C17, 52C07}
+
+\begin{document}
+\begin{abstract}
+The least density of a periodic covering of Euclidean three-space by
+equal balls with at most four centres per period is \(5\sqrt5\,\pi/24\).
+The body-centred cubic lattice attains this value. We prove the
+four-centre bound by considering the short vectors of the period
+lattice. In their absence we estimate the moment of inertia of the
+edge displacements between each pair of cosets. A short vector
+allows us to work either with four layers or with columns of sites.
+In the column case we count the triangular faces above each projected
+triangle. These counts determine the horizontal contribution to a
+sum of squared edge lengths and bound the vertical contribution
+from below. We give an exhaustive integer verification of the resulting
+determinant inequalities.
+\end{abstract}
+\maketitle
+
+\section{The determinant bound}\label{sec:bound}
+
+Let \(L\) be a lattice of full rank in \(\R^3\), and let \(W=\det L\)
+be the volume of a fundamental region. We count sites per period by
+taking the number \(m\) of distinct cosets of \(L\) in the set of
+centres. This gives an \(m\)-periodic arrangement in the terminology
+of G.~Fejes T\'oth \cite[Section~2.5]{FT}. We require the closed unit
+balls about the centres to cover every point at least once. Their
+density is \(4\pi m/(3W)\). Put
+\[
+                  S=\frac{32}{5\sqrt5}.
+\]
+
+\begin{theorem}\label{thm:four}
+If the unit balls centred at
+\[
+             L\cup(L+p_1)\cup(L+p_2)\cup(L+p_3)
+\]
+cover \(\R^3\), then \(W\le4S\). Among periodic coverings with at
+most four sites per period the least density is \(5\sqrt5\,\pi/24\).
+\end{theorem}
+
+Bambah \cite[Theorem~1, pp.~25--26]{B} proved \(W\le S\) for a
+lattice covering. Bambah and Woods \cite[Section~1, p.~321]{BW}
+proved \(W\le2S\) for a lattice and a translate. The bound \(W\le3S\)
+for three cosets is \cite[Theorem~1]{A}. These results and the first
+assertion of Theorem~\ref{thm:four} give the lower bound on the
+density. The determinant assertion allows coincident cosets.
+Passing to a sublattice of index four or two turns a one-site or
+two-site arrangement, respectively, into a four-site arrangement.
+This observation does not cover three sites. For attainment take
+the body-centred cubic covering
+\[
+      \frac{2}{\sqrt5}\bigl(2\Z^3\cup((1,1,1)+2\Z^3)\bigr)
+\]
+of volume \(S\) per site, with any sublattice of index four as
+period lattice. To check the radius before scaling, reduce a
+point by translation and reflection to \([0,1]^3\). By symmetry
+between opposite corners we may assume that the coordinate sum
+is at most \(3/2\). The squared norm on this polytope is at most
+\(1+1/4\), by checking its vertices. We make no assertion of
+uniqueness.
+
+The general covering problem is the subject of Conjecture~5 in
+\cite[p.~51]{BMP}. Pullagurla \cite[Remark~2(c)]{P} reports numerical
+searches with up to six cosets that found no thinner covering.
+For the use of moments of inertia and determinant bounds in the
+lattice problem see Sch\"urmann and Vallentin
+\cite[Propositions~10.1, 10.3 and 10.4]{SV}. Here the locations of
+the sites within a period are variables as well.
+
+\subsection*{Reduction and plan}
+Suppose \(W>4S\). Contract the configuration uniformly by a small amount
+to make the covering radius strictly less than one while keeping
+\(W>4S\). Keep this new period lattice fixed. Call a nonzero period
+\emph{short} if its length is at most two. If there is one, choose
+a shortest period \(b\), of length \(h\). It is primitive and extends
+to a basis, so the projection of \(L\) onto \(b^\perp\) is a lattice
+\(M\) of area \(W/h\). Write \(\min M\) for its shortest nonzero length.
+
+We split the proof according to this fixed lattice. Within each case
+we can perturb the shifts to meet the generic conditions specified
+there. The covering radius changes by at most the largest displacement
+of a site. We take the four cosets distinct and call their labels
+\(0,1,2,3\) the \emph{colours}. Further exclusions are countably many
+proper affine or algebraic conditions on the shifts.
+\begin{itemize}
+\item With no short period each Delaunay tetrahedron has all four
+colours. In Section~\ref{sec:parity} parities of the displacements
+between two colours give a short table of bounds.
+\item For \(h\le2\) and \(\min M\le2\), a plane lattice of small
+area gives four layers per repeat. Sections~\ref{sec:layers}
+and~\ref{sec:large} treat these by taking planar sections.
+\item For \(h\le2\) and \(\min M>2\), we project along \(b\).
+Section~\ref{sec:columns} treats triangular prisms and gives
+restrictions on the projected edges in the remaining case.
+Sections~\ref{sec:faces}--\ref{sec:search} give the face counts,
+the determinant tests and the finite verification.
+\end{itemize}
+
+\subsection*{Triangulation and volume}
+We use the periodic face-to-face Delaunay triangulation described in
+\cite[Section~1]{A}. To recall the argument, take the convex hulls of
+the sites on empty spheres. These cells meet in common faces by
+lifting \(p\) to \((p,|p|^2)\) and taking lower faces. For any \(x\)
+the function
+\[
+               \dist(c,\mathcal P)^2-|c-x|^2
+\]
+of \(c\), where \(\mathcal P\) is the set of sites, tends to
+\(-\infty\) at infinity. Locally it is a minimum of finitely many
+affine functions. At a maximum, zero lies in the convex hull of
+the active gradients \(2(x-p)\), by separation. Thus \(x\) lies in
+a cell. Local finiteness follows from the radius bound. Triangulate
+each cell by coning from the lexicographically first vertex to the
+recursively triangulated facets missing that vertex. The rule
+restricts to the same rule on each face and commutes with translations.
+
+Each tetrahedron inherits the empty circumsphere of its cell. For
+its vertices \(P_i\) and their mean \(\overline P\) we have
+\begin{equation}\label{eq:edges}
+       \sum_{i<j}|P_i-P_j|^2=4\sum_i|P_i-\overline P|^2\le16 .
+\end{equation}
+The volume is at most \(8/(9\sqrt3)\). Indeed, for an affine image
+of a regular tetrahedron of circumradius one with linear part \(U\),
+the left side is \((16/3)\tr(U^tU)\), by symmetry. Thus
+\(|\det U|\le1\) by the arithmetic-geometric mean inequality.
+Writing \(T\) for the number of tetrahedra per period, we obtain
+\begin{equation}\label{eq:T}
+              T\ge23,\qquad 22\cdot\frac{8}{9\sqrt3}<4S<W .
+\end{equation}
+All incidence counts are taken modulo the appropriate period lattice.
+One can count on a sufficiently large multiple of the period and
+divide, to avoid identifications within simplices.
+
+\section{No short period}\label{sec:parity}
+
+In this section \(\min L>2\). Every edge has length at most two,
+so each tetrahedron has four colours. We call such a tetrahedron
+\emph{rainbow}. Let \(U_{ij}\) consist of the edge displacements from
+colour \(i\) to colour \(j\), and write \(m_{ij}=|U_{ij}|\).
+These displacements belong to a translate of \(L\). They are
+distinct modulo \(2L\), since their differences have norm at most
+four. In particular \(m_{ij}\le8\).
+
+\subsection*{Degrees}
+The differences of elements of \(U_{ij}\) generate \(L\). Indeed the
+graph on the other two colours in \(\R^3\) has path connected
+complement, since polygonal paths can avoid a locally finite graph.
+Retract this complement onto the graph on \(i,j\) by retaining their
+barycentric coordinates and dividing by their sum in each simplex.
+This is well defined on common faces. A walk from an \(i\)-site to
+any of its translates now expresses the period as a sum of
+differences. In particular the parities span affinely in
+\(L/2L\simeq\mathbb F_2^3\), so \(m_{ij}\ge4\).
+
+A vertex with \(n\) neighbours belongs to \(2n-4\) tetrahedra, by
+Euler's formula for its spherical link. Here this number is \(T\)
+at every vertex. Put \(H=T/2\), an integer at least 12
+by \eqref{eq:T}. All four sums \(\sum_{j\ne i}m_{ij}\) equal \(H+2\).
+Thus the sizes in opposite pairs are equal, by adding two sums
+and subtracting the other two. Denote the three sizes in increasing
+order by \(k,l,m\). Then \(H=k+l+m-2\).
+
+The link of an edge with displacement \(e\in U_{ij}\) alternates
+between the other two colours. Write its degree as \(2w_e\).
+For a pair of size \(k\) we have
+\begin{equation}\label{eq:weights}
+       \sum_{e\in U_{ij}} w_e=H,\qquad 2\le w_e\le z=\min(l,m)-1 ,
+\end{equation}
+with the sizes permuted for the other pairs. Indeed \(\sum 2w_e=T\) counts
+one edge of this pair in each tetrahedron. The lower bound follows
+from the link cycle.
+
+To see the upper bound, \(e\) is exposed in \(U_{ij}\). If it were
+a convex combination of the other displacements, their weighted
+mean squared distance from \(e\) would be at most \(4-|e|^2\), yet
+each distance exceeds two. Choose a linear functional strictly
+minimised at \(e\). For a third colour \(a\), each vertex of that
+colour in the link gives \(v\in U_{ia}\) with \(v-e\in U_{ja}\).
+Around this last edge there is another vertex of colour \(i\).
+Hence \(v'-e'=v-e\) with \(e'\ne e\) in \(U_{ij}\) and \(v'\in U_{ia}\).
+The functional increases from \(v\) to \(v'\). The \(w_e\) distinct
+choices of \(v\) thus miss a maximiser. Use both remaining colours
+to obtain \eqref{eq:weights}.
+
+\subsection*{The parity estimate}
+Averaging \eqref{eq:edges} over the tetrahedra gives
+\begin{equation}\label{eq:avg}
+         \sum_{i<j}\frac1H\sum_{e\in U_{ij}}w_e|e|^2\le16 .
+\end{equation}
+For fixed displacements the minimum for one pair under
+\eqref{eq:weights} occurs at a vertex of the weight polytope.
+At most one entry is strictly between its bounds. Thus we may start
+all entries at two, distribute the excess up to the cap one entry
+at a time, and try all permutations.
+
+For such a list add \(\eta=1/2\) to one weight, or leave the list
+unchanged with \(\eta=0\). Write \(b_e\) for the resulting weights,
+\(N=H+\eta\), and \(P_e\) for the parities after translating the
+displacements into \(L\). Then
+\begin{equation}\label{eq:parity}
+ \frac1H\sum_e w_e|e|^2\ \ge\
+ \frac1H\left[
+ 3\left(\frac{W^2}{N}
+ \sum_{\substack{|I|=4\\ \sum_{e\in I}P_e\ne0}}\prod_{e\in I} b_e
+ \right)^{1/3}-4\eta\right].
+\end{equation}
+Indeed put \(\mu=\sum b_e e/N\) and
+\(V=\sum b_e(e-\mu)(e-\mu)^t\). The determinant of the sum
+of the outer products of \((1,e)\) with weights \(b_e\) is
+\(N\det V\), by taking the Schur complement. Cauchy--Binet expands it
+as a weighted sum of squared affine determinants. Four distinct
+parities with nonzero sum are affinely independent over \(\mathbb F_2\),
+so their determinant in space is an odd multiple of \(W\) up to sign.
+Keep just these terms and use
+\(3(\det V)^{1/3}\le\tr V\le\sum w_e|e|^2+4\eta\).
+
+For size four take the parities \(0,1,2,4\) in binary. For size
+\(k\ge5\) take \(0,\ldots,k-1\). Indeed the complements have size
+at most three and any two of the same size are affinely equivalent.
+When the size is five, \(z=4\), \(H=13\), and the point 4 outside
+the parity plane has weight two, add \(1/2\) there. Otherwise take
+\(\eta=0\).
+
+For each feasible triple use \(W^2=(4S)^2=16384/125\) in
+\eqref{eq:parity} and round each cube root down to a multiple
+of \(10^{-6}\). Minimise over the permutations separately for
+each size, then sum the three minima. The table gives this sum
+in thousandths, rounded down. The three digits in the first column
+of each block give \(k,l,m\). The enumeration uses
+\(4\le k\le l\le m\le8\), \(H\ge12\) and feasibility of
+\eqref{eq:weights} for all three sizes.
+\begin{center}
+\begin{tabular}{cr@{\qquad}cr@{\qquad}cr}
+\toprule
+\(klm\)&Sum&\(klm\)&Sum&\(klm\)&Sum\\
+\midrule
+446&8000&555&8029&666&8975\\
+455&7690&556&8300&667&9185\\
+456&8165&557&8658&668&9355\\
+457&8441&558&8814&677&9453\\
+466&8375&566&8681&678&9582\\
+467&8758&567&8859&688&9750\\
+468&8999&568&9176&777&9624\\
+477&8806&577&9126&778&9795\\
+478&9120&578&9235&788&9966\\
+488&9090&588&9409&888&10038\\
+\bottomrule
+\end{tabular}
+\end{center}
+The ancillary program \texttt{parity.py} computes this table by
+integer comparisons after cubing. Without the half-unit correction
+the entry for \(555\) would be \(7981\). Each bound before rounding
+is strictly increasing in \(W\), and the six pair sizes are
+\(k,k,l,l,m,m\).
+Thus even \(8000\) contradicts \eqref{eq:avg}.
+
+\subsection*{The remaining triple}
+For \((4,5,5)\) choose three colours with displacement sets \(U=U_{ij}\),
+\(V=U_{ia}\), \(Z=U_{ja}\) of sizes \(4,5,5\), respectively.
+Each \(z\in Z\) has \(w_z\) witnesses \(z=v-u\) from triangular
+faces. Taking pairs gives \(\binom{w_z}{2}\) pairs in \(V\) whose
+difference is a nonzero difference in \(U\). No pair is repeated
+as \(z\) varies, since \(U\) is affinely independent and an ordered
+difference determines the two elements. The weights on \(Z\) are
+\(2,2,2,3,3\), by \eqref{eq:weights}. This gives nine of the ten pairs.
+
+In affine coordinates identifying \(U\) with the four coordinate
+unit vectors in their affine three-plane, the allowed differences
+are \(e_i-e_j\). On five points with nine allowed pairs, the three
+points away from a possibly missing pair give a triangle with two
+completions to a complete graph on four points. Translate one
+triangle vertex to zero. The other two vertices are roots
+sharing their positive or their negative index, since their
+difference is a root.
+If the positive index is common, a fourth root adjacent to both
+must share it too and use the only remaining negative index.
+The other case follows by negating. The completion is unique,
+a contradiction.
+
+\section{Four layers per period}\label{sec:layers}
+
+Suppose \(h\le2\) and \(\min M\le2\). Lift a shortest nonzero
+vector of \(M\) to \(c\in L\). The plane lattice
+\(\Lambda=\Z b+\Z c\) is the full intersection of \(L\) with its
+plane, by primitivity first of \(b\) and then of the projected
+vector. Let \(A=\det\Lambda\). We have
+\[
+       A\le2h\le4,\qquad \min\Lambda=h\ge A/2 .
+\]
+Take the normal to this plane as vertical. The sites form layers,
+each a translate of \(\Lambda\). With \(a=S/A\), there are four
+layers in a height period
+\[
+                  H=W/A>4a ,
+\]
+possibly accompanied by a horizontal shift. Take their heights
+distinct modulo \(H\), their adjacent horizontal cosets distinct,
+and the horizontal difference between any two sites in adjacent
+layers nonperpendicular to every nonzero vector of \(\Lambda\).
+We can also assume that any three sites from three consecutive
+layers have noncollinear projections.
+
+\subsection*{Gaps and holes}
+Write \(R\) for the covering radius of \(\Lambda\) in its plane,
+and put \(A_0=3\sqrt3/2\). We use the planar bound
+\(A\le n A_0 r^2\) for a covering by disks of radius \(r\) with
+at most \(n\) sites per period of area \(A\). Indeed the Delaunay
+triangles number at most \(2n\) per period by angle sums and
+each has area at most \(A_0r^2/2\), the equilateral maximum.
+
+Suppose first that \(R\le1\). Set \(u=\sqrt{1-R^2}\).
+Then \(A\le A_0(1-u^2)\) and \(a>1\).
+We claim that every gap \(g>a\) between consecutive layers has a
+neighbouring gap \(x\) with \(x+g\le2\). On any vertical line the
+intervals from layers at or below the lower endpoint of \(g\)
+and those from layers at or above its upper endpoint form two
+nonempty closed unions, by local finiteness. Together they cover
+the line and hence must meet. If both neighbouring sums exceeded
+two, only the two endpoint layers could supply this overlap.
+The intervals meeting there would cover the entire segment between
+the two heights. Repeating the resulting slab by a vector taking
+the lower layer to the upper one would give a lattice covering of
+determinant \(Ag>S\), contrary to Bambah's theorem \cite{B}.
+This uses the slab repetition of Bambah and Woods
+\cite[Lemma~1, pp.~321--322]{BW}, as in \cite[Section~3]{A}.
+
+If \(g>1+u\), both neighbours satisfy the sum bound. Indeed if the
+preceding gap plus \(g\) exceeded two, just below height \(g-1\)
+above the lower endpoint only the lower layer could contribute.
+The distance from that layer to the slice would exceed \(u\). Reverse the heights
+for the other neighbour.
+
+On the cyclic list of gaps assign each gap above \(a\) to one
+qualifying neighbour, choosing the following one if \(g>1+u\).
+Each recipient is below \(a\). Group the recipients with the gaps
+assigned to them. A pair has sum at most two. If two gaps are
+assigned to the same recipient, at least one is at most \(1+u\)
+by the choice of direction. The group has sum at most \(3+u\), and
+\[
+ A(3+u)\le A_0(1-u^2)(3+u)\le A_0(3+1/12)<3S .
+\]
+Thus every group, including each remaining single gap, has average
+at most \(a\), contrary to \(H>4a\).
+
+Hence \(R>1\). The holes of a layer are the points of its plane
+outside all its closed unit disks. A vertical line through a hole
+misses every ball of that layer. The preceding overlap argument
+now requires a meeting of balls from strictly lower and strictly
+higher layers. In particular any two consecutive gaps sum to at
+most two. Thus \(H\le4\) and \(A>S\).
+
+Write the four consecutive gaps as
+\[
+             x,\ g,\ y,\ v ,
+\]
+taking \(g\) largest and \(x\ge y\) by reversal. We shall use
+\begin{equation}\label{eq:gaps}
+ \begin{gathered}
+    p=g+x\ge H/2>2a,\qquad q=g+y,\qquad p,q\le2,\\
+    T_g=x+g+y=H-v,\qquad T_x=v+x+g=H-y .
+ \end{gathered}
+\end{equation}
+Let \(D=A/4\) and let \(2X\le2Y\) be the successive minima of
+\(\Lambda\). Then \(D\le X\le1\) and \(XY\ge D\). Put
+\(s=\sqrt{1-X^2}\). We have
+\begin{equation}\label{eq:p}
+                2a>1+\sqrt{1-D^2}\ge1+s ,
+\end{equation}
+since \(4D(1+\sqrt{1-D^2})\le3\sqrt3<2S\), with the maximum
+at \(D=\sqrt3/2\).
+
+\subsection*{A slice meeting two layers}
+For three consecutive gaps \(b_0,z,b_1\) of sum greater than two
+take the layers bounding \(z\) at heights \(0,z\). Only these
+two layers can meet a slice at height
+\[
+                      l\in I=(1-b_0,z+b_1-1).
+\]
+Both are needed since each has holes. The following estimate uses
+the nearest-site diagrams of \cite[Lemma~1]{A}.
+
+\begin{lemma}\label{lem:two}
+If \(b_0+z>1+s\), then \(Y\le1\) and, with \(t=\sqrt{1-Y^2}\),
+\begin{equation}\label{eq:two}
+ |1-b_0|\le t,\qquad
+ \frac{8D}{9}+\frac{(b_0+z-1)^2+2(b_0-1)^2}{3}\le1 .
+\end{equation}
+If also \(z+b_1>1+t\), then four sites tie for nearest at some
+point of a slice in \(I\). At any such tie,
+\begin{equation}\label{eq:tie}
+                      A\le4-z^2,\qquad z\le s+t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Three sites of a single layer cannot lie in a unit ball. Three
+collinear ones span at least \(4X>2\), and three noncollinear ones
+have triangle area at least \(A/2>A_0/2\). Every difference of
+two sites in the same layer at distance at most two is primitive.
+Compare Bambah and Woods \cite[Lemmas~3(a), 3(b) and 4]{BW}.
+
+In a fixed slice take the cells of points nearest to each site
+in space. The squared distances differ by affine functions on
+the slice, so the cells are convex polygons, bounded by coverage.
+There is one cell with interior per layer modulo \(\Lambda\).
+Indeed each layer contributes on an open set where the other
+layer is out of range, and translations act transitively on its
+sites. Three sites with collinear projections cannot tie for
+nearest. After subtracting the squared planar norm, the affine
+function for the middle site would be a convex combination of
+the outer two, by its gradient and equality at the tie. Its
+cell would have empty interior.
+
+Near the left end of \(I\) the upper disks are disjoint, since
+\(z-l>s\). All vertices are ordinary triples with two lower
+sites and one upper. Trivalence and Euler's formula give four
+vertices and six edges per period. Exactly two edges per period
+separate lower cells, by counting their ends. Their two difference
+vectors are independent. Parallel ones would agree up to sign
+by primitivity and give the same edge orbit by translation and
+convexity. Hence one length is at least \(2Y\), so
+\(Y^2+l^2\le1\). This proves the first claims by taking a limit.
+
+The four edge orbits between layers give four distinct displacement
+vectors in a translate of \(\Lambda\), by the same convexity
+argument. They span affinely since their differences include
+both lower-layer vectors up to sign. Their mean squared norm is
+at least \(A/2\). Indeed the determinant of the unnormalised
+covariance about their mean is a quarter of the sum of the four
+squared affine triangle determinants, by Cauchy--Binet as in
+\eqref{eq:parity}. The sum is at least \(4A^2\). If no three
+are collinear each determinant has magnitude at least \(A\).
+With three collinear, the three nonzero magnitudes are at least
+\(A,A,2A\) in some order by additivity along the line. The
+covariance therefore has trace at least \(2A\). The mean squared
+norm of the two lower-layer vectors is at least \(A\) by their
+independence.
+
+At a vertex the mean squared distance to the three sites is at
+most one. Its horizontal part is at least the sum of the three
+squared planar pair distances divided by nine, by taking the mean
+as centre. Average over the vertices, using each edge twice. The
+horizontal average is at least
+\[
+              \frac{2(A/2)+A}{9}=\frac{8D}{9}.
+\]
+The vertical average is \(((z-l)^2+2l^2)/3\). This gives the
+second bound in \eqref{eq:two} at the left limit.
+
+In the absence of a four-way tie the labelled edge orbits persist
+throughout \(I\), as in \cite[Section~3]{A}. The triple vertices
+persist locally by their nonsingular bisector equations. Any
+additional vertices approaching a given slice would, in a compact
+period window enlarged by a margin, have a subsequence with fixed
+labels by local finiteness. The limit would be a nearest triple,
+already accounted for by its unique solution. Two different
+vertices cannot merge without a fourth site. This also preserves
+the edges, which are the segments between the corresponding
+triple vertices. Taking the right limit with the same lower-layer
+vectors gives \(|z+b_1-1|\le t\).
+
+At a four-way tie two sites come from each layer. Their two
+same-layer differences are independent. If parallel, orient them
+alike so they agree by primitivity. Coincidence of their bisectors
+would make the horizontal displacement between their initial
+sites perpendicular to that difference. This was excluded.
+Consequently
+\[
+          A\le4\sqrt{(1-l^2)(1-(z-l)^2)}
+             \le4-2(l^2+(z-l)^2)\le4-z^2 .
+\]
+Both lengths are at least \(2X\) and one is at least \(2Y\),
+giving \(z\le |l|+|z-l|\le s+t\).
+\end{proof}
+
+\subsection*{Smaller layer areas}
+Suppose \(S<A\le16/5\), so \(1>a\ge2/\sqrt5\).
+We have \(T_x>2\), since otherwise \(y\ge H-2>4a-2>1\),
+contrary to \(g+y\le2\) and \(g\ge y\). Apply Lemma~\ref{lem:two}
+across \(x\) in reverse order, with \(b_0=g\), using
+\eqref{eq:gaps} and \eqref{eq:p}. In particular \(Y\le1\).
+
+Suppose \(T_g\le2\). Then \(g\ge v=H-T_g>4a-2>1\).
+Only the layers bounding \(g\) and their immediate neighbours
+can meet the slice at the midpoint of \(g\), since \(v>1\).
+If at most three contribute, enlarge their disks to the common
+radius \(\sqrt{1-g^2/4}\). The planar covering bound gives
+\[
+      A\le3A_0(1-g^2/4)<12A_0a(1-a)<S/a=A .
+\]
+For the last inequality \(a^2(1-a)\) decreases on the given
+range and \(12A_0(4/5)(1-2/\sqrt5)<S\).
+If four contribute, their distances to the slice are \(g/2\)
+twice, \(g/2+x\) and \(g/2+y\). Sum the disk areas, using
+\(1-l^2\le2(1-l)\) at each distance \(l\). Then
+\[
+  A/\pi\le4(2-g)-2(x+y),\qquad
+  H\le2g+x+y\le4-A/(2\pi)<4a .
+\]
+Indeed \(4A-A^2/(2\pi)\) is increasing here and is less than
+\(4S\) at \(16/5\).
+
+Thus \(T_g,T_x>2\). Translate the layer between \(x,g\) to
+\(\Lambda\) at height zero. On a vertical line through one of
+its holes, only its immediate neighbours can meet across it,
+since going one layer further on either side costs at least
+\(T_g\) or \(T_x\) in total height. For their horizontal cosets
+\(p_1'+\Lambda,p_2'+\Lambda\) we obtain
+\begin{equation}\label{eq:hole}
+       p\le\sum_{i=1}^2
+        \sqrt{1-\dist(\xi,p_i'+\Lambda)^2}
+\end{equation}
+at any point \(\xi\) of a hole. Both distances are at most one,
+and the bounds extend to the closure by continuity.
+
+We now have both hypotheses of \cite[Section~4, Lemma~2]{A},
+namely \(S<A\le16/5\) and two independent periods of length at
+most two, since \(Y\le1\). Choose vectors \(2U,2V\) realising
+the successive minima, and unit planar normals \(n,m\) to
+\(U,V\), respectively. The four points
+\[
+                    U\pm s n,\qquad V\pm t m
+\]
+are in the closure of the holes, since no third disk meets the
+two defining unit circles at their intersection, even at a
+tangency. These points modulo the lattice occur in Bambah and Woods
+\cite[Case~1, Subcase~(i), pp.~328--329]{BW}. With \(\xi\) uniform
+on these four points counted with repetitions, the cited lemma
+of \cite{A} gives, for every planar \(w\),
+\[
+           D^2\bigl(1-\E\dist(\xi,w+\Lambda)^2\bigr)
+                \le\frac{64}{125}.
+\]
+By Jensen's inequality each square root in \eqref{eq:hole} has
+mean at most \(8/(5\sqrt5 D)=a\). This contradicts \(p>2a\).
+
+\section{Layers of larger area}\label{sec:large}
+
+We continue with \(D=A/4>4/5\), retaining the notation of
+Section~\ref{sec:layers}. Put \(u=\sqrt{1-D}\).
+The decimals used below denote exact rationals.
+
+\subsection*{Locating the gaps}
+First \(T_x>2\). If both \(T_x,T_g\le2\), then
+\(v,y\ge H-2>2/3\), which contradicts \(T_g\le2\) since
+\(g,x\ge y\). If \(T_g>2\), apply Lemma~\ref{lem:two} across
+\(g\) with \(b_0=x\). By \eqref{eq:tie} there is no four-way tie, since
+\[
+                g>a>2\sqrt{1-D}.
+\]
+Indeed \(A^2(4-A)\) equals \(S^2\) at \(16/5\) and decreases
+thereafter. Hence \(q\le1+t\le1+u\), since \(Y^2\ge D\).
+This gives \(y<1+\sqrt{.2}-a<4a-2<H-2\), using \(a>.715\).
+Again \(T_x>2\).
+
+Across \(x\) in reverse order Lemma~\ref{lem:two} now gives
+\begin{equation}\label{eq:reverse}
+ Y\le1,\qquad |g-1|\le t,\qquad
+ \frac{8D}{9}+\frac{(p-1)^2+2(g-1)^2}{3}\le1 .
+\end{equation}
+In particular \(g\le1+u<1.45\). We have \(s^2+t^2\le2(1-D)\)
+by \(XY\ge D\), and so \(s+t\le2u\).
+
+We claim \(T_g\le2\). Otherwise the preceding bound on \(q\) yields
+\[
+      p-1\ge x+v-1=H-q-1>4a-2-u>
+                          .862+2.862u^2-u ,
+\]
+using \(4a=S/D\), \(S>2.862\) and \(1/D\ge1+u^2\).
+Use \(r^2\ge1.6r-.64\) for \(r=p-1\). The left side of the last
+inequality in \eqref{eq:reverse} minus one then exceeds
+\[
+ \frac{8(1-u^2)}9-1+
+      \frac{1.6(.862+2.862u^2-u)-.64}{3}>0 .
+\]
+The quadratic has positive leading coefficient and negative
+discriminant. This proves the claim, so
+\begin{equation}\label{eq:v}
+                 g\ge v=H-T_g>4a-2 .
+\end{equation}
+
+We next prove
+\begin{equation}\label{eq:x}
+                              x<1-s .
+\end{equation}
+Otherwise \(v+x>4a-1-s>1+t\), using \(4a>2+2u\) from
+\eqref{eq:p}. There is a four-way tie across \(x\), so
+\(1-s\le x\le s+t\). This implies
+\[
+                1\le(2s+t)^2\le10(1-D),
+\]
+giving \(D\le.9\). Put \(d=g-1>2.862/D-3\ge.18\).
+Since \(t\ge d\) and \(D>2.862/(3+d)\), we have
+\[
+ s^2\le2(1-D)-d^2<2-\frac{5.724}{3+d}-d^2
+                \le .092+.636d-d^2<.44^2 ,
+\]
+by the tangent to the reciprocal at 3. Now \(p-1\ge g-s\),
+so the left side of the last inequality in \eqref{eq:reverse} exceeds
+\[
+       \frac{8D}{9}+
+       \frac{(2.862/D-2.44)^2+2(2.862/D-3)^2}{3}.
+\]
+This function decreases up to \(D=.9\). Indeed the derivative is
+\[
+       \frac89-\frac{2\cdot2.862}{3D^2}
+                   \bigl(3\cdot2.862/D-8.44\bigr)<0 .
+\]
+At \(D=.9\) the function exceeds \(1.004\), proving \eqref{eq:x}.
+
+\subsection*{A slice meeting three layers}
+Place the layers at \(-x,0,g,q\), and put
+\(J=p+q=H+g-v\ge H>4a\).
+We choose a limiting height \(l\) strictly between \(0\) and \(g\).
+The side from which the slice approaches this height matters.
+
+If \(q>1+s\), take slices just below \(l=q-1\). Only the layers
+at \(-x,0,g\) can contribute. The next lower layer at \(-x-v\)
+is at limiting distance \(H-1>1\) and the layer at \(q\) is
+still out of range. Here \(s<l\le g/2\), since
+\(y\le(2-g)/2\) by \(T_g\le2\) and \(x\ge y\). Also
+\(l\le J/2-1\) by \(p\ge q\).
+
+If \(q\le1+s\), take slices just above \(l=1-x>s\), using
+\eqref{eq:x}. Only the layers at \(0,g,q\) can contribute.
+The layer at \(-x\) is out of range and the next higher layer
+at \(q+v\) is at limiting distance \(H-1>1\). We have
+\[
+         x>4a-g-q\ge4a-2-s-t>2-2a ,
+\]
+since \(6a>4.293(1+u^2)>4+2u\). Thus
+\(l<2a-1<\min(g/2,J/2-1)\) by \eqref{eq:v}.
+
+In both cases the three limiting vertical distances in a suitable
+order are
+\begin{equation}\label{eq:slice}
+ r=g-l,\quad l,\quad m=T_g-1=J-g-1,\qquad
+              s<l\le\min(g/2,J/2-1).
+\end{equation}
+In the first case \(m=l+x\), in the second \(m=q-l\).
+Since \(g\le1+u\),
+\[
+ m>4a-2-u>.862+2.862u^2-u>.77>s ,
+\]
+where \(X\ge D>.8\) gives \(s<.6\).
+Consequently, throughout sufficiently near slices on the chosen
+side the disks within each layer are disjoint.
+
+Consider the nearest-site polygons in such a slice. A cell with
+interior exists by coverage and has vertices since it is bounded.
+At each vertex we need all three layers, with exactly one site
+from each. By noncollinearity of the projections the vertices
+are trivalent, with all three cells having interior. Euler's
+formula gives three cells, six vertices and nine edges per period.
+Each pair of layers occurs at every vertex and hence on three
+edges per period. By convexity these give three distinct horizontal
+displacement vectors in one translate of \(\Lambda\).
+
+\begin{lemma}\label{lem:threevec}
+The mean squared norm of three distinct vectors in a translate of
+\(\Lambda\) is at least
+\[
+            F=\frac89\left(X^2+Y^2-\sqrt{X^2Y^2-D^2}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+The mean dominates the sum of the three squared pair distances
+divided by nine. If two vectors agree modulo \(2\Lambda\), the
+sum is at least \(24X^2\ge9F\) since \(X>.8\) and \(Y\le1\).
+Otherwise the three differences use the three nonzero parity
+classes. Choose successive-minimum vectors \(2U,2V\) as before.
+They form a basis since the index is at most \(4/A<2\).
+Choose signs so that
+\[
+          k=U\cdot V=\sqrt{X^2Y^2-D^2}\ge0,\qquad k\le X^2/2 ,
+\]
+the last inequality following from \(|V-U|\ge Y\).
+The two classes of the basis vectors give squared norms at least
+\(4X^2,4Y^2\). The remaining class consists of the vectors
+\(2(iU+jV)\) with \(i,j\) odd, and
+\[
+ |iU+jV|^2\ge(i^2+j^2-2|ij|)k+i^2(X^2-k)+j^2(Y^2-k)
+                 \ge X^2+Y^2-2k .
+\]
+Adding \(4X^2\), \(4Y^2\) and four times this bound gives the assertion.
+\end{proof}
+
+\subsection*{Weighted variance}
+At each vertex give the three sites weights \(.33,.20,.47\)
+in the order of distances \(r,l,m\) in \eqref{eq:slice}.
+The weighted mean squared distance is at most one. Its planar
+part is bounded below by the weighted variance, the sum over
+pairs of the squared planar distance times the product of the two
+weights. Average over the six vertices. For each
+pair of layers each of its three displacements occurs twice.
+Using Lemma~\ref{lem:threevec} and taking the limit gives
+\begin{equation}\label{eq:variance}
+               .33r^2+.20l^2+.47m^2+.3151F\le1 .
+\end{equation}
+For \(B=XY\ge D\), squaring gives
+\(\sqrt{B^2-D^2}\le7B-\sqrt{48}D\).
+Using \(X^2+Y^2\ge2B\) and \(B\le Y^2\le1-(g-1)^2\), we obtain
+\[
+              F\ge\frac89\bigl(6.928D-5+5(g-1)^2\bigr).
+\]
+
+At fixed \(g,J\) the vertical expression in \eqref{eq:variance}
+decreases with \(l\) up to \(g/2\), its derivative being
+\(1.06l-.66g\). Use \(l=\min(g/2,J/2-1)\). The resulting
+expression increases in \(J\ge4a\). On either piece its derivative
+is at least \(.94m-.33g>0\), since \(m=J-g-1>.77\) and \(g<1.45\).
+At \(J=4a\) the choice is \(l=2a-1\) by \eqref{eq:v}. With
+\(D=S/(4a)>.71554/a\) we thus bound the left side of
+\eqref{eq:variance} from below by
+\[
+ \begin{aligned}
+ f(a,g)={}&.33(1+g-2a)^2+.20(2a-1)^2+.47(4a-g-1)^2\\
+           &+\frac{8(.3151)}9\left(\frac{6.928(.71554)}{a}
+                              -5+5(g-1)^2\right).
+ \end{aligned}
+\]
+This is convex for \(a>0\). At \((.734,1.12)\) the value and
+gradient are
+\[
+       \frac{34695848033}{34406250000},\qquad
+       \left(\frac{179376503}{37881281250},-\frac{23}{37500}\right).
+\]
+Even the tangent plane exceeds one on
+\(.71<a<.90\), \(0<g<1.45\), by evaluation at \((.71,1.45)\).
+This contradicts \eqref{eq:variance} and finishes the layer case.
+
+\section{Projection to columns}\label{sec:columns}
+
+It remains to treat \(h\le2\) and \(\min M>2\). Take \(b\) as
+vertical. We now use \(A\) for the area of the projected lattice \(M\).
+Thus
+\[
+                   A=W/h>4S/h\ge2S .
+\]
+Compare the projection following Lemma~3 in Bambah and Woods
+\cite[p.~323]{BW}. Each projected site represents a \emph{column}
+of sites at spacing \(h\). Take the four projected cosets distinct,
+the height phases modulo \(h\) different for every two columns of
+different colours, and projected triples of distinct colours
+noncollinear. We also avoid the coordinate ties specified in
+Section~\ref{sec:search}.
+
+Every same-colour edge is vertical, since \(\min M>2\), and
+consecutive in its column by emptiness of the circumsphere.
+An edge between different columns has absolute height difference
+strictly less than \(h\). Both sites are nearest representatives
+in their columns to the height of an empty-sphere centre, and their
+phases differ. Thus over any projected edge there are at most two
+lifts up to common vertical translation. If both occur, the oriented
+height differences differ by \(h\).
+
+Three sites of one colour in a tetrahedron would be collinear,
+and two repeated colours would give parallel edges. Thus each
+tetrahedron is rainbow or has a unique vertical edge. Call the
+latter a \emph{seam tetrahedron}. The circumcentre is then at
+the mid-height of the vertical edge. All sites in the link of
+this edge are strictly between its endpoint heights, by the
+nearest-representative rule.
+
+\subsection*{Triangular prisms}
+If there are no rainbow tetrahedra, the prism argument of
+\cite[Section~2]{A} applies. We give the count for four sites.
+Each tetrahedron projects onto a triangle. Over an interior
+point the vertical line cuts the tetrahedron in a segment ending
+inside its two three-colour faces. Across either face the next
+tetrahedron uses the same three columns. By local finiteness the
+segments continue along the entire line. Distinct projected
+triangles therefore have disjoint interiors and they cover the plane.
+
+Over the centroid each segment has length \(h/3\), since the
+barycentric weight of the doubled column is \(1/3\).
+There are exactly three tetrahedra per prism per vertical period,
+one for each doubled column since it determines the other two lifts.
+Let \(K\) be the triangle area and \(B\) the sum of squared side
+lengths. In the sum of \eqref{eq:edges} over the three tetrahedra
+each projected side occurs five times, with multiplicities \(2,2,1\).
+For cyclic phase gaps \(\alpha,\beta,\gamma\) in units of \(h\),
+with sum one, the heights for one choice are
+\(0,\alpha,1-\gamma,1\) up to translation in these units.
+Summing the squared height differences over the three choices gives
+\(5h^2(1+\alpha^2+\beta^2+\gamma^2)\ge20h^2/3\). Hence
+\[
+  4\sqrt3 K\le B\le\frac{48}{5}-\frac43 h^2,\qquad
+  2Kh\le\frac{h}{2\sqrt3}\left(\frac{48}{5}-\frac43h^2\right)\le S .
+\]
+Here we used Heron's formula and maximised at \(h^2=12/5\).
+There are at most eight triangles per projected period by counting
+corner angles at the four sites. Thus \(W=h\sum K\le4S\).
+
+\subsection*{Projected edges and vertical triangles}
+Assume henceforth that a rainbow tetrahedron occurs. Let \(E\)
+be the set of projected nonvertical edge displacements actually
+used, including the colour pair in the label and orienting from
+the lower label to the higher. Write \(p_e\) for the vector of
+\(e\in E\) and \(m_{ij}\) for the number for the pair \(ij\).
+These count projected edge orbits. We have \(m_{ij}\le4\), since
+the displacements in one translate of \(M\) are distinct modulo
+\(2M\) by \(\min M>2\).
+
+A \emph{projected triangle} means three columns of distinct colours
+with all three edge labels present and consistent. That is, using
+signs for direction, their displacements sum to zero around the
+triangle. A \emph{projected four-clique} likewise uses all six edges on
+four columns of distinct colours. The columns are determined up
+to common translation by \(M\). We include every such triangle
+and clique, even if it is the projection of no simplex.
+
+For each colour \(i\), let \(S_i\subset E\) record the vertical
+triangular faces with a vertical edge of colour \(i\), one label
+for the projected segment to the third site. The mid-height rule
+gives at most one such face per label modulo periods. If the
+vertical edge is present, \(S_i\) records the distinct columns
+in its circular link, and consecutive neighbours with the central
+column give a projected triangle. Otherwise \(S_i\) is empty.
+A vertical triangle forces both lifts of its projected edge.
+When the label belongs to both endpoint sets, the two types of
+vertical triangle and their translates tile the entire vertical
+strip over the segment, since the sites alternate in height.
+We call such a strip a \emph{wall}.
+
+Each \(S_i\) contains at most two labels to any one other colour.
+In fact
+\begin{equation}\label{eq:seam}
+          |p_e|\le1+\rho\quad(e\in S_i),\qquad
+                       \rho=\sqrt{1-h^2/4}.
+\end{equation}
+The empty-sphere centre projects within \(\rho\) of the doubled
+column and within one of the third site. Three collinear choices
+would span more than four. Three noncollinear choices would form a
+triangle of area at least \(A/2\) in a disk of radius \(1+\rho\).
+By the equilateral maximum this would give
+\begin{equation}\label{eq:wallarea}
+       W=hA\le\frac{3\sqrt3}{2}h(1+\rho)^2
+             \le\frac{25\sqrt{15}}9<4S ,
+\end{equation}
+where the maximum occurs at \(\rho=2/3\).
+
+\begin{lemma}\label{lem:link}
+Each \(e\in E\) belongs to at least two distinct projected triangles.
+If it belongs to no projected four-clique, it is a wall.
+\end{lemma}
+
+\begin{proof}
+The link of a lift of \(e\) has vertices on both sides of the
+vertical plane through the edge, since the tetrahedra fill a
+neighbourhood. These give distinct third columns. Now delete from
+this link the vertices on the two endpoint columns. There is at
+most one per endpoint, by the mid-height rule. If at most one
+vertex is deleted the remaining path or circle is connected.
+In the absence of a four-clique two consecutive remaining vertices
+must project to the same column, since otherwise the tetrahedron
+is rainbow. This contradicts the existence of vertices on both
+sides. Hence both types of vertical triangle occur.
+\end{proof}
+
+\begin{lemma}\label{lem:wall}
+For complementary pairs \(ij,kl\),
+\[
+         m_{ij}\ge2,\qquad
+         m_{ij}=2\ \Longleftrightarrow\
+             kl\text{ has two wall displacements}.
+\]
+In this event the two \(ij\) displacements differ by the difference
+of the two wall displacements up to sign.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:wallarea}, which uses \(W>4S\), there are at most
+two wall displacements for \(kl\). Work in \(\R^3\). In the
+induced subcomplex on \(k,l\) all triangles are vertical and
+there are no tetrahedra. Every triangle outside the walls has
+a free nonvertical edge. Indeed a second triangle of these
+colours on such an edge must double the other endpoint column
+over the same segment, giving a wall.
+
+If there is at most one wall displacement, the walls project to
+disjoint isolated segments. Each column is used at most once,
+and the strips cannot cross or overlap by the face-to-face
+triangulation. Their complement is path connected, as is seen
+by detouring around the segments in projection. Removing the
+other edges and triangles of the subcomplex preserves path
+connectivity. Perturb a connecting path to avoid edges and meet
+triangle interiors transversely. Bypass each intersection by
+following the triangle to a free edge and going round the edge.
+The interior arc in the triangle and the interior of the free
+edge admit these detours in thin neighbourhoods avoiding every
+other face of the subcomplex. Local finiteness leaves only
+finitely many intersections.
+
+Retaining and renormalising barycentric coordinates of \(i,j\)
+retracts the complement onto their induced subcomplex. Thus its
+graph is connected. Walking to all period translates of an
+\(i\)-site shows that differences of \(ij\) displacements generate
+\(M\), since vertical steps project to zero. This gives \(m_{ij}\ge3\).
+
+If there are two wall displacements, write \(P_0\) for their
+difference. It is primitive since \(0<|P_0|\le4\) and \(\min M>2\).
+The wall segments form disjoint simple infinite polygonal lines
+alternating \(k,l\). Indeed each column has two incident segments,
+and two steps advance by \(P_0\) up to sign. Crossings are
+excluded by the wall tilings. The translates of one line by
+multiples of a complementary basis vector of \(M\) give all
+the lines. Modulo \(P_0\) they are disjoint essential simple
+closed curves on a cylinder. Each separates its two ends, and
+the complementary translation preserves their order. Thus the
+open strips between successive lines are permuted transitively
+by \(M\) and each has stabiliser \(\Z P_0\).
+
+No \(i\) or \(j\) column lies on a wall, since its sites would
+lie in wall faces. Each strip therefore contains exactly one
+column of each of these colours modulo \(\Z P_0\), by transitivity
+on strips and on columns of each colour. In the product of an
+open strip with the vertical line, the same free-edge argument
+applies. The detours stay in this open set, since the relative
+interiors used are disjoint from the walls. The retraction also
+stays there, since a simplex cannot cross a strip boundary tiled
+by faces and the retained coordinates have positive sum.
+Hence the retained graph connects along the strip, in particular
+to a translate by a period projecting to \(P_0\).
+
+Every \(ij\) edge stays in a strip. All its possible displacements
+differ by multiples of \(P_0\) and at least two occur by connectivity.
+Three would span more than four since \(|P_0|>2\), and the only
+possible nonzero difference is \(\pm P_0\).
+\end{proof}
+
+\section{Counting faces above a projected triangle}\label{sec:faces}
+
+For a projected triangle or four-clique fix its columns in the
+plane. Any common translation in \(M\) can be lifted to a period
+of \(L\), so we then count lifts only up to common translation
+by multiples of \(b\). Let \(\D\subset E\) consist of the edges
+having two lifts. Write
+\[
+  \bigcup_i S_i\subseteq\D,\qquad
+  s_e=\#\{i:e\in S_i\},\quad v_i=\mathbf1_{S_i\ne\varnothing},
+  \quad d_i=|S_i|,\quad s=\sum_i d_i .
+\]
+Thus \(s_e=2\) marks a wall. Let \(R\) now denote the number of
+rainbow tetrahedra per period. We have
+\begin{equation}\label{eq:euler}
+ T=|E|+|\D|+\sum_i v_i-4,\qquad R=T-s>0,\qquad T\ge23 .
+\end{equation}
+Indeed there are four vertices, \(2T\) faces and Euler characteristic
+zero on the three-torus. The circular link of each vertical edge
+has \(d_i\) segments, each giving a seam tetrahedron. The last
+bound is \eqref{eq:T}.
+
+If all six sizes \(m_{ij}\) are two, Lemma~\ref{lem:wall} makes
+every projected edge a wall. Then \(|E|=|\D|=12\), all four
+vertical edges occur and \(T=s=24\), a contradiction. Hence
+some colour pair has at least three displacements.
+
+For a pair \(ij\), let \(b_{ij}\) count edges with both colours
+in that pair, including vertical edges, and \(t_{ij}\) count faces
+with all colours in the pair. Thus for its block \(E_{ij}\subset E\)
+we have
+\[
+ b_{ij}=v_i+v_j+m_{ij}+|E_{ij}\cap\D|,\qquad
+ t_{ij}=\sum_{e\in E_{ij}}s_e .
+\]
+For complementary pairs,
+\begin{equation}\label{eq:opposite}
+                b_{ij}-t_{ij}=b_{kl}-t_{kl}.
+\end{equation}
+To see this, sum vertex-tetrahedron incidences on \(i,j\) and
+subtract the sum on \(k,l\). Using \(2n-4\) at a vertex with \(n\)
+neighbours gives \(4(b_{ij}-b_{kl})\). A tetrahedron contributing
+positively has three vertices in the first pair and contributes
+two. It has one face counted by \(t_{ij}\), and each such face
+belongs to two such tetrahedra. Including the negative terms gives
+\(4(t_{ij}-t_{kl})\).
+
+\begin{lemma}\label{lem:lifts}
+For a projected triangle or four-clique \(C\), delete its edges
+in \(\D\) but keep every vertex. Let \(c(C)\) be the number of
+remaining connected components, including isolated vertices.
+At most \(c(C)\) lifts of \(C\) occur as faces or tetrahedra,
+respectively.
+\end{lemma}
+
+\begin{proof}
+Align the lifts at one vertex. The height changes between any two
+lifts, in units of \(h\), are integers, zero at the aligned vertex.
+Across any edge they differ by at most one since the two possible
+choices for an edge lift are consecutive. As \(C\) is complete,
+all changes are nonnegative or all are nonpositive. Thus the
+lifts form a chain in the coordinatewise order. Each coordinate
+changes by at most one across the whole chain. In a component
+all changes agree, and the aligned component is constant. At
+most \(c(C)-1\) strict steps are possible.
+\end{proof}
+
+\subsection*{Totals and upper bounds}
+For each projected triangle \(f\) let \(n_f\) be the number of its
+lifts occurring as triangular faces, possibly zero. We also write
+\(f\) for the set of its three edge labels. For each colour
+\(j\) we have
+\begin{equation}\label{eq:total}
+ \sum_{f\text{ missing }j}n_f
+       =\frac R2+\sum_{i\ne j}\bigl(d_i-2|S_i\cap E_{ij}|\bigr).
+\end{equation}
+Indeed a rainbow tetrahedron supplies one face incidence for this
+triple. In the link of a vertical edge of colour \(i\ne j\) each
+neighbour of colour \(j\) excludes two link segments. The excluded
+segments are distinct since two neighbours of that colour could
+not be consecutive. They would be distinct columns of the same
+colour at distance at most two. Each remaining segment gives a
+seam tetrahedron with two faces of the triple. Divide the incidence
+count by two. In particular \(R\) is even.
+
+The individual upper bounds are
+\begin{equation}\label{eq:caps}
+ \begin{aligned}
+   0\le n_f&\le c(f)=\max(1,|f\cap\D|),\\
+       2n_f&\le 2\#\{i:|f\cap S_i|=2\}
+                   +\sum_{C\supset f}c(C),
+ \end{aligned}
+\end{equation}
+where the sum runs over projected four-cliques.
+The first line is Lemma~\ref{lem:lifts}. For the second, count
+tetrahedra incident with the face lifts. A seam tetrahedron over
+\(f\) requires two labels of \(S_i\) at its doubled column.
+For each such column at most one tetrahedron is possible by the
+mid-height rule, contributing two incidences. A rainbow tetrahedron
+gives one incidence and Lemma~\ref{lem:lifts} bounds their number
+over each clique.
+
+\subsection*{Degrees of the two lifts}
+Let \(N_e\) count occurrences of \(e\) among the six edges of the
+tetrahedra, adding both lifts when present. Since the link of
+each lifted edge is a circle, this equals its total number of
+face incidences. Thus
+\begin{equation}\label{eq:occ}
+                 N_e=2s_e+\sum_{f\ni e}n_f .
+\end{equation}
+A vertical triangle contains both lifts, explaining the factor two.
+For \(e\in\D\) put
+\begin{equation}\label{eq:lower}
+ a_e=\max\bigl(3,\ s_e+\#\{f\ni e:
+     n_f=3\ \text{or}\ (n_f=2\ \text{and}\ f\not\subseteq\D)\}\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:degree}
+For \(e\notin\D\) we have \(N_e\ge3\). For \(e\in\D\) each of
+the two lifts has degree at least \(a_e\), so \(N_e\ge2a_e\).
+\end{lemma}
+
+\begin{proof}
+Every link cycle has length at least three. For a doubled edge
+each vertical triangle supplies an incidence on each lift.
+Three lifts of \(f\) cannot all agree on \(e\), since fixing the
+lift of \(e\) leaves at most two choices for the third site.
+If \(n_f=2\) and one edge has just one lift, the faces already
+agree on that edge. They must differ on both other edges, since
+two edge lifts determine the face. Thus each triangle counted
+in \eqref{eq:lower} supplies at least one incidence on each
+lift of \(e\), and distinct triangles give distinct incidences.
+\end{proof}
+
+\subsection*{A bound from the face counts}
+The numbers \(n_f\) determine the horizontal contribution to the
+sum of \eqref{eq:edges} exactly, by \eqref{eq:occ}. They also give
+a lower bound on the vertical contribution. Each vertical edge
+occurrence costs \(h^2\), and there are \(s\) such occurrences.
+For \(e\in\D\) with lift degrees \(l,N_e-l\), the vertical cost
+is at least
+\[
+ \min_z\bigl(lz^2+(N_e-l)(z+h)^2\bigr)
+    =\frac{l(N_e-l)}{N_e}h^2
+    \ \ge\ \frac{a_e(N_e-a_e)}{N_e}h^2
+\]
+by Lemma~\ref{lem:degree}. Dropping the height terms on edges
+with only one lift yields
+\begin{equation}\label{eq:energy}
+ \sum_{e\in E}N_e|p_e|^2+
+ \left(s+\sum_{e\in\D}\frac{a_e(N_e-a_e)}{N_e}\right)h^2\le16T .
+\end{equation}
+In particular we can test a face list without choosing the
+tetrahedra over the four-cliques or assigning heights to the sites.
+
+\section{Two determinant tests}\label{sec:det}
+
+We use bounds of the form
+\begin{equation}\label{eq:cost}
+              \sum_{e\in E}w_e|p_e|^2+\beta h^2\le C_0 ,
+            \qquad w_e\ge0,\quad \beta,C_0>0 .
+\end{equation}
+Translate the site of colour 3 to the origin in projection, and
+use as variables the three other site positions and a basis of \(M\).
+For \(e\) directed from \(i\) to \(j\) with period offset \((x,y)\),
+the column \(X_e\in\Z^5\) of coefficients has entries
+\(\mathbf1_{j=k}-\mathbf1_{i=k}\) for \(k=0,1,2\), followed by
+\(x,y\). Form the matrix \(G\) and its leading site block \(L_0\),
+\[
+              G=\sum_e w_e X_e X_e^t
+                 =\begin{pmatrix} L_0&B\\ B^t&P_0\end{pmatrix}.
+\]
+For \(G\) positive definite put \(K=P_0-B^tL_0^{-1}B\).
+If \(P\) has the two period vectors as rows, minimising over the
+site positions bounds the horizontal part of \eqref{eq:cost}
+below by \(\tr(P^tKP)\), by completing squares. Now
+\(\det K=\det G/\det L_0\) and \(h|\det P|=W\). The two eigenvalues
+of \(P^tKP\) and \(\beta h^2\) have sum at most \(C_0\), so
+\[
+                  C_0^3\ge27\beta W^2\frac{\det G}{\det L_0}.
+\]
+Thus \(W^2>16384/125\) is contradicted whenever
+\begin{equation}\label{eq:det}
+            27\cdot16384\,\beta\det G\ \ge\
+                         125 C_0^3\det L_0 .
+\end{equation}
+
+One use of this test is with \eqref{eq:energy}, at a completed
+face list. Here \(\beta>0\), since \(s=0\) and \(\D=\varnothing\)
+together would give \(T\le24-4=20\) in \eqref{eq:euler}.
+Equality in \eqref{eq:det} suffices. The other use
+is with edge length bounds, including on partial lists. These
+bounds are part of the proof. The verifier constructs and checks
+each certificate during the search. The check is independent of
+the method used to find the weights.
+
+\subsection*{Length certificates}
+Suppose \(U\subset E\) is already known to consist of edges with
+a vertical triangle, and \(V\subset E\setminus U\) of other edges
+known to have two lifts. With \(\rho\) as in \eqref{eq:seam},
+\[
+ |p_e|^2\le
+ \begin{cases}
+     (1+\rho)^2 & e\in U,\\
+     3+\rho^2   & e\in V,\\
+     4          & \text{otherwise}.
+ \end{cases}
+\]
+Indeed one of two lifts has absolute height difference at least
+\(h/2\), giving \(4-h^2/4=3+\rho^2\). For any nonnegative integer
+weights \(w_e\) and positive integer \(\beta\), put
+\[
+ u=\sum_{e\in U} w_e,\qquad v=\sum_{e\in V} w_e,\qquad
+ B_0=4\sum_e w_e-3u-v+4\beta,\qquad Z=4\beta-u-v .
+\]
+Substituting \(h^2=4(1-\rho^2)\) bounds the left side of
+\eqref{eq:cost} by \(B_0+2u\rho-Z\rho^2\).
+Consequently an integer \(C_0>0\) suffices if
+\begin{equation}\label{eq:quad}
+ C_0\ge\max(B_0,B_0+2u-Z),\qquad
+ (C_0-B_0)Z\ge u^2\quad\text{when }Z>u .
+\end{equation}
+These tests take the two endpoints and any interior maximum
+on \([0,1]\). The verifier requires \eqref{eq:quad}, positive
+definiteness and strict inequality in \eqref{eq:det} for each
+length certificate. Every completion of a partial list still has
+the edge properties used for that certificate, even when some
+additional edges acquire a second lift or a vertical triangle.
+
+\subsection*{Finding weights}
+The search uses nonnegative integer combinations of
+\(h^2\le4\), \(|p_e|^2\le4\) for unassigned edges,
+\(4|p_e|^2+h^2\le16\) for \(e\in V\), and the following inequalities
+divided by \(\gcd(4(k-1),k(k-1),4k^2)\).
+\begin{equation}\label{eq:tangent}
+   4(k-1)|p_e|^2+k(k-1)h^2\le4k^2
+   \quad(e\in U,\ k=2,3,4,6,9,12).
+\end{equation}
+For \eqref{eq:tangent} insert \eqref{eq:seam}. The slack
+after division by four is \((1-(k-1)\rho)^2\).
+The routine \texttt{propose} in \texttt{lengths.py} adjusts the
+multipliers using integer approximations to the logarithmic
+derivatives of \(\beta\det G/\det L_0\). For example the
+contribution from \(\det G\) on increasing \(w_e\) is
+\(X_e^tG^{-1}X_e\). The routine tries at most 80 sets of
+multipliers per call. If none succeeds the enumeration continues.
+The separate checks of \eqref{eq:quad} and \eqref{eq:det}
+use only the proposed integers and the indicated edge sets.
+
+\section{Finite verification for columns}\label{sec:search}
+
+\subsection*{The possible displacements}
+Choose a shortest vector of \(M\), complete it to a basis,
+reduce the second vector along the first and choose signs.
+The basis has the form
+\[
+ P=(a,0),\quad Q=(ta,H),\qquad
+       a>2,\quad 0\le t\le1/2,\quad |Q|\ge a,\quad H>0 .
+\]
+Here \(H\ge\sqrt3\,a/2\), so
+\(H^2\ge(\sqrt3/2)A>\sqrt3 S>4\).
+Use rectangular site representatives \((a u_i,H v_i')\)
+with both fractions in \([0,1)\), first reducing the second
+coordinate along \(Q\) and then the first along \(P\).
+Place colour 0 at zero and label in order of increasing \(v_i'\).
+The fractions in each direction can be taken distinct, and the
+following comparisons untied, by our generic choice of shifts.
+
+For \(i<j\) define
+\[
+ d=\mathbf1_{u_j<u_i},\qquad \delta=u_j-u_i+d,\qquad
+              b'=\mathbf1_{\delta<t}.
+\]
+Since \(H>2\), the coefficient of \(Q\) in the offset of an
+edge is \(-r\) for \(r=0,1\). The horizontal difference in
+units of \(a\) must lie strictly between \(-1\) and 1. Thus the
+possible offsets in the basis \(P,Q\) lie in the list
+\begin{equation}\label{eq:window}
+                   (d+rb'-k,-r),\qquad r,k\in\{0,1\}.
+\end{equation}
+These four points are a unimodular parallelogram. Any three
+give two differences forming a basis. In particular the matrix
+\(G\) for \eqref{eq:energy} has full rank. Some pair has at
+least three offsets, giving both period directions, and the
+pairs to the pinned site then supply the three site directions.
+
+Call the six lists \eqref{eq:window} together a \emph{window}.
+We try the six orders of the three nonzero horizontal fractions
+and the \(2^6\) choices of the bits \(b'\). Mark the positively
+oriented arc from \(u_i\) to \(u_j\) on the unit circle if its bit
+is one. A marked arc, of length less than \(t\), cannot contain
+an unmarked one. Two marked arcs cannot cover the circle since
+\(t\le1/2\). These two necessary tests leave 65 windows. The
+verifier uses all 65.
+
+\subsection*{Identifying equivalent graphs}
+We keep the pair label and the two offset coordinates for every
+projected edge of a graph. We can permute the colours, reversing
+edge orientations as needed, make a unimodular change of basis,
+and shift the four site representatives by independent periods.
+These transformations transport any realisation and its lifts.
+They preserve consistency of cliques and the count conditions.
+After forming the windows we use no reduced-basis or coordinate
+order condition on a realisation.
+
+For an encoding choose a labelling with at least three offsets
+in pair \(01\). Use the differences from the first to the other
+two of an ordered triple in this pair as a basis. Apply the
+inverse basis matrix to all offsets, then shift representatives
+to make the lexicographically first offset in each pair \(0j\)
+zero. The code records, for each of the six pairs in order, the
+number of offsets and their sorted coordinate pairs. Equal
+encodings thus certify an explicit equivalence. For efficiency
+the first pair has size three if available, otherwise four, and
+we take the lexicographically smallest attainable vector of pair
+sizes subject to this rule. For a new graph we look up one
+encoding. If already stored, the graph is covered. Otherwise
+we check the graph in its original coordinates and store all
+its encodings under these choices. Missing an equivalence would
+only repeat work.
+
+\subsection*{Enumeration}
+In \texttt{columns.py} a mask has six four-bit blocks, one for
+each pair \(01\), \(02\), \(03\), \(12\), \(13\), \(23\), in order from the low end.
+Bit \(2r+k\) in a block represents \eqref{eq:window}. The
+following steps specify the search.
+
+\begin{enumerate}
+\item In each window try all subsets of two to four edges in
+each block, excluding the all-two case by \eqref{eq:euler} and
+Lemma~\ref{lem:wall}. Form triangles and four-cliques by checking
+the offset differences from a common vertex. Require a four-clique
+and at least two triangles per edge by Lemma~\ref{lem:link}.
+Edges outside all four-cliques are forced walls. Reject more than
+two forced walls in a block, or two with opposite block size
+different from two. Apply the graph identification above.
+
+\item For every block opposite a block of size two choose two
+required walls in all possible ways, including its forced walls,
+with the prescribed difference up to sign by Lemma~\ref{lem:wall}.
+In the other blocks require the forced walls. Test a length
+certificate with these required walls as \(U\), \(V=\varnothing\).
+
+\item At each colour \(i\) try subsets \(S_i\) of the incident
+edges containing all incident required walls. Allow the empty
+set when possible. Otherwise require three to six elements,
+at most two to any one colour, and a cyclic ordering in which
+consecutive labels belong to a common projected triangle.
+Test this last condition by permutations fixing the first element.
+Test a length certificate with the required walls and this
+single set together as \(U\).
+
+\item Combine the four sets in all ways. Check the equivalence
+in Lemma~\ref{lem:wall} with walls \(S_i\cap S_j\) for each pair.
+Test length certificates on the union of the required walls with
+successive sets, including the complete union. As in the preceding
+step \(V=\varnothing\). A successful test excludes every completion
+of that union. The program reuses tests on identical sets within
+one graph.
+
+\item Put \(U=\bigcup_i S_i\). For each pair of opposite blocks
+try every choice of doubled edges containing \(U\) in those blocks
+and satisfying \eqref{eq:opposite}. Take the product of the three
+lists to get \(\D\). Check \eqref{eq:euler} and parity of \(R\).
+For each missing colour require that the sum of the integer upper
+bounds in \eqref{eq:caps} reaches the total in \eqref{eq:total}.
+Now test a length certificate with \(V=\D\setminus U\).
+
+\item For each missing colour enumerate the integer face counts
+from zero to their upper bounds with the prescribed sum.
+At each step the chosen count must leave between zero and the
+sum of the remaining bounds. Take the product for the four
+missing colours. Compute \eqref{eq:occ} and \eqref{eq:lower},
+and impose Lemma~\ref{lem:degree}. For every list left, verify
+\eqref{eq:det} using \eqref{eq:energy}.
+\end{enumerate}
+
+All proof comparisons use integers. For the vertical coefficient
+in \eqref{eq:energy} the program clears denominators by
+\(\operatorname{lcm}(1,\ldots,28)\). In fact \(N_e\le28\), since
+there are at most four third columns of each of two colours,
+at most three face lifts per triangle, and \(2s_e\le4\).
+The routine \texttt{inequality} forms \(G\) directly and uses
+fraction-free elimination, checking positive leading minors
+and using the third and fifth for \(\det L_0\) and \(\det G\).
+A failed determinant test at a surviving face list terminates
+the verification with an error. The complete verification, including
+the parity table, runs with the command \texttt{python3 verify.py}
+in the ancillary directory.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Stage & Count\\
+\midrule
+Subsets before the graph tests, \(65(11^6-6^6)\) & \(112\,118\,825\)\\
+Passing the initial tests before identification & \(740\,947\)\\
+Graph representatives & \(4\,329\)\\
+Successful length certificates at all stages & \(30\,067\)\\
+Four sets \(S_i\) entering the choice of \(\D\) & \(3\,167\)\\
+Choices of \(\D\) passing the tetrahedron counts & \(902\,191\)\\
+With sufficient face capacity & \(48\,649\)\\
+Entering the face enumeration & \(2\,781\)\\
+Complete face lists & \(759\,648\)\\
+Passing the degree bounds & \(606\,650\)\\
+Equality in \eqref{eq:det} at these lists & \(3\)\\
+Failures & \(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The counts refer to the search and need not count realisable
+configurations. All three tight lists have \(T=24\). Two have
+\(s=16\) and \(\beta=40\) in \eqref{eq:energy}, and one has
+\(s=0\) and \(\beta=20\). The ancillary files include the
+verification and negative controls. In particular replacing
+\(16384\) by \(16383\) in the final comparison causes a failure
+at the first tight list.
+
+Every putative covering in this last case supplies a graph,
+four link sets, a set of doubled edges and a list of face counts
+as above. Its data must therefore pass through a length certificate
+or a final face comparison. Either contradicts \(W>4S\). This
+completes the proof of Theorem~\ref{thm:four}.
+
+\subsection*{Acknowledgement}
+We thank Fei Xue for suggesting a direct attack on the body-centred cubic covering.
+
+\begin{thebibliography}{99}
+
+\bibitem{A}
+W.~Aquila,
+\href{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-ball-covering-three-sites}{\emph{The
+thinnest ball covering in three dimensions with at most three sites per
+period}}, preprint, 28 December 2026.
+
+\bibitem{B}
+R.~P. Bambah,
+\href{https://insa.nic.in/writereaddata/UpLoadedFiles/PINSA/Vol20_1954_1_Art04.pdf}{\emph{On
+lattice coverings by spheres}},
+Proc. Nat. Inst. Sci. India \textbf{20} (1954), 25--52.
+
+\bibitem{BW}
+R.~P. Bambah and A.~C. Woods,
+\href{https://doi.org/10.4064/aa-18-1-321-336}{\emph{The thinnest
+double lattice covering of three-spheres}},
+Acta Arith. \textbf{18} (1971), 321--336.
+
+\bibitem{BMP}
+P.~Brass, W.~O.~J. Moser and J.~Pach,
+\href{https://doi.org/10.1007/0-387-29929-7}{\emph{Research Problems
+in Discrete Geometry}}, Springer, New York, 2005.
+
+\bibitem{FT}
+G.~Fejes T\'oth,
+\href{https://arxiv.org/abs/2202.11358v1}{\emph{Packing and covering
+in higher dimensions}}, arXiv:2202.11358v1, 2022.
+
+\bibitem{P}
+A.~R. Pullagurla,
+\href{https://doi.org/10.5281/zenodo.24611091}{\emph{Exact covering
+data for three Frank--Kasper point sets, and certificates for the initial
+steps of the lattice covering problem in dimension 7}},
+Zenodo, 28 November 2026.
+
+\bibitem{SV}
+A.~Sch\"urmann and F.~Vallentin,
+\href{https://arxiv.org/abs/math/0403272v3}{\emph{Computational
+approaches to lattice packing and covering problems}},
+arXiv:math/0403272v3, 2005.
+
+\end{thebibliography}
+\end{document}
