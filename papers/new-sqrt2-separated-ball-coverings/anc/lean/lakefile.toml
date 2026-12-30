@@ -1,0 +1,19 @@
+name = "covering"
+defaultTargets = ["P6"]
+
+# Mathlib pinned to one commit. The exact revisions of Mathlib and of its
+# dependencies are recorded in lake-manifest.json.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# The 26 modules of the formalisation, in the order of check.sh. Audit.lean is
+# not part of the library: it prints the axioms of every theorem (README.md).
+[[lean_lib]]
+name = "P6"
+leanOptions = { autoImplicit = false, warningAsError = true }
+roots = ["Base", "Active", "Vertex", "Split", "Rounding", "Mean", "Quadratic",
+  "Corner", "Endpoints", "Joint", "Costs", "States", "Walk", "Constants",
+  "Prices", "Fans", "Chart", "Passes", "Payments", "Patch", "Equality",
+  "Packing", "Boundary", "Density", "Cover", "Counts"]

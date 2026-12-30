@@ -1,0 +1,9 @@
+import Mathlib.Analysis.Convex.Combination
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum

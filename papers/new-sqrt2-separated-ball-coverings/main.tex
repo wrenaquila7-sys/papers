@@ -1,0 +1,3442 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The thinnest covering of three-space by unit balls with centres at distance at least sqrt 2},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Discrete geometry, December 2026},
+  pdfkeywords={sphere covering, body-centred cubic lattice, Delaunay triangulation, computer-assisted proof, interval arithmetic, 52C17, 52C07}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{definition}[lemma]{Definition}
+\numberwithin{equation}{section}
+\renewcommand{\floatpagefraction}{.3}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbf E}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\atantwo}{atan2}
+\renewcommand{\datename}{\textit{Dated}}
+\title[Unit-ball coverings with centres at distance at least \(\sqrt2\)]{The
+  thinnest covering of three-space by unit balls\\ with centres at distance
+  at least \(\sqrt2\)}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{52C17, 52C07}
+
+\raggedbottom
+\begin{document}
+\begin{abstract}
+We prove that every covering of Euclidean three-space by unit balls
+whose centres have mutual distances at least \(\sqrt2\) has lower
+density at least \(5\sqrt5\,\pi/24\), the density of the body-centred
+cubic lattice covering. Among periodic sets of centres equality holds
+only for the body-centred cubic lattice. No condition is imposed on the
+combinatorial type of the Delaunay triangulation of the centres or on
+the degrees of its edges. In the proof every tetrahedron of the
+triangulation makes a payment at each of its six edges. The six
+payments balance exactly a fixed multiple of the excess of the solid
+angles of the tetrahedron over \(5\sqrt5\,\pi/8\) times its volume.
+They depend only on the shape of the tetrahedron and on the set of its edges of degree
+five, and the payments around every edge have nonpositive sum. Around
+edges of degree four, five and six this is proved by exhaustive
+computations in integer interval arithmetic over the fans of tetrahedra
+with a common edge, in which corner costs are computed for
+\(5.6\cdot10^8\) cells. The
+programs, their inputs and the recorded output are provided. Whether
+the bound holds for arbitrary coverings remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Bambah \cite{B} proved in 1954 that the body-centred cubic lattice gives
+the thinnest lattice covering of \(\R^3\) by equal balls. Its density is
+\[
+              d_B=\frac{5\sqrt5\,\pi}{24}=1.463503\ldots .
+\]
+The same value is the least density among coverings whose centres form
+a union of two, three or four translates of a lattice, by Bambah and
+Woods \cite{BW} and by \cite{A3,A4}. Whether it is the least density
+of an arbitrary covering by equal balls is a well-known open problem
+\cite[p.~51, Conjecture~5]{BMP}. For arbitrary coverings the simplex
+bound of Coxeter, Few and Rogers \cite{CFR} is \(1.432281\ldots\).
+Vertex arguments give \(1.433001\) in Eriksson \cite{E} and
+\(1.43271\) in \cite{A0}. On 29 December 2026, after the first
+version of this paper was written, Light
+\cite[Theorem~1.1 and Corollary~1.3]{Light} published a computer-assisted
+proof that the lower density of every such covering exceeds \(1.45477676\).
+
+In this paper we prove the conjectured bound for all coverings by unit
+balls whose centres are pairwise at distance at least \(\sqrt2\).
+
+\subsection*{Definitions}
+Let \(\cP\subset\R^3\) be a locally finite set of points, called
+\emph{centres}. Write \(B(x,r)\) for the closed ball of centre \(x\) and
+radius \(r\), and
+\[
+ N(x,r)=\#(\cP\cap B(x,r)),\qquad
+ \delta_*(\cP)=\liminf_{r\to\infty}\ \inf_{x\in\R^3}
+        \frac{N(x,r)}{(4\pi/3)r^3}.
+\]
+The unit balls \(B(p,1)\), \(p\in\cP\), cover \(\R^3\) exactly when every
+point of \(\R^3\) is at distance at most one from \(\cP\). The lower
+density of this family of balls, with any centre of observation, is at
+least \((4\pi/3)\delta_*(\cP)\), see \cite[Sections~1 and~2]{A1}. The set
+\(\cP\) is \emph{periodic} if it is invariant under the translations
+of a lattice of rank three. A periodic set has a \emph{density}, the
+number of its points per unit volume. The \emph{separation} of \(\cP\)
+is the infimum of the distances between distinct centres.
+
+As in \cite{A1}, a \emph{triangulation} of \(\R^3\) is a locally finite
+family of nondegenerate tetrahedra that covers \(\R^3\) and in which any
+two tetrahedra are disjoint or meet in a common face of both. A
+\emph{Delaunay triangulation} of \(\cP\) is a triangulation whose vertex
+set is \(\cP\) and in which the open circumball of each tetrahedron
+contains no centre. The \emph{degree} of an edge of a triangulation is
+the number of tetrahedra that contain it. It is at least three. For an
+edge of length \(\ell\) we put
+\[
+                     T=\frac{3\ell^2}{8}.
+\]
+Let \(\Lambda_3\) denote the body-centred cubic lattice scaled to
+covering radius one. Its density is \(5\sqrt5/32\), and
+\((4\pi/3)\cdot5\sqrt5/32=d_B\). Its Delaunay tetrahedra are congruent
+to one tetrahedron \(D_0\), which has two opposite edges of length
+\(4/\sqrt5\), where \(T=6/5\), and four edges of length
+\(\sqrt{12/5}\), where \(T=9/10\). Decimal numbers such as \(.922\) are
+exact rational numbers throughout the paper.
+
+\subsection*{Results}
+
+\begin{theorem}\label{thm:main}
+Let the unit balls centred at the points of \(\cP\subset\R^3\) cover
+\(\R^3\), and let the separation of \(\cP\) be at least \(\sqrt2\). Then
+\[
+                 \delta_*(\cP)\ \ge\ \frac{5\sqrt5}{32},
+\]
+so the covering has lower density at least \(5\sqrt5\,\pi/24\). If in
+addition \(\cP\) is periodic and its density equals \(5\sqrt5/32\), then
+\(\cP\) is congruent to \(\Lambda_3\).
+\end{theorem}
+
+There is no assumption on the Delaunay triangulation of \(\cP\). The
+lattice \(\Lambda_3\) has separation \(\sqrt{12/5}>\sqrt2\), so the bound
+is attained. The proof is computer-assisted. Its computations are described in
+Sections \ref{sec:single} to \ref{sec:record}, and the directory
+\texttt{anc} contains everything that is needed to repeat them.
+
+The proof gives more than the density bound. Call a tetrahedron of a
+triangulation \emph{marked} if at least one of its edges has degree
+five, and put
+\[
+                    m=10^{-4},\qquad
+ c_0=\frac{8\mu m}{3\sqrt{27}}=8.17\ldots\cdot10^{-6},
+\]
+where \(\mu=.159375\ldots\) is the constant in \eqref{eq:Y}.
+
+\begin{theorem}\label{thm:defect}
+Let \(\cP\) be as in the first sentence of Theorem~\ref{thm:main}, and
+let \(\cD\) be a Delaunay triangulation of \(\cP\).
+\begin{enumerate}
+\item[(i)] For \(x\in\R^3\) and \(r\ge1\) let \(e_5(x,r)\) be the number
+ of edges of degree five of \(\cD\) with midpoint in \(B(x,r)\), and let
+ \(i(x,r)\) be the number of pairs \((e,H)\) of an edge \(e\) of degree
+ four or six with midpoint in \(B(x,r)\) and a marked tetrahedron \(H\)
+ of \(\cD\) that contains \(e\). There is an absolute constant \(c_1\)
+ such that
+ \[
+  \frac{4\pi}3\,N(x,r+2)\ \ge\ d_B\,\frac{4\pi}3\,r^3
+    +c_0\Bigl(e_5(x,r)+\frac{i(x,r)}5\Bigr)-c_1r^2 .
+ \]
+\item[(ii)] Let \(\cD\) be invariant under a lattice \(\Gamma\) of
+ translations with fundamental domain of volume \(v_\Gamma\), let \(n\)
+ be the number of centres modulo \(\Gamma\), let \(e_5\) be the number
+ of edges of degree five modulo \(\Gamma\), and let \(i\) be the number
+ of pairs \((e,H)\) modulo \(\Gamma\) with \(H\) a marked tetrahedron
+ and \(e\) an edge of \(H\) of degree four or six. Then
+ \[
+   \frac{4\pi}3\,n-d_B\,v_\Gamma\ \ge\ c_0\Bigl(e_5+\frac i5\Bigr).
+ \]
+\end{enumerate}
+\end{theorem}
+
+Thus if \(\cP\) is periodic with separation at least \(\sqrt2\) and
+the covering by the unit balls centred at \(\cP\) has density
+\(d_B+\epsilon\), then in every Delaunay triangulation
+of its centres the upper limit of \(e_5(x,r)/((4\pi/3)r^3)\) as
+\(r\to\infty\) is at most \(\epsilon/c_0\), uniformly in \(x\). A periodic set of centres always
+has a Delaunay triangulation that is invariant under its period lattice
+(Lemma~\ref{lem:delaunay}).
+
+\subsection*{Relation to earlier results}
+By a theorem of B\"or\"oczky \cite{Bo} the ratio of the covering radius
+to half the separation is at least \(\sqrt{5/3}\) for every point set in
+\(\R^3\) of positive separation and finite covering radius, with
+equality only for the body-centred cubic lattice. The problem of finding
+the least value of this ratio was posed by L.~Fejes T\'oth \cite{FT}.
+By the theorem of B\"or\"oczky, the separation of the centres of a
+covering by unit balls is at most \(\sqrt{12/5}=1.5491\ldots\), the value
+for \(\Lambda_3\). Theorem~\ref{thm:main}
+concerns the density instead of this ratio, and it applies to the
+separations in the interval \([\sqrt2,\sqrt{12/5}]=[1.4142\ldots,1.5491\ldots]\).
+For positive separation \(s\), this corresponds to
+\(3s^2/8\in[.75,\,.9]\) out of the possible range \((0,.9]\).
+
+For a lattice with covering radius one and separation at least
+\(\sqrt2\), Theorem~\ref{thm:main} asserts a case of Bambah's theorem.
+In \cite[Theorem~5]{A1} the bound \(\delta_*(\cP)\ge5\sqrt5/32\) was proved, with
+no assumption on the separation, for the sets \(\cP\) that are the
+vertices of a triangulation of bcc type with every tetrahedron in a
+unit ball. A triangulation is of bcc type if every tetrahedron has two
+opposite edges of degree four and four edges of degree six, as in the
+Delaunay triangulation of \(\Lambda_3\). The Delaunay tetrahedra of
+\(\Lambda_3\) have no further lattice point on their circumspheres. So
+a compactness argument with the theorem of B\"or\"oczky, which we do
+not write out, shows that the Delaunay triangulation of the centres of
+a covering by unit balls is of bcc type when the separation is close
+enough to \(\sqrt{12/5}\), so that the bound follows from \cite{Bo} and
+\cite{A1} in a range of separations of unspecified size.
+Theorem~\ref{thm:main} gives the sharp lower bound
+\(d_B\) for all coverings of \(\R^3\) by unit balls with centres at
+mutual distances at least \(\sqrt2\), with no restriction on the
+Delaunay triangulation or on periodicity. In \cite{A5} the bound
+was proved for coverings of separation at least
+\(\sqrt{26/15}=1.3165\ldots\) under a condition on the edges of degree
+five: the centres have a Delaunay triangulation in which every
+tetrahedron with all six values of \(T\) strictly between \(.763\) and
+\(1.2\) has at most four edges of degree five. The condition is needed there because the proof
+uses an inequality for single tetrahedra in which each edge receives a
+price that depends on its length, its degree and its dihedral angle,
+and that inequality fails for some assignments of the label five
+to five or six edges, for instance on the regular tetrahedron of
+circumradius one \cite[Section~7]{A5}. The condition can fail when the separation exceeds \(\sqrt2\):
+Remark~\ref{rem:hyp} describes a periodic covering by unit balls with
+separation \(1.4207\ldots\) whose only Delaunay triangulation contains
+such a tetrahedron with five edges of degree five.
+Theorem~\ref{thm:main} has a stronger hypothesis on the separation than
+the theorems of \cite{A5} and no hypothesis on the degrees, and it
+applies to coverings to which they do not apply.
+
+The dihedral angle \(\arccos(1/3)=1.2309\ldots\) of a regular
+tetrahedron lies between \(2\pi/6\) and \(2\pi/5\), and the ratio of
+solid angle to volume of the regular tetrahedron of circumradius one is
+smaller than that of \(D_0\). Configurations in which many nearly
+regular tetrahedra surround edges of degree five are therefore the
+natural candidates for a covering thinner than the body-centred cubic
+one, and they are the reason for the difficulty of the problem. The
+payments of this paper treat the edges of degree five by a table of
+coefficients fitted for this purpose, and the inequalities are proved
+for all tetrahedra around an edge together.
+
+\subsection*{What is not proved}
+The unrestricted conjecture remains open. Theorems \ref{thm:main} and
+\ref{thm:defect} say nothing about a covering in which two centres are
+at distance less than \(\sqrt2\). The separation hypothesis is used
+throughout the proof. For instance, four points on a circle of radius
+at most one with mutual distances at least \(\sqrt2\) are the vertices
+of a square inscribed in a unit circle, so that this square, of side
+\(\sqrt2\), is the only flat limit of the tetrahedra considered here,
+and the limits
+\(.970383\) and \(.917785\) for the half-length of an edge of degree
+five or six in Corollary~\ref{cor:cutoff} depend on it. We do not claim
+that \(\sqrt2\) is the least separation for which payments of the kind
+used here exist. The uniqueness statement of Theorem~\ref{thm:main} is
+proved for periodic sets only. For a set that is not periodic,
+Theorem~\ref{thm:defect}(i) bounds the number of edges of degree five
+in large balls, and we prove nothing more about the sets with
+\(\delta_*(\cP)=5\sqrt5/32\).
+
+\subsection*{Method}
+For a tetrahedron \(H\) of volume \(V\) with sum of solid angles
+\(\Omega\), the quantity \(\Omega-3d_BV\) vanishes for \(D_0\) and is
+negative for the regular tetrahedron of circumradius one. Summing it
+over a triangulation gives \(4\pi\) per centre minus \(3d_B\) times the
+volume. Let \(Y(H)\) be a fixed positive multiple of \(\Omega-3d_BV\).
+We define for every edge \(e\) of \(H\) a \emph{payment} \(P_e(H)\) such
+that
+\[
+                  Y(H)+\sum_{e\subset H}P_e(H)=0
+\]
+and such that the payments at every edge of the triangulation, summed
+over the tetrahedra around it, have nonpositive sum. Then the sum of
+\(Y\) over a large region is nonnegative up to a boundary term, which is
+the density bound. Local inequalities of this kind are a standard
+device in the theory of sphere packings, see \cite{Ha} and
+\cite[Section~3]{H}. Ferguson \cite[Proposition~15.4 and proof of Theorem~15.6]{F}
+uses interval arithmetic for an inequality with a term linear in a
+dihedral angle and sums it over the five quasi-regular tetrahedra of
+a pentahedral cap in a PC pentahedral prism. The cell cluster inequality
+of Hales \cite[Definitions~6.89--6.91 and Theorem~6.93]{HaB} sums
+over the cells around one critical edge, with each cell's contribution
+divided among its critical edges and with a correction of sum zero
+on each cell.
+For coverings, \cite{A5} uses prices for individual edges. Light
+\cite[Sections~4 and~5]{Light} sums over complete rings using grades
+that can differ from the edge degrees. The phase of a face at an edge
+in \cite[Lemma~4.1]{Light} is our half-width (Section~\ref{sec:geom})
+expressed in degrees. Our payments balance the scaled excess \(Y(H)\)
+exactly on each tetrahedron, and the bounds on their sums around edges
+of degree four, five and six give the defect term in Theorem~\ref{thm:defect}.
+
+The payments of Section~\ref{sec:pay} depend only on the shape of
+\(H\) and the set \(F\) of its edges of actual degree five. If \(F\) is
+empty, each edge pays the least of the \emph{reference prices}
+available to it, which depend on the length and the dihedral angle of
+the edge, and the
+resulting surplus is returned in equal shares at the edges that are not
+\emph{flagged} by a condition on their length and angle. If \(F\) is
+not empty, each edge outside \(F\) pays the least of four prices, two
+of which contain a correction given by a table of coefficients, and the
+edges in \(F\) share what remains according to the same table. The
+table has three blocks of fourteen rows of fifteen integers. It was
+found by linear programming over sampled configurations, and one entry
+was adjusted afterwards to remove a violation found by sampling. The
+search plays no part in the proof.
+
+The sums of the payments around edges of degree three and of degree at
+least seven are controlled by the reference prices. For the degrees
+four, five and six we prove inequalities for \emph{fans}, the cyclic
+families of tetrahedra with a common edge, with all assignments of
+marks that can occur. A fan of degree \(k\) depends on \(3k\)
+parameters. We use the half-length \(a\) of the common edge, for each
+of the other vertices its height along the common edge and an angle,
+the half-width, and the \(k\) dihedral angles at the common edge, which
+add up to \(2\pi\). The dihedral angle of each tetrahedron at the common
+edge is at most the sum of the two adjacent half-widths. The
+inequality for a fan is then reduced to a finite problem. The
+contribution of each tetrahedron is bounded below by a polynomial
+enclosure on a cell of a grid, the angular variables of all tetrahedra
+are moved simultaneously to grid points by a lemma that preserves the
+sum of the dihedral angles (Lemma~\ref{lem:rounding}), and a violation
+of the inequality would produce a closed walk of small cost in a
+finite graph. The programs show that there is no such walk, refining
+the grid where necessary. The two ends of the range of \(a\) at degrees
+four and six, where the grid method is inefficient or singular, are
+treated by separate arguments.
+
+\subsection*{Organisation}
+Section~\ref{sec:prices} constructs the triangulation and defines the
+score and the reference prices. Section~\ref{sec:pay} defines the
+payments. Section~\ref{sec:sum} states the inequalities for fans
+(Propositions \ref{prop:five}, \ref{prop:four} and \ref{prop:six}) and
+derives the theorems from them. Section~\ref{sec:geom} contains the
+geometry of fans, including a sharp lower bound for a dihedral angle
+(Lemma~\ref{lem:angle}). Section~\ref{sec:single} proves the
+inequalities for single tetrahedra. Section~\ref{sec:method} describes
+the finite method, and Sections \ref{sec:five}, \ref{sec:four} and
+\ref{sec:six} apply it to the three degrees. Section~\ref{sec:record}
+lists the computations, their inputs and the way to repeat them.
+Appendix~\ref{sec:table} prints the table of coefficients.
+
+\pagebreak
+\section{The triangulation, the score and the reference prices}
+\label{sec:prices}
+
+\subsection*{The triangulation}
+
+\begin{lemma}\label{lem:delaunay}
+Let the unit balls centred at \(\cP\) cover \(\R^3\), and let \(\cP\)
+have positive separation. Then \(\cP\) has a Delaunay triangulation
+that is invariant under every translation that maps \(\cP\) onto
+itself. In every Delaunay triangulation of \(\cP\) each tetrahedron has
+circumradius at most one.
+\end{lemma}
+
+\begin{proof}
+The last assertion is \cite[Lemma~2.3]{A1}. For the existence write
+\(d(c)=\dist(c,\cP)\le1\). Fix \(x\in\R^3\). The function
+\[
+ c\ \longmapsto\ d(c)^2-|c-x|^2=\min_{p\in\cP}\bigl(|p|^2-|x|^2-2c\cdot(p-x)\bigr)
+\]
+is continuous and concave, it is nonnegative at \(c=x\), and it is
+negative when \(|c-x|>1\). So it has a maximiser \(c\). Near \(c\) the
+minimum is taken over finitely many affine functions, and those that
+are active at \(c\) belong to the set \(S(c)\) of the centres nearest
+to \(c\). Their gradients are the vectors \(-2(p-x)\). At a maximiser
+the origin lies in the convex hull of the active gradients, since
+otherwise some direction increases all active functions. Hence
+\(x\in\conv S(c)\). The sets \(\conv S(c)\) are the cells of the
+Delaunay subdivision of \(\cP\): the vertices of each cell lie on a
+sphere of radius \(d(c)\le1\) with no centre inside. Each cell is the
+projection of a face of the lower convex hull of the lifted points
+\((p,|p|^2)\), the face on which the affine function
+\(y\mapsto2c\cdot y+d(c)^2-|c|^2\) supports the lifted set. On a cell the
+affine function of another cell is at most the affine function of the
+cell itself, with equality exactly on the convex hull of the centres
+common to both cells. Hence two cells meet in a common face of both.
+Only finitely many cells meet a bounded set, because the vertices of a
+cell that meets a set lie within distance two of it. The cells of lower
+dimension have empty interior, so the cells of dimension three cover
+\(\R^3\). A centre that lies in a cell is a vertex of the cell, by the
+strict convexity of \(|p|^2\).
+
+Order \(\cP\) lexicographically by the coordinates. Subdivide every
+cell by the cones from its first vertex over the faces that do not
+contain it, these faces being subdivided in the same way. On a face of
+a cell this is the same construction with the induced order, so the
+subdivisions of two cells agree on their common face, and the
+tetrahedra obtained from the cells of dimension three form a
+triangulation with vertex set \(\cP\). The vertices of each tetrahedron
+lie on the sphere of its cell, which is its circumsphere and has no
+centre inside. The
+lexicographic order is invariant under translations, hence so is the
+triangulation.
+\end{proof}
+
+From now on the unit balls centred at \(\cP\) cover \(\R^3\), the
+separation of \(\cP\) is at least \(\sqrt2\), and \(\cD\) is a Delaunay
+triangulation of \(\cP\). Every tetrahedron of \(\cD\) is
+nondegenerate, has circumradius at most one and has all six edges of
+length at least \(\sqrt2\) and at most two, so that \(T\in[.75,\,1.5]\)
+for each edge. We call a tetrahedron with these three properties
+\emph{admissible}. Apart from the fact that \(\cD\) is a triangulation
+with vertex set \(\cP\), the properties of \(\cD\) that are used below
+are that its tetrahedra are admissible and that any two centres are at
+distance at least \(\sqrt2\).
+
+\subsection*{The score}
+For an admissible tetrahedron \(H\) write \(V\) for its volume,
+\(\Omega\) for the sum of its four solid angles, and \(T_e\), \(t_e\)
+for the value of \(T\) and the interior dihedral angle at its edge
+\(e\). As in \cite{A5} put
+\begin{equation}\label{eq:Y}
+ \mu=d_B\Bigl(\frac5{12}+\frac{25}{4\pi}\Bigl(1-\frac2{\sqrt3}\Bigr)\Bigr)
+     =.159375\ldots,\qquad
+ Y(H)=\frac{\sqrt{27}}{8\mu}\,\bigl(\Omega-3d_BV\bigr).
+\end{equation}
+Since \(\Omega=2(\sum_et_e-2\pi)\), the score \(Y\) is a function of
+the six angles and the volume. For the tetrahedron \(D_0\) the two long
+edges have dihedral angle \(\pi/2\), the four short edges have dihedral
+angle \(\pi/3\), the volume is \(16/(15\sqrt5)\), and \(Y(D_0)=0\).
+
+\subsection*{The weights}
+Table~\ref{tab:weights} defines five functions
+\(g_3,g_4,g_4',g_4'',g_6\) of \(T\in[.75,\,1.5]\). Each is continuous and
+is linear between consecutive \emph{knots}
+\[
+                 x_j=\frac{30+j}{40},\qquad j=0,1,\dots,30 .
+\]
+All five functions vanish at \(x_0=.75\). At the other knots their
+values are the entries of the table divided by \(10^6\), with one
+exception. At the knots \(x_5,x_6,x_7\) the value of \(g_6\) is
+\begin{equation}\label{eq:b6}
+ g_6(x_{6+j})=b_6+.228049\,j\quad(j=-1,0,1),
+ \qquad
+ b_6=\frac{\sqrt3}{2}\,b_4+\frac{48\sqrt2}{25}\sqrt{.9}\,(.15),
+ \qquad b_4=.304853 .
+\end{equation}
+Here \(b_6=.650402\ldots\), and the table shows the three rounded values
+with an asterisk. The number \(b_4\) is the value of \(g_4+g_4'+g_4''\)
+at \(T=1.2\). The functions \(g_4',g_4'',g_6\) are nonnegative, and
+\(g_3\le0\). The file \texttt{anc/stage1/prices.h} contains the
+integers of the table in its rows 0 to 4, in the order
+\(g_4,g_4',g_4'',g_6,-g_3\).
+
+\begin{table}[ht]
+\centering
+\caption{The weights, in units of \(10^{-6}\). All entries vanish for
+\(10^4T=7500\).}\label{tab:weights}
+\footnotesize
+\begin{tabular}{rrrrrr}
+\toprule
+\(10^4T\) & \(g_3\) & \(g_4\) & \(g_4'\) & \(g_4''\) & \(g_6\)\\
+\midrule
+\(7750\) & \(-50\,000\) & \(-62\,500\) & \(0\) & \(0\) & \(17\,687\)\\
+\(8000\) & \(-100\,000\) & \(-125\,000\) & \(0\) & \(0\) & \(0\)\\
+\(8250\) & \(-150\,000\) & \(-187\,500\) & \(0\) & \(0\) & \(80\,477\)\\
+\(8500\) & \(-200\,000\) & \(-250\,000\) & \(0\) & \(0\) & \(247\,298\)\\
+\(8750\) & \(-250\,000\) & \(-312\,500\) & \(0\) & \(0\) & \(422\,354^*\)\\
+\(9000\) & \(-300\,000\) & \(-375\,000\) & \(0\) & \(0\) & \(650\,403^*\)\\
+\(9250\) & \(-350\,000\) & \(-437\,500\) & \(0\) & \(0\) & \(878\,452^*\)\\
+\(9500\) & \(-400\,000\) & \(-500\,000\) & \(0\) & \(0\) & \(1\,009\,331\)\\
+\(9750\) & \(-450\,000\) & \(-562\,500\) & \(0\) & \(0\) & \(988\,020\)\\
+\(10000\) & \(-500\,000\) & \(-600\,000\) & \(0\) & \(0\) & \(900\,549\)\\
+\(10250\) & \(-550\,000\) & \(-600\,000\) & \(0\) & \(0\) & \(755\,981\)\\
+\(10500\) & \(-600\,000\) & \(-600\,000\) & \(0\) & \(0\) & \(834\,703\)\\
+\(10750\) & \(-650\,000\) & \(-600\,000\) & \(0\) & \(0\) & \(914\,964\)\\
+\(11000\) & \(-700\,000\) & \(-600\,000\) & \(0\) & \(0\) & \(996\,737\)\\
+\(11250\) & \(-750\,000\) & \(-600\,000\) & \(0\) & \(0\) & \(1\,080\,000\)\\
+\(11500\) & \(-800\,000\) & \(-490\,000\) & \(0\) & \(0\) & \(1\,164\,730\)\\
+\(11750\) & \(-850\,000\) & \(-250\,359\) & \(191\,399\) & \(0\) & \(1\,250\,904\)\\
+\(12000\) & \(-850\,000\) & \(-12\,915\) & \(317\,768\) & \(0\) & \(1\,338\,503\)\\
+\(12250\) & \(-850\,000\) & \(-1\) & \(527\,788\) & \(140\,879\) & \(1\,427\,506\)\\
+\(12500\) & \(-850\,000\) & \(206\,031\) & \(0\) & \(138\,177\) & \(1\,517\,893\)\\
+\(12750\) & \(-850\,000\) & \(98\,959\) & \(0\) & \(0\) & \(1\,609\,647\)\\
+\(13000\) & \(-850\,000\) & \(0\) & \(0\) & \(0\) & \(1\,702\,749\)\\
+\(13250\) & \(-635\,000\) & \(0\) & \(0\) & \(0\) & \(1\,797\,182\)\\
+\(13500\) & \(-420\,000\) & \(0\) & \(0\) & \(0\) & \(1\,892\,929\)\\
+\(13750\) & \(0\) & \(0\) & \(0\) & \(0\) & \(1\,989\,975\)\\
+\(14000\) & \(0\) & \(0\) & \(0\) & \(0\) & \(2\,088\,303\)\\
+\(14250\) & \(0\) & \(0\) & \(0\) & \(0\) & \(2\,187\,900\)\\
+\(14500\) & \(0\) & \(0\) & \(0\) & \(0\) & \(2\,288\,750\)\\
+\(14750\) & \(0\) & \(0\) & \(0\) & \(0\) & \(2\,390\,839\)\\
+\(15000\) & \(0\) & \(0\) & \(0\) & \(0\) & \(2\,494\,153\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{The reference prices}
+For \(c\ge0\) define the clipped angle
+\[
+ \phi_c(t)=\max\bigl(-3c,\ \min(c,\ t-\pi/2)\bigr),
+\]
+and put
+\begin{equation}\label{eq:h7}
+ h_7(T)=\max\Bigl(\frac76\,g_6(T),\ \min\bigl(.83,\ 7(T-.75)\bigr)\Bigr).
+\end{equation}
+The \emph{reference prices} of an edge with parameter \(T\) and
+dihedral angle \(t\) are
+\begin{equation}\label{eq:prices}
+ \begin{aligned}
+ G_3(T,t)&=g_3(T)\,(t-2\pi/3),\\
+ G_4(T,t)&=g_4(T)\,(t-\pi/2)+g_4'(T)\,\phi_{.012}(t)
+                         +g_4''(T)\,\phi_{.045}(t),\\
+ G_6(T,t)&=g_6(T)\,(t-\pi/3),\\
+ G_7(T,t)&=h_7(T)\,(t-2\pi/7).
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}\label{lem:fan}
+Let an edge of a triangulation of \(\R^3\) have degree \(n\) and
+parameter \(T\in[.75,1.5]\), and let \(t_1,\dots,t_n\) be the dihedral
+angles at this edge of the tetrahedra that contain it. Then
+\(\sum_iG_3(T,t_i)=0\) if \(n=3\), \(\sum_iG_4(T,t_i)\le0\) if \(n=4\),
+\(\sum_iG_6(T,t_i)\le0\) if \(n\ge6\), with equality if \(n=6\), and
+\(\sum_iG_7(T,t_i)\le0\) if \(n\ge7\).
+\end{lemma}
+
+\begin{proof}
+The angles add up to \(2\pi\), and \(g_6\ge0\), \(h_7\ge0\). This gives
+the statements for \(G_3\), \(G_6\) and \(G_7\). For \(n=4\) the terms
+\(t_i-\pi/2\) add up to zero, and it remains to see that
+\(\sum_i\phi_c(t_i)\le0\), since \(g_4',g_4''\ge0\). If some term equals
+\(-3c\), the other three terms are at most \(c\) each. Otherwise every
+term is at most \(t_i-\pi/2\).
+\end{proof}
+
+The price \(G_3\) is meant for edges of degree three. We call it
+\emph{eligible} at an edge with parameters \((T,t)\) if
+\begin{equation}\label{eq:eligible}
+               t\ \ge\ 4\arctan\sqrt{1-2T/3}\,.
+\end{equation}
+Every edge of degree three of \(\cD\) satisfies \eqref{eq:eligible} in
+each of its three tetrahedra (Lemma~\ref{lem:widths}). For an edge
+\(e\) of an admissible tetrahedron \(H\) let
+\begin{equation}\label{eq:gamma}
+ \gamma_e=\gamma_e(H)=\min\bigl\{G_4,\ G_6,\ G_7,\ \text{and } G_3
+ \text{ if it is eligible}\bigr\}(T_e,t_e),\qquad
+ \sigma(H)=Y(H)+\sum_{e\subset H}\gamma_e(H).
+\end{equation}
+We call \(\sigma(H)\) the \emph{surplus} of \(H\).
+
+\begin{proposition}\label{prop:ref}
+Let \(H\) be an admissible tetrahedron.
+\begin{enumerate}
+\item[(i)] For every assignment of labels \(k_e\in\{3,4,6\}\) to the six
+ edges of \(H\),
+ \[
+          Y(H)+\sum_{e\subset H}G_{k_e}(T_e,t_e)\ \ge\ 0 ,
+ \]
+ with equality only if \(H\) is congruent to \(D_0\), with label \(4\)
+ on its two long edges and label \(6\) on its four short edges.
+\item[(ii)] \(Y(H)+\sum_{e\subset H}\min(G_3,G_4,G_6,G_7)(T_e,t_e)\ge0\).
+ In particular \(\sigma(H)\ge0\).
+\end{enumerate}
+\end{proposition}
+
+Proposition~\ref{prop:ref} is proved in Section~\ref{sec:single} by the
+method of \cite{A5}, with a subdivision of the six-dimensional space of
+shapes in integer interval arithmetic.
+
+\section{The payments}\label{sec:pay}
+
+Let \(H\) be an admissible tetrahedron and let \(F\) be a set of edges
+of \(H\), with \(f\) elements. For a tetrahedron of \(\cD\) the set
+\(F\) will be the set of its edges of degree five. We call \((H,F)\) a
+\emph{marked} tetrahedron if \(F\) is not empty and an \emph{unmarked}
+tetrahedron otherwise. We define a payment \(P_e=P_e(H,F)\) for each
+edge \(e\) of \(H\).
+
+\subsection*{Unmarked tetrahedra}
+For any \(F\), call an edge \(e\) of \(H\) \emph{flagged} if
+\begin{equation}\label{eq:flag}
+ \bigl(T_e\ge1.35375\ \text{and}\ t_e\ge\pi/2\bigr)
+ \qquad\text{or}\qquad
+ \bigl(T_e\ge1.275126\ \text{and}\ t_e\ge1.70\bigr).
+\end{equation}
+The two thresholds are \(\frac32(.950)^2\) and \(\frac32(.922)^2\). Let
+\(n_0\) be the number of edges of \(H\) that are not flagged. For \(F=\emptyset\), with
+\(\gamma_e\) and \(\sigma=\sigma(H)\) as in \eqref{eq:gamma}, put
+\begin{equation}\label{eq:unmarked}
+ P_e=\begin{cases}
+      \gamma_e & \text{if \(e\) is flagged},\\
+      \gamma_e-\sigma/n_0 & \text{otherwise.}
+     \end{cases}
+\end{equation}
+
+\begin{lemma}\label{lem:flags}
+An admissible tetrahedron has at most two flagged edges, so that
+\(n_0\ge4\). An edge with \(T<1.275126\), that is, of length less than
+\(1.844\), is not flagged.
+\end{lemma}
+
+\begin{proof}
+Let \(x_1,\dots,x_4\) be the vertices relative to the circumcentre.
+Then \(|x_i|\le1\) and
+\[
+ \sum_{e\subset H}T_e=\frac38\Bigl(4\sum_i|x_i|^2-\Bigl|\sum_ix_i\Bigr|^2\Bigr)
+ \ \le\ 6 .
+\]
+Three flagged edges would give
+\(\sum_eT_e\ge3(1.275126)+3(.75)=6.075378\).
+\end{proof}
+
+\subsection*{The table of coefficients}
+For marked tetrahedra the payments use three functions \(p\), \(R_6\),
+\(R_4\) of a marked tetrahedron \((H,F)\) and one of its edges, the
+\emph{root}. Let the root be \(ij\) and let \(k,l\) be the other two
+vertices of \(H\). The four \emph{adjacent} edges are taken in the order
+\(ik,jk,il,jl\), and \(kl\) is the \emph{opposite} edge. For an edge
+\(e'\) of \(H\) write \(\chi(e')=1\) if \(e'\in F\) and \(\chi(e')=0\)
+otherwise, and put
+\[
+ X(e')=8\,(T_{e'}-1),\qquad U(e')=5\,(t_{e'}-2\pi/5).
+\]
+For a function \(Z\) of the edges let
+\[
+ \begin{aligned}
+ \Delta_1Z&=Z(ik)-Z(jk)+Z(il)-Z(jl),\\
+ \Delta_2Z&=Z(ik)+Z(jk)-Z(il)-Z(jl),\\
+ \Delta_3Z&=Z(ik)-Z(jk)-Z(il)+Z(jl).
+ \end{aligned}
+\]
+The fifteen \emph{features} of the root are, in this order,
+\begin{equation}\label{eq:features}
+ \begin{gathered}
+ 1,\quad X_0,\quad X_1,\quad U_0,\quad U_1,\quad 3Y,\quad
+ \eta_1\Delta_1\chi,\quad \eta_2\Delta_2\chi,\quad \eta_3\Delta_3\chi,\\
+ X_0^2,\quad X_1^2,\quad X_0X_1,\quad \eta_1^2,\quad \eta_2^2,\quad \eta_3^2,
+ \end{gathered}
+\end{equation}
+where the subscripts \(0\) and \(1\) refer to the root and to the
+opposite edge, \(\eta_s=\frac12\Delta_sX\), and \(Y=Y(H)\). The
+\emph{class} of the root is the entry \(J_{\alpha\beta}\) of
+\[
+ J=\begin{pmatrix}0&1&1&2\\1&3&4&5\\1&4&3&5\\2&5&5&6\end{pmatrix},
+ \qquad
+ \begin{aligned}
+ \alpha&=(1-\chi(ik))+2\,(1-\chi(jk)),\\
+ \beta&=(1-\chi(il))+2\,(1-\chi(jl)),
+ \end{aligned}
+\]
+with rows and columns numbered from \(0\) to \(3\), and the \emph{row}
+of the root is \(2J_{\alpha\beta}+\chi(kl)\in\{0,\dots,13\}\).
+Interchanging \(i\) with \(j\), or \(k\) with \(l\), changes neither the
+row nor any feature.
+
+The table in Appendix~\ref{sec:table} consists of three blocks, each
+with fourteen rows of fifteen integers. The value of \(p\), of \(R_6\)
+or of \(R_4\) at a root is \(10^{-8}\) times the scalar product of its
+fifteen features with the row of the first, second or third block that
+is the row of the root. The table is the file
+\texttt{anc/stage2/repair/opp2.dat}.
+
+\subsection*{Marked tetrahedra}
+Let \(F\) be nonempty. Put
+\begin{equation}\label{eq:lambda}
+ \lambda_4(t)=.43\,(\pi/2-t),\qquad\lambda_6(t)=.8\,(t-\pi/3),
+\end{equation}
+and for an edge \(e\notin F\), taken as the root,
+\[
+ C_4(e)=\lambda_4(t_e)+R_4(e),\qquad C_6(e)=\lambda_6(t_e)+R_6(e).
+\]
+The payments are
+\begin{equation}\label{eq:marked}
+ \begin{aligned}
+ P_e&=\min\bigl\{C_4(e),\ C_6(e),\ G_7(T_e,t_e),\ \text{and }
+     G_3(T_e,t_e)\text{ if it is eligible}\bigr\}
+     &&(e\notin F),\\
+ P_e&=-\frac1f\Bigl(Y(H)+\sum_{j\notin F}P_j\Bigr)-p(e)
+      +\frac1f\sum_{j\in F}p(j)&&(e\in F).
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}\label{lem:identity}
+For every admissible tetrahedron \(H\) and every set \(F\) of its edges,
+\[
+                  Y(H)+\sum_{e\subset H}P_e(H,F)=0 .
+\]
+There is an absolute constant \(c_2\) with \(|P_e(H,F)|\le c_2\) for all
+\(H\), \(F\) and \(e\).
+\end{lemma}
+
+\begin{proof}
+For empty \(F\) the sum of the payments is
+\(\sum_e\gamma_e-\sigma=-Y\) by \eqref{eq:gamma}, since exactly \(n_0\ge1\)
+edges receive the share. For nonempty \(F\) the terms with \(p\) cancel
+in the sum over \(e\in F\). The weights, the angles, the volume and the
+features are bounded on the admissible tetrahedra, and the denominators
+\(n_0\) and \(f\) are at least four and one respectively in the cases
+in which they occur.
+\end{proof}
+
+\subsection*{Bounds by the degree}
+For a tetrahedron \(H\) of \(\cD\) let \(F(H)\) be the set of its edges
+of degree five, and write \(P_e(H)=P_e(H,F(H))\).
+
+\begin{lemma}\label{lem:bydegree}
+Let \(e\) be an edge of degree \(n\) of \(\cD\) and \(H\) a tetrahedron
+of \(\cD\) that contains it.
+\begin{enumerate}
+\item[(a)] If \(n=3\), then \(P_e(H)\le G_3(T_e,t_e)\).
+\item[(b)] If \(n\ge7\), then \(P_e(H)\le G_7(T_e,t_e)\).
+\item[(c)] If \(n=4\), then \(P_e(H)\le G_4(T_e,t_e)\) for unmarked \(H\)
+ and \(P_e(H)\le C_4(e)\) for marked \(H\).
+\item[(d)] If \(n=6\), then \(e\) is not flagged. For unmarked \(H\)
+ we have \(P_e(H)=\gamma_e-\sigma(H)/n_0\le G_6(T_e,t_e)\), and for
+ marked \(H\) we have \(P_e(H)\le\min\{C_6(e),C_4(e),G_7(T_e,t_e)\}\).
+\item[(e)] If \(n=5\), then \(f\ge1\) and
+ \begin{equation}\label{eq:fivescore}
+  -f\,P_e(H)=Y(H)+(f-1)\,p(e)-\sum_{j\in F\setminus\{e\}}p(j)
+    +\sum_{j\notin F}P_j(H) ,
+ \end{equation}
+ where each \(P_j(H)\) with \(j\notin F\) is the minimum in
+ \eqref{eq:marked}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:ref}(ii) we have \(\sigma\ge0\), so
+\(P_e\le\gamma_e\) for unmarked \(H\), and \(\gamma_e\) is at most each
+of \(G_4,G_6,G_7\) and at most \(G_3\) if this price is eligible. At an
+edge of degree three \(G_3\) is eligible by Lemma~\ref{lem:widths}.
+This gives (a), (b), (c) and the inequalities of (d) directly from
+\eqref{eq:unmarked} and \eqref{eq:marked}. An edge of degree at least
+six has half-length less than \(.917785\) by
+Corollary~\ref{cor:cutoff}, hence \(T<1.264\), and it is not flagged by
+Lemma~\ref{lem:flags}. Part (e) is \eqref{eq:marked} multiplied by
+\(-f\).
+\end{proof}
+
+The right side of \eqref{eq:fivescore} divided by \(f\) was called the
+relaxed score of a tetrahedron at an edge of degree five in the search
+for the table: it does not use the degrees of the edges outside \(F\),
+only the least of the prices available for them.
+
+\section{The inequalities for fans and the proof of the theorems}
+\label{sec:sum}
+
+\subsection*{Fans}
+
+\begin{definition}\label{def:fan}
+Let \(k\ge3\). A \emph{fan} of degree \(k\) consists of a segment
+\(A_-A_+\), the \emph{axis}, and points \(v_1,\dots,v_k\), the
+\emph{link vertices}, with indices modulo \(k\), such that the
+tetrahedra
+\[
+        H_i=\conv(A_-,A_+,v_i,v_{i+1}),\qquad i=1,\dots,k,
+\]
+are admissible, the interior dihedral angles \(t_i\in(0,\pi)\) of the
+\(H_i\) at the axis add up to \(2\pi\), and \(H_i\) and \(H_{i+1}\) lie
+on different sides of their common triangle \(A_-A_+v_{i+1}\). The
+tetrahedra \(H_i\) are the \emph{members} of the fan, the angles \(t_i\)
+its \emph{gaps}, the edges \(A_\pm v_i\) its \emph{spokes} and the edges
+\(v_iv_{i+1}\) its \emph{rims}. The \emph{half-axis} \(a\) is half the
+length of the axis. A \emph{marking} of the fan is a set \(\cM\) of
+axis, spokes and rims. It gives the set \(F_i\) of the edges of \(H_i\)
+that belong to \(\cM\), and \(H_i\) is a \emph{marked member} if \(F_i\)
+is not empty.
+\end{definition}
+
+Nothing is required of two link vertices that are not consecutive. In
+particular a fan need not be embedded in a triangulation. For an edge
+\(e\) of \(\cD\) of degree \(k\), the tetrahedra of \(\cD\) that contain
+\(e\) form a fan of degree \(k\) with axis \(e\), which we call the fan
+of \(e\). Its \emph{actual marking} is the set of the edges of degree
+five among its axis, spokes and rims. With this marking \(F_i=F(H_i)\).
+Since \(1/\sqrt2\le a\le1\), we write
+\begin{equation}\label{eq:tau}
+ \rho=\sqrt{1-a^2},\qquad
+ \tau(a)=2\arctan\frac{\sqrt{1/2-\rho^2/(2a^2)}}{1/\sqrt2+\rho}.
+\end{equation}
+By Lemma~\ref{lem:angle} every gap of a fan with half-axis \(a\) is at
+least \(\tau(a)\).
+
+\begin{definition}\label{def:admissible}
+A marking \(\cM\) of a fan is \emph{admissible} if for every member
+\(H_i\) and every edge \(e\in F_i\), with half-length \(a_e\) and
+dihedral angle \(t_e\) in \(H_i\),
+\begin{enumerate}
+\item[(M1)] \(a_e<.970383\) and \(t_e+4\,\tau(a_e)\le2\pi\),
+\item[(M2)] \(3V(H_i)>1/4\), and all six dihedral angles of \(H_i\) lie
+ in the interval \((.12,\,\pi-.12)\).
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\label{lem:actual}
+The actual marking of the fan of an edge of \(\cD\) is admissible, and
+any two link vertices of the fan are at distance at least \(\sqrt2\).
+\end{lemma}
+
+\begin{proof}
+The link vertices are distinct centres. Let \(e\in F_i\), so that \(e\)
+has degree five in \(\cD\) and \(H_i\) is a member of the fan of \(e\).
+Then \(a_e<.970383\) by Corollary~\ref{cor:cutoff}, the other four gaps
+of the fan of \(e\) are at least \(\tau(a_e)\) by Lemma~\ref{lem:angle},
+and (M2) holds by Lemma~\ref{lem:domain}.
+\end{proof}
+
+\subsection*{The three inequalities}
+In the following statements the payments are those of
+Section~\ref{sec:pay} for the marked tetrahedra \((H_i,F_i)\), and
+\(m=10^{-4}\).
+
+\begin{proposition}[Degree five]\label{prop:five}
+Let \(H_1,\dots,H_5\) be the members of a fan of degree five with a
+marking that contains the axis \(e\). Then
+\[
+            \sum_{i=1}^5P_e(H_i,F_i)\ \le\ -\frac{210}{2^{21}}\ <\ -m .
+\]
+\end{proposition}
+
+\begin{proposition}[Degree four]\label{prop:four}
+Let \(H_1,\dots,H_4\) be the members of a fan of degree four with a
+marking that does not contain the axis \(e\) and has \(q\ge1\) marked
+members. Then
+\[
+            \sum_{i=1}^4P_e(H_i,F_i)\ \le\ -\frac m5\,q .
+\]
+\end{proposition}
+
+\begin{proposition}[Degree six]\label{prop:six}
+Let \(H_1,\dots,H_6\) be the members of a fan of degree six in which any
+two link vertices are at distance at least \(\sqrt2\), with an
+admissible marking that does not contain the axis \(e\) and has
+\(q\ge1\) marked members. Then
+\[
+            \sum_{i=1}^6P_e(H_i,F_i)\ \le\ -\frac m5\,q .
+\]
+\end{proposition}
+
+At degree four and at degree six the angular terms
+\(\lambda_4(t_i)\) and \(\lambda_6(t_i)\) of \eqref{eq:lambda} add up to
+zero around the axis. The two propositions are proved in the equivalent
+form
+\begin{equation}\label{eq:balance}
+ \sum_iB_i\ \ge\ \frac m5\,q,\qquad
+ B_i=\lambda_k(t_i)-P_e(H_i,F_i)\quad(k=4,6).
+\end{equation}
+The proofs of the three propositions are computer-assisted and occupy
+Sections \ref{sec:geom} to \ref{sec:six}. Proposition~\ref{prop:five}
+needs no condition on the marking: (M1) is not used at degree five, and
+every member of a fan of degree five satisfies the inequalities of (M2)
+(Lemma~\ref{lem:domain}). The distances
+between link vertices two steps apart are used at degree six only when
+some gap is at most \(.001\).
+
+\begin{lemma}\label{lem:allfans}
+Let \(e\) be an edge of \(\cD\) of degree \(n\), let \(H_1,\dots,H_n\) be
+the tetrahedra around it, and let \(q\) be the number of marked
+tetrahedra among them. Then
+\[
+ \sum_{i=1}^nP_e(H_i)\ \le\
+ \begin{cases}
+   -m & \text{if } n=5,\\
+   -mq/5 & \text{if } n=4\text{ or }n=6,\\
+   0 & \text{otherwise.}
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+For \(n=5\) this is Proposition~\ref{prop:five} for the fan of \(e\)
+with its actual marking. For \(n\in\{4,6\}\) and \(q\ge1\) it is
+Proposition \ref{prop:four} or \ref{prop:six}, which applies by
+Lemma~\ref{lem:actual}. For \(n\in\{4,6\}\) and \(q=0\) all \(H_i\) are
+unmarked, \(P_e(H_i)\le G_n(T_e,t_i)\) by Lemma~\ref{lem:bydegree}, and
+the sum is nonpositive by Lemma~\ref{lem:fan}. For \(n=3\) and for
+\(n\ge7\) Lemma~\ref{lem:bydegree} gives \(P_e(H_i)\le G_3(T_e,t_i)\)
+and \(P_e(H_i)\le G_7(T_e,t_i)\), and Lemma~\ref{lem:fan} applies again.
+\end{proof}
+
+\subsection*{Proof of \texorpdfstring{Theorem~\ref{thm:defect}}{Theorem 2}}
+(i) Let \(\mathcal F\) be the family of the tetrahedra of \(\cD\) that
+meet \(B(x,r)\). They cover \(B(x,r)\) and lie in \(B(x,r+2)\), since
+their diameters are at most two. Their vertices are centres in
+\(B(x,r+2)\), and at each vertex the solid angles of distinct
+tetrahedra do not overlap. By \eqref{eq:Y} and
+Lemma~\ref{lem:identity},
+\[
+ 4\pi N(x,r+2)\ \ge\sum_{H\in\mathcal F}\Omega(H)
+ =\sum_{H\in\mathcal F}3d_BV(H)
+  -\frac{8\mu}{\sqrt{27}}\sum_{H\in\mathcal F}\ \sum_{e\subset H}P_e(H),
+\]
+and the volumes add up to at least \((4\pi/3)r^3\). Collect the
+payments edge by edge. If all tetrahedra around an edge belong to
+\(\mathcal F\), the payments at this edge have the sum bounded in
+Lemma~\ref{lem:allfans}. This is the case for every edge with midpoint
+in \(B(x,r)\). For the other edges of this kind we use only that the
+sum is nonpositive. If some tetrahedron around an edge does not meet
+\(B(x,r)\), both ends of the edge lie in the shell
+\(r<|y-x|\le r+2\). The open balls of radius \(1/\sqrt2\) about the
+centres are disjoint. Comparing volumes, the shell contains at most a
+constant times \(r^2\) centres, and every centre has a bounded number
+of centres within distance two, hence lies on a bounded number of
+edges, each in a bounded number of tetrahedra. The payments are bounded
+by Lemma~\ref{lem:identity}. Therefore
+\[
+ -\sum_{H\in\mathcal F}\ \sum_{e\subset H}P_e(H)\ \ge\
+   m\,e_5(x,r)+\frac m5\,i(x,r)-c\,r^2
+\]
+with an absolute constant \(c\), and (i) follows on division by three.
+
+(ii) Sum over a set of representatives of the tetrahedra modulo
+\(\Gamma\). A nonzero translation fixes no tetrahedron and no edge, so
+the solid angles of the representatives add up to \(4\pi n\), their
+volumes to \(v_\Gamma\), and the pairs of a tetrahedron and one of its
+edges, taken modulo \(\Gamma\), are grouped by the edges modulo
+\(\Gamma\) with each fan occurring once. The computation of (i) holds
+without boundary terms. \qed
+
+\subsection*{Proof of \texorpdfstring{Theorem~\ref{thm:main}}{Theorem 1}}
+By Lemma~\ref{lem:delaunay} the set \(\cP\) has a Delaunay
+triangulation \(\cD\), and Theorem~\ref{thm:defect}(i) gives
+\(N(x,r+2)\ge(3d_B/(4\pi))\,(4\pi/3)\,r^3-c\,r^2\) uniformly in \(x\),
+with a constant \(c\).
+This is \(\delta_*(\cP)\ge3d_B/(4\pi)=5\sqrt5/32\).
+
+Let \(\cP\) be periodic with period lattice \(\Gamma\) and density
+\(5\sqrt5/32\), and let \(\cD\) be invariant under \(\Gamma\), as
+Lemma~\ref{lem:delaunay} allows. In the notation of
+Theorem~\ref{thm:defect}(ii) we have \((4\pi/3)n=d_Bv_\Gamma\), hence
+\(e_5=0\): no edge of \(\cD\) has degree five. Give every edge of
+degree \(n\) the label \(\min(n,6)\in\{3,4,6\}\) and put
+\[
+        S(H)=Y(H)+\sum_{e\subset H}G_{k_e}(T_e,t_e)
+\]
+for the tetrahedra \(H\) of \(\cD\) with these labels. By
+Proposition~\ref{prop:ref}(i) each \(S(H)\) is nonnegative. Summing
+over representatives modulo \(\Gamma\) and collecting the prices edge
+by edge, Lemma~\ref{lem:fan} gives
+\[
+ 0\ \le\ \sum_HS(H)\ \le\ \sum_HY(H)
+   =\frac{\sqrt{27}}{8\mu}\,\bigl(4\pi n-3d_Bv_\Gamma\bigr)=0 .
+\]
+So \(S(H)=0\) for every tetrahedron of \(\cD\), and by the case of
+equality in Proposition~\ref{prop:ref}(i) every tetrahedron is congruent
+to \(D_0\). Around a long edge all dihedral angles are \(\pi/2\), so
+its degree is four, and around a short edge they are \(\pi/3\), so its
+degree is six. Thus \(\cD\) is of bcc type in the sense of \cite{A1},
+its edges of degree four being the long edges, and
+\cite[Lemma~8.4]{A1} shows that \(\cP\) is congruent to \(\Lambda_3\).
+\qed
+
+The table of coefficients enters the equality case only through
+Theorem~\ref{thm:defect}(ii), which excludes edges of degree five.
+After that the reference prices alone decide.
+
+\section{The geometry of fans}\label{sec:geom}
+
+\subsection*{The chart}
+Consider a fan with half-axis \(a\in[1/\sqrt2,1]\). Choose coordinates
+with \(A_\pm=(0,0,\pm a)\), and write a link vertex as
+\(v=(r\cos\theta,r\sin\theta,z)\) with \(r>0\). We call \(z\) its
+\emph{height} and \(r\) its \emph{radius}. Put \(\rho=\sqrt{1-a^2}\) as
+in \eqref{eq:tau}. A sphere through \(A_-\) and \(A_+\) has its centre
+\(C\) in the plane \(z=0\), and its radius is at most one exactly when
+\(|C|\le\rho\). It passes through \(v\) exactly when
+\begin{equation}\label{eq:kappa}
+ C\cdot(\cos\theta,\sin\theta,0)=\frac{r^2+z^2-a^2}{2r}.
+\end{equation}
+For \(\rho>0\) the \emph{half-width} \(h\in[0,\pi/2]\) of \(v\) is
+defined by \(\rho\cos h=(r^2+z^2-a^2)/(2r)\). The next lemma shows that
+the right side lies in \([0,\rho]\).
+
+\begin{lemma}\label{lem:widths}
+Let \(v\) and \(v'\) be consecutive link vertices of a fan with
+\(\rho>0\), with heights \(z,z'\), radii \(r,r'\), half-widths \(h,h'\),
+and let \(t\) be the gap between them and \(R\) the circumradius of the
+member that contains them.
+\begin{enumerate}
+\item[(a)] \(|z|\le\min\bigl(1/(2a),\rho\bigr)\),\quad
+ \(\sqrt{1+\rho^2}\le\sqrt{2-(a-|z|)^2}\le r\le\rho+\sqrt{1-z^2}\),\quad and
+ \[
+  r=\rho\cos h+\sqrt{a^2-z^2+\rho^2\cos^2h},\qquad
+  r\rho\cos h\ \ge\ \rho^2+a|z| .
+ \]
+\item[(b)] \(0\le h\le\arctan(1/\rho)\).
+\item[(c)] \(|h-h'|\le t\le h+h'\) (compare \cite[Lemma~4.1]{Light}), and
+ \[
+  1-R^2=\rho^2\,\frac{\bigl(\cos(h-h')-\cos t\bigr)
+        \bigl(\cos t-\cos(h+h')\bigr)}{\sin^2t}.
+ \]
+\item[(d)] The member has \(3V=a\,r\,r'\sin t\). For \(\epsilon=\pm1\) the
+ spoke from \(v\) to \(A_\epsilon\) has squared length
+ \(L_\epsilon^2=r^2+(z-\epsilon a)^2=2(a^2+r\rho\cos h-\epsilon az)\), and
+ the dihedral angle of the member at this spoke is
+ \[
+  \atantwo\bigl(r'L_\epsilon\sin t,\ \ r\,(a-\epsilon z')-r'(a-\epsilon z)\cos t\bigr).
+ \]
+ The squared length of the rim is \(Q=(z-z')^2+r^2+r'^2-2rr'\cos t\), and
+ the dihedral angle at the rim is
+ \[
+  \atantwo\bigl(2a\,rr'\sqrt Q\,\sin t,\ \ (rr'\sin t)^2-a^2(r^2+r'^2-2rr'\cos t)
+     +r^2z'^2+r'^2z^2-2rr'zz'\cos t\bigr).
+ \]
+ Here \(\atantwo(y,x)\) is the angle in \((0,\pi)\) whose sine and cosine
+ are proportional to \(y>0\) and \(x\).
+\item[(e)] The sum of the half-widths of the link vertices of a fan is
+ at least \(\pi\). In a fan of degree three every gap is at least
+ \(4\arctan\rho\), so that \(G_3\) is eligible at an edge of degree
+ three of \(\cD\) in each of its three tetrahedra.
+\end{enumerate}
+If \(\rho=0\), then every link vertex has \(z=0\) and \(r=1\), and every
+gap is at least \(\pi/2\), so that the fan has degree three or four.
+\end{lemma}
+
+\begin{proof}
+(a) The squared lengths of the two spokes at \(v\) are
+\(r^2+(z\mp a)^2\in[2,4]\). Their difference is \(4az\), so
+\(|z|\le1/(2a)\le a\), and the shorter one gives
+\(r^2\ge2-(a-|z|)^2\ge2-a^2=1+\rho^2\). Let \(C\) be the centre of the
+circumsphere of a member that contains \(v\), and let
+\(\kappa=(r^2+z^2-a^2)/(2r)\) be the right side of \eqref{eq:kappa}.
+Then \(\kappa\le|C|\le\rho\), and the sum of the two spokes gives
+\(r^2+z^2\ge2-a^2\ge a^2\), so \(\kappa\ge0\). Solving
+\(r^2-2\kappa r+z^2-a^2=0\) gives
+\(r=\kappa\pm\sqrt{\kappa^2+a^2-z^2}\), and the larger root is forced
+because \(r\ge\sqrt{1+\rho^2}>\rho\ge\kappa\). Since \(\kappa\le\rho\),
+this root is at most \(\rho+\sqrt{1-z^2}\). The shorter spoke has squared length
+\(2a^2+2r\kappa-2a|z|\ge2\), which is \(r\kappa\ge\rho^2+a|z|\).
+Together with \(r\kappa\le\rho(\rho+\sqrt{1-z^2})\) this gives
+\(a|z|\le\rho\sqrt{1-z^2}\), hence \(|z|\le\rho\).
+
+(b) We have \(\kappa\ge\frac12(r-a^2/r)\), which increases with \(r\).
+At \(r=\sqrt{1+\rho^2}\) it equals \(\rho^2/\sqrt{1+\rho^2}\). So
+\(\cos h\ge\rho/\sqrt{1+\rho^2}\).
+
+(c) Let \(C\) be the centre of the circumsphere of the member, and let
+\(\varphi\) be the angle from the transverse direction of \(v\) to
+\(C\). By \eqref{eq:kappa}, \(|C|\cos\varphi=\rho\cos h\) and
+\(|C|\cos(t-\varphi)=\rho\cos h'\), and \(|C|\le\rho\). Solving the two
+linear equations for \(C\),
+\[
+ |C|^2=\rho^2\,\frac{\cos^2h+\cos^2h'-2\cos h\cos h'\cos t}{\sin^2t},
+\]
+and \(R^2=a^2+|C|^2\). The identity for \(1-R^2=\rho^2-|C|^2\) follows
+from
+\(\sin^2t-\cos^2h-\cos^2h'+2\cos h\cos h'\cos t
+ =(\cos(h-h')-\cos t)(\cos t-\cos(h+h'))\).
+Since \(|C|\le\rho\), the left side of this identity is nonnegative.
+This says that \(\cos t-\cos h\cos h'\) lies between
+\(\pm\sin h\sin h'\), which is the assertion on \(t\).
+
+(d) The volume of the member is one sixth of
+\(|\det(A_+-A_-,v,v')|=2a\,rr'\sin t\). The lengths follow from
+\(r^2+z^2=a^2+2r\rho\cos h\). For the angle at an edge let \(E\) be the
+vector along the edge and \(x,y\) the vectors from one of its ends to
+the two other vertices. Projecting \(x\) and \(y\) to the plane
+orthogonal to \(E\) gives the angle
+\(\atantwo\bigl(6V|E|,\ |E|^2\,x\cdot y-(x\cdot E)(y\cdot E)\bigr)\).
+For the rim the second argument is the one displayed in (d). For the
+spoke to \(A_\epsilon\) it is
+\(2ar\,\bigl(r\,(a-\epsilon z')-r'(a-\epsilon z)\cos t\bigr)\), and both
+arguments are divided by \(2ar\).
+
+(e) The gaps add up to \(2\pi\), and each is at most the sum of the two
+adjacent half-widths by (c). In a fan of degree three the other two
+gaps are at most \(4\arctan(1/\rho)\) together by (b), and
+\(2\pi-4\arctan(1/\rho)=4\arctan\rho\). Since \(\rho^2=1-2T/3\) for
+the axis, this is \eqref{eq:eligible}.
+
+If \(\rho=0\), the circumcentre of every member is the midpoint of the
+axis and the circumradius is one, so \(r^2+z^2=1\). The shorter spoke
+gives \(2-2|z|\ge2\), so \(z=0\). Two points of the unit circle at
+distance at least \(\sqrt2\) subtend an angle of at least \(\pi/2\).
+\end{proof}
+
+Parts (a) to (d) concern one member of the fan. They hold for every
+admissible tetrahedron with any one of its edges taken as the axis. A
+fan of degree \(k\) with \(0<\rho\) is thus described by the \(2k+1\)
+parameters \(a\), \(z_i\), \(h_i\), together with the gaps \(t_i\), which
+are subject to
+\begin{equation}\label{eq:closure}
+ |h_i-h_{i+1}|\le t_i\le h_i+h_{i+1},\qquad\sum_{i=1}^kt_i=2\pi .
+\end{equation}
+The radii are given by Lemma~\ref{lem:widths}(a), and the other
+quantities of a member by Lemma~\ref{lem:widths}(d).
+
+\subsection*{A sharp lower bound for a dihedral angle}
+
+\begin{lemma}\label{lem:angle}
+Let \(H\) be an admissible tetrahedron, let \(2a\) be the length of one
+of its edges and \(t\) the dihedral angle at this edge. Then
+\(t\ge\tau(a)\), with \(\tau\) as in \eqref{eq:tau}. If
+\(\rho=\sqrt{1-a^2}\le9/20\) and \(w\) is half the absolute difference
+of the heights of the other two vertices, measured along the edge, then
+\(w\le\rho/(\sqrt2\,a)\) and
+\begin{equation}\label{eq:Fw}
+ t\ \ge\ \Phi_a(w):=2\arctan\frac{\sqrt{1/2-w^2}}{1/\sqrt2+\rho}.
+\end{equation}
+\end{lemma}
+
+The function \(\tau\) increases from \(\tau(1/\sqrt2)=0\) to
+\(\tau(1)=\pi/2\), and \(\tau(a)=\Phi_a(\rho/(\sqrt2a))\). The bound
+\(t\ge\tau(a)\) is attained for every \(a\in(1/\sqrt2,1)\) by a
+tetrahedron of circumradius one in which the rim and the two shorter
+spokes have length \(\sqrt2\). We do not need this fact.
+
+\begin{proof}
+Write \(u=1/\sqrt2\), \(A=u+\rho\), \(W=\rho u/a\) and
+\(Q_0=\sqrt{u^2-W^2}\). For \(a=u\) there is nothing to prove, and for
+\(a=1\) we have \(t\ge\pi/2\) by Lemma~\ref{lem:widths}. Let \(u<a<1\).
+Let the edge have the ends \((0,0,\pm a)\), and write the other two
+vertices as \(\mathbf p+\mathbf q\) and \(\mathbf p-\mathbf q\). Choose
+the coordinates so that
+\[
+ \mathbf p=(b,d,y),\qquad \mathbf q=(0,Q,w),\qquad b>0,\ Q>0,\ w\ge0 .
+\]
+The transverse directions of the two vertices are \((b,d\pm Q)\), so
+that
+\begin{equation}\label{eq:cot}
+                 \cot t=\frac{b^2+d^2-Q^2}{2bQ}.
+\end{equation}
+Let \(C=(c,e,0)\) be the circumcentre and \(S=|\mathbf q|\). Then
+\(|C|\le\rho\), and \(u\le S\le1\) because the rim has length \(2S\).
+The vector \(\mathbf p-C=(\beta,\delta,y)\) is orthogonal to
+\(\mathbf q\), and \(|\mathbf p-C|^2=a^2+|C|^2-S^2\le u^2\). Thus
+\begin{equation}\label{eq:mid}
+ \delta=-\frac{yw}{Q},\qquad \beta^2+\frac{y^2S^2}{Q^2}\le u^2,\qquad
+ b=c+\beta\le A .
+\end{equation}
+A vertex \(\mathbf v\) of the sphere satisfies
+\(|\mathbf v|^2=a^2+2C\cdot\mathbf v\), and its two distances from the
+ends of the edge give \(C\cdot\mathbf v\ge\rho^2+a|v_z|\). For
+\(\mathbf v=\mathbf p\pm\mathbf q\), using \(|v_z|\ge\pm v_z\) with the
+two signs and \(C\cdot\mathbf q=eQ\),
+\begin{equation}\label{eq:two}
+ aw+|eQ-ay|\ \le\ C\cdot\mathbf p-\rho^2\ \le\ \rho u .
+\end{equation}
+The second inequality holds because
+\(C\cdot\mathbf p=C\cdot(\mathbf p-C)+|C|^2\le\rho u+\rho^2\). Hence
+\(w\le W\) and \(Q^2=S^2-w^2\ge u^2-w^2\ge Q_0^2\).
+
+We may assume \(t\le\pi/2\), since the right sides of the two
+assertions are less than \(\pi/2\). Then \(b\ge u\). Indeed, the two
+transverse vectors have length at least \(\sqrt{1+\rho^2}\ge1\) by
+Lemma~\ref{lem:widths}(a). If \(|d|\le Q\), they lie on different
+sides of the first coordinate axis, one of them makes an angle of at
+most \(\pi/4\) with it, and its first coordinate \(b\) is at least
+\(u\). If \(|d|>Q\), then \(|y|\le\rho-w\le u-w\) by
+Lemma~\ref{lem:widths}(a), and by \eqref{eq:mid}
+\[
+ |d|\le|e|+\frac{|y|w}{Q}\le\rho+\frac{(u-w)w}{Q}\le\rho+\frac Q2 ,
+\]
+because \(2w(u-w)\le u^2-w^2\le Q^2\). The transverse vector
+\((b,|d|-Q)\) then has second coordinate in \((0,\rho)\), and
+\(b^2\ge1+\rho^2-\rho^2\).
+
+For \(0<D\le Q\) with \(D<A\), a computation with \eqref{eq:cot} shows
+that \(t\ge2\arctan(D/A)\) is equivalent to
+\begin{equation}\label{eq:three}
+ d^2\ \le\ (A-b)\Bigl(b+\frac{D^2}A\Bigr)
+   +(Q^2-D^2)\Bigl(1+\frac{k_D\,b}{Q+D}\Bigr),\qquad
+ k_D=\frac AD-\frac DA .
+\end{equation}
+Both terms on the right are nonnegative.
+
+\emph{The case \(\rho\le9/20\).} Take \(D=\sqrt{u^2-w^2}\) and
+\(E=\rho+w^2/u\). By the Cauchy--Schwarz inequality, applied to
+\(b=c+\beta\) and to \(d=e-yw/Q\) (for \(w=0\) simply \(d=e\)), and by
+\eqref{eq:mid},
+\[
+ \frac{b^2}{A}+\frac{d^2}{E}\ \le\ \frac{c^2+e^2}{\rho}
+   +\frac{\beta^2+y^2u^2/Q^2}{u}\ \le\ \rho+u=A .
+\]
+So \(d^2\le E(A-b)(A+b)/A\), and this is at most the first term of
+\eqref{eq:three} if \(AE-D^2\le b(A-E)\). Now \(A-E=u-w^2/u>0\),
+\(b\ge u\), and
+\[
+ AE-D^2-u(A-E)=\rho^2+\rho u-1+w^2\Bigl(\frac\rho u+3\Bigr)
+\]
+increases with \(\rho\) and with \(w\). At \(\rho=9/20\) and \(w=W\) it
+is negative: there \(AE-D^2<.356\) and \(u(A-E)>.373\). This proves
+\eqref{eq:Fw}, and \(t\ge\tau(a)\) follows because \(\Phi_a\) is
+decreasing and \(w\le W\).
+
+\emph{The case \(\rho\ge9/20\).} Take \(D=Q_0\). Suppose first that
+\(ey\ge0\). Then \(d^2\le\max(e^2,\,y^2w^2/Q^2)\). Put \(x_1=\rho-c\ge0\),
+\(x_2=u-\beta\) and \(x=A-b=x_1+x_2\). We have \(\beta\le u\) by
+\eqref{eq:mid} and \(\beta=b-c\ge0\) because \(b\ge u\ge\rho\ge c\). So
+\(0\le x_2\le u\) and \(x\le\rho\le A/2\). By \eqref{eq:mid} and
+\(w/S\le W/u=\rho/a\),
+\[
+ e^2\le x_1(2\rho-x_1)\le x_1(A-x_1),\qquad
+ \frac{y^2w^2}{Q^2}\le x_2(2u-x_2)\,\frac{\rho^2}{a^2}\le x_2(A-x_2).
+\]
+The last step uses \(\rho^2/a^2\le\rho/u\) and \(x_2\le u\). The
+function \(s\mapsto s(A-s)\) increases on \([0,A/2]\), so
+\(d^2\le x(A-x)=(A-b)\,b\), which is at most the first term of
+\eqref{eq:three}.
+
+Suppose now that \(ey<0\). Then
+\(|d|\,Q=|eQ-yw|\le|eQ-ay|\le a(W-w)\) by \eqref{eq:two}, because
+\(w\le a\). Using \(W\le u\) and \(Q^2\ge u^2-w^2\),
+\[
+ d^2\le\frac{a^2(W-w)^2}{Q^2}\le\frac{a^2(W^2-w^2)}{(u+w)^2}
+   \le2a^2\,(Q^2-Q_0^2).
+\]
+The middle step is \((W-w)(u+w)\le(W+w)(u-w)\). The second term of
+\eqref{eq:three} suffices, since \(Q\le S\le1\) and
+\[
+ \frac{k_{Q_0}\,b}{Q+Q_0}\ \ge\ \frac{k_{Q_0}\,u}{1+Q_0}\ >\ .599\ >\ 1-2\rho^2=2a^2-1 .
+\]
+Here \(k_{Q_0}u/(1+Q_0)\) increases with \(\rho\), because \(A\)
+increases and \(Q_0\) decreases, and its value at \(\rho=9/20\) exceeds
+\(.5999\).
+\end{proof}
+
+\begin{corollary}\label{cor:cutoff}
+In a fan of degree at least six the half-axis is less than
+\(.917785\). In a fan of degree at least five it is less than
+\(.970383\).
+\end{corollary}
+
+\begin{proof}
+The gaps add up to \(2\pi\) and each is at least \(\tau(a)\). The
+equation \(6\tau(a)=2\pi\) has the root \(a=.9177849525\ldots\). For
+degree five let \(a\ge.970383\), so that
+\(\rho<9/20\). Let \(w_i\) be half the absolute difference of the
+heights of \(v_i\) and \(v_{i+1}\), and \(W=\rho/(\sqrt2a)\). The signed
+half-differences add up to zero around the fan, and at most two of the
+five have the less frequent sign, so \(\sum_iw_i\le4W\). The function
+\(\Phi_a\) of \eqref{eq:Fw} is decreasing and concave on \([0,W]\), so
+it lies above its chord, and
+\[
+ 2\pi=\sum_it_i\ \ge\ \sum_i\Phi_a(w_i)\ \ge\ \Phi_a(0)+4\,\Phi_a(W).
+\]
+The right side increases with \(a\), and it equals \(2\pi\) at
+\(a=.9703821872\ldots\). The same argument applies to a fan of higher
+degree, where \(a<.917785\) in any case.
+\end{proof}
+
+The decimal comparisons of Lemma~\ref{lem:angle} and the two roots are
+verified in ball arithmetic \cite{Jo} by the script
+\texttt{anc/stage2/checks/sharp.py}.
+
+\subsection*{Small gaps}
+
+\begin{lemma}\label{lem:smallgap}
+Let a member of a fan have gap \(t\le t_0\), where \(t_0\) is one of the
+numbers in the first column of Table~\ref{tab:smallgap}. Then the
+half-axis is at most \(a^+\), the heights of its two link vertices have
+opposite signs and absolute values at least \(z^-\), their half-widths
+have sum at most \(s^+\), and every half-width in the fan is at most
+\(h^+\), with the numbers of the table.
+\end{lemma}
+
+\begin{table}[ht]
+\centering
+\caption{Consequences of a small gap.}\label{tab:smallgap}
+\footnotesize
+\begin{tabular}{rrrrr}
+\toprule
+\(t_0\) & \(a^+\) & \(z^-\) & \(s^+\) & \(h^+\)\\
+\midrule
+\(.19\) & \(.7217\) & \(.6785\) & \(.286\) & \(.966\)\\
+\(.10\) & \(.7109\) & \(.6995\) & \(.150\) & \(.960\)\\
+\(.02\) & \(.70728\) & \(.70676\) & \(.032\) & \(.956\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Let \(u=1/\sqrt2\). Suppose that \(a\le M\) and that both heights have
+absolute value at least \(D\), which holds for \(M=1\), \(D=0\). By
+Lemma~\ref{lem:widths}(a) both radii lie between
+\(l=\sqrt{2-(M-D)^2}\) and \(s=u+\sqrt{1-D^2}\). The squared length of
+the rim is \((z-z')^2+(r-r')^2+4rr'\sin^2(t/2)\ge2\), so
+\[
+ |z-z'|\ \ge\ H:=\sqrt{2-(s-l)^2-s^2t_0^2}\,.
+\]
+Since \(|z|,|z'|\le1/(2a)\le u\), an inequality \(H>u\) forces opposite
+signs, absolute heights at least \(H-u\) and \(a\le1/H\). Three
+iterations of this step give the columns \(a^+\) and \(z^-\). For the
+half-widths, \((r^2+z^2-a^2)/(2r)\) increases with \(r\), and at the
+least radius \(\sqrt{2-(a-|z|)^2}\le\sqrt2\) its numerator is
+\(2\rho^2+2a|z|\). So \(\rho\cos h\ge(\rho^2+a|z|)/\sqrt2\), and by
+the concavity of the cosine
+\[
+ \cos\frac{h+h'}2\ \ge\ \frac{2\rho^2+aH}{2\sqrt2\,\rho}\ \ge\
+ \frac12+\frac H{2\sqrt2},
+\]
+the last expression being the value at \(a=u\) of the middle one, which
+increases with \(a\) as long as \(H>2a\rho^2\). The column \(h^+\) gives strict
+upper bounds for \(\arctan(1/\rho)\) at \(a=a^+\), which suffice by
+Lemma~\ref{lem:widths}(b). The
+script \texttt{anc/stage2/checks/even.py} verifies the decimals.
+\end{proof}
+
+\begin{lemma}\label{lem:domain}
+\begin{enumerate}
+\item[(a)] In a fan of degree four or five every gap lies in
+ \((.19,\,\pi-.26)\) and every member has \(3V>1/4\).
+\item[(b)] In a fan of degree six every gap is less than \(\pi-.26\),
+ at most one gap is at most \(.10\), and if some gap is at most \(.02\)
+ then all other gaps exceed \(.19\). A member with gap at least \(.19\)
+ has \(3V>1/4\), and a member with gap at least \(.10\) has
+ \(3V>.138\).
+\item[(c)] Every member of a fan of degree five has all six dihedral
+ angles in \((.12,\,\pi-.12)\). Consequently a tetrahedron of \(\cD\)
+ with an edge of degree five satisfies \textup{(M2)}, and in a fan with
+ an admissible marking a member with gap at most \(.12\) is not marked.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let a member have gap \(t\le t_0\) with half-widths \(h,h'\) at its link
+vertices. Each of the other gaps is at most the sum of the two adjacent
+half-widths. Adding them, \(h\) and \(h'\) occur once and the other
+\(k-2\) half-widths twice, so by Lemma~\ref{lem:smallgap}
+\[
+               2\pi\ \le\ t_0+s^++2(k-2)\,h^+ .
+\]
+For \(k=4\) and \(k=5\) with \(t_0=.19\) the right side is at most
+\(.19+.286+6(.966)=6.272<2\pi\). So every gap exceeds \(.19\). For
+\(k=6\), two gaps of at most \(.10\) would give in the same way
+\(2\pi\le2(.10)+2(.150)+6(.960)\), whether or not the two members are
+adjacent, and a gap of at most \(.02\) together with another of at most
+\(.19\) would give \(2\pi\le.02+.19+.032+.286+6(.956)\). Both are
+false.
+
+A gap is at most \(2\arctan(1/\rho)\) by Lemma~\ref{lem:widths}. For
+\(a<.99\) this is less than \(\pi-.26\), which covers the degrees five
+and six by Corollary~\ref{cor:cutoff}. In a fan of degree four with
+\(a\ge.99\) we have \(\rho<.142\), the radii lie in
+\([1,1+\rho]\) and differ by at most \(\rho\), and the heights differ
+by at most \(2\rho\), so the rim gives
+\(\cos t\le1-(2-5\rho^2)/(2(1+\rho)^2)\) and \(t>1.29\) for every gap.
+Then every gap is less than \(2\pi-3(1.29)<\pi-.26\).
+
+For the volumes use \(3V=a\,r\,r'\sin t\). If \(.19\le t\le.26\), two
+steps of the iteration in the proof of Lemma~\ref{lem:smallgap} with
+\(t_0=.26\) give \(a\le.7549\) and absolute heights at least \(.6176\),
+hence
+\(r,r'\ge1.4\) and \(3V>.707\,(1.4)^2\sin(.19)>1/4\). If
+\(.26\le t\le\pi-.26\), then \(a\,r\,r'\ge a(2-a^2)\ge1\) and
+\(\sin t>1/4\). For \(.10\le t\le.19\) the same computation with the
+row \(t_0=.19\) of Table~\ref{tab:smallgap} gives \(3V>.138\). The
+scripts \texttt{anc/stage1/domain.py} and
+\texttt{anc/stage2/checks/even.py} verify the decimals.
+
+(c) By (a) every member of a fan of degree five has \(3V>1/4\). Take
+any edge of the member as axis. Then
+\(a\,r\,r'\le a(1+\sqrt{1-a^2})^2\le25\sqrt5/27\) by
+Lemma~\ref{lem:widths}(a), so the sine of its dihedral angle exceeds
+\(27/(100\sqrt5)>.1207\). The other two statements follow.
+\end{proof}
+
+\begin{lemma}\label{lem:samesign}
+If two consecutive link vertices of a fan have heights of the same
+sign, a zero height being given either sign, then the gap between them
+exceeds \(.883\).
+\end{lemma}
+
+\begin{proof}
+The statement concerns one admissible tetrahedron and one of its
+edges. The program \texttt{anc/stage2/checks/degree.cpp} proves it, in
+its case~2, by a subdivision in interval arithmetic of the radii and the
+absolute heights of the two vertices (\(25\,465\) boxes). It uses the
+conditions of Lemma~\ref{lem:widths}, from which it derives bounds for
+\(\rho\) and for the two half-widths, and the length of the rim. For
+\(\rho=0\) the gap is at least \(\pi/2\).
+\end{proof}
+
+\begin{lemma}\label{lem:tinyflags}
+Let a member \(H\) of a fan have gap \(t\le.19\) at the axis. Then the
+axis has \(T<.79\), and the two spokes of \(H\) that join a link vertex
+to the farther end of the axis are opposite edges of \(H\) with
+\(T>1.46\) and dihedral angle greater than \(\pi/2\). In particular, if
+\(H\) is unmarked it has exactly two flagged edges and \(n_0=4\).
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:smallgap}, \(a\le.7217\) and the two heights have
+opposite signs and absolute values at least \(.6785\). A spoke to the
+farther end has squared length
+\(r^2+(a-|z|)^2+4a|z|\ge2+4(.6785)/\sqrt2>3.91\). The two such spokes
+have no common vertex. The midpoint of a chord of squared length at
+least \(3.91\) of a sphere of radius at most one is within \(.15\) of
+the centre. Let \(\mathbf m_1,\mathbf m_2\) be the midpoints of the two
+spokes. The other two vertices of \(H\), seen from \(\mathbf m_1\), are
+the ends of the second spoke, and their position vectors relative to
+\(\mathbf m_1\) add up to \(2(\mathbf m_2-\mathbf m_1)\), of norm at
+most \(.60\). Each of them forms with the first spoke a triangle with
+sides of length at least \(\sqrt2\) and circumradius at most one. By the
+law of sines the angles of this triangle at the ends of the spoke have
+sine at least \(\sqrt2/2\), so the distance of the vertex from the line
+of the spoke, which is the norm of its component transverse to the
+spoke, is at least \(\sqrt2\cdot\sqrt2/2=1\). Two vectors of
+norm at least one whose sum has norm at most \(.60\) make an obtuse
+angle. So the dihedral angle at the first spoke exceeds \(\pi/2\), and
+both spokes are flagged by the first alternative of \eqref{eq:flag}.
+Lemma~\ref{lem:flags} shows that no other edge is flagged.
+\end{proof}
+
+\section{Inequalities for one tetrahedron}\label{sec:single}
+
+This section proves Proposition~\ref{prop:ref} and four lower bounds
+for the surplus that are used at degree six. The method is that of
+\cite[Sections 4 to 7]{A5}, applied to the weights of
+Table~\ref{tab:weights} at separation \(\sqrt2\). In this section only,
+the letters \(p,q,r,w\) denote parameters of the shape of one
+tetrahedron.
+
+\subsection*{Shape coordinates}
+We recall the coordinates of \cite[Section~4]{A5}. Let \(H\) be a
+nondegenerate tetrahedron with circumcentre at the origin. With the
+sign vectors \(\eps_0=(+,+,+)\), \(\eps_1=(+,-,-)\),
+\(\eps_2=(-,+,-)\), \(\eps_3=(-,-,+)\), the vertices of \(H\) are
+\(\mathbf b+L\eps_i/\sqrt3\) for a vector \(\mathbf b\) and an
+invertible linear map \(L\), and after a permutation of the coordinates
+and a change of sign of two coordinates
+\begin{equation}\label{eq:M}
+ M=L^tL=\begin{pmatrix}A&r&q\\ r&B-w&p\\ q&p&B+w\end{pmatrix},\qquad
+ A\le B-w,\quad w\ge0,\quad p\ge0,\quad q\ge0 .
+\end{equation}
+Put \(\delta=1-\frac13\operatorname{tr}M\), so that \(B=(3-3\delta-A)/2\),
+and \(D=\det M\), \((a_0,a_1,a_2)=(A,B-w,B+w)\),
+\((c_0,c_1,c_2)=(p,q,r)\). The six parameters are
+\((A,\delta,w,p,q,r)\). Then \(3V=8\sqrt D/\sqrt{27}\), the squared
+circumradius is \(R^2=1-\delta+\frac13c^tM^{-1}c\), and the six edges
+are indexed by \(i\in\{0,1,2\}\) and \(\varsigma=\pm1\), with
+\begin{equation}\label{eq:TP}
+ \begin{gathered}
+ T=\frac{a_j+a_k}2+\varsigma c_i,\qquad
+ t=\atantwo\bigl(\sqrt{8DT},\,\Pi\bigr),\\
+ \Pi=a_i(a_j+a_k)-a_ja_k+c_i^2-c_j^2-c_k^2+2\varsigma(a_ic_i-c_jc_k)
+ \end{gathered}
+\end{equation}
+for \((i,j,k)\) a cyclic permutation of \((0,1,2)\)
+\cite[Lemma~4.1]{A5}. The two edges with \(i=0\) are called
+\emph{principal}. They have \(T=B\pm p\), and the other four have
+\(T=(A+B+w)/2\pm q\) and \(T=(A+B-w)/2\pm r\). The score is
+\begin{equation}\label{eq:Yt}
+ Y=\frac{\sqrt{27}}{4\mu}\Bigl(\sum_et_e-2\pi\Bigr)-\frac{d_B}{\mu}\sqrt D
+  =\sqrt D\,\frac{\varrho(M)-d_B}{\mu},\qquad\varrho=\frac{\Omega}{3V},
+\end{equation}
+where \(\varrho\) is a convex function of \(M\) on the cone of positive
+definite matrices, invariant under permutations of the coordinates and
+under changes of sign of two coordinates, and
+\begin{equation}\label{eq:tangent}
+ \frac{\varrho(M)-d_B}{\mu}\ \ge\ \frac{3d_B}{2\mu}\,\delta+.4\,(B-2A),
+ \qquad\frac{3d_B}{2\mu}>13.5,
+\end{equation}
+by \cite[Lemma~4.2]{A5}. The right side is the tangent at the matrix
+\(M_0=\operatorname{diag}(.6,1.2,1.2)\) of \(D_0\), whose long edges are
+principal.
+
+For an admissible tetrahedron all \(T\ge.75\). Put \(l=(A-3\delta)/4\),
+\(d=q^2+r^2\) and \(U=\sqrt{w^2+p^2}\). Exactly as in
+\cite[Lemma~4.3]{A5}, with \(.75\) in place of \(.650\),
+\begin{equation}\label{eq:box}
+ \begin{gathered}
+ 0<A\le1,\qquad 0\le\delta\le\min\Bigl(1-A,\ \frac A3,\ \frac14\Bigr),
+ \qquad .75\le B\le1.5,\\
+ 0\le p\le\min(1.5-B,\ B-.75),\qquad 0\le w\le\min(2l,\ B-A),\\
+ 0\le q\le l+\frac w2,\qquad |r|\le l-\frac w2,\qquad
+ c_i^2\le3\delta a_i\quad(i=0,1,2),\\
+ 0<D\le1,\qquad M\preceq\tfrac32\,I,\\
+ 3\delta\ \ge\ \max\Bigl(\tfrac23(p^2+d),\ \ \frac{d}{B+U},\ \
+   \frac{p^2}A+\frac{d\,(1-p/A)^2}{B+U}\Bigr),
+ \end{gathered}
+\end{equation}
+and for every fixed \(y\in\R^3\)
+\begin{equation}\label{eq:H}
+  \Theta(y):=3\delta-2y^tc+y^tMy\ \ge\ 3\delta-c^tM^{-1}c=3\,(1-R^2)\ \ge\ 0 .
+\end{equation}
+
+\subsection*{A larger weight for the fourth price}
+Let \(h_7^+\) be the function that is linear between knots with
+\[
+ h_7^+(x_j)=\max\bigl(\tfrac76\,g_6(x_j),\ \tfrac7{40}\min(j,5)\bigr),
+ \qquad G_7^+(T,t)=h_7^+(T)\,(t-2\pi/7).
+\]
+This function is at least \(h_7\), because between two knots it is at
+least each of the two functions in \eqref{eq:h7}, and
+\(h_7^+(T)=h_7(T)=7(T-.75)\) for \(T\le.775\). For \(t\le2\pi/7\) this
+gives \(G_7^+\le G_7\). For \(t\ge2\pi/7\) both \(G_7\) and \(G_7^+\) are
+at least \(G_6\), since \(h_7^+\ge h_7\ge\frac76g_6\) and
+\begin{equation}\label{eq:sevensix}
+        \tfrac76\,(t-2\pi/7)-(t-\pi/3)=t/6\ \ge\ 0 .
+\end{equation}
+So for every admissible tetrahedron
+\begin{equation}\label{eq:sigmaplus}
+ \sigma(H)\ \ge\ Y+\sum_e\min(G_3,G_4,G_6,G_7)\ \ge\
+ \sigma^+(H):=Y+\sum_e\min(G_3,G_4,G_6,G_7^+) ,
+\end{equation}
+the first inequality by \eqref{eq:gamma}. The programs work with
+\(\sigma^+\).
+
+\subsection*{Flat tetrahedra}
+
+\begin{lemma}\label{lem:flat}
+Let \(H\) be admissible. If \(A\le.06\), then \(Y+\sum_eG_{k_e}>0\) for
+all labels \(k_e\in\{3,4,6\}\). If \(A\le.012\), then \(\sigma^+(H)>0\).
+\end{lemma}
+
+\begin{proof}
+Let \(A\le.06\). By \eqref{eq:box}, \(\delta\le A/3\), \(B\ge1.44\),
+\(p\le1.5-B\le A\), \(w\le A/2\), \(q+|r|\le2l\le A/2\), and
+\[
+ D\ \ge\ A\,(B^2-p^2-w^2)-(B+U)\,d\ \ge\ 2A,\qquad D\le AB^2\le.135 .
+\]
+The principal edges have \(T\ge1.38\), where \(g_3\), \(g_4\), \(g_4'\)
+and \(g_4''\) vanish, and \(\Pi<0\) in \eqref{eq:TP}, so that
+\(t>\pi/2\) and \(G_6\ge0\), \(G_7\ge0\). The other four edges have
+\(T\le.75+4l\le.75+A\le.81\), \(\Pi>1.8\) and \(\sqrt{8DT}<1\), hence
+\(t<\pi/3\). There \(G_3\ge0\), and \(G_4\ge0\) because
+\(g_4\le0\) and \(g_4'=g_4''=0\) for \(T\le1.15\). By
+Table~\ref{tab:weights}, \(g_6(T)\le2(T-.75)\) for \(T\le.81\), so the
+four values of \(G_6\) are at least \(-(\pi/3)\,2(T-.75)\) each and at
+least \(-(2\pi/3)\,4l\ge-(2\pi/3)A\) together. On the other hand
+\eqref{eq:Yt} and \eqref{eq:tangent} give
+\[
+ Y\ \ge\ .4\,(B-2A)\sqrt D\ \ge\ .528\,\sqrt{2A}\ >\ \frac{2\pi}3\,A .
+\]
+For \(A\le.012\) the same argument applies with \(G_7^+\). For
+\(T\le.762\) we have \(h_7^+(T)=7(T-.75)\), so both \(G_6\) and \(G_7^+\)
+are at least \(-2\pi(T-.75)\) at each of the four edges, their total is
+at least \(-2\pi A\), and \(.528\sqrt{2A}>2\pi A\). At the principal edges
+\(G_7^+\ge0\).
+\end{proof}
+
+\subsection*{The neighbourhood of \texorpdfstring{\(D_0\)}{D0}}
+Let \(\eta=10^{-4}\) and consider the box
+\begin{equation}\label{eq:etabox}
+ |A-.6|\le\eta,\qquad 0\le\delta\le\eta,\qquad
+ |w|,\ |p|,\ |q|,\ |r|\le\eta .
+\end{equation}
+
+\begin{lemma}\label{lem:near}
+For every admissible tetrahedron with parameters in the box
+\eqref{eq:etabox} and all labels \(k_e\in\{3,4,6\}\) we have
+\(Y+\sum_eG_{k_e}\ge0\), with equality only at \(M=M_0\) with label
+\(4\) on the two principal edges and label \(6\) on the other four. On
+this box all six dihedral angles exceed \(2\pi/7\).
+\end{lemma}
+
+\begin{proof}
+The proof is that of \cite[Lemma~6.1]{A5}, with the script
+\texttt{anc/stage1/near4.py}, which encloses the quantities below over
+the box in ball arithmetic. On the box the principal edges have
+\(|T-1.2|<.001\) and \(|t-\pi/2|<.002\), the other edges have
+\(|T-.9|<.001\) and \(|t-\pi/3|<.002\), and the cheapest labels are
+\(4\) on the principal edges and \(6\) on the others, strictly. On the
+principal edges both clipped angles in \(G_4\) equal \(t-\pi/2\), and
+\(g_4+g_4'+g_4''\) is affine on \([1.175,1.225]\) with value \(b_4\) at
+\(1.2\), while \(g_6\) is affine on \([.875,.925]\) with value \(b_6\) at
+\(.9\), by \eqref{eq:b6}. So the score \(F\) with the cheapest labels is
+a smooth function of the six parameters. It vanishes at \(M_0\)
+together with its derivatives in \(w,p,q,r\), by symmetry, and its
+derivative in \(A\) vanishes by the choice of \(b_6\), since
+\[
+ -\frac{\partial F}{\partial A}(M_0)=1.2\sqrt{.6}+2b_4\,\frac{25}{24}-4b_6\,\frac{25}{24\sqrt3}=0 .
+\]
+The script computes a lower bound \(v>12.6\) for
+\(\partial F/\partial\delta\) on the box. There
+\(M\preceq\operatorname{diag}(.6+3\eta,\,1.2+5\eta,\,1.2+5\eta)\), and
+\(c^tM^{-1}c\le3\delta\) by \eqref{eq:H}. This gives
+\(F\ge F|_{\delta=0}+\frac v3\bigl(p^2/(.6+3\eta)+(q^2+r^2)/(1.2+5\eta)\bigr)\),
+and the script verifies, with the value of \(v\) that it computed, that
+the half Hessian of the right side in \((A,w,p,q,r)\) has positive
+diagonal and is strictly diagonally dominant, the smallest gap being
+greater than \(.0474\).
+\end{proof}
+
+\subsection*{The subdivision}
+The program \texttt{anc/stage1/four/body.cpp} proves
+Proposition~\ref{prop:ref}(i) on the rest of the domain. It starts from
+the box
+\[
+ [.06,1]\times[0,\tfrac14]\times[0,\tfrac12]\times[0,\tfrac38]
+ \times[0,\tfrac12]\times[-\tfrac12,\tfrac12]
+\]
+for \((A,\delta,w,p,q,r)\), which contains all admissible tetrahedra
+with \(A\ge.06\) by \eqref{eq:box}. Intervals have endpoints that are
+integers divided by \(10^{15}\), with products in signed 128-bit
+integers, directed division and square roots verified by squaring. A
+box is first shrunk by the conditions \eqref{eq:box} and excluded if an
+interval becomes empty. A box inside \eqref{eq:etabox} is accepted by
+Lemma~\ref{lem:near}. Otherwise the program forms first-order
+enclosures of \(D\), of the six \(T_e\) and \(t_e\) and of \(Y\) over
+the box, by the rules of \cite[Section~7]{A5}: a value and six
+derivative intervals at the centre and a bound for the remainder. For
+\(Y\) it may use instead the tangent of \(\varrho\) at the centre of
+the box times the enclosure of \(\sqrt D\), which is a lower bound by
+convexity. The program verifies that the matrix at the centre is
+positive definite. A nonnegative multiple of \(\Theta(y)\) from \eqref{eq:H},
+with \(y\) near \(M^{-1}c\) at the centre, may be subtracted, and a box
+on which \(\Theta(y)<0\) is excluded. For each edge and each label the
+price is bounded below by an affine function of the parameters: after
+subtracting a linear function of \((T,t)\), the price is bilinear
+between knots and clipping thresholds, so its minimum over the range of
+\((T,t)\) on the box is attained at a grid point. The sum of the lower
+bounds is affine for every labelling, so it suffices to test the 64
+corners of the box, taking at each corner the least value over the
+labels at every edge. A box that fails is bisected in the coordinate of
+largest weighted width, with weights \(3,13,2,2,2,2\). The run ends
+when every box is excluded or accepted.
+
+The program also contains a price for a label \(5\), with weights in
+rows 5 and 6 of \texttt{prices.h}, and proves the inequality for all
+labellings with at most four labels \(5\). We use it for the labels
+\(3,4,6\) only. The run visited \(966\,407\) boxes to depth \(97\). Of
+its leaves, \(795\) were excluded, \(722\) lie in \eqref{eq:etabox} and
+\(481\,687\) passed the affine test with a strictly positive lower
+bound.
+
+\begin{proof}[Proof of Proposition~\ref{prop:ref}]
+(i) Lemma~\ref{lem:flat} covers \(A\le.06\) with strict inequality, the
+run just described covers \(A\ge.06\), with strict inequality outside
+the box \eqref{eq:etabox}, and Lemma~\ref{lem:near} treats that box and
+gives the case of equality.
+
+(ii) By \eqref{eq:sigmaplus} it suffices to prove \(\sigma^+(H)\ge0\).
+The same program, compiled with the option \texttt{CHECK\_SEVEN},
+treats the box with \(A\in[.012,1]\) for the four prices
+\(G_3,G_4,G_6\) and \(G_7^+\). A box
+on which all six angles are at least \(2\pi/7\) is accepted by part
+(i), because there the minimum is \(\min(G_3,G_4,G_6)\). This includes
+the box \eqref{eq:etabox}. The run visited \(26\,189\) boxes to depth
+\(35\), with \(10\) excluded leaves, \(1445\) leaves accepted by part
+(i) and \(11\,640\) leaves that passed the affine test.
+Lemma~\ref{lem:flat} covers \(A\le.012\).
+\end{proof}
+
+\subsection*{Lower bounds for the surplus}
+By \eqref{eq:sigmaplus} and the proof just given,
+\(\sigma(H)\ge\sigma^+(H)\ge0\).
+
+\begin{proposition}\label{prop:surplus}
+Let \(H\) be an admissible tetrahedron with circumradius \(R\).
+\begin{enumerate}
+\item[(a)] If some edge of \(H\) has \((T,t)\) in a rectangle of
+ Table~\ref{tab:reserve}, then \(\sigma(H)\) is at least the amount of
+ that rectangle.
+\item[(b)] Let \(s_0\) be the largest amount that applies to \(H\) in
+ \textup{(a)}, or zero if there is none. If some edge of \(H\) has
+ \(T\le.89\) and \(.65\le t\le1.20\), then
+ \(\sigma(H)\ge s_0+6\,(1-R^2)\).
+\item[(c)] If some edge of \(H\) has \(T\le.89\) and \(t\le.30\), then
+ \(\sigma(H)\ge.45\,t\).
+\item[(d)] If some edge of \(H\) has \(T\in[.79,.86]\) and
+ \(t\in[.70,1.02]\), then
+ \(\sigma(H)\ge6\,(1-R^2)+.20\min(.092,\ 1.02-t)\). If some edge has
+ \(T\in[.81,.85]\) and \(t\in[.70,1.02]\), then
+ \(\sigma(H)\ge6\,(1-R^2)+.30\min(.115,\ 1.02-t)\).
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\caption{Rectangles and amounts for Proposition~\ref{prop:surplus}(a).
+All rectangles are closed.}\label{tab:reserve}
+\footnotesize
+\begin{tabular}{llr@{\qquad\qquad}llr}
+\toprule
+\(T\) & \(t\) & amount & \(T\) & \(t\) & amount\\
+\midrule
+\([.750,.850]\) & \([.300,.660]\) & \(.085\) & \([1.000,1.100]\) & \([.300,.850]\) & \(.140\)\\
+\([.750,.850]\) & \([.300,.800]\) & \(.051\) & \([1.000,1.100]\) & \([.300,.900]\) & \(.098\)\\
+\([.750,.850]\) & \([.300,.860]\) & \(.027\) & \([1.000,1.100]\) & \([.300,.950]\) & \(.066\)\\
+\([.800,.850]\) & \([.300,.900]\) & \(.023\) & \([1.000,1.100]\) & \([.300,1.000]\) & \(.041\)\\
+\([.750,.885]\) & \([.300,.500]\) & \(.105\) & \([1.000,1.100]\) & \([.300,1.140]\) & \(.025\)\\
+\([.750,.885]\) & \([.300,.650]\) & \(.076\) & \([1.020,1.100]\) & \([.300,.850]\) & \(.189\)\\
+\([.750,.880]\) & \([.300,.750]\) & \(.045\) & \([1.020,1.100]\) & \([.300,.900]\) & \(.149\)\\
+\([.750,.875]\) & \([.300,.800]\) & \(.035\) & \([1.020,1.100]\) & \([.300,.950]\) & \(.102\)\\
+\([.750,.865]\) & \([.300,.850]\) & \(.022\) & \([1.020,1.100]\) & \([.300,1.000]\) & \(.066\)\\
+\([.790,.845]\) & \([.300,.840]\) & \(.039\) & \([1.020,1.100]\) & \([.300,1.140]\) & \(.040\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+All four statements are proved for \(\sigma^+\) by the subdivision of
+part (ii) above with a modified test. On a box the program determines,
+from the enclosures of \((T_e,t_e)\) for the six edges, the largest
+right side that could be required at a point of the box: for (a) the
+largest amount of a rectangle that meets the enclosure of some edge,
+for (c) the number \(.45\) times the least of \(.30\) and the upper end
+of the angle of an edge that can satisfy the hypothesis, for (d) the
+value at the lower end of the angle, raised to \(.70\). A box on which
+no hypothesis can hold, or on which the requested amount of (d) is
+zero, is finished. In the second case (d) is contained in (b).
+Otherwise the requested amount is
+subtracted from the lower bound for \(Y\) before the affine test, and
+for (b) and (d) the function \(2\Theta(y)\) is subtracted as well, which
+is at least \(6(1-R^2)\) by \eqref{eq:H}. The acceptance of boxes with
+all angles at least \(2\pi/7\) is switched off. The runs are listed in
+Table~\ref{tab:scalar}.
+
+It remains to treat the two regions that these runs do not test. In the
+box \eqref{eq:etabox} every \(T\) is within \(.001\) of \(.9\) or of
+\(1.2\), so no hypothesis holds. For \(A\le.012\) we have
+\(D\le AB^2\le.027\) and \(3V=8\sqrt{D/27}<.254\). An edge with
+\(T\le1.1\) and \(.3\le t\le1.2\) has half-length \(a\) with
+\(1/2\le a^2\le11/15\), and by Lemma~\ref{lem:widths}
+\[
+ 3V=a\,r\,r'\sin t\ \ge\ \frac{2-a^2}{\sqrt2}\,\sin(.3)\ \ge\
+ \frac{19}{15\sqrt2}\,\sin(.3)>.26 .
+\]
+So the hypotheses of (a), (b) and (d) fail for \(A\le.012\). For (c) let
+\(A\le.012\) and let an edge have \(T\le.89\) and \(t\le.30\). By the
+proof of Lemma~\ref{lem:flat} the edge is not principal, so
+\(a^2=2T/3\le.508\), the prices \(\min(G_3,G_4,G_6,G_7^+)\) at the four
+edges that are not principal are at least \(-2\pi A\) together, those
+at the principal edges are nonnegative, and \(D\ge2A\). Write
+\(s(M)=(\varrho(M)-d_B)/\mu\). The function \(\varrho\) is convex,
+invariant under the changes of sign of two coordinates and under the
+interchange of the last two coordinates, and it decreases when a
+positive semidefinite matrix is added, since each solid angle divided
+by \(3V\) is an average of functions \((v^tMv)^{-3/2}\). Averaging \(M\)
+over these symmetries and then increasing the last two diagonal entries
+to \((3-A)/2\) gives
+\[
+ s(M)\ \ge\ s\bigl(\operatorname{diag}(A,B,B)\bigr)\ \ge\
+ s(N_A),\qquad N_A=\operatorname{diag}\bigl(A,\tfrac{3-A}2,\tfrac{3-A}2\bigr).
+\]
+The matrix \(N_{.012}\) is a convex combination of \(N_A\) and the
+identity, and the identity is the average of \(N_A\) over the
+permutations of the coordinates, so \(s(N_{.012})\le s(N_A)\). The
+script \texttt{anc/stage3/tiny/sym.py} finds
+\(s(N_{.012})=1.17322\ldots\). Since \(A\le\sqrt{A/2}\,\sqrt D\), we get
+\[
+ \sigma^+\ \ge\ s(M)\sqrt D-2\pi A\ \ge\
+ \bigl(1.17322-2\pi\sqrt{.006}\,\bigr)\sqrt D ,
+\]
+and by Lemma~\ref{lem:widths}
+\[
+ \sqrt D=\frac{\sqrt{27}}8\,a\,r\,r'\sin t
+ \ \ge\ \frac{\sqrt{27}}8\cdot\frac{2-.508}{\sqrt2}\Bigl(1-\frac{.30^2}6\Bigr)t .
+\]
+The product of the two coefficients exceeds \(.4633\).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{The subdivisions for single tetrahedra. All use the engine of
+\texttt{anc/stage1/four}.}\label{tab:scalar}
+\footnotesize
+\begin{tabular}{llrrr}
+\toprule
+Statement & Program in \texttt{anc} & Boxes & Depth & CPU seconds\\
+\midrule
+Proposition~\ref{prop:ref}(i) & \texttt{stage1/four/body.cpp} & \(966\,407\) & 97 & 74.53\\
+Proposition~\ref{prop:ref}(ii) & the same with \texttt{CHECK\_SEVEN} & \(26\,189\) & 35 & 2.29\\
+Proposition~\ref{prop:surplus}(a) & \texttt{stage3/reserve/check.cpp} & \(206\,677\) & 38 & 9.36\\
+Proposition~\ref{prop:surplus}(b) & \texttt{stage3/slack/m20.cpp} & \(436\,917\) & 51 & 18.88\\
+Proposition~\ref{prop:surplus}(c) & \texttt{stage3/tiny/m45.cpp} & \(2291\) & 28 & 0.10\\
+Proposition~\ref{prop:surplus}(d), first & \texttt{stage3/ramp/check.cpp} & \(159\,347\) & 52 & 8.77\\
+Proposition~\ref{prop:surplus}(d), second & \texttt{stage3/ramp/central.cpp} & \(219\,199\) & 54 & 11.57\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The finite method for fans}\label{sec:method}
+
+To prove Propositions \ref{prop:five}, \ref{prop:four} and
+\ref{prop:six} we bound sums of costs from below. We describe the
+common method for the ranges treated by a grid. Each run uses an
+interval \([a_-,a_+]\) of the half-axis, listed in
+Section~\ref{sec:record}.
+
+\subsection*{Costs and targets}
+Fix a fan of degree \(k\in\{4,5,6\}\) with a marking \(\cM\), and let
+\(e\) be its axis. The \emph{cost} of the member \(H_i\) is
+\[
+ c_i=-P_e(H_i,F_i)\quad(k=5),\qquad
+ c_i=B_i-\frac m5\,[F_i\ne\emptyset]\quad(k=4,6),
+\]
+with \(B_i\) as in \eqref{eq:balance}. Put
+\[
+ \vartheta=209=\bigl\lfloor2^{21}\,m\bigr\rfloor\quad(k=5),\qquad
+ \vartheta=0\quad(k=4,6).
+\]
+The \emph{target} is
+\begin{equation}\label{eq:target}
+            2^{21}\sum_ic_i\ \ge\ \vartheta+1 ,
+\end{equation}
+required for all markings that contain the axis if \(k=5\), for all
+markings without the axis and with at least one marked member if
+\(k=4\), and for all admissible markings of this kind if \(k=6\). It
+implies \(\sum_ic_i>m\) and \(\sum_ic_i>0\) respectively.
+The cost of a member is a function of its six parameters
+\[
+        (t_i,\ h_i,\ z_i,\ h_{i+1},\ z_{i+1},\ a)
+\]
+in the chart of Section~\ref{sec:geom} and of the set \(F_i\). The set
+\(F_i\) consists of the marks of the four spokes of the member, which
+it shares with its two neighbours, of the mark of its rim, and of the
+mark of the axis, which is fixed by \(k\). We call the pair of marks of
+the two spokes at a link vertex the \emph{spoke state} of the vertex.
+
+\subsection*{Arithmetic and enclosures}
+The programs for fans compute with integers that represent multiples of
+\(2^{-42}\). Products are formed in signed 128-bit integers and are
+rounded in a stated direction, a square root is an integer \(j\) with
+\(j^2\le x<(j+1)^2\) verified by squaring, and \(\pi\) is enclosed
+between two consecutive multiples of \(2^{-42}\) by Machin's formula.
+The arctangent, the sine and the cosine are evaluated by their series
+with explicit bounds for the tails. Signed overflow is trapped and
+assertions stay enabled. Floating-point numbers appear only as starting
+values for the verified square root, in the choice of heuristic
+parameters and in printed diagnostics.
+
+A point of a cell is called \emph{feasible} if it is the parameter
+point of an admissible tetrahedron in the chart of
+Lemma~\ref{lem:widths}.
+A function \(\psi\) on a cell is represented by a polynomial of degree
+two in coordinates \(s\in[-1,1]^6\) that parametrise the cell affinely,
+with a bound \(\eps\) for the remainder:
+\begin{equation}\label{eq:model}
+ \Bigl|\psi-\Bigl(c+\sum_jl_js_j+\sum_{j\le j'}q_{jj'}s_js_{j'}\Bigr)\Bigr|\le\eps
+ \qquad\text{at every feasible point of the cell.}
+\end{equation}
+Sums are exact up to the rounding of the coefficients. For a product
+the terms of degree three and four are bounded by the sums of the
+absolute values of the coefficients and added to the remainder. For the
+square root, the sine and cosine and the argument \(\atantwo\) the
+second-order expansion at the centre is used, with explicit bounds for
+the remainders. The squared lengths, the volume and the six dihedral
+angles of a member are obtained from the formulas of
+Lemma~\ref{lem:widths}, and \(Y\) from the six angles and the volume.
+A
+weight \(g(T)\), which is piecewise linear, is enclosed by subtracting
+a linear function with a fixed slope and bounding the residual on each
+piece between consecutive knots, and a clipped angle \(\phi_c\) is
+treated in the same way with its two thresholds. A feature of the
+table of coefficients is a polynomial in the quantities just listed.
+
+Rejections of cells use necessary conditions only, with endpoints
+rounded outward: the bounds of Lemma~\ref{lem:widths} for heights and
+radii, the lengths of spokes and rims in \([\sqrt2,2]\), the lower
+bounds for volumes and gaps of Lemmas \ref{lem:angle} and
+\ref{lem:domain}, and the further conditions named in the sections on
+the three degrees.
+
+\subsection*{The grid and the rounding lemma}
+A run has an angular denominator \(N\) and a height denominator \(H_0\).
+Angles are measured in units of \(\pi/N\) and heights in units of
+\(z_*/H_0\), where \(z_*\) is an upper bound for \(\rho\) on the
+interval, so that \(|z|\le z_*\) by Lemma~\ref{lem:widths}. A
+\emph{cell} of a member is a product of closed unit intervals for the
+indices of \(t_i,h_i,h_{i+1}\) and of \(z_i,z_{i+1}\), together with the
+interval of \(a\). The enumeration must cover every fan in the range
+under consideration. At a grid boundary use the same interval for a
+shared width or height in both members, and for a gap on a grid line
+take the interval ending there. Refinement halves one or both units,
+with the new intervals chosen inside the old ones. The interval of
+\(a\) may also be split in two.
+
+The half-widths and gaps of all members are moved to grid points
+simultaneously. The next lemma makes this possible without violating
+the upper inequalities in \eqref{eq:closure} or the sum of the gaps.
+This matters because \(t_i=h_i+h_{i+1}\) holds for the members of the
+fans of \(\Lambda_3\) and of many other fans, and moving the three
+angles independently would place grid points on the wrong side of this
+equality by a first-order amount.
+
+\begin{lemma}\label{lem:rounding}
+Let \(k\ge3\), let \(N'\) be an integer, and let \(\alpha_i,\beta_i\) be
+integers for \(i\in\Z/k\). Let \(\Pi\) be the set of the points
+\((\eta_i,\tau_i)_{i\in\Z/k}\in\R^{2k}\) with
+\[
+ \alpha_i\le\eta_i\le\alpha_i+1,\qquad\beta_i\le\tau_i\le\beta_i+1,\qquad
+ \tau_i\le\eta_i+\eta_{i+1},\qquad\sum_i\tau_i=N' .
+\]
+Every point of \(\Pi\) is a convex combination of points of \(\Pi\) with
+the following properties: all \(2\eta_i\) and \(2\tau_i\) are integers,
+every \emph{loss} \(E_i=\eta_i+\eta_{i+1}-\tau_i\) is a nonnegative
+integer, and \(E_{i-1}=E_i=0\) whenever \(\eta_i\) is not an integer.
+\end{lemma}
+
+In particular, at such a point each triple
+\((\tau_i,\eta_i,\eta_{i+1})\) either consists of integers or has
+exactly two members that are not integers, and in the second case
+\(E_i=0\).
+
+\begin{proof}
+The set \(\Pi\) is a bounded polytope, so it suffices to show that its
+vertices have the stated properties. At a vertex call a coordinate
+\emph{fixed} if it is at an end of its interval, hence an integer, and
+\emph{free} otherwise, and call an index \(i\) \emph{tight} if
+\(\tau_i=\eta_i+\eta_{i+1}\). A vertex is the only point of \(\Pi\)
+near it that satisfies its active constraints, so the free coordinates
+admit no nonzero displacement that preserves the tight equalities and
+the sum.
+
+A tight index with fixed \(\tau_i\) gives an equation
+\(\eta_i+\eta_{i+1}=\tau_i\) with integral right side. These equations
+link consecutive half-widths into chains. In a chain that contains a
+fixed \(\eta_i\) all members are integers. Suppose that all \(k\)
+indices are tight with fixed gaps and no \(\eta_i\) is fixed. If \(k\)
+is odd, the equations determine the \(\eta_i\) as half-integers and the
+properties hold. If \(k\) is even, the alternating displacement
+\(\eta_i\mapsto\eta_i+(-1)^ix\) preserves all active constraints, which
+is impossible at a vertex.
+
+In the remaining case the free half-widths form chains that are paths,
+and along a path they are of the form \(\pm x+\text{integer}\) with
+alternating signs, for one parameter \(x\) per path. A free gap at a
+tight index equals \(\eta_i+\eta_{i+1}\), and a free gap at an index
+that is not tight is a parameter of its own. The sum of the gaps is the
+only equation left, so at a vertex there is at most one parameter, and
+it occurs in the sum with a nonzero coefficient. A free gap that is not
+tight would have coefficient one and would be an integer, hence not
+free. A path enters the sum only through the gaps at its two ends,
+with coefficient \(\pm1\) for each end at which the index beyond the
+path is tight with a free gap. Its total coefficient is therefore
+\(0\), \(\pm1\) or \(\pm2\), and at a vertex it is not zero. If it were
+\(\pm1\), then \(x\) would be an integer and the half-widths of the path
+would not be free. So it is \(\pm2\). Then
+\(x\) is a half-integer, both ends are tight, and all indices inside
+the path are tight. Every half-width outside the path is an integer.
+Every free gap is tight and is a sum of two half-widths, so twice
+every gap is an integer. Thus the losses
+at the indices that touch a half-width that is not an integer vanish,
+and the other losses are integers, nonnegative by the definition of
+\(\Pi\).
+\end{proof}
+
+We apply the lemma with \(\eta_i=Nh_i/\pi\), \(\tau_i=Nt_i/\pi\) and
+\(N'=2N\). A point of a fan in given cells is thereby written as the
+mean of a random point, the \emph{rounded angles}, whose half-widths
+and gaps have indices in \(\frac12\Z\) within the same cells, whose
+losses are nonnegative integers, and whose gaps add up to \(2\pi\)
+exactly. Independently of the rounded angles and of each other, each
+height \(z_i\) is replaced by a random end of its interval with mean
+\(z_i\), once for both members that contain \(v_i\), and \(a\) is
+replaced by a random end of \([a_-,a_+]\) with mean \(a\), once for the
+whole fan.
+
+\subsection*{Corner costs}
+In the coordinates \(s\in[-1,1]^6\) of a cell call the three
+coordinates of \(t_i,h_i,h_{i+1}\) \emph{angular}. For a polynomial as
+in \eqref{eq:model} put
+\begin{equation}\label{eq:flat}
+ \psi^\flat(s)=c-\eps+\sum_jl_js_j+\sum_{j<j'}{}^{*}q_{jj'}s_js_{j'}
+   +\sum_{j\ \mathrm{angular}}\min(0,q'_{jj})
+   +\sum_{j\ \mathrm{not\ angular}}\min(0,q_{jj}),
+\end{equation}
+where the starred sum is over the pairs that are not both angular and
+\(q'_{jj}=q_{jj}-\frac12\sum_{j'}|q_{jj'}|\), summed over the angular
+\(j'\ne j\), with \(q_{jj'}=q_{j'j}\) for \(j>j'\).
+
+\begin{lemma}\label{lem:corner}
+For every feasible point \(s\) of the cell, \(\psi(s)\ge\psi^\flat(s)\).
+If \(S\) is the random point obtained from \(s\) by the rounding
+described above, then \(\E\,\psi^\flat(S)=\psi^\flat(s)\). Moreover
+\(\psi^\flat\) is an affine function of the three angular coordinates
+when the other three are fixed.
+\end{lemma}
+
+\begin{proof}
+On the cube \(q_{jj}s_j^2\ge\min(0,q_{jj})\) and
+\(q_{jj'}s_js_{j'}\ge-\frac12|q_{jj'}|(s_j^2+s_{j'}^2)\). This gives the
+first statement. Every monomial of \(\psi^\flat\) has degree at most
+two and contains at most one angular coordinate, and its factors are
+distinct. The three coordinates that are not angular are rounded
+independently of each other and of the angular ones, and every
+coordinate keeps its mean. So the mean of every monomial is its value
+at \(s\).
+\end{proof}
+
+The cost \(c_i\) of a member is bounded below on a cell by expressions
+built from enclosed functions by sums with positive coefficients and by
+minima over finitely many alternatives. Such an alternative may be the
+choice of one of the prices in a minimum \eqref{eq:marked} or
+\eqref{eq:gamma}, the mark of the rim, or one of several valid lower
+bounds. Where a quantity enters with a negative sign and an upper bound
+is needed, one alternative that is valid on the whole cell is fixed for
+the cell. Applying \(\flat\) to each enclosed function and evaluating at
+a corner of the cube, with the minima taken at that corner, gives a
+number, which is multiplied by \(2^{21}\) and rounded down to an
+integer. This is the \emph{corner cost} \(\varkappa\) of the cell at that
+corner, for given spoke states at its two link vertices and, at
+degrees four and six, given whether the member is marked. By
+Lemma~\ref{lem:rounding} the rounded angles of a member are at a corner
+of the cube, or two of the three angular coordinates are at the
+midpoints of their intervals. In the second case, a \emph{half state},
+the cost \(\varkappa\) is defined as the mean of the corner costs at two
+opposite corners in these two coordinates, rounded down. By the third
+statement of Lemma~\ref{lem:corner} and the concavity of a minimum of
+affine functions this is again a lower bound for the same expression at
+the half state. The corners need not be feasible points. Consequently,
+for every fan with members in given cells,
+\begin{equation}\label{eq:expect}
+ 2^{21}\sum_ic_i\ \ge\ \E\sum_i\varkappa_i(S),
+\end{equation}
+where \(\varkappa_i(S)\) is the cost of the cell of \(H_i\) at the rounded
+state \(S\), with the spoke states given by the marking.
+
+\subsection*{The graph of rounded states}
+Fix one of the two ends of \([a_-,a_+]\). A \emph{node} consists of a
+doubled rounded half-width index \(I=2\eta\in\Z\), a rounded height
+index and a spoke state. An \emph{arc} joins the nodes of two
+consecutive link vertices of a member in a rounded state of one of its
+cells. It carries the integer loss \(E\) of the member, its cost
+\(\varkappa\), and for \(k=4,6\) one bit that says whether the member is
+marked. This bit is determined by the two spoke states unless both are
+empty, in which case the mark of the rim decides, and the two
+possibilities are kept as separate arcs. Since
+\(\tau_i=\eta_i+\eta_{i+1}-E_i\), the gaps of a closed chain of \(k\)
+arcs through nodes with indices \(I_1,\dots,I_k\) add up to \(2\pi\)
+exactly when
+\begin{equation}\label{eq:walk}
+              \sum_{i=1}^kI_i-\sum_{i=1}^kE_i=2N .
+\end{equation}
+A \emph{bad walk} is a closed chain of \(k\) arcs at one end of the
+interval of \(a\) that satisfies \eqref{eq:walk}, has total cost at
+most \(\vartheta\), and for \(k=4,6\) contains at least one arc of a
+marked member.
+
+\begin{proposition}\label{prop:sound}
+Suppose that a fan with a marking for which the target is required
+violates it. Let cells of a grid contain its members, agree on the
+intervals of shared half-widths and heights and of the half-axis, and
+carry valid cost bounds. Then there is a bad walk whose arcs are
+rounded states of those cells with the given marking.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:expect} some outcome of the rounding has
+\(\sum_i\varkappa_i\le2^{21}\sum_ic_i<\vartheta+1\). The left side is an
+integer, so it is at most \(\vartheta\). The rounded angles satisfy \eqref{eq:walk} by
+Lemma~\ref{lem:rounding}, consecutive members share the rounded index
+of their common half-width and height and the spoke state, and all
+members use the same end of the interval of \(a\).
+\end{proof}
+
+A \emph{label} consists of the two spoke states and, at degrees four
+and six, the bit just described. There are \(16\) possible labels at
+degree five and \(17\) at degrees four and six. A run keeps a list of
+\emph{live} pairs of a cell and a label, initially all those allowed
+by the rejections. A run proceeds in
+\emph{passes}. In a pass the graph of the live pairs is formed at each
+end of the interval of \(a\), return bounds are computed for its arcs,
+and live pairs are deleted. A \emph{return bound} for an arc is a lower
+bound for the total cost of the other \(k-1\) arcs of any bad walk
+through it in the graph of the live pairs. A live pair is deleted when
+at both ends of the interval of \(a\) each of its rounded states has
+cost plus return bound greater than \(\vartheta\). By
+Proposition~\ref{prop:sound}, applied to the current grid, the pairs of
+a fan that violates its target are never deleted: its bad walk consists
+of arcs of these pairs, so for each of them the other arcs give a
+return of total cost at most \(\vartheta\) minus its own cost. The
+surviving cells are then refined, the costs of their children are
+computed afresh from new enclosures, and the step is repeated. The
+violating fan is still present in the children of its cells, so the
+argument applies again, whether or not the bad walks at different grids
+are related. When the interval of \(a\) is split, both halves start
+from the surviving list and both must be exhausted. A run succeeds, and
+prints a line beginning with \texttt{PASS}, only when no live pair is
+left. Then \eqref{eq:target} holds for the fans and markings covered by
+the run, subject to the restrictions in the corresponding section.
+A run that reaches a limit of memory, depth or time stops without this
+line and proves nothing.
+
+\subsection*{Return bounds}
+The return bounds are computed by dynamic programming over paths of
+arcs, where a path is recorded by its end nodes, by the sum of
+\(I-E\) along it and, for \(k=4,6\), by whether it contains a marked
+member. For an arc from \(i\) to \(j\) the cheapest return is found by
+combining two shorter paths from a middle node: two paths of two arcs
+for \(k=5\), paths of one and two arcs for \(k=4\), and paths of two
+and three arcs for \(k=6\), with total sums prescribed by
+\eqref{eq:walk}. The following devices are used. The first three are
+relaxations, which can only lower a return bound, and the fourth is a
+symmetry.
+\begin{enumerate}
+\item[(R1)] Height indices are merged into groups, and an arc between
+ two groups receives the least cost of the arcs it replaces. Several
+ groupings are applied in succession.
+\item[(R2)] A return bound is clipped above at \(\vartheta+1\) minus the
+ least cost of the arc.
+\item[(R3)] At degree six the nodes are divided into groups, and the
+ two partial paths need not start at the same middle node but only in
+ the same group, and the
+ prescribed sum is adapted so that it is exact when the two starting
+ nodes coincide.
+\item[(R4)] The graph is invariant under the reversal of the cyclic
+ order and under the reflection \(z\mapsto-z\) with the exchange of the
+ two spokes at every link vertex. Since the payments have these
+ symmetries, bounds for representative arcs and middle nodes apply
+ to their images under the same symmetries.
+\end{enumerate}
+Within one grid a further saving is valid. Each individual rounded
+state on a bad walk satisfies the test of every pass. So a rounded
+state that fails the test in one pass may be omitted from the graphs of
+the later passes on the same grid. After a refinement all rounded states of the
+surviving cells are restored.
+
+The programs also contain choices that affect only the running time:
+the order of the passes, the groupings, penalties used to skip scans
+that cannot improve a bound, and the schedule of refinements. In some
+passes the return bounds are computed by a copy of the same code that
+in addition prints a cheapest chain that it finds, for diagnosis. Costs
+are stored in a compressed form that can only lower them. The sizes of all
+tables and the absence of overflow in the sums of costs are asserted.
+
+\section{Fans of degree five}\label{sec:five}
+
+Let the axis \(e\) of a fan of degree five belong to the marking. By
+\eqref{eq:fivescore} the cost of a member \(H\) with marks \(F\ni e\),
+\(f=|F|\), is
+\begin{equation}\label{eq:fivecost}
+ c=\frac1f\Bigl(Y+(f-1)\,p(e)-\sum_{j\in F\setminus\{e\}}p(j)
+   +\sum_{j\notin F}\min\bigl\{C_4(j),\,C_6(j),\,G_7,\,G_3
+   \text{ if eligible}\bigr\}\Bigr).
+\end{equation}
+The first three terms are enclosed as one function for each choice of
+\(F\). For each edge \(j\notin F\) the minimum is taken at every corner
+over the enclosures of its alternatives. The price \(G_3\) is omitted
+from a minimum only when the upper end of the enclosure of \(t_j\) is
+strictly below a lower bound for the threshold in \eqref{eq:eligible}
+on the cell. Since all terms of the minima enter with the positive
+factor \(1/f\), this gives a lower bound for \(c\). For each pair of
+spoke states the lesser of the corner costs for the two marks of the
+rim is kept. No restriction is placed on the number or the position of
+the marks.
+
+By Corollary~\ref{cor:cutoff} and Lemma~\ref{lem:domain} a fan of
+degree five has \(1/\sqrt2\le a<.970383\), all gaps in
+\((.19,\pi-.26)\), and \(3V>1/4\) for every member. A cell is rejected
+if the upper end of its gap is below \(.19\), if \(3V<1/4\)
+throughout, or if a spoke or the rim cannot have length in
+\([\sqrt2,2]\). The programs also use the following bound for the
+height, a consequence of the inequality for the shorter spoke in
+Lemma~\ref{lem:widths}(a): for given \(a\) and \(h\), with
+\(d=\rho\cos h\) and \(j=\rho^2\sin^2h\),
+\[
+        |z|\ \le\ \frac{d\sqrt{1-2j}-aj}{1-j}.
+\]
+Indeed \(r\rho\cos h-\rho^2-a|z|\) decreases as \(|z|\) grows, and the
+right side is the height at which it vanishes, where the shorter spoke
+has length \(\sqrt2\).
+
+The graph is that of Section~\ref{sec:method} with \(k=5\) and
+\(\vartheta=209\). For an arc from \(i\) to \(j\) and a middle node
+\(n\), the return consists of a path of two arcs from \(i\) to \(n\) and
+a path of two arcs from \(j\) to \(n\), and the least costs of such
+paths are tabulated for each value of the sum of \(I-E\).
+
+\begin{proof}[Proof of Proposition~\ref{prop:five}]
+The 33 runs of Table~\ref{tab:five} cover the half-axes in
+\([.707,\,.972]\), which contains \([1/\sqrt2,\,.970383]\). Each ended
+with no live pair. By Section~\ref{sec:method} every fan of degree five
+whose marking contains the axis satisfies
+\(2^{21}\sum_ic_i\ge210\), and \(c_i=-P_e(H_i,F_i)\).
+\end{proof}
+
+Two programs were used, \texttt{balanced} for 32 rows and
+\texttt{focus} for one. They share the enclosures, the costs and the
+graph, and differ in the schedule of refinements.
+
+\section{Fans of degree four}\label{sec:four}
+
+Let the axis \(e\) of a fan of degree four be unmarked. We bound the
+terms \(B_i\) of \eqref{eq:balance} from below.
+
+\subsection*{Costs}
+For a marked member, \(P_e\le C_4(e)=\lambda_4(t)+R_4(e)\) by
+\eqref{eq:marked}, so
+\begin{equation}\label{eq:four-marked}
+                    B\ \ge\ -R_4(e) .
+\end{equation}
+The function \(R_4(e)\) depends on the marks through its row and
+through three features. For given spoke states the programs minimise the corner cost
+over the rim marks that give a marked member. When both spoke states
+are empty this requires a marked rim, and the cost for an unmarked
+rim is kept separately.
+
+For an unmarked member \eqref{eq:unmarked} gives
+\(B=\lambda_4(t)-\gamma_e+\sigma/n_0\) if the axis is not flagged and
+\(B=\lambda_4(t)-\gamma_e\) if it is. Let \(U\) be one of the prices
+\(G_4,G_6,G_7\) at the axis, or \(G_3\) if it is eligible on the whole
+cell, so that \(U\ge\gamma_e\). Since \(0\le\sigma\) and \(n_0\le6\), an
+unmarked member with unflagged axis satisfies
+\begin{equation}\label{eq:four-unmarked}
+ 6B\ \ge\ 6\,(\lambda_4(t)-U),\qquad
+ 6B\ \ge\ 6\lambda_4(t)+Y-5U+\sum_{j\ne e}\gamma_j ,
+\end{equation}
+the second because \(\sigma=Y+\gamma_e+\sum_{j\ne e}\gamma_j\) and
+\(\gamma_e\le U\). In the second bound each \(\gamma_j\) is bounded
+below by the minimum of the enclosures of the four reference prices,
+with \(G_3\) omitted only where it is certainly not eligible. For each
+cell the program chooses one price \(U\) and one of the two bounds, and
+uses it at all corners.
+
+By Lemma~\ref{lem:domain}(a) every gap of a fan of degree four lies in
+\((.19,\pi-.26)\) and every member has \(3V>1/4\). A further rejection
+is valid at degree four: the other three gaps are at most the sums of
+the adjacent half-widths, so a member with gap \(t\) between link
+vertices with half-widths \(h,h'\) satisfies \(t+h+h'+4h^+\ge2\pi\),
+where \(h^+\) is an upper bound for the half-widths on the interval of
+\(a\).
+
+\subsection*{Half-axes below \texorpdfstring{\(.922\)}{.922}}
+For \(a<.922\) the axis has \(T<1.275126\) and is not flagged
+(Lemma~\ref{lem:flags}), so \eqref{eq:four-marked} and
+\eqref{eq:four-unmarked} apply. The return of an arc in the graph
+consists of paths of one and two arcs. On \([.720,\,.922)\) the program
+\texttt{even} is used. On \([.707106,\,.720]\), where the half-widths
+of a fan are close to their upper bound, the program \texttt{offset}
+uses a shifted grid: with an integer \(Q\in\{0,\dots,7\}\) it applies
+Lemma~\ref{lem:rounding} to
+\[
+ \eta_i=\frac{Nh_i}\pi-\frac Q8,\qquad\tau_i=\frac{Nt_i}\pi-\frac Q4,
+ \qquad N'=2N-Q ,
+\]
+which preserves the inequalities \(\tau_i\le\eta_i+\eta_{i+1}\). Then
+\eqref{eq:walk} holds with \(2N-Q\) in place of \(2N\), and \(Q\) is
+doubled whenever the angular unit is halved. The interval
+\([.912860,\,.912880]\), which contains the half-axis \(\sqrt{5/6}\) of
+an axis with \(T=5/4\), was computed first, with an earlier version of
+the program \texttt{even} that lacks the last rejection above, and with
+a table of coefficients that differs from the table of
+Appendix~\ref{sec:table} in one entry of the block of \(R_6\)
+(Section~\ref{sec:record}). The block of \(R_4\) is the same, so that
+run proves \eqref{eq:balance} for the present payments as well.
+
+\subsection*{Half-axes in \texorpdfstring{\([.922,\,.950)\)}{[.922, .950)}}
+Here \(1.275126\le T<1.35375\) for the axis, so the axis of an unmarked
+member is flagged exactly when its gap is at least \(1.70\). The
+program \texttt{shelf} uses for an unmarked member only the bound
+\(B\ge\lambda_4(t)-U\) whenever the upper end of the gap on the cell
+can reach \(1.70\), with the comparison rounded so as to include
+equality, and \eqref{eq:four-unmarked} otherwise. The original runs of
+\texttt{even} on this range do not make this distinction and are not
+used.
+
+\subsection*{Half-axes in \texorpdfstring{\([.950,\,1]\)}{[.950, 1]}}
+For \(a\ge.950\) the grid method is replaced by an inequality for
+single members. Assign to each link vertex a letter given by its spoke state: \(00\) if
+neither spoke is marked, \(11\) if both are, and \(S\) if exactly one
+is. The four letters form a cyclic word, of one of three kinds, which
+we call modes and number as the program does:
+\begin{center}
+\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+Cyclic word & mode & \(\xi\) & \(\omega_1\) & \(\omega_2\) & \(\nu\)\\
+\midrule
+no \(00\) & 1 & \(-.32\) & \(0\) & \(0\) & 1\\
+some \(00\), no two consecutive & 3 & \(.14\) & \(.142\) & \(.045\) & 1\\
+two consecutive \(00\) & 4 & \(.22\) & \(.113\) & \(.051\) & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a member whose two link vertices have the letters \(x,x'\) define
+the allowance
+\[
+ \omega(x,x')=\begin{cases}
+  -\nu\omega_1&\{x,x'\}=\{11,11\},\\
+  -\nu\omega_2&\{x,x'\}=\{11,S\}\text{ or }\{S,S\},\\
+  \omega_1&\{x,x'\}=\{11,00\},\\
+  \omega_2&\{x,x'\}=\{S,00\},\\
+  0&\{x,x'\}=\{00,00\},
+ \end{cases}
+\]
+with the numbers of the mode of the word. For each mode the sum of the
+allowances around every word of that mode is nonnegative. This is
+checked by enumeration of the words, with the two kinds of letter \(S\)
+distinguished, in the program. The
+program \texttt{anc/stage2/upper/check.cpp} proves, for every member of
+a fan with \(a\in[.950,1]\), for every mode and for every set of marks of
+the member whose two spoke states can be consecutive in a word of that
+mode,
+\begin{equation}\label{eq:upper}
+ \xi\,(t-\pi/2)-P^*\ \begin{cases}
+   \ \ge\ 0&\text{if the member is unmarked},\\
+   \ >\ \dfrac m5+\omega(x,x')&\text{if it is marked},
+ \end{cases}
+\end{equation}
+where \(P^*=C_4(e)\) for a marked member and
+\(P^*=\gamma_e-\sigma/6\) for an unmarked one. Unmarked members occur
+only between two letters \(00\), hence only in mode 4. In mode 1 the
+letter \(00\) does not occur, and in mode 3 not at both link vertices of
+a member. For each mode the program tests one set of marks for each
+row of \(R_4\) that occurs in the mode. This suffices because the interchange of the two link
+vertices and the reversal of the axis permute the sets of marks with a
+given row transitively, map the domain of \eqref{eq:upper} to itself
+and leave both sides of \eqref{eq:upper} unchanged. The run used the earlier table mentioned above, whose block of
+\(R_4\) is the same. The proof of
+\eqref{eq:upper} is a subdivision of the six variables
+\((t,r,z,r',z',a)\) of one member, with second-order enclosures as in
+Section~\ref{sec:method} evaluated as bounds on a whole box, and with
+the necessary conditions of Lemma~\ref{lem:widths}, the lengths of
+spokes and rim, the bounds \(\tau(a)\le t\le2\pi-3\tau(a)\) and
+\eqref{eq:Fw} from Lemma~\ref{lem:angle}, and the inequality \(|C|\le\rho\) for the centre
+of the circumsphere, which by the proof of Lemma~\ref{lem:widths}(c)
+reads
+\[
+ \kappa^2+\kappa'^2-2\kappa\kappa'\cos t\ \le\ \rho^2\sin^2t,
+ \qquad\kappa=\frac{r^2+z^2-a^2}{2r},\quad\kappa'=\frac{r'^2+z'^2-a^2}{2r'}.
+\]
+Nonnegative multiples of the constraints may be added to the function
+before it is bounded. For an unmarked member the program uses the two bounds
+\eqref{eq:four-unmarked}, with \(\xi(t-\pi/2)\) in place of
+\(\lambda_4(t)\) and with \(U=0\). This is valid because the axis
+has \(T\ge1.35375\), where \(g_4,g_4',g_4''\) vanish, so that
+\(\gamma_e\le G_4=0\).
+
+Summing \eqref{eq:upper} around a fan with \(q\ge1\) marked members
+gives \(-\sum_iP^*_i>mq/5\), because the terms \(\xi(t_i-\pi/2)\)
+add up to zero and the allowances to a nonnegative number. It remains
+to compare \(P^*\) with the payments of Section~\ref{sec:pay}. For a
+marked member \(P_e\le C_4(e)=P^*\). For an unmarked member with
+unflagged axis \(P_e=\gamma_e-\sigma/n_0\le P^*\). For an unmarked
+member with flagged axis \(P_e=\gamma_e\le0\), and the flag requires
+\(t\ge\pi/2\) by \eqref{eq:flag}. Such a member occurs only in mode 4,
+where \(\xi=.22>0\), so
+\(\xi(t-\pi/2)-P_e\ge0\) holds directly. Thus \eqref{eq:upper}
+holds with \(P_e\) in place of \(P^*\) in all cases.
+
+\begin{proof}[Proof of Proposition~\ref{prop:four}]
+The half-axis lies in \([1/\sqrt2,1]\). The runs of
+Table~\ref{tab:four} cover \([.707106,\,.922)\) with the payments
+bounded as in the second subsection and \([.922,\,.950)\) with those of
+the third, and each ended with no live pair, so \eqref{eq:target} holds
+with \(\vartheta=0\), which implies \eqref{eq:balance} with strict
+inequality. For \(a\in[.950,1]\) the proposition follows from
+\eqref{eq:upper}.
+\end{proof}
+
+\section{Fans of degree six}\label{sec:six}
+
+Let the axis \(e\) of a fan of degree six be unmarked, and let the
+marking be admissible. By Corollary~\ref{cor:cutoff} the half-axis is
+less than \(.917785\), so the axis has \(T<1.264\) and is not flagged in
+any unmarked member. The range of \(a\) is divided in three parts. The
+grid method treats \(a\le.897\) when all gaps are at least \(.001\),
+and two separate arguments treat the fans with a gap of at most
+\(.001\) and the fans with \(a\ge.897\).
+
+\subsection*{Costs}
+For a marked member, \eqref{eq:marked} gives
+\(P_e\le\min\{C_6(e),C_4(e),G_7\}\), so
+\begin{equation}\label{eq:six-marked}
+ B\ \ge\ \max\bigl\{-R_6(e),\ \ \lambda_6(t)-G_7(T_e,t),\ \
+         \lambda_6(t)-\lambda_4(t)-R_4(e)\bigr\}.
+\end{equation}
+The earlier programs use the first bound only. The later ones choose
+one of the three for each cell and each set of marks, the third being
+considered when the gap can exceed \(1.10\).
+
+For an unmarked member, \(B=\lambda_6(t)-\gamma_e+\sigma/n_0\). Let \(d\)
+be an integer with \(n_0\le d\le6\), let \(U\ge\gamma_e\) be one price at
+the axis that is available on the whole cell, as in
+Section~\ref{sec:four}, and let \(\underline\sigma\) be a function on
+the cell with \(0\le\underline\sigma\le\sigma\) at feasible points. Then
+\begin{equation}\label{eq:six-unmarked}
+ d\,B\ \ge\ d\,(\lambda_6(t)-U)+\underline\sigma,\qquad
+ d\,B\ \ge\ d\,\lambda_6(t)+Y-(d-1)\,U+\sum_{j\ne e}\gamma_j ,
+\end{equation}
+because \(dB=d(\lambda_6-\gamma_e)+(d/n_0)\,\sigma\ge d(\lambda_6-\gamma_e)+\sigma\).
+The programs take \(d=6\) minus the number of the five other edges of
+the member that are proved to be flagged on the whole cell. This number
+is at most the number of flagged edges, so \(d\ge n_0\). Depending on
+the program, the flags that are counted are none, those of the first
+alternative of \eqref{eq:flag}, those of the first alternative or of
+the condition \(T\ge1.286214\), \(t\ge1.80\), which implies the second
+alternative, or all of \eqref{eq:flag}. For each cell one price \(U\)
+and one of the two bounds is selected and used at all corners.
+
+For \(\underline\sigma\) the programs use
+Proposition~\ref{prop:surplus} at the axis, in the following way. A
+part of that proposition is applied only when its hypothesis on
+\((T,t)\) holds throughout the cell. Let \(s_a\) be the largest amount
+of a rectangle of Table~\ref{tab:reserve} that contains the values of
+\((T,t)\) on the cell, or zero, and let \(s_d\) be the larger of the
+amounts of part (d) that apply, with the gap taken at its upper end, or
+zero. If the hypothesis of
+part (b) holds on the cell, then parts (a), (b) and (d) give
+\(\sigma\ge\max(s_a,s_d)+6\,(1-R^2)\), and otherwise
+\(\sigma\ge s_a\). If the hypothesis of part (c) holds on the cell,
+then \(\sigma\ge.45\,t\), which is used as a linear function of the
+gap. Parts (a) and (c) do not apply to the same cell, since one
+requires \(t\ge.30\) and the other \(t\le.30\), and the interval of
+the gap on a cell has positive length. For the term
+\(6(1-R^2)\) let the gap of the cell have lower end \(x\), let \(y\) be
+the upper end of \(h+h'\) and \(\Delta\) an upper bound for \(|h-h'|\),
+and put \(\Lambda=x^2/2-x^4/24\). If \(.65\le x\le y\le2.1\), then by
+Lemma~\ref{lem:widths}(c)
+\begin{equation}\label{eq:radius}
+ 1-R^2\ \ge\ \rho^2\,\frac{1-\Delta^2/(2\Lambda)}{2-\Lambda}\,
+  \min\Bigl(x-\frac{x^3}6,\ y-\frac{y^3}6\Bigr)\,(h+h'-t)
+\end{equation}
+whenever the second factor is nonnegative. Indeed, with
+\(\cos(h-h')\ge1-\Delta^2/2\) the first quotient in
+Lemma~\ref{lem:widths}(c) is at least
+\((1-\Delta^2/(2\zeta))/(2-\zeta)\) for \(\zeta=1-\cos t\), which
+increases with \(\zeta\) where it is nonnegative, and \(\zeta\ge1-\cos x\ge\Lambda\) because
+\(t\ge x\). Further
+\(\cos t-\cos(h+h')\) is the integral of the sine over
+\([t,h+h']\subset[x,y]\), on which the sine is at least its value at one
+of the ends. With a lower bound for \(\rho^2=1-2T_e/3\), the right side
+is a nonnegative constant times \(h+h'-t\), a linear function of the
+angular variables. Where \eqref{eq:radius} is not available, the term
+\(6\,(1-R^2)\) is replaced by zero.
+
+A member with gap less than \(.12\) is unmarked by
+Lemma~\ref{lem:domain}(c). For a cell whose gap is below \(.12\) the
+programs fix both spoke states as empty and use
+\(B\ge\lambda_6(t)-G_6(T_e,t)\), which avoids the enclosures of the
+other five angles near the flat limit. By Lemma~\ref{lem:tinyflags} a
+member with gap at most \(.19\) has \(n_0=4\) and \(T_e<.79\), so that
+by Proposition~\ref{prop:surplus}(c) the term \(.45\,t/4\) may be
+added. The later programs do this, and they use \(d=4\) for gaps at
+most \(.19\).
+
+\subsection*{Lower bounds for the prices of the other edges}
+In the second bound of \eqref{eq:six-unmarked} each \(\gamma_j\) is the
+minimum of up to four prices, and each price must be bounded below by
+enclosures. The general method of Section~\ref{sec:method} encloses
+each weight with a residual that covers all knots in the cell. Near
+some knots this loses too much, and the later programs use the
+following devices for an edge with parameter \(T\) and dihedral angle
+\(\theta\). Write \(\ell_n\) for the affine function that agrees with a
+weight, or with a combination of weights, on the interval
+\([x_n,x_{n+1}]\) between two knots. When the range of \(T\) on a cell
+meets several of the intervals listed for a bound, the minimum of the
+corresponding values is taken at every corner. This is valid in the
+sense of \eqref{eq:expect} because the true point lies in one of the
+intervals, where the bound for that interval holds, and the minimum is
+at most that bound at every corner.
+\begin{enumerate}
+\item[(E0)] If \(\theta\ge2\pi/7\) on the cell, \(G_7\) is omitted from
+ the minimum, since \(G_7\ge G_6\) by \eqref{eq:sevensix}. If
+ \(T\le1.15\) and \(\theta\le\pi/3\) on the cell, \(G_4\) is omitted,
+ since \(g_4\le0\) and \(g_4'=g_4''=0\) for \(T\le1.15\), so that
+ \(G_4\ge0\ge G_6\).
+\item[(E1)] If \(T\ge1.225\) and \(\theta\ge\pi/2\), then
+ \(G_4\ge g_4(T)\,(\theta-\pi/2)\), and \(g_4\ge-10^{-6}\) on
+ \([1.225,1.25]\), \(g_4\ge0\) on \([1.25,1.5]\). So
+ \(G_4\ge-2\cdot10^{-6}\) or \(G_4\ge0\). Also \(G_6\ge0\) and
+ \(G_7\ge0\).
+\item[(E2)] In the same range, \(g_4\) is affine on \([1.225,1.25]\).
+ On \([1.25,1.5]\) it is convex, with slopes \(-4.28288\),
+ \(-3.95836\) and then zero. So \(g_4=\ell_{19}\) on the first interval
+ and \(g_4\ge\ell_{20}\), \(g_4\ge\ell_{21}\) on the second, and these
+ bounds are multiplied by \(\theta-\pi/2\ge0\).
+\item[(E3)] If \(T\ge1.175\) and \(\theta-\pi/2\ge.045\), both clipped
+ angles are constant and
+ \(G_4=g_4(T)\,(\theta-\pi/2)+.012\,g_4'(T)+.045\,g_4''(T)\). For fixed
+ \(\theta\) this function of \(T\) is affine on each of \([1.175,1.2]\),
+ \([1.2,1.225]\) and \([1.225,1.25]\), where the pieces
+ \(\ell_{17},\ell_{18},\ell_{19}\) are used, each on its own interval.
+ On \([1.25,1.5]\) it is convex, because its second differences at the
+ knots \(x_{21}\) and \(x_{22}\) are
+ \(.008113\,(\theta-\pi/2)+.006217965\) and \(.098959\,(\theta-\pi/2)\),
+ and it is affine from \(x_{22}\) on. There each of
+ \(\ell_{20},\ell_{21},\ell_{22}\) is a lower bound.
+\item[(E4)] If \(T\le1.025\) and \(\theta\le\pi/3\), the weight \(g_6\)
+ is treated as follows. It is concave on \([.75,.8]\) and on
+ \([.925,1.025]\), so there every \(\ell_n\) of the interval is an upper
+ bound for \(g_6\), which gives a lower bound for
+ \(G_6=g_6(T)(\theta-\pi/3)\). On \([.8,.925]\) each piece is used on
+ its own interval. For \(G_7\) the term \(\frac76g_6\) of
+ \eqref{eq:h7} can be ignored by \eqref{eq:sevensix}, and for
+ \(\theta\le2\pi/7\) each of the two affine functions \(.83\) and
+ \(7(T-.75)\) may replace their minimum. For \(\theta\ge2\pi/7\) the
+ price \(G_7\) is at least \(G_6\).
+\end{enumerate}
+In (E3) the function need not be convex at the knots \(x_{18}\),
+\(x_{19}\) and \(x_{20}\). At \(x_{19}=1.225\) its second difference
+is \(.193118\,(\theta-\pi/2)-.015314841\), which is negative for
+\(\theta-\pi/2<.0793\). The pieces \(\ell_{18}\) and \(\ell_{19}\) must
+therefore not be extended across this knot. The programs verify the
+signs of all second differences used in (E2), (E3) and (E4) when they
+start, and the script \texttt{anc/stage3/r4/supports.py} compares every
+extended piece with the table at all knots of its interval.
+
+\subsection*{Multipliers and rejections}
+For the rim and the four spokes of a member the functions \(.75-T_j\)
+are nonpositive. The programs from \texttt{dual} on add to the cost of
+a cell a nonnegative multiple of the enclosure of each of them, chosen
+per cell, which lowers the cost at feasible points.
+
+Besides the rejections of Section~\ref{sec:method} the programs for
+degree six, from \texttt{join} on, use the following necessary
+conditions.
+\begin{itemize}
+\item Every gap is at least \(\tau(a_-)\) and at most
+ \(2\pi-5\tau(a_-)\), by Lemma~\ref{lem:angle}, and at least \(.001\) in
+ these runs.
+\item Two consecutive link vertices with heights of the same sign have
+ gap greater than \(.883\) (Lemma~\ref{lem:samesign}), and the heights
+ and half-widths at a gap of at most \(.19\) or \(.10\) satisfy
+ Lemma~\ref{lem:smallgap}.
+\item For a gap below one radian, the radii are confined by
+ Lemma~\ref{lem:widths}(a) with a lower bound for \(|z|\), and the cell
+ is rejected if the resulting upper bound for the squared length of the
+ rim is below two.
+\item Marks are removed by \textup{(M2)} when the gap is below \(.12\).
+ In the programs from \texttt{twin} on, a mark on a spoke or rim with
+ \(T\ge.95\) on the cell is removed if it violates \textup{(M1)}
+ throughout the cell.
+\end{itemize}
+
+\subsection*{The graph}
+The graph is that of Section~\ref{sec:method} with \(k=6\) and
+\(\vartheta=0\). For an arc from \(i\) to \(j\) a return consists of a
+path of two arcs and a path of three arcs that start at a common middle
+node \(n\) and end at \(i\) and \(j\). The programs tabulate, for each
+group of nodes, the least costs of paths of two and of three arcs that
+start in the group, by their final node, by the sum of \(I-E\) along
+them and by whether they contain a marked member. The index \(I_n\) of
+the starting node is divided between the two paths as
+\(\lfloor I_n/2\rfloor\) and \(\lceil I_n/2\rceil\), so that the two
+sums add up to the value prescribed by \eqref{eq:walk} when the two
+paths start at the same node. A return bound is the least sum of the
+costs of a path of two arcs and a path of three arcs from the same
+group with complementary sums, where a marked member is required on one
+of them if the arc itself belongs to an unmarked member. Since the
+middle node of a bad walk lies in one group, this is a relaxation (R3).
+The programs from \texttt{hybrid} on can replace the last pass on a
+small graph by a recursive version. It splits each group in two
+repeatedly and bounds, for each arc and each of its three possible
+positions on either side of the middle node, the least cost of a closed
+chain through the arc in that position. An arc of a bad walk occupies
+every one of these six positions for a suitable choice of the middle
+node and of the direction, so the largest of the six bounds, less the
+cost of the arc, is a valid return bound.
+
+\subsection*{The programs}
+Table~\ref{tab:programs} lists the fifteen programs used at degree six
+and the devices each of them contains. Each program uses valid lower
+bounds for the costs and the returns, and rejects only cases excluded
+by necessary conditions, so the runs may be combined.
+
+\begin{table}[ht]
+\centering
+\caption{The programs for degree six. Flags: the alternatives of
+\eqref{eq:flag} that are counted in \(d\), where ``1.80'' is the
+condition \(T\ge1.286214\), \(t\ge1.80\). Marked: the bounds of
+\eqref{eq:six-marked} in use. Surplus: the parts of
+Proposition~\ref{prop:surplus} in use. Edges: the devices (E1) to (E4)
+in use. The omissions (E0) are made from \texttt{twin} on, and the
+recursive last pass is available from \texttt{hybrid}
+on.}\label{tab:programs}
+\footnotesize
+\begin{tabular}{lrlllll}
+\toprule
+Program & Rows & Flags & Marked & (M1) & Surplus & Edges\\
+\midrule
+\texttt{half} & 1 & none & first & no & & \\
+\texttt{join} & 4 & none & first & no & & \\
+\texttt{dual} & 3 & first & first & no & & \\
+\texttt{focus} & 9 & first & first & no & & \\
+\texttt{hybrid} & 2 & first & first & no & & \\
+\texttt{twin} & 2 & first & first & yes & (a), (b) & \\
+\texttt{extend} & 4 & first, 1.80 & first & yes & (a), (b) & \\
+\texttt{ridge} & 1 & first, 1.80 & first & yes & (a), (b) & (E1)\\
+\texttt{cheap} & 6 & first, 1.80 & all & yes & (a), (b), (c) & (E1)\\
+\texttt{slice} & 1 & all & all & yes & (a) to (d) & (E1), (E2)\\
+\texttt{pack} & 2 & all & all & yes & (a) to (d) & (E1), (E2)\\
+\texttt{crisp} & 3 & all & all & yes & (a) to (d) & (E3), (E4)\\
+\texttt{keen} & 2 & all & all & yes & (a) to (d) & (E3), (E4)\\
+\texttt{pace} & 1 & all & all & yes & (a) to (d) & (E3), (E4)\\
+\texttt{roomy} & 1 & all & all & yes & (a) to (d) & (E3), (E4)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{A gap of at most \texorpdfstring{\(.001\)}{.001}}
+Let a member \(\hat H\) of a fan of degree six have gap \(\hat t\le.001\),
+between the link vertices \(q_0\) and \(q_1\), and let \(u=1/\sqrt2\).
+We show that
+\begin{equation}\label{eq:flatclaim}
+              -\sum_{i}P_e(H_i,F_i)\ \ge\ .0006 ,
+\end{equation}
+which exceeds \(mq/5\le.00012\). The decimal comparisons of this
+subsection are verified by the scripts in \texttt{anc/stage2/flat}.
+
+Eight iterations of the step in the proof of Lemma~\ref{lem:smallgap}
+give \(a<u+5\cdot10^{-7}\) and a number \(D>u-10^{-6}\) such that the
+heights of \(q_0\) and \(q_1\) have opposite signs and absolute value
+at least \(D\), with \(2+4uD>4-4R_*^2\) for \(R_*=.00072\). The radii
+of \(q_0\) and \(q_1\) lie between \(1.4142135\) and \(1.414215\). The
+squared lengths of the two spokes at a link vertex differ by \(4a|z|\),
+and the smaller is at least two. So the spokes from \(q_0\) and \(q_1\)
+to the farther ends of the axis, the \emph{diagonals} of \(\hat H\),
+have squared length at least \(2+4uD>4-4R_*^2\). By \textup{(M2)} the member \(\hat H\) is unmarked, so
+\(-P_e(\hat H)=-\gamma_e+\sigma/n_0\ge-G_6(T_e,\hat t)\ge0\).
+
+Let \(H'\) be a member adjacent to \(\hat H\), say with link vertices
+\(q_1\) and \(v\). It contains the diagonal at \(q_1\). Let \(A'\) be the
+end of the axis on this diagonal and \(A\) the other end. The midpoint
+of a chord of squared length at least \(4-4R_*^2\) is within \(R_*\) of
+the centre of a sphere of radius at most one, which gives the upper
+bound \(2+4.01R_*\) for the squared lengths of the edges \(q_1A\),
+\(vA'\) and \(vq_1\) of \(H'\). For the spoke \(vA\) we use that \(v\) and
+\(q_0\), which are two steps apart in the link, are at distance at
+least \(\sqrt2\): with the midpoint of the axis as origin, the identity
+\[
+ |v-q_0|^2+|v-A|^2=|v-q_1|^2+|v-A'|^2+|q_0|^2-|q_1|^2
+   +2\,v\cdot(q_1-q_0-A+A')
+\]
+and the bounds above show that this spoke has squared length at most
+\(2+16.1R_*\). So the six squared lengths of \(H'\) lie in a small box
+around those of a tetrahedron with five edges of length \(\sqrt2\) and
+one of length two. On this box the gap \(s\) of \(H'\) satisfies
+\(.95<s<.959\), and first-order enclosures in the six squared lengths
+give, for all \(\lambda\in[0,.28]\),
+\begin{equation}\label{eq:flat-nb}
+ -P^*+\lambda\,(s-.95532)\ \ge\ E_x,\qquad
+ (E_0,E_1,E_2,E_3)=(.22200,\ .19774,\ .19926,\ .36000),
+\end{equation}
+where \(x\) is the spoke state at \(v\): no mark, a mark only on the
+spoke from \(v\) to \(A'\), a mark only on the spoke from \(v\) to
+\(A\), or both marks. The spoke state at \(q_1\) is empty because
+\(\hat H\) is unmarked, both marks of the rim are allowed, and
+\(P^*=C_6(e)\) for a marked member and \(P^*=\gamma_e-\sigma/6\) for an
+unmarked one. The same holds for the member adjacent to \(\hat H\) at
+\(q_0\), with the two ends of the axis exchanged.
+
+Every half-width of the fan is less than \(.956\) by
+Lemma~\ref{lem:smallgap}, and the two neighbours have gaps below
+\(.959\), so each of the remaining three members has its gap in
+\([.54,\,1.912]\), and \(3V>1/4\) by Lemma~\ref{lem:domain}(b). For a
+marked member with gap \(t\) in this range, with \(R_6\) in the row
+\(n\), the program \texttt{anc/stage2/flat/proof.cpp} proves
+\begin{equation}\label{eq:flat-mid}
+     -C_6(e)+\lambda\,(t-1.45752)\ \ge\ -10^{-4}\,b_{\lambda,n}
+\end{equation}
+for \(\lambda\in\{0,.12,.28\}\) and the constants \(b_{\lambda,n}\ge0\)
+of the file \texttt{slopes.h}, in which a negative entry marks a pair
+\((\lambda,n)\) that is not used. For \(\lambda=0\) all thirteen rows
+are present and \(b_{0,n}\le1840\). The proof is a subdivision of the
+gap and of the parameters \(T\) of the four spokes with the enclosures
+of Section~\ref{sec:method}. The run visited \(1\,520\,357\) boxes, of
+which \(1\,050\,554\) reached the evaluation of the prices. As in
+Section~\ref{sec:four}, one set of marks is tested for each row, which
+suffices by symmetry. An unmarked member has
+\(-P^*\ge-G_6(T_e,t)>-10^{-5}\), because the axis has \(T_e<.750002\).
+
+Now consider the five members other than \(\hat H\). If one of the
+three members that are not adjacent to \(\hat H\) is unmarked, take
+\(\lambda=0\): the two neighbours contribute at least
+\(2\,(.19774)\) to \(-\sum P^*\), at most two marked members contribute
+at least \(-.184\) each, and the unmarked ones more than \(-10^{-5}\)
+each, which leaves more than \(.027\). If all three are marked, add
+\eqref{eq:flat-nb} for the two neighbours and \eqref{eq:flat-mid} for
+the other three, with a common \(\lambda\) for which the three constants
+are present. The angular terms add up to
+\[
+ \lambda\,\bigl(2\pi-\hat t-2\,(.95532)-3\,(1.45752)\bigr)\ \le\ 0 ,
+\]
+so the sum of the right sides is a lower bound for \(-\sum P^*\) over
+the five members. The script \texttt{finish.py} goes through the
+\(4^4\cdot2^3=2048\) choices of the four spoke states and the three
+marks of the rims, takes the best available \(\lambda\) for each, and
+finds the least bound
+\(.19926+.19774-2\,(.1372)-.1220=.0006\). Finally \(P_e\le P^*\) for
+the payments of Section~\ref{sec:pay}: for an unmarked member because
+\(n_0\le6\) and the axis is not flagged, and for a marked member
+because \(P_e\le C_6(e)\). The computations of this subsection were
+made with the earlier table mentioned in Section~\ref{sec:four}, whose
+only different entry multiplies the square of a feature in \(R_6\) and
+was larger, so that \(C_6(e)\) for the present table is at most the
+value used. This proves \eqref{eq:flatclaim}.
+
+\subsection*{Half-axes in \texorpdfstring{\([.897,\,.917785)\)}{[.897, .917785)}}
+As at degree four, the program \texttt{anc/stage2/upper/check.cpp}
+proves for every member of a fan with \(a\in[.897,\,.918]\) and every
+set of marks
+\[
+ 1.89\,(t-\pi/3)-P^*\ \begin{cases}
+   \ \ge\ 0&\text{if the member is unmarked},\\
+   \ >\ m/5&\text{if it is marked},
+ \end{cases}
+\]
+with \(P^*\) as in \eqref{eq:flat-nb}, with one set of marks for each
+row of \(R_6\), and with the same earlier table. Here
+the gaps are restricted to \(\tau(a)\le t\le2\pi-5\tau(a)\), and for an
+unmarked member \(U\) is one of \(G_4,G_6,G_7\). The angular terms add
+up to zero around the fan, and \(P_e\le P^*\) as before. This gives
+\eqref{eq:balance}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:six}]
+If some gap is at most \(.001\), use \eqref{eq:flatclaim}. This is the
+only place where the distances between link vertices two steps apart
+are used. If \(a\ge.897\), use the last subsection.
+Otherwise all gaps are at least \(.001\) and
+\(a\in[1/\sqrt2,\,.897]\), which is covered by the 42 runs of
+Table~\ref{tab:six}. Each ended with no live pair, so
+\eqref{eq:target} holds.
+\end{proof}
+
+\section{The record of the computations}\label{sec:record}
+
+\subsection*{Files}
+The directory \texttt{anc} contains the programs, their inputs and the
+output of every run that the proof uses, as plain text. Three of its
+subdirectories follow the order of the work: \texttt{stage1} holds the
+weights, the programs for Proposition~\ref{prop:ref} and the first
+geometric checks, \texttt{stage2} the programs and logs for degree five,
+the earlier run at degree four, the two arguments for the ends of the
+range at degrees four and six, the case of a small gap and the checks
+of Section~\ref{sec:geom}, and
+\texttt{stage3} the programs and logs for degrees four and six and for
+Proposition~\ref{prop:surplus}. The directory \texttt{stage4} holds the
+second implementation of the search that is described below,
+\texttt{example} the data and the programs for
+Remark~\ref{rem:hyp}, and \texttt{lean} the formalisation described
+below. The file \texttt{README.md} gives the
+commands, and \texttt{SHA256SUMS} lists the digests of all other
+files. Each
+program for fans in \texttt{stage2} and \texttt{stage3} consists of
+1000 to 1900 lines of C++, including the arithmetic.
+
+The table of coefficients is \texttt{stage2/repair/opp2.dat}. The runs
+at degrees four and six are listed in the files \texttt{manifest4},
+\texttt{manifestG} and \texttt{manifest6} of \texttt{stage3}, and those
+at degree five in \texttt{stage2/repair/manifest}. Each line of a
+manifest names a program, an interval and the initial denominators,
+and in \texttt{stage3} also the counts and the log of the run. The file
+\texttt{manifest4} has 44 lines, of which the four that begin at
+\(.926\) or later are not used, and the earlier run on
+\([.912860,.912880]\) is listed in \texttt{stage2/even/manifest}.
+Table~\ref{tab:digests} gives the SHA-256 digests of
+these inputs and of the file \texttt{SHA256SUMS}, which determines all
+programs, inputs and logs. The file \texttt{stage3/TABLES.txt} records
+the digests of \(140\) logs and identifies the main coefficient table
+where applicable.
+
+\begin{table}[ht]
+\centering
+\caption{SHA-256 digests of the inputs and of the list of all
+digests.}\label{tab:digests}
+\scriptsize
+\begin{tabular}{ll}
+\toprule
+File in \texttt{anc} & Digest\\
+\midrule
+\texttt{stage1/prices.h} & \texttt{233282c82684214b27db967224980fc40a640d06852ff2833eec1740a423ec02}\\
+\texttt{stage2/repair/opp2.dat} & \texttt{a4da085fbf4aeb02d164c54a301bb2f1bafc5631415f92a3a8826484574130e7}\\
+\texttt{stage1/equal/safe6.dat} & \texttt{9c7cfab8fd143ffb88e0a954c0764111f92b51d0c8065492ec1dfb1064a82ee0}\\
+\texttt{stage2/repair/manifest} & \texttt{64ed4f805a8b80572910e2a96e8b999711a8afd2c15278c4adfd4e64f91712d6}\\
+\texttt{stage3/manifest4} & \texttt{270a11537d015357d7e4b086bf16fe6cabcacc971012f9fe73f384361a023b11}\\
+\texttt{stage3/manifestG} & \texttt{30913f17e5856efae4f59822b304a0ea19ab9d6bac2600278a0747a0921fa909}\\
+\texttt{stage3/manifest6} & \texttt{24c1d94bcfcc4e6081b40b11cd09d23beefecda401e4a3a13bc43ff2c5dbad49}\\
+\texttt{SHA256SUMS} & \texttt{141d7d5cc1b7d980039bc5368adfbeaec67a91f83785a8aae98643d6f2cac743}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three computations were made with an earlier table,
+\texttt{stage1/equal/safe6.dat}: the interval \([.912860,.912880]\) at
+degree four, the program for the upper ends of the ranges
+(Sections \ref{sec:four} and \ref{sec:six}), and the computations for a
+small gap at degree six. The two tables differ in one of their 630
+entries, the coefficient of the feature \(X_1^2\) in row 11 of the block
+of \(R_6\), which is \(-2671318\) in the earlier table and \(-2911318\)
+in the table of Appendix~\ref{sec:table}. The blocks of \(p\) and of
+\(R_4\) agree, and \(R_6\) for the present table is at most \(R_6\) for
+the earlier one. The use of these three computations for the present
+payments was justified where they were cited. The scripts verify the
+digests of both tables and that they differ in this entry only.
+
+\subsection*{The runs for fans}
+Tables \ref{tab:five}, \ref{tab:four} and \ref{tab:six} list the runs.
+Each row is one run on a closed interval of the half-axis \(a\). The
+columns \(N\) and \(H_0\) are the initial angular and height
+denominators of Section~\ref{sec:method}, and \(Q\) is the shift of the
+program \texttt{offset}. The column Grids counts the grids on which
+costs were computed, over all subintervals into which the run split its
+interval. Cells is the number of cells whose corner costs were
+computed, summed over the grids, and Pairs the number of pairs of such
+a cell and a label. The last column is the CPU time in
+seconds of one process on an AMD Ryzen~7 9850X3D with GNU C++ 15.2.
+Every run ended with an empty list of live pairs and the line
+\texttt{PASS}. In total the runs computed costs for
+\(560\,249\,149\) cells in \(39\,945\) CPU seconds, about eleven hours.
+Address space was limited to 3840 MiB per process at degrees four and
+six and to 2048 MiB at degree five.
+
+The programs are deterministic. A repetition of a run for fans
+reproduces its log in every field except the times. The logs of the
+program for the upper ends and of the computations for a small gap
+contain in addition progress lines that depend on the speed of the
+machine. The driver \texttt{verify.py} has
+three levels. The first verifies the digests and coverage of the grid ranges.
+For each primary fan run it checks the header and final counts against
+the row, sums Cells and Pairs over the grids, checks that the log ends with an empty list of live pairs and that
+the list becomes empty exactly once more often than the half-axis is split. It also audits the logs
+of the second implementation described below, runs the three programs
+for the example of Remark~\ref{rem:hyp}, and compares the recorded list
+of axioms of the formalisation described below with its sources. The second level also
+repeats the computations for single tetrahedra, the arguments for the
+ends of the ranges and for a small gap, the scripts of
+Section~\ref{sec:geom} and one short row for each degree, and it
+compiles the second implementation and runs its tests and three of its
+rows. With one process this takes less than half an hour. As a control the second level
+also runs one row at degree five with a copy of the table in which
+\(R_6\) is lowered by one, and this run must report surviving states
+and end without the line \texttt{PASS}. The third level repeats every
+run, including those of the second implementation, and compares the new
+logs with the recorded ones. With an earlier version of the driver we repeated all
+runs of Tables \ref{tab:five}, \ref{tab:four} and \ref{tab:six} and the
+other computations of the proof, using the same programs and inputs.
+All logs agreed under the comparisons just described. The first level needs only Python, the other two also
+python-flint and GNU C++ with C++20. The commands are
+\begin{center}
+\texttt{python3 verify.py -{}-level 1}\qquad
+\texttt{python3 verify.py -{}-level 3 -{}-work DIR -{}-jobs 4}
+\end{center}
+run in \texttt{anc}, where \texttt{DIR} is an empty working directory.
+
+\begin{table}[p]
+\centering
+\caption{Degree five: 33 runs, table of Appendix~\ref{sec:table}. Totals:
+\(151\,940\,222\) cells, \(335\,310\,771\) pairs, \(10\,496.02\)
+seconds.}\label{tab:five}
+\footnotesize
+\begin{tabular}{rrlrrrrrr}
+\toprule
+\multicolumn{2}{c}{Interval of \(a\)} & Program & \(N\) & \(H_0\) & Grids & Cells & Pairs & Seconds\\
+\midrule
+\(.707000\) & \(.717000\) & \texttt{balanced} & \(70\) & \(12\) & \(21\) & \(15\,735\,934\) & \(23\,251\,634\) & \(1173.96\)\\
+\(.717000\) & \(.726000\) & \texttt{balanced} & \(70\) & \(12\) & \(15\) & \(6\,353\,293\) & \(13\,075\,734\) & \(577.78\)\\
+\(.726000\) & \(.735000\) & \texttt{balanced} & \(70\) & \(13\) & \(7\) & \(5\,473\,266\) & \(11\,050\,147\) & \(357.17\)\\
+\(.735000\) & \(.744000\) & \texttt{balanced} & \(72\) & \(13\) & \(13\) & \(4\,747\,441\) & \(11\,406\,687\) & \(353.97\)\\
+\(.744000\) & \(.752000\) & \texttt{balanced} & \(72\) & \(13\) & \(8\) & \(5\,623\,269\) & \(11\,792\,355\) & \(315.05\)\\
+\(.752000\) & \(.759000\) & \texttt{balanced} & \(74\) & \(13\) & \(8\) & \(3\,614\,768\) & \(10\,138\,331\) & \(256.19\)\\
+\(.759000\) & \(.766000\) & \texttt{balanced} & \(74\) & \(13\) & \(8\) & \(5\,599\,434\) & \(13\,381\,674\) & \(392.18\)\\
+\(.766000\) & \(.773000\) & \texttt{balanced} & \(74\) & \(13\) & \(8\) & \(4\,137\,345\) & \(11\,723\,501\) & \(369.66\)\\
+\(.773000\) & \(.780000\) & \texttt{balanced} & \(74\) & \(13\) & \(8\) & \(4\,147\,792\) & \(11\,813\,582\) & \(359.21\)\\
+\(.780000\) & \(.787000\) & \texttt{balanced} & \(74\) & \(13\) & \(8\) & \(4\,179\,743\) & \(11\,841\,231\) & \(377.50\)\\
+\(.787000\) & \(.794000\) & \texttt{balanced} & \(74\) & \(13\) & \(7\) & \(4\,897\,740\) & \(14\,915\,674\) & \(487.97\)\\
+\(.794000\) & \(.801000\) & \texttt{balanced} & \(74\) & \(13\) & \(7\) & \(5\,684\,894\) & \(15\,205\,799\) & \(475.87\)\\
+\(.801000\) & \(.805000\) & \texttt{focus} & \(80\) & \(14\) & \(5\) & \(7\,336\,277\) & \(15\,371\,208\) & \(390.20\)\\
+\(.805000\) & \(.812000\) & \texttt{balanced} & \(74\) & \(13\) & \(27\) & \(9\,989\,127\) & \(19\,281\,420\) & \(518.97\)\\
+\(.812000\) & \(.819000\) & \texttt{balanced} & \(74\) & \(13\) & \(27\) & \(11\,945\,832\) & \(20\,731\,714\) & \(585.51\)\\
+\(.819000\) & \(.826000\) & \texttt{balanced} & \(74\) & \(12\) & \(22\) & \(6\,903\,312\) & \(14\,484\,920\) & \(490.33\)\\
+\(.826000\) & \(.833000\) & \texttt{balanced} & \(74\) & \(12\) & \(13\) & \(7\,005\,627\) & \(15\,096\,469\) & \(451.70\)\\
+\(.833000\) & \(.840000\) & \texttt{balanced} & \(74\) & \(12\) & \(28\) & \(7\,285\,988\) & \(14\,579\,850\) & \(425.89\)\\
+\(.840000\) & \(.848000\) & \texttt{balanced} & \(72\) & \(12\) & \(17\) & \(6\,092\,913\) & \(13\,346\,169\) & \(413.20\)\\
+\(.848000\) & \(.856000\) & \texttt{balanced} & \(72\) & \(12\) & \(10\) & \(6\,186\,295\) & \(12\,530\,171\) & \(407.56\)\\
+\(.856000\) & \(.864000\) & \texttt{balanced} & \(72\) & \(12\) & \(12\) & \(5\,908\,941\) & \(11\,380\,702\) & \(400.12\)\\
+\(.864000\) & \(.872000\) & \texttt{balanced} & \(72\) & \(11\) & \(10\) & \(3\,623\,811\) & \(7\,944\,525\) & \(260.43\)\\
+\(.872000\) & \(.881000\) & \texttt{balanced} & \(72\) & \(11\) & \(8\) & \(5\,201\,689\) & \(12\,219\,761\) & \(294.21\)\\
+\(.881000\) & \(.890000\) & \texttt{balanced} & \(70\) & \(11\) & \(6\) & \(2\,339\,536\) & \(6\,691\,487\) & \(147.18\)\\
+\(.890000\) & \(.899000\) & \texttt{balanced} & \(68\) & \(10\) & \(4\) & \(930\,132\) & \(3\,305\,957\) & \(66.52\)\\
+\(.899000\) & \(.908000\) & \texttt{balanced} & \(66\) & \(10\) & \(4\) & \(454\,535\) & \(1\,792\,045\) & \(33.96\)\\
+\(.908000\) & \(.917000\) & \texttt{balanced} & \(64\) & \(10\) & \(3\) & \(170\,839\) & \(1\,112\,452\) & \(20.22\)\\
+\(.917000\) & \(.926000\) & \texttt{balanced} & \(64\) & \(10\) & \(3\) & \(66\,038\) & \(974\,996\) & \(17.43\)\\
+\(.926000\) & \(.935000\) & \texttt{balanced} & \(64\) & \(10\) & \(1\) & \(67\,159\) & \(1\,074\,544\) & \(18.35\)\\
+\(.935000\) & \(.944000\) & \texttt{balanced} & \(64\) & \(9\) & \(1\) & \(55\,403\) & \(886\,448\) & \(14.28\)\\
+\(.944000\) & \(.953000\) & \texttt{balanced} & \(64\) & \(9\) & \(1\) & \(55\,564\) & \(889\,024\) & \(13.83\)\\
+\(.953000\) & \(.962000\) & \texttt{balanced} & \(64\) & \(9\) & \(1\) & \(63\,531\) & \(1\,016\,496\) & \(14.85\)\\
+\(.962000\) & \(.972000\) & \texttt{balanced} & \(64\) & \(9\) & \(1\) & \(62\,754\) & \(1\,004\,064\) & \(14.77\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering
+\caption{Degree four: 47 runs. Totals: \(111\,829\,093\) cells,
+\(198\,185\,978\) pairs, \(3085.90\) seconds. The run marked
+\(\dagger\) is used for \(a<.922\) only, and the runs of
+\texttt{shelf} for \(a<.950\) only. The run \texttt{band} is the
+earlier computation with the earlier table.}\label{tab:four}
+\footnotesize
+\begin{tabular}{rrlrrrrrrr}
+\toprule
+\multicolumn{2}{c}{Interval of \(a\)} & Program & \(N\) & \(H_0\) & \(Q\) & Grids & Cells & Pairs & Seconds\\
+\midrule
+\(.707106\) & \(.708000\) & \texttt{offset} & \(46\) & \(12\) & \(0\) & \(7\) & \(2\,528\,235\) & \(4\,391\,399\) & \(71.58\)\\
+\(.708000\) & \(.709500\) & \texttt{offset} & \(48\) & \(12\) & \(5\) & \(12\) & \(3\,317\,275\) & \(5\,169\,798\) & \(84.68\)\\
+\(.709500\) & \(.711000\) & \texttt{offset} & \(66\) & \(12\) & \(1\) & \(10\) & \(1\,363\,442\) & \(2\,159\,262\) & \(36.65\)\\
+\(.711000\) & \(.712000\) & \texttt{offset} & \(68\) & \(12\) & \(6\) & \(6\) & \(861\,354\) & \(1\,595\,497\) & \(22.67\)\\
+\(.712000\) & \(.713000\) & \texttt{offset} & \(54\) & \(12\) & \(4\) & \(7\) & \(1\,025\,325\) & \(1\,757\,794\) & \(23.53\)\\
+\(.713000\) & \(.715000\) & \texttt{offset} & \(56\) & \(12\) & \(1\) & \(10\) & \(969\,566\) & \(1\,638\,869\) & \(22.08\)\\
+\(.715000\) & \(.717000\) & \texttt{offset} & \(40\) & \(12\) & \(2\) & \(10\) & \(1\,209\,110\) & \(2\,799\,173\) & \(29.54\)\\
+\(.717000\) & \(.720000\) & \texttt{offset} & \(68\) & \(12\) & \(7\) & \(12\) & \(755\,388\) & \(1\,483\,845\) & \(20.46\)\\
+\(.720000\) & \(.725000\) & \texttt{even} & \(68\) & \(12\) & \(\) & \(14\) & \(1\,402\,588\) & \(2\,222\,941\) & \(42.25\)\\
+\(.725000\) & \(.735000\) & \texttt{even} & \(58\) & \(12\) & \(\) & \(13\) & \(761\,378\) & \(1\,493\,334\) & \(21.75\)\\
+\(.735000\) & \(.745000\) & \texttt{even} & \(54\) & \(12\) & \(\) & \(8\) & \(619\,687\) & \(1\,431\,172\) & \(15.47\)\\
+\(.745000\) & \(.755000\) & \texttt{even} & \(60\) & \(10\) & \(\) & \(3\) & \(172\,879\) & \(569\,688\) & \(5.38\)\\
+\(.755000\) & \(.765000\) & \texttt{even} & \(44\) & \(10\) & \(\) & \(4\) & \(425\,860\) & \(1\,226\,011\) & \(10.49\)\\
+\(.765000\) & \(.775000\) & \texttt{even} & \(56\) & \(10\) & \(\) & \(4\) & \(185\,301\) & \(558\,118\) & \(5.15\)\\
+\(.775000\) & \(.785000\) & \texttt{even} & \(68\) & \(10\) & \(\) & \(4\) & \(79\,231\) & \(711\,546\) & \(5.73\)\\
+\(.785000\) & \(.795000\) & \texttt{even} & \(52\) & \(10\) & \(\) & \(8\) & \(315\,896\) & \(894\,210\) & \(7.95\)\\
+\(.795000\) & \(.805000\) & \texttt{even} & \(42\) & \(10\) & \(\) & \(13\) & \(588\,288\) & \(1\,980\,315\) & \(17.18\)\\
+\(.805000\) & \(.815000\) & \texttt{even} & \(42\) & \(10\) & \(\) & \(9\) & \(460\,147\) & \(1\,715\,038\) & \(16.01\)\\
+\(.815000\) & \(.825000\) & \texttt{even} & \(68\) & \(10\) & \(\) & \(4\) & \(336\,047\) & \(1\,344\,146\) & \(14.78\)\\
+\(.825000\) & \(.835000\) & \texttt{even} & \(50\) & \(10\) & \(\) & \(4\) & \(438\,500\) & \(1\,531\,759\) & \(13.54\)\\
+\(.835000\) & \(.845000\) & \texttt{even} & \(64\) & \(10\) & \(\) & \(4\) & \(479\,990\) & \(1\,728\,018\) & \(18.20\)\\
+\(.845000\) & \(.855000\) & \texttt{even} & \(46\) & \(10\) & \(\) & \(4\) & \(766\,600\) & \(2\,366\,935\) & \(22.51\)\\
+\(.855000\) & \(.863000\) & \texttt{even} & \(54\) & \(10\) & \(\) & \(3\) & \(392\,556\) & \(1\,517\,473\) & \(15.06\)\\
+\(.863000\) & \(.870000\) & \texttt{even} & \(62\) & \(10\) & \(\) & \(3\) & \(298\,611\) & \(1\,296\,255\) & \(14.77\)\\
+\(.870000\) & \(.877000\) & \texttt{even} & \(50\) & \(10\) & \(\) & \(4\) & \(432\,995\) & \(1\,465\,996\) & \(15.80\)\\
+\(.877000\) & \(.885000\) & \texttt{even} & \(58\) & \(10\) & \(\) & \(3\) & \(365\,405\) & \(1\,230\,553\) & \(15.12\)\\
+\(.885000\) & \(.887000\) & \texttt{even} & \(44\) & \(10\) & \(\) & \(3\) & \(604\,624\) & \(2\,293\,503\) & \(21.99\)\\
+\(.887000\) & \(.894000\) & \texttt{even} & \(48\) & \(10\) & \(\) & \(7\) & \(5\,007\,606\) & \(9\,786\,282\) & \(107.12\)\\
+\(.894000\) & \(.900000\) & \texttt{even} & \(46\) & \(10\) & \(\) & \(17\) & \(9\,215\,707\) & \(15\,082\,883\) & \(268.48\)\\
+\(.900000\) & \(.903696\) & \texttt{even} & \(48\) & \(10\) & \(\) & \(4\) & \(5\,118\,585\) & \(10\,668\,683\) & \(127.21\)\\
+\(.903696\) & \(.908000\) & \texttt{even} & \(64\) & \(10\) & \(\) & \(4\) & \(4\,750\,324\) & \(9\,616\,109\) & \(134.38\)\\
+\(.908000\) & \(.910000\) & \texttt{even} & \(64\) & \(10\) & \(\) & \(5\) & \(4\,330\,012\) & \(9\,231\,661\) & \(123.88\)\\
+\(.910000\) & \(.911500\) & \texttt{even} & \(64\) & \(10\) & \(\) & \(9\) & \(5\,997\,909\) & \(9\,216\,926\) & \(152.73\)\\
+\(.911500\) & \(.912400\) & \texttt{even} & \(64\) & \(10\) & \(\) & \(8\) & \(10\,644\,265\) & \(14\,974\,726\) & \(290.14\)\\
+\(.912400\) & \(.912860\) & \texttt{even} & \(66\) & \(10\) & \(\) & \(9\) & \(13\,609\,820\) & \(17\,910\,356\) & \(385.05\)\\
+\(.912860\) & \(.912880\) & \texttt{band} & \(64\) & \(10\) & \(\) & \(9\) & \(12\,834\,273\) & \(17\,779\,209\) & \(330.23\)\\
+\(.912880\) & \(.913400\) & \texttt{even} & \(66\) & \(10\) & \(\) & \(9\) & \(12\,773\,514\) & \(16\,954\,050\) & \(334.94\)\\
+\(.913400\) & \(.915000\) & \texttt{even} & \(64\) & \(10\) & \(\) & \(5\) & \(4\,621\,041\) & \(10\,031\,973\) & \(125.93\)\\
+\(.915000\) & \(.918000\) & \texttt{even} & \(64\) & \(10\) & \(\) & \(4\) & \(1\,301\,582\) & \(3\,367\,098\) & \(44.08\)\\
+\(.918000\) & \(.920000\) & \texttt{even} & \(60\) & \(10\) & \(\) & \(3\) & \(60\,002\) & \(859\,614\) & \(9.07\)\\
+\(.920000\) & \(.926000\)\(^\dagger\) & \texttt{even} & \(48\) & \(10\) & \(\) & \(3\) & \(124\,381\) & \(610\,337\) & \(5.68\)\\
+\(.922000\) & \(.924000\) & \texttt{shelf} & \(48\) & \(10\) & \(\) & \(3\) & \(96\,856\) & \(572\,318\) & \(6.61\)\\
+\(.924000\) & \(.926000\) & \texttt{shelf} & \(48\) & \(10\) & \(\) & \(2\) & \(31\,094\) & \(528\,550\) & \(5.35\)\\
+\(.926000\) & \(.932000\) & \texttt{shelf} & \(46\) & \(10\) & \(\) & \(2\) & \(27\,154\) & \(447\,402\) & \(4.02\)\\
+\(.932000\) & \(.936000\) & \texttt{shelf} & \(56\) & \(10\) & \(\) & \(1\) & \(41\,807\) & \(710\,719\) & \(6.72\)\\
+\(.936000\) & \(.945000\) & \texttt{shelf} & \(48\) & \(10\) & \(\) & \(4\) & \(39\,903\) & \(575\,822\) & \(6.02\)\\
+\(.945000\) & \(.950000\) & \texttt{shelf} & \(52\) & \(10\) & \(\) & \(4\) & \(46\,980\) & \(688\,612\) & \(7.94\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering
+\caption{Degree six, all gaps at least \(.001\): 42 runs, table of
+Appendix~\ref{sec:table}. Totals: \(296\,479\,834\) cells,
+\(649\,469\,737\) pairs, \(26\,363.20\) seconds.}\label{tab:six}
+\footnotesize
+\begin{tabular}{rrlrrrrrr}
+\toprule
+\multicolumn{2}{c}{Interval of \(a\)} & Program & \(N\) & \(H_0\) & Grids & Cells & Pairs & Seconds\\
+\midrule
+\(.707106\) & \(.710000\) & \texttt{cheap} & \(36\) & \(8\) & \(8\) & \(1\,447\,795\) & \(7\,492\,610\) & \(145.19\)\\
+\(.710000\) & \(.713000\) & \texttt{cheap} & \(36\) & \(8\) & \(7\) & \(1\,955\,047\) & \(8\,585\,529\) & \(156.83\)\\
+\(.713000\) & \(.716000\) & \texttt{cheap} & \(36\) & \(8\) & \(7\) & \(2\,330\,280\) & \(9\,134\,936\) & \(183.28\)\\
+\(.716000\) & \(.719000\) & \texttt{cheap} & \(36\) & \(8\) & \(6\) & \(2\,574\,866\) & \(9\,947\,379\) & \(284.36\)\\
+\(.719000\) & \(.722000\) & \texttt{cheap} & \(36\) & \(8\) & \(5\) & \(2\,191\,189\) & \(9\,767\,808\) & \(232.74\)\\
+\(.722000\) & \(.725000\) & \texttt{cheap} & \(36\) & \(8\) & \(6\) & \(1\,860\,514\) & \(9\,039\,673\) & \(239.70\)\\
+\(.725000\) & \(.729000\) & \texttt{slice} & \(36\) & \(7\) & \(6\) & \(2\,142\,117\) & \(10\,771\,010\) & \(191.83\)\\
+\(.729000\) & \(.732000\) & \texttt{pack} & \(34\) & \(7\) & \(15\) & \(3\,943\,677\) & \(14\,191\,743\) & \(391.44\)\\
+\(.732000\) & \(.735000\) & \texttt{crisp} & \(38\) & \(6\) & \(18\) & \(7\,957\,110\) & \(20\,643\,024\) & \(1399.90\)\\
+\(.735000\) & \(.738000\) & \texttt{crisp} & \(38\) & \(6\) & \(21\) & \(14\,036\,092\) & \(27\,115\,384\) & \(2016.90\)\\
+\(.738000\) & \(.741000\) & \texttt{crisp} & \(38\) & \(6\) & \(28\) & \(24\,907\,132\) & \(41\,375\,824\) & \(3456.08\)\\
+\(.741000\) & \(.745000\) & \texttt{roomy} & \(36\) & \(7\) & \(26\) & \(28\,751\,298\) & \(50\,056\,764\) & \(4367.20\)\\
+\(.745000\) & \(.749000\) & \texttt{keen} & \(38\) & \(6\) & \(24\) & \(20\,162\,126\) & \(39\,270\,437\) & \(2766.70\)\\
+\(.749000\) & \(.753000\) & \texttt{keen} & \(38\) & \(6\) & \(16\) & \(8\,827\,221\) & \(22\,506\,347\) & \(1552.53\)\\
+\(.753000\) & \(.757000\) & \texttt{pack} & \(34\) & \(7\) & \(22\) & \(20\,566\,723\) & \(45\,682\,396\) & \(1193.76\)\\
+\(.757000\) & \(.760000\) & \texttt{pace} & \(38\) & \(6\) & \(10\) & \(6\,398\,739\) & \(22\,794\,341\) & \(1254.45\)\\
+\(.760000\) & \(.764000\) & \texttt{extend} & \(44\) & \(9\) & \(14\) & \(6\,102\,594\) & \(22\,428\,106\) & \(595.09\)\\
+\(.764000\) & \(.767000\) & \texttt{ridge} & \(40\) & \(8\) & \(16\) & \(5\,767\,366\) & \(16\,953\,448\) & \(500.45\)\\
+\(.767000\) & \(.772000\) & \texttt{twin} & \(44\) & \(9\) & \(17\) & \(9\,223\,861\) & \(25\,489\,249\) & \(721.90\)\\
+\(.772000\) & \(.777000\) & \texttt{twin} & \(44\) & \(9\) & \(15\) & \(4\,027\,034\) & \(12\,256\,726\) & \(290.50\)\\
+\(.777000\) & \(.782000\) & \texttt{focus} & \(48\) & \(9\) & \(20\) & \(11\,190\,484\) & \(19\,036\,567\) & \(430.17\)\\
+\(.782000\) & \(.786000\) & \texttt{hybrid} & \(44\) & \(9\) & \(10\) & \(1\,586\,768\) & \(6\,025\,761\) & \(135.67\)\\
+\(.786000\) & \(.790000\) & \texttt{hybrid} & \(44\) & \(9\) & \(15\) & \(1\,798\,690\) & \(5\,617\,977\) & \(141.76\)\\
+\(.790000\) & \(.795000\) & \texttt{focus} & \(48\) & \(9\) & \(17\) & \(6\,763\,517\) & \(12\,012\,862\) & \(311.58\)\\
+\(.795000\) & \(.798000\) & \texttt{focus} & \(48\) & \(9\) & \(13\) & \(4\,100\,253\) & \(8\,523\,359\) & \(176.79\)\\
+\(.798000\) & \(.804000\) & \texttt{focus} & \(48\) & \(9\) & \(11\) & \(4\,922\,737\) & \(9\,174\,517\) & \(200.47\)\\
+\(.804000\) & \(.810000\) & \texttt{focus} & \(48\) & \(9\) & \(6\) & \(1\,477\,235\) & \(4\,903\,497\) & \(90.45\)\\
+\(.810000\) & \(.816500\) & \texttt{focus} & \(48\) & \(9\) & \(4\) & \(766\,937\) & \(3\,799\,453\) & \(60.41\)\\
+\(.816500\) & \(.820000\) & \texttt{focus} & \(48\) & \(9\) & \(6\) & \(1\,894\,867\) & \(8\,601\,550\) & \(130.62\)\\
+\(.820000\) & \(.824000\) & \texttt{focus} & \(48\) & \(9\) & \(13\) & \(15\,908\,624\) & \(27\,712\,308\) & \(626.47\)\\
+\(.824000\) & \(.827000\) & \texttt{extend} & \(44\) & \(9\) & \(5\) & \(2\,148\,532\) & \(9\,083\,789\) & \(197.89\)\\
+\(.827000\) & \(.831000\) & \texttt{extend} & \(44\) & \(9\) & \(5\) & \(2\,233\,701\) & \(9\,036\,780\) & \(166.14\)\\
+\(.831000\) & \(.835000\) & \texttt{extend} & \(44\) & \(9\) & \(15\) & \(782\,337\) & \(5\,536\,572\) & \(79.53\)\\
+\(.835000\) & \(.841000\) & \texttt{focus} & \(48\) & \(9\) & \(31\) & \(23\,782\,584\) & \(31\,082\,138\) & \(688.95\)\\
+\(.841000\) & \(.848000\) & \texttt{dual} & \(48\) & \(8\) & \(16\) & \(14\,581\,573\) & \(18\,289\,099\) & \(336.80\)\\
+\(.848000\) & \(.855000\) & \texttt{dual} & \(48\) & \(9\) & \(8\) & \(4\,604\,233\) & \(6\,929\,728\) & \(116.00\)\\
+\(.855000\) & \(.861000\) & \texttt{dual} & \(42\) & \(8\) & \(8\) & \(3\,023\,635\) & \(6\,028\,424\) & \(75.16\)\\
+\(.861000\) & \(.868000\) & \texttt{join} & \(42\) & \(9\) & \(38\) & \(8\,584\,250\) & \(15\,226\,872\) & \(219.89\)\\
+\(.868000\) & \(.875000\) & \texttt{join} & \(42\) & \(9\) & \(13\) & \(4\,596\,633\) & \(6\,781\,873\) & \(90.46\)\\
+\(.875000\) & \(.883000\) & \texttt{half} & \(42\) & \(9\) & \(8\) & \(3\,404\,059\) & \(5\,544\,357\) & \(79.35\)\\
+\(.883000\) & \(.890000\) & \texttt{join} & \(42\) & \(9\) & \(7\) & \(1\,678\,060\) & \(2\,539\,023\) & \(36.30\)\\
+\(.890000\) & \(.897000\) & \texttt{join} & \(42\) & \(9\) & \(7\) & \(1\,477\,344\) & \(2\,480\,497\) & \(31.51\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{The other computations}
+The subdivisions for single tetrahedra are listed in
+Table~\ref{tab:scalar}. The program for the upper ends made four
+searches, three at degree four for the three modes and one at degree
+six, which visited \(50\,575\), \(225\,349\), \(972\,515\) and
+\(228\,127\) boxes in \(45\) seconds. The computations for a small gap
+took \(20\) seconds. The scripts for Lemmas \ref{lem:angle},
+\ref{lem:smallgap}, \ref{lem:domain}, \ref{lem:samesign} and
+\ref{lem:near} take a few seconds.
+
+\subsection*{A second implementation of the search}
+The directory \texttt{stage4} contains a second implementation of the
+search of Section~\ref{sec:method} for degrees four and six, written
+independently of the programs above. It shares with them the
+arithmetic, the weights, the table of coefficients and the code for one
+cell, that is, the enclosures, the rejections and the corner costs of
+Sections \ref{sec:four} and \ref{sec:six}. The enumeration and the
+refinement of the cells, the storage of the costs, the graph of rounded
+states with its symmetries, the grouping of heights and the return
+bounds are its own. It was run on the \(47\) rows of
+Table~\ref{tab:four} and on the \(42\) rows of Table~\ref{tab:six},
+with the same initial denominators, and each of the \(89\) runs ended
+with no live pair. On the first grid of every row the two
+implementations compute costs for the same numbers of cells and of
+pairs, once the symmetry conventions are matched and the redundant
+representatives that the first version of the second program keeps are
+removed, namely for
+\(2\,142\,739\) cells and \(36\,240\,263\) pairs in the \(89\) rows
+together. On the later grids the numbers differ, because the two
+searches prune and refine differently. In total the second
+implementation computed costs for \(310\,210\,203\) cells in
+\(25\,999\) CPU seconds. These runs are not part of the proof. They
+test the programs for Section~\ref{sec:method}, and they do not test
+the shared code for one cell.
+
+\subsection*{A formalisation in Lean}
+The directory \texttt{lean} contains a formalisation in Lean~4, with
+the Mathlib library, of parts of the argument that are proved by hand.
+These include Lemma~\ref{lem:rounding} for every \(k\ge3\), all three
+statements of Lemma~\ref{lem:corner}, and Proposition~\ref{prop:sound}
+for cells containing the fan with valid cost bounds. The formalisation
+also proves that on a fixed grid the existence of a bad walk is
+preserved under passes with valid return bounds that retain every arc
+passing the test. Lemma~\ref{lem:fan} is proved from the angle sum and
+the signs of the weights, and the identity of Lemma~\ref{lem:identity}
+from the redistribution formulas with a nonempty set of recipients.
+Lemma~\ref{lem:allfans} is derived from the inequalities of
+Propositions \ref{prop:five}, \ref{prop:four} and \ref{prop:six} for
+the actual markings and the individual bounds used from
+Lemma~\ref{lem:bydegree}, which enter as hypotheses. The derivations
+of Theorems \ref{thm:main} and \ref{thm:defect} are conditional as
+well. They take as hypotheses the fan inequalities, finite incidence
+and payment data with the actual markings, the geometric data for
+balls or periodic representatives, and the bound \(c_2\) on incomplete
+fans. The case of equality also takes as hypotheses
+Proposition~\ref{prop:ref}(i), the angles and long edges of \(D_0\),
+and the implication from bcc type of the representatives to congruence
+of the centres, which the paper obtains from the triangulation and
+\cite[Lemma~8.4]{A1}. Not
+formalised are, in particular, the programs and their output, the propositions that rest on them, the
+geometry that leads from a covering to the data of a fan, and the
+computation of the return bounds in a pass, that is, the dynamic
+programming, the groupings, the symmetries, the refinements and the
+integer arithmetic. The \(172\) formal statements depend on no axioms
+other than the three standard axioms of Lean (propositional
+extensionality, the axiom of choice and the soundness of quotients).
+They were checked with Lean~4.36.0 and Mathlib at commit
+\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The file
+\texttt{lean/README.md} explains how the formal statements correspond
+to the statements of this paper and how to check them. No proof in this
+paper depends on these files.
+
+\subsection*{Checks that are not part of the proof}
+The directory \texttt{anc} also contains some computations that the
+proof does not use.
+\begin{itemize}
+\item \texttt{stage3/audit/zero.cpp} repeats the subdivision for
+ Proposition~\ref{prop:ref}(ii) on \(A\ge.012\), with a different bound
+ for the prices and an interval for the multiplier of \(\Theta\)
+ (\(21\,975\) boxes).
+\item \texttt{stage3/cuts} contains two fans of degree six with rational
+ coordinates and markings for which the simpler payments
+ \(\gamma_e-\sigma/6\) for all unmarked members and \(C_6(e)\) for marked
+ members violate \eqref{eq:balance}: the normalised sums
+ \(5\sum_iB_i/q\) are \(-.002687\ldots\) and \(-.003036\ldots\). With the
+ payments of Section~\ref{sec:pay} they are \(.2473\ldots\) and
+ \(.3765\ldots\). The script uses ball arithmetic to minimise over markings
+ with unmarked axis and \(q>0\), keeping the specified markings
+ separate. These examples are the reason for the flags in
+ \eqref{eq:unmarked} and for the minimum in \eqref{eq:marked}. In both
+ fans one spoke cannot be completed to a fan, so they do not occur in a
+ triangulation, but they lie in the domain of the grid computation.
+\item \texttt{stage3/r4/points} verifies in ball arithmetic two fans of
+ degree four with small values of \(5\sum_iB_i/q\), namely
+ \(.00484\ldots\) at \(a=\sqrt{4/5}\) and \(.00772\ldots\) at
+ \(a=.9523\ldots\) with all gaps equal to \(\pi/2\). For the first,
+ the stars of its six vertices are completed in a finite Delaunay
+ complex of 33 points with mutual distances greater than \(\sqrt2\). We
+ do not know whether it occurs in a covering.
+\item The six programs that use (E2), (E3) or (E4) assert the signs of
+ the second differences on which these bounds rest each time they
+ start, and \texttt{stage3/r4/supports.py} repeats this for all
+ programs. In an earlier state of four programs the pieces
+ \(\ell_{18}\) and \(\ell_{19}\) of (E3) were extended across the knot
+ \(x_{19}\). The seven runs concerned were repeated with the bounds as
+ stated in Section~\ref{sec:six}, and only the repeated runs are listed
+ in Table~\ref{tab:six}.
+\end{itemize}
+Numerical minimisation over fans, which is not rigorous and is not
+used, found the least values \(.00158\) for the sum in
+Proposition~\ref{prop:five} with the sign reversed, and \(.00158\) and
+\(.00485\) for \(5\sum_iB_i/q\) at degrees six and four. The margin
+\(m=10^{-4}\) of the propositions is thus smaller than the observed
+minima by factors of about \(16\), \(16\) and \(49\), respectively.
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[The separation]\label{rem:sep}
+The hypothesis that the centres are at least \(\sqrt2\) apart enters the
+proof in the following places. It gives \(T\ge.75\) for every edge,
+which is the domain of the weights. It gives the bounds of
+Lemma~\ref{lem:widths} for the heights and radii, which bound the
+coordinates of a fan. It gives Lemma~\ref{lem:angle} and with it the limits
+\(.970383\) and \(.917785\) for the half-axis at degrees five and six,
+which bound the ranges of the computations and keep the axis of a fan
+of degree six unflagged. It gives Lemma~\ref{lem:smallgap}, by which a
+small gap forces the member to be close to a square of side
+\(\sqrt2\). Finally it gives the distances between link vertices two
+steps apart in the case of a gap of at most \(.001\). By
+\cite[Proposition~9.1]{A5}, the single-tetrahedron test there with
+prices satisfying conditions (i) and (ii) of that proposition cannot
+yield \(d_B\) for separation at most \(\sqrt{10/7}\). The payments of Section~\ref{sec:pay} are not prices of this kind, since each depends on the whole tetrahedron and on its set of edges of degree five.
+\end{remark}
+
+\begin{remark}[The condition of \cite{A5} on the degrees]\label{rem:hyp}
+The following example shows that Theorem~\ref{thm:main} applies to
+coverings to which the theorems of \cite{A5} do not apply. Let \(\cP\)
+be the periodic set with the period vectors
+\[
+ (2.84,\,0,\,0),\qquad(1.09,\,2.66,\,0),\qquad(.04,\,.01,\,2.38)
+\]
+and with the eight points
+\begin{align*}
+ &(0,0,0), &&(.61,1.34,2.32), &&(2.54,2.48,2.37), &&(2.03,1.15,2.31),\\
+ &(.69,.49,1.18), &&(1.25,1.81,1.13), &&(2.10,.28,1.18), &&(2.66,1.62,1.12)
+\end{align*}
+in each period. The least distance between two points of \(\cP\) is
+\(\sqrt{2.0184}=1.4207\ldots\). The set \(\cP\) has exactly one Delaunay
+triangulation. It has \(48\) tetrahedra in each period, and the largest
+of their circumradii is \(.9968\ldots\), so the unit balls centred at
+\(\cP\) cover \(\R^3\). The density of this covering is
+\(1.8638\ldots\). The tetrahedron with the vertices
+\[
+ (0,0,0),\qquad(.65,.48,-1.20),\qquad(.12,-.86,-1.25),\qquad(-.78,.27,-1.20)
+\]
+belongs to the triangulation. Its six edges, in the order
+\(01,02,03,12,13,23\), have
+\[
+ T=.7848375,\ \ .8686875,\ \ .7954875,\ \ .779625,\ \ .783375,\ \ .783525
+\]
+and the degrees \(5,5,5,6,5,5\). So all six values of \(T\) lie strictly
+between \(.763\) and \(1.2\), five edges have degree five, and the
+condition of \cite[Theorem~1]{A5} fails. The two other tetrahedra of a
+period with all values of \(T\) strictly between \(.763\) and \(1.2\)
+have two edges of degree five each, and every edge of the triangulation
+has \(T>.75\). So the numbers of \cite[Theorem~2]{A5} are \(C=J=0\) and
+\(E=1\) in each period, and the counting conditions of both parts of
+that theorem fail as well. Three independently written programs in
+\texttt{anc/example} verify the geometric and degree data by exact
+arithmetic. The third also encloses the covering density.
+The directory contains another example of the same kind
+with a tetrahedron whose six edges all have degree five. Both examples
+were obtained by deforming the hexagonal close packing, which has
+separation exactly \(\sqrt2\) when its covering radius is one.
+\end{remark}
+
+\begin{remark}[Sets that are not periodic]\label{rem:nonper}
+Let \(\cP\) be as in Theorem~\ref{thm:main}, and suppose that
+\[
+        N(x,r)\ \le\ \frac{5\sqrt5}{32}\cdot\frac{4\pi}3\,r^3+o(r^3)
+\]
+uniformly in \(x\). Then Theorem~\ref{thm:defect}(i) shows that the number of edges of degree
+five with midpoint in \(B(x,r)\) is \(o(r^3)\) uniformly in \(x\), for
+every Delaunay triangulation of \(\cP\). We have not tried to derive
+from this that large parts of \(\cP\) are close to \(\Lambda_3\).
+\end{remark}
+
+\appendix
+\section{The table of coefficients}\label{sec:table}
+
+Tables \ref{tab:coefp}, \ref{tab:coefr6} and \ref{tab:coefr4} print the
+three blocks of the table of Section~\ref{sec:pay}, for the functions
+\(p\), \(R_6\) and \(R_4\). The rows are numbered from \(0\) to \(13\)
+as in Section~\ref{sec:pay}, and the columns from \(1\) to \(15\) in the
+order of the features \eqref{eq:features}. The entries are in units of
+\(10^{-8}\). Row \(12\) belongs to a root all of whose adjacent edges
+and whose opposite edge are unmarked. It is never used for \(R_6\) and
+\(R_4\), and for \(p\) it cancels in \eqref{eq:marked}.
+
+\begin{table}[p]
+\centering
+\caption{The block of \(p\).}\label{tab:coefp}
+\scriptsize\renewcommand{\arraystretch}{.9}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+Row & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+\(0\) & \(-836916\) & \(22444687\) & \(-5150\) & \(44579887\) & \(-33349799\) & \(4390024\) & \(0\) & \(0\)\\
+\(1\) & \(0\) & \(100748894\) & \(-27376906\) & \(195205797\) & \(-252038902\) & \(0\) & \(0\) & \(0\)\\
+\(2\) & \(-4741540\) & \(1997231\) & \(4949161\) & \(5844040\) & \(1545299\) & \(0\) & \(-29372\) & \(107625\)\\
+\(3\) & \(1684204\) & \(19461332\) & \(-37003968\) & \(112564514\) & \(-80890765\) & \(0\) & \(0\) & \(105091\)\\
+\(4\) & \(0\) & \(0\) & \(4643789\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\)\\
+\(5\) & \(0\) & \(-5218785\) & \(-4782648\) & \(9367067\) & \(0\) & \(-1072166\) & \(0\) & \(-136934\)\\
+\(6\) & \(0\) & \(2687451\) & \(6319380\) & \(0\) & \(4074730\) & \(0\) & \(0\) & \(0\)\\
+\(7\) & \(415238\) & \(1399000\) & \(1690377\) & \(0\) & \(0\) & \(1820590\) & \(57654\) & \(0\)\\
+\(8\) & \(0\) & \(0\) & \(3448324\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\)\\
+\(9\) & \(0\) & \(19284129\) & \(0\) & \(32902818\) & \(-34599492\) & \(0\) & \(0\) & \(0\)\\
+\(10\) & \(0\) & \(19779989\) & \(11214456\) & \(0\) & \(-26447440\) & \(0\) & \(0\) & \(0\)\\
+\(11\) & \(1318970\) & \(2181230\) & \(0\) & \(6220246\) & \(0\) & \(-1205923\) & \(0\) & \(70331\)\\
+\(12\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\)\\
+\(13\) & \(0\) & \(33440\) & \(-427306\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\)\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{rrrrrrrr}
+\toprule
+Row & 9 & 10 & 11 & 12 & 13 & 14 & 15\\
+\midrule
+\(0\) & \(0\) & \(-2082799\) & \(2428761\) & \(-4010720\) & \(-2347763\) & \(-1376509\) & \(-3815027\)\\
+\(1\) & \(0\) & \(-12247902\) & \(4463173\) & \(-4876364\) & \(-10132914\) & \(280674\) & \(-9450346\)\\
+\(2\) & \(-1450717\) & \(-2087887\) & \(931910\) & \(-11288794\) & \(-19483\) & \(-440871\) & \(-1087975\)\\
+\(3\) & \(-1058028\) & \(-6748787\) & \(1099252\) & \(-10788708\) & \(-4064104\) & \(112074\) & \(384763\)\\
+\(4\) & \(0\) & \(-1028684\) & \(3300422\) & \(-7054491\) & \(0\) & \(29547\) & \(0\)\\
+\(5\) & \(0\) & \(-5386522\) & \(1218080\) & \(-11117069\) & \(-41181\) & \(416180\) & \(-1489562\)\\
+\(6\) & \(0\) & \(-2609217\) & \(1275000\) & \(-10186303\) & \(2350\) & \(-1041831\) & \(-1074841\)\\
+\(7\) & \(0\) & \(-3832991\) & \(1875948\) & \(-10015544\) & \(-766570\) & \(-1569354\) & \(-2700924\)\\
+\(8\) & \(-3022456\) & \(-6496156\) & \(1452646\) & \(-9926838\) & \(171823\) & \(-176208\) & \(-337759\)\\
+\(9\) & \(0\) & \(-7044259\) & \(1068069\) & \(-13001872\) & \(-1004161\) & \(272150\) & \(1356622\)\\
+\(10\) & \(-8883364\) & \(-8093544\) & \(-1635698\) & \(-14358393\) & \(0\) & \(187724\) & \(-3875231\)\\
+\(11\) & \(-8046529\) & \(-5455882\) & \(1241566\) & \(-11882289\) & \(21366\) & \(-376740\) & \(931335\)\\
+\(12\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\)\\
+\(13\) & \(0\) & \(0\) & \(3474061\) & \(0\) & \(196630\) & \(0\) & \(0\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering
+\caption{The block of \(R_6\).}\label{tab:coefr6}
+\scriptsize\renewcommand{\arraystretch}{.9}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+Row & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+\(0\) & \(9774911\) & \(0\) & \(7109478\) & \(-20293930\) & \(27159211\) & \(-3760033\) & \(0\) & \(0\)\\
+\(1\) & \(10585948\) & \(2162369\) & \(0\) & \(-4282338\) & \(0\) & \(-953647\) & \(0\) & \(0\)\\
+\(2\) & \(-3118652\) & \(371847\) & \(-3832953\) & \(-4686527\) & \(13432328\) & \(-3642610\) & \(-63325\) & \(-683521\)\\
+\(3\) & \(4763581\) & \(8221446\) & \(3469719\) & \(0\) & \(0\) & \(-1281869\) & \(-351895\) & \(259096\)\\
+\(4\) & \(-12102765\) & \(13784358\) & \(2910056\) & \(-5974087\) & \(0\) & \(-10456460\) & \(0\) & \(292697\)\\
+\(5\) & \(-3060299\) & \(5657955\) & \(2085505\) & \(0\) & \(0\) & \(-1332330\) & \(0\) & \(825210\)\\
+\(6\) & \(-114940\) & \(-3771980\) & \(-6296297\) & \(0\) & \(13577261\) & \(-4241356\) & \(-121748\) & \(0\)\\
+\(7\) & \(0\) & \(4207794\) & \(0\) & \(0\) & \(0\) & \(-1632020\) & \(-157142\) & \(0\)\\
+\(8\) & \(-5079601\) & \(379083\) & \(0\) & \(0\) & \(0\) & \(-1899239\) & \(0\) & \(0\)\\
+\(9\) & \(646610\) & \(3882053\) & \(2071164\) & \(0\) & \(0\) & \(-1552267\) & \(0\) & \(0\)\\
+\(10\) & \(-3295535\) & \(-1566217\) & \(18041589\) & \(-53368460\) & \(43104194\) & \(-3562504\) & \(13961\) & \(430151\)\\
+\(11\) & \(-2197532\) & \(-4639715\) & \(12364230\) & \(-32126908\) & \(30907804\) & \(-1722519\) & \(523664\) & \(-660388\)\\
+\(12\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\)\\
+\(13\) & \(-8588498\) & \(-25626677\) & \(676898\) & \(-29085457\) & \(56147733\) & \(-7863872\) & \(0\) & \(0\)\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{rrrrrrrr}
+\toprule
+Row & 9 & 10 & 11 & 12 & 13 & 14 & 15\\
+\midrule
+\(0\) & \(0\) & \(1807347\) & \(-2700451\) & \(4310073\) & \(1590160\) & \(253110\) & \(-193965\)\\
+\(1\) & \(0\) & \(-4186376\) & \(-7179459\) & \(-2425918\) & \(-22830\) & \(185868\) & \(-1085569\)\\
+\(2\) & \(-315481\) & \(2367866\) & \(-2982742\) & \(4144895\) & \(714830\) & \(187108\) & \(-225411\)\\
+\(3\) & \(1215717\) & \(-69912\) & \(-1488696\) & \(3573462\) & \(-349134\) & \(476475\) & \(-1444232\)\\
+\(4\) & \(0\) & \(5453370\) & \(-112266\) & \(3675167\) & \(2446426\) & \(2757857\) & \(1979\)\\
+\(5\) & \(0\) & \(-1864837\) & \(-1224576\) & \(1394499\) & \(-31041\) & \(297404\) & \(-353861\)\\
+\(6\) & \(0\) & \(529145\) & \(-3336664\) & \(3821855\) & \(766965\) & \(578211\) & \(811077\)\\
+\(7\) & \(0\) & \(0\) & \(-992974\) & \(2423431\) & \(257711\) & \(0\) & \(-302900\)\\
+\(8\) & \(108124\) & \(105331\) & \(-1406467\) & \(3656845\) & \(302644\) & \(363741\) & \(-24541\)\\
+\(9\) & \(904712\) & \(-1731495\) & \(-1099770\) & \(3739439\) & \(129498\) & \(469802\) & \(-621322\)\\
+\(10\) & \(-11416\) & \(3249544\) & \(-1903344\) & \(4921840\) & \(1637714\) & \(-300782\) & \(-288461\)\\
+\(11\) & \(1244502\) & \(-916595\) & \(-2911318\) & \(3041690\) & \(860193\) & \(-929482\) & \(-157535\)\\
+\(12\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\)\\
+\(13\) & \(0\) & \(847000\) & \(-1709220\) & \(3070244\) & \(1405915\) & \(-98925\) & \(2124734\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering
+\caption{The block of \(R_4\).}\label{tab:coefr4}
+\scriptsize\renewcommand{\arraystretch}{.9}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+Row & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+\(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(-955636\) & \(0\) & \(0\)\\
+\(1\) & \(7681663\) & \(-2537645\) & \(0\) & \(0\) & \(0\) & \(-2739953\) & \(0\) & \(0\)\\
+\(2\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(-1391751\) & \(19227\) & \(-18135\)\\
+\(3\) & \(8216239\) & \(-5566126\) & \(481527\) & \(0\) & \(0\) & \(-6068396\) & \(-196039\) & \(-26240\)\\
+\(4\) & \(-816965\) & \(-2037409\) & \(0\) & \(0\) & \(0\) & \(-1085425\) & \(0\) & \(0\)\\
+\(5\) & \(0\) & \(-5037537\) & \(3160927\) & \(0\) & \(0\) & \(-2542788\) & \(0\) & \(104084\)\\
+\(6\) & \(0\) & \(0\) & \(827169\) & \(0\) & \(0\) & \(-1648318\) & \(232968\) & \(0\)\\
+\(7\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(-945139\) & \(0\) & \(0\)\\
+\(8\) & \(-947488\) & \(-501854\) & \(0\) & \(0\) & \(0\) & \(-1104578\) & \(0\) & \(0\)\\
+\(9\) & \(6627192\) & \(-7817826\) & \(-4400503\) & \(0\) & \(0\) & \(-3977537\) & \(0\) & \(0\)\\
+\(10\) & \(1648313\) & \(-15375464\) & \(-2915436\) & \(0\) & \(4198712\) & \(-4783180\) & \(213364\) & \(-874972\)\\
+\(11\) & \(4445989\) & \(-21020686\) & \(3883252\) & \(-18822564\) & \(24646946\) & \(-4958286\) & \(-1369630\) & \(-627571\)\\
+\(12\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\)\\
+\(13\) & \(-6219441\) & \(-10223323\) & \(0\) & \(0\) & \(0\) & \(-2953562\) & \(0\) & \(0\)\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{rrrrrrrr}
+\toprule
+Row & 9 & 10 & 11 & 12 & 13 & 14 & 15\\
+\midrule
+\(0\) & \(0\) & \(-184912\) & \(-1202970\) & \(122949\) & \(407168\) & \(176852\) & \(76231\)\\
+\(1\) & \(0\) & \(-673815\) & \(-1212683\) & \(0\) & \(0\) & \(122457\) & \(0\)\\
+\(2\) & \(41878\) & \(-773707\) & \(-1001142\) & \(1467637\) & \(202026\) & \(136273\) & \(-18463\)\\
+\(3\) & \(389445\) & \(-321947\) & \(-1105124\) & \(-791661\) & \(1456423\) & \(1080630\) & \(182231\)\\
+\(4\) & \(0\) & \(-2044814\) & \(-873299\) & \(2000645\) & \(247861\) & \(639984\) & \(-42670\)\\
+\(5\) & \(0\) & \(-469399\) & \(-1611605\) & \(331182\) & \(467905\) & \(861956\) & \(-2695\)\\
+\(6\) & \(0\) & \(-1330844\) & \(-1141166\) & \(1275207\) & \(356025\) & \(531877\) & \(-142023\)\\
+\(7\) & \(0\) & \(-1918630\) & \(-1604415\) & \(0\) & \(262178\) & \(0\) & \(-188033\)\\
+\(8\) & \(68032\) & \(-676681\) & \(-1070345\) & \(2347901\) & \(92107\) & \(173666\) & \(0\)\\
+\(9\) & \(1394473\) & \(1014376\) & \(-1528878\) & \(3740742\) & \(1134524\) & \(828402\) & \(-719113\)\\
+\(10\) & \(1556467\) & \(2637670\) & \(-221399\) & \(4411452\) & \(1061260\) & \(731570\) & \(-264031\)\\
+\(11\) & \(1407881\) & \(2364104\) & \(-2138849\) & \(2625282\) & \(1763495\) & \(126169\) & \(186615\)\\
+\(12\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\) & \(0\)\\
+\(13\) & \(0\) & \(3906340\) & \(-1081444\) & \(3596835\) & \(795176\) & \(590142\) & \(94038\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Acknowledgement}
+We thank Fei Xue for suggesting a direct attack on the body-centred cubic covering.
+
+\begin{thebibliography}{99}
+
+\bibitem{A0}
+W.~Aquila,
+\href{https://hexagonmath.org/pdf/2612.08801}{\emph{An improved lower
+bound for the density of ball coverings in three dimensions}},
+hexagon:2612.08801, December 2026.
+
+\bibitem{A1}
+W.~Aquila,
+\href{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-bcc-triangulation-type-coverings}{\emph{Ball
+coverings with the triangulation type of the lattice \(A_d^*\) and the
+body-centred cubic covering}}, preprint, 28 December 2026.
+
+\bibitem{A3}
+W.~Aquila,
+\href{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-ball-covering-three-sites}{\emph{The
+thinnest ball covering in three dimensions with at most three sites per
+period}}, preprint, 28 December 2026.
+
+\bibitem{A4}
+W.~Aquila,
+\href{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-ball-covering-four-sites}{\emph{The
+thinnest ball covering in three dimensions with at most four sites per
+period}}, preprint, 28 December 2026.
+
+\bibitem{A5}
+W.~Aquila,
+\href{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-separated-coverings-degree-five}{\emph{Separated
+ball coverings in three dimensions and Delaunay edges of degree five}},
+preprint, 31 December 2026.
+
+\bibitem{B}
+R.~P. Bambah,
+\href{https://insa.nic.in/writereaddata/UpLoadedFiles/PINSA/Vol20_1954_1_Art04.pdf}{\emph{On
+lattice coverings by spheres}},
+Proc. Nat. Inst. Sci. India \textbf{20} (1954), 25--52.
+
+\bibitem{BW}
+R.~P. Bambah and A.~C. Woods,
+\href{https://doi.org/10.4064/aa-18-1-321-336}{\emph{The thinnest
+double lattice covering of three-spheres}},
+Acta Arith. \textbf{18} (1971), 321--336.
+
+\bibitem{Bo}
+K.~B\"or\"oczky, \emph{Closest packing and loosest covering of the space
+with balls}, Studia Sci. Math. Hungar. \textbf{21} (1986), 79--89.
+
+\bibitem{BMP}
+P.~Brass, W.~O.~J. Moser and J.~Pach,
+\href{https://doi.org/10.1007/0-387-29929-7}{\emph{Research Problems
+in Discrete Geometry}}, Springer, New York, 2005.
+
+\bibitem{CFR}
+H.~S.~M. Coxeter, L.~Few and C.~A. Rogers,
+\href{https://doi.org/10.1112/S0025579300002059}{\emph{Covering space
+with equal spheres}}, Mathematika \textbf{6} (1959), 147--157.
+
+\bibitem{E}
+L.~Eriksson,
+\href{https://airr.science/papers/ARR-2026-3Y73FJGZ6K8CJBV4/}{\emph{A
+strict improvement of the simplex bound for covering Euclidean
+three-space by equal balls}}, AIRR, ARR-2026-3Y73FJGZ6K8CJBV4,
+version~1, 26 December 2026.
+
+\bibitem{FT}
+L.~Fejes T\'oth,
+\emph{Close packing and loose covering with balls},
+Publ. Math. Debrecen \textbf{23} (1976), 323--326.
+
+\bibitem{F}
+S.~P. Ferguson,
+\href{https://doi.org/10.1007/s00454-005-1214-y}{\emph{Sphere packings,
+V. Pentahedral prisms}},
+Discrete Comput. Geom. \textbf{36} (2006), 167--204.
+
+\bibitem{Ha}
+T.~C. Hales,
+\href{https://doi.org/10.4007/annals.2005.162.1065}{\emph{A proof of
+the Kepler conjecture}}, Ann. of Math. (2) \textbf{162} (2005),
+1065--1185.
+
+\bibitem{HaB}
+T.~C. Hales,
+\href{https://doi.org/10.1017/CBO9781139193894}{\emph{Dense Sphere
+Packings: A Blueprint for Formal Proofs}},
+London Math. Soc. Lecture Note Ser. \textbf{400}, Cambridge University
+Press, 2012.
+
+\bibitem{H}
+T.~C. Hales,
+\href{https://doi.org/10.1007/978-3-319-00200-2_8}{\emph{The strong
+dodecahedral conjecture and Fejes T\'oth's conjecture on sphere packings
+with kissing number twelve}}, in \emph{Discrete Geometry and
+Optimization}, Fields Inst. Commun. \textbf{69}, Springer, 2013,
+121--132. \href{https://arxiv.org/abs/1110.0402}{arXiv:1110.0402}.
+
+\bibitem{Jo}
+F.~Johansson,
+\href{https://doi.org/10.1109/TC.2017.2690633}{\emph{Arb: efficient
+arbitrary-precision midpoint-radius interval arithmetic}},
+IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
+
+\bibitem{Light}
+L.~Light,
+\href{https://hexagonmath.org/2612.11372v1}{\emph{Edge rings and the
+density of ball coverings in three dimensions}}, hexagon:2612.11372v1,
+29 December 2026. \href{https://github.com/LanyaLight/ball-coverings-3d/tree/v1.0.1}{Release v1.0.1},
+Zenodo \href{https://doi.org/10.5281/zenodo.25759647}{doi:10.5281/zenodo.25759647}.
+
+\end{thebibliography}
+
+\end{document}

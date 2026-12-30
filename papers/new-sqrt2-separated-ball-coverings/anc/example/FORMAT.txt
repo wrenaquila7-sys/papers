@@ -1,0 +1,38 @@
+Periodic example certificates: file format and the claims checked
+
+A certificate is a pair of text files NAME.xyz and NAME.tet.
+
+NAME.xyz
+- Line 1: a positive integer DEN. Every coordinate in the file is an integer and stands for that integer divided by DEN.
+- Lines 2 to 4: three period vectors P1, P2, P3 (three integers each), linearly independent.
+- Every further line: one site representative x_i (three integers), i = 0, 1, ... in order of appearance.
+
+The point set is P = { (x_i + s1 P1 + s2 P2 + s3 P3) / DEN : i a site, (s1, s2, s3) in Z^3 }.
+
+NAME.tet
+- One tetrahedron per line: sixteen integers, i s1 s2 s3 four times. Each group is the vertex (x_i + s1 P1 + s2 P2 + s3 P3) / DEN.
+- The family of tetrahedra is the set of all translates of the listed ones by the period lattice.
+- Rows are counted from 0 in the checkers (row r is line r+1 of the file).
+
+Definitions, as in the paper [A5]
+- A triangulation of R^3 is a locally finite family of nondegenerate tetrahedra that covers R^3 and in which any two
+  tetrahedra are disjoint or meet in a common face of both. A Delaunay triangulation of P is a triangulation whose vertex
+  set is P and in which the open circumball of each tetrahedron contains no point of P.
+- The degree of an edge is the number of tetrahedra of the triangulation that contain it.
+- For an edge of length l put T = 3 l^2 / 8. A tetrahedron is intermediate if all six of its values of T lie in the open
+  interval (0.763, 1.2), that is, strictly between the rationals 763/1000 and 6/5.
+
+Claims, each checked in exact arithmetic
+1. The translates of the listed tetrahedra form a Delaunay triangulation of P, and it is the only one: every listed
+   tetrahedron is nondegenerate and its closed circumball contains no point of P other than its four vertices, and the
+   listed tetrahedra and their translates cover R^3 with pairwise disjoint interiors.
+2. Every listed tetrahedron has circumradius strictly less than 1, so the unit balls centred at the points of P cover R^3.
+3. Any two distinct points of P are at distance strictly greater than sqrt2.
+4. Some listed tetrahedron is intermediate and has at least five edges of degree five (its row, its six degrees and its
+   six values of T are reported). For the certificate ex8_f6 all six edges of that tetrahedron have degree five.
+
+Consequence: for these coverings the degree condition of [A5] (P has a Delaunay triangulation in which every intermediate
+tetrahedron has at most four edges of degree five) fails, at separation greater than sqrt2. No pair of points has
+T <= 3/4.
+
+Edges of a tetrahedron are listed in the order 01, 02, 03, 12, 13, 23 of its four vertices as given in its row.

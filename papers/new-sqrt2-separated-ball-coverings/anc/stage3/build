@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+ulimit -c 0
+ulimit -v 2097152
+export TMPDIR=$PWD
+g++ -O3 -DNICE -std=c++20 -march=native -mprefer-vector-width=512 -Wall -Wextra -fsanitize=signed-integer-overflow -fsanitize-undefined-trap-on-error "$1" -o "$2"

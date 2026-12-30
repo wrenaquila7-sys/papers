@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Use only precompiled dependencies. No Lake setup or dependency updates.
+set -eu
+cd "$(dirname "$0")"
+# P6_PACKAGES: the .lake/packages directory of a build of Mathlib at commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+packages="${P6_PACKAGES:?set P6_PACKAGES to the .lake/packages directory of a Mathlib build at commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842}"
+export LEAN_PATH="$PWD/.build"
+for lib in "$packages"/*/.lake/build/lib/lean; do
+  export LEAN_PATH="$LEAN_PATH:$lib"
+done
+ulimit -v 16777216
+export LEAN_NUM_THREADS=2
+bin="${LEAN_BIN:-${ELAN_HOME:-$HOME/.elan}/toolchains/leanprover--lean4---v4.36.0/bin/lean}"
+if [ "$(ps -o ni= -p $$)" -lt 10 ]; then
+  exec nice -n 10 "$bin" -j2 -s16384 -M5120 "$@"
+fi
+exec "$bin" -j2 -s16384 -M5120 "$@"

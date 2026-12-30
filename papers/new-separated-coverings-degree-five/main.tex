@@ -1,0 +1,2279 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Separated ball coverings in three dimensions and Delaunay edges of degree five},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Discrete geometry, December 2026},
+  pdfkeywords={sphere covering, body-centred cubic lattice, Delaunay triangulation, dihedral angle, interval arithmetic, 52C17, 52C07}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\atantwo}{atan2}
+\renewcommand{\datename}{\textit{Dated}}
+\title[Separated ball coverings and edges of degree five]{Separated ball
+  coverings in three dimensions\\ and Delaunay edges of degree five}
+\author{Wren Aquila}
+\date{December 2026}
+\subjclass[2020]{52C17, 52C07}
+
+\begin{document}
+\begin{abstract}
+Consider a covering of Euclidean three-space by unit balls whose centres
+have mutual distances at least \(\sqrt{26/15}=1.3165\ldots\). We prove that
+its lower density is at least \(5\sqrt5\,\pi/24\), the density of the
+body-centred cubic covering, if the centres have a Delaunay
+triangulation in which every tetrahedron with all six edge lengths
+strictly between \(1.4264\) and \(1.7889\) has at most four edges of
+degree five. Tetrahedra with a shorter or a longer edge are subject to
+no condition. Among periodic sets of centres equality holds only for
+the body-centred cubic lattice. A counting form of the theorem allows
+tetrahedra with five or six edges of degree five if there are enough
+tetrahedra with a short edge. It applies to the Frank--Kasper structure
+A15, where the first form does not. In the proof every edge of a
+tetrahedron receives a price that depends on its length, its degree and
+its dihedral angle and has nonpositive sum around the edge. The
+resulting inequality for one tetrahedron is proved by a subdivision in
+integer interval arithmetic that includes arbitrarily flat tetrahedra.
+We also show that the local test with prices of the form used here
+cannot reach the body-centred cubic density if the required separation
+is at most \(\sqrt{10/7}\), even if the test is imposed only on
+labelled tetrahedra each of whose edges lies in a fan of its degree
+that contains the tetrahedron.
+We determine the sharp threshold for a uniform positive
+volume bound in local fans of degree five. Whether the
+body-centred cubic covering is the thinnest covering of space by equal
+balls remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Bambah \cite{B} proved in 1954 that the body-centred cubic lattice gives
+the thinnest lattice covering of \(\R^3\) by equal balls. Its density is
+\[
+              d_B=\frac{5\sqrt5\,\pi}{24}=1.463503\ldots .
+\]
+The same value is the least density among coverings whose centres form
+a union of two, three or four translates of a lattice, by Bambah and
+Woods \cite{BW} and by \cite{A3,A4}. Whether it is the least density
+of an arbitrary covering by equal balls is a well-known open problem
+\cite[p.~51, Conjecture~5]{BMP}. For arbitrary coverings the simplex
+bound of Coxeter, Few and Rogers \cite{CFR} is \(1.432281\ldots\).
+Vertex arguments give \(1.433001\) in Eriksson \cite{E} and
+\(1.43271\) in \cite{A0}. On 29 December 2026, after the first
+version of this paper was written, Light
+\cite[Theorem~1.1 and Corollary~1.3]{Light} published a computer-assisted
+proof that the lower density of every such covering exceeds \(1.45477676\).
+
+One difficulty in reaching \(d_B\) is that the ratio of the sum of
+solid angles to three times the volume is smaller for a regular
+tetrahedron of circumradius one than for the body-centred cubic
+tetrahedron. The dihedral angle
+\(\arccos(1/3)=1.2309\ldots\) of a regular tetrahedron lies between
+\(2\pi/6\) and \(2\pi/5\). Five regular tetrahedra leave a gap of
+\(2\pi-5\arccos(1/3)\) around an edge. In the two Frank--Kasper
+triangulations discussed below most edges lie in exactly five
+tetrahedra. In \cite{A1} the conjectured bound was proved for the
+coverings whose centres are the vertices of a triangulation of the
+combinatorial type of the body-centred cubic one, with every tetrahedron
+in a unit ball. In that type every edge lies in four or six tetrahedra.
+Here we fix no combinatorial type. We assume a lower bound on the
+distances between the centres and restrict the edges of degree five in
+one class of tetrahedra.
+
+\subsection*{Definitions}
+Let \(\cP\subset\R^3\) be a locally finite set of points, called
+\emph{centres}. Write
+\(B(x,r)\) for the closed ball of centre \(x\) and radius \(r\), and
+\[
+ N(x,r)=\#(\cP\cap B(x,r)),\qquad
+ \delta_*(\cP)=\liminf_{r\to\infty}\ \inf_{x\in\R^3}
+        \frac{N(x,r)}{(4\pi/3)r^3}.
+\]
+The unit balls \(B(p,1)\), \(p\in\cP\), cover \(\R^3\) exactly when every
+point of \(\R^3\) is at distance at most one from \(\cP\). The lower
+density of this family of balls, with any centre of observation, is at
+least \((4\pi/3)\delta_*(\cP)\), see \cite[Sections~1 and~2]{A1}. The set
+\(\cP\) is \emph{periodic} if it is invariant under the translations of
+a lattice of rank three. A periodic set has a \emph{density}, the
+number of its points per unit volume. The \emph{separation} of \(\cP\)
+is the infimum of the distances between distinct centres.
+
+As in \cite{A1}, a \emph{triangulation} of \(\R^3\) is a locally finite
+family of nondegenerate tetrahedra that covers \(\R^3\) and in which any
+two tetrahedra are disjoint or meet in a common face of both. A
+\emph{Delaunay triangulation} of \(\cP\) is a triangulation whose vertex
+set is \(\cP\) and in which the open circumball of each tetrahedron
+contains no centre. If the unit balls cover and the separation is
+positive, such a triangulation exists, and every tetrahedron in it has
+circumradius at most one \cite[Lemma~2.3]{A1}. For the existence the
+construction recalled in \cite[Section~1]{A3} applies, since it uses
+periodicity only to make the result periodic. The \emph{degree} of an edge is the number of
+tetrahedra that contain it, called its valence in \cite{A1}. It is at
+least three.
+
+For an edge of length \(\ell\) put
+\[
+                     T=\frac{3\ell^2}{8}.
+\]
+The six values of \(T\) in a tetrahedron of circumradius at most one
+have mean at most one, with mean equal to one for the regular
+tetrahedron of circumradius one. The Delaunay tetrahedra of the
+body-centred cubic lattice with covering radius one have two opposite
+edges of length \(4/\sqrt5\), where \(T=6/5\), and four edges of length
+\(\sqrt{12/5}\), where \(T=9/10\). We call a tetrahedron
+\emph{intermediate} if all six of its values of \(T\) lie in the open
+interval \((.763,\,1.2)\). In terms of lengths, all six edges are
+strictly longer than \(\sqrt{763/375}=1.42641\ldots\) and strictly
+shorter than \(4/\sqrt5=1.78885\ldots\). Decimal numbers such as
+\(.763\) are exact rational numbers throughout the paper.
+
+\subsection*{Results}
+Let \(\Lambda_3\) denote the body-centred cubic lattice scaled to
+covering radius one. Its density is \(5\sqrt5/32\), and
+\((4\pi/3)\cdot5\sqrt5/32=d_B\).
+
+\begin{theorem}\label{thm:main}
+Let the unit balls centred at the points of \(\cP\subset\R^3\) cover
+\(\R^3\), and let the separation of \(\cP\) be at least
+\(\sqrt{26/15}=1.31656\ldots\), so that \(T\ge.650\) for every pair of
+centres. Suppose that \(\cP\) has a Delaunay triangulation in which
+every intermediate tetrahedron has at most four edges of degree five.
+Then
+\[
+                 \delta_*(\cP)\ \ge\ \frac{5\sqrt5}{32},
+\]
+so the covering has lower density at least \(5\sqrt5\,\pi/24\). If in
+addition \(\cP\) is periodic and its density equals \(5\sqrt5/32\), then
+\(\cP\) is congruent to \(\Lambda_3\).
+\end{theorem}
+
+A tetrahedron with an edge of length at most \(\sqrt{763/375}\) or at
+least \(4/\sqrt5\) is not intermediate, and Theorem~\ref{thm:main}
+imposes no condition on the degrees of its edges. The tetrahedra of
+\(\Lambda_3\) are of this kind. In particular the following simpler
+condition suffices.
+
+\begin{corollary}\label{cor:four}
+Let \(\cP\) be as in the first sentence of Theorem~\ref{thm:main}.
+If \(\cP\) has a Delaunay triangulation in which every tetrahedron has
+at most four edges of degree five, then the conclusions of
+Theorem~\ref{thm:main} hold. This is the case if no edge has degree
+five.
+\end{corollary}
+
+The hypothesis of Theorem~\ref{thm:main} also holds if every edge of
+degree five has \(T\le.763\) or \(T\ge1.2\), since an intermediate
+tetrahedron then has no edge of degree five.
+
+By a theorem of B\"or\"oczky \cite{Bo} the ratio of the covering radius
+to half the separation is at least \(\sqrt{5/3}\) for every point set in
+\(\R^3\) of positive separation and finite covering radius, with equality
+only for the body-centred cubic lattice. For a
+covering by unit balls the separation is therefore at most
+\(\sqrt{12/5}=1.5491\ldots\), the value for \(\Lambda_3\). In terms of
+\(T\) the separation hypothesis of Theorem~\ref{thm:main} admits the
+range \([.650,\,.9]\) of the possible range \((0,.9]\).
+
+Pentagonal Voronoi faces also play a part in the results on this
+ratio. In three dimensions they are dual to edges of degree five when
+all Delaunay cells are tetrahedra. For a ratio at most \(\sqrt{5/3}\),
+B\"or\"oczky shows that some Voronoi cell has a hexagonal face,
+ruling out in particular a tiling by cells whose twelve faces are all
+pentagons \cite[p.~87, using Lemmas~2 and~3]{Bo}. In dimension four Eriksson \cite{E2} gave the
+lower bound \(\sqrt{242/141}\) for the ratio, which exceeds
+\(\sqrt{5/3}\). There the case left after the local estimates is that
+every two-dimensional face of the Voronoi cells in a large cube is a
+pentagon, and it is excluded by a signed count over the faces of the
+cells \cite[Corollary~8 and Section~7]{E2}. Tolmachev \cite{T} gave the
+lower bound \(\sqrt{42}/5\) for the ratio in dimension four, using an
+angular charge on the triangles of the Delaunay triangulation and an
+incidence identity that forces many triangles of degree four.
+
+The hypothesis on degrees holds for every lattice. By classical results
+of Selling and Voronoi, every lattice in \(\R^3\) has an obtuse
+superbase \cite[Lemma~10.1]{A1}, and the triangulation defined by such
+a superbase is a Delaunay triangulation of the lattice in which every
+edge has degree four or six \cite[Lemmas 3.1, 3.2 and~8.2]{A1}. For a
+generic lattice the number of sides of a face of the Voronoi cell is
+the degree of the corresponding Delaunay edge, and the statement on
+the degrees becomes the classical fact that the Voronoi cell is
+combinatorially a truncated octahedron, with six quadrilateral and
+eight hexagonal faces \cite[Section~8]{CS}.
+For a lattice with covering radius one and separation at least
+\(\sqrt{26/15}\), Theorem~\ref{thm:main} therefore asserts a case of
+Bambah's theorem.
+
+By \cite[Remark~8.7]{A1} the bound \(\delta_*(\cP)\ge5\sqrt5/32\)
+holds, with no assumption on the separation, whenever \(\cP\) is the
+vertex set of a triangulation whose tetrahedra lie in unit balls and
+which has a set of marked edges with the following properties. Every tetrahedron has
+exactly two marked edges, and these are opposite. Every marked edge has
+degree at most four, and every vertex lies on at most six marked edges.
+Such a triangulation has no edge of degree five. Indeed, let \(pq\) be
+an unmarked edge and let \(c_1,\dots,c_k\) be the cycle of the other
+vertices of the tetrahedra around it. In the tetrahedron with vertices
+\(p,q,c_i,c_{i+1}\) the marked edges are either \(pc_i\) and
+\(qc_{i+1}\), or \(qc_i\) and \(pc_{i+1}\). So exactly one of the edges
+\(pc_i\) and \(qc_i\) is marked, and the marked one meets \(p\) and
+\(q\) alternately along the cycle. Hence \(k\) is even. For Delaunay
+triangulations of the centres of unit-ball coverings at separation at
+least \(\sqrt{26/15}\) the hypothesis
+of Theorem~\ref{thm:main} is therefore weaker than the existence of
+such a marking. It is strictly weaker, since the triangulation of C15
+described below satisfies it and has edges of degree five.
+
+The next statement allows intermediate tetrahedra with five or six
+edges of degree five, at a price. For a finite family \(\mathcal F\) of
+tetrahedra of a triangulation, order the six values of \(T\) of each
+member \(H\) as \(T_{(1)}\le\dots\le T_{(6)}\), let \(f(H)\) be the
+number of its edges of degree five, and put
+\begin{equation}\label{eq:counts}
+ \begin{gathered}
+ C=\#\{H\in\mathcal F:\ T_{(1)}\le.75\},\qquad
+ J=\#\{H\in\mathcal F:\ T_{(1)}\le.75,\ T_{(4)}\le.925,\ T_{(6)}\le1.10\},\\
+ E=\sum_{H\in\mathcal F\text{ intermediate}}\max(f(H)-4,\,0).
+ \end{gathered}
+\end{equation}
+
+\begin{theorem}\label{thm:count}
+Let the unit balls centred at \(\cP\) cover \(\R^3\), let the
+separation of \(\cP\) be at least \(\sqrt{26/15}\), and let \(\cD\) be a
+Delaunay triangulation of \(\cP\).
+\begin{enumerate}
+\item[(i)] For \(x\in\R^3\) and \(r>0\) let \(C,J,E\) be the numbers
+ \eqref{eq:counts} for the family of the tetrahedra of \(\cD\) that
+ meet \(B(x,r)\). If
+ \[
+   \sup_{x\in\R^3}\ \max\bigl(55E-2(C-J)-220J,\ 0\bigr)=o(r^3)
+   \qquad(r\to\infty),
+ \]
+ then \(\delta_*(\cP)\ge5\sqrt5/32\).
+\item[(ii)] Let \(\cD\) be invariant under a lattice \(\Gamma\) of
+ translations, and let \(C,J,E\) be the numbers \eqref{eq:counts} for a
+ set of representatives of the tetrahedra of \(\cD\) modulo \(\Gamma\).
+ If
+ \[
+                     2(C-J)+220J\ \ge\ 55E ,
+ \]
+ then the density of \(\cP\) is at least \(5\sqrt5/32\), with equality
+ only if \(\cP\) is congruent to \(\Lambda_3\).
+\end{enumerate}
+\end{theorem}
+
+Under the hypothesis of Theorem~\ref{thm:main} we have \(E=0\), so
+part~(i) contains the density bound of that theorem. One tetrahedron
+counted by \(J\) offsets four units of \(E\).
+
+The Frank--Kasper structures \cite{FK1,FK2} are a natural test, since
+their tetrahedra are close to regular and most of their edges have
+degree five. For the structures A15 and C15 scaled to covering radius
+one, with their Delaunay triangulations, an exact computation described
+in Section~\ref{sec:deficit} gives the following. In A15 the separation
+is \(\sqrt{48}/5\), with least \(T\) equal to \(18/25\), and there are
+46 tetrahedra per cubic period. Sixteen of them are intermediate and
+have six edges of degree five, so the hypothesis of
+Theorem~\ref{thm:main} fails. Here \((C,J,E)=(30,24,32)\), and the
+criterion of Theorem~\ref{thm:count}(ii) holds, since
+\(12+5280\ge1760\). In C15 the least \(T\) is \(72/97\), every one of the
+136 tetrahedra per period has an edge with \(T\le.75\), and
+\((C,J,E)=(136,8,0)\). The densities of these two coverings are known
+exactly, \(1.5744\ldots\) and \(1.5954\ldots\), see Pullagurla
+\cite[Theorem~1]{P}. The examples show that the counting form reaches
+triangulations with many edges of degree five.
+
+\subsection*{Limits}
+The unrestricted conjecture remains open.
+Theorem~\ref{thm:count}(i) can be read as a statement about a possible
+counterexample. Suppose that the unit balls centred at \(\cP\) cover
+\(\R^3\), that the separation is at least \(\sqrt{26/15}\) and that
+\(\delta_*(\cP)<5\sqrt5/32\), as is the case if the covering has lower
+density less than \(d_B\). Then for every Delaunay triangulation of
+\(\cP\) there are a number \(c>0\) and balls \(B(x,r)\) of arbitrarily
+large radius for which the numbers \(C,J,E\) of
+Theorem~\ref{thm:count}(i) satisfy
+\[
+                 55E-2(C-J)-220J\ \ge\ c\,r^3 .
+\]
+In these balls the intermediate tetrahedra with five or six edges of
+degree five form a positive proportion of all tetrahedra, and they are
+not balanced by tetrahedra with a short edge.
+Theorems~\ref{thm:main} and \ref{thm:count} do not establish the
+density bound in this situation or when the separation is smaller than
+\(\sqrt{26/15}\). The first restriction comes from the local inequality
+itself. With the prices used here it fails for the regular
+tetrahedron of circumradius one with five labels five and one label six, and
+for a tetrahedron with five labels five whose shortest edge has
+\(T=.764\) (Section~\ref{sec:check}). The value \(.650\) is not claimed to be
+optimal for the method.
+
+Both obstructions in Section~\ref{sec:limits} concern the local test
+\eqref{eq:test} on tetrahedra completable separately at each edge.
+The prices \(P_k(T,t)\) depend only on the degree, length and dihedral
+angle at that edge, with \(P_6(T,t)\le0\) for \(t\le\pi/3\).
+For required separation \(\sigma\le\sqrt{10/7}=1.1952\ldots\),
+Proposition~\ref{prop:ceiling1} gives the ceiling \(1.448422\ldots\)
+for labels four and six under the stated majorant for \(P_4(15/14,t)\).
+For \(\sigma\le\sqrt{8/15}\), Proposition~\ref{prop:ceiling2} gives
+the ceiling \(1.462422\ldots\) for labels three and six. Here each
+price must have nonpositive sum around every fan of its degree and
+\(P_6(1,t)\) must be nondecreasing for \(0<t\le\pi/3\).
+These obstructions leave open the interval between \(\sqrt{10/7}\)
+and \(\sqrt{26/15}\) for prices of the form \eqref{eq:prices}.
+A limit of the same kind for the counting argument of \cite{A0}
+is proved in Section~6 of that paper.
+The charges of Light \cite[Section~5]{Light} are not of the form
+treated in either test, since they use marks shared across faces and
+edge grades that can differ from the degrees.
+
+A tetrahedron on which the local inequality fails is far from flat
+(Proposition~\ref{prop:compact}). In Section~\ref{sec:fans} we answer a
+related geometric question, which does not involve prices. In the local fans considered there the five
+tetrahedra have a uniform positive lower bound on their volumes
+exactly when the required separation exceeds
+\(L_*=2\sqrt{(9-3\sqrt3)/(13-3\sqrt3)}=1.3963\ldots\)
+(Proposition~\ref{prop:fans}).
+
+\subsection*{Method}
+For a tetrahedron \(H\) of volume \(V\) with sum of solid angles
+\(\Omega\), the quantity \(\Omega-3d_BV\) vanishes for the
+body-centred cubic tetrahedron and is negative for the regular
+tetrahedron of circumradius one. Summing it over a triangulation gives
+\(4\pi\) per centre minus \(3d_B\) times the volume. We add to it, for each edge of \(H\), a price that depends
+on the length of the edge, on its degree and on the dihedral angle of
+\(H\) at the edge. The prices have nonpositive sum around every edge.
+It then suffices to prove that the corrected quantity is nonnegative
+for every tetrahedron that can occur, for the degrees that can occur.
+Local inequalities of this kind, with terms in the dihedral angles
+whose sums around an edge are controlled, are a standard device in the
+theory of sphere packings, see for instance \cite[Section~3]{H}.
+Here the prices are piecewise linear in \(T\) and in the
+angle, with different functions for the degrees three, four, five and
+at least six, and they are sharp at the body-centred cubic
+tetrahedron. On the regular tetrahedron of circumradius one the local
+inequality fails for six labels five and for five labels five and one
+label six. On the domain of Proposition~\ref{prop:local} it holds with
+at most four labels five, and for every labelling if some edge has
+\(T\le.763\) or \(T\ge1.2\).
+
+The proof of the local inequality is computer-assisted. A tetrahedron
+of circumradius at most one is described by six parameters. The domain
+is subdivided into boxes, and on each box a first-order enclosure in
+integer interval arithmetic gives a lower bound that is affine in the
+parameters for each assignment of degrees. Two parts of the domain need
+separate arguments. Near the body-centred cubic tetrahedron, where
+equality holds, we use an enclosure of second derivatives. Near flat
+tetrahedra the volume tends to zero. At separation \(\sqrt2\) a flat
+limit is a square inscribed in a unit circle, and below \(\sqrt2\)
+rectangles and other cyclic quadrilaterals occur. There we keep the square root of the
+determinant of the shape matrix as a common variable in all six
+dihedral angles, and the diagonals of the limiting quadrilateral pay
+for the losses at its sides.
+
+\subsection*{Organisation}
+Section~\ref{sec:prices} defines the prices and states the local
+inequalities (Proposition~\ref{prop:local}). Section~\ref{sec:sum}
+derives Theorems \ref{thm:main} and \ref{thm:count} from them.
+Sections \ref{sec:coord} to \ref{sec:check} prove
+Proposition~\ref{prop:local}: coordinates and necessary conditions,
+flat tetrahedra, the neighbourhood of the body-centred cubic
+tetrahedron, and the interval verification.
+Section~\ref{sec:deficit} describes the tetrahedra on which the local
+inequality can fail and the two periodic examples.
+Section~\ref{sec:limits} proves the two ceilings, and
+Section~\ref{sec:fans} treats flat tetrahedra at an edge of degree
+five. The directory \texttt{anc} contains the programs, with a file
+\texttt{README.md} that gives the commands, the expected output and
+the running times.
+
+\section{Prices and the local inequalities}\label{sec:prices}
+
+\subsection*{The score}
+Let \(H\) be a nondegenerate tetrahedron of circumradius at most one.
+Write \(V\) for its volume, \(\Omega\) for the sum of its four solid
+angles, and \(T_e\), \(t_e\) for the value of \(T\) and the interior
+dihedral angle at its edge \(e\). Put
+\begin{equation}\label{eq:Y}
+ \mu=d_B\Bigl(\frac5{12}+\frac{25}{4\pi}\Bigl(1-\frac2{\sqrt3}\Bigr)\Bigr)
+     =.159375\ldots,\qquad
+ Y(H)=\frac{\sqrt{27}}{8\mu}\,\bigl(\Omega-3d_BV\bigr).
+\end{equation}
+The constant \(\mu\) is the derivative of \(\Omega/(3V)\) along a family
+of tetrahedra through the body-centred cubic one, see
+Section~\ref{sec:coord}. Let \(D_0\) be the tetrahedron with vertices
+\[
+ (\pm2/\sqrt5,\,0,\,1/\sqrt5),\qquad (0,\,\pm2/\sqrt5,\,-1/\sqrt5).
+\]
+It has circumradius one. Its two \emph{long} edges are opposite, with
+\(T=6/5\) and dihedral angle \(\pi/2\), and its four \emph{short} edges
+have \(T=9/10\) and dihedral angle \(\pi/3\). Its volume is
+\(16/(15\sqrt5)\), and the Delaunay tetrahedra of \(\Lambda_3\) are
+congruent to it \cite[Section~1]{A1}. Since
+\(\Omega(D_0)=2\pi/3\), we have \(Y(D_0)=0\).
+
+\subsection*{The table}
+Table~\ref{tab:prices} defines eight functions
+\(g_3,g_4,g_4',g_4'',g_5,g_5',g_6,g_7\) of \(T\in[.6,\,1.5]\). Each is
+continuous and is linear between consecutive \emph{knots}. The knots
+are the multiples of \(.025\) from \(.600\) to \(1.500\) together with
+\(.8875\) and \(.9125\). All eight functions vanish at the knots up to
+\(.750\). At the other knots their values are the entries of the table
+divided by \(10^6\), with one exception. At the three knots
+\(T=.9+j/80\), \(j=-1,0,1\), the value of \(g_6\) is
+\begin{equation}\label{eq:b6}
+ g_6\Bigl(\frac9{10}+\frac j{80}\Bigr)=b_6+\frac{.228049}{2}\,j,
+ \qquad
+ b_6=\frac{\sqrt3}{2}\,b_4+\frac{48\sqrt2}{25}\sqrt{.9}\,(.15),
+ \qquad b_4=.304853 .
+\end{equation}
+Here \(b_6=.650402\ldots\), and the table shows the three rounded values
+with an asterisk. The file \texttt{anc/table.dat} contains the integers
+of the table, including the rows of zeros. The function \(g_7\) is used
+only in Remark~\ref{rem:seven}.
+
+\begin{table}[ht]
+\centering
+\caption{The weights, in units of \(10^{-6}\). All entries vanish for
+\(10^4T\le7500\).}\label{tab:prices}
+\footnotesize
+\begin{tabular}{rrrrrrrrr}
+\toprule
+\(10^4T\) & \(g_3\) & \(g_4\) & \(g_4'\) & \(g_4''\) & \(g_5\) & \(g_5'\) & \(g_6\) & \(g_7\)\\
+\midrule
+\(7750\) & \(-50000\) & \(-62500\) & \(0\) & \(0\) & \(-47500\) & \(0\) & \(0\) & \(175000\)\\
+\(8000\) & \(-100000\) & \(-125000\) & \(0\) & \(0\) & \(-95000\) & \(0\) & \(0\) & \(321188\)\\
+\(8250\) & \(-150000\) & \(-187500\) & \(0\) & \(0\) & \(-142500\) & \(0\) & \(80477\) & \(458665\)\\
+\(8500\) & \(-200000\) & \(-250000\) & \(0\) & \(0\) & \(-310732\) & \(0\) & \(247298\) & \(573304\)\\
+\(8750\) & \(-250000\) & \(-312500\) & \(0\) & \(0\) & \(-465741\) & \(0\) & \(422354\) & \(684009\)\\
+\(8875\) & \(-275000\) & \(-343750\) & \(0\) & \(0\) & \(-496163\) & \(0\) & \(536378^*\) & \(759941\)\\
+\(9000\) & \(-300000\) & \(-375000\) & \(0\) & \(0\) & \(-526585\) & \(0\) & \(650403^*\) & \(835343\)\\
+\(9125\) & \(-325000\) & \(-406250\) & \(0\) & \(0\) & \(-544982\) & \(0\) & \(764427^*\) & \(891834\)\\
+\(9250\) & \(-350000\) & \(-437500\) & \(0\) & \(0\) & \(-563380\) & \(0\) & \(804147\) & \(966527\)\\
+\(9500\) & \(-400000\) & \(-500000\) & \(0\) & \(0\) & \(-435182\) & \(0\) & \(896641\) & \(1072713\)\\
+\(9750\) & \(-450000\) & \(-562500\) & \(0\) & \(0\) & \(-194708\) & \(0\) & \(988020\) & \(1152690\)\\
+\(10000\) & \(-500000\) & \(-600000\) & \(0\) & \(0\) & \(56928\) & \(0\) & \(900549\) & \(1050641\)\\
+\(10250\) & \(-550000\) & \(-600000\) & \(0\) & \(0\) & \(319655\) & \(0\) & \(755981\) & \(881978\)\\
+\(10500\) & \(-600000\) & \(-600000\) & \(0\) & \(0\) & \(373884\) & \(229904\) & \(834703\) & \(973821\)\\
+\(10750\) & \(-650000\) & \(-600000\) & \(0\) & \(0\) & \(504517\) & \(337318\) & \(914964\) & \(1067458\)\\
+\(11000\) & \(-700000\) & \(-600000\) & \(0\) & \(0\) & \(811967\) & \(0\) & \(996737\) & \(1162860\)\\
+\(11250\) & \(-750000\) & \(-600000\) & \(0\) & \(0\) & \(657220\) & \(0\) & \(1080000\) & \(1260000\)\\
+\(11500\) & \(-800000\) & \(-490000\) & \(0\) & \(0\) & \(427090\) & \(0\) & \(1164730\) & \(1358852\)\\
+\(11750\) & \(-850000\) & \(-250359\) & \(191399\) & \(0\) & \(170000\) & \(0\) & \(1250904\) & \(1459388\)\\
+\(12000\) & \(-850000\) & \(-12915\) & \(317768\) & \(0\) & \(36000\) & \(0\) & \(1338503\) & \(1561587\)\\
+\(12250\) & \(-590036\) & \(-1\) & \(527788\) & \(140879\) & \(36000\) & \(0\) & \(1427506\) & \(1665424\)\\
+\(12500\) & \(-348427\) & \(206031\) & \(0\) & \(138177\) & \(30000\) & \(0\) & \(1517893\) & \(1770876\)\\
+\(12750\) & \(-24924\) & \(98959\) & \(0\) & \(0\) & \(11533\) & \(0\) & \(1609647\) & \(1877922\)\\
+\(13000\) & \(14749\) & \(6868\) & \(0\) & \(0\) & \(5723\) & \(0\) & \(1702749\) & \(1986541\)\\
+\(13250\) & \(10196\) & \(6573\) & \(0\) & \(0\) & \(5478\) & \(0\) & \(1797182\) & \(2096713\)\\
+\(13500\) & \(51577\) & \(34385\) & \(0\) & \(0\) & \(27376\) & \(0\) & \(1892929\) & \(2208418\)\\
+\(13750\) & \(189891\) & \(126594\) & \(0\) & \(0\) & \(31762\) & \(0\) & \(1989975\) & \(2321638\)\\
+\(14000\) & \(301907\) & \(201271\) & \(0\) & \(0\) & \(123665\) & \(0\) & \(2088303\) & \(2436354\)\\
+\(14250\) & \(454226\) & \(302817\) & \(0\) & \(0\) & \(272832\) & \(0\) & \(2187900\) & \(2552550\)\\
+\(14500\) & \(524681\) & \(349787\) & \(0\) & \(0\) & \(285636\) & \(0\) & \(2288750\) & \(2670209\)\\
+\(14750\) & \(506322\) & \(337548\) & \(0\) & \(0\) & \(300000\) & \(0\) & \(2390839\) & \(2789313\)\\
+\(15000\) & \(625000\) & \(375000\) & \(0\) & \(0\) & \(375000\) & \(0\) & \(2494153\) & \(2909846\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For \(k=4,5\) and \(c\ge0\) define the clipped angle
+\[
+ \phi_{k,c}(t)=\max\bigl(-(k-1)c,\ \min(c,\ t-2\pi/k)\bigr).
+\]
+The \emph{prices} are
+\begin{equation}\label{eq:prices}
+ \begin{aligned}
+ G_3(T,t)&=g_3(T)\,(t-2\pi/3),\\
+ G_4(T,t)&=g_4(T)\,(t-\pi/2)+g_4'(T)\,\phi_{4,.012}(t)
+                         +g_4''(T)\,\phi_{4,.045}(t),\\
+ G_5(T,t)&=g_5(T)\,(t-2\pi/5)+g_5'(T)\,\phi_{5,.028}(t),\\
+ G_6(T,t)&=g_6(T)\,(t-\pi/3).
+ \end{aligned}
+\end{equation}
+The functions \(g_4',g_4'',g_5',g_6\) are nonnegative. The functions
+\(g_3,g_4,g_5\) take both signs. All three are negative at \(T=.9\) and
+positive throughout \([1.3,1.5]\).
+
+\begin{lemma}\label{lem:fan}
+Let an edge of a triangulation of \(\R^3\) have degree \(n\) and
+parameter \(T\in[.6,1.5]\), and let \(t_1,\dots,t_n\) be the dihedral
+angles at this edge of the tetrahedra that contain it. Put
+\(k=\min(n,6)\). Then
+\[
+                    \sum_{i=1}^nG_k(T,t_i)\ \le\ 0 .
+\]
+\end{lemma}
+
+\begin{proof}
+The angles add up to \(2\pi\). For \(n=k\le5\) the terms
+\(t_i-2\pi/k\) add up to zero. For \(n\ge6\) the terms \(t_i-\pi/3\)
+add up to \(2\pi-n\pi/3\le0\) and \(g_6\ge0\). It remains to see
+that \(\sum_i\phi_{k,c}(t_i)\le0\) for \(n=k\in\{4,5\}\). If some term
+equals \(-(k-1)c\), the other \(k-1\) terms are at most \(c\) each.
+Otherwise every term is at most \(t_i-2\pi/k\), and these add up to
+zero.
+\end{proof}
+
+\subsection*{The local inequalities}
+A \emph{labelling} of \(H\) assigns to each edge \(e\) a label
+\(k_e\in\{3,4,5,6\}\). For a tetrahedron of a triangulation the
+\emph{actual} label of an edge of degree \(n\) is \(\min(n,6)\). The
+\emph{score} of a labelled tetrahedron is
+\begin{equation}\label{eq:S}
+              S(H)=Y(H)+\sum_eG_{k_e}(T_e,t_e),
+\end{equation}
+where the sum is over the six edges. Order the six values \(T_e\) as
+\(T_{(1)}\le\dots\le T_{(6)}\) and let \(f\) be the number of edges with
+label five.
+
+\begin{proposition}\label{prop:local}
+Let \(H\) be a nondegenerate tetrahedron of circumradius at most one
+with \(T_e\ge.650\) for all six edges, with any labelling.
+\begin{enumerate}
+\item[(a)] If \(f\le4\), then \(S(H)\ge0\).
+\item[(b)] If \(T_{(1)}\le.763\), then \(S(H)>0\).
+\item[(c)] If \(T_{(6)}\ge1.2\), then \(S(H)\ge0\).
+\item[(d)] If \(T_{(1)}\le.75\), then \(S(H)>.004\).
+\item[(e)] If \(T_{(1)}\le.75\), \(T_{(4)}\le.925\) and
+ \(T_{(6)}\le1.10\), then \(S(H)>.440\).
+\item[(f)] If \(f\le5\), then \(S(H)>-.110\).
+\item[(g)] In all cases \(S(H)>-.220\).
+\end{enumerate}
+Equality holds in \textup{(a)} or in \textup{(c)} only if \(H\) is
+congruent to \(D_0\), with label \(4\) on its two long edges and
+label \(6\) on its four short edges.
+\end{proposition}
+
+Parts (b) to (e) and (g) hold for all \(4^6\) labellings. The
+hypothesis of (b) cannot be weakened to \(T_{(1)}\le.764\) for these
+prices, and (a) fails for some labellings with \(f=5\), by the examples
+in Section~\ref{sec:check}. We make
+no claim that the constants in (d) to (g) are best possible. The table
+was found by linear programming over sampled tetrahedra. The search
+plays no part in the proof, and we do not claim that the separation
+\(\sqrt{26/15}\) is the least for which a table of this form exists.
+
+For a tetrahedron of a Delaunay triangulation as in
+Theorem~\ref{thm:count}, with its actual labels,
+Proposition~\ref{prop:local} gives
+\begin{equation}\label{eq:classes}
+ S(H)\ \ge\
+ \begin{cases}
+  .440 & \text{if \(H\) is counted by \(J\)},\\
+  .004 & \text{if \(H\) is counted by \(C\) and not by \(J\)},\\
+  -.110\,\max(f(H)-4,0) & \text{if \(H\) is intermediate},\\
+  0 & \text{otherwise.}
+ \end{cases}
+\end{equation}
+Indeed an intermediate tetrahedron has \(T_{(1)}>.763\), so it is not
+counted by \(C\), and (a), (f), (g) apply to it. A tetrahedron that is
+neither intermediate nor counted by \(C\) has \(T_{(1)}\le.763\) or
+\(T_{(6)}\ge1.2\), and (b) or (c) applies. In every case the inequality
+\eqref{eq:classes} is strict unless \(H\) is congruent to \(D_0\) with
+label \(4\) on the long edges and label \(6\) on the short edges.
+
+\section{Summation}\label{sec:sum}
+
+In this section the unit balls centred at \(\cP\) cover \(\R^3\), the
+separation of \(\cP\) is at least \(\sqrt{26/15}\), \(\cD\) is a Delaunay
+triangulation of \(\cP\), and every tetrahedron of \(\cD\) carries its
+actual labels. Every tetrahedron of \(\cD\) has circumradius at most one,
+hence diameter at most two, and \(T_e\in[.650,\,1.5]\) for all its
+edges. For \(x\in\R^3\) and \(r>0\) let \(\mathcal F(x,r)\) be the family
+of the tetrahedra of \(\cD\) that meet \(B(x,r)\).
+
+\begin{lemma}\label{lem:sum}
+There is an absolute constant \(c_1\) such that for all \(x\in\R^3\) and
+\(r\ge1\)
+\[
+ 4\pi N(x,r+2)\ \ge\ 4\pi d_B\,r^3
+   +\frac{8\mu}{\sqrt{27}}\sum_{H\in\mathcal F(x,r)}S(H)-c_1r^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+The members of \(\mathcal F=\mathcal F(x,r)\) cover \(B(x,r)\) and lie in
+\(B(x,r+2)\). Their volumes add up to at least \((4\pi/3)r^3\). Their
+vertices are centres in \(B(x,r+2)\), and at each vertex the solid
+angles of distinct tetrahedra do not overlap. By \eqref{eq:Y} and
+\eqref{eq:S},
+\[
+ 4\pi N(x,r+2)\ \ge\sum_{H\in\mathcal F}\Omega(H)
+ =\sum_{H\in\mathcal F}3d_BV(H)
+  +\frac{8\mu}{\sqrt{27}}\sum_{H\in\mathcal F}
+     \Bigl(S(H)-\sum_{e\subset H}G_{k_e}(T_e,t_e)\Bigr).
+\]
+Collect the prices edge by edge. If all tetrahedra around an edge
+belong to \(\mathcal F\), the prices at this edge have nonpositive sum
+by Lemma~\ref{lem:fan}. Otherwise some tetrahedron around the edge
+does not meet \(B(x,r)\), so both ends of the edge lie in the shell
+\(r<|y-x|\le r+2\). The open balls of radius \(.65\) about the centres
+are disjoint. Comparing volumes, the shell contains at most a constant
+times \(r^2\) centres, and every centre has fewer than \(68\) centres
+within distance two. Hence there are at most a constant times \(r^2\)
+such edges, each in fewer than \(68\) tetrahedra. The prices are bounded
+in absolute value by a constant, since the weights are bounded and the
+angles lie in \((0,\pi)\).
+\end{proof}
+
+\begin{proof}[Proof of the density bounds]
+We assume Proposition~\ref{prop:local}. Let \(C,J,E\) be the numbers
+\eqref{eq:counts} for the family \(\mathcal F(x,r)\). By
+\eqref{eq:classes},
+\begin{equation}\label{eq:sumS}
+ \sum_{H\in\mathcal F(x,r)}S(H)\ \ge\ .004\,(C-J)+.440\,J-.110\,E
+    =\frac{2(C-J)+220J-55E}{500}.
+\end{equation}
+Under the hypothesis of Theorem~\ref{thm:count}(i) the right side is at
+least \(-o(r^3)\) uniformly in \(x\). Lemma~\ref{lem:sum} gives
+\(N(x,r+2)\ge d_Br^3-o(r^3)\) uniformly in \(x\), which is
+\(\delta_*(\cP)\ge3d_B/(4\pi)=5\sqrt5/32\). Under the hypothesis of
+Theorem~\ref{thm:main} we have \(E=0\), so this proves its first
+assertion as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}(ii)]
+Let \(\Sigma\) be the sum of \(S(H)\) over a set of representatives of
+the tetrahedra modulo \(\Gamma\), and let \(v_\Gamma\) be the volume of a
+fundamental domain of \(\Gamma\). As in \eqref{eq:sumS},
+\(500\,\Sigma\ge2(C-J)+220J-55E\ge0\). The family \(\mathcal F(x,r)\)
+contains \((4\pi/3)r^3/v_\Gamma+O(r^2)\) translates of each
+representative, and the scores are bounded, so the sum of \(S(H)\) over
+\(\mathcal F(x,r)\) is \((4\pi/3)r^3\Sigma/v_\Gamma+O(r^2)\). If \(\cP\) has
+density \(\delta\), then \(N(x,r+2)=(4\pi/3)\delta r^3+O(r^2)\).
+Lemma~\ref{lem:sum} yields
+\[
+   \frac{4\pi}{3}\,\delta\ \ge\ d_B+\frac{8\mu}{3\sqrt{27}}\,
+   \frac{\Sigma}{v_\Gamma}\ \ge\ d_B .
+\]
+If \(\delta=5\sqrt5/32\), then \(\Sigma=0\). Since \eqref{eq:classes}
+is strict for every tetrahedron that is not congruent to \(D_0\) with
+label \(4\) on the long edges and \(6\) on the short edges, all
+tetrahedra of \(\cD\) are of this kind. Around a long edge all dihedral
+angles are \(\pi/2\), so its degree is four, and around a short edge
+they are \(\pi/3\), so its degree is six. Thus \(\cD\) is of bcc type in
+the sense of \cite{A1}, its edges of degree four being the long edges,
+and \cite[Lemma~8.4]{A1} shows that \(\cP\) is congruent to
+\(\Lambda_3\).
+\end{proof}
+
+\begin{proof}[Proof of the last assertion of Theorem~\ref{thm:main}]
+Let \(\cP\) be invariant under a lattice \(\Gamma\) and have density
+\(5\sqrt5/32\). The triangulation \(\cD\) need not be periodic. Call a
+tetrahedron of \(\cD\) \emph{standard} if it is congruent to \(D_0\) with
+label \(4\) on its long edges and \(6\) on its short edges. Up to
+translations by \(\Gamma\) there are only finitely many tetrahedra with
+vertices in \(\cP\) and circumradius at most one, and there are
+finitely many labellings. Under the hypothesis of
+Theorem~\ref{thm:main} every score is nonnegative by
+\eqref{eq:classes}, so there is \(c_0>0\) with \(S(H)\ge c_0\) for
+every tetrahedron of \(\cD\) that is not standard. Let \(n(x,r)\) be the
+number of such tetrahedra in \(\mathcal F(x,r)\). Since
+\(N(x,r+2)=d_Br^3+O(r^2)\), Lemma~\ref{lem:sum} gives
+\(n(x,r)\le c_2r^2\) for all \(x\) and all \(r\ge1\), with a constant
+\(c_2\).
+
+We claim that for every \(m\ge1\) there is a ball \(B(y_m,m)\) such
+that all tetrahedra of \(\cD\) meeting it are standard. Otherwise
+choose of the order of \((r/m)^3\) disjoint balls of radius \(m\)
+inside \(B(x,r)\). Each meets a tetrahedron that is not standard, and
+a tetrahedron, of diameter at most two, meets at most \(64\) disjoint
+balls of radius \(m\). This contradicts \(n(x,r)\le c_2r^2\) for large
+\(r\).
+
+Translate \(\cD\) and the ball by an element of \(\Gamma\) to a
+triangulation \(\cD_m\) and a ball \(B(y_m',m)\) with \(y_m'\) in a
+fixed fundamental parallelepiped of \(\Gamma\). Each \(\cD_m\) is a
+Delaunay triangulation of \(\cP\), and all its tetrahedra meeting
+\(B(y_m',m)\) are standard.
+A bounded set meets only finitely many tetrahedra with vertices in
+\(\cP\) and circumradius at most one. By a diagonal argument there is
+a subsequence along which, for every bounded set, the family of the
+members of \(\cD_m\) meeting that set is eventually constant. The
+tetrahedra that belong to all but finitely many terms of the
+subsequence form a triangulation \(\cD_\infty\) of \(\R^3\) with vertex
+set \(\cP\), since each defining property of a triangulation can be
+verified on bounded sets. Every tetrahedron of \(\cD_\infty\) is
+congruent to \(D_0\), because every bounded set is contained in
+\(B(y_m',m)\) for large \(m\). As in the preceding proof,
+\(\cD_\infty\) is of bcc type with the long edges of degree four, and
+\cite[Lemma~8.4]{A1} shows that \(\cP\) is congruent to \(\Lambda_3\).
+\end{proof}
+
+Corollary~\ref{cor:four} is a special case of Theorem~\ref{thm:main}.
+The rest of the paper proves Proposition~\ref{prop:local}.
+
+\section{Coordinates and necessary conditions}\label{sec:coord}
+
+\subsection*{The shape matrix}
+Let \(H\) be a nondegenerate tetrahedron with circumcentre at the
+origin. As in \cite[Section~4]{A0} we use the four sign vectors
+\[
+ \eps_0=(+,+,+),\quad\eps_1=(+,-,-),\quad\eps_2=(-,+,-),\quad
+ \eps_3=(-,-,+).
+\]
+There are a vector \(b\) and an invertible linear map \(F\) such that
+the vertices of \(H\) are \(b+F\eps_i/\sqrt3\). Put \(M=F^tF\) and
+index the coordinates by \(0,1,2\). After a permutation of the
+coordinates and a change of sign of two coordinates, operations which
+preserve the set of the four sign vectors, we can write
+\begin{equation}\label{eq:M}
+ M=\begin{pmatrix}A&r&q\\ r&B-w&p\\ q&p&B+w\end{pmatrix},\qquad
+ A\le B-w,\quad w\ge0,\quad p\ge0,\quad q\ge0 .
+\end{equation}
+Indeed the permutation orders the diagonal, and changing the signs of
+two coordinates changes the signs of two of the three off-diagonal
+entries. Put
+\[
+ \begin{gathered}
+ a=(a_0,a_1,a_2)=(A,\,B-w,\,B+w),\qquad c=(c_0,c_1,c_2)=(p,q,r),\\
+ \delta=1-\frac{\tr M}3,\qquad D=\det M ,
+ \end{gathered}
+\]
+so that \(c_i=M_{jk}\) for \(\{i,j,k\}=\{0,1,2\}\) and
+\(B=(3-3\delta-A)/2\). The six parameters are
+\((A,\delta,w,p,q,r)\). We have
+\begin{equation}\label{eq:det}
+ D=A(B^2-w^2-p^2)-(B-w)q^2-(B+w)r^2+2pqr,\qquad
+ 3V=\frac{8}{\sqrt{27}}\sqrt D ,
+\end{equation}
+the second because the tetrahedron with vertices \(\eps_i/\sqrt3\) is
+regular of circumradius one and volume \(8/(9\sqrt3)\).
+
+The product of two distinct components of a sign vector \(\eps_i\) is
+its third component. Hence
+\(\eps_i^tM\eps_i=\tr M+2\,\eps_i\cdot c\) and
+\[
+ |b+F\eps_i/\sqrt3|^2=|b|^2+\frac{\tr M}3
+   +\frac2{\sqrt3}\,\eps_i\cdot\Bigl(F^tb+\frac c{\sqrt3}\Bigr).
+\]
+These four numbers are equal, and the \(\eps_i\) span \(\R^3\) and add
+up to zero. Therefore \(F^tb=-c/\sqrt3\), so \(3|b|^2=c^tM^{-1}c\), and
+the squared circumradius is \(|b|^2+1-\delta\). A circumradius at most
+one means
+\begin{equation}\label{eq:sphere}
+                     c^tM^{-1}c\ \le\ 3\delta .
+\end{equation}
+In particular \(\delta\ge0\).
+
+\subsection*{Edges and angles}
+For \(i\in\{0,1,2\}\), with \((i,j,k)\) a cyclic permutation of
+\((0,1,2)\), and for \(\sigma=\pm1\), the two vertices whose sign vectors
+have \(i\)-th component \(\sigma\) differ by \(\pm2F(e_j+\sigma e_k)/\sqrt3\),
+where \(e_0,e_1,e_2\) is the standard basis. This gives the six edges,
+in three opposite pairs. For the edge \((i,\sigma)\) put
+\begin{equation}\label{eq:TP}
+ \begin{aligned}
+ T&=\frac{a_j+a_k}2+\sigma c_i,\\
+ P&=a_i(a_j+a_k)-a_ja_k+c_i^2-c_j^2-c_k^2+2\sigma(a_ic_i-c_jc_k).
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}\label{lem:angle}
+The edge \((i,\sigma)\) has parameter \(T\) given by \eqref{eq:TP} and
+interior dihedral angle
+\[
+          t=\atantwo\bigl(\sqrt{8DT},\,P\bigr)\in(0,\pi),
+\]
+that is, \(\sin t\) and \(\cos t\) are proportional to
+\(\sqrt{8DT}\) and \(P\) with a positive factor.
+\end{lemma}
+
+\begin{proof}
+The squared length is \((4/3)(a_j+a_k+2\sigma c_i)\), which gives \(T\).
+Write \(\langle x,y\rangle=x^tMy\), \(u=e_j+\sigma e_k\) and
+\(n_\pm=2e_i\pm(e_j-\sigma e_k)\). Up to a common sign and the factor
+\(F/\sqrt3\), the vectors \(n_\pm\) point from the midpoint of the edge
+to the two other vertices. In a Euclidean space of dimension three
+with scalar product \(\langle\cdot,\cdot\rangle\), the angle \(t\)
+between the two half-planes bounded by the line of \(u\) that contain
+\(n_+\) and \(n_-\) satisfies
+\[
+ \cos t=\frac{\langle u,u\rangle\langle n_+,n_-\rangle
+        -\langle u,n_+\rangle\langle u,n_-\rangle}{Q_+Q_-},\qquad
+ \sin t=\frac{\langle u,u\rangle^{1/2}\sqrt D\,|\det(u,n_+,n_-)|}{Q_+Q_-},
+\]
+where \(Q_\pm^2=\langle u,u\rangle\langle n_\pm,n_\pm\rangle
+-\langle u,n_\pm\rangle^2\) and the determinant is that of the
+coordinate vectors, so that \(\sqrt D\,|\det(u,n_+,n_-)|\) is the
+volume of the parallelepiped spanned by the three vectors. Here \(\langle u,u\rangle=2T\),
+\(\langle n_+,n_-\rangle=4a_i-a_j-a_k+2\sigma c_i\),
+\(\langle u,n_\pm\rangle=2(c_k+\sigma c_j)\pm(a_j-a_k)\), and the
+determinant is \(\pm8\). The numerator of \(\cos t\) is
+\[
+ (a_j+a_k+2\sigma c_i)(4a_i-a_j-a_k+2\sigma c_i)
+ -4(c_k+\sigma c_j)^2+(a_j-a_k)^2=4P,
+\]
+and the numerator of \(\sin t\) is \(8\sqrt{2TD}=4\sqrt{8DT}\).
+\end{proof}
+
+The mean of the six values of \(T\) is \(\tr M/3=1-\delta\). The two
+edges with \(i=0\), called \emph{principal}, have \(T=B\pm p\). The
+others have \(T=(A+B+w)/2\pm q\) and \(T=(A+B-w)/2\pm r\). The sum of
+the four solid angles is \(\Omega=2(\sum_et_e-2\pi)\), so by
+\eqref{eq:Y} and \eqref{eq:det}
+\begin{equation}\label{eq:Yt}
+ Y=\frac{\sqrt{27}}{4\mu}\Bigl(\sum_et_e-2\pi\Bigr)-\frac{d_B}{\mu}\sqrt D
+  =\sqrt D\,\frac{\rho(M)-d_B}{\mu},\qquad \rho=\frac{\Omega}{3V}.
+\end{equation}
+The tetrahedron \(D_0\) corresponds to
+\[
+      M_0=\operatorname{diag}(.6,\,1.2,\,1.2),\qquad \delta=w=p=q=r=0,
+\]
+with its long edges principal.
+
+\subsection*{Convexity and the tangent at the reference matrix}
+The ratio \(\rho\) is a function of \(M\) alone. It is smooth and
+convex on the cone of positive definite matrices and homogeneous of
+degree \(-3/2\). Indeed, let \(e_1',e_2',e_3'\) be the edge vectors from
+a vertex. Radial projection of the opposite face onto the unit sphere
+shows that the solid angle at this vertex divided by \(3V\) is the
+mean of \(|\sum_j\lambda_je_j'|^{-3}\) over the uniform probability on
+the simplex \(\lambda_j\ge0\), \(\sum_j\lambda_j=1\), see
+\cite[Section~4]{A0}. At the vertex
+\(i\) we have \(|\sum_j\lambda_je_j'|^2=\eta^tM\eta/3\) with
+\(\eta=\sum_j\lambda_j(\eps_j-\eps_i)\), which is linear in \(M\), and
+\(x\mapsto x^{-3/2}\) is convex.
+
+\begin{lemma}\label{lem:tangent}
+For every tetrahedron of circumradius at most one, in the coordinates
+\eqref{eq:M},
+\[
+ \frac{\rho(M)-d_B}{\mu}\ \ge\ \frac{3d_B}{2\mu}\,\delta+.4\,(B-2A),
+ \qquad \frac{3d_B}{2\mu}=13.774\ldots>13.5 .
+\]
+\end{lemma}
+
+\begin{proof}
+By convexity it suffices to identify the right side with the tangent of
+\((\rho-d_B)/\mu\) at \(M_0\). The function \(\rho\) is invariant
+under a change of sign of two coordinates and under a permutation of
+the coordinates, since these operations preserve the set of the four
+sign vectors. The sign changes and the interchange of the coordinates
+\(1,2\) fix \(M_0\). So the differential of \(\rho\) at \(M_0\) has
+the form
+\(\alpha\,\mathrm dM_{00}+\beta\,(\mathrm dM_{11}+\mathrm dM_{22})\).
+Homogeneity gives \(.6\alpha+2.4\beta=-\frac32d_B\). For the second
+relation consider \(M=\operatorname{diag}(1-u,\,1+u/2,\,1+u/2)\). By
+Lemma~\ref{lem:angle} the principal angle \(\alpha_u\) and the other
+angle \(\beta_u\) satisfy
+\[
+ \cos\alpha_u=\frac{2A-B}{2A+B},\qquad 2\cos\beta_u+\cos\alpha_u=1
+ \qquad(A=1-u,\ B=1+u/2).
+\]
+At \(u=.4\) they are \(\pi/2\) and \(\pi/3\), with derivatives
+\(25/24\) and \(-25/(24\sqrt3)\). The volume is proportional to
+\(B\sqrt A\), with logarithmic derivative \(-5/12\). Since
+\(\Omega=4\alpha_u+8\beta_u-4\pi\) and \(3V=16/(5\sqrt5)\) at \(u=.4\),
+\[
+ \frac{\mathrm d\rho}{\mathrm du}\Big|_{u=.4}
+ =\frac{5\sqrt5}{16}\cdot\frac{25}{6}\Bigl(1-\frac2{\sqrt3}\Bigr)
+  +\frac5{12}\,d_B=\mu .
+\]
+Thus \(\beta-\alpha=\mu\). For a matrix \eqref{eq:M} the tangent is
+\(d_B+\alpha(A-.6)+2\beta(B-1.2)\). Substituting \(2B=3-3\delta-A\),
+\(\alpha=\beta-\mu\) and \(3\beta=.6\mu-\frac32d_B\) gives
+\(d_B+\frac32d_B\delta-.4\mu(2A-B)\).
+\end{proof}
+
+\subsection*{Necessary conditions}
+From now on all six edges have \(T\ge s=.650\). Put
+\[
+ l=\frac{A+B}2-s=\frac{A-3\delta+.4}4,\qquad d=q^2+r^2,\qquad
+ U=\sqrt{w^2+p^2}.
+\]
+
+\begin{lemma}\label{lem:domain}
+For a nondegenerate tetrahedron of circumradius at most one with all
+\(T\ge.650\), in the coordinates \eqref{eq:M},
+\begin{equation}\label{eq:box}
+ \begin{gathered}
+ 0<A\le1,\qquad 0\le\delta\le\min\Bigl(1-A,\ .35,\ \frac{A+.4}3\Bigr),
+ \qquad .650\le B\le1.5,\\
+ 0\le p\le\min(1.5-B,\ B-.650),\qquad 0\le w\le\min(2l,\ B-A),\\
+ 0\le q\le l+\frac w2,\qquad |r|\le l-\frac w2,\qquad
+ c_i^2\le3\delta a_i\quad(i=0,1,2),
+ \end{gathered}
+\end{equation}
+\begin{equation}\label{eq:spectral}
+ 0<D\le1,\qquad M\preceq1.7\,I ,
+\end{equation}
+\begin{equation}\label{eq:deltalow}
+ 3\delta\ \ge\ \max\Bigl(\frac{p^2+d}{1.7},\ \ \frac{d}{B+U},\ \
+   \frac{p^2}A+\frac{d\,(1-p/A)^2}{B+U}\Bigr),
+\end{equation}
+and for every fixed \(y\in\R^3\)
+\begin{equation}\label{eq:H}
+                 3\delta-2y^tc+y^tMy\ \ge\ 0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The smallest diagonal entry \(A\) is at most the mean
+\(1-\delta\le1\). The mean of the six values of \(T\) is \(1-\delta\ge
+.650\). The four values that are not principal add up to
+\(2A+2B=A+3-3\delta\ge4s\), which is \(l\ge0\). The bounds on
+\(p,w,q,r\) express \(T\ge s\) for the six edges, with \(T\le1.5\) for
+an edge of length at most two, and \(w\le B-A\) is the ordering in
+\eqref{eq:M}. By \eqref{eq:sphere} the matrix \(3\delta M-cc^t\) is
+positive semidefinite, and its diagonal gives \(c_i^2\le3\delta a_i\).
+Inequality \eqref{eq:H} is \eqref{eq:sphere} again, since the maximum
+of \(2y^tc-y^tMy\) over \(y\) is \(c^tM^{-1}c\).
+
+Next \(D\le(\tr M/3)^3\le1\). For the spectral bound let \(G\) be the
+Gram matrix of the four vertices, with diagonal entries \(R^2\le1\),
+where \(R\) is the circumradius. An edge of length \(\ell\) gives the
+entry \(R^2-\ell^2/2\le1-4s/3=\gamma\) with \(\gamma=2/15\). The
+symmetric matrix \(Q=R^2I-G+\gamma(\mathbf1\mathbf1^t-I)\) has
+nonnegative entries. Its quadratic form is at most \((R^2+3\gamma)|x|^2\)
+because \(G\) is positive semidefinite and \((\sum x_i)^2\le4|x|^2\).
+Since the entries are nonnegative, the same bound holds for its
+absolute value. For \(x\) orthogonal to \(\mathbf1\) we get
+\(x^tGx\le(2R^2+2\gamma)|x|^2\). With \(x_i=\eps_i\cdot y\) we have
+\(|x|^2=4|y|^2\), \(\sum_ix_i=0\) and \(\sum_ix_i(b+F\eps_i/\sqrt3)=
+4Fy/\sqrt3\), so \(x^tGx=(16/3)\,y^tMy\). Hence
+\(M\preceq\frac32(R^2+\gamma)I\preceq1.7\,I\).
+
+In \eqref{eq:deltalow} the first bound is
+\(c^tM^{-1}c\ge|c|^2/1.7\). For the others write
+\[
+ M=\begin{pmatrix}A&\bar c^{\,t}\\ \bar c&N\end{pmatrix},\qquad
+ \bar c=\begin{pmatrix}r\\ q\end{pmatrix},\quad
+ N=\begin{pmatrix}B-w&p\\ p&B+w\end{pmatrix},\quad
+ c=\begin{pmatrix}p\\ c'\end{pmatrix},\quad
+ c'=\begin{pmatrix}q\\ r\end{pmatrix}.
+\]
+The eigenvalues of \(N\) are \(B\pm U\). Minimising \(c^tM^{-1}c\) over
+the first component of \(c\) gives \(c'^tN^{-1}c'\ge d/(B+U)\). Taking
+the Schur complement with pivot \(A\) gives
+\[
+ c^tM^{-1}c=\frac{p^2}A+z^t\bigl(N-\bar c\,\bar c^{\,t}/A\bigr)^{-1}z
+  \ \ge\ \frac{p^2}A+\frac{|z|^2}{B+U},\qquad z=c'-\frac pA\,\bar c ,
+\]
+and \(|z|^2-d(1-p/A)^2=(2p/A)(q-r)^2\ge0\).
+\end{proof}
+
+All conditions of Lemma~\ref{lem:domain} are necessary conditions. The
+verification never needs to decide whether a point of the parameter
+space is a tetrahedron. It proves the inequalities of
+Proposition~\ref{prop:local} at every point where \(M\) is positive
+definite and \eqref{eq:box} to \eqref{eq:H} hold, with \(T\), \(t\) and
+\(Y\) defined by \eqref{eq:TP}, Lemma~\ref{lem:angle} and
+\eqref{eq:Yt}.
+
+\section{Flat tetrahedra}\label{sec:flat}
+
+When \(D\) tends to zero the tetrahedron degenerates to four points on
+a circle, the volume and the solid angles tend to zero, two dihedral
+angles tend to \(\pi\) and four tend to zero. A first-order enclosure of
+the six angles as independent quantities is useless there. We use two
+devices.
+
+\subsection*{A Schur bound for the determinant}
+With the notation of the proof of Lemma~\ref{lem:domain} put
+\[
+ Z=\det N=B^2-w^2-p^2,\qquad d_c=(B+w)q^2+(B-w)r^2-2pqr .
+\]
+
+\begin{lemma}\label{lem:schur}
+Under the hypotheses of Lemma~\ref{lem:domain},
+\begin{equation}\label{eq:schur}
+ 3\delta Z-d_c\ \ge\ 0,\qquad
+ D\,(3\delta Z-d_c)\ \ge\ \bigl(p(Z+d)-2Bqr\bigr)^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take the Schur complement of the block \(N\). Its value is
+\(A-\bar c^{\,t}N^{-1}\bar c=D/Z\), and
+\[
+ c^tM^{-1}c=c'^tN^{-1}c'+\frac{(p-\bar c^{\,t}N^{-1}c')^2}{D/Z} .
+\]
+Here \(c'^tN^{-1}c'=d_c/Z\) and \(\bar c^{\,t}N^{-1}c'=(2Bqr-pd)/Z\). Thus
+\(c^tM^{-1}c=d_c/Z+(p(Z+d)-2Bqr)^2/(ZD)\), and \eqref{eq:sphere}
+gives both inequalities after multiplication by \(Z>0\).
+\end{proof}
+
+On a box of parameters the second inequality of \eqref{eq:schur}
+either excludes the box or raises the lower bound for \(D\), also
+where \(A\) is close to zero.
+
+\subsection*{A common variable}
+Put \(x=\sqrt D\) and suppose that on a box of parameters
+\(x\in[x_-,x_+]\), where \(x_-=0\) is allowed. By \eqref{eq:Yt} and
+Lemma~\ref{lem:tangent}, since \(\delta\ge0\),
+\begin{equation}\label{eq:Yflat}
+                Y\ \ge\ x\,\bigl(13.5\,\delta+.4\,(B-2A)\bigr).
+\end{equation}
+Suppose that for each edge the number \(P\) of \eqref{eq:TP} has a
+constant sign on the box, and that
+\[
+ \theta^-\le\theta:=\frac{\sqrt{8T}}{|P|}\le\theta^+,\qquad
+ \theta^+x_+\le1.1 .
+\]
+By Lemma~\ref{lem:angle} the angle at this edge is \(vx\) if \(P>0\)
+and \(\pi-vx\) if \(P<0\), where \(v=\arctan(\theta x)/x\), and
+\begin{equation}\label{eq:slope}
+       \frac{\theta^-}{1+(\theta^-)^2x_+^2/3}\ \le\ v\ \le\ \theta^+ .
+\end{equation}
+This uses \(y/(1+y^2/3)\le\arctan y\le y\) for \(y\ge0\), where the
+first inequality holds because the difference of the derivatives is
+\(\frac49y^4(1+y^2)^{-1}(1+y^2/3)^{-2}\). It also uses that
+\(\theta/(1+\theta^2x^2/3)\) increases with \(\theta\) for
+\(\theta x<\sqrt3\) and decreases with \(x\).
+
+All angles are now at most \(1.1\) or at least \(\pi-1.1\). The
+functions \(\phi_{k,c}\) in \eqref{eq:prices} change slope at
+\[
+ \frac\pi2-.036,\quad\frac\pi2+.012,\quad\frac\pi2-.135,\quad
+ \frac\pi2+.045,\quad\frac{2\pi}5-.112,\quad\frac{2\pi}5+.028 ,
+\]
+which all lie strictly between \(1.1\) and \(\pi-1.1\). So every price
+is an affine function of the angle on each of the two ranges.
+Fix the parameter \(T\), the number \(v\) and the label of every edge,
+and fix the number \(\kappa=13.5\,\delta+.4(B-2A)\). Then
+\[
+ \Phi(x)=\kappa x+\sum_eG_{k_e}\bigl(T_e,\ v_ex\ \text{or}\ \pi-v_ex\bigr)
+\]
+is an affine function of \(x\), and \(S(H)\ge\Phi(\sqrt D)\ge
+\min(\Phi(x_-),\Phi(x_+))\) by \eqref{eq:Yflat}. It therefore suffices
+to bound \(\Phi(x_-)\) and \(\Phi(x_+)\) from below over all values of
+\(\kappa\), \(T_e\) and \(v_e\) allowed on the box and over all
+labellings. For fixed angle the prices are linear in \(T\) between
+knots, so for each edge it is enough to consider the ends of its range
+of \(T\) and the knots inside it. No division by the volume occurs,
+and tetrahedra of arbitrarily small positive volume are included.
+
+At \(x=0\) the function \(\Phi\) is the sum of the prices at the angles
+\(0\) and \(\pi\). At an edge with angle zero the price \(G_6\) is
+\(-g_6(T)\pi/3\le0\). The test can succeed because the two edges with
+angle \(\pi\), the diagonals of the limiting quadrilateral, receive a
+positive price for every label. Indeed, the limiting quadrilateral is
+inscribed in a circle of some radius \(R\le1\), and its four sides have
+length at least \(\sqrt{26/15}\). Put
+\(\alpha=\arcsin(\sqrt{26/15}/(2R))\). Each of the four
+successive arcs subtends at least \(2\alpha\), so \(\alpha\le\pi/4\).
+The shorter arc of either diagonal subtends at least \(4\alpha\).
+Thus each diagonal has length at least
+\(2R\sin(2\alpha)\ge\sqrt2\sqrt{26/15}\), giving \(1.3\le T\le1.5\).
+All four prices at angle \(\pi\) are positive on this range by the table.
+
+\section{The neighbourhood of the body-centred cubic tetrahedron}
+\label{sec:near}
+
+Let \(\eta=10^{-4}\) and consider the parameters with
+\begin{equation}\label{eq:etabox}
+ |A-.6|\le\eta,\qquad 0\le\delta\le\eta,\qquad
+ |w|,\ |p|,\ |q|,\ |r|\le\eta .
+\end{equation}
+The script \texttt{near.py} encloses the quantities below over this
+box in ball arithmetic with the Arb library \cite{Jo}, using
+second-order derivative arithmetic for the formulas of
+Section~\ref{sec:coord}. It allows \(|\delta|\le\eta\).
+
+\begin{lemma}\label{lem:near}
+For every tetrahedron of circumradius at most one with parameters in
+the box \eqref{eq:etabox} and for every labelling, \(S(H)\ge0\).
+Equality holds only at \(M=M_0\) with label \(4\) on the two principal
+edges and label \(6\) on the other four.
+\end{lemma}
+
+\begin{proof}
+On the box the principal edges have \(|T-1.2|<.001\) and
+\(|t-\pi/2|<.002\), and the other edges have \(|T-.9|<.001\) and
+\(|t-\pi/3|<.002\). These and the following comparisons are checked by
+the script. On the knots \(1.175,1.2,1.225\) we have \(g_3<-.01\),
+\(g_5>.03\), \(g_5'=0\) and \(g_6>1\), so at a principal edge
+\(G_3>.005\), \(G_5>.009\) and \(G_6>.5\). On the knots
+\(.8875,.9,.9125\) we have \(g_3<-.01\), \(g_4<-.01\),
+\(g_4'=g_4''=0\), \(g_5<-.02\) and \(g_5'=0\), so at the other edges
+\(G_3>.01\), \(G_4>.005\) and \(G_5>.004\). On the other hand
+\(G_4<.002\) at a principal edge and \(G_6<.002\) at the others. Hence
+\(S(H)\ge F\), where \(F\) is the score for the labelling in the
+statement, with equality only for this labelling.
+
+At a principal edge the clipped terms of \(G_4\) are not clipped, so
+\(G_4=h_4(T)(t-\pi/2)\) with \(h_4=g_4+g_4'+g_4''\). By the table
+\(h_4\) takes the values \(-.058960\), \(.304853\), \(.668666\) at the
+knots \(1.175\), \(1.2\), \(1.225\), so it is affine on this interval,
+with \(h_4(1.2)=b_4\). By \eqref{eq:b6} the function \(g_6\) is affine
+on \([.8875,\,.9125]\) with \(g_6(.9)=b_6\). Thus \(F\) is a smooth
+function of the six parameters on the box. It is defined by the
+formulas of Section~\ref{sec:coord} whether or not the parameters
+belong to a tetrahedron of circumradius at most one.
+
+At \(M_0\) we have \(F=0\). The derivatives of \(F\) in \(w,p,q,r\)
+vanish there, because \(F\) is invariant under the interchange of the
+coordinates \(1,2\), which maps \((w,p,q,r)\) to \((-w,p,r,q)\), and
+under the sign changes \((p,q,r)\mapsto(p,-q,-r)\) and
+\((p,q,r)\mapsto(-p,-q,r)\). For the derivative in \(A\) at
+\(\delta=0\) use the family of the proof of Lemma~\ref{lem:tangent}.
+Along it \(Y=\sqrt D(\rho-d_B)/\mu\) has derivative
+\(\sqrt D=1.2\sqrt{.6}\) at \(u=.4\), and the angular factors of the
+prices vanish there, so
+\[
+ \frac{\mathrm dF}{\mathrm du}\Big|_{u=.4}
+ =1.2\sqrt{.6}+2b_4\,\frac{25}{24}-4b_6\,\frac{25}{24\sqrt3}=0
+\]
+by the definition \eqref{eq:b6} of \(b_6\).
+
+The script computes a lower bound \(v\) for
+\(\partial F/\partial\delta\) on the box. The enclosure \(13\pm.398\)
+that it prints shows \(v>12.6\). On the
+box \(M\preceq\operatorname{diag}(.6+3\eta,\ 1.2+5\eta,\ 1.2+5\eta)\),
+by comparison with the diagonal matrix of the absolute row sums. With
+\eqref{eq:sphere} this gives, for a tetrahedron of circumradius at most
+one,
+\[
+ F(A,\delta,w,p,q,r)\ \ge\ F(A,0,w,p,q,r)+v\delta\ \ge\
+ \Psi:=F(A,0,w,p,q,r)
+ +\frac v3\Bigl(\frac{p^2}{.6+3\eta}+\frac{q^2+r^2}{1.2+5\eta}\Bigr).
+\]
+The function \(\Psi\) of \((A,w,p,q,r)\) vanishes with its gradient
+at the reference point. The script encloses the second derivatives of
+\(F\) over the box and verifies that the half Hessian of \(\Psi\) has
+positive diagonal and is strictly diagonally dominant in every row.
+The smallest gap between a diagonal entry and the sum of the absolute
+values of the other entries of its row is greater than \(.0474\), in
+the row of \(p\). So \(\Psi\) is strictly convex on the box and
+positive except at the reference point. There \(F\ge v\delta\), which
+is positive for \(\delta>0\).
+\end{proof}
+
+The margin in the last step is small. The contribution \(v/(3(.6+3\eta))\)
+of the sphere constraint to the row of \(p\) is needed, and with the
+same enclosures of the second derivatives the test of the script fails
+if \(v\) is replaced by \(12.5\). The script therefore uses the value
+of \(v\) that it computes, and it has to be run again after any change
+of the table near the knots \(.9\) and \(1.2\).
+
+\section{The interval verification}\label{sec:check}
+
+The programs \texttt{prove.cpp} and \texttt{charge.cpp} prove
+Proposition~\ref{prop:local} outside the two special regions by an
+exhaustive subdivision. We describe what they compute.
+
+\subsection*{Interval operations}
+All interval endpoints are integers divided by \(K=10^{15}\). They are
+stored in signed 64-bit variables, and the endpoints produced by the
+interval operations are checked to be at most \(8000\) in absolute
+value. Products of endpoints are formed in signed 128-bit
+arithmetic. Every division for a lower or an upper endpoint is an
+integer floor or ceiling with positive denominator. To take the square
+root of \(x/K\) for a positive integer \(x\), an integer iteration
+finds an integer \(n\), the program checks \(n^2\le xK<(n+1)^2\), and
+the endpoints are \(n/K\) and \((n+1)/K\). A radicand that is known to be nonnegative is
+clipped at zero. Assertions and trapping of signed overflow are
+enabled.
+
+The number \(\pi\) is enclosed between \(3.141592653589793\) and
+\(3.141592653589794\). For \(0\le y\le1\) the program computes
+\(\arctan y=2\arctan\nu\) with \(\nu=y/(1+\sqrt{1+y^2})<.42\), using
+the alternating series through the term \(\nu^{39}/39\) in interval
+arithmetic. The result is enlarged by \(10^{-15}\) at each end, which
+exceeds the remainder \(2(.42)^{41}/41\). For \(y>1\) it uses
+\(\pi/2-\arctan(1/y)\), for \(y<0\) it uses that the arctangent is
+odd, and an interval is mapped through its endpoints by monotonicity. The constants \(d_B\), \(\mu\) and \(b_6\)
+are enclosed in the same arithmetic.
+
+\subsection*{First-order enclosures}
+A \emph{box} is a product of closed intervals for
+\((A,\delta,w,p,q,r)\). Its centre is the midpoint rounded down to the
+grid, and the \(i\)-th scale is the larger distance from the centre to
+the two ends of the \(i\)-th interval. In this way the cube
+\(|z_i|\le1\) is mapped onto a set containing the box. For a function
+\(X\) of the parameters the program keeps a \emph{record}: an interval
+\(X_0\) containing its value at the centre, six intervals containing
+its partial derivatives in \(z\) at the centre, and a number \(e_X\ge0\)
+with
+\[
+        |X(z)-X(0)-\nabla X(0)\cdot z|\le e_X\qquad(|z_i|\le1).
+\]
+Then \(|X(z)-X(0)|\le r_X=e_X+\sum_i\sup|\partial_iX(0)|\). Sums and
+multiples of records are immediate. For a product the error is at
+most \(|X_0|e_Y+|Y_0|e_X+r_Xr_Y\). If \(m_X=\inf X_0-r_X>0\), the
+errors of the reciprocal and of the square root are at most
+\[
+ \frac{e_X+r_X^2/m_X}{X_0^2},\qquad
+ \frac{e_X+\bigl(r_X/(\sqrt{X_0}+\sqrt{m_X})\bigr)^2}{2\sqrt{X_0}},
+\]
+by subtracting the linear terms exactly. For the angle
+\(\atantwo(U,P)\) with \(U>0\) put \(\varsigma=|P_0+\mathrm iU_0|\) and
+\(\omega=(r_P^2+r_U^2)^{1/2}\). The program requires
+\(\omega<.85\,\varsigma\), and the error is at most
+\[
+ \frac{e_P+e_U}{\varsigma}+\frac{\omega^2}{2\varsigma(\varsigma-\omega)},
+\]
+by the series for the imaginary part of the logarithm of
+\(1+(\Delta P+\mathrm i\Delta U)/(P_0+\mathrm iU_0)\). All these
+expressions are evaluated in interval arithmetic and rounded outward.
+
+The records of \(D\), of the six values \(T_e\) and of the six
+numbers \(P_e\) are computed from \eqref{eq:det} and \eqref{eq:TP},
+then those of \(\sqrt D\), of \(U_e=\sqrt D\sqrt{8T_e}\) and of
+\(t_e=\atantwo(U_e,P_e)\). For \(Y\) there are two choices. The first
+is the record of \eqref{eq:Yt}. For the second, form the record of
+\(Y/\sqrt D=(\rho-d_B)/\mu\) and set its error term to zero. The
+resulting affine function of \(z\) is the tangent at the centre of a
+convex function of the parameters, hence a lower bound for it at
+every positive definite point, provided the centre is positive
+definite. The program checks this through \(\inf D>0\) on the box and
+the two principal minors \(a_1\) and \(a_1a_2-p^2\) at the centre. Multiplying by the record
+of \(\sqrt D>0\) gives a lower bound for \(Y\). The program uses the
+choice with the smaller error term.
+
+In an affine lower bound the derivative intervals are replaced by
+their midpoints, and the possible loss over the cube and the error term
+are subtracted from the constant. We call the result a \emph{plane}.
+For the cut \eqref{eq:H} the vector \(y\) is an approximation of
+\(M^{-1}c\) at the centre, with components clamped to \([-2,2]\). A box
+on which the record of \(3\delta-2y^tc+y^tMy\) is negative contains no
+tetrahedron of circumradius at most one. Otherwise a nonnegative
+multiple of this function, chosen from the slopes in \(\delta\), may
+be subtracted from the lower bound for \(Y\).
+
+\subsection*{Planes for the prices}
+For an edge \(e\) let \([T^-,T^+]\) and \([t^-,t^+]\) be the ranges of
+\(T_e\) and \(t_e\) on the box given by the records, intersected with
+\([.65,\,1.5]\) and \([0,\pi]\). If an intersection is empty the box is
+excluded. For each of the four labels \(k\) the program chooses two
+slopes \(\alpha_k,\beta_k\), which may be arbitrary, and considers the
+residual
+\[
+ G_k(T,t)-\alpha_k\,(T-T_e(0))-\beta_k\,(t-t_e(0)).
+\]
+Each price is the sum of products of a function of \(T\) that is linear
+between knots and a function of \(t\) that is linear between the six
+angles listed in Section~\ref{sec:flat}. So the residual is bilinear on
+every rectangle of the grid formed by \(T^-\), \(T^+\), the knots between
+them, \(t^-\), \(t^+\) and the listed angles between them, and its
+minimum over the two ranges is attained at a grid point. The program
+takes the least lower bound \(\Theta_k\) over the grid points, with
+the listed angles and the centre values enclosed in intervals. Then
+\[
+ G_k(T_e,t_e)\ \ge\ \Theta_k+\alpha_k\,(T_e(z)-T_e(0))
+                          +\beta_k\,(t_e(z)-t_e(0)),
+\]
+and the records of \(T_e\) and \(t_e\) turn the right side into a plane
+\(\pi_{e,k}\).
+
+\subsection*{Labellings}
+Let \(\pi_0\) be the plane for \(Y\), after the subtraction of the
+cut. For every labelling, \(\pi_0+\sum_e\pi_{e,k_e}\) is an affine lower
+bound for \(S(H)\) on the box. For part (a) the program first tries a
+quick test. With reference labels \(k^0_e\) and a number
+\(\lambda\ge0\),
+\[
+ -4\lambda+\pi_0+\sum_e\Bigl[\pi_{e,k^0_e}
+  +\min_k\Bigl(\lambda\,\mathbf 1_{k=5}
+  +\min_{|z_i|\le1}(\pi_{e,k}-\pi_{e,k^0_e})\Bigr)\Bigr]
+\]
+is an affine lower bound for the score of every labelling with at
+most four fives, and the test requires its minimum over the cube to be
+positive. If this fails, the program evaluates all planes at the 64
+corners of the cube. At a corner let \(m_e\) be the least of the four
+values \(\pi_{e,k}\), and let \(\gamma_e\ge0\) be the amount by which
+the least value over \(k\ne5\) exceeds \(\pi_{e,5}\), or zero. The test
+requires
+\[
+   \pi_0+\sum_em_e+\gamma'+\gamma''>0
+\]
+at every corner, where \(\gamma'\) and \(\gamma''\) are the two
+smallest of the six numbers \(\gamma_e\). This suffices. For a fixed
+labelling the lower bound is affine, so its minimum over the cube is
+attained at a corner, and at a corner a labelling with at most four
+fives has at least two edges with a label other than five. No
+consistency of the minimising labels between corners is needed. For the
+parts of Proposition~\ref{prop:local} that allow every labelling the
+terms \(\gamma'\), \(\gamma''\) and \(\lambda\) are omitted. For part
+(f) only \(\gamma'\) is kept.
+
+\subsection*{The treatment of a box}
+The program applies the following steps to a box.
+\begin{enumerate}
+\item[1.] It shrinks the intervals by the conditions \eqref{eq:box} and
+ \eqref{eq:deltalow}. The third bound of \eqref{eq:deltalow} is used
+ only if \(\inf A>0\), \(\sup A\le4\inf A\) and \(\sup p\le16\inf A\).
+  If an interval becomes empty, the box contains no point of the domain
+ and is \emph{excluded}.
+\item[2.] If the box lies in \eqref{eq:etabox}, it is accepted by
+ Lemma~\ref{lem:near}. We call such a leaf \emph{local}.
+\item[3.] It forms the record of \(D\) and excludes the box if
+ \(\sup D\le0\) or \(\inf D>1\). If \(\inf A<1/5\) and
+ \(\inf D<1/32\), it applies Section~\ref{sec:flat}.
+ Lemma~\ref{lem:schur} in interval form may exclude the box or raise
+ the lower bound for \(D\). The test needs \(|P_e|>10^{-3}\) with a
+ constant sign on the box for every edge, and \(\theta^+x_+\le1.1\).
+ If one of these two conditions fails, the box is subdivided. Otherwise
+ the two numbers \(\Phi(x_\pm)\) are bounded below with the least of
+ the four prices at every edge, so that every labelling is covered. If
+ both bounds are positive the box is accepted. We call such a leaf
+ \emph{direct}. If one of them is not positive, the box is subdivided
+ when \(\inf D<1/1250\) and passes to step~4 otherwise.
+\item[4.] Otherwise it forms the records, the planes and the label
+ tests described above. This needs \(\inf D\ge8\cdot10^{-4}\), a positive
+ definite centre, \(\inf\sqrt D>1/40\), \(\inf T_e>1/5\) for the records
+ of the six edges and the condition on \(\omega\) for the six angles.
+ If the cut \eqref{eq:H} or a range of \(T_e\) excludes the box, it is
+ excluded. If a label test succeeds the box is accepted. We call such a
+ leaf \emph{affine}. In all other cases the box is subdivided.
+\end{enumerate}
+
+The initial box is
+\[
+ [0,1]\times[0,.35]\times[0,.7]\times[0,.425]\times[0,.7]\times[-.7,.7],
+\]
+which contains the domain by \eqref{eq:box}. A box is subdivided in the
+coordinate that maximises the width times the weight
+\(3,13,2,2,2,2\), at the midpoint rounded down, into two closed halves.
+Both halves must succeed. The run fails if a box at depth greater than
+\(122\) or with chosen width less than two units of \(1/K\) remains
+undecided, or after \(8\,000\,000\) nodes.
+
+\subsection*{Floors and hypotheses}
+The program \texttt{prove.cpp} proves part (a). The program
+\texttt{charge.cpp} proves the other parts with the same steps and the
+following changes. A floor \(\varphi\) is subtracted from \(\pi_0\), and
+the bounds of step~3 are compared with \(\varphi\), so that on a direct or affine leaf
+\(S>\varphi\) under the hypothesis being tested. When the hypothesis is \(T_{(1)}\le\tau_1\)
+or \(T_{(6)}\ge\tau_2\), a box on which the records of step~4
+have been formed and show that every \(T_e\) lies strictly between the
+cutoffs is \emph{irrelevant} and is accepted without a test. For a positive floor the program requires \(\tau_1\le.89\) and
+\(\tau_2\ge1.21\), so that the boxes in \eqref{eq:etabox} are irrelevant.
+For a floor at most zero they are accepted by Lemma~\ref{lem:near}.
+
+For parts (b), (c) and (e) the program uses one more device. If the
+label test fails on a box, it considers in turn every edge \(e\) that
+can satisfy the hypothesis \(T_e\le\tau_1\) on the box, where
+\(\tau_1=.763\) for part (b) and \(\tau_1=.75\) for part (e). It adds
+to \(\pi_0\) the plane of a multiple of \(T_e-\tau_1\), with the
+multiplier taken in turn from the list
+\(2.2,\ 1,\ .5,\ 3,\ .2,\ 4.5\), and repeats the label test. A success
+proves that \(S\) plus this positive multiple of \(T_e-\tau_1\)
+exceeds \(\varphi\) on the box, hence \(S>\varphi\) where
+\(T_e\le\tau_1\). Every such edge must succeed
+with some multiplier. For part (c) the edges are those that can
+satisfy \(T_e\ge\tau_2=1.2\), and the added term is a multiple of
+\(\tau_2-T_e\) with a multiplier from the same list. For part (e) the
+program excludes
+in step~1 a box on which \(B>1.10\), because \(B\) is the mean of the
+two principal values of \(T\). In step~4 it also treats as irrelevant a
+box on which some \(T_e>1.10\), or on which fewer than four of the
+\(T_e\) can be at most \(.925\).
+
+\subsection*{Results}
+Table~\ref{tab:runs} lists the eight runs. The counts include the root
+and all internal nodes, and every run ends with all leaves decided.
+The times are single-process CPU seconds, rounded, on an AMD
+Ryzen~7 9850X3D with GNU C++ 15.2, from the run recorded in
+\texttt{anc/verification.txt}. The times depend on the machine and its load. The driver \texttt{anc/verify.py}
+repeats all runs and the scripts and compares the counts.
+
+\begin{table}[ht]
+\centering
+\caption{The subdivisions. The columns Excluded, Local, Affine and
+Direct count leaves. The column Local includes the irrelevant leaves
+and, in the last row, the leaves accepted by part (a). For part (e)
+the column Excluded includes the boxes with \(B>1.10\).}
+\label{tab:runs}
+\footnotesize
+\begin{tabular}{llrrrrrrr}
+\toprule
+Part & Statement & Nodes & Depth & Excluded & Local & Affine & Direct & Seconds\\
+\midrule
+(a) & \(f\le4\), \(S\ge0\) & \(1\,324\,703\) & 99 & \(3648\) & \(798\) & \(654\,575\) & \(3331\) & 168\\
+(b) & \(T_{(1)}\le.763\), \(S>0\) & \(333\,635\) & 50 & \(5295\) & \(7102\) & \(151\,090\) & \(3331\) & 46\\
+(c) & \(T_{(6)}\ge1.2\), \(S\ge0\) & \(1\,075\,581\) & 99 & \(3848\) & \(9935\) & \(520\,677\) & \(3331\) & 141\\
+(d) & \(T_{(1)}\le.75\), \(S>.004\) & \(465\,933\) & 69 & \(8612\) & \(25\,967\) & \(194\,791\) & \(3597\) & 54\\
+(e) & \(S>.440\) & \(9335\) & 34 & \(123\) & \(2460\) & \(2085\) & \(0\) & 2\\
+(f) & \(f\le5\), \(S>-.110\) & \(105\,159\) & 39 & \(376\) & \(0\) & \(51\,205\) & \(999\) & 16\\
+(g) & \(S>-.220\) & \(32\,475\) & 29 & \(100\) & \(0\) & \(15\,695\) & \(443\) & 6\\
+Remark~\ref{rem:seven} & labels \(3,4,6,7\) & \(167\,145\) & 46 & \(1450\) & \(2556\) & \(74\,514\) & \(5053\) & 22\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Proposition~\ref{prop:local}]
+Every tetrahedron in the statement has parameters in the initial box
+that satisfy the conditions of Lemma~\ref{lem:domain}. The
+subdivisions are exhaustive. An excluded box contains no such
+parameters, except that in the run for (e) it may contain tetrahedra
+with \(B>1.10\), which do not satisfy the hypothesis of (e). On an
+irrelevant leaf no tetrahedron satisfies the hypothesis of the part in
+question. The same is true of the local leaves in the runs for (b),
+(d) and (e), since on the box \eqref{eq:etabox} all values of \(T\) lie
+within \(.001\) of \(.9\) or of \(1.2\). On the direct and affine leaves the
+asserted inequality holds strictly. On the local leaves of the runs
+for (a) and (c) Lemma~\ref{lem:near} gives \(S\ge0\) and describes the
+case of equality. The runs for (f) and (g) have no local leaves.
+\end{proof}
+
+\subsection*{An intermediate tetrahedron with negative score}
+The hypothesis of part (b) cannot be relaxed to \(T_{(1)}\le.764\), and
+part (a) does not extend to five fives, even for intermediate
+tetrahedra. Let \(\tau=.764\), \(\delta=.00772\) and
+\[
+ \beta=\sqrt{3\delta(3-2\tau)}-3\delta,\qquad \xi=\tau+\beta,\qquad
+ \zeta=3-3\delta-2\xi,
+ \qquad
+ M=\begin{pmatrix}\xi&-\beta&0\\-\beta&\xi&0\\0&0&\zeta\end{pmatrix}.
+\]
+The eigenvalues \(\tau\), \(\tau+2\beta\), \(\zeta\) of \(M\) are
+positive, and \(\beta^2=3\delta\zeta\), so that \(c^tM^{-1}c=3\delta\)
+for \(c=(0,0,-\beta)\) and the circumradius is one. The six values of
+\(T\) are \(\tau\), \(\tau+2\beta=1.0869\ldots\) and four times
+\((\xi+\zeta)/2=1.0256\ldots\), so the tetrahedron is intermediate. Give
+the edge with \(T=\tau\) the label \(6\) and the other five edges the
+label \(5\).
+The script \texttt{example.py} evaluates the score in ball arithmetic
+and finds \(S<-.00064\). The labels of this example are prescribed. We
+do not know whether they occur in a covering.
+
+The regular tetrahedron of circumradius one is a second example. All
+its edges have \(T=1\), which is a knot, and dihedral angle
+\(\vartheta=\arccos(1/3)\). Here
+\[
+ Y=\frac{\sqrt{27}}{8\mu}\Bigl(4(3\vartheta-\pi)-\frac{8d_B}{3\sqrt3}\Bigr)
+  =-.19589\ldots,\qquad
+ \begin{aligned}
+ G_5&=.056928\,(\vartheta-2\pi/5)=-.00146\ldots,\\
+ G_6&=.900549\,(\vartheta-\pi/3)=.16548\ldots,
+ \end{aligned}
+\]
+and \(G_3\) and \(G_4\) are larger than \(G_6\). So \(S=-.2046\ldots\)
+with six labels five, and \(S=-.0377\ldots\) is the least score with
+five labels five. With four labels five the least score is
+\(.1292\ldots\). The script \texttt{regular.py} confirms these values
+in ball arithmetic.
+
+\subsection*{Runs with changed parameters}
+The driver also runs \texttt{charge.cpp} with parameters for which the
+run must not succeed. With five fives allowed and floor zero, and with
+the cutoff of part (b) moved to \(.764\), the runs stop at an undecided
+box, in agreement with the example above. Further runs raise the floors
+of parts (d), (e), (f), (g) to \(.012\), \(.600\), \(-.100\), \(-.190\).
+They also stop. A stop alone does not disprove an inequality.
+The regular example above already rules out \(-.190\) in (g). The driver contains
+further controls, on the table and on the scripts \texttt{example.py}
+and \texttt{phase.py}. They are described in \texttt{anc/README.md}.
+
+\begin{remark}\label{rem:seven}
+The column \(g_7\) of Table~\ref{tab:prices} gives a price
+\(G_7=g_7(T)(t-2\pi/7)\) for edges of degree at least seven. It has
+nonpositive sum around such an edge, and \(6g_7\ge7g_6\) at every knot.
+With \texttt{-DCHECK\_SEVEN} the program \texttt{prove.cpp} proves, on
+the domain of Proposition~\ref{prop:local},
+\[
+     Y(H)+\sum_e\min\bigl(G_3,G_4,G_6,G_7\bigr)(T_e,t_e)\ \ge\ 0 ,
+\]
+with equality only for \(D_0\). In this run a box on which all six
+angles are at least \(2\pi/7\) is accepted by part (a), since
+\(G_7-G_6\ge g_6\,t/6\ge0\) there. The boxes in \eqref{eq:etabox} are
+covered in the same way, since all angles there exceed \(2\pi/7\). This inequality for tetrahedra without
+an edge of degree five is not needed for the theorems of this paper.
+We record it because it allows a steeper charge at edges of high
+degree.
+\end{remark}
+
+\section{The tetrahedra with a deficit and two periodic examples}
+\label{sec:deficit}
+
+By Proposition~\ref{prop:local} a negative score requires an
+intermediate tetrahedron with at least five labels equal to five. The
+intermediate tetrahedra form a family that stays away from the flat
+ones.
+
+\begin{proposition}\label{prop:compact}
+Let \(H\) be a tetrahedron of circumradius at most one all of whose
+edges have \(T>.763\). Then
+\[
+ .026\,I\preceq M\preceq1.5\,I,\qquad D>.029757,\qquad 3V>.265,
+ \qquad \sin t_e>.127\ \text{ for all six edges}.
+\]
+If \(H\) is as in Proposition~\ref{prop:local} and \(S(H)<0\) for some
+labelling, then \(H\) is intermediate and \(f\ge5\). Moreover
+\(S(H)>-.220\), and \(S(H)>-.110\) if \(f=5\).
+\end{proposition}
+
+\begin{proof}
+The second paragraph of the statement is parts (a), (b), (c), (f), (g)
+of Proposition~\ref{prop:local}. Let \(v_i\) be the vertices,
+with the circumcentre at the origin. Since all \(T>.763\), the scalar
+products of distinct vertices are less than \(-\beta\), where
+\(\beta=4(.763)/3-1>0\). Let \(x\in\R^4\) have coordinate sum zero.
+Its positive and negative parts have the same sum \(m\), and
+\(|x|^2\le2m^2\). Let \(v_+\) and \(v_-\) be the corresponding
+combinations of the \(v_i\). Then
+\[
+ \Bigl|\sum_ix_iv_i\Bigr|^2=|v_+-v_-|^2\ \ge\ -4\,v_+\cdot v_-
+  \ \ge\ 4\beta m^2\ \ge\ 2\beta|x|^2 .
+\]
+With \(x_i=\eps_i\cdot y\) as in the proof of Lemma~\ref{lem:domain}
+this is \(\frac{16}3y^tMy\ge8\beta|y|^2\), so
+\(M\succeq\frac32\beta I=.026\,I\). The upper bound is the argument of
+that proof with \(\gamma=0\), which is allowed because all \(T\ge.75\).
+The trace of \(M\) is three times the mean of the \(T_e\), so it
+exceeds \(2.289\). The product of three numbers in \([.026,1.5]\) with
+sum at least \(2.289\) is least for \(.026\), \(.763\), \(1.5\), since
+lowering a number or moving two of them apart with fixed sum decreases
+the product. This gives \(D>.029757\), and \(3V=8\sqrt D/\sqrt{27}>.265\).
+
+For an edge of length \(2\bar a\) let \(r_1,r_2\) be the distances of
+the other two vertices from its line. Then
+\(3V=\bar a\,r_1r_2\sin t\). The circumcentre is at distance at most
+\(\sqrt{1-\bar a^2}\) from the line, so
+\(r_i\le1+\sqrt{1-\bar a^2}\), and
+\(\bar a(1+\sqrt{1-\bar a^2})^2\le25\sqrt5/27<2.08\), with the maximum
+at \(\bar a=\sqrt5/3\). Hence \(\sin t>.265/2.08>.127\).
+\end{proof}
+
+\subsection*{The structures A15 and C15}
+The script \texttt{phase.py} treats three periodic sets with period
+lattice \(8\Z^3\). The body-centred cubic lattice has the sites
+\((0,0,0)\) and \((4,4,4)\). The structure A15 has these two and
+\[
+ (2,0,4),\quad(6,0,4),\quad(4,2,0),\quad(4,6,0),\quad(0,4,2),\quad(0,4,6).
+\]
+The structure C15 has the 24 sites \(a+b\) with
+\[
+ \begin{gathered}
+ a\in\{(0,0,0),\ (2,2,2),\ (5,5,5),\ (5,7,7),\ (7,5,7),\ (7,7,5)\},\\
+ b\in\{(0,0,0),\ (0,4,4),\ (4,0,4),\ (4,4,0)\}.
+ \end{gathered}
+\]
+For each set the directory
+\texttt{anc/phases} contains a list of tetrahedra. The script verifies
+in integer arithmetic that every listed tetrahedron has no site in its
+closed circumball other than its four vertices, that the listed
+tetrahedra are pairwise inequivalent under the period lattice, and
+that their volumes add up to the volume \(512\) of a period. For the
+first property it tests, for each coset of the period lattice, the
+eight points of the coset nearest to the circumcentre coordinate by
+coordinate. This suffices because all circumradii are less than the
+period \(8\). For the second property it requires the centroid of every
+listed tetrahedron to lie in the cube \([0,8)^3\). A tetrahedron with the first property is a cell of the
+Delaunay subdivision, and two such cells have disjoint interiors. By
+the volume count the lists are therefore the Delaunay triangulations,
+which are unique. The largest circumradius is the covering radius
+\cite[Lemma~2.3]{A1}. The script then counts the tetrahedra around
+every edge and evaluates \eqref{eq:counts} after scaling to covering
+radius one. The results are in Table~\ref{tab:phases}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact counts per period. The squared covering radius is in
+the units in which the period is \(8\Z^3\).}\label{tab:phases}
+\footnotesize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Set & Sites & Tetrahedra & Squared radius & Least \(T\) & \(C\) & \(J\) & \(E\) &
+\(2(C-J)+220J-55E\)\\
+\midrule
+bcc & \(2\) & \(12\) & \(20\) & \(9/10\) & \(0\) & \(0\) & \(0\) & \(0\)\\
+A15 & \(8\) & \(46\) & \(25/3\) & \(18/25\) & \(30\) & \(24\) & \(32\) & \(3532\)\\
+C15 & \(24\) & \(136\) & \(97/24\) & \(72/97\) & \(136\) & \(8\) & \(0\) & \(2016\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In A15 all edges have degree five or six. Its 46 tetrahedra are of
+three kinds. Six have \(f=4\) and the values
+\(T=\frac{18}{25},\frac{18}{25},\frac{27}{25},\frac{27}{25},\frac{27}{25},
+\frac{27}{25}\). Twenty-four have \(f=5\) and
+\(T=\frac{18}{25},\frac9{10},\frac9{10},\frac9{10},\frac{27}{25},
+\frac{27}{25}\). They are counted by \(J\). Sixteen have \(f=6\) and
+\(T=\frac9{10},\frac9{10},\frac9{10},\frac{27}{25},\frac{27}{25},
+\frac{27}{25}\). They are intermediate and give \(E=32\). Thus the
+weaker criterion \(2C\ge55E\), which ignores \(J\), fails for A15, and
+the criterion of Theorem~\ref{thm:count}(ii) holds. In C15 every
+tetrahedron has an edge with \(T=72/97\le.75\), so \(E=0\). There
+\(96\) tetrahedra have \(f=5\) and \(40\) have \(f=6\). The densities
+\((4\pi/3)\cdot8\,(25/3)^{3/2}/512=1.5744\ldots\) and
+\((4\pi/3)\cdot24\,(97/24)^{3/2}/512=1.5954\ldots\) agree with
+\cite[Theorem~1]{P}.
+
+\section{Limits of tests with prices}\label{sec:limits}
+
+We show that prices of the form used in this paper cannot work at
+small separation, even for tetrahedra without an edge of degree five
+and even if the local inequality is required only for labelled
+tetrahedra that can occur locally. Throughout this section the balls have radius one, and
+\(\sigma>0\) is the required separation.
+
+\subsection*{Fans and tests}
+A \emph{fan} of degree \(k\) at separation \(\sigma\) consists of \(k\)
+nondegenerate tetrahedra with a common edge, cyclically ordered so
+that consecutive ones share a triangle through the edge and the
+dihedral angles at the edge add up to \(2\pi\), such that all pairs of
+vertices of the fan have distance at least \(\sigma\), every
+tetrahedron of the fan has circumradius at most one, and no vertex of
+the fan lies in the open circumball of any of its tetrahedra. A
+tetrahedron \(H\) with a label \(k_e\) on each edge is
+\emph{completable} at separation \(\sigma\) if for each of its six
+edges \(e\) there is a fan of degree \(k_e\) about \(e\) that contains
+\(H\). We do not require the six fans to fit together.
+
+Let \(K\) be a set of degrees and let \(P_k(T,t)\), \(k\in K\), be
+real functions. For a number \(d\) consider the requirement
+\begin{equation}\label{eq:test}
+     \Omega+\sum_eP_{k_e}(T_e,t_e)\ \ge\ 3dV
+\end{equation}
+for every completable tetrahedron with labels in \(K\). For labels
+in \(\{3,4,5,6\}\) and lengths with \(T\) in the table's domain, taking
+\(P_k=(8\mu/\sqrt{27})G_k\) and \(d=d_B\) makes \eqref{eq:test}
+equivalent to \(S(H)\ge0\). Proposition~\ref{prop:local} gives this
+conclusion when all \(T_e\ge.650\) and one of the hypotheses of (a),
+(b), (c) holds.
+
+\begin{proposition}\label{prop:ceiling1}
+Let \(\sigma\le\sqrt{10/7}\). Suppose that \eqref{eq:test} holds for all
+completable tetrahedra with labels in \(\{4,6\}\), where
+\begin{enumerate}
+\item[(i)] there are a real number \(\lambda\) and finitely many numbers
+ \(m_j\ge0\), \(c_j\ge0\) such that
+ \[
+  P_4(15/14,t)\ \le\ \lambda\,(t-\pi/2)+\sum_jm_j\,\phi_{4,c_j}(t)
+ \]
+ for \(t=\arccos(1/4)\) and for all \(t\) sufficiently close to \(\pi\),
+\item[(ii)] \(P_6(T,t)\le0\) whenever \(t\le\pi/3\).
+\end{enumerate}
+Then
+\[
+ d\ \le\ \frac{7\,(4\arccos(1/4)-4\pi/3)}{8\sqrt{3/7}}
+  =1.448422065015\ldots<d_B .
+\]
+\end{proposition}
+
+The prices \(G_4\) and \(G_6\) of \eqref{eq:prices} satisfy (i) and (ii)
+for every choice of the functions \(g_4\) and \(g_4',g_4'',g_6\ge0\) of
+\(T\), and for every choice of the two clipping widths. So no table of
+this form gives part (a) of Proposition~\ref{prop:local} at a
+separation of \(\sqrt{10/7}=1.1952\ldots\) or less. The same holds with
+further prices at the degrees three and five, since the tetrahedra used
+in the proof have labels four and six only. There is no conflict with
+Proposition~\ref{prop:local}. The tetrahedron \(E_1\) of the proof
+lies in its domain and has a positive score there by part (a), whereas
+the sides of the tetrahedra \(Q_h\) have \(T\) close to
+\(15/28<.650\).
+
+\begin{proof}
+Put \(\bar a=\sqrt{5/7}\) and \(\theta=\arccos(1/4)\). Let \(E_1\) be the
+tetrahedron with vertices
+\[
+ (\pm2,\,0,\,\sqrt3)/\sqrt7,\qquad(0,\,\pm2,\,-\sqrt3)/\sqrt7 .
+\]
+It has circumradius one. Its two opposite edges of length \(4/\sqrt7\)
+have \(T=6/7\) and dihedral angle \(\pi/3\), and receive the label
+\(6\). Its other four edges have length \(2\bar a\), \(T=15/14\) and
+dihedral angle \(\theta\), and receive the label \(4\). Its volume is
+\(16\sqrt{3/7}/21\). For small \(h>0\) let \(Q_h\) be the tetrahedron
+with vertices
+\[
+ A=(0,0,-\bar a),\quad B=(0,0,\bar a),\quad C=(h,\bar a,0),\quad
+ D=(h,-\bar a,0).
+\]
+The edges \(AB\) and \(CD\) have length \(2\bar a\) exactly and
+dihedral angle \(t_h=2\arctan(\bar a/h)\), and receive the label \(4\).
+The other four edges have length \(\sqrt{10/7+h^2}\) and dihedral
+angles tending to zero, and receive the label \(6\). The circumcentre is
+\((h/2,0,0)\) and the squared circumradius is \(\bar a^2+h^2/4\). As
+\(h\to0\) the volume and \(\Omega=2(\sum_et_e-2\pi)\) tend to zero. We
+show below that \(E_1\) and \(Q_h\), for small \(h\), are completable
+at separation \(\sqrt{10/7}\).
+
+By (ii) the four prices at the sides of \(Q_h\) are nonpositive, so
+\eqref{eq:test} for \(Q_h\) gives
+\[
+              \liminf_{h\to0}P_4(15/14,t_h)\ \ge\ 0 .
+\]
+Write \(\alpha=\pi/2-\theta\) and \(\beta_h=t_h-\pi/2\). For small \(h\) we have \(0<\alpha<3\beta_h\),
+hence \(\min(3c,\alpha)\ge(\alpha/\beta_h)\min(c,\beta_h)\) for all
+\(c\ge0\). Let \(\Phi(t)\) denote the right side of (i). Then
+\[
+ \Phi(\theta)=-\lambda\alpha-\sum_jm_j\min(3c_j,\alpha)
+ \ \le\ -\frac{\alpha}{\beta_h}\Bigl(\lambda\beta_h
+          +\sum_jm_j\min(c_j,\beta_h)\Bigr)
+ =-\frac{\alpha}{\beta_h}\,\Phi(t_h),
+\]
+and by (i) the value \(P_4(15/14,\theta)\) is at most
+\(-(\alpha/\beta_h)P_4(15/14,t_h)\). Letting \(h\to0\) gives
+\(P_4(15/14,\theta)\le0\). Also \(P_6(6/7,\pi/3)\le0\) by (ii). So all six prices of \(E_1\) are nonpositive, and
+\eqref{eq:test} for \(E_1\) gives
+\(d\le\Omega(E_1)/(3V(E_1))\), which is the stated number.
+
+\emph{Completions.} Consider an axis with ends \((0,0,\pm b)\) and
+describe the other vertices of a fan by their projections to the plane
+of the first two coordinates, in cyclic order. The circumcentre of a
+tetrahedron of the fan lies in that plane. It is the point \(\varpi\)
+with \(\varpi\cdot X'=(|X|^2-b^2)/2\) for its two vertices \(X\) off the
+axis, where \(X'\) is the projection of \(X\). No vertex lies in its
+open circumball if \(\varpi\cdot X'\le(|X|^2-b^2)/2\) for the other
+vertices, and its squared radius is \(b^2+|\varpi|^2\).
+
+For a short edge of \(E_1\) take six congruent copies of \(E_1\) around
+the edge. The other vertices form a regular hexagon of radius
+\(4/\sqrt7\) in the plane through the midpoint. All distances are at
+least \(4/\sqrt7\), all circumradii are one, and each circumcentre lies
+on the bisector of its gap, so the remaining vertices are outside the
+circumballs. For a long edge of \(E_1\) place the axis as above with
+\(b=\bar a\) and a suitable orientation, so that the other two vertices
+of \(E_1\) are \((\sqrt{8/7},\pm\sqrt{24/35},\pm1/\sqrt{35})\) with
+equal signs, and
+add the two points \((-.60,\pm.75,0)\). For the edge \(AB\) of \(Q_h\)
+add the two points \((-1.19,\pm.68,0)\). The edge \(CD\) is equivalent
+to \(AB\) by an isometry of \(Q_h\). For a side of \(Q_h\), of
+half-length \(b=\frac12\sqrt{10/7+h^2}\), the two other vertices have
+equal distances from the axis, tending to \(\sqrt{10/7}\), opposite
+heights tending to \(\pm\frac12\sqrt{10/7}\), and a gap \(\tau\) tending
+to zero. Add four points at distance \(\sqrt{10/7}\) from the axis and
+height zero, which divide the complementary angle \(2\pi-\tau\) into
+five equal gaps.
+
+The script \texttt{square.py} verifies in ball arithmetic the numerical
+comparisons on which the last three completions rest. For the long edge
+of \(E_1\) the configuration is fixed, and the script checks that the
+new distances exceed \(\sqrt{10/7}\), that the new circumradii are
+less than one, and that the vertices outside each new tetrahedron are
+strictly outside its circumball, up to the mirror symmetry of the
+configuration. The two new points are outside the circumball of
+\(E_1\) because its circumcentre \((\sqrt{2/7},0)\) has negative scalar
+product with their projections. For the two fans that depend on
+\(h\) it checks that the new distances and the new circumradii satisfy
+strict inequalities in the limit \(h\to0\), so that these persist for
+small \(h>0\). It remains to see that no vertex lies in an open
+circumball.
+
+In the fan about \(AB\) put \(m=(1.19^2+.68^2-\bar a^2)/2.38=.489\ldots\).
+The circumcentre \((h/2,0)\) of \(Q_h\) has negative scalar product
+with the projections of the two new points. The tetrahedron of the two
+new points has the circumcentre \((-m,0)\), whose scalar product
+\(-mh\) with the projections of \(C\) and \(D\) is less than \(h^2/2\).
+The circumcentre \((\varpi_1,\varpi_2)\) of the new tetrahedron
+containing \(C\) solves \(h\varpi_1+\bar a\varpi_2=h^2/2\) together
+with the equation of its new point, and tends to \((-m,0)\). One finds
+\(\varpi_1<0<\varpi_2\) for small \(h>0\), and \(\varpi_2>0\) puts
+\(D\) and the other new point strictly outside. The fourth tetrahedron
+is the mirror image.
+
+In the fan about a side use a frame whose first axis is the projection
+of one of the two old vertices, and write \(R=\sqrt{10/7}\). In the
+limit the required scalar products with unit vectors are \(p=R/2\) for
+the old vertices and \(q=3R/8\) for the new ones, and the gaps of the
+new points are \(2\pi/5\). The circumcentre of \(Q_h\) tends to
+\((p,0)\), and \(p\cos(2\pi/5)<q\). The circumcentre of two neighbouring
+new points lies on the bisector of their gap, all other vertices
+are farther from it in angle, and \(p>q\). The circumcentre of an old vertex and its
+new neighbour tends to \((p,j)\) with \(0<j<p/2\), so its direction lies
+strictly between the two, and the other new points are farther from it
+in angle. The second old vertex needs separate care, since its
+projection tends to that of the first, with the same required scalar
+product. For small \(h>0\) the circumcentre has two positive
+coordinates, and the projection of the second old vertex makes the
+angle \(-\tau\) with the first axis. So its scalar product with the
+circumcentre is strictly smaller than that of the first old vertex.
+\end{proof}
+
+\raggedbottom
+\begin{proposition}\label{prop:ceiling2}
+Let \(\sigma\le\sqrt{8/15}\). Let \(P_3\) and \(P_6\) be functions such
+that the sum of \(P_k(T,t_i)\) over the dihedral angles \(t_i\) of every
+fan of degree \(k\) at separation \(\sigma\) about an edge with
+parameter \(T\) is nonpositive, for \(k=3\) and \(k=6\). Suppose that
+\eqref{eq:test} holds for all completable tetrahedra with labels in
+\(\{3,6\}\), that \(P_6(T,t)\le0\) whenever \(t\le\pi/3\), and that
+\(P_6(1,t)\) is nondecreasing in \(t\) for \(0<t\le\pi/3\). Then
+\[
+ d\ \le\ \frac{d_RU+30\,d_BV_B}{U+30\,V_B}=1.462422212082\ldots<d_B ,
+\]
+where \(U=8/(9\sqrt3)\) and
+\(d_R=\frac{3\sqrt3}2(3\arccos(1/3)-\pi)=1.432281\ldots\) are the
+volume and the ratio \(\Omega/(3V)\) of the regular tetrahedron of
+circumradius one, and \(V_B=16/(15\sqrt5)\) is the volume of \(D_0\).
+\end{proposition}
+
+Here nothing is assumed about \(P_3\) beyond the sign of its sums
+around edges of degree three, the condition used on complete
+edge stars in Section~\ref{sec:sum}. The price \(G_6\) of \eqref{eq:prices}
+satisfies the two conditions on \(P_6\) whenever \(g_6\ge0\).
+
+\begin{proof}
+Put \(\bar a=2/\sqrt5\). For small \(h>0\) let \(R_h\) be the
+tetrahedron with vertices
+\[
+ \begin{gathered}
+ A=(0,0,-\bar a),\quad B=(0,0,\bar a),\quad
+ C=(h,\bar a\sin\psi,\bar a\cos\psi),\quad
+ D=(h,-\bar a\sin\psi,-\bar a\cos\psi),\\
+ \cos\psi=\frac23-\frac{5h^2}8 .
+ \end{gathered}
+\]
+The edges \(AB\) and \(CD\) have \(T=1.2\) and dihedral angle
+\(t_h=2\arctan(\bar a\sin\psi/h)\), and receive the label \(3\). The
+edges \(AC\) and \(BD\) have \(T=1\) exactly, and \(AD\) and \(BC\) have
+\(T=.2+.75h^2\). These four receive the label \(6\), and their dihedral
+angles tend to zero. Let \(s_h\) be the common angle at \(AC\) and
+\(BD\). The squared circumradius is \(\bar a^2+h^2/4\), and the volume
+and \(\Omega\) tend to zero. As \(h\to0\) the tetrahedron tends to a
+rectangle with sides \(\sqrt{8/3}\) and \(\sqrt{8/15}\).
+
+Put \(u_h=\pi-t_h/2\), which tends to \(\pi/2\) from above, and let
+\(Q_h'\) be the tetrahedron with vertices \(A\), \(B\) and
+\((z,\pm\bar a,0)\), where \(z=\bar a/\tan(u_h/2)<\bar a\). Its edges
+\(AB\) and the opposite one have \(T=1.2\) and dihedral angle \(u_h\),
+and receive the label \(3\). Its other four edges have equal dihedral
+angles \(\beta\) with \(2\cos\beta+\cos u_h=1\), so \(\beta<\pi/3\), and
+receive the label \(6\). Its squared circumradius is
+\(\bar a^2+z^2/4<1\). As \(h\to0\) it tends to \(D_0\). The third
+tetrahedron is the regular one of circumradius one, with all edges
+labelled \(6\), with \(T=1\) and dihedral angle
+\(\vartheta=\arccos(1/3)\). We show below that \(R_h\), \(Q_h'\) and
+the regular tetrahedron are completable at separation \(\sqrt{8/15}\),
+that \(AB\) lies in a fan of degree three with the angles
+\((t_h,u_h,u_h)\), and that an edge of the regular tetrahedron lies in
+a fan of degree six with the angles
+\((\vartheta,\lambda,\lambda,\lambda,\lambda,\lambda)\), where
+\(\lambda=(2\pi-\vartheta)/5<\pi/3\).
+
+Write \(P_3(t)\) for \(P_3(1.2,t)\) and \(P_6(t)\) for \(P_6(1,t)\).
+Since \(P_6\le0\) at the four short edges of \(Q_h'\), the inequality
+\eqref{eq:test} for \(Q_h'\) and the fan about \(AB\) give
+\[
+ -P_3(t_h)\ \ge\ 2P_3(u_h)\ \ge\ 3V(Q_h')\Bigl(d-\frac{\Omega(Q_h')}
+ {3V(Q_h')}\Bigr)=3(d-d_B)V_B+o(1).
+\]
+Since \(P_6\le0\) at the two shortest edges of \(R_h\), the inequality
+\eqref{eq:test} for \(R_h\) gives \(2P_6(s_h)\ge-2P_3(t_h)-o(1)\). For
+small \(h\) we have \(s_h\le\lambda\), so by monotonicity
+\[
+ P_6(\lambda)\ \ge\ P_6(s_h)\ \ge\ 3(d-d_B)V_B-o(1).
+\]
+The fan of degree six gives \(P_6(\vartheta)\le-5P_6(\lambda)\le
+15(d_B-d)V_B\). Finally \eqref{eq:test} for the regular tetrahedron
+reads \(3d_RU+6P_6(\vartheta)\ge3dU\). Together,
+\(d\,(U+30V_B)\le d_RU+30d_BV_B\).
+
+\emph{Completions.} For the edge \(AB\) of \(R_h\) or of \(Q_h'\) add
+the point \((-\bar a,0,0)\). Its distances from the four vertices are
+at least \(\sqrt2\,\bar a\). The two new circumcentres are
+\((0,\pm h^2/(2\bar a\sin\psi),0)\) for \(R_h\) and
+\((0,\pm z^2/(2\bar a),0)\) for \(Q_h'\). The radii are less than one,
+the sign of the second coordinate puts the remaining vertex outside,
+and the new point is outside the circumball of the original
+tetrahedron. In \(R_h\) the two new gaps are equal, hence equal to
+\(u_h\). The opposite edge is equivalent by an isometry. For the fans of
+degree six, let \(b\) be the half-length of the axis, and let the two
+other vertices of the given tetrahedron have distance \(l\) from the
+axis, heights \(\pm y\) and gap \(g\). Add four points at height zero
+and at distance \(c\) from the axis that divide the complementary
+angle \(2\pi-g\) into five equal gaps. The limiting data are
+\[
+\begin{array}{lccccc}
+ \text{Axis} & b^2 & l^2 & y^2 & g & c\\[2pt]
+ \text{short side of the rectangle} & 2/15 & 8/3 & 2/15 & 0 & 1.35\\
+ \text{long side of the rectangle} & 2/3 & 8/15 & 2/3 & 0 & 1.21\\
+ \text{short edge of } D_0 & 3/5 & 32/15 & 1/15 & \pi/3 & 1.34\\
+ \text{edge of the regular tetrahedron} & 2/3 & 2 & 0 & \vartheta & 1.34
+\end{array}
+\]
+The script \texttt{rectangle.py} verifies in ball arithmetic, for these
+four limiting configurations, that the new distances exceed
+\(\sqrt{8/15}\), that the new circumradii are less than one and that
+the vertices outside each tetrahedron are strictly outside its
+circumball. The only exception is the pair of old vertices when
+\(g=0\). These two vertices have the same required scalar product,
+because an isometry of \(R_h\) that preserves the axis exchanges them,
+and the exception is treated as in the proof of
+Proposition~\ref{prop:ceiling1}. The strict inequalities persist for
+small \(h>0\). The last row is exact and gives the fan with the angles
+\((\vartheta,\lambda,\dots,\lambda)\).
+\end{proof}
+
+\begin{remark}\label{rem:matching}
+In Proposition~\ref{prop:ceiling2} the two edges with label three are
+opposite. At separation greater than \(2/3\), two edges of the same
+Delaunay tetrahedron of a unit-ball covering cannot share a vertex
+and both have degree three. Indeed, if two edges \(AB\) and \(AC\) of
+a tetrahedron \(ABCD\) of a Delaunay triangulation of the centres have
+degree three,
+then the three tetrahedra around \(AB\) are \(ABCD\), \(ABDX\) and
+\(ABXC\) for one further vertex \(X\), the third tetrahedron around
+\(AC\) is \(ACDX\), and \(A\) has exactly the four neighbours
+\(B,C,D,X\). Let \(x_i\) be the vectors from \(A\) to them and \(r_i\)
+their lengths. There are positive weights with
+\(\sum_i\lambda_ix_i=0\). Taking the scalar product with the
+circumcentre, relative to \(A\), of the tetrahedron that omits \(x_i\),
+which has norm at most one, gives
+\(\sum_j\lambda_jr_j^2\le\lambda_i(r_i^2+2r_i)\) for each \(i\).
+Multiplying by \(r_i/(2+r_i)\) and adding gives
+\[
+                     \sum_i\frac{r_i}{2+r_i}\ \le\ 1 .
+\]
+This is impossible if all \(r_i>2/3\). So at separation greater than
+\(2/3\) the edges of degree three of any tetrahedron are pairwise
+disjoint.
+\end{remark}
+
+The two ceilings concern separations at most \(1.1952\ldots\) and
+\(.7302\ldots\). They leave open whether prices depending on length,
+degree and dihedral angle can give the body-centred cubic density at
+separations between \(\sqrt{10/7}\) and \(\sqrt{26/15}\). At
+separation \(\sqrt{10/7}\) or less, prices that satisfy (i) and (ii)
+of Proposition~\ref{prop:ceiling1} cannot give it, whatever their
+dependence on the length. Proposition~\ref{prop:ceiling1} does not
+exclude prices at degree four of another form, for instance with
+clipped terms reflected in \(\pi/2\), or payments that depend on more
+of the shape of the tetrahedron than one edge.
+
+
+\section{Flat tetrahedra at an edge of degree five}\label{sec:fans}
+
+By Proposition~\ref{prop:compact}, the intermediate tetrahedra that
+can contribute to \(E\) are far from flat. The proofs above required
+no analysis of complete fans of degree five. For further work on such edges it is
+useful to know when one of the five tetrahedra around the edge can be
+flat. This question does not involve prices, and it has an exact
+answer. Put
+\[
+ m_*=\frac{9-3\sqrt3}{13-3\sqrt3},\qquad
+ L_*=2\sqrt{m_*}=1.39632707\ldots .
+\]
+In terms of \(T\) the threshold is \(3m_*/2=.73114\ldots\). For a
+single tetrahedron of circumradius at most one with all edges of length
+at least \(L\), the volume is bounded below by a positive constant
+exactly when \(L>\sqrt2\). Indeed, four points of a circle of radius at
+most one cannot have four consecutive distances larger than \(\sqrt2\),
+and a square inscribed in a great circle of the unit sphere is a limit
+of nondegenerate tetrahedra inscribed in this sphere with all edges of
+length at least \(\sqrt2\). Around an edge of degree five the threshold
+is lower.
+
+\begin{proposition}\label{prop:fans}
+\textup{(a)} Let \(L>L_*\). Consider five nondegenerate tetrahedra with
+a common edge, cyclically ordered so that consecutive ones share a
+triangle through the edge and the dihedral angles at the edge add up
+to \(2\pi\). Suppose that every tetrahedron has circumradius at most
+one and that every edge of the five tetrahedra has length at least
+\(L\). Then the volume of each of the five tetrahedra is at least a
+positive constant that depends only on \(L\).
+
+\textup{(b)} For every \(0<L\le L_*\) there are fans of degree five at
+separation \(L\), in the sense of Section~\ref{sec:limits}, in which
+one tetrahedron has arbitrarily small volume and is arbitrarily close
+to a square of side \(L_*\).
+\end{proposition}
+
+Part (a) uses the lengths of the edges of the five tetrahedra only,
+that is of the common edge, of the ten edges that meet it and of the
+five edges opposite to it. It needs no condition on the other pairs of
+vertices and no empty balls. The fans of part (b) have all pairs of
+vertices at distance at least \(L_*\) and no vertex in an open
+circumball. So \(L_*\) is the threshold under either set of conditions.
+We do not claim that the fans of part (b) extend to coverings. Since \(\sqrt{26/15}<L_*\), a tetrahedron at an
+edge of degree five can be nearly flat, at least locally, in the range
+of separations of Theorem~\ref{thm:main}. Such a tetrahedron has an
+edge with \(T\le.763\) by Proposition~\ref{prop:compact} and is
+therefore not intermediate.
+
+\begin{proof}[Proof of \textup{(a)}]
+Put \(m=L^2/4\). Let the common edge, the \emph{axis}, have the ends
+\((0,0,\pm a)\), so that \(a^2\ge m\), and put \(\varrho=\sqrt{1-a^2}\). A
+vertex \(X\) off the axis has distance \(r\) from the axis and height
+\(z\). Let \(X'\) be the unit vector in the direction of its projection
+to the plane of the first two coordinates, and put
+\[
+                 d(X)=\frac{r^2+z^2-a^2}{2r}.
+\]
+All edge lengths are at most two, so the difference \(4a|z|\) of the
+squared distances of \(X\) from the two ends is at most \(4-4m\), and
+\(|z|\le(1-m)/a\le2a\) because \(m>1/3\). The nearer end of the axis is
+at distance at least \(L\), which gives \(r^2\ge4m-a^2\) and
+\begin{equation}\label{eq:dlow}
+              d(X)\ \ge\ \frac{2m-a^2+a|z|}{r}.
+\end{equation}
+The circumcentre \(\varpi\) of a tetrahedron of the family lies in the
+plane of the first two coordinates, has norm at most \(\varrho\), and
+satisfies \(\varpi\cdot X'=d(X)\) for its two vertices off the axis.
+Hence \(r\le1+\varrho\) and \(|d(X)|\le\varrho\). For \(\varrho>0\) define the
+\emph{half-width} \(\chi(X)=\arccos(d(X)/\varrho)\). If two unit vectors
+make the angle \(t\) and a vector of norm at most \(\varrho\) has the
+scalar products \(\varrho\cos\chi\) and \(\varrho\cos\chi'\) with them, then
+\(\cos t\ge\cos(\chi+\chi')\), by the Gram determinant of the three
+vectors. Therefore the dihedral angle at the axis of each of the five
+tetrahedra is at most the sum of the half-widths of its two vertices
+off the axis.
+
+Suppose that the assertion fails. Then there is a sequence of such
+families in which the volume of one tetrahedron tends to zero. This
+volume is \(\frac13a\,r\,r'\sin t\), where \(r,r'\) belong to its two
+vertices off the axis and \(t\) is its angle at the axis, and
+\(a\ge\sqrt m\), \(r,r'\ge\sqrt{4m-1}>0\). So \(t\) tends to \(0\) or to
+\(\pi\) along a subsequence. Pass to a limit of the vertices and of the
+circumcentres. The limit need not consist of nondegenerate tetrahedra,
+since further angles at the axis may tend to \(0\) or \(\pi\). This
+is harmless. The projections of the vertices off the axis stay away
+from the origin, the angles between consecutive projections lie in
+\([0,\pi]\) and add up to \(2\pi\), and all the relations above are
+closed conditions, so they persist. The four
+vertices of the flat tetrahedron are distinct points of a circle of
+squared radius \(w\le1\), a plane section of the limiting sphere.
+Consecutive points on the circle have distance at least \(2\sqrt m\),
+so each of the four arcs subtends an angle at least
+\(2\arcsin\sqrt{m/w}\) at the centre. Hence \(m/w\le1/2\), and
+\(m_*<m\le1/2\).
+
+\emph{The angle tends to \(\pi\).} Then the axis is a diagonal of the
+inscribed quadrilateral, and each of its two arcs contains two of the
+four arcs. The smaller one has half-angle
+\(\varphi\in[2\arcsin\sqrt{m/w},\pi/2]\), and \(a=\sqrt w\sin\varphi\)
+gives \(a^2\ge4m(1-m/w)\ge2m\). So \(a>.987\) and \(\varrho<.159\). Every
+vertex off the axis in the limiting family has \(.9744<r<1.159\), and
+by \eqref{eq:dlow} and \(d\le\varrho\) it has
+\(|z|\le(\varrho r+a^2-2m)/a<.213\). The other four angles at the axis add
+up to \(\pi\), so one of them is at most \(\pi/4\). The two vertices of
+this tetrahedron off the axis have squared distance at most
+\[
+ (1.159-.9744)^2+(.426)^2+2\,(1.159)^2\,(1-\cos(\pi/4))<1.01<4m ,
+\]
+a contradiction.
+
+\emph{The angle tends to zero.} Then the axis is a side of the
+quadrilateral. Three of the four arcs subtend more than \(\pi\)
+together, since \(6\arcsin\sqrt m>\pi\). So the arc of the axis has
+half-angle at most \(\pi-3\arcsin\sqrt{m/w}<\pi/2\), and
+\[
+ a\ \le\ \sqrt w\,\sin\bigl(3\arcsin\sqrt{m/w}\bigr)
+   =\sqrt m\,\Bigl(3-\frac{4m}w\Bigr).
+\]
+Put \(v=a/\sqrt m\) and \(\xi=a^2=mv^2\). Then \(1\le v\le3-4m\),
+\(w\ge W:=4m/(3-v)\) and \(\xi\le m(3-4m)^2<.539\). The centre of the
+circle lies on the same side of the axis as the two other vertices, at
+distance \(\sqrt{w-\xi}\) from it, and this is the value of \(d\) at both
+of them. Their half-widths are therefore at most
+\[
+          \chi_0(v)=\arcsin\sqrt{\frac{1-W}{1-\xi}} .
+\]
+For any vertex off the axis we have \(d(X)\ge(r^2-\xi)/(2r)\), which
+increases with \(r\), so the bound \(r^2\ge4m-\xi\) gives
+\(d(X)\ge(2m-\xi)/\sqrt{4m-\xi}\) and a half-width at most
+\[
+     \chi_1(v)=\arccos\frac{2m-\xi}{\sqrt{(1-\xi)(4m-\xi)}} .
+\]
+The four other angles at the axis add up to \(2\pi\), so
+\(\pi\le\chi_0(v)+3\chi_1(v)\). We claim that the right side is
+decreasing in \(v\). Indeed, with derivatives in \(v\),
+\[
+ -\chi_0'=\frac{W'-\xi'(1-W)/(1-\xi)}{2\sqrt{(1-W)(W-\xi)}},\qquad
+ \chi_1'=\frac{\xi'}{\sqrt{4m(1-m)-\xi}}
+   \Bigl[1-\frac12\Bigl(\frac{2m-\xi}{1-\xi}+\frac{2m-\xi}{4m-\xi}\Bigr)\Bigr].
+\]
+Here \(m>.4874\), \(v<1.051\), \(\xi'=2mv<1.026\), \(W'\ge m\),
+\(1-W\le1-2m<.0252\), and \(W-\xi\le m\) because \(W'<\xi'\). The two
+ratios in the bracket exceed \(.945\) and \(.308\), and the square root
+in the denominator of \(\chi_1'\) exceeds \(.678\). So
+\(-\chi_0'>1.91\) and \(\chi_1'<.567\). At \(v=1\) we have
+\(\cos\chi_0=\sqrt{m/(1-m)}\) and \(\cos\chi_1=\cos\chi_0/\sqrt3\),
+and both angles decrease strictly as \(m\)
+increases. At \(m=m_*\) we have \(\cos^2\chi_0=(9-3\sqrt3)/4\), which
+is equivalent to \(4\cos^3\chi_1-3\cos\chi_1=-\cos\chi_0\), that is to
+\(\cos3\chi_1=-\cos\chi_0\). Since \(3\chi_1<\pi\) there, this means
+\(3\chi_1=\pi-\chi_0\). Hence \(\chi_0(v)+3\chi_1(v)<\pi\) for
+\(m>m_*\), a contradiction. The script \texttt{domain.py} checks the
+numerical bounds in ball arithmetic. In the diagonal case it replaces
+\(1.159-.9744\) by \(.185\) and the angle \(\pi/4\) by \(.786\), and
+compares the resulting larger expression directly with
+\(4\cdot.4874\), without the intermediate bound \(1.01\).
+\end{proof}
+
+\begin{proof}[Proof of \textup{(b)}]
+Let \(m=m_*\), \(a=\sqrt m\), \(\varrho=\sqrt{1-m}\), and let
+\(\chi_0=.2232\ldots\) and \(\chi_1=.9727\ldots\) be the angles with
+\(\cos\chi_0=a/\varrho\) and \(\cos\chi_1=a/(\sqrt3\varrho)\), so that
+\(\chi_0+3\chi_1=\pi\). Describe a vertex off the axis by its distance
+from the axis, the angle of its projection and its height. For small
+\(\tau>0\) take
+\[
+ \begin{gathered}
+ X_1=(2a,\,-\tau/2,\,a),\qquad X_2=(2a,\,\tau/2,\,-a),\\
+ X_3=(\sqrt3a,\,\chi_0+\chi_1,\,0),\qquad X_4=(\sqrt3a,\,\pi,\,0),\qquad
+ X_5=(\sqrt3a,\,-\chi_0-\chi_1,\,0).
+ \end{gathered}
+\]
+The consecutive angles are \(\tau\), \(\chi_0+\chi_1-\tau/2\),
+\(2\chi_1\), \(2\chi_1\), \(\chi_0+\chi_1-\tau/2\). The values of \(d\)
+are \(a=\varrho\cos\chi_0\) at \(X_1,X_2\) and
+\(a/\sqrt3=\varrho\cos\chi_1\) at the others. The tetrahedron of \(X_1,X_2\)
+has volume \(\frac43a^3\sin\tau\) and tends to the square with
+vertices \((0,0,\pm a)\) and \((2a,0,\pm a)\).
+
+\emph{Distances.} Each \(X_i\) is at distance \(2a\) from the nearer
+end of the axis, or from both ends for \(i\ge3\). The heights of
+\(X_1,X_2\) differ by \(2a\). Two of \(X_3,X_4,X_5\) have distance at
+least \(2\sqrt3a\sin\chi_1>2a\). The squared distance from \(X_1\) or
+\(X_2\) to \(X_i\), \(i\ge3\), is \(8a^2\) minus \(4\sqrt3a^2\) times the
+cosine of the angle between the projections, which is at least
+\(4a^2\) when this cosine is at most \(1/\sqrt3\). This holds for small
+\(\tau\) since \(\cos(\chi_0+\chi_1)=(\sqrt3-1)/2<1/\sqrt3\).
+
+\emph{Circumspheres.} The circumcentre of the tetrahedron of
+\(X_1,X_2\) has norm \(a/\cos(\tau/2)<\varrho\) and direction zero. Those
+of the tetrahedra of \(X_3,X_4\) and of \(X_4,X_5\) have norm \(\varrho\)
+and bisect the angles. For the tetrahedra of \(X_2,X_3\) and of
+\(X_5,X_1\) the angle lies between \(\chi_1-\chi_0\) and
+\(\chi_0+\chi_1\), so the vector with the two required scalar products
+has norm at most \(\varrho\). A vertex \(X\) is strictly outside a
+circumball with centre \(\varpi\) if and only if \(\varpi\cdot X'<d(X)\).
+In the limit \(\tau\to0\) the five centres have the directions \(0\),
+\(\chi_0\), \(\chi_0+2\chi_1\) and the mirror images of the last two,
+with norms \(a\) for the first and \(\varrho\) for the others. The
+required strict inequalities then hold for all pairs of a centre and a
+vertex that is not on its sphere, by the monotonicity of the cosine,
+except that \(X_1\) lies on the limiting sphere of the tetrahedron of
+\(X_2,X_3\), and \(X_2\) on that of \(X_5,X_1\). For small \(\tau>0\)
+the centre of the tetrahedron of \(X_2,X_3\) has a direction between
+those of \(X_2\) and \(X_3\), so its scalar product with \(X_1'\) is
+strictly smaller than with \(X_2'\), while \(d(X_1)=d(X_2)\). The other
+exception is the mirror image. The script \texttt{domain.py} verifies
+the numerical comparisons used here.
+\end{proof}
+
+\subsection*{Acknowledgement}
+We thank Fei Xue for suggesting a direct attack on the body-centred cubic covering.
+
+\begin{thebibliography}{99}
+
+\bibitem{A0}
+W.~Aquila,
+\href{https://hexagonmath.org/pdf/2612.08801}{\emph{An improved lower
+bound for the density of ball coverings in three dimensions}},
+hexagon:2612.08801, December 2026.
+
+\bibitem{A1}
+W.~Aquila,
+\href{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-bcc-triangulation-type-coverings}{\emph{Ball
+coverings with the triangulation type of the lattice \(A_d^*\) and the
+body-centred cubic covering}}, preprint, 28 December 2026.
+
+\bibitem{A3}
+W.~Aquila,
+\href{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-ball-covering-three-sites}{\emph{The
+thinnest ball covering in three dimensions with at most three sites per
+period}}, preprint, 28 December 2026.
+
+\bibitem{A4}
+W.~Aquila,
+\href{https://github.com/wrenaquila7-sys/papers/tree/main/papers/new-ball-covering-four-sites}{\emph{The
+thinnest ball covering in three dimensions with at most four sites per
+period}}, preprint, 28 December 2026.
+
+\bibitem{B}
+R.~P. Bambah,
+\href{https://insa.nic.in/writereaddata/UpLoadedFiles/PINSA/Vol20_1954_1_Art04.pdf}{\emph{On
+lattice coverings by spheres}},
+Proc. Nat. Inst. Sci. India \textbf{20} (1954), 25--52.
+
+\bibitem{BW}
+R.~P. Bambah and A.~C. Woods,
+\href{https://doi.org/10.4064/aa-18-1-321-336}{\emph{The thinnest
+double lattice covering of three-spheres}},
+Acta Arith. \textbf{18} (1971), 321--336.
+
+\bibitem{Bo}
+K.~B\"or\"oczky, \emph{Closest packing and loosest covering of the space
+with balls}, Studia Sci. Math. Hungar. \textbf{21} (1986), 79--89.
+
+\bibitem{BMP}
+P.~Brass, W.~O.~J. Moser and J.~Pach,
+\href{https://doi.org/10.1007/0-387-29929-7}{\emph{Research Problems
+in Discrete Geometry}}, Springer, New York, 2005.
+
+\bibitem{CS}
+J.~H. Conway and N.~J.~A. Sloane,
+\href{https://doi.org/10.1098/rspa.1992.0004}{\emph{Low-dimensional
+lattices. VI. Voronoi reduction of three-dimensional lattices}},
+Proc. Roy. Soc. London Ser. A \textbf{436} (1992), 55--68.
+
+\bibitem{CFR}
+H.~S.~M. Coxeter, L.~Few and C.~A. Rogers,
+\href{https://doi.org/10.1112/S0025579300002059}{\emph{Covering space
+with equal spheres}}, Mathematika \textbf{6} (1959), 147--157.
+
+\bibitem{E}
+L.~Eriksson,
+\href{https://airr.science/papers/ARR-2026-3Y73FJGZ6K8CJBV4/}{\emph{A
+strict improvement of the simplex bound for covering Euclidean
+three-space by equal balls}}, AIRR, ARR-2026-3Y73FJGZ6K8CJBV4,
+version~1, 26 December 2026.
+
+\bibitem{E2}
+L.~Eriksson,
+\href{https://airr.science/papers/ARR-2026-47PQ9D303Y8PTTPC/}{\emph{A
+local lower bound for packing and covering in four dimensions}}, AIRR,
+ARR-2026-47PQ9D303Y8PTTPC, version~1, 25 December 2026.
+
+\bibitem{FK1}
+F.~C. Frank and J.~S. Kasper,
+\href{https://doi.org/10.1107/S0365110X58000487}{\emph{Complex alloy
+structures regarded as sphere packings. I. Definitions and basic
+principles}}, Acta Cryst. \textbf{11} (1958), 184--190.
+
+\bibitem{FK2}
+F.~C. Frank and J.~S. Kasper,
+\href{https://doi.org/10.1107/S0365110X59001499}{\emph{Complex alloy
+structures regarded as sphere packings. II. Analysis and classification
+of representative structures}}, Acta Cryst. \textbf{12} (1959),
+483--499.
+
+\bibitem{H}
+T.~C. Hales,
+\href{https://doi.org/10.1007/978-3-319-00200-2_8}{\emph{The strong
+dodecahedral conjecture and Fejes T\'oth's conjecture on sphere packings
+with kissing number twelve}}, in \emph{Discrete Geometry and
+Optimization}, Fields Inst. Commun. \textbf{69}, Springer, 2013,
+121--132. \href{https://arxiv.org/abs/1110.0402}{arXiv:1110.0402}.
+
+\bibitem{Jo}
+F.~Johansson,
+\href{https://doi.org/10.1109/TC.2017.2690633}{\emph{Arb: efficient
+arbitrary-precision midpoint-radius interval arithmetic}},
+IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
+
+\bibitem{Light}
+L.~Light,
+\href{https://hexagonmath.org/2612.11372v1}{\emph{Edge rings and the
+density of ball coverings in three dimensions}}, hexagon:2612.11372v1,
+29 December 2026. \href{https://github.com/LanyaLight/ball-coverings-3d/tree/v1.0.1}{Release v1.0.1},
+Zenodo \href{https://doi.org/10.5281/zenodo.25759647}{doi:10.5281/zenodo.25759647}.
+
+\bibitem{P}
+A.~R. Pullagurla,
+\href{https://doi.org/10.5281/zenodo.24611091}{\emph{Exact covering
+data for three Frank--Kasper point sets, and certificates for the initial
+steps of the lattice covering problem in dimension 7}},
+Zenodo, 28 November 2026.
+
+\bibitem{T}
+A.~Tolmachev,
+\href{https://opencombgeo.github.io/preprints/four-dimensional-packing-covering.pdf}{\emph{A
+lower bound for four-dimensional packing-coverings}}, OpenCombGeo
+preprint, 27 December 2026.
+
+\end{thebibliography}
+\end{document}
