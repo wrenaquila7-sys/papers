@@ -23,7 +23,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 | Sharp L^q densities for non-homogeneous self-similar measures and projections without separation | deposit pending | 2026-12-25 | [papers/new-self-similar-lq-densities-projections](papers/new-self-similar-lq-densities-projections) |
 | Exponential precision for the number of antichains in every hypergrid | deposit pending | 2026-12-25 | [papers/new-antichains-every-hypergrid](papers/new-antichains-every-hypergrid) |
 | Improving the simplex bound for ball coverings in dimensions four to twenty | deposit pending | 2026-12-25 | [papers/new-coxeter-few-rogers-four-to-twenty](papers/new-coxeter-few-rogers-four-to-twenty) |
-| The equality cases of the even functional Mahler inequality | deposit pending | 2026-12-25, revised 2026-12-28 | [papers/new-even-functional-mahler-equality](papers/new-even-functional-mahler-equality) |
+| The equality cases of the even functional Mahler inequality | [2612.12911v1](https://hexagonmath.org/abs/2612.12911v1) | 2026-12-25, revised 2026-12-28 | [papers/2612.12911](papers/2612.12911) |
 | The simplex bound for spherical coverings through dimension 39 and in large dimensions (version 5) | deposit pending | 2026-12-25, revised 2026-12-26, version 5 2026-12-27 | [papers/new-five-to-ten-sphere-covering](papers/new-five-to-ten-sphere-covering) |
 | Entropic transport and the Blaschke-Santaló inequality in Funk geometry | [2612.10823v1](https://hexagonmath.org/abs/2612.10823v1) | 2026-12-25, revised 2026-12-25 | [papers/2612.10823](papers/2612.10823) |
 | The Kleitman-West edge count at all ranks | [2612.09758v1](https://hexagonmath.org/abs/2612.09758v1) | 2026-12-25 | [papers/2612.09758](papers/2612.09758) |
