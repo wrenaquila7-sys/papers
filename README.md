@@ -35,7 +35,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 | The simplex bound for coverings of the four-sphere | deposit pending | 2026-12-22 | [papers/new-four-sphere-covering](papers/new-four-sphere-covering) |
 | Residue classes of separated convex sets modulo three and four, and the Betke-Henk-Wills inequality for q_4 = 3 (version 2) | deposit pending | 2026-12-22 | [papers/new-betke-henk-wills-dimension-four](papers/new-betke-henk-wills-dimension-four) |
 | The Payne-Polya-Weinberger inequality under an upper curvature bound, on spheres and on minimal submanifolds | deposit pending | 2026-12-22 | [papers/new-payne-polya-weinberger-curvature](papers/new-payne-polya-weinberger-curvature) |
-| The isoperimetric problem for polyhedra with seven and with thirty-two faces | deposit pending | 2026-12-22, revised 2026-12-28 | [papers/new-isoperimetric-polyhedra-7-and-32-faces](papers/new-isoperimetric-polyhedra-7-and-32-faces) |
+| The isoperimetric problem for polyhedra with seven and with thirty-two faces | [2612.12840v1](https://hexagonmath.org/abs/2612.12840v1) | 2026-12-22, revised 2026-12-28 | [papers/2612.12840](papers/2612.12840) |
 | The simplicial density of hyperbolic ball packings increases with the radius | deposit pending | 2026-12-22 | [papers/new-hyperbolic-simplicial-density](papers/new-hyperbolic-simplicial-density) |
 | Polytopes with d+3 vertices of maximal volume in the unit ball | deposit pending | 2026-12-22 | [papers/new-inscribed-d-plus-3-vertices](papers/new-inscribed-d-plus-3-vertices) |
 | Bounded gaps between Goldbach numbers, or two primes in every admissible 25-tuple | deposit pending | 2026-12-22 | [papers/new-goldbach-gaps-dichotomy](papers/new-goldbach-gaps-dichotomy) |
