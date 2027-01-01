@@ -58,7 +58,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 | Identity amplification of completely positive maps in Schatten norms | deposit pending | 2026-12-21 | [papers/new-identity-amplification](papers/new-identity-amplification) |
 | Coverings by equal spherical caps and the simplex bound | deposit pending | 2026-12-22 | [papers/new-sphere-cap-covering](papers/new-sphere-cap-covering) |
 | A deterministic second-order bound for spherical discrepancy | deposit pending | 2026-12-20 | [papers/new-spherical-discrepancy](papers/new-spherical-discrepancy) |
-| Hadwiger's conjecture on the Wills functional | deposit pending | 2026-12-21 | [papers/new-hadwiger-wills](papers/new-hadwiger-wills) |
+| Hadwiger's conjecture on the Wills functional | [2701.00134v1](https://hexagonmath.org/abs/2701.00134v1) | 2026-12-21 | [papers/2701.00134](papers/2701.00134) |
 | An improved lower bound for the density of ball coverings in three dimensions | [2612.08801v1](https://hexagonmath.org/abs/2612.08801v1) | 2026-12-20, revised 2026-12-25 | [papers/2612.08801](papers/2612.08801) |
 | The simplex bound for coverings of the three-sphere | [2612.06836v1](https://hexagonmath.org/abs/2612.06836v1) | 2026-12-20 | [papers/2612.06836](papers/2612.06836) |
 | A nonuniform last vertex on vertex-transitive graphs | deposit pending | 2026-12-20 | [papers/new-aldous-fill-last-vertex](papers/new-aldous-fill-last-vertex) |
