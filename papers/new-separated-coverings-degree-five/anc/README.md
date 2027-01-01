@@ -350,4 +350,4 @@ Two clean builds using pdfTeX 1.40.29 (TeX Live 2026) produced
 byte-identical PDFs. The second and third passes in both builds
 were warning-free. The SHA-256 of main.pdf is
 
-    91482334e40a8df707a9042eb291ae722f764d15206a72aef09307a47e9f3eb8
+    2346d93798b045b154820baf810d8a0d85260b4edc811624007d0007f3010f51

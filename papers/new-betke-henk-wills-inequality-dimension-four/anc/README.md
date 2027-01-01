@@ -102,7 +102,12 @@ cd "$src"
   repetitions, without ratio pruning. At lengths 2 through 6 the maxima
   are 60, 53, 0, 0, 0 and 83, 69, 0, 0, 0 where zero means no list.
   Suppressing all growth updates lets the two-section maximum reach 182
-  at five. This is a redundant check.
+  at five. This is a redundant check. It covers only these 308 rows.
+  The other 21566 rows and all 52864 interval tests are computed by
+  `growth.cpp` alone. An error there that affects only these, such as a
+  wrong direction of rounding, can pass `check.sh`. For them the
+  directions of rounding given in Section 9 of the paper have to be
+  checked in the program text.
 * `prices.py` is imported by the next three programs. It checks the
   ranges of both tables and implements the class prices, recurrence and
   lower area bounds. It uses 6000000 units per unit of cost qU. The
