@@ -1,0 +1,1359 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,hmargin=1.02in,vmargin=0.94in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A common exceptional set of size X to the power 0.11 for sums and differences of primes},
+  pdfauthor={Wren Aquila},pdfsubject={Goldbach exceptional sets under Dirichlet GRH}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\SSer}{\mathfrak S}
+\newcommand{\Bad}{B_\lambda(X)}
+\newcommand{\sq}{\mathcal D}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\code}[1]{\textnormal{\texttt{\small #1}}}
+\newcommand{\hexref}[1]{\href{https://hexagonmath.org/pdf/#1}{Hexagon #1}}
+\newcommand{\arxref}[1]{\href{https://arxiv.org/abs/#1}{arXiv #1}}
+\newcommand{\zenref}[1]{\href{https://doi.org/10.5281/zenodo.#1}{Zenodo #1}}
+\newcommand{\pcommit}{14b0f710e77dc398e55ef3aeed80fc3851b47cf3}
+\newcommand{\gcommit}{3391de868c4fb7a486ed7734114ab8930b78bb9b}
+\newcommand{\pin}[2]{\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/\pcommit/lean/Conjectures/Goldbach/LinnikAdjacentBinaryExceptionCount/#1.lean}{#2}}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\title{A common exceptional set of size \(X^{0.11}\)\\for sums and differences of primes}
+\author{Wren Aquila}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Assume the generalized Riemann hypothesis for Dirichlet \(L\)-functions.
+For all sufficiently large \(X\), at most \(X^{0.11}\) even integers
+in \([4,X]\) fail to be sums of two primes. More generally we give
+one exceptional set of at most \(X^{0.11}\) even integers up to \(2X\)
+for lower bounds on both prime sums and prime differences. We allow
+all intervals of a given minimum relative length in the indicated
+prime ranges and all compatible splits into reduced classes modulo
+a growing primorial. For each fixed \(k\) and \(\eps>0\), every nonempty subset
+\(A\) of the exceptional set contains \(U\) with
+\(|U|\ge X^{-\eps}|A|\) and \(|kU-kU|\le X^{0.11}\).
+We change the range of the divisor estimates in the adjacent-pair
+argument of GaP-Official, certify new weights by integer upper sums and
+use two bounded tests for a reflection operator. The proof is
+computer-assisted. Only parts of it have been formalized in Lean.
+\end{abstract}
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 11P32. Secondary 11N36, 11B30.
+
+\section{Results}\label{sec:results}
+Throughout, GRH means that every zero in the open critical strip of
+every Dirichlet \(L\)-function, including \(\zeta\), has real part \(1/2\).
+L.~Alp\"oge has announced a proof of GRH, formalized in Lean \cite{Alp}.
+We keep GRH as a hypothesis. If the announced proof stands, the results
+of this note hold unconditionally.
+
+Let \(X\) be a large integer and put
+\[
+ I_X=[X/4,7X/4],\qquad
+ y=\frac{\log X}{(\log\log X)^2},\qquad
+ W=\prod_{p\le y}p,\qquad c_W=\frac{\ph(W)}W\log X .
+\]
+The product is over primes and \(W=X^{o(1)}\). Fix \(\lambda>0\).
+For a positive even integer \(m\le2X\) consider \(m=q+\sigma p\),
+where \(\sigma=1\) or \(-1\). Take integers \(l,u\) such that
+\[
+ H=u-l\ge\lambda X,\qquad [l,u]\subset I_X,\qquad
+ m-\sigma[l,u]\subset I_X .
+\]
+For sums require also \(2u<m\). Thus \(p<q\) for both signs.
+For each \(a\bmod W\) with \((a(m-\sigma a),W)=1\) ask for
+\begin{equation}\label{eq:request}
+ \#\{p\in[l,u]\cap(a+W\Z): p,\ m-\sigma p\ \text{prime}\}
+ >\frac{WH}{5000\,\ph(W)^2\log^2 X}.
+\end{equation}
+Let \(\Bad\) consist of the \(m\) failing at least one such test.
+A sign with no eligible interval imposes no condition.
+
+Write \(kA\) for the \(k\)-fold sumset with repetitions. Write \(E_k(A)\)
+for the number of ordered pairs of \(k\)-tuples from \(A\) with equal sums.
+
+\newpage
+\begin{theorem}\label{thm:main}
+Assume GRH. For all sufficiently large \(X\),
+\[
+                            |\Bad|\le X^{0.11}.
+\]
+More precisely put \(s=2199/20000=0.10995\). For every fixed \(t>s\),
+integer \(k\ge1\) and \(\eps>0\), for all sufficiently large \(X\),
+\(|\Bad|\le X^t\) and every nonempty \(A\subseteq\Bad\) contains
+a nonempty \(U\) such that
+\begin{equation}\label{eq:extract}
+        |U|\ge X^{-\eps}|A|,\qquad |kU-kU|\le X^t .
+\end{equation}
+Also \(E_k(A)\ge X^{-t}|A|^{2k}\) for every \(A\subseteq\Bad\).
+\end{theorem}
+
+The exceptional set is fixed before \(t,k,\eps\) are chosen.
+The subset \(U\) can depend on all of them and on \(A\).
+There is no effective starting point or conclusion for a prescribed
+shift, such as \(m=2\).
+
+For even \(m>0\) put
+\[
+ \SSer(m)=\prod_p\frac{p(p-2+\one_{p\mid m})}{(p-1)^2}.
+\]
+Summing \eqref{eq:request} over \(a\) gives, outside \(\Bad\),
+more than
+\begin{equation}\label{eq:singular}
+                    \frac{\SSer(m)H}{5100\log^2 X}
+\end{equation}
+pairs in the interval. Indeed there are
+\(\prod_{p\le y}(p-2+\one_{p\mid m})\) admissible classes. The omitted
+product is \(1+o(1)\) uniformly. Off the divisors of \(m\) the errors
+are \(O(p^{-2})\). The prime divisors above \(\log X\) contribute
+\(O(1/\log\log X)\) to the reciprocal sum by counting them.
+Between \(y\) and \(\log X\), dyadic summation of Chebyshev's bound
+gives \(O((1+\log\log\log X)/\log\log X)\).
+
+\begin{corollary}\label{cor:counts}
+Assume GRH. For all sufficiently large \(X\), each of the counts of even
+integers in \([X,2X)\) and in \([4,X]\) with no expression as a sum of
+two primes is at most \(X^{0.11}\).
+
+Fix \(0\le\alpha<1/2\). Outside one set of at most \(X^{0.11}\) even
+\(m\in[X,2X]\), the following two bounds hold together.
+\begin{align}
+ \#\{(p,q):p+q=m,\ p\ne q,\ \min(p,q)>\alpha m\}
+   &>\frac{(1-2\alpha)\SSer(m)m}{11000\log^2 m}, \label{eq:central}\\
+ \#\{(p,q):q-p=m,\ X<p\le2X<q\le4X\}
+   &>\frac{\SSer(m)X}{11000\log^2 X} . \label{eq:diff}
+\end{align}
+Here pairs of primes are ordered. The set of failures of these two
+bounds also satisfies \eqref{eq:extract} and the energy conclusion
+at \(t=0.11\). At most \(X^{0.11}\) even integers in \([4,X]\)
+fail \eqref{eq:central}.
+\end{corollary}
+
+\begin{proof}
+For sums use \(\max(\alpha,1/4)m<p<m/2\) and double the count.
+Twice the width after integer rounding is at least
+\((1-2\alpha)m/2-O(1)\). For differences use \(X<p\le3X/2\)
+at scale \(2X\). Then \(2X<q\le7X/2\). In both cases take
+\(\lambda\) sufficiently small in terms of \(\alpha\) and apply
+\eqref{eq:singular}. The limiting coefficient \(1/10200\) suffices
+in both comparisons. Use an exponent strictly between \(s\) and \(0.11\)
+at each scale. For extraction take the larger intersection with the
+two exceptional sets and start with loss \(\eps/2\). For energy use
+monotonicity and the same slack. The dyadic count follows from
+\eqref{eq:central}. Summing on powers of two at the intermediate
+exponent absorbs the finitely many small targets and gives the
+cumulative bound, even for failure of \eqref{eq:central}.
+\end{proof}
+
+\subsection*{Comparison with earlier work}
+
+We describe results by their analytic hypotheses, including when a
+formal development also supplies a proof of a hypothesis. The closest
+specified exponent for sums known to us is Wro\'nski's proposed
+\(14/125=0.1120\), posted on 31 December 2026, one day before this
+note \cite[Theorem~1 and \S5.1]{Wro}. For all but
+\(O_\alpha(Y^{14/125})\) even \(4\le m\le Y\), Wro\'nski obtains
+at least \(0.000052(1-2\alpha)\SSer(m)m/\log^2m\) ordered pairs of
+distinct primes as in \eqref{eq:central}. The inputs include Dirichlet
+GRH and nonvanishing on \(\Re z=1\) away from the pole.
+The result concerns sums alone and makes no assertion on the
+structure of the exceptional set. Our \(0.11\) is a small further
+step. We obtain the simultaneous two-sign bound \eqref{eq:request}
+at this exponent together with \eqref{eq:extract} on the same set.
+
+GaP-Official \cite{GaP} already gives a strict sub-ninth power
+\(1/9-\delta_0\) for both the dyadic and cumulative counts of ordinary
+sum exceptions. The 30 December statement specifies neither
+\(\delta_0>0\) nor the starting point. We make no comparison of
+\(\delta_0\) with \(1/900=1/9-0.11\). The preceding Goldbach Proofs
+development \cite{GP} bounds the ninth power of the number of starts
+\(m\in[X,2X)\) of adjacent exceptional pairs \(m,m+2\) by \(X\).
+GaP-Official observes that the reflection argument needs only the
+failure at \(m\). We use the selection, divisor estimates and reflection
+method of that work. The ordinary weights there draw on Wro\'nski's
+estimates \cite{HG} and the interval, variance and divisor
+arguments of Droll and the Goldbach Frontier contributors \cite{D,Front}.
+An earlier central-sum bound of Wro\'nski \cite{Wprev} has exponent
+\(573/5000=0.1146\).
+
+There are two particularly relevant precedents for treating both signs.
+\begin{itemize}
+\item Wang \cite[Theorem~1.1]{Wang} gives the closest combination of
+few representations and hereditary energy bounds. Put
+\(a_0=3087/25000=0.12348\), \(L_0=1+\log(2X)\).
+Under Dirichlet GRH the few-representation sets in \([X,2X]\) for
+unrestricted ordered sums and for the differences in \eqref{eq:diff}
+each have size at most \(X^{a_0}L_0^C\), at fixed positive thresholds
+in units of \(m/\log^2m\) and \(X/\log^2 X\).
+Every subset \(A\) of either has
+\(E_k(A)\ge |A|^{2k} X^{-a_0} L_0^{-C-11k}\).
+For differences and for sums restricted to \(m\in[X,5X/4]\),
+\(11k\) improves to \(10k\). Wang allows \(k\) up to
+\(c\log X\log\log L_0/(\log L_0)^2\). We keep \(k\) fixed.
+The reported Lean endpoint in \cite[Theorem~1.2]{Wang} is \(29/225\)
+for sums.
+Pei \cite{Pei} studies failure of either test on sparse digit sets.
+\item Write \(H(\Theta)\) for a common zero-free half-plane
+\(\Re z>\Theta\) for Dirichlet \(L\)-functions, with fixed
+\(1/2\le\Theta<1\). Under \(H(\Theta)\), Karalis and Cleveland
+\cite[Theorem~1.6]{KCI} already give a \emph{single} exceptional
+set at every power above \(1/3\) for both signs, all intervals and
+compatible residues. They allow moduli and linear coefficients up
+to a small power of the scale and give a power-saving error in a
+weighted asymptotic. At coefficient one and modulus \(W\), their
+main term on a length \(H\) is \(H\SSer(Wm)/\ph(W)\).
+For broad counts their exponent \(4/25\) in
+\cite[Theorem~1.8]{KCI} becomes \(59/400\) in
+\cite[Theorem~1.2]{KCII}. The latter gives the lower bound
+\(X\SSer(m)/50\) with weights \((\log p)(\log q)\), separately for
+sums in \([X,2X]\) and differences in \([2,X]\) with larger prime
+at most \(2X\).
+\end{itemize}
+
+For context, Li and Liu \cite[Theorem~2]{LL} obtain
+\(O_\Theta(N^{1/2}(\log N)^{100})\) for both ordinary exceptional
+counts under \(H(\Theta)\) with \(\Theta<11/12\), with no size
+restriction on the primes in the definition for differences.
+Pintz and Alth\"ofer \cite[Theorems~1 and 3]{PA} obtain
+\(7/12+\eps\) for sums under \(H(\Theta)\), and
+\(\Theta(5-4\Theta)/(2(2-\Theta))+\eps\) for \(1/2\le\Theta\le2/3\).
+Droll \cite[Theorems~1.1--1.3]{D} gives \(29/225+\eps\) for sums
+and fixed-order hereditary energy under the Dirichlet zero-line input,
+and \(83/641+\eps\) for fewer than \(m/(768000\log^2m)\) ordered
+sums.
+
+Under GRH, Karalis and Cleveland \cite[Lemma~8]{KCP} give lower
+bounds for all convolution moments of the uniform measure on any
+nonempty set of Goldbach exceptions in an arithmetic progression
+of \(m\ge2\) terms in \([N,2N]\), \(N\ge3\). For this measure
+\(\nu\) and \(L=\log(3N)\), their bound is
+\(\|\nu^{*j}\|_2^2\ge 1/(\sqrt m\, L(CL^2)^j)\) for all \(j\ge1\),
+with an absolute constant \(C\). In \cite[\S5]{KCP} they use
+such bounds to extract sets of small doubling. See also
+\cite[Proposition~3]{Aq} for an \(E_2\) bound on progression indices.
+
+Bounds for two individual tests immediately apply to their union
+with a constant loss. Even extraction follows from hereditary
+energy at all fixed orders with some slack in the exponent
+(Section~\ref{sec:structure}). The point here is to keep the
+exponent and a fixed positive lower bound across all the tests.
+
+\subsection*{Plan and verification}
+The proof has two parts. On reduced grids, averaging a signed
+weight on rough integers over any sufficiently large set of small
+shifts divisible by \(W\) gives a constant \(\gamma\) up to a small
+mean absolute error. The mean absolute distance of the weight from
+the normalized prime indicator is strictly less than one. Sections~\ref{sec:column} and~\ref{sec:weights}
+obtain these two facts at a cutoff just below \(0.11\).
+The arithmetic change is to compare two costs directly with the number
+of shifts, so the short and long ranges can overlap. The finite calculation
+is given in Appendix~\ref{app:certificate}.
+
+The second part uses reflections in a set of exceptional integers.
+Two bounded tests give a fixed lower bound for a prime correlation.
+Failure of that bound forces a large atom in a convolution, which
+gives \eqref{eq:extract}. Section~\ref{sec:poly} applies the result to
+polynomial values. Appendix~\ref{app:formal} specifies the Lean checks.
+In particular, the transfer to \(s=0.10995\) is a paper argument and
+the numerical certificate is outside Lean.
+
+\section{The arithmetic estimate at a fixed cutoff}\label{sec:column}
+
+We give the changes to the ordinary-column argument of \cite{GP}.
+To specify the inputs precisely, file names in this proof refer to the
+directory \code{LinnikAdjacentBinaryExceptionCount} at the revision in
+\cite{GP}. The shorter file names \code{Half}, \code{LongQuant},
+\code{Peak} and \code{Trial} refer to the accompanying earlier Lean
+sources described in Appendix~\ref{app:formal}. We use the analytic
+estimates of \cite{GP}, including the estimate for Kloosterman sums
+called \code{Projective.Stage.saving}. We detail the changes of
+hypotheses where those estimates are applied.
+
+A column assigns a price to a choice of prime factors of a rough
+integer. Their product is a divisor. We control its contribution
+either by its size or by splitting it into two factors with suitable
+sizes and roughness. The freedom to choose prices in these ranges
+will make the composite contribution small in absolute mean.
+
+For \(1/10<s<1/9\) put
+\[
+ \sq_K(s)=\{s<x_1<\dots<x_K,\ \textstyle\sum x_i=1\},\qquad
+ d\mu_K=\frac{dx_1\cdots dx_{K-1}}{x_1\cdots x_K}.
+\]
+Here the shares represent logarithms of prime factors to base \(X\).
+A column of order \(n\), \(1\le n\le4\), is a closed box in \((0,1)^n\)
+with rational endpoints, positive side lengths and a real coefficient. Its contribution to
+a score is that coefficient for each increasing choice of \(n<K\)
+positions whose shares lie in the box. For a finite list write \(g_n\)
+for the sum of the weighted box indicators of order \(n\), and
+\(g_0=1\). Define
+\begin{equation}\label{eq:score}
+ F_K(x)=\sum_{\substack{J\subseteq\{1,\ldots,K\}\\ |J|\le4,\ |J|<K}}
+ g_{|J|}(x_J),\quad
+ L=\sum_{K=2}^9\int_{\sq_K(s)} |F_K|\,d\mu_K,\quad
+ \gamma=1+\sum_{K=2}^9\int_{\sq_K(s)} F_K\,d\mu_K .
+\end{equation}
+
+Write \(w=\sum_{i=1}^n x_i\) on a box. For a nonempty proper subset
+\(T\) of its positions write
+\[
+ v=\sum_{i\in T}x_i,\qquad u=w-v,\qquad j=2w-1,\qquad h=v-j .
+\]
+We require one of the following alternatives throughout the box,
+with the \emph{same} \(T\) throughout in the second case.
+\begin{align}
+ &2w\le 1+s-\delta ,\label{eq:short}\\
+ &\begin{aligned}
+ 11/20+\delta\le w\le23/36-\delta,\qquad&
+ \delta\le h\le1/6-\delta,\quad v\le11/36-\delta,\\
+ j+3v\le1+s-\delta,\qquad&
+ j+\delta\le u,\quad h+\delta\le x_i\quad(i\in T).
+ \end{aligned}\label{eq:long}
+\end{align}
+The margin \(0<\delta\le10^{-3}\) is common to the list. At our value
+of \(s\), the limiting short upper endpoint exceeds the long lower
+endpoint by \(199/40000\).
+
+\begin{proposition}\label{prop:arith}
+Assume GRH and fix such a list. Let
+\[
+ s<\kappa<1/9,\quad 0<\xi<1/9-\kappa,\quad
+ D=\lfloor X^{1-\xi}\rfloor,\quad P(x)=c_W\one_{\{|x|\ \mathrm{prime}\}} .
+\]
+There is an even real weight \(V\) on \(\Z\), zero off
+\(X/8\le |x|\le2X\), with \(|V|\ll c_W\), supported on integers
+with no prime factor \(\le X^s\). On each grid \(J\) given by a
+reduced class modulo \(W\) in an interval of width at least
+\(\lambda X/2\) in \(I_X\) or \(-I_X\), one has uniformly
+\begin{align}
+ \E_J P&=1+o(1),\qquad \E_J V=\gamma+o(1),\qquad
+ \E_J|V-P|=L+o(1), \label{eq:means}\\
+ \E_{x\in J}\big|\E_{d\in S}V(x-d)-\gamma\big|&=o(1)
+ \quad\big(S\subset W\Z\cap[-D,D],\ |S|\ge X^\kappa\big).
+ \label{eq:avg}
+\end{align}
+Here and below \(\E\) denotes a uniform average unless otherwise specified.
+\end{proposition}
+
+\begin{proof}
+Use the weight \code{normalized} of \pin{BatchOrdMean}{\code{BatchOrdMean}}
+with \code{binned} of \pin{BatchOrdProfile}{\code{BatchOrdProfile}}.
+Restrict to \(X/8\le |x|\le2X\). On the positive range it equals \(c_W\) times the prime indicator
+plus \(c_W\) times a score on products of \(K=2,\ldots,9\) distinct
+increasing primes above \(X^s\). Bin \(\log_X p\) in intervals open
+on the left of length \((\log X)^{-12}\) starting at \(s\). Use
+\(F_K\) at the left edges if the bins are distinct and zero for a
+collision. All other composite values have weight zero. This gives
+the support and bound. The analytic prime input is
+\begin{equation}\label{eq:prefix}
+ \left|\sum_{n\le z}\Lambda(n)\chi(n)n^{-i\tau}
+ -\one_{\chi=\chi_0}\frac{z^{1-i\tau}}{1-i\tau}\right|
+ \ll \sqrt z\,\log^2(2qz(|\tau|+2))
+\end{equation}
+for \(\chi\bmod q,\ z\ge2,\ \tau\in\R\). We use
+\code{FrontierTwistedMangoldtPrefix} of \cite{GP,Front}, in the
+GRH form \code{prefix\_of\_grh} of \code{PrefixOfGRH}.
+In particular the character need not be primitive.
+
+\paragraph{Means and width.}
+Apply \code{obeys\_binned} from \code{BatchOrdProfile}.
+For the three estimates in \eqref{eq:means} use \code{uniform\_atom},
+\code{uniform\_arithmetic} and \code{uniform\_gap} in \code{BatchOrdMean}
+before the restriction to wide grids. Indeed on a positive interval write \([l,u]\cap\Z\)
+as \((l-1,u]\cap\Z\) and divide the latter real interval into 32 equal
+segments \((a,b]\). Each has \(X/16\le a<b\le4X\),
+\(b\le2a,\ b-a\ge aX^{-2/1000}\) eventually. These are the hypotheses
+of \code{segment} in \pin{BatchOrdQuantile}{\code{BatchOrdQuantile}}.
+With \(q=W\), the sum of each unnormalized weight in the class,
+multiplied by \(\ph(W)\log X\), is its limiting mean times \(b-a\),
+up to \(o(b-a)\). Sum and divide by \(W|J|=u-l+1+O(W)\).
+Use the absolute gap estimate itself in this argument.
+
+For \eqref{eq:avg} it suffices to prove the conclusion on the full
+grid of the given residue in \(I_X\). The summand is nonnegative and
+the ratio of grid sizes is \(O_\lambda(1)\). This full grid satisfies
+the width \(X/5\) required in \pin{WalkInput}{\code{WalkInput}}.
+Reflect a negative grid for both estimates, replacing \(S\) by
+\(-S\) in \eqref{eq:avg}. Since \(D<X/8\) eventually, truncation
+does not affect any of the shifted values.
+
+\paragraph{Short columns.}
+We now prove the version of \code{arithmetic\_O2} in
+\pin{OrdClose}{\code{OrdClose}} needed on the full grid.
+The short cutoff is
+\[
+ \Delta=1/9-s+\delta,\qquad
+ \left\lceil 2Q X^{(10/9-\Delta)/2}\right\rceil .
+\]
+Here \(Q=\lfloor X^b\rfloor\) bounds the small multiplier.
+The second expression is
+\code{markedLimit} in \pin{BatchOrdLong}{\code{BatchOrdLong}}.
+Since \(10/9-\Delta=1+s-\delta\), the support estimate
+\code{slice\_small} follows from \eqref{eq:short}. The case of
+the multiplier alone uses \(\Delta\le1\).
+
+Let \(\sigma_0>0\) denote the saving in the long estimate below.
+Choose the auxiliary exponent \(0<b<10^{-6}\) with
+\(100b<\min(\delta,\sigma_0,\xi)\). In
+\pin{BatchOrdEnergy}{\code{BatchOrdEnergy}}, \code{rate\_head}
+bounds the cost of the initial frequency range with exponent
+\(2b+10/9-\Delta\). After division by the number of shifts the
+needed comparison is
+\begin{equation}\label{eq:head}
+            2b+1+s-\delta-\kappa < 1-8b .
+\end{equation}
+This follows from \(s<\kappa\) and \(100b<\delta\).
+We \emph{replace} the hypothesis \(1/9-\Delta/2<\kappa\) of
+\code{rate\_short} by \eqref{eq:head}. Substitution of our
+\(\Delta\) into the old hypothesis would require
+\(\kappa>(1/9+s-\delta)/2\) and would lose the result for small
+\(\delta\). Its sole use in \code{BatchOrdEnergy} is the head
+comparison in lines 998--1000.
+The other term, lines 993--997, uses only \(\kappa\ge1/10\)
+and the smallness of \(b\). Thus the rate \(1-8b\) is unchanged.
+
+\paragraph{Long columns.}
+Here is the translation estimate used in place of the original
+\pin{LongInput}{\code{LongInput}}. Use the domain
+\[
+ 11/20+\delta\le w\le23/36-\delta,\quad v\le11/36-\delta,\quad
+ \delta\le h\le1/6+\delta/100,\quad j+3v\le1+s-\delta .
+\]
+Take arbitrary sets of integers \(A\subset[X^u,2X^u]\),
+\(B\subset[X^v,2X^v]\), both free of prime factors up to \(X^s\).
+Require the elements of \(B\) to be squarefree and free of prime
+factors up to \(X^{h+\delta}\) as well.
+There is a uniform \(\sigma_0>0\) such that for \(1\le q\le X^{\sigma_0}\),
+an interval \(E\subset[X/16,4X]\) and real coefficients bounded
+in modulus by 625, the function
+\[
+ e(n)=\one_E(n)\sum_{a\in A,\,b'\in B}\alpha_a\beta_{b'}
+ \left(\one_{qab'\mid n}-\frac{\one_{q\mid n}}{ab'}\right)
+\]
+satisfies
+\[
+ \sum_{|x|\le6X}|\E_{d\in S}e(x-d)|^2\le X^{1-\sigma_0}
+\]
+for all large \(X\) and \(S\) as in \eqref{eq:avg}, even without
+\(W\mid d\). Here and below a saving may be decreased to accommodate
+the multiplier \(q\).
+
+Here are the changes to \code{Half} and \code{LongQuant} for this
+translation estimate. In the proof of \code{half\_along} and its
+auxiliary records replace the old equality
+\(\kappa_0=1/9-\delta/2\) by \(1/10<\kappa_0=s\).
+Use the new domain above and this fixed \(\kappa_0\) throughout,
+including in \code{QuantGeo} and \code{QuantTrans}, for
+\(0<\delta\le10^{-3}\). In particular \(s\) is independent of the
+margin.
+
+First consider the geometric estimate. Put
+\[
+ P_0=X^u,\quad V_0=X^v,\quad X^j\le J_0\le A_0X^j,\quad
+ M_0\le A_0V_0,\quad S_0=X^{-\delta/10},\quad R_0=X^{-\kappa},
+ \quad \varrho=X^s ,
+\]
+where \(A_0\ge1\) absorbs the small losses in lengths.
+The six inequalities supplied to \code{budget\_data\_le} in
+\pin{BatchOrbitExponents}{\code{BatchOrbitExponents}} are
+\begin{align*}
+ 1/(P_0 V_0)&\le S_0,& J_0/P_0&\le A_0S_0,\\
+ M_0J_0^2 R_0/P_0^2&\le A_0^3 S_0^2,&
+ M_0J_0^2/(P_0^2\varrho^2)&\le A_0^3 S_0^4,\\
+ V_0J_0/P_0^2&\le A_0S_0^4,& R_0&\le S_0^2 .
+\end{align*}
+Indeed \(-w\le-\delta/10,\ j-u=w+v-1\le-1/18\). For the middle
+two use \(v+2j-2u=j+3v-1\le s-\delta\) and subtract \(\kappa\)
+and \(2s\), respectively. Finally \(v+j-2u=3v-1\le-1/12-3\delta\)
+and \(\kappa>1/10\).
+
+We use \code{Stage.saving} from
+\pin{BatchOrbitAssemblyCount}{\code{BatchOrbitAssemblyCount}}.
+The six bounds control the budget in the estimate supplied by this
+theorem. Its statement \code{Stage.Saving} in
+\pin{BatchOrbitRow}{\code{BatchOrbitRow}} is unchanged.
+Along a sequence with \(A_0=X^{o(1)}\) the initial lower bound
+on roughness follows from \(s>1/10\). In \code{HalfScale.temp},
+\(8J_0\le V_0,\ A_0 V_0\le X\) since \(8A_0\le X^\delta\) eventually
+and \(h\ge\delta,\ v+\delta\le1\). The second roughness test uses
+\(J_0\ge X^j\) and \(h=v-j\). The small frequency bound uses
+\(j=2w-1\). The remaining length checks in \code{ticket} and
+\code{verdict} use \(0\le u,v\le1,\ j\ge0,\ \delta\le1/9\).
+This proves the modified \code{half\_along}. The argument of
+\code{geo\_explicit} then gives the modified \code{QuantGeo}.
+The geometric sum is bounded by
+\(X^{u+2v-\delta/20}\) for some fixed positive exponent tolerance
+\(\epsilon_1\) and smoothness order \(K_1\). Indeed, failure for
+every choice would give a sequence of counterexamples with \(X\)
+and the order tending to infinity, taking the tolerance
+\code{shrink} at that order as in \code{half\_along}. These have
+\(A_0=X^{o(1)}\) and are excluded by the preceding argument.
+
+Second, for the translation step in \code{Rule.scales} of
+\pin{BatchWalkPayoff}{\code{BatchWalkPayoff}}, take \(Y_0=X^\theta\)
+with \(0<10^4\theta\le\min(\delta,1/100)\). The scale conditions are
+\[
+ 10^4\theta\le\min(u,v),\quad 1\le2w,\quad
+ 2w+10^4\theta\le1+v,\quad w+v+10^4\theta\le1,\quad
+ 3w+10^4\theta\le2 .
+\]
+Use \(u\ge11/20-11/36,\ v\ge j+\delta\ge1/10+\delta,\ h\ge\delta\),
+\(w+v\le34/36,\ 3w\le69/36\). Keep
+\(J_0=(P_0V_0)^2Y_0^{20}/X\) and the auxiliary integer
+\(\lceil(P_0V_0)^2V_0Y_0^{70}\rceil\).
+Choose \(\theta\) still smaller with
+\(10^4\theta\le\min(s,\epsilon_1,\delta/20,\xi)\) and
+\((1+100K_1)\theta\le\epsilon_1\).
+Take a fixed series order at least \(300/\theta\). Both series
+constants, for this order and for \(K_1\), are eventually at most
+\(Y_0\). In particular \(Y_0(Y_0^{100})^{K_1}\le X^{\epsilon_1}\).
+In \code{finite\_bound} use \(Y_0^{20}\le X^s\) on both piles and
+\(1000Y_0 XV_0\le X^{h+\delta}(P_0 V_0)^2\) on the second.
+At the final invocation of the geometric estimate, the modes have
+size at most \(X^{v+60\theta}\), \(J_0=X^{j+20\theta}\), and the
+positive shifts have size at most \(2X^{1-\xi}\). Their weights
+have mass at most one and maximum at most \(|S|^{-1}\le X^{-\kappa}\)
+by \code{freq\_mass} and \code{freq\_cap}. Thus the geometric
+bound is at most \(P_0V_0^2/Y_0^{1000}\), as required.
+The resulting square error is at most \(X/Y_0\) for \(q\le Y_0\),
+proving the modified \code{QuantTrans} with \(\sigma_0=\theta\).
+In \code{transfer\_explicit} and
+\code{trials\_explicit} the corresponding cost off the prescribed
+arcs is
+\[
+ 2\left(X^{1-\sigma_0}+4(2Q\cdot1250^2)^2 M W\right),\qquad
+ M=\lfloor X^{1-100b}\rfloor,
+\]
+of rate at most \(1-8b\) since \(100b<\sigma_0\).
+
+\paragraph{Putting the two ranges together.}
+Here are details of the propagation of the hypotheses. Choose \(b\)
+in the short estimate after fixing \(\sigma_0\). In
+\code{BatchOrdLong}, summing the bin edges in the two piles gives
+the domain just used. The lower bound on each selected edge gives
+the extra roughness by \code{long\_coarse}. Both piles have roughness
+\(X^s\) by the bin convention. The length and multiplicity bounds
+in \code{slice\_long} use two nonempty piles and at most five marks.
+In \code{slice\_cost} use \code{slice\_small} with \(\Delta\) on
+the short side. The sums in \code{ribbon\_cost},
+\code{selectedBand\_cost} and \code{marked\_cost} then use this
+short limit and the long trial just proved, including the term
+with \(q\) alone by \code{markedLimit\_base} with \(\Delta\).
+
+In \code{BatchOrdProfile} the conclusion of \code{admitted\_upper}
+is \(w\le23/36\), true on both ranges. Hence the pool, multiplicity,
+collision and bin replacement bounds there and in
+\pin{BatchOrdCollision}{\code{BatchOrdCollision}} retain their
+hypotheses. In \code{BatchOrdEnergy} carry the two costs through
+\code{measured\_sieve} and \code{critical\_found}. In \code{Controlled}
+only the short bound in the marked term changes. Use \eqref{eq:head}
+in \code{controlled} and the limit with \(\Delta\) in both occurrences
+in \code{gap\_control}, retaining the long trial with \(\delta\).
+The width, movement, mean and restoration steps of
+\code{OrdClose} are unchanged. In particular
+\(4X^sW^{25}<X^\kappa\) eventually. This proves \eqref{eq:avg}.
+\end{proof}
+
+\section{A weight with a strict gap}\label{sec:weights}
+
+\begin{lemma}\label{lem:weight}
+At \(s=2199/20000\) there is a finite list as in
+Proposition~\ref{prop:arith}, with rational prices and
+\[
+                   L<0.999823,\qquad \gamma>1.21 .
+\]
+\end{lemma}
+
+\begin{proof}
+First use limiting prices \(f_n\) in place of \(g_n\) in
+\eqref{eq:score}. All decimals below are exact. For ordered
+\(s<y_1<\dots<y_n\), put \(r=1-\sum y_i\). Require \(r>y_n\)
+and either \eqref{eq:short} or \eqref{eq:long} with zero margin
+and \emph{strict} inequalities. Set \(f_n=0\) if any requirement
+fails, including ordering. Otherwise put \(z=(y_1,\ldots,y_n,r)\)
+and define
+\begin{equation}\label{eq:rec}
+ f_n(y)=b_n(y)-1-\sum_{\substack{J\subseteq\{1,\ldots,n+1\}\\
+                    1\le |J|<n}} f_{|J|}(z_J).
+\end{equation}
+In particular the sum includes choices using the remainder. This
+sets the score on an available completed tuple to \(b_n\), since
+only the first \(n\) indices can contribute at order \(n\).
+
+Take \(b_1(x)=a+b(x-l)\) on the following intervals of left endpoint
+\(l\), zero elsewhere. Endpoint choices here have no effect.
+\begin{center}
+\begin{tabular}{@{}lrr@{\qquad\qquad}lrr@{}}
+\toprule
+interval & \(a\)& \(b\)&interval&\(a\)&\(b\)\\
+\midrule
+\((.28,.30)\)&0&7.48&\((.39,.40)\)&1.1197&\(-4.75\)\\
+\((.30,1/3)\)&.1496&\(-3.88\)&\((.40,.45)\)&1.0721&2.25\\
+\((.365,.37)\)&.5271&\(-24.70\)&\((.45,.50)\)&1.1844&.43\\
+\((.37,.39)\)&.6023&13.78&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(x<y<z=1-x-y\) set \(b_2(x,y)\) equal to
+\[
+ \begin{cases}
+ -.3414-1.273x+1.939y & y\le.25,\ z<.60,\\
+ B(x,y,z)& .28\le y<.39,\ x<.28,\ z>.40,\\
+ 0&\text{otherwise},
+ \end{cases}
+\]
+where, writing \(v_+=\max(v,0)\),
+\begin{align*}
+ B(x,y,z)={}&2.7723-7.092x-5.681y+8.68(x-.225)_+\\
+            &+6.18(y-.35)_++8.02(.47-z)_+-5.74(z-.54)_+ .
+\end{align*}
+Take \(b_3=b_4=0\). Appendix~\ref{app:certificate} bounds the
+limiting \(L\) by \(0.99981679323235\) and the pair integral from
+below by \(0.60989618\). The pair score is nonnegative. Thus the
+limiting \(\gamma\) is at least \(1+2(0.60989618)-0.99981679323235\).
+
+\paragraph{Passing to closed boxes.}
+Use cubes of side \(b=2^{-160}\) in \([0,1]^n\). In the recursion
+every list consists of sums over disjoint nonempty blocks of the
+original \(n+1\) parts, including the remainder. A new remainder
+unites the unused blocks. List all affine tests for the order,
+domain, alternative, choice of pile, target and hinges.
+There are fewer than \(2^{36}\), since there are at most
+\(\sum_{i=1}^5 32^i<2^{26}\) lists and fewer than \(2^{10}\)
+tests per list, allowing 32 piles. Each test has integral slopes
+of total absolute value below \(2^{10}\). Evaluate constant tests
+separately, with equality failing a strict test. Nonzero constants
+have modulus at least \(1/360000\).
+
+Discard a cube if a nonconstant test meets \([-b,b]\) on it.
+The whole cube then lies in a slab of half-width \(2^{11}b\) in
+test value. Integrating in a variable with nonzero slope gives
+total discarded volume at most \(2^{48}b\). On each remaining
+available cube use its centre price. One and the same alternative
+and pile work on the closed cube with margin \(\delta=b\).
+On each branch the price and each partial derivative in the
+original variables are bounded by
+\[
+ M_i=101+\sum_{a=1}^{i-1}\binom{i+1}{a}M_a,\qquad
+ (M_1,M_2,M_3,M_4)=(101,404,2929,33936).
+\]
+Indeed each target and each slope after the block substitutions
+are bounded by 100. Thus \(\|g_n-f_n\|_1\le(4+2^{48})M_4 b<2^{66}b\).
+For each choice of positions omit an unmarked coordinate of the
+simplex. This has unit absolute Jacobian, so shared boundaries lift
+to null sets and the remaining free variables cost volume at most one.
+The density is below \(10^9\). The error in either \(L\) or
+\(\gamma\) is at most \(8\cdot2^9\cdot10^9\cdot2^{66}b<2^{-52}\).
+This proves the lemma with a single fixed list.
+\end{proof}
+
+\section{Two bounded tests and a reflection estimate}\label{sec:walk}
+
+Use the list of Lemma~\ref{lem:weight} from now on. Set
+\[
+             \eta=0.000177,\qquad c=1/4800<1.21\eta .
+\]
+By \eqref{eq:means}, \(\E_J|V-P|\le1-\eta\) for all large \(X\).
+We keep this estimate before any further weakening of constants.
+
+\subsection*{A correlation bound}
+
+Let \(T\) be a positivity-preserving self-adjoint linear operator for a
+finite probability average \(\E\), with \(T1\le1\).
+For \(P\ge0,\ \gamma>0\), put
+\[
+       g=\one_{TP<\gamma},\qquad h=\min(1,TP/\gamma),\qquad q=1-Tg .
+\]
+Suppose \(\E(T1),\E P\ge1-e,\ \E|V-P|\le1-\eta\) and
+\[
+             |\E((V-\gamma)h)|,\ |\E((V-\gamma)q)|\le e .
+\]
+Then
+\begin{equation}\label{eq:two}
+                \E(P\,TP)\ge\gamma(\eta-(3+\gamma)e).
+\end{equation}
+Indeed \(\E g-\E(Tg)=\E(g(1-T1))\le e\) and
+\(\gamma\E h=\gamma-\gamma\E g+\E(P\,Tg)\). Therefore
+\begin{align*}
+ \E(P\,TP)/\gamma &\ge \E(Ph)\\
+ &\ge \E(Pq)+\gamma\E(h-q)-2e-\E|V-P|\\
+ &=\E P-\gamma(\E g-\E(Tg))-2e-\E|V-P| .
+\end{align*}
+The cost of the signed error appears only once since \(|h-q|\le1\).
+
+Here is the form we will use. Suppose
+\[
+ \nu\ge1/2,\quad \E\nu\le2,\quad |V-\gamma|\le B\nu,\quad
+ 0\le P\le C\nu,\quad B\ge2,\quad C\ge\gamma .
+\]
+Given \(c<\gamma\eta\), one can fix a degree \(d_0\) and then,
+for each \(j\ge0\), a height \(H_0>0\) and accuracy \(\tau>0\),
+so that \(\E(P\,TP)>c\) follows from \(\E|V-P|\le1-\eta\),
+\(\E(T1),\E P\ge1-\tau\), and
+\begin{align}
+ \E(\nu(T\nu-1)^2)&\le\tau, \label{eq:flat}\\
+ \E(\nu(Tf)^2)&\le\E((Tf)^2)+\tau\qquad (|f|\le H_0\nu),
+       \label{eq:quad}\\
+ \left|\E\left((V-\gamma)\prod_{a=1}^l T^{2^{j+1}} f_a\right)\right|
+ &\le\tau\qquad (0\le l\le d_0,\ |f_a|\le H_0).
+       \label{eq:test}
+\end{align}
+
+To see this, choose \(e\) in \eqref{eq:two} and take \(\tau\le e\).
+We use the bounded-function estimates in
+\pin{BatchWalkBarrier}{\code{BatchWalkBarrier}}. Under
+\eqref{eq:quad}--\eqref{eq:test}, \code{extend} with one complemented
+factor and no initial factors gives the test against \(1-Tg\)
+to any fixed accuracy by increasing \(H_0\) and decreasing \(\tau\).
+Indeed \code{step\_row} applies to every \(0\le g\le1\).
+For the other test put \(z=1-\min(C,TP)/C\).
+Approximate \(\min(1,C(1-z)/\gamma)\) on \([0,1]\) by a polynomial
+within \(e/(4B)\). The error against \(V-\gamma\) is at most \(e/2\).
+For \(z^n\) use \code{single\_test} with exponents \(n,0\), which
+requires \eqref{eq:flat} as well and degree \(n\) in \eqref{eq:test}.
+Take \(d_0\) to be the larger of one and the polynomial degree.
+Combine the finitely many height and accuracy requirements for each
+\(j\). Using \(C\) in the truncation respects the pointwise bound
+on \(P\), even when \(C\) is much larger than \(\gamma\).
+In particular \(c\) is independent of both domination constants.
+
+\subsection*{Reflection in a set of labels}
+
+Fix \(\kappa,\xi\) as in Proposition~\ref{prop:arith} and
+\(0<8\rho\le\xi\). Put
+\[
+  Y=X^\rho,\qquad K=X^\kappa,\qquad R=\lfloor X^{1-2\xi}\rfloor .
+\]
+Take a nonempty set \(U\) of labels in one class modulo \(W\),
+of diameter at most \(R\), with a common sign, interval of width
+\(H'\ge\lambda X/2\) and class of \(p\) satisfying the range and
+coprimality conditions of \eqref{eq:request}. Let \(J\) be the
+grid of \(\sigma p\), including all integers of that class in the
+signed interval. Set \(h_*=\max U,\ I=J\cup(h_*-J)\).
+Use the uniform average on \(I\) and the operator
+\[
+          Tf(x)=\E_{m\in U}\one_I(m-x)f(m-x)\qquad (x\in\Z).
+\]
+For the kernel tests set \(P=0\) off \(I\). The operator is
+symmetric for this average. Two points of \(J\)
+sum to less than every label, and two points of \(h_*-J\) sum to
+more than \(h_*\). The two grids are disjoint and each prime edge
+has one endpoint in each. Thus, if \(N_m\) is the number of pairs
+for \(m\) on the common grid, then
+\begin{equation}\label{eq:edge}
+                \E(P\,TP)\le\frac{c_W^2}{|J|}\max_{m\in U} N_m .
+\end{equation}
+For differences the left endpoint is \(-p\), with partner \(m+p\).
+
+Let \(\mu_0\) be the law of the difference of two independent uniform
+elements of \(U\), and put
+\(\mu_{i+1}=\mu_i*\mu_i,\ G_i=\operatorname{supp}\mu_i,\ B_i=\|\mu_i\|_\infty\).
+We use the following selection estimate of \cite{GP},
+\pin{BatchWalkLabels}{\code{BatchWalkLabels.choose}}. Given \(\rho>0\)
+there exists \(N\) such that for each integer \(n\ge1\) there exists
+\(J_1\) with the following property for all large \(X\).
+From a nonempty integer set \(A_0\) of diameter at most \(X\),
+\(|A_0|\ge K'Y^8\), one can select a nonempty \(U\subseteq A_0\)
+of size at least \(K'Y^6\) with levels \(i\le N,\ j\le J_1\)
+satisfying
+\begin{equation}\label{eq:levels}
+    B_i |G_{i+1}|\le Y,\qquad
+    (B_j |G_{j+1}|)^l\le Y\quad(0\le l\le n).
+\end{equation}
+The size parameter \(K'\) is free.
+
+\begin{lemma}\label{lem:peak}
+Fix \(N\) as above. There exists \(d_0\) such that for any fixed
+\(J_1\) and all sufficiently large \(X\), if the common grid and
+labels satisfy \eqref{eq:levels} with \(n\ge d_0,\ i\le N,\ j\le J_1\),
+then
+\[
+             |U|\ge Y^6,\quad K Y^6 B_j\le1
+             \quad\Longrightarrow\quad \E(P\,TP)>1/4800 .
+\]
+\end{lemma}
+
+\begin{proof}
+We verify the estimates of
+\pin{BatchWalkRoutes}{\code{BatchWalkRoutes}} on these two grids.
+Put \(D_i=4\cdot2^{i+1}\) and choose \(r_0>0\) with
+\(r_0/4\le s,\ 2r_0 D_N\le\rho\). Use the Selberg weight of
+\pin{BatchWalkWindow}{\code{BatchWalkWindow}}. Explicitly let
+\(L_1=\lfloor X^{r_0}\rfloor,\ M=L_1^2\) and put
+\[
+ a(x)=\sum_d\prod_{p\mid d}
+ \begin{cases}-1&p\mid x,\\1/(p-1)&p\nmid x,\end{cases}
+ \qquad
+ \nu(x)=\frac{1+a(x)^2/a(1)}2 .
+\]
+The sum is over squarefree \(d\le L_1\) formed from primes
+\(p<X^{r_0/4},\ p\nmid W\). Thus \(\nu\) is even,
+\(1/2\le\nu\le M,\ M^{D_i}\le Y\).
+By \pin{BatchWalkPairs}{\code{BatchWalkPairs.mass\_bound}},
+\(c_W\ll_{r_0}a(1)\). On the supports of \(P\) and \(V\) we have
+\(a(x)=a(1)\), also for negative \(x\). Thus, as in
+\code{BatchWalkWindow.rough\_bound}, \(P\) and \(|V|\) are bounded
+by fixed multiples of \(\nu\). Since \(\nu\ge1/2\), this gives
+the required dominations with fixed \(B,C\).
+
+For the shift estimates retain \(V-\gamma\) and \(\nu\) on all
+of \(\Z\), since \(x-d\) may leave \(I\). By
+Proposition~\ref{prop:arith},
+\(L_*=\sup_{x\in\Z}|V(x)-\gamma|\ll\log X\), so \(L_*\le Y\)
+eventually. This fixes \(d_0\) before \(J_1\). Now fix the height
+and accuracy for each \(j\).
+
+For either level \(a'=i,j\), displacements \(d\in W\Z\) of modulus
+at most \(2^{a'+1}R\) satisfy \(|d|\le D\) eventually.
+All \(x+d,h_*-x-d\) lie in \(I\) except on endpoint strips of
+total proportion \(O_\lambda((D+W)/X)\le b=Y^{-4}\).
+This gives the interior condition \code{Thin}, in particular
+\(\E(T1)\ge1-b\). The grids are both reduced since the split works
+at \(h_*\). Equations \eqref{eq:means} and \eqref{eq:avg} supply
+the means, gap and uniform shift estimates for \(V-\gamma\) on
+their union, with either sign of the displacement.
+
+For the joint moments, take up to \(D_i\) arguments \(x+d\) or
+\(h_*-x-d\) as above at level \(i\), with distinct offsets after
+writing the latter as \(x+(d-h_*)\) by evenness of \(\nu\).
+The average of the product of the weights is \(1+o(1)\) uniformly.
+Indeed the offsets are bounded by \(4X\), so the distinct-offset
+estimate \code{premium\_small} in
+\pin{BatchWalkPairs}{\code{BatchWalkPairs}} applies at fixed degree.
+For each subset of \(a'\le D_i\) square factors in the expansion
+of the product, \pin{WalkPeriod}{\code{WalkPeriod.weight\_mean}}
+bounds the incomplete-period contribution by
+\(2(M^{a'})^2W/|J|\ll_\lambda Y^2W^2/X=o(1)\).
+This estimate takes any nonempty integer grid. Apply it separately
+on each side. In particular \(\E\nu\le2\).
+
+For precision, take all input errors at most \(\eps'>0\).
+The estimate \code{flat} bounds the left side of \eqref{eq:flat} by
+\(4\eps'+2M^2 b+M^3/|U|\). With \(L_2=M^{D_i}\le Y\), the condition
+of \code{quad\_moments} for \eqref{eq:quad} is that
+\[
+ \left(2+O_i(L_2/|U|)\right)
+ \left(2^{D_i}(\eps'+L_2 b)
+       +O_i\left(\frac{L_2(1+B_i|G_{i+1}|)}{|U|}\right)\right)
+ \le\left(\left(\frac{\tau}{(2H_0)^2}\right)^{2^{i+1}}\right)^2 .
+\]
+The right side is fixed and positive. For a nonempty product
+of length \(l+1\le d_0\), the bound in \code{long} for
+\eqref{eq:test} is
+\[
+ \ll_{j,l,H_0}\eps'+L_* b + K L_* B_j(B_j|G_{j+1}|)^l .
+\]
+The last term is at most \(Y^{-4}\) by the hypotheses. The empty
+product uses the mean. Thus taking \(\eps'\) small and \(X\) large
+suffices in all three estimates, uniformly for the finitely many
+levels. The correlation bound now gives the lemma.
+\end{proof}
+
+\section{Structure of the common set}\label{sec:structure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For each exceptional label choose one failed request. Round both
+endpoints inwards on the mesh of spacing \(\lfloor\lambda X/1000\rfloor\).
+There are \(O_\lambda(1)\) resulting intervals, of widths
+\(H'\ge0.998 H\). Colour labels by this interval, the sign, the
+residues of \(p\) and \(m\) modulo \(W\), and \(\lfloor m/(R+1)\rfloor\).
+Each class has diameter at most \(R\). On a nonempty subset of a
+single class, the count on the shortened grid is bounded above by
+the failed threshold with the original \(H\). As \(|J|=H'/W+O(1)\),
+\eqref{eq:edge} gives
+\[
+        \E(P\,TP)\le (1+o(1))/(5000\cdot0.998)<1/4800 .
+\]
+
+Choose the parameters so that
+\[
+                  \kappa+2\xi+14\rho<\min(t,s+\eps).
+\]
+For instance take \(\rho=\min(t-s,\eps,1/9-s)/50\),
+\(\kappa=s+10\rho,\ \xi=10\rho\).
+There are \(O_\lambda(W^2 X^{2\xi})\le X^{2\xi}Y^3\) colours eventually.
+For nonempty \(A\subseteq\Bad\) with \(|A|\le X^{2\xi}Y^{11}\) take
+a singleton. Otherwise the largest class \(A_0\) in \(A\) has
+\(|A_0|>Y^8\). Take \(N\) from the selection estimate, \(d_0\)
+from Lemma~\ref{lem:peak}, then \(n=d_0+2k+1\) and \(J_1\) from
+selection. With \(K'=|A_0|/Y^8\) obtain \(U\subseteq A_0\) satisfying
+\eqref{eq:levels} and \(|U|\ge |A_0|/Y^2>Y^6\).
+By the preceding strict upper bound and the lemma we must have
+\(K Y^6 B_j>1\). Write \(G=G_j,\ B=B_j,\ D'=|G_{j+1}|\).
+Then \(BD'\le Y\), so \(D'<K Y^7\).
+
+For any \(a\in U\) we have \(0\in G,\ U-a\subseteq G\).
+Hence \(|G+U|\le D'=|G+G|\) and \(B|G|\ge1\).
+The Pl\"unnecke--Ruzsa inequality gives
+\begin{equation}\label{eq:pr}
+ |kU-kU|\le (|G+U|/|G|)^{2k}|G|
+ \le (BD')^{2k} D'\le K Y^8 .
+\end{equation}
+For completeness we recall the argument of Petridis \cite{Pet}.
+Minimize \(\beta=|Z+U|/|Z|\) over nonempty
+\(Z\subseteq G\). Then \(|Z+U+C|\le\beta |Z+C|\) for finite
+\(C\). Indeed, on adjoining a translate \(Z+c\), let \(Z'\subseteq Z\)
+be the points whose translates are already covered. The increase
+after adding \(U\) is at most \(|Z+U|-|Z'+U|\le\beta(|Z|-|Z'|)\).
+Iterate to obtain \(|Z+kU|\le\beta^k|Z|\). For each difference
+choose a representing pair in \(kU\) and translate both entries
+by each element of \(Z\). The pairs are distinct, proving the
+first inequality of \eqref{eq:pr}.
+
+Since \(|U|\le|kU-kU|\) and \(|A|\le X^{2\xi}Y^5|U|\),
+this proves both \eqref{eq:extract} and the count, taking
+\(A=\Bad\) for the latter when nonempty. For energy use
+\(|U|^{2k}\le |kU|E_k(U)\), with \(|kU|\le|kU-kU|\), first
+replacing \(t,\eps\) in the extraction by \(t',\eps'\) with
+\(s<t'<t,\ 2k\eps'<t-t'\). This proves the theorem.
+\end{proof}
+
+Conversely, a hereditary bound at \emph{all fixed orders}
+\(E_r(U)/|U|^{2r}\ge X^{-a-o(1)}\) already implies extraction
+at every \(t>a\) on a set of diameter at most \(X\).
+Use \eqref{eq:levels} with \(n=2k\) and \(K'=|A|/Y^8\).
+As \(j\) is bounded, \(B_j\ge\mu_j(0)\ge X^{-a-o(1)}\) by
+taking \(r=2^j\). Thus \(D'\le X^{a+o(1)}Y\), and
+\eqref{eq:pr} suffices for small \(\rho\). This applies, with
+the respective tests and losses, to \cite{D,Wang}. For a union of
+two sets take the larger intersection. The assertion concerns
+subsets selected afresh and gives no corresponding estimate for
+the entire difference set. Karalis and Cleveland
+\cite[\S5, Lemmas~9--11]{KCP} make a related passage from
+convolution moments to sets of small doubling.
+
+\section{Polynomial indices}\label{sec:poly}
+
+Here is one consequence of using the same exceptional set for all
+orders. For comparison, Alth\"ofer, Chen, Perelli and Pintz
+\cite[Theorem~1]{ACPP} count failures of \(2\phi(n)=p+q\) for fixed
+\(\phi\) of degree \(d\ge2\) with positive leading coefficient.
+Their half-plane argument gives exponents \(1/2,5/8,3/4\) for
+\(d=2,3,4\) and \(1-1/(d+1)\) for \(d>4\), up to \(\eps\).
+
+\begin{corollary}\label{cor:poly}
+Assume GRH. Let \(f\in\Z[T]\) have degree \(d\ge2\). On any
+progression of \(H\) integer indices of nonzero step, let \(Z\)
+be the indices for which \(f(n)\in\Bad\). Uniformly in location,
+step and coefficients, for \(1\le r<d\) we have
+\begin{equation}\label{eq:cubes}
+ |Z|\ll_{d,\lambda,\eps} X^\eps H^{1-(r+1)/2^r}
+                         (H^{r-1}+X^s)^{1/2^r}.
+\end{equation}
+In particular for \(H\ge X^{0.11/d}\) there is a power saving
+\(|Z|\ll_{d,\lambda} H X^{-\sigma_d}\) with some \(\sigma_d>0\).
+\end{corollary}
+
+\begin{proof}
+Substitute the progression into \(f\) so the index interval is
+\([0,H)\). Apply \eqref{eq:extract} with \(k=2^{r-1}\) to the
+distinct bad values, at exponent \(s+\eps_0\) and loss \(\eps_0\).
+Choose one index per retained value. Drop roots of \(f^{(r)}\)
+and retain a largest group in one open interval between roots,
+allowing the outer intervals. The resulting set \(S\) satisfies
+\[
+ |Z|\ll_d X^{\eps_0}(|S|+1),\qquad |kf(S)-kf(S)|\le X^{s+\eps_0}
+\]
+since a value has at most \(d\) preimages.
+
+In the cyclic group of order \(N=8(d+1)H\), let \(C_r\) count
+ordered choices of a base \(n\) and \(r\) steps \(h_i\) with
+all \(2^r\) vertices in \(S\). For fixed first \(r-1\) steps,
+summing over the last step squares the number of possible bases.
+Hence \(C_r\ge C_{r-1}^2/N^{r-1}\ge N^{r+1}(|S|/N)^{2^r}\)
+by Cauchy--Schwarz from \(C_0=|S|\). Cubes with a zero step
+contribute at most \(r C_{r-1}\le r(N^{r-1}C_r)^{1/2}\).
+
+Each step has a unique representative of modulus less than \(H\)
+from its first edge, and no vertex can wrap to a different integer
+in \([0,H)\). If every step is nonzero, the alternating sum
+\(b=\Delta_{h_1}\cdots\Delta_{h_r}f(n)\) is nonzero by integrating
+\(f^{(r)}\) over the oriented box. Its arguments lie in the same
+sign interval. We have \(b\in kf(S)-kf(S),\ |b|\le2kX\).
+As an integer polynomial the difference vanishes on each
+\(h_i=0\), so \(\prod_i h_i\mid b\). The fixed-order divisor bound
+gives \(X^{o(1)}\) signed step tuples per \(b\). For each tuple
+the difference has degree \(d-r>0\) in \(n\), so there are at most
+\(d-r\) bases. Consequently
+\(C_r\ll_d N^{r-1}+X^{s+\eps_0+o(1)}\).
+Taking \(\eps_0\) small gives \eqref{eq:cubes}. With \(r=d-1\)
+the bound for the fraction becomes
+\(O_{d,\lambda,\eps}(X^\eps(H^{-2}+X^s/H^d)^{1/2^{d-1}})\).
+Here \(s=0.10995<0.11\) is essential for the stated length.
+\end{proof}
+
+For fixed \(f\) of degree 18 with positive leading coefficient,
+cover the values for \(N\le n<2N\) by boundedly many dyads of
+scale \(X\asymp_f N^{18}\). By the proof of
+Corollary~\ref{cor:counts}, even values on each dyad failing either
+\eqref{eq:central} or \eqref{eq:diff} lie in
+\(B_\lambda(X)\cup B_\lambda(2X)\) for suitable fixed \(\lambda\)
+depending on \(\alpha\). Apply \eqref{eq:cubes} separately at
+\(X\) and \(2X\), with \(H=N,\ r=2\) and \(s=0.10995\).
+The exponent of \(N\) is
+\(1-(3-18s)/4+\eps=0.744775+\eps\), after rescaling \(\eps\).
+Taking \(0<\eps<0.000225\) gives \(O_{f,\alpha}(N^{0.745})\)
+exceptional indices in all.
+
+For large degrees the weighted moment estimate of Wooley
+\cite[Corollary~1.4]{Woo}, in the form in
+\cite[Theorem~D and Corollary~E]{ACPP}, gives another bound.
+With \(D=d(d+1)/2\), choose one index for each distinct bad value,
+forming \(S\). By the energy conclusion and that estimate,
+\[
+    |S|^{2D}X^{-s-\eps_0}\le E_D(f(S))
+       \ll_{d,\eps_0} H^{D-d+\eps_0}|S|^D .
+\]
+Thus \(|Z|\ll_{d,\lambda,\eps} X^\eps H^{1-d/D}X^{s/D}\) for
+\(H\le X\), and for \(H>X\) this follows from the count alone.
+
+\appendix
+\section{Certificate for the integrals}\label{app:certificate}
+
+We describe the integer computation in the accompanying directory
+\code{certificate}. For prior use of rational chambers, triangulation,
+volume checks and integer cubature in this problem see
+Wang \cite[\S8.3]{Wang}. Here all integrands after subdivision are
+bounded using nonnegative affine interpolants.
+
+\paragraph{Rows.}
+Use \eqref{eq:rec} and \(f_0=1\) in \eqref{eq:score}, directly
+for \(2\le K\le6\). For \(K=7,8\) project onto four ordered
+coordinates \(y\), writing \(r=1-\sum y_i,\ m=K-4,\ t=r/s-m\).
+The contribution is bounded by the integral over
+\(s<y_1<\dots<y_4,\ r>ms\) of
+\[
+ \frac{|Q_K(y)|}{r\prod_{i=1}^4 y_i} L_m(t),\qquad
+ Q_K(y)=\sum_{J\subseteq\{1,2,3,4\}}
+       \binom{K-|J|}{4-|J|}^{-1} f_{|J|}(y_J).
+\]
+Indeed summing \(Q_K\) over four-subsets restores \(F_K\) by counting
+the supersets of each mark. Apply the triangle inequality.
+Interleaving the remaining sorted shares is unique off ties and has
+unit absolute Jacobian. Remove their ordering at cost \(1/m!\),
+multiply their reciprocal product by their sum \(r\), cancel one
+factor at a time and set \(x_i=s(1+u_i)\). This gives
+\[
+ L_m(t)=\frac1{(m-1)!}
+ \int_{\substack{u_i\ge0\\\sum_{i<m}u_i\le t}}
+                \prod_{i<m}(1+u_i)^{-1}\,du .
+\]
+Use \(L_4(t)\le t^3/36\). For \(L_3\),
+\(L_3'(t)=\log(1+t)/(2+t)\) increases for
+\(0\le t\le1/s-7<2.1\), since \(1+1/(1+t)>\log(1+t)\)
+there. Thus both tail functions used for interpolation are convex.
+At a vertex use, with \(a=12\),
+\[
+ L_3(t)\le\frac1{12}\sum_{i,j\ge0,\,i+j\le a}
+              c_{ij}\frac{t^2}{(a+it)(a+jt)} .
+\]
+Cut the triangle by the grid of step \(t/a\) in \(u_1,u_2,u_1+u_2\).
+The integrand is log convex. The upper mean on each triangle is
+the average of the corner values, and the incidence counts
+\(c_{ij}\) are \(1,3,6\) at corners, other boundary points and
+interior points. The summands increase in \(t\). We interpolate
+using convexity of \(L_3\) itself.
+
+For \(K=9\) use the volume bound
+\[
+ \left(1+\sum_{i=1}^4\binom9i M_i\right)
+              \frac{(1-9s)^8}{8!\,9!\,s^9}.
+\]
+For a separate lower bound on the pair integral, every pair
+is available and \(F_2=b_1\ge0\). On each affine interval use
+200 equal subdivisions, integrating \(b_1\) exactly and evaluating
+\(1/(x(1-x))\) at each right endpoint.
+
+\paragraph{Geometry.}
+Put \(k=K\) for direct rows and \(k=5\) with last coordinate \(r\)
+for projected rows. Start with the vertices of the ordered chamber.
+Allocate the entire slack \(1-Ks\) to one gap at a time, distributing
+it equally over the suffix to its right. In a projection the suffix
+is among the first four entries, with the additional option of
+allocating all slack to \(r\). Store each vertex as a primitive
+integer ray divided by its sum, together with all tight inequalities.
+
+In \code{price.hpp} a block is a subset of the initial coordinates.
+The forms are homogeneous using \(\sum x_i=1\), with common scale
+360000 and extra factor 1260 for the projected score.
+The recursion includes the complement block at each lower step.
+For \(K\le5\) use the completed-tuple shortcut of \eqref{eq:rec}
+at the root. Since \(3s>11/36\), only piles of size at most two
+need be tested. At each branch accept a sign if forced throughout
+the interior by vertex values, sending an identically zero strict
+test to the false branch. Otherwise split there and recurse. Split
+also at the sign of the final affine score.
+
+In \code{cells.hpp} a split retains the old vertices on each side
+and adds intersections with strictly crossing edges, formed by
+positive integer combinations of the endpoint rays. Their tight
+rows are the common tight rows plus the cut. Indeed the common
+rows define the smallest face containing the two vertices. They
+define an edge precisely if no third vertex has all those rows,
+in which case there are at least \(k-2\) common rows.
+To triangulate, cone from a vertex to each facet missing it,
+recursively. On each face the inherited equalities enumerate
+all such facets. Use equal vertex lists only once. Any additional
+lower-dimensional lists give zero determinant. The cones over true
+facets have disjoint interiors and cover the cell up to null sets.
+
+For \(k\) rays the volume times \((k-1)!\) is their absolute row
+determinant divided by the product of row sums. This follows by
+adding the other columns to the last after normalization.
+In \code{vol.hpp} Laplace expansion over column subsets computes
+the determinant modulo \(2^{128}\) when the sum of row-sum bit
+lengths is at most 127, and modulo \(2^{384}\) otherwise.
+The absolute determinant is at most the product of row sums,
+each checked to be at most \(2^{53}\), and \(k\le6\).
+Thus the signed result is determined. For each positive integer
+use its leading 56 bits with a power of two, rounding the mantissa
+outwards. Divide with opposite endpoints at scale \(2^{68}\).
+As a check, the sums of these scaled volume factors including
+zero-score cells enclose \(2^{68}(1-Ks)^{k-1}\) divided by \(k!\)
+for direct rows and by \(4!\) for projected rows. The relative
+enclosure widths are below \(10^{-7}\).
+
+\paragraph{Upper sums.}
+For a simplex let \(q,w,l\) be arrays of upper vertex values
+of the absolute score, \(\prod(8x_i)^{-1}\), and the tail function
+when present. Each function is bounded by its affine interpolant,
+by the sign cut and convexity. Write \(S_a=\sum_i a_i\),
+\(S_{ab}=\sum_i a_i b_i\), and similarly for triples.
+The mean of the product of the interpolants is
+\[
+ \frac{S_qS_w+S_{qw}}{k(k+1)}
+ \quad\text{or}\quad
+ \frac{S_qS_wS_l+S_{qw}S_l+S_{ql}S_w+S_{wl}S_q+2S_{qwl}}
+ {k(k+1)(k+2)} .
+\]
+These are the second and third barycentric moments, whose numerators
+are products of factorials of multiplicities.
+
+In \code{convex.cpp} use 32 fractional bits. Round coordinates
+down for \(w\), and round \(q,r\) up for the score and tail.
+Round each division upwards in the reciprocal product and each
+triangle-grid term upwards before dividing the sum by 12.
+At a midpoint repeat these rules and average the two child bounds
+upwards, as bisection halves the volume. The diameter targets for
+rows 2 through 8 in units \(10^{-4}\) are \(10,15,30,120,0,160,400\),
+with zero disabling refinement and depth at most 50.
+These choices affect only precision. Computations use checked
+integer ranges with signed overflow traps. Multiply the scaled
+means by the upper volume integers and sum. The restoring factor
+is \(8^k/(2^{100}(k-1)!)\). The last step in \code{sum.py} uses
+exact rational arithmetic.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+\(K\)& \(s=2199/20000\) & \(s_0=3991/36000\)\\
+\midrule
+2&0.60992696645360&0.56783771857620\\
+3&0.20381467018381&0.21684509733784\\
+4&0.16200817217446&0.18399406807715\\
+5&0.01212249598946&0.01795654535924\\
+6&0.01094777757186&0.01242929907837\\
+7&0.00099530529003&0.00075059119712\\
+8&0.00000140555039&0.00000088310799\\
+9&0.00000000001879&0.00000000000001\\
+\midrule
+total upper bound&0.99981679323235&0.99981420273388\\
+pair lower bound&0.60989618&0.56780726\\
+\bottomrule
+\end{tabular}
+\end{center}
+The totals are rounded upwards from the unrounded sums.
+The margins are thin but are certified by exact rational inequalities.
+The first column of bounds gives \(L<0.999823,\ \gamma>1.21\)
+after passage to boxes. The second gives \(L<0.999815,\ \gamma>1.13\)
+for the following separate calculation.
+
+\paragraph{Comparison using the earlier arithmetic.}
+The second column uses the original tests of \code{Trial} at
+\(s_0=1/9-1/4000\). In \eqref{eq:short}--\eqref{eq:long} replace
+\(1+s\) by \(10/9\) in both places, \(11/20\) by \(5/9\), and
+set \(\delta=1/2000\), with strict inequalities. These are the
+interiors used in \code{Trial.region}. Indeed one can increase
+the margin a little and take a rational box around any point
+passing the strict tests, and conversely. Use
+\[
+ b_1(x)=\one_{x\ge.37}(13x-4.2)-9.5(x-.4)_+-2(x-.45)_+ .
+\]
+On the two respective nonzero regions of \(b_2\) use \(5y-1.25\)
+and
+\[
+ 2.25-6.875x-4.25y+9.25(x-.225)_+
+       +4.75(y-.35)_++7.5(.47-z)_+-4.5(z-.54)_+ .
+\]
+The other targets are zero. The same recursion therefore computes
+the integral \code{Trial.testCost}. The box construction adds
+\(2^{-160}\) to the margin before weakening to \(1/2000\).
+The resulting bound at \(t=0.11087\) for ordinary sum failures
+avoids the changes in Section~\ref{sec:column}.
+
+\section{Scope of the formal verification}\label{app:formal}
+
+\paragraph{Inputs and earlier results.}
+We use the Lean estimates in \cite{GP} at revision \code{14b0f710}.
+The accompanying \code{formal/precursor} contains the earlier
+reductions of 29 December. In \code{PrefixOfGRH.lean},
+\code{NinthRoot.prefix\_of\_grh} derives the twisted prime estimate
+from the zero hypothesis for primitive characters.
+The hypothesis \code{Independent.dirichlet} states the open-strip
+condition in Section~\ref{sec:results} for all Dirichlet characters.
+We use this as a hypothesis throughout, independently of the
+separate import of a zero theorem in \code{Pinned.lean}.
+
+In \code{Results.lean}, \code{NinthRoot.all\_results} proves, under
+that hypothesis, the dyadic count and the cumulative big-\(O\)
+bound, extraction and energy for ordinary sum failures at
+\(1/9-5\cdot10^{-12}\), among other exponents. The structure
+assertions there concern dyadic failures of representability.
+For labels in \([X,2X)\), the separate \code{simBound} concerns
+few sums on all eligible positive grids. At the displayed exponent
+the required width is at least
+\(\lceil X/5\rceil+\lfloor X^{1-\sigma}\rfloor+1\) with
+\(\sigma=1/(288\cdot10^{12})\). Its threshold is
+\(c'X/(20W c_W^2)\) for an unspecified \(c'>0\).
+In \code{Trial.lean}, \code{NinthRoot.trial\_11087} proves the
+ordinary counts at \(0.11087\) with the \emph{additional premise}
+\(\code{testCost}<1\). The second computation of
+Appendix~\ref{app:certificate} supplies that premise externally.
+
+\paragraph{New checks.}
+Under Lean 4.36.0, \code{Clip}, \code{CapTransfer} and \code{Gate}
+prove \eqref{eq:two}, the polynomial test transfer and the implication
+from \eqref{eq:flat}--\eqref{eq:test} with the stated side conditions
+(\code{clipped\_obstruction}). The kernel source \code{WalkCore}
+is an extract of the first four sections of \code{BatchWalkBarrier}
+with reduced imports. In \code{Margins}, \code{short}, \code{ranges},
+\code{Stage.half\_data} and \code{Rule.scales} check the exponent
+comparisons in Section~\ref{sec:column}, using reduced records.
+The printed axiom dependencies of these checks are \code{propext},
+\code{Classical.choice} and \code{Quot.sound}.
+
+\paragraph{Paper steps.}
+The new comparisons have to be carried through the arithmetic
+estimates as in Section~\ref{sec:column}. This includes the uniform
+long estimate, its series cost and the changes of admission and
+short limit. The integral certificate, box approximation, grid
+and sign changes, assembly with the new constants, structure on
+the resulting common set and applications are outside these Lean
+checks. There is no end-to-end formal proof here of the \(0.11\)
+theorem or of the numerical premise for \(0.11087\).
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2.6pt}
+\setlength{\parskip}{0pt}
+\bibitem{ACPP}
+I.~Alth\"ofer, D.~Chen, A.~Perelli and J.~Pintz,
+\emph{The exceptional set of Goldbach numbers among polynomial values},
+\arxref{2611.09386v1} (2026).
+
+\bibitem{Alp}
+L.~Alp\"oge, note announcing a proof of the Riemann hypothesis and of
+the generalized Riemann hypothesis for Dirichlet \(L\)-functions,
+20 November 2026, \url{https://alpo.ge/remark.pdf}.
+
+\bibitem{Aq}
+W.~Aquila, \emph{Additive energy and the exceptional set in Goldbach's
+problem}, \hexref{2611.01316v2} (2026).
+
+\bibitem{D}
+A.~D.~Droll, \emph{Goldbach's conjecture holds for all but
+\(O(X^{0.129})\) even numbers up to \(X\)}, \hexref{2611.01394v1} (2026).
+
+\bibitem{Front}
+A.~D.~Droll and the Goldbach Frontier contributors,
+\href{https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/tree/c4d6a49c122f7540282d9234887f505c7c3e7476}{\emph{Goldbach Frontier}, revision \code{c4d6a49c}},
+\zenref{24664170} (2026).
+
+\bibitem{GP}
+GaP-Official, contribution to
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/\pcommit}{\emph{Goldbach Proofs}},
+revision \code{14b0f710} (28 December 2026).
+The files used are in \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/\pcommit/lean/Conjectures/Goldbach/LinnikAdjacentBinaryExceptionCount}{\code{LinnikAdjacentBinaryExceptionCount}}
+and the imported
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/\pcommit/lean/Conjectures/EmberEdisonNumberTheory/FrontierTwistedMangoldtPrefix.lean}{\code{FrontierTwistedMangoldtPrefix}}.
+
+\bibitem{GaP}
+GaP-Official,
+\href{https://github.com/GaP-Official/goldbach-exceptional-set/blob/\gcommit/docs/adjacent.zh.md}{\emph{A ninth-root bound for adjacent binary Goldbach exceptions}}
+and
+\href{https://github.com/GaP-Official/goldbach-exceptional-set/blob/\gcommit/docs/all-even.zh.md}{\emph{A ninth-root bound for all even binary Goldbach exceptions}}
+(in Chinese, titles translated, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).
+Accompanying software
+\href{https://github.com/GaP-Official/goldbach-exceptional-set/tree/\gcommit}{\emph{A power saving for the binary Goldbach exceptional set}},
+revision \code{3391de86} (30 December 2026).
+
+\bibitem{KCI}
+C.~Karalis and R.~Cleveland, \emph{The exceptional set in Goldbach's
+problem under a zero-free half-plane}, \zenref{24932713},
+version 2 \zenref{25011002} (2026).
+
+\bibitem{KCII}
+C.~Karalis and R.~Cleveland, \emph{The exceptional set in Goldbach's
+problem under a zero-free half-plane, II}, \zenref{25024870} (2026).
+
+\bibitem{KCP}
+C.~Karalis and R.~Cleveland, \emph{Two-sided deviations in Goldbach's
+formula on arithmetic progressions under GRH}, fifth version,
+\zenref{24943007} (7 December 2026).
+
+\bibitem{LL}
+H.~Li and Z.~Liu, \emph{Fourth moments of prime exponential sums and
+exceptional sets for sums and differences of primes},
+\arxref{2610.26756v1} (2026).
+
+\bibitem{Pei}
+Y.~R.~Pei, \emph{Prime sums and differences on adaptive digit sets},
+\hexref{2612.10867v1} (2026).
+
+\bibitem{Pet}
+G.~Petridis, \emph{New proofs of Pl\"unnecke-type estimates for product
+sets in groups}, Combinatorica \textbf{32} (2012), 721--733.
+
+\bibitem{PA}
+J.~Pintz and I.~Alth\"ofer, \emph{The Goldbach exceptional set:
+an exponent \(7/12\) and conditional refinement},
+\arxref{2610.15559v1} (2026).
+
+\bibitem{Wang}
+Y.~Wang, \emph{Exact endpoint bounds and uniform growing-order additive
+energy for the binary Goldbach exceptional set}, \hexref{2612.00686v1}
+(7 December 2026).
+
+\bibitem{Woo}
+T.~D.~Wooley, \href{https://doi.org/10.1112/plms.12204}{\emph{Nested
+efficient congruencing and relatives of Vinogradov's mean value theorem}},
+Proc. Lond. Math. Soc. (3) \textbf{118} (2019), 942--1016.
+
+\bibitem{HG}
+M.~Wro\'nski, \emph{Lean 4 proof and exact computations for the binary
+Goldbach exceptional set bound with exponent 0.1169}, file
+\code{HG-1169-Full}, \zenref{25476577} (21 December 2026), \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\bibitem{Wprev}
+M.~Wro\'nski, \emph{A bound of \(O(Y^{573/5000})\) for the binary
+Goldbach exceptional set. Averaging the shifts and a sixth moment
+over levels}, \hexref{2612.05348v2} (22 December 2026).
+
+\bibitem{Wro}
+M.~Wro\'nski, \emph{Coupled sieve weights for the binary Goldbach
+exceptional set}, \hexref{2612.13167v1} (31 December 2026).
+\end{thebibliography}
+\end{document}

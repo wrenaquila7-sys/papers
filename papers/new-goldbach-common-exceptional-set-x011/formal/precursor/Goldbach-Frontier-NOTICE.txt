@@ -1,0 +1,61 @@
+goldbach-frontier
+Copyright 2026 the authors
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Upstream and Vendored Component Attributions
+============================================
+
+1. GRH for Dirichlet L-functions in Lean 4 (compact edition)
+   Location: lean/vendor/grh-compact/
+   Upstream repository: https://github.com/lsernau/grh-lean (subtree grh-compact/)
+   Pinned upstream commit: 72fead102f663d5c7a407964a13dc0cf9d977207
+   License: Apache License, Version 2.0
+   Copyright 2026 Anthropic, PBC
+
+   Backported from Lean v4.35.0 + Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+   to Lean v4.33.1 + Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+   (57 modified files and 1 added compatibility module; src/Statements.lean and
+   src/Main.lean are byte-identical to upstream commit 72fead1). See
+   lean/vendor/grh-compact/PATCHES.md and lean/vendor/grh-compact/backport-v4.33.1.diff.
+   The upstream LICENSE, NOTICE, and ATTRIBUTION.md are preserved verbatim inside
+   lean/vendor/grh-compact/ in accordance with Apache License 2.0 Sections 4(c) and 4(d).
+
+2. Explicit-Formula and Zero-Count Library Modules (not redistributed)
+   Location after fetching: lean/vendor/release-lib/ (481 modules)
+   Origin: the original Lean development of the Riemann Hypothesis and of GRH for
+   Dirichlet L-functions by Levent Alpöge, with Claude, released 20 November 2026
+   (https://alpo.ge/remark.pdf), as mirrored unchanged at
+   https://github.com/leanprover-community/riemann-hypothesis
+   commit 40e56bab026552e089d7afcfeff08d2defb9c005 (directory src/).
+   These modules supply the truncated explicit formula and the unit-window zero
+   counts; this project does not use that release's proof of GRH.
+   That release carries no licence file, so the modules are not included in this
+   repository. scripts/fetch_original_library.sh downloads them from the mirror
+   and checks each file against lean/vendor/release-lib/MANIFEST.sha256.
+
+3. PrimeNumberTheoremAnd (6-file subset, two files modified)
+   Location: lean/vendor/pnt/PrimeNumberTheoremAnd/
+   Upstream repository: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+   Pinned upstream commit: 55270df807213fc3584523d09e0311d7dc073ff5
+   License: Apache License, Version 2.0
+   Modifications: Wiener.lean and SmoothExistence.lean are changed by deletions
+   only: the import of the blueprint tool, the blueprint annotations, and four
+   declarations outside the closure of WeakPNT and WeakPNT_AP (two of them
+   placeholders proved by sorry). See lean/vendor/pnt/ORIGIN.md,
+   lean/vendor/pnt/blueprint-strip.diff and lean/vendor/pnt/pinned-sources.json.
+
+4. Companion Bridge Library
+   Location: lean/vendor/bridge/ (105 modules)
+   Origin: Authored as part of this project (Apache License, Version 2.0).
+
+5. Lean 4 and Mathlib Dependencies (fetched via Lake; not vendored)
+   - Lean 4 (https://github.com/leanprover/lean4), v4.33.1,
+     Apache License, Version 2.0, Copyright Lean FRO, LLC.
+   - Mathlib (https://github.com/leanprover-community/mathlib4),
+     rev 0df444a360eaa60ab8c11dca51a86af692955474, Apache License, Version 2.0,
+     Copyright the Mathlib authors.
+   - Transitive Lake dependencies pinned in lake-manifest.json:
+     batteries, aesop, Qq, proofwidgets, importGraph, LeanSearchClient, plausible
+     (Apache License, Version 2.0), and Cli (https://github.com/leanprover/lean4-cli,
+     MIT License).
