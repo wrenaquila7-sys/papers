@@ -1,0 +1,1710 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A lower bound above 1.4551 for the density of ball coverings of three-space},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Discrete geometry, January 2027},
+  pdfkeywords={covering density, sphere coverings, Delaunay triangulations, interval arithmetic, 52C17, 52-08, 65G30}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[proposition]{Example}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\B}{\mathrm{B}}
+\newcommand{\G}{\mathrm{G}}
+\newcommand{\A}{\mathrm{A}}
+\newcommand{\I}{\mathrm{I}}
+\newcommand{\Dp}{D_{\rm bcc}}
+\newcommand{\gB}{g_{\rm bcc}}
+\newcommand{\Dstar}{D_*}
+\newcommand{\Pp}{\lambda_{\rm p}}
+\newcommand{\Po}{\lambda_{\rm o}}
+\newcommand{\Ind}{\mathbf 1}
+\newcommand{\ML}{\mathcal I}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\atan}{atan2}
+\renewcommand{\datename}{\textit{Dated}}
+\title[Ball coverings of three-space]{A lower bound above 1.4551 for the density\\
+  of ball coverings of three-space}
+\author{Wren Aquila}
+\date{1 January 2027}
+\subjclass[2020]{Primary 52C17. Secondary 52-08, 65G30}
+\keywords{Covering density, equal balls, Delaunay triangulation, dihedral angles, interval arithmetic}
+\raggedbottom
+
+\begin{document}
+\begin{abstract}
+Every covering of Euclidean three-space by equal balls has lower
+density greater than \(1.45510009\). This improves the bound
+\(1.45477676\) of Lan Light. We use Light's signed charges on the
+tetrahedra around each Delaunay edge. The projection of a
+circumcentre onto a shared face restricts the dihedral angles
+on both sides. Recording whether the associated phase is at
+most \(36^\circ\) permits a new choice of charges.
+For centres with close neighbours we count additional spherical
+caps along a forest and transfer part of the solid-angle estimate
+across selected triangular faces. The proof is computer-assisted,
+with integer computations on complete turns and interval estimates
+on individual tetrahedra.
+It also gives a bound for every finite covering of a cube, with no
+restriction on the positions of the centres.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+The body-centred cubic covering of three-space by unit balls has
+a conventional cubic cell of side \(4/\sqrt5\) with two centres
+per cell \cite[p.~136]{Few}. Its density is
+\[
+   \Dp=\frac{5\sqrt5\,\pi}{24}=1.4635030689\ldots .
+\]
+Bambah \cite[Theorem~1]{Bambah} proved in 1954 that this is the
+least density for lattice coverings. Other proofs were given by
+Barnes \cite{Barnes} and Few \cite{Few}. For unrestricted coverings
+the conjectured value is the same \cite[p.~51, Conjecture~5]{BMP}.
+We give a computer-assisted proof of the following lower bound.
+
+Let \(\kappa=4\pi/3\). Balls are closed. For a family \(X\) of centres
+let \(N_X(W)\) count the centres in \(W\), with multiplicity and
+with value \(+\infty\) for an infinite count. Terminating decimals
+in inequalities denote exact rationals. Use the constants
+\begin{equation}\label{eq:constant}
+ b=\sqrt{8/3},\qquad D(d)=\Dp-\frac{2d}{b^3},\qquad
+ \delta=\frac{18296}{10^6},\qquad \Dstar=D(\delta).
+\end{equation}
+
+\begin{theorem}\label{th:main}
+If \(n\) unit balls cover a cube of side \(H>0\), then
+\[
+   \kappa n\ \ge\ \Dstar H^3,\qquad
+   \Dstar=1.45510009440420030610\ldots>1.45510009 .
+\]
+For any covering of \(\R^3\) by balls of a common radius \(r>0\)
+with centres \(X\), every cube \(Q\) of side \(L>2r\) satisfies
+\begin{equation}\label{eq:cube}
+ \kappa r^3 N_X(Q)\ge \Dstar (L-2r)^3 .
+\end{equation}
+In particular the lower density satisfies
+\[
+ \liminf_{L\to\infty}\ \inf_W
+    \frac{\kappa r^3 N_X(W)}{\vol W}\ \ge\ \Dstar ,
+\]
+where \(W\) ranges over cubes of side \(L\) in all positions and
+orientations, or over balls of radius \(L\) with arbitrary centres.
+\end{theorem}
+
+\subsection*{Earlier bounds}
+In 1959 Coxeter, Few and Rogers \cite{CFR} proved the simplex
+bound, which in three dimensions is
+\[
+ D_{\rm s}=\frac{3\sqrt3}{2}\bigl(3\arccos(1/3)-\pi\bigr)
+         =1.4322819989\ldots .
+\]
+The solid angle \(\Omega=3\arccos(1/3)-\pi\) of the regular
+tetrahedron satisfies \(22\Omega<4\pi<23\Omega\). Thus a
+vertex star cannot consist entirely of regular tetrahedra.
+In December 2026 two arguments quantifying this obstruction
+gave bounds above \(1.43271779978\) in the author's earlier paper
+\cite[Theorem~1]{Aquila} and above \(1.433001\) in the work of
+Eriksson \cite[Theorem~1]{Eriksson}.
+
+The regular dihedral angle also fails to divide a full turn.
+Lan Light \cite{Light} used the cyclic order of the faces through
+an edge to exploit this fact. Light's paper of 29 December gives
+bounds above \(1.43305358821\) from
+vertices and \(1.43350368195\) from complete turns without
+subdivision \cite[Theorems~8.1 and~9.1]{Light}. With a table of
+signed charges and a computer-assisted local proof, Light obtained
+\(D(.019)>1.45477676\) \cite[Theorem~1.1]{Light}, and
+\(D(.018999984)=1.4547767691\ldots\) on retaining the extra margin
+\cite[Corollary~6.4]{Light}. The gain here over the latter value is
+\(2(.018999984-.018296)/b^3\), about \(0.00032333\).
+The fraction \((\Dstar-D_{\rm s})/(\Dp-D_{\rm s})\) is about
+\(73.09\%\).
+
+\subsection*{Method and attribution}
+Our proof builds on Light's edge-ring argument and verification
+programs \cite{Light,Code}. The sum of the solid angles over a
+period counts the centres, with factor \(4\pi\). Light modifies
+this sum near short edges, then charges each tetrahedron at its
+six edges. The charge can be negative at an individual wedge.
+The inequalities to check are a lower bound on the modified sum
+for each tetrahedron after subtracting its charges, and
+nonnegativity of the total charge around each edge.
+
+We keep Light's periodic reduction, low-support areas, nearest
+neighbour arrows, face test, phases, grades, grade marks and
+weak-face charges in the form described below. We also use
+Light's angular and convexity estimates, the unpriced bound
+\cite[Proposition~A.1(2)]{Light} in specified cases, and the
+interval methods of \cite[Appendices~A and~B]{Light}. The following
+changes work together.
+\begin{itemize}
+\item We distinguish isolated pairs from larger components of the
+short-edge graph. Extra caps in a spanning forest pay for a larger
+coefficient of the solid angle. On isolated pairs we truncate the
+area deduction in selected tetrahedra.
+\item Some of these tetrahedra can still be expensive. We transfer
+a small amount through a face containing just one endpoint of the
+pair. An angle restriction ensures that a tetrahedron with just
+one marked vertex can pay through at most one face.
+\item Our prices use Light's phase on strong faces through
+a second shared bit at grade five. This restricts the possible
+turns at the two incident wedges. We halve the mesh size for the prices
+while retaining the original mesh for grading.
+\item We refit Light's price table and certify the resulting
+ring and local inequalities. The changes in the local tests
+include bounds for a discontinuous bit and for the variation of
+the phase and transfer terms inside a box.
+\end{itemize}
+The resulting charges work directly at loss \(\delta\).
+We do not use the rescaling and redistribution of
+\cite[\S6]{Light} or the priced verdicts of
+\cite[Proposition~B.1]{Light}.
+
+References to Light's paper are to version~1. From release
+v1.0.1 \cite{Code} we adapted the mixed and local interval
+programs and used the forest bisection routine and subdivision
+data. Our price table retains the angle knots, channel
+parameters and 42 base price rows of Light's \texttt{C8f.tab}.
+Light's code is used
+under the MIT licence and the data under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Section~\ref{s:verify} and \texttt{anc/SOURCES.md} detail the changes.
+
+\section{Reduction and summation}\label{s:sum}
+
+\subsection{The periodic setting}
+We use unit balls. Let an admissible covering be as in
+\cite[\S2.1]{Light}. It has distinct sites with a specified cubic
+period \(P>10\) and finitely many sites modulo this period.
+For sites \(i,j\) put \(s_{ij}=|i-j|^2/b^2\), called a
+\emph{square} below. Distinct sites have irrational square.
+Among sites of diameter at most four, distinct unordered pairs have
+different lengths, subsets of at most four sites are affinely
+independent and no five sites are cospherical.
+
+By \cite[Lemma~2.3]{Light} we have a periodic face-to-face Delaunay
+triangulation. Its tetrahedra have positive volume and empty open
+circumballs of radii at most one. We count simplices up to translation
+by the specified periods. If there are \(N\) site orbits, put
+\(V=P^3\). For a tetrahedron \(T\), write
+\[
+ v_T=6\vol(T)/b^3,\qquad
+ \Omega_T=\sum_{j\in T}\Omega_{T,j},\qquad
+ \gB=\tfrac12 b^3\Dp ,
+\]
+where \(\Omega_{T,j}\) is the solid angle at \(j\). Write
+\(\alpha_{T,e}\) for the interior dihedral at an edge \(e\), in
+radians. We suppress \(T\) when unambiguous. The star identities
+and volume identity of \cite[\S2.3, Lemma~2.6]{Light} give
+\begin{equation}\label{eq:stars}
+ \sum_{T\ni j}\Omega_{T,j}=4\pi,\qquad
+ \sum_{T\supset e}\alpha_{T,e}=2\pi,\qquad
+ \sum_T v_T=6V/b^3 .
+\end{equation}
+A star can be read in an ordinary Euclidean lift since each
+tetrahedron has diameter at most two. When lengths are divided by
+\(b\), the squared circumradius is at most \(3/8\). Thus
+\begin{equation}\label{eq:range}
+ 0<s_e\le 3/2,\qquad \sum_{e\subset T}s_e\le6 .
+\end{equation}
+Indeed the latter sum is four times the sum of the squared
+distances of the vertices to the circumcentre minus the squared
+norm of the sum of the four displacement vectors, in these units.
+
+\subsection{Three inequalities}
+We will construct a modified solid-angle sum \(U_T\), a signed
+transfer \(E_T\) across the faces of \(T\) (receipts positive),
+and charges \(p_{T,e}\) at the edges. The three requirements are
+\begin{align}
+ &\sum_T U_T\le4\pi N,\qquad \sum_T E_T=0,
+                    \label{eq:global}\\
+ &\sum_{T\supset e}p_{T,e}\ge0\qquad\text{for each edge }e,
+                    \label{eq:ring}\\
+ &U_T+E_T\ge (\gB-\delta)v_T+\sum_{e\subset T}p_{T,e}
+                    \qquad\text{for each }T .\label{eq:local}
+\end{align}
+Sections~\ref{s:sites} and~\ref{s:face} give \eqref{eq:global}.
+Section~\ref{s:ring} proves \eqref{eq:ring}. Sections~\ref{s:local}
+and~\ref{s:verify} prove \eqref{eq:local}.
+
+\begin{proof}[Proof of Theorem~\ref{th:main} given
+\eqref{eq:global}--\eqref{eq:local}]
+Sum first on tetrahedra and then on complete edge rings. Equations
+\eqref{eq:stars}--\eqref{eq:local} give
+\[
+ 4\pi N\ge\sum_T(U_T+E_T)
+ \ge (\gB-\delta)\frac{6V}{b^3}
+       +\sum_e\sum_{T\supset e}p_{T,e}
+ \ge 3\Dstar V .
+\]
+We recall Light's limiting argument
+\cite[Lemmas~2.1--2.2 and Proposition~2.7]{Light}. Choose axes
+along the edges of the cube and repeat its finite covering list
+by translations in \(H\Z^3\).
+For an integer \(m\) with \(mH>20\), keep all \(m^3 n\) labels
+modulo \(mH\Z^3\), even when positions coincide. Contract by
+\(c<1\) arbitrarily close to one with \((cmH)^2/b^2\) irrational.
+This ensures irrational squares between translates of the same
+label. Moving each representative by less than \(1-c\) and
+extending periodically preserves the unit covering. The moves
+can enforce admissibility by avoiding countably many proper
+algebraic sets. Apply the periodic estimate with \(V=(cmH)^3\) and let \(c\) tend to one.
+Only the labels and the period volume enter this limit.
+
+After scaling to radius \(r\), the centres in \(Q\) suffice to
+cover every concentric closed subcube of side strictly below
+\(L-2r\), also for a half-open or open \(Q\). If their number is
+finite apply the cube bound and take the limit, giving
+\eqref{eq:cube}. An infinite count is harmless. For a ball of radius
+\(L\) use disjoint half-open grid cubes of side \(h\) contained in
+the ball, where \(h\to\infty\) and \(h/L\to0\). They cover at
+least the open ball of radius \(L-\sqrt3 h\) about the same centre.
+Sum \eqref{eq:cube} on these cubes. Both volume ratios tend to one
+uniformly in the centre, proving the claim.
+\end{proof}
+
+\section{The marked vertices}\label{s:sites}
+
+\subsection{Short components and caps}
+Use the graph of \emph{all} pairs of sites with square less than
+\(S=.49\), called short edges. Take the graph modulo the period.
+The period is large enough that a short edge at a fixed lift has
+a unique other endpoint in its orbit. The vertices of nontrivial
+components are marked \(\B\), the rest \(\G\). The threshold and the
+two marks are Light's \cite[\S2]{Light}. An \emph{isolated pair}
+means a whole component of size two. Mutual nearest neighbours
+need not be an isolated pair. The separate treatment of isolated
+pairs is new.
+
+As in \cite[Lemma~2.4]{Light}, draw an arrow from every \(\B\)
+site to its nearest neighbour. Each arrow is a Delaunay edge.
+Indeed, the endpoints are the only nearest sites to its midpoint.
+An arrow is \emph{registered} in \(T\) when both endpoints belong
+to \(T\). A registered arrow is first in order of length among
+the edges of \(T\) at its source. We use the actual arrows when
+summing over the triangulation.
+
+For a vertex \(j\) of \(T\) let \(C_{T,j}\) be the set of unit
+directions into \(T\) from \(j\). With \(o_T\) the circumcentre in
+physical units, put, as in \cite[(2.4)--(2.5)]{Light},
+\begin{align}
+ A_{T,j}&=\area\{\xi\in C_{T,j}:(o_T-j)\cdot\xi\le b/2\},
+       \label{eq:low}\\
+ \sigma(s)&=\frac12\left(1-\frac{2\sqrt{s}}3
+                  -\sqrt{\frac{1-2s/3}{3}}\right).\label{eq:sigma}
+\end{align}
+For any other site at distance \(u\le b\), the cap about its
+direction of angular radius
+\[
+ \phi(u)=\arccos(u/2)-\beta,\qquad \beta=\arccos(b/2)
+\]
+contributes to \eqref{eq:low} throughout the star, in the sense
+that its intersection with each \(C_{T,j}\) is counted. This is
+the argument of \cite[Lemma~2.5]{Light}, which needs no nearest
+neighbour hypothesis. In fact \(z=o_T-j\) has length at most one
+and component along the neighbour at most \(u/2\) by emptiness.
+If \(\xi\) makes angle \(t\le\phi(u)\) with that direction, then
+\[
+ z\cdot\xi\le (u/2)\cos t+\sqrt{1-u^2/4}\sin t\le b/2 .
+\]
+Here the first maximum is at axial component \(u/2\) since
+\(\cos t\ge u/2\). The fraction of the sphere in the cap is
+\((1-\cos\phi(u))/2=\sigma(u^2/b^2)\), decreasing in \(u\).
+
+\begin{lemma}\label{lem:extra}
+In a short component of size \(m\ge3\), the sum of the low-support
+areas \eqref{eq:low} over the stars of its vertices is at least
+\[
+ 4\pi\left(\sum_{j}\sigma(s_j)+(m-2)\sigma(S)\right),
+\]
+where \(s_j\) is the square of the outgoing arrow at \(j\).
+\end{lemma}
+
+\begin{proof}
+Build a spanning tree by considering short edges in increasing
+order of length, taking an edge when it joins two previously
+disjoint components. Every arrow edge is taken, since its source
+has no earlier incident edge. At a vertex, two incident tree
+edges of physical lengths \(l\le u\) make an angle at least
+\(\arccos(l/(2u))\ge\pi/3\). Otherwise the chord between their
+other endpoints would be shorter than \(u\), and when the longer
+edge was considered its endpoints would already be joined.
+The chord is measured in a single lift, so its shorter length
+also places it in the graph used for the tree.
+
+Keep the full nearest cap and clip the other tree caps at this
+vertex to radius at most \(\pi/6\). The clipped caps have disjoint
+interiors. Write \(l\) for the nearest distance and \(u\) for the
+length of any of these other incidences. We show that the part
+outside the nearest cap has sphere fraction at least \(\sigma(S)\).
+
+If \(\phi(u)\le\pi/6\), the full extra cap suffices. In fact
+\[
+ f(l)=\arccos\frac{l}{2u}-\phi(l)-\phi(u),\qquad
+ f'(l)=\frac1{\sqrt{4-l^2}}-\frac1{\sqrt{4u^2-l^2}} .
+\]
+For \(u\le1\) the minimum on \([0,u]\) is
+\(f(u)=\pi/3-2\phi(u)\ge0\). For \(u\ge1\) it is
+\(f(0)=\beta-\phi(u)\ge2\beta-\pi/3>0\).
+Thus the caps are disjoint in area.
+If \(\phi(u)>\pi/6\), the centre of the clipped extra cap is
+at least \(\pi/3>\phi(0)\) from the nearest direction. At least
+half the clipped cap is outside the nearest cap. Indeed on the
+half facing away, at polar distance \(t\) from its centre, the
+scalar product with the nearest direction is at most
+\(\cos t\cos\psi\le1/2\), with \(\psi\) the angle between
+centres. This half has sphere fraction
+\((1-\sqrt3/2)/4>\sigma(S)\).
+
+The tree has \(2(m-1)\) incidences, of which exactly \(m\) are
+used as outgoing arrows. Summing the extras proves the lemma.
+\end{proof}
+
+\subsection{The modified budget}
+We call tetrahedra with zero, one or two \(\B\) vertices
+\(R,X,Y\), respectively. In \(Y\) label the \(\B\) vertices
+\(0,1\) and the \(\G\) vertices \(2,3\). We distinguish short
+and long \(Y\) according as \(01\) is short or not. Define the
+\emph{zone} to consist of those short \(Y\) with
+\begin{equation}\label{eq:zone}
+ 3/8\le s_{01}<S,\qquad s_{02},s_{03},s_{12},s_{13}\ge1 .
+\end{equation}
+Only in this zone, and only if \(0,1\) are an isolated pair, use
+\begin{equation}\label{eq:truncate}
+ A^*_{T,j}=\min\{A_{T,j},2\sigma(s_{01})\alpha_{T,01}\}
+     \qquad (j=0,1).
+\end{equation}
+Everywhere else set \(A^*_{T,j}=A_{T,j}\).
+
+Use credit \(\gamma=.066\) throughout. Put \(x_+=\max(x,0)\).
+At a \(\B\) vertex \(j\) the area rate \(\mu_j\) and the fee
+\(\lambda_j\) per radian of a registered arrow are
+\begin{equation}\label{eq:fees}
+\begin{array}{ccl}
+ &\mu_j & \lambda_j(s)\\ \hline
+ \text{isolated pair} & .33 & \Pp(s)=2(.066-.33\sigma(s))_+\\
+ \text{larger component} & .32 & \Po(s)=2(.063-.32\sigma(s))_+ .
+\end{array}
+\end{equation}
+Here \(\Po\) is Light's fee. Relative to \cite[(2.6)]{Light}
+our choice is
+\begin{equation}\label{eq:U}
+ U_T=\Omega_T+\sum_{j\in T\,\mathrm{of\ type}\,\B}
+        (\gamma\Omega_{T,j}-\mu_j A^*_{T,j})
+       -\sum_{j\to k\ \mathrm{registered\ in}\ T}
+             \lambda_j(s_{jk})\alpha_{T,jk}.
+\end{equation}
+
+\begin{proposition}\label{prop:sum}
+The budgets satisfy \(\sum_T U_T\le4\pi N\).
+\end{proposition}
+
+\begin{proof}
+At a pair endpoint with arrow square \(s\), the nearest cap
+still contributes at least \(4\pi\sigma(s)\) to the sum of
+\(A^*_{T,j}\). In a cone containing the arrow the available
+azimuth about it has width \(\alpha_{T,01}\). Since the area
+element in azimuth and axial projection is their product measure,
+the cap contributes at most \(2\sigma(s)\alpha_{T,01}\) there.
+Thus \eqref{eq:truncate} retains this contribution. The edge
+star counts \(2\pi\) radians per arrow. In units of \(4\pi\)
+the total correction at the endpoint is at most
+\[
+   .066-.33\sigma(s)-\Pp(s)/2\le0 .
+\]
+In a larger component the corresponding bound from the nearest
+cap alone is \(.003\) per vertex. There is no truncation.
+Lemma~\ref{lem:extra} therefore bounds the component correction
+in the same units by
+\[
+ .003m-.32\sigma(S)(m-2)<.003m-.0095324(m-2)<0\qquad(m\ge3).
+\]
+The last inequality holds already at three. The result follows
+from \eqref{eq:stars}.
+\end{proof}
+
+\section{A transfer through a triangular face}\label{s:face}
+
+Increasing the credit at a marked site increases the fee needed
+on an isolated pair. To compensate, a short \(Y\) containing
+the pair may receive a payment from a neighbour through a
+\(\B\G\G\) face. We first recall the projection that controls
+the angles on both sides of such a face. The same projection
+will enter the edge prices.
+
+\subsection{Projection and phase}
+Divide lengths by \(b\). For an edge of square \(s<3/2\)
+take the midpoint as origin in its perpendicular bisector
+plane. A face with other squares \(x,y\) gives the ray through
+the orthogonal projection of its third vertex. The circumcentre of each
+incident tetrahedron lies in this plane within distance
+\(p=\sqrt{3/8-s/4}\) of the origin. Its signed component along
+the ray, divided by \(p\), is
+\begin{equation}\label{eq:projection}
+ P(s,x,y)=\frac{\sqrt s\,(x+y-s)}
+    {\sqrt{(3/2-s)\bigl(4xy-(x+y-s)^2\bigr)}} .
+\end{equation}
+Indeed, the distance \(r\) of the third vertex from the axis
+satisfies \(4sr^2=4xy-(x+y-s)^2\), and equidistance gives
+the component \((x+y-s)/(4r)\) before division by \(p\).
+Light calls \(\theta=(180/\pi)\arccos P\) the phase. It depends
+only on the face and the chosen edge.
+
+If the two faces of a tetrahedron at this edge have phases
+\(\theta,\theta'\), write \(a=180\alpha/\pi\). Then
+\begin{equation}\label{eq:triangle}
+ |\theta-\theta'|\le a\le\theta+\theta'.
+\end{equation}
+As in \cite[Lemma~4.1]{Light}, divide the transverse circumcentre
+vector by \(p\) and lift it to a unit vector by adding one
+orthogonal coordinate. The two unit rays and the lifted vector
+give the three spherical distances in \eqref{eq:triangle}.
+This uses no assumption on vertex labels.
+
+\subsection{Rule for payments}
+On a \(\B\G\G\) face \(F\) write \(s\) for the \(\G\G\)
+square and \(x,y\) for the two \(\B\G\) squares. Put
+\begin{align}
+ q(F)&=\min\{.0032,\ .03(x+y+5s/8-177/64)_+\}
+                         \label{eq:q}\\
+ &\hspace{6mm}\text{if }25/32\le s\le33/32,\qquad
+                   33/32\le x,y\le40/32,\notag
+\end{align}
+and put \(q(F)=0\) otherwise. The shape of this fee can be
+understood from a symmetric example. For opposite edges of squares
+\(S,s\) in perpendicular directions, put their midpoints on the
+common normal on opposite sides of the circumcentre, at scaled
+circumradius \(\sqrt{3/8}\). The four crossing squares all equal
+\[
+  3/4+2\sqrt{(3/8-S/4)(3/8-s/4)} .
+\]
+The linear expression in \eqref{eq:q} allows for the decrease of
+these squares with \(s\). The proof uses the displayed fee for
+all shapes in its range.
+
+A short \(Y\) with an isolated pair and \(s_{01}\ge3/8\)
+receives \(q(F)\) from the tetrahedron across \(F\) if at least
+one of the following conditions holds in the receiver.
+\begin{enumerate}
+\item It is in the zone \eqref{eq:zone} and both \(\B\G\)
+dihedrals at \(F\) are acute.
+\item The \(\B\B\) dihedral exceeds \(\pi/4\) and both
+\(\B\G\) dihedrals at \(F\) satisfy \(\cot\alpha>-1/3\).
+\end{enumerate}
+Apply this rule once per face, with at most two receipts per
+tetrahedron. The truncation \eqref{eq:truncate} still uses only
+\eqref{eq:zone}. Write \(E_T\) for receipts less payments.
+
+\begin{lemma}\label{lem:payment}
+Every payer is \(X\) or long \(Y\). An \(X\) pays at most
+the maximum of the three face fees, and a long \(Y\) at most
+the sum of the two fees. In particular \(\sum_T E_T=0\).
+\end{lemma}
+
+\begin{proof}
+The \(\B\) site of the common face has its unique short neighbour
+on the receiving side, so the fourth vertex on the paying side
+cannot be short to it. This proves the classification and
+excludes transfers in both directions. The sum cancels face
+by face.
+
+Suppose an \(X\) pays positive amounts through two faces. They
+meet along a \(\B\G\) edge. In its perpendicular section,
+the two wedges immediately adjacent to \(X\) must both extend
+to the ray of the unique partner of the \(\B\) site. That
+ray occurs only once in the ring. Thus the three wedges would
+fill a complete turn.
+
+Now write \(s\) for the square of this common axis. In each
+paying face the remaining squares satisfy
+\(25/32\le x\le33/32\) and \(33/32\le y\le40/32\),
+with \(33/32\le s\le40/32\). Here \(x+y-s>0\) and
+\((x+y-s)/\sqrt{xy}\) increases with \(x,y\) and decreases
+with \(s\), as is seen by differentiation. Therefore
+\[
+ P(s,x,y)^2
+  =\frac{s}{3/2-s}\frac{(x+y-s)^2}{4xy-(x+y-s)^2}
+  \ge \frac{33}{15}\frac{18^2}{4\cdot25\cdot33-18^2}>\frac15 .
+\]
+Set \(\eta=\arccos(1/\sqrt5)\) and \(\omega=\arccos(1/\sqrt{10})\).
+By \eqref{eq:triangle} the dihedral in \(X\) is less than
+\(2\eta\). Each of the two receiving dihedrals is less than
+\(\pi-\omega\), since \(\cot(\pi-\omega)=-1/3\). Their sum
+with the angle in \(X\) is less than \(2\pi-2(\omega-\eta)\),
+a contradiction (Figure~\ref{fig:gap}).
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{minipage}{.36\linewidth}
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(144,111)(-78,-55)
+\linethickness{.36pt}
+\qbezier(43,0)(43,17.81)(30.41,30.41)
+\qbezier(30.41,30.41)(17.81,43)(0,43)
+\qbezier(0,43)(-17.81,43)(-30.41,30.41)
+\qbezier(-30.41,30.41)(-43,17.81)(-43,0)
+\qbezier(-43,0)(-43,-17.81)(-30.41,-30.41)
+\qbezier(-30.41,-30.41)(-17.81,-43)(0,-43)
+\qbezier(0,-43)(17.81,-43)(30.41,-30.41)
+\qbezier(30.41,-30.41)(43,-17.81)(43,0)
+\linethickness{.68pt}
+\qbezier(0,0)(9.615,19.23)(19.23,38.46)
+\qbezier(0,0)(9.615,-19.23)(19.23,-38.46)
+\qbezier[26](0,0)(-21.284,3.04)(-42.568,6.081)
+\qbezier[26](0,0)(-21.284,-3.04)(-42.568,-6.081)
+\put(0,0){\circle*{2.4}}
+\put(19.23,38.46){\circle*{2.4}}
+\put(19.23,-38.46){\circle*{2.4}}
+\put(-42.568,6.081){\circle*{2.4}}
+\put(-42.568,-6.081){\circle*{2.4}}
+\put(26,45){\makebox(0,0){\(\G_1\)}}
+\put(26,-45){\makebox(0,0){\(\G_2\)}}
+\put(23,0){\makebox(0,0){\(X\)}}
+\put(-12,24){\makebox(0,0){\(Y\)}}
+\put(-12,-24){\makebox(0,0){\(Y\)}}
+\put(-56,11){\makebox(0,0){\(\B'\)}}
+\put(-56,-11){\makebox(0,0){\(\B'\)}}
+\end{picture}
+\end{minipage}\hfill
+\begin{minipage}{.62\linewidth}
+\caption{Section normal to the common \(\B\G\) edge
+in Lemma~\ref{lem:payment}. The solid rays correspond to the
+two proposed paying faces. The dotted rays would both have to
+point to the partner \(\B'\). Even at the upper limits
+\(2\eta,\pi-\omega,\pi-\omega\) for the three angles,
+they are separated by \(2(\omega-\eta)\), about \(16^\circ\).}
+\label{fig:gap}
+\end{minipage}
+\end{figure}
+
+\section{Charges around an edge}\label{s:ring}
+
+\subsection{Light's labels and grade}
+Call a face \emph{strong}, with label \(\A\), if all its vertices
+are \(\G\), its squares lie in \(J=[24/32,42/32]\), and
+\begin{equation}\label{eq:H}
+ H(F)=\max_{\rm cyc}\frac{s}{2+(x+y-s)/\sqrt{xy}}\le .479
+\end{equation}
+for its three squares \(s,x,y\). All other faces are weak,
+with label \(\I\). The maximum in \eqref{eq:H} is the term for
+the longest side, by \cite[(4.1)]{Light}. These labels are common
+to the two incident tetrahedra.
+
+The charge is zero off \(\G\G\) edges of square \(s\in J\).
+Fix one such edge. In the perpendicular section, successive
+face rays bound a wedge of type \(\A\A,\A\I\) or \(\I\I\),
+allowing either order in \(\A\I\). Here and in the prices
+all turns and phases are measured in degrees. The following
+facts are from \cite[Proposition~4.3 and its proof]{Light}.
+Each strong face has phase less than 66. The wedge intervals
+may be taken to be
+\begin{equation}\label{eq:intervals}
+ [34,132]\quad(\A\A),\qquad [1,179]\quad(\A\I),\qquad
+ [0,180]\quad(\I\I).
+\end{equation}
+A segment from one strong face to the next with at least one
+weak face between them has the form
+\(W=\A\I\,(\I\I)^*\,\I\A\). Its total turn lies in
+\([34,326]\) for distinct strong endpoints, by the separation
+of any two strong rays. With just one strong ray, \(W\) returns
+to that ray and turns through 360.
+
+Use Light's grading and marks \cite[\S5.1]{Light} without changing
+the length cells. Let \(i=\lfloor32s-24\rfloor\), so
+\(0\le i\le17\) by admissibility. With at least two strong rays,
+each \(\A\A\) wedge has count one and each \(W\) has count
+\(1,\ldots,6\) according to the interval of its total turn,
+with successive cuts
+\begin{equation}\label{eq:cuts}
+ 94,\ 160,\ 227,\ 290,\ 353
+ \qquad\text{each shifted by } i-8 .
+\end{equation}
+At equality fix either choice per orbit. Clip the sum of counts
+to \([4,6]\) to give the grade \(K_e\). With fewer than two
+strong rays put \(K_e=4\). In particular a grade need not equal
+the number of tetrahedra around the edge. Fix all grades first.
+At a strong face \(F\) through \(e\) let \(h\) count how many
+of the other two edges have grade six. Light's mark is
+\[
+ t(F,e)=\begin{cases}
+   \Ind_{h=2}& K_e=4,\\
+   \Ind_{h\ge1}& K_e=5,6 .
+ \end{cases}
+\]
+
+\subsection{A second mark and a finer grid}
+For prices use nodes
+\[
+             s_j=(48+j)/64,\qquad 0\le j\le36 .
+\]
+At a node \(j\), each strong ray gets a second bit
+\begin{equation}\label{eq:bit}
+ d_j(F,e)=\Ind_{\{K_e=5,\ 7\le j\le23,\ \theta(F,e)\le36\}} .
+\end{equation}
+The phase is always that of the actual face at the actual square
+\(s\), including when evaluating at either node bounding \(s\).
+Both incident wedges read the same two bits. For an \(\A\A\)
+wedge let \(n\) be the sum of its two new bits. Equations
+\eqref{eq:triangle} and \eqref{eq:bit} give the additional
+restriction
+\begin{equation}\label{eq:newcut}
+                         a\le132-30n .
+\end{equation}
+This bound is integral in degrees, which will matter in the
+passage to finite rings.
+
+\subsection{Price specification}\label{s:price}
+We give the exact convention for the data in \texttt{anc/data}.
+Rows and nodes start at zero. The first line of \texttt{charge.tab}
+is \(37,60,27,2^{30}\), giving the numbers of length nodes,
+angle knots, phase channels and the common denominator. The
+second line lists the angle knots in degrees, starting at 0 and
+ending at 180. The next 27 lines give pairs \((H_l,r_l)\)
+with \(H_l>0\), \(r_l\ge0\) and \(H_l+r_l\le70\).
+For each \(j\) the header \((j,34,132,1,179,34,326)\) is
+followed by 18 rows of 60 price numerators, and three rows
+of 27 weight numerators, one per grade in increasing order.
+This follows the convention of \cite[\S7]{Light} with twice
+as many length intervals. Light's \texttt{C8f.tab} supplies the
+60 knots, the 27 pairs and 42 base price rows, namely all 18 at
+each of our nodes 34 and 36 and the six grade-six rows at node 0.
+
+Let \(P_{j,r}(a)\) denote a price row and \(w_{jkl}\) a phase
+weight, after division by \(2^{30}\). Each price row is
+interpolated linearly between knots. The eight correction rows
+\(C_{j,r}\) per node in \texttt{charge.extra} use the same
+denominator and interpolation. They occur in node order without
+headers. In \texttt{charge.threshold}, nodes 7 through 23
+have entry 36. The other entries are zero, disabling the new
+bit at those nodes. All correction rows there vanish.
+
+Put \(k=K_e-4\). Write \(u,n\) for the sums of \(t,d_j\)
+over the strong ends of the wedge. With the row convention of
+\cite[(5.2)]{Light}, the base price including the new correction
+is given by
+\begin{equation}\label{eq:row}
+\begin{array}{ccl}
+ \text{wedge}&\text{row of }P_j&\text{row of }C_j
+                       \text{ to add if }n>0\\ \hline
+ \A\A & 3u+k & 2u+n-1\\
+ \A\I & 9+3u+k & 6+u\\
+ \I\I & 15+k & \text{none}.
+\end{array}
+\end{equation}
+When \(n=0\) use the base row alone. Thus the only rows
+affected by the new bit are \(1,4,7,10,13\).
+
+Use Light's phase terms \cite[(5.3)]{Light}. Put
+\(B_l(\theta)=\max(0,\min(H_l,\theta-r_l,70-\theta))\).
+Add to \eqref{eq:row} the quantity
+\begin{equation}\label{eq:channels}
+ \sum_{l=1}^{27}\frac{w_{jkl}}{2H_l}
+ \begin{cases}
+   0 & \A\A,\\
+   H_l-B_l(\theta_{\I})& \A\I,\\
+   \min\{a,B_l(\theta)+B_l(\theta')\}& \I\I .
+ \end{cases}
+\end{equation}
+Here \(\theta_{\I}\) is the phase of the weak face of an \(\A\I\)
+wedge, and \(\theta,\theta'\) are the phases of the two weak faces
+of an \(\I\I\) wedge.
+The weights are nonnegative and vanish outside \(3\le j\le23\),
+so the contributing length intervals are contained in
+\([25/32,36/32]\). Write \(p^{(j)}\) for the sum of
+\eqref{eq:row} and \eqref{eq:channels}. With
+\(j=\lfloor64s-48\rfloor\) and \(t_0=64s-48-j\), use
+\begin{equation}\label{eq:interp}
+ p_{T,e}=(1-t_0)p^{(j)}+t_0p^{(j+1)} .
+\end{equation}
+All node multipliers are one, in place of those in
+\cite[(5.4)]{Light}. An edge with no strong faces can
+still carry \(\I\I\) charges.
+
+\begin{example}\label{ex:word}
+The upper limit in \eqref{eq:newcut} matters even for a ring
+with no weak rays. At node 15 take five strong rays with
+\(t=0,d_j=1\) at each. The grade is five. Reading rows 1
+of both files at 60 and 120 gives, in numerator units,
+\[
+ \begin{array}{c@{\qquad}rrr}
+    a&P&C&P+C\\ \hline
+    60&-15\,125\,500&-369\,135&-15\,494\,635\\
+    120&61\,264\,735&0&61\,264\,735 .
+ \end{array}
+\]
+The word \((60,60,60,60,120)\) would have numerator
+\(-713\,805\) under \eqref{eq:intervals} alone. With both ends
+flagged, each turn is at most 72. All five must then equal 72
+and the numerator per wedge is \(4\,618\). This is a comparison
+of the two angle tests. Neither word needs to occur in a covering.
+\end{example}
+
+\subsection{Reduction to integer angles}
+We recall the steps of \cite[Lemma~5.2 and \S5.5]{Light}, since
+the new restriction is imposed before rounding.
+In a \(W\) segment let \(z\) be the sum of its \(\I\I\) turns.
+At fixed \(j,k\) the sum of \eqref{eq:channels} in the segment
+is at least
+\begin{equation}\label{eq:Phi}
+ \Phi(z)=\sum_l w_{jkl}\min\{1,z/(2H_l)\}.
+\end{equation}
+Indeed, in a single channel let \(B_i\) be its value at successive
+weak faces. The interior payments before weighting are
+\(d_i'=\min(a_i,B_i+B_{i+1})\ge|B_i-B_{i+1}|\) by
+\eqref{eq:triangle} and the Lipschitz constant one. If all
+interior turns are paid, this gives at least \(z\). Otherwise
+some \(d_i'=B_i+B_{i+1}\). On the left, the initial payment
+\(H_l-B_0\) and the preceding differences pay at least
+\(H_l-B_i\). Similarly the right side pays at least
+\(H_l-B_{i+1}\). The total is then at least \(2H_l\).
+This proves \eqref{eq:Phi}, including the case \(z=0\).
+
+At price node \(j\) allow a count interval from \eqref{eq:cuts}
+with either of the shifts
+\begin{equation}\label{eq:shift}
+ \left\lfloor\frac{j-1}{2}\right\rfloor-8,\qquad
+ \left\lfloor\frac{j}{2}\right\rfloor-8 .
+\end{equation}
+These are the shifts for the incident fine cells, allowing an
+irrelevant extra choice at an extreme node. They agree when
+\(j\) is odd. The same actual grade is used at both price nodes.
+
+Fix the entire cyclic word with its bits, grade, counts,
+a valid shift for each segment, and a closed angle knot interval
+containing the angle of each wedge. Starting at a strong ray,
+let \(0=x_0,\ldots,x_m=360\) be cumulative turns. The knot
+intervals, \eqref{eq:intervals}, \eqref{eq:newcut} and the segment
+bounds are all integer difference constraints
+\(l\le x_b-x_a\le r\). For \(\xi\) uniform on \([0,1)\) let
+\(y_i=\lfloor x_i+\xi\rfloor\) with the same \(\xi\) for every
+\(i\). This preserves the constraints and the two anchors, and
+\(\mathbb E y_i=x_i\). On these intervals the prices
+\eqref{eq:row} are affine. Each \(\Phi\) is concave in a sum of
+consecutive turns. Hence the real cost after the reduction
+\eqref{eq:Phi} is at least the expected reduced cost of the
+rounded word. Delete any zero-turn \(\I\I\) wedges, which
+have zero base price and do not affect \(z\). The rounded word
+only needs to obey the stated inequalities. Its marks need not
+be realized by any positions of the face rays.
+
+\subsection{The finite ring calculation}\label{s:dp}
+\begin{proposition}\label{prop:ring}
+Every complete ring satisfies \eqref{eq:ring}. For a wedge of
+type \(\I\I\) on a charged edge one also has, in radians,
+\begin{equation}\label{eq:tent}
+ 0\le p_{T,e}\le\tfrac12\min(\alpha,\pi-\alpha).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We extend the integer paths of \cite[\S5.6]{Light} to include
+the second bit. Fix a node and grade. At a strong ray use the state \(t+2d_j\).
+There are four states if the second bit can be set, two otherwise.
+Denote the prices in \eqref{eq:row} by \(A_{uv}(a),M_u(a),I(a)\)
+for \(\A\A,\A\I,\I\I\), respectively, using subscripts for
+the states at strong ends. All minima below have integer
+arguments. Compute
+\begin{align*}
+ U(0)&=0,\qquad
+ U(z)=\min_{1\le a\le\min(z,180)}\{U(z-a)+I(a)\}
+                                  &&(1\le z\le358),\\
+ L_{uv}(w)&=\min_{a+b=w}\{M_u(a)+M_v(b):1\le a,b\le179\},\\
+ W_{uv}(m)&=\min_{w+z=m}\{L_{uv}(w)+U(z)+\Phi(z):
+                     2\le w\le358,\ 0\le z\le358\}.
+\end{align*}
+The first recurrence appends the last interior wedge. The next
+two add the mixed ends and give the minimum reduced price of a
+weak segment. For a single strong face test \(W_{uu}(360)\)
+at grade four. If there are no strong faces, every charge is
+nonnegative directly from the table.
+
+For \(34\le m\le326\) form arcs from state \(u\) to state \(v\).
+A direct arc of cost \(A_{uv}(m)\) and count one is allowed
+only when \eqref{eq:newcut} holds. Include a weak arc of cost \(W_{uv}(m)\)
+for each count allowed at \(m\) by \eqref{eq:shift}. Keep the
+cheapest arc for identical ends, turn and count.
+Start at each state with zero turn and count. Store least costs
+indexed by last state, turn so far and count clipped above at six.
+An arc of turn \(m\), count \(c\) and cost \(p\) updates
+\[
+  D(v,x+m,\min(6,h+c))\ \gets   \min\{D(v,x+m,\min(6,h+c)), D(u,x,h)+p\}
+\]
+when \(x+m\le360\). The initial cost at the start is zero and
+unreached entries are infinite. Every turn increases, so one
+pass in order of turn suffices. At turn 360 read the starting
+state with \(\max(4,h)=K_e\). This includes every rounded
+ring with at least two strong rays.
+
+The program \texttt{ring.cpp} carries out these recurrences.
+The knot spacings and all \(2H_l\) divide 1440. In units of
+\(1/(1440\cdot2^{30})\), the least of the 111 minima, including
+the single-ray tests, is \(17\,280\), at node 8 and grade six.
+All individual input ordinates have magnitude at most \(1/2\),
+as do all weights. With at most ten arcs, at most 358 interior
+turns per segment, and 27 phase channels, the finite costs
+stay well below the sentinel \(2^{58}\) in signed 64-bit
+arithmetic. The preceding rounding argument and the convex
+combination \eqref{eq:interp} prove \eqref{eq:ring}.
+
+For the last assertion use the argument of \cite[\S A.5]{Light}.
+At all nonzero channel weights the phases are below 110 by
+\cite[Lemma~4.1]{Light}. By \cite[Lemma~4.2]{Light} each
+\(\I\I\) numerator in \eqref{eq:channels} is at most
+\(\min(a,180-a)\). At a fixed node and grade the base row
+\(I\) is nonnegative with both endpoint values zero. By concavity
+of the tent the coefficient
+\[
+ c=\max_{0<a_i<180}\frac{I(a_i)}{\min(a_i,180-a_i)}
+        +\sum_l\frac{w_{jkl}}{2H_l}
+\]
+at the degree knots suffices for the whole interval. Rounding
+each quotient upwards to a multiple of \(2^{-30}\), the same
+program gives \(c\le5369741/2^{30}\), with \(360c<3.14\).
+Conversion to radians and interpolation prove \eqref{eq:tent}.
+\end{proof}
+
+\section{Reduction of the tetrahedron inequality}\label{s:local}
+
+We now prove \eqref{eq:local}. All numerical statements about
+subdivision in the next two sections are computer-assisted.
+The six squares are always in the order
+\begin{equation}\label{eq:order}
+                       01,23,02,13,03,12 .
+\end{equation}
+Use \(G_j=\Omega_j/v\) and \(G=\sum_jG_j\). On \(0\le s\le S\)
+the larger fee in \eqref{eq:fees} is \(\Pp\), since
+\(.01\sigma(0)<.003\). Both fees are nondecreasing. If a
+source has an incident short edge in the tetrahedron, we may
+supply a missing arrow to its nearest vertex there. This only
+decreases the local budget. Such extra arrows never enter
+Proposition~\ref{prop:sum}.
+
+\subsection{Constants for mutual arrows}\label{s:arrow}
+For the prescribed mutual arrows on an edge of square
+\(0<s\le1/2\), put
+\[
+ z=\sqrt{\frac{2s}{9-6s}},\qquad
+ C(s,\lambda)=\frac{\lambda\arccos z}
+             {\arctan\bigl(z\sqrt{1-z^2}/(1+z^2)\bigr)} .
+\]
+If \(\lambda\) is the fee per direction, the geometric estimate
+in the proof of \cite[Lemma~A.2(2)]{Light} gives
+\begin{equation}\label{eq:arrow}
+       2\lambda\alpha_{01}\le
+         C(s,\lambda)(\Omega_0+\Omega_1).
+\end{equation}
+Indeed, before introducing fees, nearestness at both ends
+within the tetrahedron and the circumradius bound give
+\(\Omega_0+\Omega_1\ge4h(\alpha_{01})\) and
+\(\alpha_{01}\le2\arccos z\), with \(h(t)=\arg(3+e^{\mathrm i t})\)
+as in that proof. Since \(h(0)=0\) and
+\(h'(t)=(1+3\cos t)/(10+6\cos t)\) decreases on \([0,\pi]\),
+the chord to \(2\arccos z\) gives \eqref{eq:arrow}. Here
+\(h(2\arccos z)=\arctan(z\sqrt{1-z^2}/(1+z^2))\).
+
+For \(\lambda=\Pp(s)\), write
+\[
+ L(z)=.33\frac{\sqrt2 z+1/\sqrt3}{\sqrt{1+3z^2}}-.198,
+ \qquad \Pp(s)=L(z)_+ .
+\]
+The sign of \(L'\) is that of \(\sqrt2-\sqrt3 z\).
+We have \(L(.01)<0\) and \(1/\sqrt6<.41\). On
+\([.01,.41]\), \texttt{pair.cpp} checks
+\begin{equation}\label{eq:diagonal}
+ L(z)_+\arccos z\le
+ .550\arctan\bigl(z\sqrt{1-z^2}/(1+z^2)\bigr)
+\end{equation}
+by the diagonal test of \cite[\S A.1]{Light}, in 317 nodes.
+More explicitly, on a subinterval take the upper endpoint for
+\(L\), an upper bound on the arccosine and a lower bound on the
+arctangent, bisecting if needed. On the diagonal the code uses
+the ratio
+\[
+ \frac{z(2z\sqrt{1-z^2})}
+ {z+\sqrt{4z^2}+z(z^2-(1-z^2))}
+ =\frac{z\sqrt{1-z^2}}{1+z^2}.
+\]
+The checks use the arithmetic of \cite[Appendix~A]{Light}.
+For \(\Po\) the original bound \(.499\) applies
+\cite[Lemma~A.2(2)]{Light}. Thus we may keep Light's upper
+bound \(.551\) from \cite[\S B.6]{Light} for both fees.
+
+We will also use the constant fee \(.132\) when \(s\ge3/8\)
+is short. Here \(1/3\le z\le1/\sqrt6\), so the arccosine
+is below \(1.24\) and the arctangent is at least
+\(\arctan(2\sqrt{5/6}/7)>.25\). Hence \(.700\) suffices.
+As in \cite[\S B.6]{Light}, one may always bound
+\(C(s,\lambda)\) by \(\pi\sqrt3\lambda/(b\sqrt{s})\),
+using \(\arctan u\ge u/\sqrt{1+u^2}\) and
+\(\arccos z\le(\pi/2)\sqrt{1-z^2}\).
+In the quotient the factor multiplying \(\lambda\) decreases
+on the required interval, since the arctangent argument increases
+for \(z^2\le1/6\). These estimates thus allow the fee at the
+right endpoint and the geometric factor at the left endpoint.
+
+\subsection{Budgets for the priced tests}\label{s:budgets}
+The principal computation covers all \(R\) and \(X\), and
+\(Y\) with \(s_{23}\in J\) and \(s_{01}\ge1/1024\).
+Use \(\gamma=.066\) and the following lower bounds on \(U_T\).
+They are written in the form
+\begin{equation}\label{eq:trial}
+ U_{\rm test}=\Omega+\gamma\sum_{j\in\B}\Omega_j
+       -\mu\sum_{j\in\B} A_j - 2\lambda\alpha_{01},
+\end{equation}
+with the last term omitted except for short \(Y\). Here
+sums over \(\B\) or \(\G\) use the vertices in \(T\) of
+the indicated type. In \(R\) use just \(\Omega\).
+In \(X\) and long \(Y\) use \(\mu=.33\) and subtract an
+upper bound on the payments in Lemma~\ref{lem:payment}.
+In short \(Y\) use the following tests, where \(s=s_{01}\).
+\begin{center}
+\begin{tabular}{clccl}
+\toprule
+Mode & Part of short \(Y\) & \(\mu\)& \(\lambda\)& Receipts used\\
+\midrule
+0 & outside the zone & .33 & \(\Pp(s)\) & second rule when needed\\
+1 & zone, larger component & .32 & \(\Po(s)\) & none\\
+2 & zone, isolated pair & 0 & .132 & first rule\\
+\bottomrule
+\end{tabular}
+\end{center}
+The mode numbers here are for the priced code only.
+
+In mode 1 the two \(\B\) sites belong to the same larger
+component. In mode 2 both arrows register. Since
+\(\sigma(3/8)<.05\), the pair fee is positive, and by
+\eqref{eq:truncate} each endpoint satisfies
+\[
+   .33 A^*_j+\Pp(s)\alpha_{01}\le .132\alpha_{01}.
+\]
+Thus the two zone tests together cover that part of the domain.
+Any receipt may be ignored.
+
+In mode 0 we use the worse of the two rates and the larger fee.
+The code can count the second type of receipt without knowing
+whether the component is an isolated pair. For a larger component,
+if even one such receipt is counted, \(s\ge3/8\) and
+\(\alpha_{01}>\pi/4\). The excess deduction per direction
+per radian is at least
+\[
+ \Pp(s)-\Po(s)=2(.003-.01\sigma(s))>.005.
+\]
+Both fees here are positive. The two excess deductions total
+more than \(.010\pi/4>.0064\), enough to cover even two
+fictitious receipts. A missing arrow only increases the margin.
+There is no transfer to a larger component in the global sum.
+
+\subsection{Tetrahedra outside the priced tests}\label{s:outside}
+First suppose that there are at least three \(\B\) vertices,
+or that the tetrahedron is \(Y\) with \(s_{23}\notin J\).
+All charges and transfers vanish. If no vertex belongs to
+an isolated pair, our budget is at least Light's budget in
+\cite[(2.6)]{Light}, since only the credit has increased.
+Then \cite[Proposition~A.1(2)]{Light} gives \(U_T/v>\gB+.005\).
+This is the only use we make of an earlier computed bound for
+a class of tetrahedra.
+
+It is important to include vertices whose partner lies outside
+\(T\). They have no short edge in \(T\), yet their area
+coefficient is \(.33\). When at least one endpoint of an
+isolated pair occurs, the following four cases suffice. For
+all of them use credit \(.066\), cost \(.33 A_j\) at every
+\(\B\) vertex and no truncation. The cases are numbered as
+in \cite[Table~6 and \S A.2]{Light}. Choose \(01\) shortest
+when a short edge occurs and choose \(02\) shortest among
+the four crossing edges by relabelling. Where there is no
+short edge, take \(0,1\) to be two \(\B\) vertices and order
+the crossing edges in the same way.
+\begin{center}
+\begin{tabular}{clllr}
+\toprule
+Case & Short edges & Arrows supplied & Fee & Nodes\\
+\midrule
+\(-1\)& none & none & --- & \(18\,905\)\\
+0 & \(01\) alone & \(0\leftrightarrow1\) & \(\Pp\) & \(257\,699\)\\
+1 & \(01,23\) alone & \(0\leftrightarrow1,\ 2\leftrightarrow3\)
+ & \(\Pp\) & \(365\,159\)\\
+2 & on three vertices & \(0\leftrightarrow1,\ 2\to0\)
+ & \(\Po\) & \(805\,863\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+A vertex on a short edge in \(T\) that belongs to an isolated
+pair has its partner in \(T\), with no short crossing from
+either endpoint. Thus if two disjoint short edges occur, there
+are no further short edges. If the short edges involve just
+three vertices, they lie in a larger component, the edge
+\(02\) is short, and \(2\to0\) is the required completion at
+2. A connected short graph on all four vertices precludes a
+pair endpoint. The labels of 2 and 3 are optional in cases
+\(-1,0\), as is the label of 3 in case 2.
+
+For shortest square at least \(1/1024\) the table records
+the interval calculations giving
+\begin{equation}\label{eq:mix}
+                    U_T/v>\gB-.018100 .
+\end{equation}
+The upper fee on each supplied arrow bounds its actual fee.
+We explain the precise use of the tests of
+\cite[\S\S A.2--A.4]{Light}. Program \texttt{pair.cpp}
+runs cases 0 and 1, using the diagonal estimate
+\eqref{eq:diagonal}. Nonshort squares start at .49 rounded
+down and the short squares end at .49 rounded up. In case 1
+the crossing edges are all nonshort. Program \texttt{partial.cpp}
+runs cases \(-1\) and 2. It retains Light's wider ranges, with
+.47 as the lower limit for a prescribed nonshort edge and
+\(1/2\) as the upper limit for a prescribed short edge. In
+case 2 all edges at 3 are nonshort. It repeats the original
+arrow checks, with 2,699 diagonal and 672,495 two-variable
+nodes. No change is made to the fee in those checks.
+
+In both programs the common lower coefficient of \(G\) is
+\(\tau=1+.066-.33=.736\). Before the arrows, the remaining
+contributions divided by \(v\) are
+\((.33-.066)G_j\) at a \(\G\) vertex and
+\(.33(G_j-A_j/v)\) at a \(\B\) vertex. For an optional label
+take the smaller lower bound. In particular a bound for an
+incoming charge must be compared with the new \(\tau\).
+The direct costs and costs using \eqref{eq:arrow} are combined
+as in \cite[\S A.4]{Light}, with all loads checked against
+\(\tau\). In case 2 the extra incoming arrow at 0 obeys
+the \(.669\) bound of \cite[Lemma~A.2(1)]{Light} since
+\(s_{01}\le s_{02}\). The programs use the same box
+exclusions, cone bounds and bisections as the cited calculation,
+with the rates, ranges and target just given. They compare to
+the upper endpoint of \(\gB-.018100\) on a grid of step
+\(2^{-40}\).
+
+\subsection{Very short edges}\label{s:tiny}
+There remains the lower cutoff in these cases and the case
+of \(Y\) with \(s_{01}<1/1024\) and \(s_{23}\in J\).
+For a shortest edge \(01\) below this cutoff both fees vanish
+at \(s_{01}\), by the endpoint check
+\(.33\sigma(1/1024)>.066\).
+Light's product estimate \cite[(A.6), \S A.5]{Light} gives
+\(G_0,G_1\ge32/3\). In cases 0 and 1 the two other vertices
+contribute a nonnegative total even with a mutual fee, since
+\(.550<.736\). In case 2 the vertex 0 absorbs the extra
+arrow by \(.669<.736\), and \(.736G_1>\gB\) alone suffices.
+Case \(-1\) has no such edge.
+
+In the remaining \(Y\) the transfer is zero, and
+\(U_T/v-\gB\ge .736\cdot64/3-\gB>12\).
+The charge at \(23\) has type \(\I\I\). Put \(s=s_{23}\)
+and let \(r_0,r_1\) be the scaled distances of the other
+vertices from this axis. Then
+\(r_j^2\ge S-s/4\) by \cite[\S4.2]{Light} and
+\(v=\sqrt{s}\,r_0r_1\sin\alpha_{23}\). Hence
+\eqref{eq:tent} gives
+\[
+ \frac{p_{T,23}}{v}\le
+ \frac{.5\pi}{2\sqrt{3/4}(.49-42/128)}<5.7 .
+\]
+This proves \eqref{eq:local} everywhere outside the
+principal calculation.
+
+\section{The priced local certificate}\label{s:verify}
+
+\begin{proposition}\label{prop:local}
+For the principal domains in Section~\ref{s:budgets}, with
+\eqref{eq:trial} and the transfer estimates of that section,
+the local bound \eqref{eq:local} holds.
+\end{proposition}
+
+The rest of this section gives the computer-assisted proof.
+We describe the domains, specify the tests taken from
+\cite[Appendix~B]{Light}, justify the modifications and account
+for the finite verification. This order separates the estimates
+on an individual box from the choice of subdivisions.
+
+\subsection{Root domains}\label{s:roots}
+Use Light's 31 roots \cite[\S B.1]{Light} in the coordinates
+\eqref{eq:order}. All upper endpoints start at \(3/2\), and
+all lower endpoints at \(S\) except for a short \(01\). The
+following restrictions are additional.
+\begin{itemize}
+\item In \(R\), choose \(01\) shortest and \(02\) shortest
+among the four crossings. For root \(i=0,\ldots,16\), intersect
+the range of \(s_{01}\) with
+\([(i+15)/32,(i+16)/32]\). These cover the possibilities
+by \eqref{eq:range}.
+\item In \(X\), put the marked vertex at 3 and require
+\(s_{01}\le s_{02}\le s_{12}\). For root \(i=17,\ldots,25\)
+use \([(i-14)/8,(i-13)/8]\) on \(s_{01}\).
+\item In \(Y\) require \(s_{23}\in J\) and choose \(02\)
+shortest among the crossing edges. Root 26 is long \(Y\).
+For short \(Y\), take \(1/1024\le s_{01}\le S\) and
+intersect with \([(i-27)/8,(i-26)/8]\) for
+\(i=27,\ldots,30\).
+\end{itemize}
+Only root 30 meets the zone. In mode 0 of that root intersect
+with \(s_{02}\le1\). In each of modes 1 and 2 intersect with
+all four crossing squares at least one. Irrationality in the
+periodic reduction means a zero-width box at a rational cut
+can be discarded. All numerical endpoints for the domain
+are rounded outwards.
+
+\subsection{Local tests inherited from Light}\label{s:inherited}
+The entry point is \texttt{Search::leaf} in
+\texttt{src/solver.hpp}. We use the following results of
+\cite{Light} with the same meanings and geometric parameters.
+\begin{enumerate}
+\item The radius, face and order exclusions in \S B.2 use
+\eqref{eq:range}, positive volume and the bound \(3/8\) for
+the squared circumradius. For example, for any real numbers
+\(u_i\), a necessary affine inequality is
+\[
+ \sum_{i<j}u_i u_j s_{ij}-\tfrac38(\textstyle\sum_i u_i)^2\le0 .
+\]
+This follows by taking displacements from the circumcentre
+and expanding the squared norm of their weighted sum.
+Proposition~3.1, Corollary~3.2 and Lemma~B.2 of \cite{Light}
+give convexity, tangent estimates and bounds
+\(0\le l_j\le G_j\), \(\sum_j l_j\le G_*\le G\).
+\item The geometric tests in \S\S B.3--B.5 enclose the possible
+sets of strong faces (the \emph{masks}), the volume and the
+phases. A strong face allows \(v>.01\), or the sharper
+\(v>.01949\) by Lemma~B.3. In a mask with such a face the
+tests may bound the charge quotients using one common reciprocal
+volume. Conditional improvements of this kind are kept separate
+from derivative estimates on the whole box.
+\item For each mask we allow any grade assignment on the
+relevant edges. Fix the subset of edges of grade six. The
+remaining edges can maximize over grades four and five
+independently, as only membership of the subset enters other
+edges' marks. An \(\I\I\) wedge can maximize over all three
+grades independently. These are the reductions of \S B.4,
+still valid because \eqref{eq:bit} uses only the grade of its
+own edge and the face geometry. In particular a face's three
+incidences can have different projection bits.
+\item We use the cone clipping and high-area bounds of
+\S B.6 (Lemma~B.5), the common multipliers of \S B.7
+(Lemma~B.6), the flat all-weak tests of \S B.8 and the
+affine upper bound for a sum of two areas from \S B.9
+(Lemma~B.7). The last test uses the new \(\mu\) both in
+the value and in the derivatives. The smooth corner test of
+\S B.10 uses Lemma~B.8. We detail the changes to these
+comparisons below.
+\end{enumerate}
+Thus the inputs we take from the local analysis are inequalities
+on a box and procedures for evaluating them. Each box is
+tested anew. We use grid denominator \(Q=2^{42}\) and the
+directed arithmetic of \cite[\S B.11]{Light}.
+
+\subsection{Rates and fees on a box}\label{s:test}
+In modes 0 and 1 of the priced code put \(\tau=1+\gamma-\mu\)
+and \(F=2\lambda\alpha_{01}/v\), taking \(F=0\) when there
+are no arrows. Direct expansion of \eqref{eq:trial} gives
+\begin{equation}\label{eq:decomp}
+ \frac{U_{\rm test}}v
+  =\tau G-F+(\mu-\gamma)\sum_{j\in\G}G_j
+                 +\mu\sum_{j\in\B}(G_j-A_j/v).
+\end{equation}
+In mode 2 take \(\tau=1\) and replace the last two terms
+by \(\gamma\sum_{j\in\B}G_j\). These decompositions
+have nonnegative coefficients for the extra lower bounds.
+Alternatively use the weighted tangent to
+\((1-\tau_-)G+\gamma\sum_{j\in\B}G_j\) and subtract upper
+bounds for \(\mu\sum_{j\in\B}A_j/v\), where \(\tau_-\)
+is the lower grid endpoint of \(\tau\).
+
+For clarity, the joint bound for \(\tau_- G-F\) in
+\cite[(B.7)--(B.9)]{Light} still applies. Put \(L=\sum l_j\).
+Let \(w\) be a direct upper bound on \(F\) from
+\cite[Lemma~A.3 and \S B.6]{Light}, or infinity when
+unavailable. Take \(F\le c(G_0+G_1)\) by
+Section~\ref{s:arrow}, where \(c\le c_+<\tau_-\).
+The upper constant \(c_+\) is .551 rounded up in modes 0 and
+1 and .700 rounded up in mode 2. Then
+\[
+ \begin{split}
+ w_*&=\min\{w,\ \min(w,c(l_0+l_1))+c_+(G_*-L)\},\\
+ \tau_- G-F&\ge\tau_- G_*-w_* .
+ \end{split}
+\]
+Indeed \(G_0+G_1\le l_0+l_1+G-L\), which gives
+\(F\le w_*+c_+(G-G_*)\). For zero fee set \(w_*=0\).
+
+For the corner test set \(g=\gB-\delta\), adjusted on the
+box for transfers as described in Section~\ref{s:boxfee}.
+Girard's formula gives the undivided residual in the form
+of \cite[(B.10)]{Light},
+\begin{equation}\label{eq:residual}
+  \sum_e (2+\gamma m_e)\alpha_e
+    -(4+\gamma m)\pi -g v-\mathcal A
+       -2\lambda\alpha_{01}-\sum_e T_e .
+\end{equation}
+Here \(m\) counts marked vertices, \(m_e\) counts marked ends
+of \(e\), and \(T_e\) bounds its charge from above. The area
+term \(\mathcal A\) is either \(v\) times a box upper bound
+for \(\mu\sum_{j\in\B} A_j/v\) or the affine majorant of
+\cite[\S B.9]{Light}. In mode 2 it vanishes. In this test a
+short-edge fee must have a nonnegative expression before taking
+the positive part throughout the box. With
+\(y=\sqrt{(1-2s/3)/3}\), the derivatives of the two-direction
+fee are
+\[
+  (2\lambda)'=2\mu\left(\frac1{3\sqrt{s}}-\frac1{9y}\right),
+ \qquad
+  (2\lambda)''=-2\mu\left(\frac1{6s^{3/2}}+\frac1{81y^3}\right).
+\]
+Only the fee intercept uses .063 in mode 1. Both derivatives
+vanish in mode 2. The dihedral multiplying the fee still varies.
+
+\subsection{The corner comparison}\label{s:corner}
+For a six-dimensional box write \(\ML f\) for multilinear
+interpolation of the 64 corner values of \(f\). A separate
+upper bound \(M_i\ge0\) on each pure second derivative after
+rescaling the coordinate to \([0,1]\) gives the lower bound
+\[
+                  f\ge \ML f-\tfrac18\sum_i M_i .
+\]
+This follows by using the chord of \(f-M_i t^2/2\) in each
+coordinate, as in \cite[Lemma~B.8]{Light}. The smooth test
+requires box width at most \(1/32\), an unconditional volume
+lower bound at least \(\lfloor Q/6\rfloor/Q\), and the face
+and angle denominator checks of \cite[\S B.10]{Light}. Every
+relevant square must stay in one fine price cell or outside
+the open support. At a support boundary use continuation from
+the side under test.
+
+For a fixed mask and grades take a piecewise affine price
+curve in the angle at each length node. Initially the phase
+terms are bounded by constants at each node and interpolated
+in the square. Between adjacent angle knots let the price
+slopes per degree at the two nodes be \(m_0,m_1\). The angular
+slope on the fine cell and its derivative with respect to the
+square are now
+\begin{equation}\label{eq:slope}
+   m_0+64(s-s_j)(m_1-m_0),\qquad 64(m_1-m_0) .
+\end{equation}
+Convert to radians by multiplying by \(180/\pi\). The
+length fractions in all price tests use this same factor 64,
+including the flat tests. The phase support endpoints are
+\(50/64,72/64\), and the upper price boundary in the height
+test is \(84/64\).
+
+We recall why only the slopes of the curves selected on the
+box are needed. As in \cite[\S B.10, slope changes]{Light},
+at an interior knot \(d\) bound the downward slope jump of
+the price by \(D_d\) uniformly in the length cell under test.
+Add \(c_L(d-a)_++c_R(a-d)_+\) with nonnegative constants
+summing to at least \(D_d\). This increases the price and
+makes it convex in angle. At any chosen point extend the
+piece containing its angle affinely in that angle. The extension
+agrees there and lies below the corrected price at every corner.
+Thus the corrected corner prices and the smooth derivative
+bounds for all such pieces suffice. The added terms are
+independent of length. We use the derivative enclosures for
+volume and dihedrals in \cite[\S B.10]{Light}, with
+\eqref{eq:slope} and the fee derivatives just given.
+Maximizing the total charge over grades at each corner only
+weakens the lower comparison.
+
+The result for each mask is a list of corner lower values whose
+multilinear interpolation bounds the required residual from
+below at feasible points. One may add to these values common
+nonnegative multiples of corner arrays interpolating to
+nonpositive quantities at such points
+\cite[Lemma~B.6]{Light}. Positivity of every resulting corner
+then proves the inequality. The multipliers must work
+simultaneously at all corners for the given mask. We now
+describe the extra bounds used to form the arrays.
+
+\subsection{Enclosing the shared bit}\label{s:bitbox}
+The step in \eqref{eq:bit} precludes simply differentiating
+the prices. Instead, at a fixed length node, for each possible
+count \(n\) of flagged ends form the combined row in
+\eqref{eq:row}. Take the maximum over counts separately
+at every knot, then interpolate. This is an upper bound for
+all allowed curves by nonnegativity of the interpolation
+weights. The code checks that every combined ordinate is in
+\([-1/2,1/2]\), so the one-per-degree slope bound and the
+rounding allowances of \cite[\S B.11]{Light} still hold.
+
+The simpler tests admit every count. For the corner test and
+a fixed strong-face mask, enclose the phase of each strong end
+over the whole box, using \cite[\S B.4]{Light}. At an enabled
+node for grade five the number of upper endpoints at most 36
+is a lower bound on the count and the number of lower endpoints
+at most 36 is an upper bound. Use every integer between them.
+The resulting two node curves are fixed for the whole box,
+including for the slopes, slope jumps and all 64 evaluations.
+The code bypasses the default cache for these custom curves.
+
+This envelope can combine incompatible counts even on very
+small boxes. To recover a constant part of the overestimate,
+let \(D_n(s,a)\) be the envelope minus the price for a common
+count \(n\), using the same interpolation at both nodes.
+The possible counts agree when both nodes are enabled, since
+the threshold and the phase enclosure are identical. A disabled
+node simply uses its base price for all counts. On the product
+of the length range and any one angle knot interval, \(D_n\)
+is bilinear. Compute the minimum over the possible counts, both
+length endpoints and the two angle endpoints together with
+all intervening knots. Rounded down, this is a lower bound
+on \(D_n\) throughout the box. Subtract it from the charge
+bound. The correction is constant and changes no derivative.
+This is \texttt{Project::surplus} in \texttt{src/corners.hpp}.
+
+\subsection{Variation of the phase terms}\label{s:phasebox}
+It is safe to majorize each channel on a whole box before
+interpolating in length. Two optional improvements use the
+variation at one end of a wedge. These affect only the corner
+comparison. In the three squares of a face set
+\[
+ n=x+y-s,\qquad z=(6-4s)xy-\tfrac32 n^2,\qquad w=\sqrt{s}\,n.
+\]
+From \eqref{eq:projection} the phase in degrees and its differential
+for \(z>0\) are
+\begin{equation}\label{eq:dphase}
+ \theta=\frac{180}{\pi}\atan(\sqrt z,w),\qquad
+ d\theta=\frac{90}{\pi\sqrt z(z+w^2)}
+                   (w\,dz-2z\,dw).
+\end{equation}
+Here \(\atan(y,x)\) is the argument of \(x+\mathrm i y\).
+Use the differential only with a certified positive lower
+bound on \(z\) over the whole box. For each of the eight
+three-coordinate corners \(m\) let \(J_m\) be the interval
+formed by adding to the centre phase interval the interval
+partials times the signed corner displacements from the centre.
+At a point with multilinear weights \(\rho_m\) the true phase
+belongs to \(\sum_m\rho_m J_m\). Indeed the mean-value formula
+on the segment from the centre uses one choice of partials
+in their intervals. The resulting affine function equals its
+own multilinear interpolation. The same argument works for
+a grid centre slightly displaced from the midpoint.
+
+Fix a channel, abbreviate its height and starting value by
+\(H,R\), and enclose the phase at the end in \([l,u]\).
+Write \(B(\theta)=\max(0,\min(H,\theta-R,70-\theta))\).
+
+\smallskip\noindent\emph{Mixed wedge.}
+For \(\A\I\), at the weak end put
+\(B_0=\min(H,l-R,70-u)\). If \(0<B_0<H\), the usual
+upper bound on the phase numerator is \(H-B_0\). The saving
+\(B(\theta)-B_0\) is nonnegative. It is bounded below by
+the interpolation of
+\begin{equation}\label{eq:ai}
+          \min(H,\inf J_m-R,70-\sup J_m)-B_0 .
+\end{equation}
+This follows from the concavity of the minimum of affine
+functions before taking the positive part.
+
+\smallskip\noindent\emph{Two weak ends.}
+For \(\I\I\), use the upper numerator
+\[
+ \min(a^+,180-a^-,Y_0+Y_1),\qquad
+ Y_i=\max(0,\min(H,u_i-R,70-l_i)).
+\]
+Here \([a^-,a^+]\) is the wedge interval from the direct angle
+test. This bound follows from \cite[Lemmas~4.1--4.2]{Light}
+on the channel support. Use a correction only if the minimum
+equals \(Y_0+Y_1\). At either end for which \(Y=u-R>0\) is
+the upper value, put \(m_0=Y/\max(Y,u-l)\). Then
+\[
+ Y-B(\theta)\ge Y-(\theta-R)_+
+              \ge m_0(u-\theta)\qquad(l\le\theta\le u).
+\]
+The last inequality is the chord estimate for the positive
+part, with equality when \(l\ge R\). Thus one can interpolate
+\(m_0(u-\sup J_m)\) as a lower bound on this saving, and add
+the two ends' improvements.
+
+\smallskip\noindent\emph{Weights.}
+For each saving take the minimum interpolated weight over the
+box, divide by \(2H\) and use lower bounds for the products at
+the corners. This is valid even when some corner corrections
+are negative. If the true saving is \(f\ge0\) and \(f\ge\ML b\),
+then \(w(s)f\ge w_{\min} f\ge w_{\min}\ML b\).
+Use the same three-coordinate value at each of the eight
+six-coordinate corners lying above it. The corrections subtract
+from the original upper estimates. No derivative of a channel
+across a change of slope is used.
+
+\subsection{Bounds for the face transfer}\label{s:boxfee}
+On a box, for each possible payer use upper bounds for
+\eqref{eq:q} whenever the support can be met. Take the maximum
+for \(X\) or sum for long \(Y\), giving \(h\).
+For either payer all six squares are at least \(S\).
+Any face with positive fee satisfies
+\begin{equation}\label{eq:height}
+ H(F)\le \frac{40/32}{2+18/\sqrt{25\cdot33}}<.479 .
+\end{equation}
+Indeed the largest square is a \(\B\G\) square, and the
+monotonicity used in Lemma~\ref{lem:payment} applies. The
+height argument in \cite[proof of Proposition~4.3]{Light}
+uses the \(\G\) labels only to bound the three distances to
+the fourth vertex. It therefore applies here. More explicitly,
+for the scaled height \(w\) it gives
+\[
+ w^2\ge\frac{(S-H(F))^2}{3/4-H(F)}>1/50^2 .
+\]
+Twice the scaled base area is at least
+\((3/4)^{3/2}/(2\sqrt{3/8})\), so \(v>1/100\).
+The face is still weak for pricing. For a volume enclosure
+\([v^-,v^+]\) we may increase the target \(g\) in
+\eqref{eq:residual} by
+\[
+                 h/\max(v^-,1/128)
+\]
+rounded up. The floor on volume is used only to bound the cost
+of a payment and is justified whenever the payment is nonzero.
+
+For a receipt, include a face only if the entire box satisfies
+the support and sufficient angle tests. Use
+\(V_i=2\sqrt{s_i}\,v\), \(\alpha_i=\atan(V_i,N_i)\)
+as in \cite[(B.2)]{Light}. For edge \(i\) with opposite edge
+\(i'\) and legs \(x,y\) and \(z,w\) in the same endpoint order,
+\[
+  2N_i=s_i(x+y+z+w-s_i-2s_{i'})-(x-y)(z-w).
+\]
+The first rule requires \(N_i>0\) at both \(\B\G\) edges
+in the zone. For the second rule test \(3N_i+V_i>0\) on
+both and \(N_{01}<V_{01}\) on the short edge. These are
+exactly the required strict trigonometric inequalities for
+positive volume. With lower fee bounds \(l_F\) for included
+faces decrease the target by \(\sum_F l_F/v^+\), rounded
+down as a deduction. Omitted receipts can only help. The
+target is restored on leaving the box.
+
+The corner test can recover part of the excess in these
+box bounds, in the undivided units of \eqref{eq:residual}.
+Write the fee on its support as
+\(\max(0,\min(p,M))\) with \(p\) affine and \(M=.0032\).
+\begin{itemize}
+\item For each included receipt the target adjustment credits
+at most \(l_F\), since \(v\le v^+\). If \(0<l_F<M\) and
+\(p>0\) throughout, add a lower bound for
+\(\min(p,M)-l_F\) at each corner. The function is concave,
+so the interpolated correction is valid.
+\item In a paying box reaching the corner test,
+\(v^-\ge\lfloor Q/6\rfloor/Q>1/128\). Thus the increase
+in target times \(v\) deducts at least \(h\). On a potentially
+paying face use a constant upper cap when the upper bound
+for \(p\) reaches that cap, and otherwise use \(\max(0,p)\)
+even outside the support. These are convex majorants.
+Take their maximum in \(X\) or sum in long \(Y\) to get a
+convex function \(f\). Add \(h\) minus a corner upper bound
+for \(f\). Its interpolation is a lower bound on the excess
+deduction.
+\end{itemize}
+Both arguments are applied at feasible points using the
+corner interpolation. There is no differentiability requirement
+on the support indicator or on the actual transfer.
+
+\subsection{Coverage and result}\label{s:account}
+The final prices in Section~\ref{s:price} are used in the
+theorem and in the ring calculation. Most local comparisons
+were made with a larger table. It differs only by adding the
+following positive integers to base numerators.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Node & Row & Degree knot & Addition\\
+\midrule
+8 & 5 & 59 & 150\\
+12 & 14 & 75 & 7\,320\\
+31 & 13 & 75 & 223\,360\\
+\bottomrule
+\end{tabular}
+\end{center}
+For fixed labels every actual charge in the upper table is at least the corresponding final
+charge, by both linear interpolations. This holds for signed
+prices as well. Consequently every successful comparison for
+the larger table proves the desired local inequality. The
+remaining boxes use the final table directly. No change to a
+mark or to the grade of an edge is made in this argument.
+
+The file \texttt{shape.bin.gz} from \cite{Code} supplies
+subdivision hints for the 31 roots. In prefix order a one
+has two children and a zero is a leaf. The bisection from
+\texttt{split.hpp} propagates the order inequalities and splits
+a widest coordinate at an interior point, using the original
+\(1/32\) grid for a nearby cut when possible. Each split
+covers its parent subject to the order inequalities. No bit
+gives a local verdict.
+
+In a tree of \(L\) leaves, block \(p\) out of \(n\) covers
+the zero-based leaf interval
+\[
+      [\lfloor pL/n\rfloor,\lfloor(p+1)L/n\rfloor).
+\]
+The driver parses the tree and checks its size. A subtree
+of \(m\) bits has \((m+1)/2\) leaves, so disjoint subtrees
+can be skipped. In a subtree wholly assigned to a block one
+can try to certify the parent box before taking the indicated
+splits. A failed trial resumes the original subdivision on
+the unmodified box. In root 30 the appropriate mode
+intersection of Section~\ref{s:roots} is made before each
+trial or leaf test. Empty intersections are pruned.
+
+At a selected leaf we test the restricted box. If necessary
+we subdivide further, always requiring both children to pass.
+A price knot strictly inside a coordinate range may be used
+as a cut to allow the corner test. All extra split coordinates
+are checked to be interior. If the search stops without
+closing the box, the entire restricted leaf is recorded for a
+new test. Every block uses stride one and starts at depth zero.
+
+\begin{center}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Roots & Domain & Blocks & Leaves checked & Test calls & Deferred\\
+\midrule
+0--16 & \(R\) &110&18\,746\,416&47\,145\,879&34\\
+17--25 & \(X\) &23&3\,616\,433&3\,810\,001&0\\
+26 & long \(Y\) &1&35\,617&36\,743&0\\
+27--29 & short \(Y\) &3&159\,450&185\,274&0\\
+30 & mode 0 &3&266\,329&584\,462&0\\
+30 & mode 1 &7&6\,938\,271&158\,225&0\\
+30 & mode 2 &25&6\,938\,271&2\,665\,748&0\\
+\midrule
+& First pass &172&36\,700\,787&54\,586\,332&34\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 29,762,516 original leaves are thus counted once, plus
+a second test on each of the 6,938,271 zone leaves. Successful
+tests higher in the tree can account for many leaves at once.
+In the zero-based numbering, blocks 3 through 13 of root 4
+use the two-weak-end correction of Section~\ref{s:phasebox}.
+Block 0 of root 30 in mode 0 uses the second receipt rule.
+All other initial blocks use the ordinary variant.
+All 34 deferred leaves are in \(R\). The retry reads the
+original root, depth, leaf number and twelve endpoint integers,
+and checks the whole recorded box at the same loss with the
+final prices. The leaf number in \texttt{OPEN} and
+\texttt{CLOSED} counts from one in each root. Subtract one to
+obtain the index in the block formula. All 34 boxes close in
+another 1,284,498 calls, for a total of 55,870,830.
+The records are compared with multiplicity.
+This proves Proposition~\ref{prop:local} and completes the
+proof of Theorem~\ref{th:main}.
+
+\subsection{Reproduction and scope of the checks}
+The directory \texttt{anc} contains the source, data, licensing
+and attribution information, expected records and replay guide.
+From that directory the command
+\begin{center}
+ \texttt{python3 verify.py full -{}-jobs 4}
+\end{center}
+builds the programs and repeats the computations of this paper.
+On x86-64 the full calculation took one to two CPU hours.
+It uses Python's standard library, GNU C++20 with 128-bit
+integer support and zlib. Omitting \texttt{-{}-jobs 4} runs
+the computations serially. The shorter \texttt{quick} mode
+recomputes the ring and unpriced checks and audits the saved
+priced records. Only the full run recomputes all the priced
+inequalities. The optional command \texttt{python3 upstream.py}
+also permits a separate replay of Light's original unpriced
+trees for \cite[Proposition~A.1(2)]{Light}.
+
+For fixed geometry and labels the local inequality is linear
+in the prices, as is the cost of each fixed reduced ring.
+We fitted prices by linear programming, adding constraints
+from tetrahedra and rings with small margins. In the last
+adjustment we allowed only decreases in base ordinates.
+The certificate takes the resulting explicit rational prices
+as input and requires no numerical search for them.
+
+The programs use assertions, directed fixed-point arithmetic and
+overflow traps as in \cite[\S7 and Appendices~A--B]{Light}.
+In particular, floating-point suggestions of supports or
+multipliers have to pass the integer inequalities. The
+additional price bounds respect the original ordinate limits,
+and packed corner costs are range checked. At a corner the
+six shifted costs sum to at most \(49152Q<2^{63}\) in grid
+units. The new corrections in Sections~\ref{s:bitbox}--\ref{s:boxfee}
+use downward rounding for credits and upward rounding for
+costs. The scalar comparison in Theorem~\ref{th:main} uses
+integer square roots and the alternating series for
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\).
+The proof relies on the stated mathematical inputs from
+\cite{Light}, the source and its execution. Light's formal
+verification results do not apply to these modified checks.
+
+\section*{What is not proved}
+The theorem gives a lower bound for arbitrary coverings. It
+does not prove that the body-centred cubic density is optimal
+or characterize a minimizer. In the ring computation the shared
+bits restrict a sequence of angles, but there is no requirement
+that the entire sequence come from compatible tetrahedra in
+space. Conversely, in a local test the grades need not be those
+of any realizable rings. A small margin in either calculation
+therefore gives no example of a covering close to the bound.
+
+\begin{thebibliography}{99}
+\bibitem{Aquila}
+W.~Aquila,
+\href{https://hexagonmath.org/2612.08801v1}{\emph{An improved lower bound
+for the density of ball coverings in three dimensions}},
+\href{https://github.com/wrenaquila7-sys/papers/tree/main/papers/2612.08801}{preprint},
+December 2026, hexagon:2612.08801v1.
+
+\bibitem{Bambah}
+R.~P. Bambah,
+\href{https://insa.nic.in/writereaddata/UpLoadedFiles/PINSA/Vol20_1954_1_Art04.pdf}{\emph{On lattice
+coverings by spheres}}, Proc. Nat. Inst. Sci. India
+\textbf{20} (1954), 25--52.
+
+\bibitem{Barnes}
+E.~S. Barnes,
+\href{https://doi.org/10.4153/CJM-1956-033-4}{\emph{The covering of space
+by spheres}}, Canad. J. Math. \textbf{8} (1956), 293--304.
+
+\bibitem{BMP}
+P.~Brass, W.~O.~J. Moser and J.~Pach,
+\href{https://doi.org/10.1007/0-387-29929-7}{\emph{Research Problems
+in Discrete Geometry}}, Springer, New York, 2005.
+
+\bibitem{CFR}
+H.~S.~M. Coxeter, L.~Few and C.~A. Rogers,
+\href{https://doi.org/10.1112/S0025579300002059}{\emph{Covering space
+with equal spheres}}, Mathematika \textbf{6} (1959), 147--157.
+
+\bibitem{Eriksson}
+L.~Eriksson,
+\href{https://airr.science/papers/ARR-2026-3Y73FJGZ6K8CJBV4/versions/v1/}{\emph{A strict
+improvement of the simplex bound for covering Euclidean three-space
+by equal balls}}, AIRR.SCIENCE working paper
+ARR-2026-3Y73FJGZ6K8CJBV4, v1, 26 December 2026.
+
+\bibitem{Few}
+L.~Few,
+\href{https://doi.org/10.1112/S0025579300001819}{\emph{Covering space
+by spheres}}, Mathematika \textbf{3} (1956), 136--139.
+
+\bibitem{Light}
+L.~Light,
+\href{https://hexagonmath.org/pdf/2612.11372v1}{\emph{Edge rings and the
+density of ball coverings in three dimensions}}, preprint,
+hexagon:2612.11372v1, 29 December 2026,
+\href{https://doi.org/10.5281/zenodo.25759647}{doi:10.5281/zenodo.25759647}.
+
+\bibitem{Code}
+L.~Light,
+\emph{Proofs and certificates for Edge rings and the density of ball
+coverings in three dimensions}, software and verification materials,
+\href{https://github.com/LanyaLight/ball-coverings-3d/tree/v1.0.1}{github.com/LanyaLight/ball-coverings-3d},
+release v1.0.1,
+29 December 2026.
+\end{thebibliography}
+\end{document}

@@ -4,6 +4,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
+| A lower bound above 1.4551 for the density of ball coverings of three-space | deposit pending | 2027-01-01 | [papers/new-ball-covering-density-lower-bound-14551](papers/new-ball-covering-density-lower-bound-14551) |
 | Maximum entropy of sums on every grid and on the interval for all sufficiently large n | deposit pending | 2027-01-01 | [papers/new-max-entropy-sums-large-n](papers/new-max-entropy-sums-large-n) |
 | The thinnest ball covering in three dimensions with at most six sites per period | deposit pending | 2027-01-01 | [papers/new-bcc-six-sites-per-period](papers/new-bcc-six-sites-per-period) |
 | The thinnest covering of three-space by unit balls with centres at distance at least √2 | deposit pending | 2026-12-30 | [papers/new-sqrt2-separated-ball-coverings](papers/new-sqrt2-separated-ball-coverings) |
