@@ -1,0 +1,961 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[width=160mm,height=242mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+ pdftitle={Sharp asymptotics for vertex isoperimetry on the permutahedron},
+ pdfauthor={Wren Aquila},
+ pdfsubject={Combinatorics, January 2027},
+ pdfkeywords={vertex isoperimetry, permutahedron, adjacent transpositions, Kendall distance, stability, separators, bandwidth, 05D05, 05A05, 05C35, 05C78, 60C05}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathcal N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand{\datename}{\textit{Dated}}
+\title[Vertex isoperimetry on the permutahedron]{Sharp asymptotics for vertex isoperimetry\\ on the permutahedron}
+\author{Wren Aquila}
+\date{January 2027}
+\subjclass[2020]{Primary 05D05. Secondary 05A05, 05C35, 05C78, 60C05}
+\keywords{vertex isoperimetry, permutahedron, adjacent transpositions, Kendall distance, stability, balanced separators, bandwidth}
+
+\begin{document}
+\begin{abstract}
+Join permutations of $n$ letters by swaps of consecutive positions. We determine the minimum outer vertex boundary to relative error $o(1)$ at every nontrivial cardinality. In particular, Kendall balls are asymptotically optimal uniformly in the radius. At density $a$ with $\log(1/\min(a,1-a))=o(n)$, the minimum is asymptotic to $6n!\,\varphi(\Phi^{-1}(a))/n^{3/2}$, where $\varphi$ and $\Phi$ are the standard normal density and distribution function. Our main new lower bounds concern exponentially small densities and beyond. We transfer local statistics from a family to its outer boundary to compare the law of the first letter with a truncated exponential or a geometric law. At polynomial sizes we use a comparison with the Boolean cube. At fixed interior density every near minimiser differs from a ball in $o(n!)$ places, without any compression assumption. We also determine the profile at each fixed number of steps. The balanced separation number, vertex bisection width, treewidth, pathwidth and bandwidth are all asymptotic to $6n!/(\sqrt{2\pi}\,n^{3/2})$. After removal of a near-minimum balanced separator, two of the remaining components agree up to $o(n!)$ vertices with opposite inversion thresholds. Exact ball optimality fails already on four letters. A short deduction from cube isoperimetry and the stability theorem of Przykucki and Roberts shows that balls of every radius up to an explicit bound asymptotic to $(\log n)/(3\log\log n)$ are exactly optimal, and unique up to relabelling, for all sufficiently large $n$.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}\label{intro}
+
+How few permutations can lie one adjacent swap outside a family of prescribed size?
+Collares, Doolittle and Erde \cite[Section 8, p.~26]{CDE} suggest that balls in Kendall distance should minimise this boundary. The smallest obstruction is easy to see. On four letters, the identity and its three neighbours have five outside neighbours. Permuting the first two and last two letters of $1234$ independently gives four words with only four outside neighbours. The latter count is a special case of the square calculation in \cite[Lemma 6, proof]{ZWXX} and \cite[Lemma 2]{WW}.
+
+We prove that the relative error of the ball answer tends to zero uniformly in the radius. We also treat the gaps between ball sizes. Two features of the lower bound change as the density decreases. First, conditioning on the boundary becomes too costly for a concentration estimate on a random word. Later, the relevant interval of positions at the start of the word shrinks to bounded length. We treat both changes by studying the distribution of the first letter. For stability, studying one end at a time gives a reference order that may depend on a random section. Comparing the two ends will recover a single order.
+
+\subsection{The profile}
+For $n\ge1$ write $S_n$ as words on $[n]=\{1,\ldots,n\}$. An edge swaps positions $i$ and $i+1$ for some $1\le i<n$. Our graph is the $1$-skeleton of the permutahedron, also called the bubble-sort graph. For $n\ge2$ it is $\mathrm{Perm}(n-1)$ in \cite{CDE}, up to inverting permutations. Its distance is the number of pairs of letters in opposite orders, since each step reverses just one pair and adjacent descents suffice to sort a word. Thus a ball is a threshold on the inversion number for some order of the letters. Relabelling is an automorphism. Reversing the centre changes distance $l$ to $M-l$, where $M=\binom n2$.
+
+Let $V=n!$ and let $\mu$ be uniform on $S_n$. Take nonnegative integer radii and step counts. With $\N_j A$ the closed $j$-neighbourhood, put $\N A=\N_1 A$, $\partial A=\N A\setminus A$ and
+\[
+ B_{n,j}(m)=\min_{|A|=m}|\N_j A\setminus A|,\qquad B_n=B_{n,1}
+ \qquad (0\le m\le V).
+\]
+The two endpoint values are zero. Relative estimates below concern $0<m<V$, always as $n\to\infty$. We use natural logarithms except where a base is shown. We write $x\lesssim y$ or $y\gtrsim x$ for $x=O(y)$, and $x\asymp y$ if also $y=O(x)$.
+
+With $\varphi$ and $\Phi$ the standard normal density and distribution function, put $I=\varphi\circ\Phi^{-1}$, with $I(0)=I(1)=0$. This is the Gaussian isoperimetric profile. The other two functions in our answer are inverse entropy functions. Write
+\begin{align*}
+ Z(t)&=\int_0^1 e^{-tu}\dd u,\qquad h(t)=t(\log Z)'(t)-\log Z(t),\\
+ g(t)&=\int_0^1 h(tu)\dd u,\qquad \beta=g^{-1},\\
+ G(r)&=\log(1+1/r)+r^{-1}\log(1+r),\qquad R=G^{-1}.
+\end{align*}
+Here $Z$ is defined on $\R$. For $h,g,\beta$ we use $[0,\infty)$, with $\beta(0)=0$. For $G,R$ we use $(0,\infty)$. The function $h$ is the relative entropy of $e^{-tu}/Z(t)$ against the uniform law on $[0,1]$. The function $G$ is the entropy of the geometric law on $\{0,1,\ldots\}$ with mean $1/r$. We verify the inverse conventions in Sections~\ref{exps} and~\ref{fars}.
+
+For the Boolean cube on $d$ coordinates let $H_{d,j}(s)$ be the minimum \emph{closed} size within distance $j$ of an $s$-set, and put $H_d=H_{d,1}$. By Harper's theorem \cite{Harper}, in the form recalled in \cite[Theorem 1 and the ensuing discussion]{Raty}, it suffices to take the first $s$ subsets of $[d]$ in order of size and then lexicographically. Of two sets of the same size the one containing the first differing coordinate comes first.
+
+\begin{theorem}\label{main}
+Put $s=\min(m,V-m)$, $a=s/V$ and $D=\log(1/a)$.
+\begin{enumerate}
+\item[(i)] If $D=o(n)$, then $B_n(m)\sim 6VI(a)/n^{3/2}$.
+\item[(ii)] If $D/n$ stays in a compact subinterval of $(0,\infty)$, then
+\[
+ B_n(m)\sim s\,\beta(D/n)/n.
+\]
+\item[(iii)] If $D/n\to\infty$ and $\log s/\log n\to\infty$, put $r=R((\log s)/n)$. Then
+\[
+ B_n(s)\sim sr,\qquad B_n(V-s)\sim sr/(1+r).
+\]
+\item[(iv)] If $s=n^{O(1)}$, then $B_n(V-s)\sim s$ and
+\[
+ B_n(s)+s=H_{n-1}(s)+O(s\log(2s)),\qquad B_n(s)\sim H_{n-1}(s).
+\]
+\end{enumerate}
+For every nonempty proper ball $A$, $|\partial A|\sim B_n(|A|)$ uniformly in its radius.
+\end{theorem}
+
+Every sequence has a subsequence in one of these four ranges. The relative asymptotics therefore apply to arbitrary cardinalities by passage to subsequences. Part (iii) includes both $r\to0$ and $r\to\infty$. For example, when $s=4^{n}$, $G(1)=\log 4$ gives $B_n(s)\sim s$ and $B_n(V-s)\sim s/2$. At polynomial sizes the individual layers matter. A ball of fixed radius $k$ has size asymptotic to $n^k/k!$ and its external boundary has size asymptotic to $n^{k+1}/(k+1)!$.
+
+\begin{cor}\label{radius}
+Fix $j\ge1$. In (i) and (ii) of Theorem~\ref{main}, $B_{n,j}(m)\sim jB_n(m)$. In (iii),
+\[
+ B_{n,j}(s)\sim s((1+r)^j-1),\qquad B_{n,j}(V-s)\sim s(1-(1+r)^{-j}).
+\]
+In (iv), $B_{n,j}(V-s)\sim s$ and $B_{n,j}(s)\sim H_{n-1,j}(s)$. At their own cardinalities balls attain these estimates to relative error $o(1)$.
+\end{cor}
+
+\subsection{Stability and widths}
+At densities converging to a point of $(0,1)$ we can describe the original family. In particular we need no assumption of closure under exchanges.
+
+\begin{theorem}\label{stable}
+Let $m/V\to a_0\in(0,1)$ and $|A|=m$.
+\begin{enumerate}
+\item[(i)] If $1\le j=o(n^{3/2})$, then $B_{n,j}(m)/V\sim 6jI(a_0)n^{-3/2}$.
+If $|\N_j A\setminus A|\sim B_{n,j}(m)$, then $|A\triangle P|=o(V)$ for some ball $P$.
+\item[(ii)] If $j/n^{3/2}\to t\in(0,\infty)$, then
+\[
+ \frac{m+B_{n,j}(m)}{V}\longrightarrow\Phi(\Phi^{-1}(a_0)+6t).
+\]
+If $\mu(\N_j A)$ tends to this limit, the same conclusion about $A$ holds.
+\end{enumerate}
+The centre and radius of $P$ may depend on $n$.
+\end{theorem}
+\begin{cor}\label{cheeger}
+The vertex expansion constant satisfies
+\[
+ \min_{0<|A|\le V/2}\frac{|\partial A|}{|A|}
+ \sim 6\sqrt{\frac{2}{\pi}}\,n^{-3/2}.
+\]
+Every asymptotic minimiser has density tending to $1/2$ and differs from a half-volume inversion threshold by $o(V)$ vertices.
+\end{cor}
+\begin{proof}
+By Theorem~\ref{main}, for densities tending to zero the ratio times $n^{3/2}$ tends to infinity. In (iii), $nr\to\infty$ follows from $R(c)\sim e^{1-c}$ for $c\to\infty$ and Stirling's formula. In (iv) use the lower bound $H_{n-1}(s)\gtrsim ns$ for bounded polynomial degree proved in Section~\ref{cube}. For positive limiting densities, $I(a)/a$ is strictly decreasing by strict concavity. Apply Theorem~\ref{stable} and adjust the threshold to half volume, splitting a middle layer arbitrarily if needed.
+\end{proof}
+
+
+A \emph{balanced separator} is a set whose removal leaves every component of size at most $V/2$. For a \emph{vertex bisection} the remainder must split into two nonempty sets of equal size without edges between them. The separation number and vertex bisection width are the respective minimum numbers of removed vertices. The bandwidth is the minimum over linear orders of the largest difference of positions across an edge. We recall the tree and path decomposition conventions in Section~\ref{widthsec}.
+
+\begin{theorem}\label{width}
+The balanced separation number, vertex bisection width, treewidth, pathwidth and bandwidth of the permutahedron are all asymptotic to
+\[
+ \frac{6}{\sqrt{2\pi}}\frac{n!}{n^{3/2}} .
+\]
+If a balanced separator has asymptotically minimum size, then there are two components of sizes $(1/2+o(1))V$. Up to $o(V)$ vertices they are the two halves of one ordering by inversion number, with a choice of reference order on the letters.
+\end{theorem}
+
+\subsection{Exact results}
+Write $P_k$ for the ball of radius $k$ about $12\cdots n$, $C_k=|P_k|$ and $C_{-1}=0$. Each adjacent swap changes the inversion number by one, and every word with $k+1$ inversions has an adjacent descent, whose reversal gives a word of $P_k$. Thus $\N P_k=P_{k+1}$ for $0\le k<M$. For large $d$ put
+\[
+ K(d)=\left\lfloor\frac{\log_2 d}{3\log_2\log_2 d}\right\rfloor .
+\]
+This range contains every fixed radius for sufficiently large $n$. It comes from the cube stability theorem of Przykucki and Roberts \cite[Theorem 1.2]{PR}. We give the short deduction in Section~\ref{exactsec}.
+
+\begin{theorem}\label{exact}
+For all sufficiently large $n$ and all $0\le k\le K(n-1)$,
+\[
+ B_n(C_k)=C_{k+1}-C_k,\qquad B_n(V-C_k)=C_k-C_{k-1}.
+\]
+The only minimisers are balls, of radii $k$ and $M-k-1$ respectively. In fact if $C_k\le |A|\le V/2$ and $|\partial A|\le C_{k+1}-C_k$, then $A$ is a ball of radius $k$.
+
+For every $n\ge2$ and $1\le m\le n$,
+\[
+ B_n(m)+m=m(n-1)+1-\binom m2+(2m-2-n)_+-\1_{\{(n,m)=(4,4)\}},
+\]
+where $x_+=\max(x,0)$. At $m=n$ the ball of radius one is the unique minimiser up to its centre for every $n\ge7$. There are nonball minimisers at $n=5,6$.
+\end{theorem}
+
+For $1\le m\le V$ let $\kappa_{m-1}$ be the least size of a deletion set that leaves at least two components and for which every remaining component has size at least $m$. This is the $(m-1)$-extra connectivity, when defined.
+
+\begin{cor}\label{extra}
+Such a deletion exists precisely when $2m+B_n(m)\le V$. Whenever feasible,
+\[
+ \kappa_{m-1}=\min\{B_n(w): w\ge m,\ 2w+B_n(w)\le V\}.
+\]
+Along every sequence of feasible instances $\kappa_{m-1}\sim B_n(m)$. For all sufficiently large $n$, $\kappa_{m-1}=B_n(m)$ for $1\le m\le n$ and for $m=C_k$ in the range of Theorem~\ref{exact}.
+\end{cor}
+
+\subsection*{What is not proved}
+The universal exact-ball suggestion fails even at cardinalities of complete balls. Section~\ref{finite} gives strict examples on four through seven letters. We leave open whether all balls minimise at their own sizes in every sufficiently large dimension. We give neither a general finite profile nor a nested ordering of exact minimisers. Our asymptotic stability result requires an interior limiting density. Conjecture 3.3 of \cite{CDE} concerns the edge boundary and is a separate question.
+
+
+\subsection{Related work and contribution}
+
+\emph{Rankings and adjacent swaps.}
+Eriksson \cite[Theorem 1]{E} proves on finite Coxeter systems a sharp convex-order inequality for Lipschitz functions. Here the dominating centred law is that of the inversion number minus its mean. Theorems 7 and V.9 of \cite{E} concern the maximum separation of two arbitrary sets. The mass lower bounds in Theorem 7 are $e^{-\alpha v}/2,e^{-\gamma v}/2$, with fixed nonnegative exponents, $v\to\infty$ and $v/n$ converging to a finite limit. This includes a half against a rare set. At $v=n$ the equation for the tilt in \cite[Section 9]{E} is $g(t)=\alpha$ for the first set, just as here, since centring changes the log moment generating function by a linear term. For positive exponents the logarithmic refinement still has an $O(n)$ remainder in swaps at $v=n$. Our one-step problem asks how large the second set can be at distance at least two. It can occupy nearly the entire complement of the first set. This calls for different precision from a two-tail separation estimate or a comparison of integrated tails.
+
+For edge inequalities see Siconolfi \cite[Corollary 35]{Sic} on weak order graphs. For the bubble-sort graph with $n\ge3$, Vaskouski, Zadarazhniuk and Hanimar \cite[Theorem 1]{VZH} prove that at least $2|A|/(3n)$ edges leave every $A$ with $|A|\le V/2$, and that the least ratio of this kind is at most $2/n$. Dividing by the degree gives $|\partial A|\ge 2|A|/(3n(n-1))$, which has order $V/n^2$ at fixed interior density. The abstract of Zadorozhnuyk and Shmygaliov \cite{ZS} reports estimates for both edge and vertex constants in a family of Cayley graphs of complex reflection groups, with generators analogous to the Coxeter generators. We have not seen the full text of \cite{ZS} and make no priority claim for the upper estimate on the vertex expansion constant.
+
+Related sharp functional inequalities for the adjacent transposition shuffle include the weighted and unit-rate entropy inequalities of Li \cite[Theorem 3]{Li0}, \cite[Theorem 1]{Li} and the logarithmic Sobolev estimate of Eriksson \cite[Theorem 1]{ELS}. For instance, for an indicator the unit-rate Dirichlet form in \cite{ELS} is the number of crossing edges divided by $V$. At fixed interior density its lower bound has order $n^{-2}$. Dividing the edge count by $n-1$ to count outside vertices only gives order $V/n^3$, weaker than the bound from \cite{VZH}. Two techniques relevant here are revealing labels from the ends of a path \cite[Section 2]{Li} and telescoping adjacent exchanges before taking absolute values \cite[proof of (8)]{ELS}. The proof of Li's weighted inequality uses $n-j$ as in \eqref{end} and $j(n-j)$, which is $2n$ times the weight in \eqref{covariance}. There the relative entropies $A_j$ of successive labels given the earlier ones satisfy $A_j-A_{j+1}\le(n-j)D_j$, where $D_j$ is the mean relative entropy of the order at positions $j,j+1$ given the other labels, and summation produces the weights $j(n-j)$ \cite[proof of Theorem 3]{Li0}, \cite[(2.5)]{Li}.
+
+\emph{Sections and entropy.}
+Our starting points are the section induction of Christofides, Ellis and Keevash \cite[Section 3, (2)]{CEK} and the Gaussian identity $I I''=-1$ used by Bobkov \cite[Lemma 2(a)]{Bob}. We draw on our work on Johnson graphs \cite{J} and on permutations with all transpositions allowed \cite{P}. In particular, the exchange count with the outer boundary in \cite[Sections 3 and 7.2]{J} has a one-edge analogue in \eqref{current} below. Compare the exchange tests for the spread on a slice in \cite[Section 3]{Meng} and \cite[Section 2]{Sug}. The row and projection tests in \cite{P} build on Eriksson \cite[Lemmas 2.1, 3.1 and 3.2]{EP}. For distinct letters, Eriksson \cite[Section 7, (11) and the discussion following it]{E} bounds every $k$-term sum of the centred first-letter conditional means of a $1$-Lipschitz function by $k(n-k)/2$, and shows that these bounds describe the convex hull of the corresponding rank vectors. For an indicator, \eqref{end} charges positive differences to the outer boundary. When this boundary has density $b>0$ with $\log(1/b)=o(n)$, concentration bounds the same sums by $b(k(n-k)/2+o(n^2))$, uniformly in the set of letters. Given this estimate, the central lower bound is a short adaptation of \cite[Proposition 17]{J} and \cite[Section 3]{P}.
+
+The scales and the extremal statistics change when only consecutive positions may be exchanged. In \cite{P} the central scale is $n^{-1/2}$, the ordering uses excedances, and crossing two prescribed rows takes one step. Here fixing an interior position splits the path. We work with the two end positions, whose sections remain permutahedra. For the chain rule along an exposure compare \cite[Section 3]{ED} and \cite[Section 6]{P}, which reveal rows in a random order. In the sparse ranges our main new step is a comparison between a family and its \emph{outer} boundary. When the relative boundary tends to zero, even a good approximation to the law on the closed neighbourhood can lose the information needed on that boundary. In a first failure of the lower bound, induction gives a bound for the boundary of every subfamily. Integrating it over the level sets of a test function lets us pass local statistics to the outer boundary. This gives an entropy bound for the first letter, and hence the explicit functions in Theorem~\ref{main}(ii) and (iii).
+
+\emph{Stability and layouts.}
+The use of a second statistic to order ties, exposure of a short section for stability and induction on several parts have precedents in \cite[Sections 4, 5 and 8]{J} and \cite[Sections 4 and 5]{P}. Our stability argument uses approximate equality at the two ends of a word to identify a common ordering of the alphabet. Stacho and Vr\v{t}o \cite[Theorem 5.1 and Section 6]{SV} gave a bandwidth bound by grouping permutations according to their numbers of cycles and discussed vertex bisection. Their general bound for a connected generating graph gives $O(V/\sqrt{\log n})$ here. We obtain the leading constant at the smaller scale $V/n^{3/2}$. The near-equality results of \cite{J,P} for separators identify a large component on those graphs. To obtain \emph{two} components here we use a fourth-moment estimate after stopping the exposure.
+
+\emph{Small families and fault tolerance.}
+For $n\ge3$ the two-word minima for closed enlargements by one and two steps follow by subtracting the maximum ball intersections in \cite[Theorem 6]{KLS} from twice the respective volumes. Yan and Zhou \cite[Definitions 1--2 and Theorem 1]{YZ} state the outer minima $2n-4,3n-8,4n-13$ at sizes two, three and four for $n\ge5$. Theorem~\ref{exact} gives the same values for $n\ge6$.
+
+For $n\ge4$ and $0\le h\le n/2$ the extra-connectivity value
+$(h+1)(n-1)-h(h+3)/2$ is given by Zhang, Zhou, Yu and Liu \cite{ZZYL} and Zhang, Zhou, Liu and Yu \cite[Lemma 3.2]{ZZLY}. Yang, Li and Meng \cite{YLM} had earlier determined the $2$-extra connectivity of Cayley graphs generated by transposition trees. The underlying large-component bound of Cheng and Lipt\'ak \cite{CL}, as stated in \cite[Theorem 4.4]{CHJL} and for this graph in \cite[Lemma 3.1]{ZZLY}, already implies the initial unrestricted lower bound. We spell out the deduction in Section~\ref{small}. Liao, Liu, Lee and Hsieh \cite{LLLH} also study extra connectivity with a component count constraint. We make no claim of priority for particular extra-connectivity values.
+
+For polynomial sizes the comparison with a cube is a short adaptation of \cite[Section 8]{P}. For the comparison-vector embedding see \cite[Section 3]{CDE} and \cite[Section 4]{CEGK}. The proof of \cite[Lemma 4.1]{CEGK} already bounds the number of interfering swaps by $3\ell$ for a product of $\ell$ disjoint swaps. The exact small-ball argument combines this method with Harper's theorem and cube stability. The use of losses under shifting and of signs to undo a shift has a close precedent in Eriksson \cite[Theorem 10 and Sections 11--13]{EJ} for Johnson graphs. Here we apply cube isoperimetry a second time just to the exceptional words. The extra expansion then rules out even one error.
+
+\subsection*{Organisation}
+Sections~\ref{flux} and~\ref{gaussian} give the central lower bound. Sections~\ref{local}--\ref{fars} treat the two sparse entropy regimes. Section~\ref{upper} proves the polynomial case, gives the constructions, passes to complements and treats several steps. The exact results are in Section~\ref{exactsec}. Sections~\ref{sec:stab} and~\ref{widthsec} prove stability and the separator and layout statements.
+
+\section{Flux through the boundary}\label{flux}
+For the inductive lower bounds we use densities. Here and below $a$ refers to the actual family under consideration, which may have density greater than $1/2$.
+Let $a=\mu(A)$ and let $B$ be any set disjoint from $A$ containing $\partial A$, of measure $b$. Write $P,Q$ for uniform laws on $A,B$ when nonempty. Write $X$ for the word and $a_i=\mu(A\mid X_1=i)$. When $a>0$ set $r=b/a$ and $p_i=P(X_1=i)$, so $a_i=n a p_i$. For $b=0$ interpret $b\E_Q$ and, when $a>0$, $rQ$ as zero in all flux formulas. In this case $A$ is empty or full by connectedness. For $a=0$ there is no $P$ or $r$ and all $a_i-a$ vanish. In particular the mass bounds below hold trivially in empty and full sections, with $z_i=0$ if $a=0<b$. Statements involving $P$ or $r$ assume $a>0$. All restrictions to an initial or final string are copies of the smaller graph. In each, the section of $B$ still contains the boundary of the section of $A$.
+
+Assume $a>0$. In the next calculation $\E$ without a subscript denotes uniform expectation. For a set $T$ of $k$ letters write $Y_j=\1_{X_j\in T}$ and $u_j=P(Y_j=1)$. A change from pattern $10$ to $01$ at positions $j,j+1$ either stays inside or lands on $B$. The exchange is injective. Subtracting the mass in $A$ with pattern $01$ from that with pattern $10$ gives
+\begin{equation}\label{current}
+ u_j-u_{j+1}\le r Q(Y_j Y_{j+1}=01),\qquad |u_j-u_{j+1}|\le r.
+\end{equation}
+Here $01$ denotes a word of two bits. For the absolute bound apply the first inequality also to the complementary set of letters. Since $\sum_j u_j=k$ and $u_1=\sum_{i\in T}p_i$, summing with linear weights gives
+\begin{equation}\label{end}
+ \sum_{i\in T}(a_i-a)=a\sum_{j<n}(n-j)(u_j-u_{j+1})
+ \le b\,\E_Q\sum_{j<n}(n-j)\1_{\{Y_jY_{j+1}=01\}}.
+\end{equation}
+Using a singleton and its complement gives
+\begin{equation}\label{cap}
+ |a_i-a|\le(n-1)b,\qquad p_i\le n^{-1}+r.
+\end{equation}
+The left inequality in \eqref{cap} and the comparison of the outermost terms of \eqref{end} apply also when $a=0$. Both end estimates also hold from the right by reading backwards.
+
+\begin{lemma}\label{crude}
+$\log(1/a)\le n\log(1+nr)$.
+\end{lemma}
+\begin{proof}
+We adapt the exposure proof of \cite[Section 3.1, (b)--(d) and Lemma 13]{P}, using \eqref{cap} for the likelihood ratio in this graph. Under $P$ reveal the leftmost remaining letter at each step. In each visited section the ratio of the size of $B$ to the size of $A$ there is a nonnegative supermartingale, as children empty of $A$ are never visited. At a step with $s$ letters left, the log likelihood ratio increment against uniform, $\log(s p_i)$ in that section, is bounded above by $\log(1+s r_{\rm section})$ by \eqref{cap}. The increments sum to $\log(1/a)$. Apply Jensen and take expectations.
+\end{proof}
+
+\begin{lemma}\label{ranks}
+If $\log(1/b)=o(n)$ and $b>0$, sort the letters by decreasing $a_i$, let $z_i=(a_i-a)/(nb)$ and $v_i=((n+1)/2-i)/n$. Then
+\[
+ \frac1n\sum z_i^2\le 1/12+o(1),\qquad
+ \frac1n\sum (z_i)_+^2\le 1/24+o(1).
+\]
+Equality in the limit in the first inequality implies $n^{-1}\sum(z_i-v_i)^2\to0$.
+\end{lemma}
+\begin{proof}
+For any prescribed $T$, the weighted count on the right in \eqref{end} has uniform mean $k(n-k)/2$ and changes by at most $4n$ under an arbitrary interchange. Exposing letters successively under the uniform law and coupling alternative completions by one interchange gives a tail at $\eps n^2$ of at most $2e^{-c_\eps n}$ by bounded differences. After conditioning on $B$ its mean is therefore $k(n-k)/2+o(n^2)$, uniformly in the choice of $T$. We apply this to the top $k$ for each $k$. There is no need to bound a maximum over $T$ inside the expectation. Thus
+\[
+ \sum_{i\le k} z_i\le\sum_{i\le k}v_i+o(n)
+\]
+uniformly. Both vectors have sum zero and entries bounded by one. Summation by parts against any bounded decreasing sequence gives the same comparison for its scalar product. Testing against $z$ gives $\sum z_i^2\le\sum z_iv_i+o(n)$, yielding the bound and equality statement by completing a square. Testing against $z_+$ and using Cauchy--Schwarz gives the other bound.
+\end{proof}
+
+
+\section{The Gaussian range}\label{gaussian}
+We give a bound valid in every dimension, including sections of very small density. It has the form of \cite[Proposition 14]{P}, with exponent $3/2$ in place of $1/2$ in the denominator. The logarithmic term in its denominator makes the change of density in a single section small compared with the distance to either endpoint at a first failure. Near equality the same calculation will recover the ranks of Lemma~\ref{ranks}.
+\begin{prop}\label{gauss}
+For every $0<c<6$ there is $K_0(c)$ such that for $K\ge K_0$ and every $n,A$,
+\[
+ b\ge F_n(a):=\frac{c I(a)}{\Lambda_n(a)^{3/2}},\qquad
+ \Lambda_n(a)=n+K^2+K\log(1/I(a)).
+\]
+Use $\Lambda_n=+\infty$ and $F_n=0$ at both endpoints.
+\end{prop}
+\begin{proof}
+Suppose there are first failures in dimension $n$ along $K\to\infty$. Necessarily $n\to\infty$ by connectedness. Put $d=\min(a,1-a)$, $S=\Lambda_n(a)$. We use $I''=-1/I$, $|I'|\le I/d$ by concavity, and the normal tail estimate $I(a)\sim d\sqrt{2\log(1/d)}$ at the ends. In particular
+\[
+ nb/d \le C n\sqrt{\log(e/d)}\,S^{-3/2}=o(1),
+\]
+since $\log(e/d)=O(1+\log(1/I(a)))$. Lemma~\ref{crude} on $A$ if $a\le1/2$, and on $(A\cup B)^c$ with the same $B$ otherwise, gives $\log(1/d)=o(n)$ and $b\gtrsim d/n^2$. Indeed the mass on the chosen side is between $d-b$ and $d$ and its log loss is at least $\log2$. Hence $\log(1/b)=o(n)$.
+
+Put $w=F_{n-1}(a)$. On $|y-a|\le nb$ we have $I(y)\sim I(a)$ uniformly. Differentiating the increasing convex function
+$x\mapsto cx(n-1+K^2+K\log(1/x))^{-3/2}$, whose derivative is its ratio to $x$ times $1+3K/(2\Lambda_{n-1})$, gives
+\[
+ F_{n-1}''(y)\ge -(1+o(1))w/I(a)^2.
+\]
+By induction, \eqref{cap}, Taylor's inequality and Lemma~\ref{ranks},
+\[
+ b\ge \frac1n\sum_i F_{n-1}(a_i)
+ \ge w\left(1-(1+o(1))\frac{n^2b^2}{24 I(a)^2}\right)
+ \ge w\left(1-\frac{c^2+o(1)}{24S}\right).
+\]
+But $F_n(a)/w=(1-1/S)^{3/2}=1-3/(2S)+O(1/S^2)$, a contradiction.
+\end{proof}
+At $\log(1/d)=o(n)$ choose $K$ fixed for each $c<6$ and take $c\uparrow6$ after the large-$n$ limit. This gives the lower bound of Theorem~\ref{main}(i). We record also a consequence of the proof. At any section with density in a fixed compact subinterval of $(0,1)$, the one-step drift
+\[
+ \D=\frac1n\sum_i F_{n-1}(a_i)-F_n(a)
+\]
+is at least $-o(n^{-5/2})$ when $K^2=o(n)$, $c\to6$ and $b\sim 6I(a)n^{-3/2}$. If $n^{-1}\sum z_i^2\le 1/12-\eps$ it is at least $c_\eps n^{-5/2}$ there. Drift need not be nonnegative everywhere, a point addressed in Section~\ref{sec:stab}.
+
+\section{A local comparison for sparse families}\label{local}
+In this and the next two sections take $A$ nonempty and proper and $B=\partial A$, so $r=|\partial A|/|A|$. At exponential densities the conditioning in Lemma~\ref{ranks} may cost as much as the concentration estimate saves. We will instead work on intervals of order $1/r$ along a word and prove a comparison that uses only adjacent swaps.
+
+ We isolate the local constraint that will be supplied by a first-failure argument. Consider a sequence $r\to0$, $nr\to\lambda\in(0,\infty]$. Assume
+\begin{equation}\label{hered}
+ |\partial A'|\ge(1-o(1))r|A'|\quad
+ \text{whenever } A'\subseteq A,\quad |A'|\ge\eta|A|
+\end{equation}
+uniformly for each fixed $\eta>0$. The condition concerns subsets of the same graph. We will obtain it by applying the lower-dimensional result to all first-letter sections of $A'$.
+
+\begin{lemma}\label{transfer}
+Let $W:S_n\to[0,1]$ and $\omega W(x)=\max_{y\sim x}|W(x)-W(y)|$. If $\sup_x\omega W(x)=o(1)$ and $\E_P\omega W=o(r)$ under \eqref{hered}, then $\E_Q W-\E_P W\to0$.
+\end{lemma}
+\begin{proof}
+Let $A_t=A\cap\{W>t\}$. On $A$ integration of $\1_{\partial A_t}$ over $0<t<1$ costs at most $\omega W(x)$ per point. On $B$ it costs at most $W(x)+\omega W(x)$, hence at most $|B|(\E_Q W+o(1))$ in total. The lower bound \eqref{hered} integrates to at least $(1-o(1))r|A|(\E_P W-\eta)$. Dividing by $r|A|$, letting $\eta\downarrow0$ and applying the same argument to $1-W$ proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{logistic}
+Sort the first-letter probabilities $p_i$ in decreasing order. If \eqref{hered} holds and $rk\to x<\infty$ with $0\le k\le n$, then
+\[
+ \limsup\sum_{i\le k}p_i\le\frac{1-e^{-x}}{1-e^{-\lambda}},
+\]
+where $e^{-\infty}=0$.
+\end{lemma}
+\begin{proof}
+Use the top $k$ as $T$ in \eqref{current} and start with a subsequence attaining the upper limit in the statement. Interpolate $u_j$ at $(j-1)r$, continuing constantly for one last mesh interval. Along a further subsequence we have uniform convergence on compact subintervals of $[0,\lambda)$ to a function $u\in[0,1]$ of Lipschitz constant at most one. Also $\int_0^\lambda u\le x$, by $\sum_j u_j=k$.
+
+We show that for $0\le s<t<\lambda$,
+\begin{equation}\label{aver}
+ \limsup r\sum_{s\le(j-1)r<t} Q(Y_jY_{j+1}=01)
+ \le (t-s)\bar u(1-\bar u),\qquad
+ \bar u=\frac{1}{t-s}\int_s^t u .
+\end{equation}
+Take the consecutive positions of this interval, of length $L\sim(t-s)/r$. Ignoring the last pair costs at most one. Write $U$ for the proportion of ones and $W$ for the number of internal $01$ pairs divided by $L$. We first claim
+\[
+ P\{W>U(1-U)+\delta\}\longrightarrow0\qquad(\delta>0).
+\]
+Divide the interval into disjoint blocks of fixed length $l$ with a remainder of size $<l$. If a block contains $z$ ones, its mean internal count under uniform reordering is $z(l-z)/l$. Let $D_i$ be the internal count minus this value in block $i$. Reordering one or two given blocks changes the law $P$ in total variation by $O_l(r)$, since each adjacent swap costs at most $r$ and a fixed reordering is a product of $O_l(1)$ swaps. After independently reordering any two distinct blocks the product of their deviations has mean zero. Thus $|\E_P D_iD_j|=O_l(r)$ for $i\ne j$. Since $|D_i|\le l$, the sum of deviations divided by $L$ has second moment $O_l(1/L+r)=o(1)$ under $P$. By concavity of $x(1-x)$ the normalised sum of the block means is at most $U(1-U)$, including the remainder as a block. The ignored pairs and remainder cost at most $1/l+O(l/L)$. Choose $1/l<\delta/2$.
+
+The oscillation of $(W-U(1-U)-\delta)_+$ is $O(1/L)$ everywhere and vanishes unless $W-U(1-U)>\delta/2$ for $n$ large. Thus its mean oscillation under $P$ is $o(r)$. Lemma~\ref{transfer} gives
+$\E_Q W\le \E_Q U(1-U)+\delta+o(1)$.
+To see that $\E_Q U\to\bar u$, approximate the interval indicator in the scaled time from below by a Lipschitz cutoff in $[0,1]$, agreeing except in arbitrarily short intervals around its endpoints. The resulting weighted average of bits has oscillation $O(r/L)$ under a neighbouring swap and uniform error arbitrarily small. Apply Lemma~\ref{transfer} to the weighted average. Jensen and $\delta\downarrow0$ prove \eqref{aver}.
+
+Summing \eqref{current} now gives $u(s)-u(t)\le(t-s)\bar u(1-\bar u)$. Hence $u'\ge-u(1-u)$ almost everywhere. If $p=u(0)$, scalar comparison yields
+\[
+ u(t)\ge\frac{p e^{-t}}{1-p+p e^{-t}},\qquad
+ x\ge-\log(1-p+p e^{-\lambda}).
+\]
+The conclusion follows since $u_1$ is the required sum. The comparison also holds at $p=0,1$ by Lipschitz uniqueness or Gronwall's inequality.
+\end{proof}
+
+
+\begin{lemma}\label{entropy}
+In Lemma~\ref{logistic}, write $H(p)=-\sum p_i\log p_i$. Then
+\[
+ \begin{aligned}
+ \limsup(\log n-H(p))&\le h(\lambda)&&\text{if }\lambda<\infty,\\
+ \liminf(H(p)-\log(1/r))&\ge1&&\text{if }\lambda=\infty .
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+Use the decreasing density $f_n=p_i/r$ on $[(i-1)r,ir)$ and zero elsewhere on the half-line. It is uniformly bounded by \eqref{cap}. Lemma~\ref{logistic} bounds its limiting upper cumulative mass by that of
+$f=e^{-x}\1_{[0,\lambda]}(x)/(1-e^{-\lambda})$.
+For each $t>0$,
+\[
+ \limsup\int(f_n-t)_+\le\int(f-t)_+,
+\]
+since the left integrals equal $\max_{0\le z\le1/t}\int_0^z(f_n-t)$ and the cumulative functions are uniformly Lipschitz.
+For clarity, integrate this estimate against $\dd t/t$ from $\delta$ to a common upper bound, using boundedness and reverse Fatou. The resulting function of the density value $x$ is $(x\log(x/\delta)-x+\delta)\1_{x>\delta}$. Adding $x(1+\log\delta)$ gives a majorant of $x\log x$ decreasing to it as $\delta\downarrow0$. For each fixed $\delta$ the majorant is integrable at $f$ since $f$ is bounded with integral one. The limiting $f\log f$ is absolutely integrable also at $\lambda=\infty$, so monotone convergence applied to the difference from the first majorant suffices. We get $\limsup\int f_n\log f_n\le\int f\log f$. The left integral is $-H(p)-\log r$, and the right one is $h(\lambda)-\log\lambda$ for finite $\lambda$, or $-1$ otherwise. This argument also works on counting measure for decreasing probability vectors with cumulative bounds at each fixed integer.
+\end{proof}
+
+When $r$ stays bounded away from zero, we will have agreement of the two laws on every fixed prefix. Here is the discrete counterpart.
+\begin{lemma}\label{discrete}
+Suppose $r\to\rho\in(0,\infty)$ and for every fixed $l$ the total variation distance between the laws under $P,Q$ of the first $l$ letters tends to zero. Then $\liminf H(p)\ge G(\rho)$.
+\end{lemma}
+\begin{proof}
+Let $T$ consist of the $k$ most probable first letters for a fixed $k$. Take a subsequence realising the upper limit of $P(X_1\in T)$. For each fixed $l>k$ pass further to a limit law $\nu$ on the first $l$ bits $Y_j$. For patterns $w,w'$ differing only by $10\mapsto01$ in two neighbouring slots, the exchange sends $A$ to $A\cup B$. Thus $\nu(w)\le(1+\rho)\nu(w')$. Conditional on any count $d\ge1$ of ones having positive probability, write their positions as $i_1<\cdots<i_d$. With $q=(1+\rho)^{-1}$ the likelihood ratio against the law proportional to $q^{\sum i_j}$ is increasing in these positions, since unit moves to the right generate this order. The latter law is positively associated by the finite FKG inequality \cite[Proposition 1]{FKG} because the increasing tuples form a distributive lattice under coordinatewise minimum and maximum, and the weight is log-modular. Apply association to the likelihood ratio and the indicator of $i_1>1$. The probability $i_1=1$ is therefore at most its probability under this comparison law. That probability is $(1-q^d)/(1-q^l)$, by the elementary identity
+\[
+ \sum_{1\le i_1<\cdots<i_d\le l} q^{\sum i_j}
+ =q^{d(d+1)/2}\prod_{j=1}^d\frac{1-q^{l-d+j}}{1-q^j}
+\]
+(obtained by splitting on inclusion of $l$). For $d=0$ the probability of a one at position one is zero. Since the denominator $1-q^l$ tends to one and $d\le k$, sending $l\to\infty$ gives the bound $1-q^k$ for the limiting upper mass of the first $k$ letters in probability order. Use the counting-measure argument of Lemma~\ref{entropy} with the geometric law $(1-q)q^{i-1}$.
+\end{proof}
+
+\section{Exponential densities}\label{exps}
+When we expose the first letter, the mean drop in the logarithm of the reciprocal density is $\log n-H(p)$. Lemma~\ref{entropy} bounds this by $h(\lambda)+o(1)$ if $nr\to\lambda\in(0,\infty)$ and \eqref{hered} holds. The function $g$ averages this cost across section sizes. The identity in \eqref{g} is exactly the differential relation needed for induction.
+The functions $h,g$ increase strictly from zero to infinity, since $h'(t)=t(\log Z)''(t)>0$ for $t>0$. Directly, for $t>0$ with continuous extension at zero,
+\begin{equation}\label{g}
+ h(t)=\log\frac{t}{1-e^{-t}}-1+\frac{t}{e^t-1},
+ \qquad g(t)+tg'(t)=h(t).
+\end{equation}
+In particular $g(t)\sim t^2/72$ at zero and $g(t)=\log t-2+o(1)$ at infinity, integrating the expression for $h$ (the remainder after $\log t-1$ is integrable).
+
+\begin{prop}\label{exp}
+If $D=\log(V/m)$ and $D/n\to x\in(0,\infty)$, then $\liminf n B_n(m)/m\ge\beta(x)$. If $D/n\to\infty$, then $n B_n(m)/m\to\infty$.
+\end{prop}
+\begin{proof}
+Fix $0<\alpha<1$ and $T>0$. Choose a nondecreasing $C^2$ function $y$ equal to the identity up to $T$, constant after $T+1$, with $0\le y'\le1$ (on the transition take derivative $1-3u^2+2u^3$ at $T+u$). Put
+$F(x)=\alpha\beta(y(x))$ for $x\ge0$. We claim that for some fixed large $D_0$ and all sufficiently large $K$,
+\begin{equation}\label{targetexp}
+ \frac{|\partial A|}{|A|}\ge\frac{F(x)}{N},\qquad
+ N=n+K,\quad x=\frac{(D-D_0)_+}{N},\qquad D=\log(1/\mu(A)).
+\end{equation}
+Choose $D_0>\log2$ so that $I(e^{-D})e^D\ge\alpha'\sqrt{2D}$ for $D\ge D_0$, where $\alpha<\alpha'<1$. A first failure as $K\to\infty$ must have $n\to\infty$. Pass to a limit of $x$. If $x\to0$, then $nr\to0$, hence $D=o(n)$ by Lemma~\ref{crude}. Proposition~\ref{gauss} gives $r\ge(6-o(1))I(a)/(a n^{3/2})$, contradicting $\beta(x)\sim\sqrt{72x}$. If $x\to\infty$, then all nonempty sections have the constant capped value of $F$ since the sectional log loss is $D-\log(np_i)\ge D-\log n$. Induction with denominator $N-1$ gives a contradiction.
+
+It remains that $x\to x_*>0$ finite. We have $\log(np_i)\le\log(1+nr)=O(1)$ by \eqref{cap}, and $\sum p_i\log^2(np_i)=O(1)$ since $u\log^2u$ is bounded on bounded intervals. Use the sectional inequality with weights $p_i$ on nonempty sections. The new argument of $F$ is $x+(x-\log(np_i))/(N-1)$. The second derivative of $F$ is bounded on this whole range, which stays away from zero. Thus
+\begin{align*}
+ \frac{F(x)}N>r
+ &\ge\frac1{N-1}\left(F(x)+\frac{F'(x)}{N-1}(x-L)+O(N^{-2})\right),
+ &L=\sum p_i\log(np_i).
+\end{align*}
+In particular $Nr\to F(x_*)$, and along a subsequence $nr\to\lambda\le F(x_*)$, with $\lambda>0$ by Lemma~\ref{crude}. We obtain
+\[
+ F(x_*)+F'(x_*)(x_*-\lim L)\le0
+\]
+on taking a further subsequence. The derivative cannot vanish, so writing $t=\beta(y(x_*))$ we have
+\[
+ \lim L\ge x_*+t g'(t)/y'(x_*)\ge g(t)+t g'(t)=h(t).
+\]
+For any nonempty subset $A'\subseteq A$, each nonempty first-letter section has log loss at least $D-\log n$. Their arguments in \eqref{targetexp} are at least $(D-\log n-D_0)_+/(N-1)\to x_*$. Their sectional boundaries are disjoint subsets of $\partial A'$. Applying induction in dimension $n-1$ with the same $K$ shows $|\partial A'|/|A'|\ge(F(x_*)-o(1))/N$, uniformly. Thus \eqref{hered} holds and Lemma~\ref{entropy} gives $\lim L\le h(\lambda)<h(t)$, a contradiction. This proves \eqref{targetexp}. Let $\alpha\uparrow1$ and $T\to\infty$ after the large-$n$ limit.
+\end{proof}
+
+\section{Beyond exponential densities}\label{fars}
+We use the same local estimates but switch from the density to the entropy per letter. From the definition of $G$,
+\begin{equation}\label{G}
+ G'(r)=-\frac{\log(1+r)}{r^2},\qquad
+ G''(r)=\frac{2\log(1+r)-r/(1+r)}{r^3}>0.
+\end{equation}
+Thus $R$ is decreasing and convex. As $c\to\infty$, $R(c)\sim e^{1-c}$, and as $c\downarrow0$,
+$R(c)\sim c^{-1}\log(1/c)$. In particular $R(c')/R(c)\to1$ if $|c'-c|=o(\min(1,c))$.
+
+\begin{prop}\label{far}
+Suppose that $\log(V/m)/n\to\infty$ and $\log m/\log n\to\infty$. Then
+\[
+ \liminf\frac{B_n(m)}{m R(\log m/n)}\ge1 .
+\]
+\end{prop}
+\begin{proof}
+Choose $0<\alpha<1$. For constants $L,C$ large enough depending on $\alpha$ and all sufficiently large $K$, we prove
+\begin{equation}\label{targetfar}
+ r\ge\alpha R(c),\qquad
+ c=\frac{\log |A|+K+C\log n}{n},\qquad
+ x=\frac{\log n!}{n}-c\ge L.
+\end{equation}
+The condition $x\ge L$ specifies where the inequality is asserted. First allow $x$ to lie in $[L,L+1]$. For any sequence of failures as $K\to\infty$, $n\to\infty$, and after passage to a subsequence $x\to x_*$. Then $nR(c)\to e^{x_*+2}$ by Stirling. Proposition~\ref{exp} gives $\liminf nr\ge\beta(x_*)$, since the actual log loss per letter is at least $x$ (pass to a further limit, possibly infinite, and use both conclusions there). This is impossible for $L$ large by \eqref{g}. The same argument rules out all bounded $x\ge L$.
+
+Take least failing $n$ as $K\to\infty$. Then $x\to\infty$, and $nr\to\infty$ by Proposition~\ref{exp}. Every nonempty section at any fixed prefix length $l$ is eligible for induction, since its $c$ parameter is at most $nc/(n-l)$, $c\le\log n$ and the change in $(\log n!)/n$ is $o(1)$. The same holds for sections of any nonempty $A'\subseteq A$. As $R(nc/(n-l))\sim R(c)$, we get
+\begin{equation}\label{hered2}
+ r\sim\alpha R(c),\qquad
+ |\partial A'|/|A'|\ge (1-o(1))r.
+\end{equation}
+Moreover the law under $Q$ of the first $l$ letters dominates $(1-o(1))$ times its counterpart under $P$, by the same induction in each nonempty section. Thus the prefix laws have total variation distance $o(1)$.
+
+For one letter the new parameter is
+$c_i=(nc+\log p_i-C\log(n/(n-1)))/(n-1)$.
+Consequently
+\[
+ \alpha R(c)>r\ge\alpha\sum_{p_i>0}p_i R(c_i)\ge
+ \alpha R\left(c+\frac{c-H(p)-C\log(n/(n-1))}{n-1}\right).
+\]
+As $R$ decreases strictly, $H(p)<c-C\log(n/(n-1))<c$.
+
+Pass to a subsequence on which $r$ has a limit in $[0,\infty]$. If $r\to0$, Lemma~\ref{entropy} with $\lambda=\infty$ gives
+$H(p)\ge1-\log r-o(1)=c-\log\alpha-o(1)$, impossible. If $r\to\rho\in(0,\infty)$, Lemma~\ref{discrete} gives $\liminf H(p)\ge G(\rho)>G(\rho/\alpha)=\lim c$.
+
+It remains to exclude $r\to\infty$, when $c\to0$. Let $p_*=1-\delta$ be a maximal first-letter probability, belonging to letter $i$. Since $H(p)\ge-\log p_*$, we have $\delta\to0$. In section $i$, the normalised boundary pays at least $(1-\delta)\alpha R(nc/(n-1))$. Outside it, swapping positions one and two in this section produces at least $(1-2\delta)|A|$ distinct external vertices. Hence
+\[
+ r\ge(1-\delta)\alpha R(nc/(n-1))+1-2\delta .
+\]
+By \eqref{G}, $-cR'(c)/R(c)\to1$ at zero, so $R(nc/(n-1))\ge(1-3/n)R(c)$ for large $n$. Also $r/n\le\alpha R(C\log n/n)/n\le2/C$. The strict failure now gives
+\[
+ r\delta\ge 1-2\delta-6/C.
+\]
+Take $C$ so large that $1-6/C>\alpha$. Then the binary entropy lower bound $H(p)\ge-\delta\log\delta$ gives $\liminf H(p)r/\log r\ge1-6/C$, whereas $c r/\log r\to\alpha$ by \eqref{hered2}. This contradiction proves \eqref{targetfar}. The additive shift $(K+C\log n)/n$ is $o(\min(1,\log m/n))$ in the stated range, so we may now send $\alpha\uparrow1$.
+\end{proof}
+
+
+\section{Small families and upper bounds}\label{upper}
+\subsection{A comparison with a cube}\label{cube}
+Write $d=n-1$. We first establish (iv) on the small side of Theorem~\ref{main}. We use the following reflection compression, a case of stabilisation in \cite[Sections 3.2, 4.2, 5.3 and 5.5.3]{HarperBook}. See also \cite[Section 3]{E} for reflection arguments on rankings. For each pair of letters, sort membership along the orbits of their interchange, preferring the smaller before the larger. This never increases the closed neighbourhood size. Indeed the interchange is an involutory automorphism. Two orbits joined by edges are joined in corresponding halves, since a swap reversing the relative order of the pair interchanges the two members of a single orbit. At each orbit the closed neighbourhood is a union of the contributions from these matching edges, the original members, and, if present, the internal edge. Sorting aligns those contributions to minimise the union. Iteration terminates since every change decreases the sum of the inversion numbers in the family. The compressed family is closed under interchanging any inverted pair. We call the inversion number of a word its length. These interchanges are precisely the length-decreasing reflections in type $A$, so this is a strong Bruhat ideal.
+
+The support of a word is the set of cuts $i$ for which the first $i$ letters do not form $[i]$. Equivalently these are the indices of the simple generators occurring in a reduced expression. Indeed a reduced construction from the identity only creates inversions, so every use of cut $i$ strictly increases the sum of the first $i$ letters, unchanged by all other generators. A compressed family containing this word has at least $2^{|\mathrm{supp}|}$ elements. By the subword property for strong Bruhat order \cite[Theorem 2.2.2]{BB}, it contains every reduced subword. For each subset of the support select one occurrence of each selected generator in the original order. The product is reduced, since at its first use a cut still separates $[i]$ from the larger letters, and different selections of the subset give different supports.
+
+Decompose a word at all cuts outside the support into indecomposable consecutive blocks. Keep the locations and contents of blocks of size at least three as a core, replacing every block of size two by two singletons. The forgotten size-two blocks are just a set of disjoint dimers on the remaining positions. For each fixed core they give a family in the $d$-cube. For an input word, flipping any index at distance greater than one from its support is called a \emph{fresh} flip. It inserts an isolated dimer, without changing the core, and gives a neighbour. Thus at most $3\log_2 m$ cube flips per input fail this rule, compare \cite[proof of Lemma 4.1]{CEGK}. Use Harper in its closed form \cite[Theorem 1]{Raty} on the full cube, charging even invalid dimer codes among the discarded incidences. The retained outputs (including the inputs) are distinct between cores, and injectively represented by their dimer sets within each core. The closed size is therefore at least
+\[
+ \sum_{\text{cores }C} H_d(m_C)-3m\log_2 m
+ \ge H_d(m)-3m\log_2 m .
+\]
+Here $m_C$ are the numbers of inputs. For $m\le n^{O(1)}$, Harper segments of sizes at most $m$ have bounded weight, so any two can be placed disjointly at opposite corners. This proves subadditivity for such sizes, which iterates.
+
+Conversely send each set of indices in a Harper segment to the product of their simple swaps in increasing order. This is injective by support. All flips except possibly those in or adjacent to the support commute past the existing factors, giving closed size at most $H_d(m)+O(m\log(2m))$ since the weights in the segment are $O(\log(2m))$. If their maximum is $k=O(1)$, counting additions gives $H_d(m)\ge m(d-k)/(k+1)$. This proves the two assertions on the small side.
+
+\subsection{The inversion layers}
+Let $K_n=\inv(X)$ relative to any fixed order. Its law is that of $\sum_{i=1}^n U_i$, with independent $U_i$ uniform on $\{0,\ldots,i-1\}$, by successively inserting the largest letter. Each edge changes $K_n$ by one. Balls about the reference order are its lower level sets. Write $L_k$ and $C_k$ for the size of level $k$ and the size through level $k$. Use the ordering by $K_n$ first and then by $Y=\sum_{i\le\lfloor n/2\rfloor}U_i$, the inversion number on the smaller half of the letters, with remaining ties arbitrary. The second key changes by at most one.
+
+Bender \cite[Example 5.5]{Ben} studies inversion numbers by tilting independent digits and using log concavity. Canfield, Janson and Zeilberger \cite[Theorem 4.5]{CJZ} give a uniform local estimate at zero tilt. Louchard and Prodinger \cite[Sections 2, 5 and 6]{LP} use the saddle point method in the central range, for moderate deviations and at $\alpha n(n-1)$ inversions with $0<\alpha<1/2$ fixed. For tilted tail estimates see also Eriksson \cite[Sections 9 and 11.8]{E}. By MacMahon's equidistribution theorem (see \cite[Introduction]{BBFR}), the finer upper-tail expansion of Bercu, Bonnefont, Fredes and Richou for the major index \cite[Theorem 2.2]{BBFR} applies to inversions at a fixed threshold $xn^2$ with $1/4<x<1/2$. We give the details needed for varying tails and the second key.
+
+Put $\sigma^2=\Var K_n=n(n-1)(2n+5)/72$ under uniform measure and $M=n(n-1)/2$. Write $P_t$ for the law tilted by $e^{-tK_n/n}$. Its digits remain independent. With
+\[
+ \psi_n(t)=n^{-1}\log \E e^{-tK_n/n}
+ =\frac1n\sum_{i=1}^n\log Z(ti/n)-\log Z(t/n),
+\]
+$\psi_n$ and its first three derivatives converge on compact sets to their integral versions with error $O(1/n)$, by smoothness. Thus $g_n=t\psi_n'-\psi_n$ converges to $g$ for $t\ge0$, and $g_n(t)\sim t^2/72$ if $t>0$ tends to zero as $n\to\infty$. For the latter use $g_n(t)=\int_0^t u\psi_n''(u)\dd u$ and $\psi_n''(0)=\sigma^2/n^3\to1/36$, which controls even tilts too small to use an additive $O(1/n)$ error. Under bounded tilts $t$ the variance of the sum and of either half is of order $n^3$, by bounded density ratios for individual digits. Each satisfies the CLT by the bounded triangular array criterion, and also the local CLT uniformly on its lattice.
+
+The local assertion follows from Bender \cite[Section 4, Lemmas 1 and 2]{Ben}. We recall the argument. Each tilted digit has a log-concave mass function with finite interval support. Convolution preserves this property. One proof is that the Toeplitz matrix of such a sequence has nonnegative minors of order two by monotonicity of successive ratios. Convolution multiplies these matrices, so the assertion follows by Cauchy--Binet. To see the local CLT, scale by the standard deviation to mesh $\Delta\to0$ and centre. Mass divided by $\Delta$ converges uniformly on compact intervals separated from zero to the normal density, by squeezing between averages over intervals on each side. Indeed the mode tends to zero on this scale by unimodality and the strict increase and decrease of the normal density on the two sides (compare the masses of successive intervals). Near zero the lower bound follows from unimodality. For an upper bound, log concavity allows us to extrapolate the secant of the log heights at mesh points at or immediately to the left of $-2\delta,-\delta$, respectively, to $[-\delta,\delta]$ from the left and then let $\delta\downarrow0$. Monotonicity outside large compact intervals treats the tails. This proves the stated local limit, also for varying bounded tilts.
+
+Suppose first $k\le M/2$, $-\log(C_k/V)=O(n)$. There exists a bounded $t\ge0$ with $\E_t K_n=k$ for large $n$. Indeed $\E_t K_n=-n^2\psi_n'(t)$ decreases continuously from $M/2$ to zero. A fixed tilt with $g(t)$ strictly larger than the given bound on $-\log(C_k/V)/n$ rules out smaller $k$ by the Chernoff bound. For $t\sqrt n\to\infty$, letting $\sigma_t$ be the tilted standard deviation, the local CLT gives
+\begin{equation}\label{tilt}
+ \frac{C_k}{V}=e^{-ng_n(t)}
+ \sum_{i\ge0} e^{-ti/n}P_t(K_n=k-i)
+ \sim \frac{e^{-ng_n(t)}}{\sqrt{2\pi}\sigma_t(1-e^{-t/n})},
+ \qquad \frac{L_k}{C_k}\sim\frac{t}{n}.
+\end{equation}
+Indeed a fixed multiple of $n/t$ is $o(\sigma_t)$, and the remaining terms beyond $A n/t$ are bounded by the geometric tail times $O(1/\sigma_t)$, hence contribute $O(e^{-A})$ relative to the indicated scale. Also $L_{k+1}/L_k\to1$. At bounded $t\sqrt n$ the unweighted CLT and local CLT apply directly since $|k-M/2|=O(n^{3/2})$. In particular, with $a_k=C_k/V$,
+\[
+ \frac{L_k}{V}\sim
+ \begin{cases}
+ 6I(a_k)n^{-3/2},&-\log a_k=o(n),\\
+ a_k\beta(-n^{-1}\log a_k)/n,&-\log a_k\asymp n .
+ \end{cases}
+\]
+For the first line in the unbounded normal tail, \eqref{tilt} gives $-\log a_k=ng_n(t)+\log(t\sqrt n)+O(1)\sim nt^2/72$. The corresponding dense-end statements follow by inversion symmetry $L_k=L_{M-k}$.
+
+For a cut $m=C_{k-1}+\theta L_k$ with $0<\theta\le1$ and $\log(V/\min(m,V-m))=O(n)$ the same estimates for $L_k$ hold with $m$ or $V-m$ in place of $C_k$ as appropriate. Indeed on the lower side $C_k\ge m$ and $L_k=o(C_k)$, and on the upper side $C_{M-k}\ge V-m$ with the same property. The normal profile is unchanged relatively by these changes by $|I'|\le I/\min(a,1-a)$.
+
+Under a bounded tilt centring $K_n$ at $k$, the conditional laws of $Y$ at $K_n=k,k+1$ are unchanged by tilting. Their distribution functions agree to $o(1)$ uniformly, even after any fixed bounded shift, and maximal atoms are $o(1)$. To see this, pass to a subsequence on which the tilts $t_n$ converge, and let $\nu_1,\nu_2$ be the limits of the tilted variances of $Y$ and $K_n-Y$ divided by $n^3$. These limits exist by the same Riemann sums on the two half intervals and are positive. Given $K_n=k+i$ for any bounded integer $i$, the local limit for $(Y-\E_{t_n}Y)/n^{3/2}$ is the centred normal density of variance $\nu_1\nu_2/(\nu_1+\nu_2)$. Indeed the two local limits multiply at arguments $x$ and $i/n^{3/2}-x$, and we divide by the local limit for their sum at $i/n^{3/2}$. The resulting limiting density integrates to one. Tightness also follows directly, since the conditional tails are at most a constant times the unconditional tail of the first half under the tilt, using the other half's maximal atom. Negative bounded tilts handle the upper half by symmetry.
+
+Consequently the external boundary of the segment is at most
+\begin{equation}\label{ties}
+ (1-\theta)L_k+(\theta+o(1))L_{k+1}\sim L_k.
+\end{equation}
+This proves the small-side upper bounds in (i) and (ii), their dense-side counterparts, and attainment for balls in those ranges. It also bounds the bandwidth of this order by $(6I(1/2)+o(1))V/n^{3/2}$. Indeed the distance in the order from any input to a later neighbour is bounded by the same count with the cut immediately after the input. If either level lies outside a fixed large central window of width $O(n^{3/2})$, use the uniform local CLT and then let the window grow. At fixed interior density a bounded number of further steps adds at most $jL_k+o(L_k)$ by the same two keys, since it suffices to include every intervening level through $k+j-1$ and at most fraction $\theta+o(1)$ of level $k+j$.
+
+\subsection{The sparse upper bound}
+We use the union of translates from \cite[Section 7]{P}. For a related union of disjoint balls on Johnson graphs see \cite[proof of Theorem 9]{EJ}. Here the sum of the sizes must approximate the requested size closely even compared with a vanishing boundary ratio.
+
+For $D=\log(V/m)$ with $D/n\to\infty$ and $\log m/\log n\to\infty$, put $c=(\log m)/n$, $r_0=R(c)$. We have $nr_0\to\infty$ by Stirling and the endpoint equivalents for $R$. For any $k$ the ball is the set of bounded inversion digits summing to at most $k$. Append a slack coordinate to make the sum exactly $k$. Counting deletions of a unit weighted by the coordinate from which it is removed gives
+\begin{equation}\label{slack}
+ (k+1)C_{k+1}\le (k+n+1)C_k.
+\end{equation}
+Indeed each parent of sum $k$ receives total weight at most the sum of all its coordinates plus $n+1$.
+Choose the largest $k$ with $C_k\le m/n^2$. Then
+\[
+ \frac{m}{n^2}< C_{k+1}\le\binom{n+k+1}{n}
+ \le \exp\{nG(n/(k+1))\},
+\]
+by the elementary binomial entropy bound. Thus $n/(k+1)\le (1+o(1))r_0$ by \eqref{G}. A ball of size $C_k$ has boundary at most $(1+o(1))r_0 C_k$ by \eqref{slack}. Take successive translates until the union has at least $m$ elements, each time adding at least $C_k(1-m/V)$ new elements by averaging over relabellings. The sum of the sizes used is between $m$ and $m/(1-m/V)+C_k$. Take any $m$ members of the union. Its closed neighbourhood is contained in the union of the closed neighbourhoods, giving the required upper bound since $m/V+n^{-2}=o(\min(r_0,1))$. When $m=C_k$ originally, just use \eqref{slack} and the same binomial estimate with $C_{k+1}\ge m$. Thus actual balls attain the bound. For $C_k=n^{O(1)}$, $k$ is bounded because $C_k\ge\binom{n-1}k$ for $k\le n-1$ and $C_k$ is increasing. For fixed $k$, $C_k\sim n^k/k!$ by comparison with $\binom{n-1}k$ and $\binom{n+k}k$. Harper's closed size at $C_k$ is asymptotic to $n^{k+1}/(k+1)!$ since the cube ball through $k$ differs in size by $O_k(n^{k-1})$ for $k\ge1$, and changing the input size by one changes the minimum by at most $n$. The singleton is immediate.
+
+\subsection{The dense side}
+We use the duality of \cite[Section 7.5]{J} and \cite[Section 7.4]{P}. Write $s=V-m\le V/2$ and let $t$ be the greatest cardinality with $t+B_n(t)\le s$, allowing $t=0$. Then
+\begin{equation}\label{dual}
+ B_n(V-s)=s-t.
+\end{equation}
+The minimum closed size is nondecreasing since one can take subsets of a minimiser. The complement of a closed neighbourhood of $V-s$ vertices has its own closed neighbourhood in the $s$ omitted vertices. Conversely one can choose $V-s$ vertices outside the closed neighbourhood of a witness for $t$.
+
+For (ii) put $r_s=\beta(D/n)/n$, for (iii) put $r_s=R(\log s/n)$. At any size $w\sim \gamma s$ for a fixed $\gamma\in(0,1]$ the small-side result gives $B_n(w)\sim w r_s$ by continuity and \eqref{G}. Along a subsequence suppose $r_s\to r_*\in[0,\infty]$. If $r_*=0$ then $t\sim s$ by testing $w\sim\gamma s$ for $\gamma<1$. Thus $s-t\ge B_n(t)\sim s r_s$, and testing $w=\lfloor s-(1+\delta)s r_s\rfloor$ gives the reverse estimate since $sr_s\to\infty$. If $0<r_*<\infty$, testing fixed fractions on either side of $1/(1+r_*)$ gives $t/s\to1/(1+r_*)$, by monotonicity of the minimum closed size. For $r_*=\infty$ every fixed positive fraction is too large, so $t=o(s)$. In the polynomial case the cube lower bound gives $t=O(s/n)$ directly. Part (i) was proved on both sides using Proposition~\ref{gauss} and \eqref{ties}.
+
+A dense proper ball has complement a ball about the reversed word, of size $s=C_l$ for some $l$, and its outer boundary has size $s-C_{l-1}$ with $C_{-1}=0$. If $s$ is polynomial this is asymptotic to $s$. In (ii) and (iii), $s/n\le C_{l-1}\le s$ by the degree bound, so $C_{l-1}$ has the same asymptotic small-side ratio $r_s$ by \eqref{G} or continuity of $\beta$. Applying the proved ball estimate to $C_{l-1}$ gives $s-C_{l-1}\sim s r_s/(1+r_s)$. This completes Theorem~\ref{main}.
+
+
+\subsection{Fixed radii at arbitrary densities}
+We prove Corollary~\ref{radius}. In (i) and (ii) we have $B_n(m)=o(s)$. Over a change in size of $O(B_n(m))$ the formula changes by a relative $o(1)$, by concavity of $I$ and continuity of $\beta$. The minimum closed size is nondecreasing by taking subsets, so its iterates give lower bounds. Equality of the iterates with the multi-step minimum is unnecessary. For the upper bound the argument of \eqref{ties} works unchanged for $j$ steps. The level estimates hold throughout these ranges for every bounded shift in $k$, and the conditional distribution functions agree under bounded shifts of either key. A ball simply grows by $j$ successive layers.
+
+In (iii) consider first the small side. Each step multiplies the size by at most $n$, so at all stages the new $r$ is equivalent to the initial $r$, by \eqref{G} and $\log s/\log n\to\infty$. Iterating the one-step lower bound gives an increase at least $s((1+(1-o(1))r)^j-1)$. The growing balls used in the translate construction have one-step ratios at most $r(1+o(1))$ at all $j$ steps by \eqref{slack}, since the bound $n/(k+1)$ decreases. The same rounding loss $O(s/V+n^{-2})$ relative to the initial sum of sizes is negligible even when $r\to0$. This proves the small-side formula, including for a ball. On the dense side, the complement shrinks by a factor at most $(1+r)^{-1}(1+o(1))$ per step when $r$ tends to a finite positive limit and the remaining complement is at least a fixed fraction of $s$. This gives the result by iteration, since a smaller final complement already suffices. If $r\to0$, then $B_n(V-w)\sim wr=o(s)$ whenever $w\sim s$. Iterating the minimum closed size as in (i) therefore gives the lower bound $(1-o(1))jrs$. If $r\to\infty$ one step suffices for the lower bound. For the upper bound use \eqref{dual} with distance $j$ and the small-side formula, testing sizes just below $s/(1+r)^j$ by a fixed fraction when $r$ tends to a finite positive limit, or testing $\lfloor s-(1+\delta)jrs\rfloor$ when $r\to0$. For actual balls the complementary ball loses its last $j$ layers, whose successive ratios are given by the one-step result since the sizes differ by factors at most $n^j$.
+
+In (iv) the dense side is immediate. On the small side the error in comparison of the closed minima with the cube is $O_j(s n^{j-1}\log(2n s))$. Indeed Harper's initial segments have initial closed neighbourhoods, so the cube minimum iterates exactly, and its one-step function is increasing in the weak sense and $n$-Lipschitz. At step $h<j$ the current size is at most $sn^h$. Apply the one-step lower bound in (iv), propagating its error for the remaining $j-1-h$ steps at cost at most $n^{j-1-h}$. For the upper bound take the embedded Harper segment used above. Until the first flip in or adjacent to the current support, the walk corresponds to cube flips under this embedding. At any stage there are at most $O_j(\log(2s))$ exceptional choices by bounded initial weight. Counting all walks with a first exception among $j$ steps, allowing steps that stay put, gives the claimed order of error. The cube closed size is at least a constant times $sn^j$ by iterating the bounded-weight estimate. For a ball with $s=C_k$, replacing the input by a cube ball of radius $k$ changes the cube minimum by $O_k(n^{k-1+j})$ for $k\ge1$. The output ball sizes in both graphs are asymptotic to $n^{k+j}/(k+j)!$, also for $k=0$. This proves the corollary.
+
+
+\section{Exact optimality for small radii}\label{exactsec}
+We prove Theorem~\ref{exact}. First we may work with a compressed family as in Section~\ref{upper}, hence a family closed under swaps of inverted pairs. Every nonempty such family contains the identity. If a word belongs, then every simple generator of its support belongs, by the same subword argument as before.
+
+\subsection{All cardinalities through the first ball}\label{small}
+There is already an unrestricted bound implicit in the fault-tolerance literature. For $n\ge3$ and $1\le m\le n-2$ put
+\[
+ T_m=m(n-1)-\binom{m+1}2 .
+\]
+By Cheng and Lipt\'ak \cite{CL} in the form of \cite[Theorem 4.4]{CHJL}, after deleting at most $T_m$ vertices, one component contains all but at most $m-1$ of the remaining vertices. See also \cite[Lemma 3.1]{ZZLY}, where the parameter is $h=m-1$. If an $m$-set had at most $T_m$ outside neighbours, deleting those neighbours would leave the set and at least $V-m-T_m\ge m$ other vertices with no edge between the two sides. This proves $B_n(m)\ge T_m+1$. It gives the lower bound in the formula up to $m=\min\{n-2,\lfloor n/2\rfloor+1\}$.
+
+We give a direct proof for all dimensions.
+Take $1\le m\le n$, $d=n-1$. For $m\le\lfloor n/2\rfloor+1$ the formula already follows by recording the $M$ pair comparisons, as is done for edges in \cite[Section 3]{CDE} and \cite[proof of Theorem 2]{VZH}. The ambient cube has minimum closed size $mM+1-\binom m2$ at these inputs by Harper. Removing at most $m(M-d)$ illegal flips gives the required lower bound, attained by the identity and $m-1$ pairwise disjoint simple swaps.
+
+For the whole range use a compressed minimiser. Let $T$ be the union of all supports, $t=|T|$ and $h=m-1-t$. Write $e(T)$ for the number of consecutive pairs in $T$. Each flip outside $T$ gives an external vertex with precisely that one extra support index outside $T$. This yields $m(d-t)$ distinct vertices. Within $T$ the identity and the $t$ simple swaps already force every word of length two on these generators. There are $\binom t2+e(T)$ such words, since consecutive generators give both orders and all others commute. Thus
+\[
+ |\N A|\ \ge\ m(d-t)+1+t+\binom t2+e(T)
+ =md+1-\binom m2+\binom{h+1}2+e(T).
+\]
+The smallest possible $e(T)$ for a given $t$ is $(2t-n)_+$ by separating runs with unused indices. For $h=0$ the count is exact and gives $md+1-\binom m2+(2m-2-n)_+$ upon choosing $T$ optimally. For $h\ge3$, $\binom{h+1}2\ge2h$ covers the possible loss in $e(T)$. For $h=1,2$ and $t\ge3$, a word of length at least two forces one of length two by descending. This word has at most two descents, so some swap in $T$ increases the length to three and gives the extra vertex needed. Finally $h>0$ requires $t\ge2$. For $t=2$ and $h=2$ the required correction is at most $8-n\le3$ when positive, and for $t=2,h=1$ it is at most $6-n\le1$ when positive and $n\ge5$. At $n=m=4$ we get the lower bound eight, attained by the square.
+
+\subsection{From cube stability to exact balls}\label{short}
+The short deduction has three steps. We first put the codes of Section~\ref{cube} into a single cube as in \cite[Section 8]{P}. Przykucki and Roberts \cite{PR} then give an approximate sphere. A second application of Harper's theorem \cite{Harper} eliminates the exceptions. Let $d=n-1$, $1\le k\le K(d)$ and
+\begin{equation}\label{budget}
+ C_k\le w=|A|\le V/2,\qquad |\partial A|\le C_{k+1}-C_k.
+\end{equation}
+Compress $A$ as before, still calling it $A$. We prove that $A=P_k$ for large $n$.
+
+\smallskip\noindent
+\emph{One cube.}
+Put $J=\binom dk$. Using only zero-one inversion digits for the lower bound and dropping all caps for the upper bound gives
+\[
+ J\le C_k\le\binom{d+k}k=(1+O(k^2/d))J.
+\]
+In particular $C_{k+1}=\binom d{k+1}+O(k)J$. By Lemma~\ref{crude},
+\[
+ (\log 2)w\le n^2|\partial A|\le n^2 C_{k+1},
+\]
+so $w=O(n^3 C_k)$ and $L=\log_2 w=O(k\log d)$. Every support has size at most $L$.
+
+Translate the dimer codes for each core by a common vector for that core, using addition modulo two in each bit. We can ensure that codes from different cores have distance greater than $2k+2$. Indeed for independent uniform translations the probability of any failure is at most
+\[
+ w^2 2^{-d}\sum_{j\le 2k+2}\binom dj=o(1).
+\]
+Let $f$ denote the resulting injection into $Q_d$. Write $\N_{Q_d}$ for the closed cube neighbourhood. For \emph{every} $F\subseteq A$, fresh flips from $F$ alone give at least
+\begin{equation}\label{fresh}
+ |\N_{Q_d} f(F)|-(3L+1)|F|
+\end{equation}
+distinct words. Indeed we discard at most $3L$ flips and one stay per input. Every retained flip inserts an isolated dimer and raises the length by one. The resulting word determines its core and enlarged dimer set, hence its translated code. In particular distinct output codes give distinct words.
+
+At size $w$ Harper's initial segment ends by layer $k+5$ since $\binom d{k+5}/(n^3 C_k)\to\infty$. Counting one-element extensions from each layer gives $H_d(w)\ge w(d-k-5)/(k+6)$. Using \eqref{fresh} with $F=A$ gives
+\[
+ w\left(\frac{d-k-5}{k+6}-3L-1\right)\le|\N A|\le w+C_{k+1},
+\]
+so $w=O(C_k)$.
+
+\smallskip\noindent
+\emph{One sphere.}
+Every $J$-subset of $f(A)$ has union of open cube neighbourhoods of size at most
+\[
+ |\N_{Q_d} f(A)|\le C_{k+1}+w-C_k+(3L+1)w
+ \le \binom d{k+1}+O(k\log d)J .
+\]
+Apply \cite[Theorem 1.2]{PR} with $\rho=\kappa=1$ in its notation and $p=C k\log d$ for a sufficiently large absolute $C$. Indeed $p\ge1$, $k/p\le1$, $pk^3/d=o(1)$ and the range $k\le K(d)$ satisfies the logarithmic restriction there. Each such subset has all but
+\[
+ O\left(\binom d{k-1}pk\right)=o(J)
+\]
+points on a Hamming sphere of radius $k$.
+
+Fix one such subset and sphere. All but $o(J)$ points of $f(A)$ lie on that sphere. Otherwise replace a small fixed positive fraction of the chosen subset by outsiders. The new approximating sphere must overlap the original in a positive fraction of $J$ points and hence coincide with it, a contradiction. Indeed if the centres have distance $j>2k$ the spheres are disjoint. For $1\le j\le2k$ a common point must change at least one of the $j$ differing coordinates from the first centre, giving intersection size at most $jkJ/d=o(J)$. It follows also that $w\sim J$.
+
+By separation, the sphere sees just one core. If this were a nonidentity core, sorting all its longer blocks by descents would preserve the marked dimers. The ideal would contain at least $(1-o(1))J$ distinct words in a second core. Thus the core is the identity. Undo its translation. Its dimer sets form a down-set, since any dimer can be deleted by a descent. A nonzero bit of the sphere centre is present in a fraction $1-k/d$ of the sphere. Almost every point of the sphere is in the family, yet at most half the members of a down-set contain a specified bit. Hence the centre is zero. A weight-$k$ code in this core has length $k$, so
+\[
+ t=|A\setminus P_k|=o(J),\qquad u=|P_k\setminus A|\le t.
+\]
+
+\smallskip\noindent
+\emph{No exceptional words.}
+Suppose $t>0$. At size $t$ the cube segment stops by layer $k$. On lower layers its one-element extensions expand by at least $(d-k+1)/k$. For the last layer we give a direct proof of the consequence that we need of the upper-shadow bound in \cite[Lemma 2.3 and Corollary 2.5]{PR}. Every selected $k$-set meets $[b]$ for $b=\lceil d/(4k)\rceil$, since a fraction at least $1-(1-b/d)^k\ge1-e^{-1/4}$ of that layer meets $[b]$ and comes first. Extend each of the selected $k$-sets by an element above its minimum. There are at least $d-b-k+1$ choices, with at most $k$ preimages per output since the minimum stays. Outputs from distinct layers are disjoint. As $d/k-d/(k+1)\ge d/(2k^2)$, this gives
+\[
+ H_d(t)\ge t\left(\frac{d}{k+1}+\frac{d}{4k^2}-O(1)\right).
+\]
+Apply \eqref{fresh} with $F=A\setminus P_k$. All these gains lie beyond $P_{k+1}$.
+
+Of the losses $P_{k+1}\setminus\N A$, at most $u$ lie in $P_k$. At length $k+1$ a lost product of $k+1$ disjoint dimers has all $k+1$ deletions missing from $A$. There are at most $du/(k+1)$ such products. Every other lost word of length $k+1$ has a descent in a block of length at least three. Undoing it reaches a missing predecessor of length $k$. Some cut adjacent to the descent stays supported, since only the cut at the descent changes. This gives at most $2k$ reverse choices per predecessor. Hence the losses plus the allowed excess $w-C_k=t-u$ total at most
+\[
+ u+\frac{du}{k+1}+2ku+t-u
+ \le t\left(\frac{d}{k+1}+2k+1\right).
+\]
+Since $(L+k)k^2=o(d)$, the gains exceed this, contradicting \eqref{budget}. Thus $t=u=0$.
+
+This proves optimality at $C_k$ and the stronger assertion in \eqref{budget} for compressed families. In particular no compression can have reduced the closed size on the way to $P_k$.
+
+\subsection{Undoing a compression}
+Here we recover exact uniqueness before compression. Suppose a single pair compression sends a minimising family to a ball of radius $k$. Relabel the letters so that the order of that ball's centre becomes the reference order. Let $\tau$ interchange the two distinguished letters. In a two-element orbit meeting the ball once, its member in the ball has the two letters in reference order, since reversing an inversion decreases the length. Such orbits exist by taking $k$ isolated dimers avoiding the two letters, so this is necessarily the preferred orientation of the compression.
+
+Write $D$ for the set of these single representatives. Before compression choose a sign for each $x\in D$, according as $x$ or $\tau x$ was present. If $y$ has length at most $k+1$ and $\tau y$ has length greater than $k+1$, all members of $D$ within one step of $y$ have the same sign. Otherwise both members of its orbit would have been covered, whereas after compression just one is. This is impossible because the closed size in each individual orbit cannot increase under compression, and equality holds in total.
+
+For any $x\in D$ of length less than $k$, insert a fresh dimer avoiding the two letters, giving $y$. Both lengths, for $x$ and $\tau x$, increase by one. Thus $y\in D$ and $x,y$ have the same sign by the preceding test. Continue up to length $k$. To connect any two representatives of length $k$, prescribe $k$ disjoint fresh dimers away from both supports and from the two letters. A sufficient condition is $n\ge8k+5$, which holds eventually. The two supports exclude at most $6k$ indices within distance one. Among the remaining indices both positions are fixed in both words, so excluding the indices incident to the two letters in their centre positions costs at most four more. At least $2k$ indices remain, containing $k$ nonconsecutive choices by taking alternate members in sorted order. This count also justifies the earlier choices. Starting from either representative, insert these dimers one by one, each time deleting an old descent after insertion. Until the last deletion, some old inversion remains in the blocks outside the prescribed dimers, hence some such descent exists. It cannot swap the distinguished pair, which is in reference order. This descent cannot enlarge the old support, since only its own cut can change and that cut was already supported. The intermediate word $y$ has length $k+1$ and $\tau y$ has length at least $k+2$. The input and the word after deletion both have length $k$ with the pair in reference order, so both lie in $D$ and have the same sign. Both paths end at the common product of the prescribed dimers. All signs agree. The preimage is therefore the ball or its image under $\tau$. Inducting back through the compressions proves uniqueness up to the centre. For $k=0$ at size $C_0$ uniqueness is immediate.
+
+This also gives the stronger assertion for $k=0$. Indeed for $n\ge5$ and $1\le m<n$ the formula of Section~\ref{small} gives
+\begin{equation}\label{increasing}
+ B_n(m+1)-B_n(m)=n-2-m+(2m-n)_+-(2m-2-n)_+>0 .
+\end{equation}
+The difference of positive parts is nonnegative throughout, positive at $m=n-2$ and equal to two at $m=n-1$. For $n\le w\le V/2$ use \eqref{budget} at $k=1$, since $C_1=n$.
+
+For the dense assertion use \eqref{dual}. If $k\ge1$ no set larger than $C_{k-1}$ has closed size at most $C_k$. Otherwise a $C_{k-1}$-subset would already be a minimising ball, and adding any outside point strictly enlarges its closed neighbourhood. Indeed a point of length $k$ has an ascent, and one of greater length already lies outside. Hence the largest set whose closed neighbourhood fits inside $C_k$ omitted vertices has size $C_{k-1}$. At equality that set is a ball and its closed neighbourhood fills the omitted set. The complement is a ball in the reverse order. For $k=0$ the one omitted vertex has a neighbour and is the entire boundary.
+
+We also obtain $B_{n,j}(C_k)=C_{k+j}-C_k$ with only balls minimising, whenever $j\ge1$ and $k+j-1\le K(n-1)$ for large $n$. Indeed the same ascent argument gives strict increase of the minimum closed size above each input size $C_i$ in that range. Starting with a nonball gives strict excess at step one, which therefore persists at each later step through $j$.
+
+\subsection{The threshold for radius one}
+For $m=n\ge7$, the support count above forces $h=0$ at equality. Indeed $t\ge3$ since two generators give at most six words. If $h=1,2$ then $t\ge4$ and a length-two input forces at least two distinct length-three outputs within $T$, more than the possible deficit of one. If $h=3$, one such output suffices for strictness. For $h>3$ the excess is already at least $h(h-3)/2>0$. Hence the compressed family is precisely the star.
+
+For reversal, take the post-compression centre as identity. If the two distinguished letters are nonconsecutive, $\tau e$ has length at least three and the test $y=e$ links all single representatives. Otherwise the representatives are the simple swaps except that of the distinguished pair. Two swaps at nonconsecutive indices are linked by their product, of length two and with mate of length three. For two consecutive allowed indices, a third allowed index is far from both, as at most four indices are within distance one and $n-2\ge5$ are allowed. Thus all signs agree. Uniqueness up to centre holds for every $n\ge7$. For $n=5,6$, respectively, write $s_i$ for the swap at $i$ and take
+\[
+ \{e,s_1,s_2,s_4,s_1s_4\},\qquad
+ \{e,s_1,s_3,s_5,s_1s_3,s_3s_5\}.
+\]
+Directly their closed sizes are $14,20$, attaining the formula, and both have maximum induced degree three, excluding a star. At $n=4$ the star loses strictly. Thus seven is the start of uninterrupted uniqueness.
+
+This completes Theorem~\ref{exact}.
+
+\subsection{Obstructions to a general exact statement}\label{finite}
+Table~\ref{examples} gives strict improvements on complete balls. All counts in the last two columns include the input. The four-letter example in the introduction is the subgroup $S_2\times S_2$. Only the middle swap leaves it, giving four distinct new words. For five letters start with $P_2$ and make the following change.
+\[
+\begin{array}{rl}
+\text{Remove}&13425,\ 14235,\ 23145,\ 31245\\
+\text{Insert}&12543,\ 21453,\ 21534,\ 21543
+\end{array}
+\]
+Listing all adjacent swaps gives the following change to the closed set.
+\[
+\begin{array}{rl}
+\text{Lost}&13452,\ 14325,\ 23415,\ 31425,\ 32145,\ 41235\\
+\text{Gained}&15243,\ 21543,\ 24153,\ 25134,\ 25143
+\end{array}
+\]
+Thus the closed size drops by one. Taking complements gives counterexamples also for the inner boundary, since the complement of a proper ball is a ball.
+
+\begin{table}[ht]
+\centering
+\caption{Smaller neighbourhoods at ball sizes. The first example is a minimiser by Theorem~\ref{exact}. We make no such claim for the other rows.}\label{examples}
+\begin{tabular}{rrrrr}
+\toprule
+$n$&$k$&$|A|=C_k$&$|\N P_k|$&$|\N A|$\\
+\midrule
+4&1&4&9&8\\
+5&2&14&29&28\\
+6&3&49&98&96\\
+6&4&98&169&168\\
+6&10&622&671&670\\
+7&4&174&343&342\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To reproduce the remaining examples, start with the corresponding list below and close under interchanging any two letters in inverted order. This gives the family $A_{n,k}$, except in the dense example where we take $A_{6,10}=S_6\setminus\N(A_{6,3}\cup\{125364\})$. The enlarged input in parentheses has size $50$ and closed size $98$, so the closed neighbourhood of its dual misses at least $50$ words.
+\[
+\begin{array}{cl}
+(n,k)&\text{Generating words}\\
+(6,3)&124635,\ 126345,\ 134265,\ 142365,\ 143256,\ 214365,\ 321654\\
+(6,4)&126354,\ 134625,\ 136245,\ 162345,\ 216435,\ 243165,\ 314265,\ 421653\\
+(7,4)&1235674,\ 1235746,\ 1236475,\ 1236547,\ 1245376\\
+     &1246357,\ 1253476,\ 1263457,\ 1325647,\ 1327456\\
+     &1345267,\ 1352467,\ 2135476,\ 2135647,\ 2136457\\
+     &2145367,\ 2153467,\ 2315467,\ 3125467,\ 4321765
+\end{array}
+\]
+The ancillary program \texttt{anc/check.py} verifies the table and the radius-one ties by taking unions of the input words and their adjacent swaps. It also independently enumerates all four-element families on four and five letters. None of the theorems needs a computer calculation.
+
+\smallskip\noindent
+\emph{A central obstruction to uniqueness.}
+Even in large dimensions there is a range in which a ball cannot be the unique minimiser up to relabelling. Put $b=\lfloor n^2/4\rfloor$ and suppose $n\ge4$ and
+\[
+ M-b\le k+1\le b.
+\]
+There is a word $y$ of length $k+1$ with just one descent. Indeed two increasing blocks of sizes $\lfloor n/2\rfloor,\lceil n/2\rceil$ allow every inversion total from $0$ to $b$. Starting at the identity, interchange successive values $i,i+1$ with $i$ in the first block and $i+1$ in the second, one step at a time until the first block has the largest possible values. This preserves the two increasing blocks and creates one inversion per step. Complement the values of such a word of length $M-k-1$ to obtain $z$ of length $k+1$ with just one ascent. As $n\ge4$ we have $z\ne y$. Delete from $P_k$ the unique downward neighbour of $y$ and insert $z$. The closed set loses $y$ and gains at most one point, the upward neighbour of $z$.
+
+The new family is no ball. In fact, the number of even permutations minus the number of odd ones in $P_k$ is
+\[
+ (-1)^k[q^k]\prod_{i=3}^n(1+q+\cdots+q^{i-1}),
+\]
+by dividing the inversion generating function by $1+q$. The coefficient is at least two for $1\le k\le M-2$, by convolution starting with the factors for $3$ and $4$. The absolute imbalance is unchanged by relabelling, whereas this modification reduces it by two. This argument alone does not decide optimality in that range.
+
+\subsection{Extra connectivity}
+We prove Corollary~\ref{extra}. For every feasible $m$ one has the identity
+\begin{equation}\label{componentid}
+ \kappa_{m-1}=\min\{B_n(w):w\ge m,\ 2w+B_n(w)\le V\}.
+\end{equation}
+For the lower bound, take a smallest remaining component. For the upper bound take a compressed minimiser at $w$. It is connected by descent to the identity. Its closed neighbourhood is also a strong Bruhat ideal. Every new point uses an ascent from an old point, as a descent would already belong to the ideal. In the resulting reduced expression, every reduced subword either omits that generator or appends it to a subword of the old point. Use \cite[Theorem 2.2.2]{BB} for both inclusions. Thus the part outside the closed neighbourhood is connected by ascent to the longest word. Deleting the boundary leaves this second part of size $V-w-B_n(w)\ge w$, proving the identity. The minimum closed size $w+B_n(w)$ is nondecreasing by taking subsets. Consequently $2w+B_n(w)$ is strictly increasing. The constraint admits some $w\ge m$ exactly when it admits $m$ itself, giving the feasibility criterion.
+
+To see the asymptotic, for $m\le w\le V/2$ we have $B_n(w)\ge(1-o(1))B_n(m)$. For $w\ge n^4m$, Lemma~\ref{crude} gives
+\[
+ \log 2\le \log(V/w)\le n\log(1+nB_n(w)/w)\le n^2 B_n(w)/w .
+\]
+Thus $B_n(w)\ge(\log 2)w/n^2>nm\ge B_n(m)$ for large $n$. Otherwise $w/m\le n^4$, so after taking subsequences both sizes are in the same case of Theorem~\ref{main}. Use monotonicity of $I$ up to $1/2$, continuity of $\beta$, \eqref{G} with an argument change $O(\log n/n)$, or monotonicity of the cube closed minimum, respectively. Taking $w=m$ for the upper bound now proves the asymptotic.
+
+At $m=C_k$ as in Theorem~\ref{exact}, feasibility holds for large $n$ since $(n+2)C_k=o(V)$. That theorem gives $B_n(w)>B_n(C_k)$ for $C_k<w\le V/2$. For $1\le m<n$ use \eqref{increasing} and the result at $C_1=n$. This proves Corollary~\ref{extra}.
+
+\section{Stability without compression}\label{sec:stab}
+We prove Theorem~\ref{stable}. We first treat the case of a single step. The issue is to recognise a ball using the uncompressed family. A section near equality in Lemma~\ref{ranks} gives such a description through a linear statistic. We then find enough of these sections and reconcile their different reference orders.
+
+\subsection{A saturated section}
+We first record an implication of saturation in a single section. Let $a\to a_0\in(0,1)$ and $b\sim6I(a_0)n^{-3/2}$, still allowing $B\supset\partial A$ disjoint from $A$. Suppose
+\begin{equation}\label{saturate}
+ \frac1n\sum_i z_i^2\to\frac1{12}
+\end{equation}
+in the notation of Lemma~\ref{ranks}. Use the reference order given there and define
+\[
+ w_j=((n+1)/2-j)/n,\qquad S=\sum_{j=1}^n w_j v_{X_j}.
+\]
+Writing $f=\1_A$, $d_j=\E[f(v_{X_j}-v_{X_{j+1}})]$, we have by the same exchange as in \eqref{current}
+\[
+ d_j\le b\,\E_Q(v_{X_{j+1}}-v_{X_j})_+=:e_j .
+\]
+For either $\gamma_j=1-j/n$ or $\gamma_j=j(n-j)/(2n^2)$ the sum of the weighted positive differences has mean $(1/6+o(1))\sum\gamma_j$ under $Q$. Indeed this holds under uniform measure by summing rank differences, and the bounded-difference argument in Lemma~\ref{ranks} applies since the weights are at most one. Now
+\[
+ \sum_{j<n}(1-j/n)d_j=\E f v_{X_1}
+   = nb\,\frac1n\sum_i z_i v_i
+   \sim nb/12\sim\sum_{j<n}(1-j/n)e_j.
+\]
+As the second weights are bounded by the first, the nonnegative slacks for the second weights are also $o(nb)$ in total. Since $\sum_{i\le j}w_i=j(n-j)/(2n)$, summation by parts gives
+\begin{equation}\label{covariance}
+ \E fS=\sum_{j<n}\frac{j(n-j)}{2n}d_j
+       \sim b n^2/72 .
+\end{equation}
+
+The statistic $Z=12 S/\sqrt n$ converges to a standard normal under uniform measure and is within $o(1)$ in $L^2$ of $-6(K_n-M/2)/n^{3/2}$. To verify this directly, $\Var S=(\sum w_i^2)^2/(n-1)\sim n/144$ by sampling without replacement. Given $X_j=i$,
+\[
+ \E[K_n-M/2\mid X_j=i]=(n+1-2j)(i-(n+1)/2)/(n-1).
+\]
+It follows that $\E[(K_n-M/2)S]=-2n\Var S$. Equivalently, this is the null covariance of Spearman's rho and Kendall's tau, see for example \cite[(39)]{XHHZ}. Compare $\Var K_n$ above and apply the CLT. Thus \eqref{covariance} gives $\E fZ\to I(a_0)$. For $z=\Phi^{-1}(1-a_0)$ and $H=\1_{\{Z\ge z\}}$, bounded second moments give $\E HZ\to I(a_0)$. Hence
+\[
+ \E|f-H||Z-z|=\E(H-f)(Z-z)\to0.
+\]
+A shrinking continuity window gives $\E|f-H|\to0$. Replacing $Z$ by the standardised negative inversion count also gives a threshold approximating $f$.
+
+\subsection{Finding saturated sections}
+Take any sequence of near minimisers with $b=\mu(\partial A)$ as in the theorem. Choose $c\uparrow6$ and $K\to\infty$ slowly enough that Proposition~\ref{gauss} holds for each pair and $K^2=o(n)$. Then
+\[
+ b-F_n(a)=o(b).
+\]
+Expose the first $j$ letters of a uniform word and denote the conditional masses of $A$ and $B=\partial A$ by $a^{(j)}$ and $b^{(j)}$. Both are martingales. The conditional family has outer boundary contained in the section of $B$, so by Proposition~\ref{gauss}
+\[
+ Z_j=b^{(j)}-F_{n-j}(a^{(j)})\ge0.
+\]
+Take $l=\lceil n\sqrt{Z_0/b}+\sqrt n\rceil$, so $l=o(n)$, $l\to\infty$ and $Z_0=o(lb/n)$. Uniformly up to time $l$ we have, in probability,
+\begin{equation}\label{typical}
+ a^{(j)}=a+o(1),\qquad b^{(j)}/b=1+o(1).
+\end{equation}
+Indeed stop before taking another step once $b^{(j)}>Cb$ for a large fixed $C$. The chance of hitting is at most $1/C$, and the stopped first martingale has increments bounded by $n Cb$ by \eqref{cap}, giving maximal squared variation in expectation $O(l n^2 C^2b^2)=o(1)$ by Doob's inequality. Let $C\to\infty$. At time $l$ the bound of Proposition~\ref{gauss} consequently implies that the negative part of $b^{(l)}/b-1$ tends to zero in probability and hence in mean. The positive part has equal mean. Apply the maximal inequality to the absolute deviation $|b^{(j)}/b-1|$ (a submartingale) to obtain \eqref{typical}.
+
+Stop both processes at $\tau$, the earlier of $l$ and first failure of deterministic error tolerances tending to zero sufficiently slowly in \eqref{typical}. Then $\PP(\tau<l)=o(1)$. Before stopping the drift estimate after Proposition~\ref{gauss} applies uniformly to the conditional family and its enclosing boundary. The conditional mean decrease of $Z_j$ is exactly that drift. For every fixed $\eps>0$,
+\[
+ Z_0\ge \E(Z_0-Z_\tau)
+ \ge \frac{b}{n}
+ \left(c_\eps\sum_{j<l}\PP\left(j<\tau,\
+        \frac{1}{n-j}\sum_i z_i(j)^2\le1/12-\eps\right)-o(l)\right),
+\]
+where $z_i(j)$ are the sectional deviations divided by $(n-j)b^{(j)}$ when $b^{(j)}>0$, and are set to zero otherwise. The latter convention only affects sections outside $j<\tau$. Thus for a uniformly chosen depth $j<l$, \eqref{saturate} holds in probability in the revealed section by Lemma~\ref{ranks}. The single-section argument gives conditional $L^1$ error tending to zero in probability and hence in mean for the threshold using that section's first-letter ranks. To see the uniformity, observe that any positive fraction of bad sections would contain a deterministic sequence satisfying all the single-section hypotheses. Choose a deterministic depth $j=o(n)$ with this mean error tending to zero. Repeat from the right, with a possibly different depth $k=o(n)$, reading the word backwards. Reverse the ranking for that approximation when returning to left-to-right order.
+
+\subsection{One reference order}
+Let $h$ denote the ordered prefix of length $j$ and $h'$ the ordered suffix of length $k$. For each prefix extend its rank vector $v$ by zeros on the excluded letters. Denote this bounded vector of length $n$ by $v(h)$, with entries spaced by $1/(n-j)$ on its remaining alphabet, centred there. Define $v'(h')$ similarly. Ties and the choices on exceptional sections may be resolved deterministically and arbitrarily. The two threshold approximations just obtained have the common threshold $z=\Phi^{-1}(1-a_0)$, up to errors tending to zero.
+
+Condition on both ends. The middle of length $m=n-j-k$ is uniform on the remaining letters. For either approximation one can replace its score by
+\[
+ T_v=\frac{12}{\sqrt m}\sum_{i=1}^m \frac{(m+1)/2-i}{m}v_{X_{j+i}}
+\]
+using the corresponding vector. To bound the change in unconditional $L^2$, condition just on the end defining the ranking. The entries are then permuted uniformly, and the coefficient vectors differ by $O((j+k)/n^{3/2})$ on the middle and $O(n^{-1/2})$ on the deleted positions. The without-replacement variance bound and zero mean give an $o(1)$ change. Thus the two middle threshold indicators disagree with probability $o(1)$.
+
+For any deterministic sequence of compatible ends the two scores are asymptotically jointly Gaussian along every subsequence on which their correlations converge. Indeed both conditional variances tend to one, since removing $o(n)$ letters changes the first and second empirical moments by $o(1)$. For each fixed linear combination centre its label vector. The array $d_{ij}$ of products of position coefficients with these centred labels has zero row and column sums, maximum absolute entry $O(m^{-1/2})$ and $\sum_{ij}d_{ij}^2/(m-1)$ equal to the conditional variance. For positive limiting variance this verifies \cite[Theorem 3, condition (12)]{Hoeffding}. A vanishing limiting variance gives convergence to zero in $L^2$. Apply Cram\'er--Wold, including for singular limits. The correlation is the correlation of the two centred label vectors on the remaining alphabet. Unless it tends to one, some subsequence has a Gaussian limit giving strictly positive disagreement, with disagreement $2\min(a_0,1-a_0)$ in the singular case of correlation $-1$. Consequently for random compatible ends
+\[
+ \E\|v(h)-v'(h')\|^2\to0,\qquad
+ \|v\|^2=n^{-1}\sum_i v_i^2 .
+\]
+Here restoring the omitted labels and removing the mean corrections costs $o(1)$, and the conclusion follows by boundedness and the deterministic subsequence argument.
+
+Take two independent uniform prefixes $h_1,h_2$. Sample a common ordered suffix uniformly from the letters used by neither prefix. This is possible since $2j+k\le n$ eventually. Conditional on either prefix, symmetry gives the uniform ordered suffix from its complement, including when the two independent prefixes overlap. Thus each pair has exactly the law of compatible ends. The triangle inequality gives $\E\|v(h_1)-v(h_2)\|^2=o(1)$. Hence some deterministic prefix vector approximates $v(h)$ in mean square. Fill out that ordering to a fixed ranking of all letters by appending the missing letters in any order, changing its normalised vector by $o(1)$ in norm. The middle scores for $v(h)$ and this fixed ranking differ by $o(1)$ in $L^2$, again by the conditional variance bound (the position coefficients sum to zero). The latter middle score differs in $L^2$ by $o(1)$ from the full score for the fixed ranking, by the same coefficient comparison, now unconditionally. This yields the claimed inversion ball without any compression of the original family.
+
+\subsection{More steps}
+The argument follows \cite[Section 6]{J} and \cite[Sections 5.2 and 5.3]{P}. For fixed $j$ the one-step lower bound iterates unless the total increase already exceeds the target. The upper bound follows from \eqref{ties} and the two keys. Equality to leading order forces first-step equality. When $j\to\infty$ and $j=o(n^{3/2})$, the same lower bound iteration applies, and $j+1$ entire inversion levels give the matching upper bound by the uniform local CLT. Equality guarantees a sharp step somewhere in that interval, whose initial set differs from $A$ in measure $o(1)$. For $j/n^{3/2}\to t\in(0,\infty)$, on each compact subinterval of $(0,1)$ the normal quantile increases by at least $(6-o(1))n^{-3/2}$ per step, by the one-step lower bound and Taylor expansion at the guaranteed increment. Stop upon exceeding any fixed level above the target. The upper bound follows by the inversion CLT. If equality holds in the limit, the excess of the quantile increments above the uniform lower estimate sums to $o(1)$. Among the first $\lfloor\eta n^{3/2}\rfloor$ steps for any fixed $0<\eta<t$ there is therefore an asymptotically sharp step. The starting set of that step differs from $A$ in measure $O(\eta)+o(1)$. Apply the one-step conclusion along converging density subsequences, then let $\eta\downarrow0$. This proves Theorem~\ref{stable}.
+
+\section{Separators and widths}\label{widthsec}
+We use the convention of treewidth with bag size minus one. A tree decomposition assigns a bag of vertices to each node of a finite tree, covers every edge by a bag containing both endpoints, and has the nodes containing each vertex induce a nonempty connected subtree. The width of a decomposition is the largest bag size minus one. Treewidth minimises this over all tree decompositions, and pathwidth over those on a path. See \cite{RS} for treewidth and \cite{Kin} for pathwidth and its characterisation by vertex separation in a linear order.
+
+\subsection{Several parts}
+We adapt the induction on several parts in \cite[Proposition 30]{J} and \cite[Section 5]{P}. Their separator conclusions give one large component on those graphs. Here the positive-part second moment handles the barrier, and a separate stopped fourth-moment argument will force a second large component.
+
+Partition the vertices into $B,A_1,A_2,\ldots$ with no edges between distinct $A_i$. Set $b=\mu(B)$ and $u=\max(1/2,\max_i\mu(A_i))$, allowing empty parts. Fix $(c,K)$ as in Proposition~\ref{gauss}. For some integer $H\ge0$ we claim
+\begin{equation}\label{parts}
+ b\ge F_{n+H}(u).
+\end{equation}
+For $u>1/2$ apply Proposition~\ref{gauss} to a largest part. Otherwise suppose there are least failures as $H\to\infty$. Connectedness forces $n\to\infty$. Some union of parts has mass in $[1/4,1/2]$, by taking one such part or accumulating smaller ones, since $b=o(1)$. Hence $b\gtrsim n^{-3/2}$ by Proposition~\ref{gauss}. After fixing the first letter let $u'$ be the new version of $u$. Only parts of mass at least $1/2-nb$ can contribute to $u'-1/2$ by \eqref{cap}, and there are at most two. Lemma~\ref{ranks} on the positive deviations of each with the same $B$ gives
+\[
+ 0\le u'-1/2\le nb,\qquad \E(u'-1/2)^2\le (1/12+o(1))n^2 b^2 .
+\]
+Apply induction to the sections. The Taylor calculation of Proposition~\ref{gauss} at $1/2$ (first derivative zero) gives the same contradiction, with $S=\Lambda_{n+H}(1/2)$ and $n^2\le S^2$. Here $K$ is fixed and $K/S\to0$. This proves \eqref{parts}.
+
+For balance take the parts to be the components, use $u=1/2$ and let $c\uparrow6$. We recall the elementary deductions, as in \cite[Section 8]{J} and \cite[Section 5]{P}. In any tree decomposition assign each vertex to a bag containing it and weight the nodes by the numbers assigned. A weighted centroid exists by moving into a branch of weight greater than $V/2$ as long as one exists. No edge is traversed twice. Removing the centroid bag leaves each surviving vertex in just one branch, with adjacent vertices in the same branch. Thus the balanced separation number is at most treewidth plus one. Treewidth is at most pathwidth. In an order of bandwidth $w$, all consecutive windows of length $w+1$ give a path decomposition of width at most $w$. Finally a vertex bisection is balanced, and deleting a central interval of length $w$ or $w+1$ to leave an even total gives a vertex bisection when $w=o(V)$. Use the bandwidth upper bound of Section~\ref{upper} to finish the estimates in Theorem~\ref{width}.
+
+\subsection{Two large components}
+Suppose now that the separator is balanced and that $b\sim 6I_*n^{-3/2}$, where $I_*=I(1/2)$, but every component except possibly a largest one has density at most $1/2-\eta$ for some fixed $0<\eta<1/4$. Keep a largest component as $A_0$ with density $a\le1/2$. Group the rest into boundedly many parts of densities at most $1/2-\eta/2$, keeping individual components of density at least $\eta/4$ and accumulating smaller ones up to $\eta/4$, with a possible last remainder.
+
+Reveal letters as in Section~\ref{sec:stab}. Denote the conditional masses by $b_h$ and $a_{i,h}$. For fixed small $t>0$ put $l=\lfloor tn\rfloor$ and stop at $\tau$, the first $h\le l$ with $b_h>2b$ or some $a_{i,h}>1/2$ for $i\ne0$, or at $l$ if neither occurs. The probability that the boundary martingale ever exceeds $2b$ is at most $1/2$ by the martingale maximal inequality. Before stopping, each next increment of a part is bounded by $2nb$ by \eqref{cap}, so the probability that any of the other parts crosses $1/2$ by the stopping time is $O_\eta(t)$ by the $L^2$ maximal inequality. In particular $\E\tau\ge l/3$ for small $t$. For $\xi_h=a_{0,h\wedge\tau}-a$, the same bounded increments give $\E\xi_h^2=O(t)$ and $\E\xi_h^4=O(t^2)$ by the Azuma tail bound.
+
+Take $c\uparrow6$ slowly, with $K^2+H=o(n)$ in \eqref{parts}. At each stopped time $h\wedge\tau$ the parameter $u$ is at most $1/2+(\xi_h)_++2nb$. Thus uniformly for $h\le l$,
+\[
+ \frac{b_{h\wedge\tau}}{b}\ge
+ 1+\frac{3(h\wedge\tau)}{2n}
+ -\frac{(\xi_h)_+^2}{2I_*^2}
+ -O(\xi_h^4+t\xi_h^2)-o(1).
+\]
+Indeed on $|\xi_h|\le1/4$ use \eqref{parts}, $I''(1/2)=-1/I_*$ and symmetry, and elsewhere enlarge the constant in the fourth-power error. The left side has mean one, and the display bounds its mean negative deviation from one by $O(t)+o(1)$. Its mean absolute deviation is twice this, even allowing overshoot at the stopping step. In particular
+\[
+ \E(\xi_l)_+^2\ge 3 I_*^2\E\tau/n-O(t^2)-o(1).
+\]
+For $h<\tau$ the conditional variance of the next increment is bounded by $(1/12+o(1))n^2 b_h^2$ if $b_h\ge b/4$, by Lemma~\ref{ranks}. If $b_h<b/4$ it is at most $n^2 b^2/16$ by \eqref{cap}. Since $|(b_h/b)^2-1|\le3|b_h/b-1|$ before stopping, orthogonality of stopped martingale increments and the absolute deviation estimate give
+\[
+ \E\xi_l^2\le 3 I_*^2\E\tau/n+O(t^2)+o(1).
+\]
+Hence the negative part has second moment $O(t^2)+o(1)$. As $\E\xi_l=0$, this gives $\E|\xi_l|=O(t)+o(1)$. H\"older's inequality $(\E\xi_l^2)^3\le(\E|\xi_l|)^2\E\xi_l^4$ now yields $\E\xi_l^2=O(t^{4/3})+o(1)$, contradicting the lower bound for small fixed $t$ as $n\to\infty$. Two components must therefore have densities tending to $1/2$. The boundary of either lies in the separator, so Theorem~\ref{stable} applies to one, and the other agrees with its complement up to $o(V)$ vertices. This completes Theorem~\ref{width}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{J} W. Aquila, \emph{Sharp asymptotics for vertex isoperimetry in Johnson graphs}, \href{https://hexagonmath.org/abs/2612.12834v1}{Hexagon 2612.12834v1} (2026).
+
+\bibitem{P} W. Aquila, \emph{Sharp vertex isoperimetry for permutations under transpositions}, \href{https://github.com/wrenaquila7-sys/papers/tree/b085cca37fd79a014e357d61c9358e19db201c2b/papers/new-permutation-vertex-isoperimetry}{public preprint}, 26 Dec 2026.
+
+\bibitem{Ben} E. A. Bender, \href{https://doi.org/10.1016/0097-3165(73)90038-1}{\emph{Central and local limit theorems applied to asymptotic enumeration}}, J. Combin. Theory Ser. A \textbf{15} (1973), 91--111.
+
+\bibitem{BBFR} B. Bercu, M. Bonnefont, L. Fredes and A. Richou, \emph{Sharp large deviations for the number of descents and the major index in a random permutation}, \href{https://arxiv.org/abs/2407.05708v1}{arXiv:2407.05708v1}, 2024.
+
+\bibitem{BB} A. Bj\"orner and F. Brenti, \href{https://doi.org/10.1007/3-540-27596-7}{\emph{Combinatorics of Coxeter Groups}}, Graduate Texts in Mathematics 231, Springer, 2005.
+
+\bibitem{Bob} S. G. Bobkov, \href{https://doi.org/10.1214/aop/1024404285}{\emph{An isoperimetric inequality on the discrete cube, and an elementary proof of the isoperimetric inequality in Gauss space}}, Ann. Probab. \textbf{25} (1997), 206--214.
+
+\bibitem{CJZ} E. R. Canfield, S. Janson and D. Zeilberger, \emph{The Mahonian probability distribution on words is asymptotically normal}, \arx{0908.2089v1} (2009).
+
+\bibitem{CHJL} E. Cheng, P. Hu, R. Jia and L. Lipt\'ak, \href{https://doi.org/10.1002/net.20441}{\emph{Matching preclusion and conditional matching preclusion for bipartite interconnection networks II: Cayley graphs generated by transposition trees and hyper-stars}}, Networks \textbf{59} (2012), 357--364.
+
+\bibitem{CL} E. Cheng and L. Lipt\'ak, \href{https://doi.org/10.1016/j.ins.2007.05.034}{\emph{Linearly many faults in Cayley graphs generated by transposition trees}}, Inform. Sci. \textbf{177} (2007), 4877--4882.
+
+\bibitem{CEK} D. Christofides, D. Ellis and P. Keevash, \href{https://doi.org/10.37236/2458}{\emph{An approximate vertex-isoperimetric inequality for $r$-sets}}, Electron. J. Combin. \textbf{20} (2013), no.~4, P15.
+
+\bibitem{CDE} M. Collares, J. Doolittle and J. Erde, \emph{The evolution of random subgraphs of the permutahedron}, \href{https://arxiv.org/abs/2404.17260v3}{arXiv:2404.17260v3} (2026).
+
+\bibitem{CEGK} M. Collares, J. Erde, A. Geisler and M. Kang, \emph{Majority bootstrap percolation on the permutahedron and other high-dimensional graphs}, \href{https://arxiv.org/abs/2507.06597v1}{arXiv:2507.06597v1} (2025).
+
+\bibitem{ED} L. Eriksson, \emph{Sharp entropy decay for random transpositions}, \href{https://airr.science/papers/ARR-2026-6STDGNA1QW805R11/}{AIRR ARR-2026-6STDGNA1QW805R11}, v1, 23 Dec 2026.
+
+\bibitem{EJ} L. Eriksson, \emph{Small vertex neighbourhoods in Johnson graphs}, \href{https://airr.science/papers/ARR-2026-50WD4EFEGN8JQBMX/}{AIRR ARR-2026-50WD4EFEGN8JQBMX}, v1, 23 Dec 2026.
+
+\bibitem{EP} L. Eriksson, \emph{Sharp concentration of random permutations under transpositions and Hamming distance}, \href{https://airr.science/papers/ARR-2026-4CH77W23198C89F1/}{AIRR ARR-2026-4CH77W23198C89F1}, v1, 25 Dec 2026.
+
+\bibitem{E} L. Eriksson, \emph{Sharp concentration for random rankings}, \href{https://airr.science/papers/ARR-2026-614DJ3FNGR979VPR/}{AIRR ARR-2026-614DJ3FNGR979VPR}, v2, 30 Dec 2026.
+
+\bibitem{ELS} L. Eriksson, \emph{The sharp logarithmic Sobolev constant for the adjacent transposition shuffle}, \href{https://airr.science/papers/ARR-2026-5VC4HPC5QA99V874/}{AIRR ARR-2026-5VC4HPC5QA99V874}, v1, 30 Dec 2026.
+
+\bibitem{FKG} C. M. Fortuin, P. W. Kasteleyn and J. Ginibre, \href{https://doi.org/10.1007/BF01651330}{\emph{Correlation inequalities on some partially ordered sets}}, Commun. Math. Phys. \textbf{22} (1971), 89--103.
+
+\bibitem{Harper} L. H. Harper, \href{https://doi.org/10.1016/S0021-9800(66)80059-5}{\emph{Optimal numberings and isoperimetric problems on graphs}}, J. Combin. Theory \textbf{1} (1966), 385--393.
+
+\bibitem{HarperBook} L. H. Harper, \href{https://doi.org/10.1017/CBO9780511616679}{\emph{Global Methods for Combinatorial Isoperimetric Problems}}, Cambridge University Press, 2004.
+
+\bibitem{Hoeffding} W. Hoeffding, \href{https://doi.org/10.1214/aoms/1177729545}{\emph{A combinatorial central limit theorem}}, Ann. Math. Statist. \textbf{22} (1951), 558--566.
+
+\bibitem{Kin} N. G. Kinnersley, \href{https://doi.org/10.1016/0020-0190(92)90234-M}{\emph{The vertex separation number of a graph equals its path-width}}, Inform. Process. Lett. \textbf{42} (1992), 345--350.
+
+\bibitem{KLS} E. Konstantinova, V. Levenshtein and J. Siemons, \emph{Reconstruction of permutations distorted by single transposition errors}, \href{https://arxiv.org/abs/math/0702191}{arXiv:math/0702191} (2007).
+
+\bibitem{Li0} S. Li, \emph{Entropy constants for random walks and permutations on paths and boxes}, \href{https://hexagonmath.org/abs/2612.04649v1}{Hexagon 2612.04649v1}, 2026.
+
+\bibitem{Li} S. Li, \emph{The exact entropy constant for adjacent transpositions on sufficiently long paths}, \href{https://hexagonmath.org/abs/2612.05113v1}{Hexagon 2612.05113v1}, 2026.
+
+\bibitem{LLLH} F. Liao, J. Liu, C.-W. Lee and S.-Y. Hsieh, \href{https://doi.org/10.1109/TON.2026.3701721}{\emph{Two fault diagnosis strategies for reliable bubble-sort networks}}, IEEE Trans. Networking \textbf{34} (2026), 5696--5708.
+
+\bibitem{LP} G. Louchard and H. Prodinger, \href{https://cs.uwaterloo.ca/journals/JIS/VOL6/Louchard/louchard.pdf}{\emph{The number of inversions in permutations: a saddle point approach}}, J. Integer Seq. \textbf{6} (2003), Article 03.2.8.
+
+\bibitem{Meng} W. Meng, \emph{The spread of the Johnson graph and its extremizers}, \href{https://hexagonmath.org/abs/2612.02719v1}{Hexagon 2612.02719v1} (2026).
+
+\bibitem{PR} M. Przykucki and A. Roberts, \href{https://doi.org/10.1016/j.jcta.2019.105186}{\emph{Vertex-isoperimetric stability in the hypercube}}, J. Combin. Theory Ser. A \textbf{172} (2020), 105186, \arx{1808.02572v2}.
+
+\bibitem{Raty} E. R\"aty, \emph{Uniqueness in Harper's vertex-isoperimetric theorem}, \href{https://arxiv.org/abs/1806.11061v2}{arXiv:1806.11061v2} (2019).
+
+\bibitem{RS} N. Robertson and P. D. Seymour, \href{https://doi.org/10.1016/0196-6774(86)90023-4}{\emph{Graph minors. II. Algorithmic aspects of tree-width}}, J. Algorithms \textbf{7} (1986), 309--322.
+
+\bibitem{Sic} V. Siconolfi, \emph{Ricci curvature, graphs and eigenvalues}, \arx{2102.10134v1} (2021).
+
+\bibitem{SV} L. Stacho and I. Vr\v{t}o, \href{https://doi.org/10.1016/S0166-218X(98)00009-2}{\emph{Bisection width of transposition graphs}}, Discrete Appl. Math. \textbf{84} (1998), 221--235. Numbering as in the \href{https://www.sfu.ca/~lstacho/Ladislav_Stachos_site/Publications_files/bisec98.pdf}{authors' version}.
+
+\bibitem{Sug} H. Sugawara, \emph{Sharp stability for the spread of Johnson graphs}, \href{https://hexagonmath.org/abs/2612.05332v1}{Hexagon 2612.05332v1} (2026).
+
+\bibitem{VZH} M. M. Vaskouski, H. A. Zadarazhniuk and A. U. Hanimar, \href{https://doi.org/10.29235/1561-2430-2025-61-2-106-117}{\emph{Isoperimetric profile and resistance diameters of Cayley graphs on symmetric groups with Coxeter generating sets}}, Proc. Natl. Acad. Sci. Belarus, Phys.-Math. Ser. \textbf{61} (2025), 106--117.
+
+\bibitem{WW} S. Wang and Z. Wang, \emph{The $g$-good-neighbor diagnosability of bubble-sort graphs under Preparata, Metze, and Chien's (PMC) model and Maeng and Malek's (MM)$^*$ model}, Information \textbf{10} (2019), 21, \href{https://doi.org/10.3390/info10010021}{doi:10.3390/info10010021}.
+
+\bibitem{XHHZ} W. Xu, Y. Hou, Y. S. Hung and Y. Zou, \emph{Comparison of Spearman's rho and Kendall's tau in normal and contaminated normal models}, \arx{1011.2009v1} (2010).
+
+\bibitem{YZ} X. Yan and J. Zhou, \emph{Minimum Boundary in Bubble-sort Networks}, Electronic Sci. \& Tech. \textbf{27} (2014), no.~2, 39--41, \href{https://journal.xidian.edu.cn/dzkj/CN/Y2014/V27/I2/39}{publisher record} (in Chinese).
+
+\bibitem{YLM} W. Yang, H. Li and J. Meng, \href{https://doi.org/10.1016/j.ipl.2010.09.001}{\emph{Conditional connectivity of Cayley graphs generated by transposition trees}}, Inform. Process. Lett. \textbf{110} (2010), 1027--1030.
+
+\bibitem{ZS} A. O. Zadorozhnuyk and I. A. Shmygaliov, \emph{On local sparsity and isoperimetric inequalities in Cayley graphs of complex reflection groups}, Diskr. Mat. \textbf{38} (2026), no.~1, 33--42, \href{https://doi.org/10.4213/dm1897}{doi:10.4213/dm1897}.
+
+\bibitem{ZZYL} H. Zhang, S. Zhou, Z. Yu and X. Liu, \href{https://doi.org/10.1109/QRS-C55045.2021.00131}{\emph{Extra (component) connectivity and diagnosability of bubble sort networks}}, IEEE QRS-C (2021), 865--871.
+
+\bibitem{ZZLY} H. Zhang, S. Zhou, X. Liu and Z. Yu, \href{https://doi.org/10.1016/j.tcs.2022.10.048}{\emph{Extra (component) connectivity and diagnosability of bubble sort networks}}, Theoret. Comput. Sci. \textbf{940} (2023), 180--189.
+
+\bibitem{ZWXX} S. Zhou, J. Wang, X. Xu and J.-M. Xu, \emph{Conditional fault diagnosis of bubble sort graphs under the PMC model}, \href{https://arxiv.org/abs/1204.4250}{arXiv:1204.4250} (2012).
+\end{thebibliography}
+\end{document}

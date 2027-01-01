@@ -1,0 +1,1584 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[width=159mm,height=248mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Sharp minima for noncentral hyperplane sections at fixed volume and directional variance},
+  pdfauthor={Wren Aquila},
+  pdfsubject={Convex geometry and probability, January 2027},
+  pdfkeywords={hyperplane sections, directional variance, power concavity, log-concavity, regular simplex, 52A38, 52A40, 60E15}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\vol}{vol}
+\newcommand{\dd}{\,\mathrm{d}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\renewcommand{\datename}{\textit{Dated}}
+\title[Sharp noncentral section minima]{Sharp minima for noncentral hyperplane sections at fixed volume and directional variance}
+\author{Wren Aquila}
+\date{January 2027}
+\subjclass[2020]{Primary 52A38. Secondary 52A40, 60E15}
+\keywords{Hyperplane sections, directional variance, power concavity, log-concave densities, regular simplex}
+
+\begin{document}
+\begin{abstract}
+We determine the least hyperplane section area at each distance from the
+centroid among convex bodies of given dimension, volume and variance in
+the normal direction. We classify all minimizing section profiles when
+the minimum is positive. Under central symmetry, as the distance increases,
+the minimizer passes from a cylinder through truncated double cones to
+a full double cone. The departure from the cylinder is continuous in
+dimensions two through five and discontinuous in every dimension from
+six on. Exactly two profiles tie at the jump. This gives a sharp
+fixed-dimensional refinement of the even
+log-concave bound of Jakimiuk, Murawski and Nayar.
+Without symmetry a full cone minimizes from \(\sqrt{n/(n+2)}\) to
+\(\sqrt{(n+2)/n}\) directional standard deviations in dimension \(n\).
+A unique truncated cone profile minimizes at smaller positive distances.
+In the log-concave limit we obtain the sharp pointwise lower envelope
+and in particular \(f\ge e^{-2}\) on \([-1,1]\) for every
+log-concave density of mean zero and variance one, with interior limits
+at support endpoints. We also record the upper envelopes in fixed
+dimension, which extend known log-concave cases. Combining the cone
+bound with the central
+theorem of Ambrus and \mbox{G\'argy\'an} gives the global minimum for the
+regular simplex at every positive distance through the inradius
+in dimensions four and higher. K\"onig settled dimensions two and three.
+\end{abstract}
+\maketitle
+
+\section{The section problem}\label{sec:intro}
+
+Let \(K\subset\R^n\), \(n\ge2\), be a convex body of volume \(V\) and centroid zero.
+Fix a unit vector \(\theta\), let \(\sigma^2\) be the variance of
+\(\langle X,\theta\rangle\) for \(X\) uniform in \(K\), and write
+\[
+ A(d)=\vol_{n-1}\{x\in K:\langle x,\theta\rangle=d\}.
+\]
+We ask for the minimum of \(A(d)\) with \(n,V,\sigma\) and \(d\) fixed.
+Reversing \(\theta\) allows us to take \(d\ge0\).
+We treat the problem both with and without the condition \(K=-K\).
+
+For symmetric bodies the minimizing profiles run from a constant
+section area to that of a double cone. Between them are double cones
+with their two tips cut off. The question of how much to cut off has
+a different answer on the two sides of a critical dimension. For example,
+in dimension five, at \(d/\sigma=3\sqrt3/8\) the cylinder still minimizes
+and the optimal taper begins continuously there. In dimension six, a
+truncated double cone has already overtaken the cylinder at this distance.
+The relative advantage is only about \(2.36\) parts per million.
+Theorem~\ref{th:sym} locates the switch and lists all minimizing profiles
+while the minimum is positive.
+For general bodies the family is simpler. One truncated cone suffices
+at each strictly positive distance before the full cone takes over
+(Theorem~\ref{th:gen}). The last positive value has a separate use for
+a fixed body, the regular simplex (Theorem~\ref{th:simplex}).
+
+\subsection{Densities and units}
+For a length \(r>0\) put
+\begin{equation}\label{eq:profile}
+ f(x)=\frac rV A(rx).
+\end{equation}
+This is the density of \(\langle X,\theta\rangle/r\), of mean zero and
+variance \(\sigma^2/r^2\). By the Brunn--Minkowski inequality applied in
+parallel hyperplanes, \(f^{1/(n-1)}\) is concave on its support.
+Throughout, densities have interval support, are zero outside its closure
+and take the limit from within at every finite endpoint. This convention
+matters. On a supporting plane a facet contributes its full area.
+Indeed compactness gives the upper limit bound for section areas by
+outer approximation of the end section, and interpolation with an
+interior section gives the lower limit bound.
+
+Conversely, any such centered density is realized with the prescribed
+\(V,\sigma\) if its variance is \(\sigma^2/r^2\). For \(x\) in the
+closed support of \(f\), use at height \(rx\) a closed ball
+(a singleton if \(f(x)=0\)) of radius
+\[
+ \left(\frac{V f(x)}{r\omega_{n-1}}\right)^{1/(n-1)}
+\]
+centered on the axis, where \(\omega_{n-1}\) is the unit ball volume
+in dimension \(n-1\). All other fibers are empty.
+Concavity of the radius gives convexity, and
+integration verifies the three prescribed quantities. Even densities
+give centrally symmetric bodies. In particular a uniform density gives
+a cylinder. A nonconstant affine radius on the positive half of an even profile
+gives a truncated or full double cone. In this construction a transverse
+dilation can put the covariance in scalar form, preserving
+the normalized profile but generally changing the volume.
+
+For each positive density value \(y\) define the transform
+\begin{equation}\label{eq:psi}
+ \psi(y)=y^{1/p},\quad p=n-1,\quad 2\le n<\infty,
+ \qquad\text{or}\qquad \psi(y)=\log y,\quad n=\infty .
+\end{equation}
+For finite \(n\) set \(\psi(0)=0\) by continuity.
+The parameter \(n\) may be real in the density results. We require
+that \(f>0\) on the interior of its support and that \(\psi(f)\) be
+concave there. We call a profile
+\emph{affine} when this transform is affine there. For finite \(n\) the
+support is bounded, since a positive concave function on a ray is
+nondecreasing along the ray and no positive power of it is integrable.
+Write \(\F_n\) and \(\G_n\) for the classes of centered probability
+densities on \(\R\) satisfying this condition, with the symmetry and
+variance specified in the table. The last two columns give the
+corresponding units in \eqref{eq:profile}.
+\[
+\begin{array}{c|c|c|c}
+ \text{class} &\text{variance of }f & r & \text{argument of } f\\ \hline
+ \G_n\ \text{(even)}&1&\sigma& z=d/\sigma\\
+ \F_n\ \text{(general)}&v=n/(n+2)&\sigma/\sqrt v&t=\sqrt v\,d/\sigma
+\end{array}
+\]
+Here \(v=1\) for \(n=\infty\). Thus a density bound becomes an area
+bound on multiplying by \(V/r\).
+
+\subsection{Previous work and scope}\label{sec:credit}
+Barlow and Marshall \cite[Theorem 4.3.1]{BM} gave sharp pointwise
+bounds for log-concave densities on the positive half-line with a
+prescribed moment. Apply their formulas (4.20) and (4.21) with moment
+order two to the density \(F=2f\) on that half-line for \(f\in\G_\infty\).
+Their lower bound at \(z=1\) gives exactly
+\[
+                   f(1)\ge e^{-\sqrt2}/\sqrt2 .
+\]
+Their upper extremizer for \(z>1\) is exponential on \([0,z]\) with
+second moment one. It is nonincreasing precisely for \(z\ge\sqrt3\),
+including the uniform limit. Thus their result also gives the entire
+even log-concave maximum from \(\sqrt3\) on. Sarkadi
+\cite[Theorems 1 and 2, Remarks 1--6]{Sarkadi} used crossings for
+distribution functions and interval probabilities at mean zero and
+variance one and discussed extensions to other transforms. For log-concave
+densities and \(t\ge0\), the sharp lower and upper bounds on the
+distribution function at \(t\) are respectively the infimum over
+log-affine densities on intervals and the supremum over two-sided
+exponentials. These are the logarithmic families of
+Theorem~\ref{th:gen} and Proposition~\ref{prop:max}, allowing
+reflections and one-sided limits.
+
+For general log-concave densities the \emph{upper} envelope at every
+offset is due to Feng, Guntuboyina, Kim and Samworth
+\cite[supplement, Proposition S3 and (S27)]{FGKS}. Their proof also
+gives the two families of extremizers. See Samworth
+\cite[Lemma 3.2(a)]{Sam} for the inner formula and a tail estimate,
+and Gaxiola, Melbourne, Pigno and Pollard \cite[Theorem 1.1]{GMPP}
+for a variance inequality giving the same sharp inner bound.
+Section~\ref{sec:max} includes these comparisons to give the
+fixed-dimensional upper envelopes alongside the minima.
+
+Taking \(\phi(x)=x^2\) in Fradelizi \cite[Theorems 6--8]{Fr} gives the
+central minimum and maximum below, as well as the unrestricted peak
+bounds. For the geometric statements and the earlier work of Hensley and
+Ball see \cite[Introduction, Theorems 1 and 2, Corollaries 1--3]{Fr}.
+The plateau with a full tail occurs in \cite[Lemma 7]{Fr}, and
+\cite[Proposition 6]{Fr} allows the peak of the double cone to move.
+The sharp support bounds for bodies are due to Milman and Pajor \cite{MP}
+under symmetry and to Kannan, Lov\'asz and Simonovits \cite{KLS} in
+general, see \cite[Part III, Introduction]{FT}. Fradelizi
+\cite[Part III, Propositions 8--10]{FT} proves them by comparison, with
+the equality cases and functional versions.
+Letwin and Yaskin \cite[Theorem 5]{LY} compare a displaced
+section with the largest parallel section using a support distance.
+Li \cite[Theorems A and B]{Li} determines sharp ratios to the central
+value under symmetry, in arbitrary codimension. For hyperplanes the
+central height varies in our problem. Its unique minimizing profile is
+uniform. For \(0<z\le\sqrt3\) the uniform ratio is one and the sharp
+ratio in \cite{Li} is strictly smaller, so multiplying the two separate
+lower bounds loses sharpness.
+
+Melbourne, Tkocz and Wyczesany \cite[Theorem 2 and Remark 15]{MTW}
+obtained the even log-concave lower value at \(\sqrt3\) and asked for
+the intermediate values. Jakimiuk, Murawski and Nayar
+\cite[Theorems 1 and 2]{JMN} determined the entire even log-concave
+infimum by minimizing over standardized truncated exponentials, with
+both end regimes. Their localization step \cite[Lemma 3]{JMN}, also used
+in \cite{MTW}, leaves densities with a plateau followed by a truncated
+exponential, and \cite[Proposition 6]{JMN} removes the plateau.
+Lemma~\ref{lem:steep} plays this part here.
+Their uniform range \([0,c_0]\), \(c_0\simeq0.63217\),
+is already sharp in every dimension by taking a cylinder.
+We give a different reduction, prove the one-turn description and
+classify all minimizers in the positive range. We determine the sharp
+minimum in each fixed dimension.
+The finite-dimensional improvement is strict precisely on
+the interval in Corollary~\ref{cor:nest}.
+
+Related moment problems use piecewise affine transforms too. See
+Eskenazis, Nayar and Tkocz \cite[Theorem 7]{ENT} for even log-concave
+moments, Eitan \cite[Theorem 1]{Eit} for moment ratios of marginals,
+and the Information Theory Collaboration \cite[Lemmas 2--4 and
+Theorem 1]{ITC} for a truncated-cone comparison of first absolute
+moments under a slab constraint. For sharp probability bounds see
+Pinelis \cite[Theorem 2.5]{Pin}, Grechuk and Zabarankin
+\cite[Theorem 2.1]{GZ} and Wicoff
+\cite[Theorem 1]{Wic}. For each \(d>0\), Wicoff minimizes the mass
+of \((0,d)\) over log-concave laws of mean zero and variance one.
+The unique minimizer is a standardized truncated exponential whose
+truncation parameter increases strictly with \(d\).
+The derivative of that minimum is the density of the interval optimizer
+at the moving endpoint \cite[Section 7]{Wic}. At one standard
+deviation this optimizer is still finitely truncated, whereas our
+pointwise minimizer in Corollary~\ref{cor:exp} has an infinite tail.
+The same paper also gives a short route to the logarithmic case of
+Lemma~\ref{lem:general} once the family has been identified
+(Remark~\ref{rem:wic}).
+
+\paragraph{What is not proved.}
+The general bounds optimize over bodies. Where the minimum is positive
+we list all minimizing one-dimensional profiles, including the two at a
+symmetric switch when \(n>23/4\). A profile need not determine a body,
+as transverse shears show. We do not solve the prescribed-distance problem for the
+cube or the higher-codimension section problem. For the regular simplex
+we give no new maximum theorem and make no assertion about the largest
+section beyond the inradius.
+
+\subsection{The comparison principle}
+We record the elementary argument underlying the proofs, in the spirit
+of \cite[Lemmas 1 and 2]{Sarkadi} and \cite[Lemma S4]{FGKS}.
+Two distinct densities agreeing in moments of degrees \(0,\ldots,k-1\)
+must have at least \(k\) sign changes in their difference. Otherwise
+multiply the difference by a polynomial with simple roots at the
+switches, choosing the sign to make the integral positive. Zero sets
+can be ignored, placing a root anywhere in a gap. If mass and mean
+agree and the signs are \(-,+,-\), the monic quadratic gives a
+strictly smaller second moment for the first density.
+On the positive half-line equal mass and second moment require at least
+two changes, by the same argument with \(x^2-c^2\) at a switch \(c\).
+The two-switch quadratic argument is \cite[Lemma 2]{Sarkadi}. For the
+half-line test see \cite[Lemma 19]{ENT} with exponents \(0\) and \(2\),
+or \cite[Lemma 4]{JMN} after even reflection.
+Continuity on the support interior and our endpoint convention turn
+almost everywhere agreement into equality.
+
+The key use of this test at a minimum is to match a \emph{slope}, as in
+the argument of Chen \cite[p.~3]{Chen} at the mean of a log-concave density.
+At an interior observation take a supporting line above the concave
+transform. If an affine candidate has this slope, a value at or below
+the candidate puts the entire density below it on the candidate's
+support. Only the ends are left for sign changes. Steeper slopes
+require an extra comparison, with a plateau and a full tail in the
+even case and with one arm of a two-sided cone in the general case.
+
+\section{The symmetric minimum}\label{sec:sym}
+
+On the positive half-line write \(F=2f\), so that \(F\) has mass and
+second moment one. The transform \(\psi(F)\) must be nonincreasing
+and concave. These conditions suffice, by the triangle inequality
+applied to the even extension.
+
+For \(k=1/(n-1)\), with \(k=0\) for \(n=\infty\), put
+\[
+ W_\lambda(y)=
+ \begin{cases}
+ (1-k\lambda y)^{1/k}& k>0,\quad 0\le\lambda\le1/k,\\
+ e^{-\lambda y}& k=0,\quad 0\le\lambda<\infty,
+ \end{cases}
+ \qquad 0\le y\le1 .
+\]
+Normalize \(W_\lambda\) to a probability density \(\rho_\lambda\) on
+\([0,1]\). Put \(q=\int_0^1 y^2\rho_\lambda(y)\dd y\),
+\(b=q^{-1/2}\) and
+\begin{equation}\label{eq:F}
+ F_\lambda(z)=b^{-1}\rho_\lambda(z/b)\,\one_{[0,b]}(z),
+ \qquad f_\lambda(x)=\tfrac12 F_\lambda(|x|).
+\end{equation}
+The subscript \( * \) denotes the last member. Thus \(F_0\) is
+uniform on \([0,\sqrt3]\), and
+\[
+ B_n=\sqrt{\frac{(n+1)(n+2)}2},\qquad
+ F_*(z)=\frac n{B_n}(1-z/B_n)^{n-1}\quad(0\le z\le B_n)
+\]
+in finite dimension. For \(n=\infty\) take \(B_\infty=\infty\) and include
+\(F_*=\sqrt2\,e^{-\sqrt2 z}\), the limit as \(\lambda\to\infty\).
+
+Define the offset function
+\begin{equation}\label{eq:T}
+ T(\lambda)=b\,
+ \frac{\int_0^1 y(1-y^2)W_\lambda(y)^{1-k}\dd y}
+      {\int_0^1 (1-y^2)W_\lambda(y)^{1-k}\dd y}.
+\end{equation}
+At \(k=1\) the power zero means the constant one. The endpoint values of \(T\) are
+\begin{equation}\label{eq:ends}
+ z_0=\frac{3\sqrt3}{8},\qquad
+ z_1=B_n\frac{n+4}{(n+2)^2}\quad(n<\infty),\qquad
+ z_1=\frac1{\sqrt2}\quad(n=\infty).
+\end{equation}
+
+\begin{theorem}[Symmetric minimum]\label{th:sym}
+For \(0\le z\le\sqrt3\) all minimizers of \(f(z)\) in \(\G_n\)
+are as follows.
+\begin{enumerate}
+\item If \(2\le n\le23/4\), then \(T\) is strictly increasing.
+The minimizer is \(f_0\) through \(z_0\), then \(f_\lambda\) with
+\(T(\lambda)=z\) for \(z_0<z<z_1\), then \(f_*\) from \(z_1\) on.
+The parameter varies continuously and the minimizer is unique.
+\item If \(23/4<n\le\infty\), then \(T\) decreases strictly to a
+single minimum and then increases strictly. On the increasing branch
+there is a unique interior \(\lambda_c\) with
+\begin{equation}\label{eq:jump}
+ T(\lambda_c)=\tau_n,\qquad F_{\lambda_c}(\tau_n)=1/\sqrt3 .
+\end{equation}
+Here the first equation defines \(\tau_n\), and \(0<\tau_n<z_0\).
+The minimizer is \(f_0\) for \(z<\tau_n\). At \(\tau_n\) exactly
+\(f_0\) and \(f_{\lambda_c}\) minimize. For \(\tau_n<z<z_1\)
+the unique minimizer is \(f_\lambda\) with \(T(\lambda)=z\) on the
+increasing branch. From \(z_1\) on it is uniquely \(f_*\).
+\end{enumerate}
+Above \(\sqrt3\) the minimum is zero.
+\end{theorem}
+
+The profiles in \eqref{eq:F} vary continuously in \(L^1\), including
+the limits. Indeed they converge pointwise off the limiting endpoints,
+and the integrals of their minima with the limiting density tend to one
+by dominated convergence. Thus six is the first integer dimension with
+a discontinuous departure from the cylinder as the offset increases.
+The minimum \emph{value} is continuous at the switch.
+To indicate the size of the effect, write \(m_n(z)=\min_{f\in\G_n} f(z)\).
+For the tying truncated double cone the ratio of end radius to central
+radius is \(1-k\lambda_c\). The final column compares the minimum at
+\(z_0=0.6495190528\ldots\) with the cylinder.
+\[
+\begin{array}{c|ccc}
+ n&\tau_n&1-k\lambda_c&1-\sqrt{12}\,m_n(z_0)\\ \hline
+ 6 &0.64948825&0.97740110&0.000002357\\
+ 10&0.64636677&0.86391626&0.002185467
+\end{array}
+\]
+These are rounded illustrations. The file \texttt{anc/switches.py}
+encloses them by rational bisection. No numerical approximation enters
+the proof.
+
+\subsection{Reduction to the affine family}\label{sec:plateau}
+For the even support bounds see \cite[Part III, Proposition 9(2)]{FT}.
+The following uniform comparison is the argument of \cite[Lemma 3]{MTW}.
+A nonincreasing density supported on \([0,b]\) has second moment at most \(b^2/3\)
+by a single crossing with the uniform law, strictly unless uniform.
+Thus every \(F\) reaches \(\sqrt3\). Only the uniform can have it as
+an endpoint. For now take \(0\le z\le\sqrt3\) interior relative to the
+half-line. At zero use the horizontal supporting line.
+
+Write \(\psi(F_\lambda)(x)=C-sx\) on its support. The slope magnitude
+\(s\) increases continuously from zero to that of \(F_*\). Indeed it
+is continuous, including the exponential limit by integration after
+rescaling the interval to \([0,\lambda]\). Equal slopes for two members would
+order them on their common support, allowing only one sign change.
+Distinct parameters give distinct members by the ratio of the two
+endpoint values, or by the log drop. The same crossing argument shows
+that if the supporting slope for \(F\) is \(-s\), then
+\(F(z)\ge F_\lambda(z)\), with equality only for \(F=F_\lambda\).
+In fact a smaller or equal value forces \(F\le F_\lambda\) on
+\([0,b]\), leaving just a possible right extension.
+
+\begin{lemma}\label{lem:steep}
+If the slope of a supporting line at \(z\) is more negative than the
+slope for \(F_*\), then \(F(z)>F_*(z)\).
+\end{lemma}
+\begin{proof}
+Use a comparison density \(Q\) with a plateau on \([0,c]\), followed
+by a full tail whose transform is \(C-sx\), continued to zero density
+or to infinity. To parametrize these densities, start at height one
+with a plateau of length \(l\ge0\) and append \((1-x)_+^p\) or
+\(e^{-x}\) in the distance \(x\) from the join. Normalize mass and
+second moment. At \(l=0\) this gives \(F_*\). As \(l\to\infty\)
+the raw mass is \(l+O(1)\) and the raw second moment integral is
+\(l^3/3+O(l^2)\). Thus \(c\to\sqrt3\), the plateau height tends to
+\(1/\sqrt3\), and the standardized tail length or scale tends to zero.
+In particular \(s\to\infty\).
+
+Here too \(s\) increases strictly. For two equal tail slopes the
+difference of the transforms is constant on the common plateau,
+monotone between the joins and constant on overlapping tails. Any
+extension past a zero continues the sign there. If one tail ends
+before the other join, its terminal sign likewise persists. This
+allows at most one change, a contradiction. Continuity gives the claim.
+
+Choose \(l>0\) to match the supporting slope. We first show
+\(\psi(F(z))\ge C-sz\), using the \emph{extended} line also for
+\(z<c\). A value at or below this line gives \(F\le Q\) on the
+whole tail and precludes extension past its finite zero. On the
+plateau \(F\) is nonincreasing. At most one sign change is possible,
+forcing \(F=Q\). In this case a strictly negative supporting slope
+can occur only at or after the join, where equality with the line holds.
+
+It remains to compare this line with the one at \(l=0\). For logarithms
+this comparison is already in the proof of \cite[Proposition 6]{JMN}
+for every \(z\) in \([0,\sqrt3]\), where \(e^{C-sz}/2\) is denoted
+\(h_z(l,\infty)\). At \(z=\sqrt3\) it is Claim 3 in the proof of
+\cite[Theorem 2]{MTW}. We give a common argument for powers and logarithms.
+Differentiate in \(l>0\), writing derivatives as primes on \(C,s\).
+These parameters are smooth by integration. Test the differentiated
+mass and second moment identities with \(x^2-c^2/3\), holding the test
+polynomial fixed at the current \(c\). The plateau term integrates to
+zero. The boundary contributions cancel at the join by continuity
+and vanish at the outer end. On the tail the derivative of \(Q\) in
+\(l\) equals \((C'-s'x)(-\partial_x Q)/s\). The density
+\(-x\partial_x Q\) has mass one and second moment three by parts.
+For \(Z\) with this density we obtain
+\[
+ C'=s'\frac{3-c^2/3}{\E Z-(c^2/3)\E(1/Z)} .
+\]
+The denominator is positive since \(Z\ge c\), and the ratio is
+strictly larger than \(\sqrt3\) since \(\E Z<\sqrt3\) and
+\(\E(1/Z)>1/\sqrt3\). Thus \(C-sz\) increases strictly with \(l\)
+for each \(z\le\sqrt3\), by integration and strict increase of \(s\).
+Taking the limit at zero proves the lemma.
+\end{proof}
+
+\subsection{The offset attached to a slope}
+Lemma~\ref{lem:steep} and the preceding comparison reduce minimization
+to \eqref{eq:F}, including the possible boundary competitor at
+\(\sqrt3\), which is already in the family. We can therefore minimize
+\(C(s)-sz\) over a compact interval of slopes.
+
+For a member with positive finite endpoint height, the moment equations
+determine \(C,b\) smoothly in \(s\). In fact their derivative columns
+are the moments of \(h(x)\dd x\) and \(F_\lambda(b)\delta_b\), where
+\(h=(\psi^{-1})'(C-sx)>0\). Testing with \(b^2-x^2\) and then with
+1 gives invertibility. The same test polynomial, fixed at the current
+endpoint, removes the boundary term when differentiating in \(s\).
+Consequently
+\begin{equation}\label{eq:slope}
+ C'(s)=\frac{\int_0^b x(b^2-x^2)h(x)\dd x}
+              {\int_0^b (b^2-x^2)h(x)\dd x}=T(\lambda).
+\end{equation}
+The weight \(h\) is proportional to \(F_\lambda^{1-k}\), giving
+\eqref{eq:T}. Integrating at the uniform and full power laws gives
+\eqref{eq:ends}, using
+\(\int_0^1 y^j(1-y)^a\dd y=j!/\prod_{i=1}^{j+1}(a+i)\)
+for integers \(j\ge0\) and \(a>-1\). For \(k=0\) rescale by
+\(\lambda\) and use the exponential moments. In particular
+\(z_0<1/\sqrt2\le z_1<\sqrt3\), since in finite dimension
+\(z_1^2=(n+1)(n+4)^2/(2(n+2)^3)\).
+
+At zero, \(\partial_\lambda W_\lambda=-y\). Differentiating
+\eqref{eq:T} gives
+\begin{equation}\label{eq:start}
+ \left.\frac{d}{d\lambda}\log T\right|_0
+ =\frac18-(1-k)\left(\frac8{15}-\frac38\right)
+ =\frac{19k-4}{120}.
+\end{equation}
+To see what this derivative detects, let \(s_*\) be the terminal slope
+magnitude. The uniform law is optimal as long as
+\[
+ z\le\inf_{0<s\le s_*}\frac{C(s)-C(0)}{s}.
+\]
+The secant slope tends to \(z_0\) at zero and is the average of \(C'\)
+from \(0\) to \(s\). When \(k<4/19\), \eqref{eq:start} makes a
+secant slope strictly less than \(z_0\). The infimum is then attained
+at a positive \(s\), giving a tie before \(z_0\).
+
+For \(k=0\) the infimum above is \(c_0\), by the formula in
+\cite[Theorem 2(c)]{JMN}, and a tie at an interior member already follows
+from \cite[Theorem 2]{JMN}.
+Indeed the limiting secant slopes at the uniform and Laplace ends are
+\(3\sqrt3/8\) and \(\log(\sqrt6)/\sqrt2\). The second is smaller,
+since \(\log6<9/5<3\sqrt6/4\). It is strictly above \(c_0\), since
+\(c_0<1/\sqrt2\) and the Laplace law is not optimal at \(c_0\).
+Thus the infimum is attained in the interior.
+
+The next lemma controls all the
+secants and settles the borderline \(k=4/19\), or \(n=23/4\).
+
+\subsection{A derivative with at most one change of sign}\label{sec:turn}
+\begin{lemma}\label{lem:turn}
+On the open parameter interval, \(T'>0\) if \(k\ge4/19\).
+If \(0\le k<4/19\), the derivative vanishes exactly once,
+changing from negative to positive.
+\end{lemma}
+\begin{proof}
+We express the sign in terms of the raw second moment and endpoint
+height. With \(q,\rho=\rho_\lambda\) as in \eqref{eq:F}, put
+\[
+ m=\int_0^1 y\rho(y)\dd y,\quad h=\rho(1),\quad
+ x=q^{-1}-3,\quad Y=\frac{\lambda}{1-k\lambda}.
+\]
+The variable \(x\) starts at zero and has strictly positive derivative.
+Indeed \(dq/d\lambda\) is minus the covariance under \(\rho\) of \(y^2\)
+and \(y/(1-k\lambda y)\), both strictly increasing. For integer \(n\)
+the monotonicity of \(q\) is also \cite[Lemma 4(1)]{ITC}, with their end
+ratio \(1-k\lambda\). Write
+\[
+ A=2+(1+k)x,\qquad B=12+6x+(1+k)x^2.
+\]
+Integrating \(((1-k\lambda y)\rho)'=-(1+k)\lambda\rho\) in \(y\)
+against \(1-y\), \(y(1-y)\) and \(y\), respectively, gives
+\begin{align*}
+ \rho(0)&=1+(1+k)\lambda-(1+2k)\lambda m,\\
+ m&=\frac{1+(1+3k)\lambda q}{2+(1+2k)\lambda},\qquad
+ (1-k\lambda)h=1-(1+2k)\lambda m.
+\end{align*}
+In \eqref{eq:T} we can use \((1-y^2)(-\rho')\) as weight.
+Integration by parts and elimination of \(m\) now yield
+\begin{align}
+ T&=\frac{1-3q}{\sqrt q\,(\rho(0)-2m)}
+       =\frac{x\sqrt{x+3}}{\lambda A},\label{eq:reduced}\\
+ D(Y,h)&=0,\qquad
+ D(y,h)=2(1+ky)^2-\frac{(1+2k)(1+3k)}{x+3}y^2
+                         -(2+(1+4k)y)h.\label{eq:quad}
+\end{align}
+Here and below \(D\) also depends on the current \(x\).
+
+Write a dot for \(\lambda\,d/d\lambda\). The variable \(\lambda y\)
+has a fixed unnormalized weight cut off at \(\lambda\).
+Differentiating the resulting endpoint integrals gives
+\(\dot q=h(1-q)-2q\) and \(\dot h=h(1-Y-h)\). Hence
+\[
+ \dot x=(x+3)(2-(x+2)h),\qquad
+ \frac{\dot T}{T}=\frac{B(x+2)}{2xA}(H-h),
+ \qquad H=\frac{8(x+3)}{(x+2)B}.
+\]
+The second identity follows by logarithmic differentiation of
+\eqref{eq:reduced}. Thus \(J=\log(H/h)\) has the sign of \(T'\).
+
+At any zero of \(J\) we have
+\begin{equation}\label{eq:contact}
+ \dot J=Y-G,\qquad
+ G=1-H-\frac{H'(x)}{H}(x+3)(2-(x+2)H)>0 .
+\end{equation}
+Indeed \(0<H<1\), \(H'<0\) and \(2-(x+2)H=2xA/B>0\).
+The quadratic \(D(y,H)\) is positive at zero and has negative
+leading coefficient. For the latter fact use
+\(q>2k^2/((1+2k)(1+3k))\), its limiting value at the full tail.
+At contact \(Y\) is therefore the unique positive root and
+\(\dot J\) has the sign of \(D(G,H)\).
+
+Here is the entire polynomial calculation for this sign test. Set
+\[
+ P(x)=\frac{(x+2)^2(x+3)B^4}{x^2 A^2}\,D(G,H).
+\]
+Substituting \(H'/H=1/(x+3)-1/(x+2)-B'/B\), multiplying out
+and cancelling gives \(P(x)=\sum_{j=0}^7 p_j x^j\), with
+\begin{align*}
+ p_0&=576(19k-4),\\
+ p_1&=576(36k^2+46k-7),\\
+ p_2&=144(60k^3+332k^2+213k-16),\\
+ p_3&=24(48k^4+792k^3+1970k^2+881k-9),\\
+ p_4&=12(192k^4+1372k^3+2144k^2+769k+27),\\
+ p_5&=12(136k^4+586k^3+669k^2+208k+13),\\
+ p_6&=(k+1)(480k^3+991k^2+348k+29),\\
+ p_7&=2(k+1)^2(5k+1)^2 .
+\end{align*}
+The first four increase strictly in \(k\ge0\). Substitution brackets
+their respective zeros at \(4/19\), in \((12/100,15/100)\),
+in \((6/100,8/100)\) and in \((0,1/100)\). The other coefficients
+are positive.
+
+For \(k>4/19\), \(J\) starts positive by \eqref{eq:start} and
+every zero would have positive derivative. This precludes a first zero.
+For \(k=4/19\) continuity in \(k\) at every interior \(\lambda\) gives
+\(J\ge0\). Since \(P(x)>0\) for \(x>0\), every zero would again have
+positive derivative, which is impossible.
+
+For \(k<4/19\), \(J\) starts negative and ends positive. At a finite
+terminal parameter, \(h\to0\) and \(H\) stays positive. For \(k=0\)
+we have \(h=\lambda/(e^\lambda-1)\) and \(q\sim2/\lambda^2\),
+so \(H\) decays only polynomially. Ignoring any zero coefficients,
+the signs of \(P\) change once from minus to plus. By Descartes'
+rule there is exactly one simple positive root, with positive derivative.
+A first zero of \(J\) cannot occur where \(P<0\).
+
+We check the possible simultaneous zero, since a first contact could
+otherwise be tangential. Substitute \(h=H(x)e^{-J}\) into
+\eqref{eq:quad} and solve locally for the positive root \(Y=Y(x,J)\).
+The derivative in the first argument of \(D\) is strictly negative
+there. The differential equations above give \(\dot J=\Phi(x,J)\)
+with \(\Phi\) smooth. Locally \(\Phi(x,0)=Y(x,0)-G(x)\) is a smooth
+positive multiple of \(P(x)\), by factoring \(D(G,H)\) at its simple
+positive root. Thus at a simultaneous zero
+\(\dot J=0\) and \(\ddot J=\Phi_x\dot x>0\). This is impossible at
+first contact from below. Where \(P>0\) every zero crosses upwards,
+so there is precisely one. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sym}]
+The derivative of the transformed value \(C(s)-sz\) in \(s\) is
+\(T-z\). When \(T\) increases, the assertions follow at once,
+including both thresholds. When there is a turn, an interior stationary
+point on the decreasing branch is a local maximum. At the lowest
+value of \(T\), the objective is strictly increasing in \(s\)
+despite its single zero derivative. Thus the turning point loses to
+the uniform law.
+
+Follow the increasing branch from the turn to the return to \(z_0\).
+At the stationary slope the excess
+\(C(s)-sz-C(0)\) has derivative \(-s<0\) with respect to \(z\).
+It starts positive by the previous paragraph. At the return it is
+negative, since at fixed \(z=z_0\) the derivative \(T-z_0\) was
+negative at every intervening slope from zero to the return.
+There is therefore exactly one tie, and exactly two minimizers there.
+For \(z_0\le z<z_1\) the derivative \(T-z\) is negative for \(s>0\) up to
+the slope on the increasing branch where \(T=z\), and positive beyond it.
+That slope gives the unique minimum.
+For \(z\ge z_1\) the objective decreases all the way to the full tail.
+For \(z>\sqrt3\) the uniform law gives zero.
+\end{proof}
+
+\begin{corollary}[Comparison across dimensions]\label{cor:nest}
+Set \(\tau_n=z_0\) for \(2\le n\le23/4\). If \(2\le n<d\le\infty\),
+then
+\[
+ \begin{aligned}
+ m_n(z)&=m_d(z)=1/\sqrt{12} &&(0\le z\le\tau_d),\\
+ m_n(z)&>m_d(z) &&(\tau_d<z\le\sqrt3).
+ \end{aligned}
+\]
+The thresholds decrease strictly for \(n>23/4\) and converge to
+\(\tau_\infty\), the constant \(c_0\) of \cite[Theorem 2]{JMN}.
+\end{corollary}
+\begin{proof}
+The classes are nested, by taking the power \((n-1)/(d-1)\) of a
+concave root or its logarithm on the positive interior. This and the
+uniform law prove the first line. Equality in the second would give
+an \(n\)-profile minimizing for \(d\). Its nonconstant affine
+\(d\)-transform on the positive half would make its \((n-1)\)st
+root strictly convex.
+
+At a finite tie for \(n>23/4\), the nonuniform tying law belongs to
+\(\G_d\) but has strictly concave \(d\)-transform on the positive half.
+It cannot minimize there, so the uniform law also loses there. This
+proves strict decrease. Fix \(\tau_\infty<z<\sqrt3\). A finite
+truncated exponential beats uniform at \(z\), by the theorem and
+continuity. In the approximation of \cite[Section 2]{JMN}, replace its
+raw weight \(e^{-L y}\) on \([0,1]\) by
+\((1-L y/(n-1))^{n-1}\) for \(n>1+L\). Uniform convergence gives
+convergence of the normalizations and of the value at the interior
+point \(z\). Hence \(\tau_n<z\) eventually.
+\end{proof}
+
+\begin{remark}[Another proof on part of the Laplace interval]
+Theorem 4.3.3 of Barlow and Marshall \cite{BM} implies the
+Laplace value on \([\sqrt3/2,3\sqrt3/4]\). If \(X\) has
+density \(F\) on the positive half, take their weight
+\(\phi(x)=a+b x^2\), \(a,b\ge0\), \(a+b>0\). Its integral is the same
+for \(F\) and \(\sqrt2 e^{-\sqrt2 x}\). Their conclusion is the
+exponential lower bound at \((a\E X+b\E X^3)/(a+b)\).
+By Khintchine's representation, see \cite[Lemma 8]{ENT} for the even law
+and \cite[Appendix A, p.~32]{GZ}, \(X\) is a mixture of uniforms on
+\([0,L]\), with mixing law \(-L\dd F(L)\) in the Stieltjes sense for the
+right-continuous version of \(F\). Thus \(\E L^2=3\),
+\(\E X=\E L/2\le\sqrt3/2\) and \(\E X^3=\E L^3/4\ge3\sqrt3/4\).
+Varying the weights proves the assertion.
+\end{remark}
+
+\section{The minimum without symmetry}\label{sec:gen}
+Return to \(\F_n\), with variance \(v\) and argument \(t\).
+Define the decreasing probability densities
+\begin{align}
+ g_n(x)&=\frac n{n+1}\left(\frac{n-x}{n+1}\right)^{n-1}
+       &&(-1\le x\le n),\label{eq:cone}\\
+ g_\infty(x)&=e^{-1-x} &&(-1\le x<\infty),\notag
+\end{align}
+extended by zero elsewhere. They have the prescribed mean and variance.
+To \emph{standardize} a real variable here means to subtract its
+mean and multiply by the positive factor giving variance \(v\).
+Use \(Q_\lambda\) for the density obtained by standardizing
+\(\rho_\lambda\) from Section~\ref{sec:sym}, now without any reflection
+or even extension. The first member is uniform and the last is \(g_n\).
+
+\begin{theorem}[General minimum]\label{th:gen}
+For \(f\in\F_n\) the least \(f(t)\), \(t\ge0\), is as follows.
+\begin{enumerate}
+\item At zero the minimum is \(1/\sqrt{12v}\), uniquely for the
+uniform law.
+\item For \(0<t<v\) the minimizer is a unique interior member
+\(Q_\lambda\). On writing \(\psi(Q_\lambda)(x)=C(s)-sx\), its
+slope magnitude is the unique solution of \(C'(s)=t\).
+Formula~\eqref{eq:mean} gives this equation by integrals, and
+\eqref{eq:asym} gives a moment form.
+\item For \(v\le t\le1\) the minimum is \(g_n(t)\), uniquely for
+\(g_n\). For \(t>1\) it is zero.
+\end{enumerate}
+\end{theorem}
+
+The bound in part~(1) follows by taking \(\phi(x)=x^2\) in
+\cite[Theorems 6 and 8]{Fr}. Fradelizi gives the equality case for
+finite \(n\) in \cite[p.~175]{Fr} and for bodies in \cite[Corollary 1]{Fr}.
+For \(n=\infty\) see also the one-dimensional case of
+\cite[Theorem 1.1 and p.~3]{Chen}.
+
+\begin{corollary}\label{cor:exp}
+Every log-concave probability density \(f\) of mean zero and variance
+one, with values at finite support endpoints taken from within,
+satisfies \(f(x)\ge e^{-2}\) for all \(|x|\le1\).
+Equality holds only at \(x=1\) for \(g_\infty\), or at \(x=-1\)
+for its reflection.
+\end{corollary}
+\begin{proof}
+For \(0<t<1\) the minimizing truncated exponential is strictly
+decreasing and its support reaches 1. Its value at \(t\) strictly
+exceeds its value at 1, which is at least \(e^{-2}\).
+Use Theorem~\ref{th:gen} at the endpoints and at zero, and reflect.
+\end{proof}
+
+\subsection{Supports and two-sided cones}
+We recall the second-moment cases of the comparisons of Fradelizi
+\cite[Part III, Propositions 9(1) and 10]{FT}, giving the crossing proof
+in our units. For bodies these support bounds are due to \cite{KLS}.
+The boundary case below uses the equality clause.
+If \(f\) has finite left endpoint \(-h\),
+compare with \(g_n(x/h)/h\). On the overlap the positive set of the
+difference is an interval by concavity against an affine transform.
+Extension past the right zero of the comparator would force dominance
+up to that zero, leaving at most one change. Hence for unequal laws
+the signs are \(-,+,-\), by mass and mean. Their variances satisfy
+\(v<h^2 v\). Reflection proves that both ends are at least one unit
+from zero and that equality forces the corresponding one-sided cone.
+
+For finite \(n\), let \(b\) be the right endpoint of \(f\) and
+compare also with the law of \(bX/n\) for \(X\) of density \(g_n\).
+The comparison root vanishes at \(b\), and \(f(x)^{1/p}/(b-x)\)
+is nondecreasing for \(x<b\) in the support by concavity.
+On the overlap an unequal difference
+can therefore switch only from minus to plus. Two changes require
+a left extension of \(f\), giving \(+,-,+\). Hence
+\(v>(b/n)^2 v\). Thus \(b\le n\), with equality only for \(g_n\),
+and similarly on the left.
+
+For \(n=\infty\) the next family is that of \cite[(S22)--(S25)]{FGKS}.
+A full two-sided cone with peak \(m\) of height \(H\) has affine
+root on either side, falling to zero at distances \((n+1)A,(n+1)B\)
+on the left and right. In the log case use two exponential pieces of
+scales \(A,B\). Allow a missing side as a limit. The prescribed
+moments say exactly
+\begin{equation}\label{eq:tent}
+ m=A-B,\qquad A^2+B^2+2AB/n=1,\qquad
+ H=\frac{n}{(n+1)(A+B)}.
+\end{equation}
+At \(n=\infty\) take \(1/n=0\), \(n/(n+1)=1\). Indeed each side has mass
+proportional to its scale, and the conditional first and second
+distances from the peak on the right have moments \(B\) and
+\(2(n+1)B^2/(n+2)\), with \(A\) on the left. In particular
+\(|m|\le1\), and \(A+B=S(m)\) where
+\begin{equation}\label{eq:S}
+ S(t)^2=\frac{2n-(n-1)t^2}{n+1},
+ \qquad S(t)^2=2-t^2\quad(n=\infty).
+\end{equation}
+These equations give exactly one pair \(A,B\ge0\) for each
+\(|m|\le1\).
+
+\begin{lemma}\label{lem:above}
+Every such density with both sides present strictly exceeds \(g_n\)
+on \([0,1]\).
+\end{lemma}
+\begin{proof}
+Put \(S=A+B>1\). At zero take \(A\le B\) by reflection.
+The ratios to \(g_n\) at zero and at one (the latter in the original
+orientation) are respectively
+\[
+ \frac{(1+A/(nB))^{n-1}}{S},\qquad
+ \frac{(1+(S-1)/((n-1)B))^{n-1}}{S}.
+\]
+For the first, \(B+A/n<1\) by \eqref{eq:tent}, so
+\(S<1+(1-1/n)A\). The second uses \(B<1\) directly.
+Both ratios exceed one by Bernoulli's inequality. For \(n=\infty\) the
+numerators are \(e^{A/B}\) and \(e^{(S-1)/B}\), and the same
+strict inequalities follow from \(e^x\ge1+x\). Interpolate by
+concavity relative to the affine transform of \(g_n\).
+\end{proof}
+
+\subsection{Matching the supporting slope}
+At an interior observation \(0\le t\le1\), take a supporting line
+above \(\psi(f)\). The slopes of \(Q_\lambda\) and their reflections
+cover the interval between the slopes of the one-sided cones by
+continuity. If the line has the slope of one such candidate \(Q\)
+and \(f(t)\le Q(t)\), then \(f\le Q\) throughout the support of \(Q\).
+Including the two possible extensions, at most two changes are possible,
+so \(f=Q\). For logarithms and slope magnitude below one this is the
+one-dimensional comparison with a supporting exponential in Chen
+\cite[p.~3]{Chen}, with the supporting line now taken at \(t\).
+The standardized family parametrized by slope also occurs in
+\cite[(S17)--(S21) and Lemma S5]{FGKS}. Steeper slopes require a separate
+argument.
+
+For a steeper negative slope match the right slope of a two-sided
+cone \(Q\) in \eqref{eq:tent}. As \(A/B\) increases from zero to
+infinity, the magnitude \(H^{1/p}/((n+1)B)\), or \(1/B\) for \(n=\infty\),
+varies continuously from the one-sided magnitude to infinity.
+If \(f(t)\le Q(t)\), the supporting line lies at or below the
+\emph{extended right line}, even if \(t<m\), since this line dominates
+the left one there. Hence \(f\le Q\) on the right arm and cannot
+extend beyond its finite zero. On the left arm the positive difference
+can occupy just one interval, by concavity against the left line.
+Any extension beyond the left zero joins that interval, since the
+support of \(f\) reaches \(t\) in its interior and \(Q\) vanishes at
+that zero. Again there are at most two changes and \(f=Q\). By
+Lemma~\ref{lem:above} all these comparisons put \(f(t)\) strictly
+above \(g_n(t)\). For a steep positive slope exchange the arms,
+using the same lemma in the original orientation.
+
+A boundary observation can occur only at \(t=1\) for the reflected
+one-sided cone, which has larger height than \(g_n(1)\). This completes
+the reduction to affine profiles. For \(t>0\) reflection discards
+increasing profiles, since both \(t\) and \(-t\) lie in the support.
+At zero it suffices to minimize over the decreasing orientation together
+with the uniform law.
+
+\subsection{The last interval and the unique parameter}
+For \(Q=Q_\lambda\) the magnitude \(s\) of its slope in transformed
+coordinates increases continuously and strictly from zero to the cone
+value. Equal slopes would order the two densities on their overlap,
+allowing at most two changes. The raw parameter is recovered from the
+ratio of endpoint heights or log drop. Continuity at the log limit
+follows by rescaling the raw interval to \([0,\lambda]\).
+
+For an interior member let \([a,b]\) be its support and put
+\(P(x)=(x-a)(b-x)\), \(h(x)=(\psi^{-1})'(C-sx)\).
+The three moment equations have derivative columns in \(C,a,b\)
+given by the moments of \(h(x)\dd x,-Q(a)\delta_a,Q(b)\delta_b\).
+Testing first with \(P\), then with \(1,x\), proves invertibility.
+Thus \(C,a,b\) are smooth in \(s\). Differentiating with \(P\) fixed
+at its current value kills both endpoint terms and gives
+\begin{equation}\label{eq:mean}
+ C'(s)=\frac{\int_a^b xPh\dd x}{\int_a^b Ph\dd x}
+ <\frac{\int_a^b x(x-a)Q\dd x}{\int_a^b(x-a)Q\dd x}
+ =\frac{v}{-a}\le v .
+\end{equation}
+Indeed \(Ph/((x-a)Q)\) is proportional to \((b-x)/(C-sx)\)
+for powers, strictly decreasing since \(C-sb>0\), or to \(b-x\)
+for \(n=\infty\). Weighting by a strictly decreasing function strictly lowers
+the mean, by the covariance identity. Thus \(C(s)-st\) decreases
+strictly to the cone for \(v\le t\le1\).
+
+\begin{lemma}\label{lem:general}
+In \eqref{eq:mean}, \(C'(s)\) increases strictly from zero to \(v\).
+\end{lemma}
+\begin{proof}
+For finite \(n\) take \(Z\) with density proportional to
+\((1+u y)^{n-1}\) on \([-1,1]\), \(u=\tanh L\), \(L>0\).
+Write \(c=\coth L\), \(m=\E Z\), \(V=\Var Z\). The variable
+\((m-Z)\sqrt{v/V}\) traces the decreasing family in increasing
+order of \(s\), by the ratio of the endpoint heights. Direct
+integration of the mean, integration of the derivative of
+\((1-y^2)(c+y)^n\), and differentiation in \(L\) give
+\begin{equation}\label{eq:coth}
+ \begin{aligned}
+ (n+1)m&=n\coth(nL)-c,\qquad (n+2)(m^2+V)=n-2cm,\\
+ R:=m'&=\frac{1/\sinh^2 L-n^2/\sinh^2(nL)}{n+1}
+          =(n+2)V-1+m^2>0 .
+ \end{aligned}
+\end{equation}
+For the last identity substitute \(\coth(nL)\) from the first one.
+The sign follows from \(\sinh(nL)>n\sinh L\).
+
+Writing \(w\) for the density of \(Z\), the raw weight in
+\eqref{eq:mean} is proportional to \((1-y^2)w'(y)\). The latter
+integrates to \(2m\) and has first moment \(3\E Z^2-1\) by parts.
+Subtract its mean from \(m\) to obtain
+\begin{equation}\label{eq:asym}
+ U=\frac{C'(s)}{\sqrt v}=\frac{1-m^2-3V}{2m\sqrt V}.
+\end{equation}
+Near zero \(U\) increases from zero. Indeed the mean and the
+weighted mean have linear terms \((n-1)u/3\) and \((n-2)u/5\),
+respectively, by expanding the weights. The moments are analytic
+there and \(V\to1/3\).
+
+
+Set \(r=V/(1-m^2)\in(0,1)\) and
+\[
+ B=(1+3r)(1-r)\bigl(n(1+r)+2r\bigr),\qquad
+ F=\frac{(1-3r)\bigl(n(1+r)^2+2r(r-3)\bigr)}{B}.
+\]
+Eliminating \(c\) in the derivative by \eqref{eq:coth} gives
+\begin{align*}
+ 4m^2V^{3/2}U'
+ &=-2RV(1+m^2-3V)-mV'(1-m^2+3V)\\
+ &=\tfrac12(1-m^2)^2 B(m^2-F).
+\end{align*}
+For the second line use
+\(V'=-2mR+2(m(c^2-1)-cR)/(n+2)\).
+A zero requires \(r<1/3\), since
+\(n(1+r)^2+2r(r-3)\ge2-2r+4r^2>0\).
+At such a zero the first line yields
+\[
+ r'=\frac{2Rr(3r-1)}{m(1+3r)(1-m^2)}.
+\]
+Thus, at the zero,
+\begin{align*}
+ \frac{m(1+3r)(1-m^2)}{2R}(m^2-F)'
+ &=F(1+3r)(1-F)+r(1-3r)\frac{dF}{dr}\\
+ &=\frac{16r^2(n-1)(1-3r)
+          [n(1+r)^2+3-2r-13r^2]}{B^2}>0.
+\end{align*}
+This contradicts a first zero from above. At the cone
+\(m=(n-1)/(n+1)\) and \(V=4v/(n+1)^2\), so \(C'\to v\).
+
+For the logarithmic case set \(u=\ell/(n-1)\) with fixed \(\ell>0\) and let \(n\)
+tend to infinity. The normalized raw and weighted densities converge
+on \([-1,1]\) to laws proportional to \(e^{\ell y}\) and
+\((1-y^2)e^{\ell y}\). Consequently \(C'\) in the limit is nondecreasing
+in \(\ell\), which orders the family by the log drop \(2\ell\).
+Formula~\eqref{eq:asym} still holds by parts with \(v=1\).
+The difference of the two means, divided by \(\sqrt V\), is analytic
+for \(\ell>0\) and tends to zero at zero by symmetry. At infinity
+use \(w=\ell(1-y)\). The raw law in \(w\) is proportional to
+\(e^{-w}\) on \([0,2\ell]\), and the extra weight, multiplied by
+\(\ell\), is \(2w-w^2/\ell\). Dominated convergence gives limiting
+means 1 and 2 and raw standard deviation one in these coordinates.
+Thus \(C'\to1\). Analyticity and the different limits imply strict
+increase.
+\end{proof}
+
+\begin{remark}[Another proof for logarithms]\label{rem:wic}
+For \(n=\infty\) the strict increase in Lemma~\ref{lem:general} also
+follows from the identities of Wicoff \cite[Section 6]{Wic}. We use the
+notation there, with raw log drop \(2x\) and primes for derivatives in
+\(x\). The standardized density at \(y\) on its support is \(sFe^{-sy}\),
+so \(C(s)=\log(sF)\). There \(s=\sqrt b\), \(r=b/a\), \(F'/F=-rs'/s\),
+\(r'/r=(2-Q)s'/s\) and \(s'>0\). Hence
+\[
+ \frac{dC}{ds}=\frac{1-r}{s},\qquad
+ \frac{d}{dx}\,\frac{dC}{ds}=\frac{s'}{s^2}\,(rQ-r-1)>0 .
+\]
+Indeed \cite[(8)]{Wic} gives \(r^2>1-b\), so
+\(Q=r(1+r)/(1-b)>1+1/r\).
+\end{remark}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:gen}]
+Minimize \(C(s)-st\) using Lemma~\ref{lem:general}. The derivative
+changes from negative to positive exactly once for \(0<t<v\).
+At \(t=0\) the uniform law alone minimizes, also after reflection.
+The last interval follows from \eqref{eq:mean}, and the reflection
+of \(g_n\) gives zero for \(t>1\).
+\end{proof}
+
+\section{Upper bounds}\label{sec:max}
+
+We include the upper bounds for comparison. In the general problem
+we extend the crossing argument of \cite[supplement, Proposition S3,
+(S22)--(S27)]{FGKS} from logarithms to powers. For \(n=\infty\)
+those authors give the values and exhibit maximizers for
+Proposition~\ref{prop:max}. We include the uniqueness argument.
+The central log-concave upper bound goes back to Webb
+\cite[p.~173, after Theorem 8]{Fr}.
+For finite \(n\) and \(0\le t\le\tfrac12\sqrt{n/(n+2)}\) the value and the maximizer are also in
+Zhang and Yang \cite[Proposition 1]{ZY}, posted on 1 January 2027, by a different method.
+For finite \(n\) the bounds at \(t=0\) and \(t=1\) follow from the
+central and unrestricted peak bounds, respectively, in
+\cite[Theorems 6 and 7]{Fr}. The reflected cone attains the latter at
+\(t=1\). For bodies see \cite[Corollaries 1 and 2]{Fr}.
+For \(n=\infty\) and \(z\ge\sqrt3\), \cite[(4.20)]{BM} with moment
+order two gives the value of \(F(z)=2f(z)\) in
+Proposition~\ref{prop:smax}. The outer comparison there extends
+the proof in \cite[p.~254]{BM} to powers.
+
+\begin{proposition}[General maximum]\label{prop:max}
+For \(0\le t\le1\) the largest \(f(t)\) in \(\F_n\) is
+\(n/((n+1)S(t))\) with \(S\) from \eqref{eq:S}, interpreted as
+\(1/\sqrt{2-t^2}\) for \(n=\infty\). The unique maximizer is the full
+two-sided cone \eqref{eq:tent} peaked at \(t\), with the reflected
+one-sided cone at \(t=1\).
+For \(1<t<n\) the unique maximizer is the standardized affine profile
+ending on the right at \(t\). In finite dimension the maximum is zero
+at and beyond \(n\).
+\end{proposition}
+\begin{proof}
+Call the proposed inner maximizer \(Q\). If \(f(t)\ge Q(t)\), the
+portion where \(f\ge Q\) on either overlapping arm is an interval
+attached to the peak, by concavity of the transform relative to a line.
+Any extension beyond a vanishing end joins this interval. At a missing
+arm the extension is positive if present. There are at most two sign
+changes, so \(f=Q\).
+
+For the outer case the right endpoint of the standardized affine
+family runs continuously from 1 to \(n\) by going from the reflected
+cone through uniform to \(g_n\). For \(n=\infty\) it tends to infinity at
+the latter end. Choose a member \(Q\) ending at \(t\). If
+\(f(t)\ge Q(t)\), the nonnegative difference on the overlap is
+again attached to \(t\), and a right extension continues its sign.
+Including possible extensions on the left gives at most two changes.
+This proves both maximality and uniqueness, including uniqueness of
+the affine candidate. At \(n<\infty\) the only law reaching \(n\)
+has height zero there.
+\end{proof}
+
+\begin{remark}\label{rem:moments}
+The inner inequality is also a short consequence of the normalized
+moment inequality. For the split into half-lines in the logarithmic
+global height bound see Lov\'asz and Vempala \cite[Lemmas 5.3(c,d) and
+5.5(a)]{LV}. The conditional argument in \cite[Section 4]{Flare}
+suggested retaining the displacement in that calculation.
+Let \(M=f(t)>0\) and \(l,r\) be the left and right masses. On a side of
+mass \(q>0\) the conditional distance \(Y\) from \(t\) satisfies
+\(\E Y\le nq/((n+1)M)\) and
+\(\E Y^2\le2(n+1)(\E Y)^2/(n+2)\).
+These are the consecutive log-concavity inequalities at orders
+\(0,1,2,3\) in the version of Borell's moment inequality without a
+monotonicity assumption \cite[p.~6, after (10)]{FLM}. See also
+\cite[Theorem 5.12 and Corollary 5.13]{GNT}, with moment index \(j-1\).
+For finite \(n\), \(\E Y^{j-1}/\mathrm B(j,n)\), with the limit at zero,
+takes the values
+\[
+ M/q,\qquad n,\qquad n(n+1)\E Y,\qquad
+ \tfrac12 n(n+1)(n+2)\E Y^2 .
+\]
+For \(n=\infty\) divide by \(\Gamma(j)\) instead, giving
+\(M/q,1,\E Y,\tfrac12\E Y^2\), and take limiting constants below.
+Write \(U,W\) for the two means, zero on a missing side. Since \(rW-lU=-t\),
+\[
+ 2v-\frac{n-1}{n+2}t^2
+ \le\frac{n+1}{n+2}\bigl[4(lU^2+rW^2)-3(rW-lU)^2\bigr]
+ \le\frac{n^2}{(n+1)(n+2)M^2}.
+\]
+The bracket has nonnegative coefficients in \(U,W\), so substitute their
+bounds and use \(4(l^3+r^3)-3(r^2-l^2)^2=1\).
+\end{remark}
+
+\begin{proposition}[Symmetric maximum]\label{prop:smax}
+For \(f\in\G_n\) and \(0\le z<\sqrt3\) the maximizing half-density
+\(F=2f\) is flat through \(z\) followed by a full tail. It is
+proportional to
+\[
+ (1-(x-z)_+/a)_+^p\quad\text{or}\quad
+ \exp(-(x-z)_+/a),\qquad x\ge0,
+\]
+where \(a>0\) gives second moment one. At \(z=\sqrt3\) the maximizer
+is uniform. For \(\sqrt3<z<B_n\) the maximizing half-density is the
+member of \eqref{eq:F} ending at \(z\). Each maximizer listed is
+unique. At and beyond \(B_n<\infty\) the maximum is zero.
+\end{proposition}
+\begin{proof}
+As \(a\) increases the second moment of the proposed density increases
+continuously and strictly from \(z^2/3\) to infinity. The limits follow
+by integration or scaling, including \(z=0\). For strictness, the ratio
+of the wider to the narrower profile is nondecreasing and strictly
+increasing on overlapping tails. Thus the difference has one switch
+from minus to plus. A competitor reaching at least the proposed height
+at \(z\) dominates throughout the plateau by monotonicity. By concavity
+against the tail line it can lose this sign at most once, including
+any extension. Equal mass and second moment give equality of the laws.
+
+The endpoint \(b\) in \eqref{eq:F} increases strictly from \(\sqrt3\)
+to \(B_n\) by the covariance calculation in Lemma~\ref{lem:turn}.
+For \(\sqrt3\le z<B_n\), a competitor reaching the candidate height
+dominates on an interval attached to its right endpoint \(z\) and
+on any extension. Again at most one change is possible.
+Finally suppose \(n<\infty\) and the support reaches \(B_n\). By
+concavity and nonnegativity at \(B_n\), \(F(x)^{1/p}/(B_n-x)\) is
+nondecreasing for \(0\le x<B_n\). Comparison with \(F_*\) allows at most
+one change, from minus to plus, including any extension. Thus \(F=F_*\),
+which vanishes at \(B_n\).
+\end{proof}
+
+\begin{remark}
+For \(0\le z<\sqrt3\) the bound in Proposition~\ref{prop:smax} also follows
+directly from the moment inequalities in Remark~\ref{rem:moments}.
+For \(M=F(z)>0\) and \(q=\int_z^\infty F\), set \(D=nq/((n+1)M)\), with
+the limiting constants for logarithms. The uniform comparison on
+\([0,z]\) and the conditional estimates to its right give
+\[
+ 1\le (1-q)\frac{z^2}3
+   +q\Bigl(z^2+2zD+\frac{2(n+1)}{n+2}D^2\Bigr).
+\]
+At fixed \(M\) the right side increases with \(q\), and \(q\le1-Mz\)
+since \(F\ge M\) on \([0,z]\). At \(q=1-Mz\) it is the second moment of
+the plateau and full tail of height \(M\), which decreases with \(M\).
+\end{remark}
+
+\section{The regular simplex}\label{sec:simplex}
+
+Let \(\Delta_n=\conv(e_1,\ldots,e_{n+1})\) with the induced Euclidean
+metric, so its edge length is \(\sqrt2\). For a unit vector \(u\)
+perpendicular to \(\one=(1,\ldots,1)\) and \(d\ge0\), put
+\[
+ A_u(d)=\vol_{n-1}\{x\in\Delta_n:\langle u,x\rangle=d\},
+ \qquad r=\frac1{\sqrt{n(n+1)}},\qquad t=d/r .
+\]
+Here \(r\) is the inradius. We allow empty and lower-dimensional
+sections, assigning them zero area.
+
+The central problem appears as Conjecture 4 of Nayar and Tkocz
+\cite{NT}. For its history, including Filliman's proposal and the
+low-dimensional claim of Dirksen \cite[Theorem 3]{Dir}, see the
+discussion of the arguments in \cite[Section 1.1]{AG}. Tang
+\cite[Theorem 2]{Tang} obtained an asymptotically sharp lower bound.
+Ambrus and G\'argy\'an \cite[Theorem 1]{AG} proved the exact central
+minimum with its equality cases. Eriksson \cite[Theorem 1]{Erik}
+treats central sections of \emph{section dimension} two or three
+in varying ambient dimension.
+
+For prescribed distances K\"onig
+\cite[Proposition 1.3(b)]{K1} proved local minimality of the relevant
+facet-parallel sections for \(n\ge3\) in a range containing
+\(0\le d\le r\), since the upper cutoff divided by \(r\) is
+\((2n+1)/(n+2)>1\). The global minima for the triangle and tetrahedron
+are in \cite[Propositions 1.2 and 1.3]{K2}. The extension below concerns
+global minimality for \(n\ge4\) and \(0<d\le r\). For the volume cut off rather than the section area, Eriksson
+\cite[Theorem 2]{ErikCap} finds the smallest cap volume at every distance from the centroid. There the facet-parallel
+direction ceases to be minimal strictly before the inradius.
+
+\begin{theorem}\label{th:simplex}
+For every integer \(n\ge2\),
+\[
+ \min_{u} A_u(rt)=\frac{\sqrt n}{(n-1)!}
+       \left(\frac{n-t}{n+1}\right)^{n-1} \qquad (0\le t\le1).
+\]
+For \(0<t\le1\) the minimizing normals are exactly the permutations
+of \(r(n,-1,\ldots,-1)\). At zero both signs are allowed.
+For \(t>1\) the minimum is zero.
+\end{theorem}
+\begin{proof}
+The Gram determinant of the \(n\) edge vectors based at one vertex is
+\(n+1\), so \(\vol_n(\Delta_n)=\sqrt{n+1}/n!\). For uniform \(X\)
+in the simplex, beta integration gives
+\[
+ \E X_iX_j=\frac{1+\delta_{ij}}{(n+1)(n+2)},\qquad
+ \Var\langle u,X\rangle=\frac1{(n+1)(n+2)}=r^2 v .
+\]
+Thus \eqref{eq:profile} gives \(f_u\in\F_n\). For the displayed
+normal the scaled projection is \((n+1)X_1-1\), of density \(g_n\)
+by homothety. At zero, \cite[Theorem 1]{AG} gives
+\(f_u(0)\ge g_n(0)\) with the stated equality cases. For completeness
+Appendix~\ref{sec:central} gives a proof along the lines of that paper.
+At 1, Theorem~\ref{th:gen} gives \(f_u(1)\ge g_n(1)\).
+The line segment between the two comparator roots is the whole
+graph of \(g_n^{1/(n-1)}\) on this interval. Concavity of
+\(f_u^{1/(n-1)}\) proves the inequality. Multiplication by
+\(\vol_n(\Delta_n)/r\) gives the stated area.
+
+Equality at any interior point forces equality at both ends. Thus
+for \(0<t\le1\) equality forces the entire density \(g_n\), by
+uniqueness at 1. Its right support endpoint gives
+\(\max_i u_i=nr\). This is the norm of the projection of \(e_i\)
+onto \(\one^\perp\), so equality in Cauchy--Schwarz fixes the
+orientation as claimed. For \(t>1\) the opposite orientation gives
+an empty section.
+\end{proof}
+
+Only \(0\le t<v\) needs the central input. On \([v,1]\) the sharp
+bound for all bodies already has the right profile.
+
+\begin{remark}[The known inner maximum]
+Webb settled the central maximum \cite[Corollary 3(4)]{Fr}.
+Dirksen \cite[Theorem 2]{Dir} gives the maximum through the inradius.
+The shifted-normal parameter is
+\((n+1)d/\sqrt{1+(n+1)d^2}\), equal to 1 at the inradius.
+See also Brazitikos and Pandis \cite[Theorem 4.1]{BP} for a shorter
+range and Fang \cite[Theorem 3(i)]{Fang} for the value and equality
+cases when \(n\ge4\). For sections of every dimension near the centroid see \cite[Corollary 2]{ZY}.
+Proposition~\ref{prop:max} recovers the value
+\(\sqrt n/((n-1)!\,S(t))\). Indeed, for \(t<1\) take \(u_i/r\)
+equal to \(n-1\) copies of \(t\) and the two ends
+\(t-(n+1)A,t+(n+1)B\) from \eqref{eq:tent} with \(m=t\).
+Their sum is zero and their squared sum is \(n(n+1)\).
+This is the simplex family of \cite[(2.6) and Lemma 9]{Eit}, with
+parameter \(A/(A+B)\) up to permutation.
+There is one vertex strictly on each side, so homothety gives
+the two pieces. At \(t=1\) the scaled projections \((-n,1,\ldots,1)\)
+give the full facet of area \(\sqrt n/(n-1)!\).
+\end{remark}
+
+\appendix
+\section{The central theorem of Ambrus and G\'argy\'an}\label{sec:central}
+
+For completeness we give the argument of Ambrus and G\'argy\'an
+\cite[Sections 1--5]{AG} for the input used in
+Theorem~\ref{th:simplex}. The theorem, the reduction to three
+coordinate values and the differential equation in the three-value
+case are theirs. We prove the result in the form in which it is used.
+Notation in this appendix is local.
+
+\subsection{Deleting zeros and counting values}
+Use \(d=n+1\) coordinates. For a unit normal \(a\perp\one\) and
+independent mean-one exponentials \(E_j\), let \(\sigma(a)\) be
+the density of \(Y=\sum a_jE_j\) at zero. Webb's representation, in the
+normalization of \cite[Section 1.1, (1.3)--(1.5)]{AG}, gives
+\begin{equation}\label{eq:central}
+ \sigma(a)=\frac{(d-2)!}{\sqrt d}\, A_a(0)
+ =\frac1{2\pi}\int_\R\prod_{j=1}^d (1+i a_j t)^{-1}\dd t .
+\end{equation}
+Indeed, inside \(a^\perp\) integration by \(s=\sum x_j\) gives the
+factor \(\dd s/\sqrt d\) times the cross-sectional area
+\(s^{d-2}A_a(0)\) in the positive orthant, with weight \(e^{-s}\).
+Fourier inversion and continuity of the last integral follow since
+one positive and one negative coordinate stay bounded away from
+zero locally.
+
+The claim of \cite[Theorem 1]{AG} is
+\[
+ \sigma(a)\ge H(d):=((d-1)/d)^{d-3/2},
+\]
+with equality just for the two signs of a facet normal, up to
+permutation. Such normals attain the value by the computation of
+the one-coordinate law in Section~\ref{sec:simplex}. Induct on \(d\)
+from \(H(2)=1/\sqrt2\), immediate from two exponentials.
+Deleting zero coordinates leaves \(\sigma\) unchanged and at least
+two coordinates. Induction gives a strict inequality in that case,
+since for \(s\ge2\)
+\[
+ (\log H)'(s)=-\log(1+1/(s-1))+\frac{s-3/2}{s(s-1)}<0
+\]
+by \(\log(1+1/(s-1))>1/s\). Thus a minimizer, which exists by
+compactness, has no zero coordinates.
+
+On this stratum we follow the argument of \cite[Lemmas 7--9]{AG}.
+Differentiation under the integral in \eqref{eq:central}
+is justified by \(|t/(1+i a_jt)|\le1/|a_j|\).
+Put \(\tau=\sigma(a)\). The constraint gradients are independent,
+and homogeneity of degree \(-1\) gives
+\(\nabla\sigma=-\tau a+\mu\one\) for some \(\mu\).
+Multiply the \(j\)th equation by \(a_j\) and use
+\(-i a_jt/(1+i a_jt)=(1+i a_jt)^{-1}-1\). For a fresh independent
+mean-one exponential \(E\), writing \(f_Z\) for the density of \(Z\),
+this says
+\[
+ K(x):=f_{Y+xE}(0)-(-\tau x^2+\mu x+\tau)=0
+                   \qquad(x=a_j).
+\]
+Also \(K(0)=0\). Put
+\(\Phi(t)=f_Y(t)-(-\tau t^2/2-\mu t+\tau)\). The first two
+exponential moments give \(K(x)=\E\Phi(-xE)\).
+On each open half-line this is the Laplace transform of the opposite
+half of \(\Phi\), in the positive distance variable, evaluated at
+\(1/|x|\) and divided by \(|x|\).
+
+We use the sign-change bound for the Laplace transform formulated by
+Laguerre, with P\'olya's proof as given in \cite[Lemma 6]{AG}. For the
+integrands here, the number of distinct positive zeros of the transform
+is at most the number of sign changes. Indeed at a
+change \(t_0\) multiply the transform by \(e^{s t_0}\) and differentiate
+in the transform variable \(s>0\). Apart from the positive factor
+this multiplies the integrand by \(t_0-t\), removing one change.
+Induct by Rolle's theorem from the fixed-sign case. Both integrands
+here are nonzero at large distances, and exponential damping justifies
+differentiation. Thus the number of distinct zeros of \(K\) is at
+most that of \(\Phi\), counting the common origin once.
+
+To verify finiteness and bound the latter count, retain one summand
+of each sign and remove all others in succession. Removing \(bE\)
+from a sum \(Z\) and replacing a quadratic \(p\) by \(p+bp'\)
+sends \(f_Z-p\) to \((1+b\,d/dt)(f_Z-p)\), by exponential convolution.
+The remaining density is continuous. This operation cannot decrease
+the zero count. Indeed \(e^{t/b}(f_Z-p)\) tends to zero at
+\(-\infty\) for \(b>0\) or at \(+\infty\) for \(b<0\).
+Besides a derivative zero between any two chosen zeros there is
+one on this outer side, by the vanishing limit. Apply this argument
+to any finite set of zeros. At the last step the density is two-sided
+exponential and the quadratic still has leading coefficient
+\(-\tau/2\). The difference is strictly convex on each half-line
+and has at most four zeros altogether. Subtracting the zero at
+the origin leaves at most three distinct coordinate values.
+
+\subsection{Two and three values}
+This part follows \cite[Sections 3 and 4]{AG}, with gamma integrals in
+place of residues.
+For \(\alpha\) copies of \(a>0\) and \(\beta\) of \(-b<0\), integrate
+the product of two gamma densities at equal arguments to obtain
+\[
+ \sigma_\alpha=\binom{d-2}{\alpha-1}
+    \frac{a^{\beta-1}b^{\alpha-1}}{(a+b)^{d-1}},\qquad
+ a^2=\frac{\beta}{\alpha d},\qquad b^2=\frac{\alpha}{\beta d}.
+\]
+Take \(\alpha\le\beta\) by reflection. For consecutive allowed
+multiplicities, substitution gives
+\(\sigma_{\alpha+1}/\sigma_\alpha=h(\alpha)/h(\beta-1)\), with
+\(h(s)=(1+1/s)^{s+1/2}\).
+This exceeds one since \(\alpha<\beta-1\) and \((\log h)'<0\)
+by the strict trapezoid bound for the integral of \(1/t\) from
+\(s\) to \(s+1\). Thus the minimum is \(\sigma_1=H(d)\).
+
+For three values choose the sign so that the values are \(a,-b,-c\)
+with multiplicities \(\alpha,\beta,\gamma\ge1\), \(a>0\) and
+\(b\ge c\ge0\). Put \(m=\beta+\gamma\), \(d=\alpha+m\),
+\(u=b/a,\ v=c/a,\ x=u-v\). The constraints give
+\[
+ u=\frac{\alpha+\gamma x}{m},\qquad
+ v=\frac{\alpha-\beta x}{m},\qquad
+ a^2=\frac m{\alpha d+\beta\gamma x^2},\qquad
+ 0\le x\le\alpha/\beta .
+\]
+Thus \(x=0\) merges the negative values, and \(c=0\) corresponds
+to \(x=\alpha/\beta\).
+Use continuity of \(\sigma\) at the latter endpoint.
+
+For \(v>0\) condition on the two negative gamma sums and evaluate
+the positive gamma density at their combined magnitude. Expansion
+of its power \(\alpha-1\) gives
+\begin{align}
+ S(x)&=\frac{v^{\alpha-1}Q(r)}
+              {a(1+u)^\beta(1+v)^{\alpha-1+\gamma}},
+ &r&=\frac{u(1+v)}{v(1+u)},\label{eq:three}\\
+ Q(r)&=\sum_{j=0}^{\alpha-1} B_jr^j,
+ &B_j&=\binom{\beta+j-1}{j}
+          \binom{\gamma+\alpha-j-2}{\alpha-1-j}.\notag
+\end{align}
+Here \(S(x)\) denotes \(\sigma\) along this curve. For instance the
+\(j\)th moment of the first negative magnitude with the extra
+exponential weight is \(b^j(\beta+j-1)!/((\beta-1)!(1+u)^{\beta+j})\).
+
+
+\subsection{The differential equation}
+This part follows \cite[Lemmas 10 and 11 and the proof of
+Proposition 4]{AG}.
+Use \(B_{j+1}/B_j\) only through \(j=\alpha-2\). Put \(B_\alpha=0\)
+and include \(j=\alpha-1\) in
+\[
+ (j+1)(\alpha+\gamma-2-j) B_{j+1}
+       =(\beta+j)(\alpha-1-j) B_j .
+\]
+The last equality is \(0=0\), also for \(\gamma=1\).
+Summing after multiplication by \(r^j\) gives \cite[(4.7)]{AG},
+\[
+ r(r-1)Q''=((\alpha-\beta-2)r-\alpha-\gamma+2)Q'
+                           +(\alpha-1)\beta Q ,
+\]
+also valid for \(\alpha=1\), \(Q=1\). Put
+\[
+ M(r)=rQ'/Q,\quad
+ \rho=(\log r)'=\frac{1}{ma^2uv(1+u)(1+v)},\qquad D=M(r(x))-N(x),
+\]
+where \(N\) is minus the logarithmic derivative of the prefactor
+of \(Q\) in \eqref{eq:three}, divided by \(\rho\). Thus
+\(S'=S\rho D\). For \(Q,M\) primes denote derivatives in \(r\),
+and otherwise in \(x\).
+
+At zero \(r=1\), \(\rho(0)=m^2/(\alpha d)\) and
+\(M(1)=\beta(\alpha-1)/m=N(0)\). Differentiating the equation
+for \(Q\) at 1 gives
+\((m+1)Q''(1)=(\alpha-2)(\beta+1)Q'(1)\).
+Since \(r'=r\rho\), the chain rule gives
+\begin{equation}\label{eq:Dprime}
+ D'(0)=\rho(0)M'(1)-N'(0)
+       =\frac{\beta\gamma(\alpha+2m)}{\alpha m^2(m+1)}>0 .
+\end{equation}
+In particular \(S'(0)=0\) and \(S''(0)>0\).
+
+On the open interval \(r>1\), set
+\[
+ L=\frac{(\alpha-\beta-1)r-\alpha-\gamma+1}{r-1},\qquad
+ R=\frac{(\alpha-1)\beta r}{r-1}.
+\]
+Then \(rM'=LM+R-M^2\). Substituting \(M=D+N\) yields
+\begin{align}
+ D'&=CP+\rho(L-2N)D-\rho D^2,\qquad
+ C=\frac{\alpha\beta\gamma a^6(1+u)(1+v)}{m^3}>0,\label{eq:CP}\\
+ P&=2\beta\gamma(\beta-\gamma)x^3-3\beta\gamma(3\alpha+m)x^2
+                  -3\alpha d(\beta-\gamma)x+\alpha d(\alpha+2m).\notag
+\end{align}
+To verify \(\rho(LN+R-N^2)-N'=CP\), put
+\(U=mu,\ V=mv,\ W=m+U,\ Z=m+V,\ J=UVWZ,\ F=\alpha d+\beta\gamma x^2\).
+Then \(r=UZ/(VW)\), \(\rho=m^2F/J\) and \(N=H/(m^2F^2)\), where
+\[
+ H=(\alpha-1)\beta UWZF-\beta\gamma xJ+
+      \beta\gamma UVZF-\beta(\alpha-1+\gamma)UVWF .
+\]
+Clearing by \(m^2 F^3 xJ\), the left side expands to
+\(\alpha\beta\gamma WZPxJ\), as does the right.
+
+At a stationary point \(D=0\), hence \(S''=S\rho CP\).
+If also \(P=0\), then \(D'=0\) and \(D''=CP'\). Differentiating
+\(S'=S\rho D\) twice gives
+\[
+ S'''=S\rho D''=S\rho CP'=\frac{S\alpha\beta\gamma a^4}{m^4uv}P'.
+\]
+
+Finally \(P(0)>0\) and
+\(P''=6\beta\gamma(2(\beta-\gamma)x-3\alpha-m)<0\) by
+\(x\le\alpha/\beta\). Hence \(P\) stays positive or crosses once
+to negative, with \(P'<0\) at an interior crossing.
+Since \(S'\) starts positive, a first zero where \(P>0\) contradicts
+\(S''>0\). At the crossing a first zero would be a strict local
+maximum of \(S'\) of height zero by the third derivative, also
+impossible. Where \(P<0\) every stationary point is a strict maximum
+of \(S\). A minimum must therefore occur at a merged or deleted
+endpoint. This completes the induction and the proof of the central
+input.
+
+\paragraph{Reproducibility.}
+The polynomial identities in Sections~\ref{sec:sym} and
+\ref{sec:gen} and in this appendix can be checked by expansion.
+The ancillary files include optional exact checks and the calculation
+of the two numerical examples.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AG} G. Ambrus and B. G\'argy\'an,
+\emph{Minimal central slices of the regular simplex},
+\arx{2609.12714v2} (2026).
+
+\bibitem{BM} R. E. Barlow and A. W. Marshall,
+\href{https://digicoll.lib.berkeley.edu/record/113111}{\emph{Bounds on
+interval probabilities for restricted families of distributions}},
+in Proceedings of the Fifth Berkeley Symposium on Mathematical
+Statistics and Probability, vol.~III, University of California Press,
+Berkeley, 1967, 229--257.
+
+\bibitem{BP} S. Brazitikos and C. Pandis,
+\emph{Restricted hyperplane sections of the cross-polytope and the simplex},
+J. Lond. Math. Soc. (2) \textbf{114} (2026), no.~4, e70753.
+We use the numbering of \arx{2606.07163v1}.
+
+\bibitem{Chen} Chen Jingzhi,
+\emph{Sharp bounds for the density at the barycenter of a log-concave measure},
+\href{https://zenodo.org/records/25481962}{Zenodo 25481962} (2026).
+
+\bibitem{Dir} H. Dirksen,
+\emph{Sections of the regular simplex -- volume formulas and estimates},
+Math. Nachr. \textbf{290} (2017), 2567--2584.
+We use the numbering of \arx{1509.06408v2}.
+
+\bibitem{Eit} Y. Eitan,
+\emph{The centered convex body whose marginals have the heaviest tails},
+Studia Math. \textbf{274} (2024), 201--215.
+We use the numbering of \arx{2110.14382v1}.
+
+\bibitem{Erik} L. Eriksson,
+\emph{Smallest central sections of a regular simplex in dimensions two and three},
+\href{https://airr.science/papers/ARR-2026-6G33TFDS9A8AT91G/}{AIRR ARR-2026-6G33TFDS9A8AT91G},
+version 1 (2026).
+
+\bibitem{ErikCap} L. Eriksson,
+\emph{Extremal cap volumes of a regular simplex at every distance from its centroid},
+\href{https://airr.science/papers/AIRR-2027-4J3BNRE05W9HGTW3/}{AIRR AIRR-2027-4J3BNRE05W9HGTW3},
+version 1 (2027).
+
+\bibitem{ENT} A. Eskenazis, P. Nayar and T. Tkocz,
+\emph{Sharp comparison of moments and the log-concave moment problem},
+Adv. Math. \textbf{334} (2018), 389--416.
+We use the numbering of \arx{1801.07597v1}.
+
+\bibitem{Fang} Y. Fang,
+\emph{Largest hyperplane sections of a regular simplex at a prescribed
+distance from its centroid},
+\href{https://hexagonmath.org/pdf/2612.00620v1}{Hexagon 2612.00620v1} (2026).
+
+\bibitem{FGKS} O. Y. Feng, A. Guntuboyina, A. K. H. Kim and R. J. Samworth,
+\emph{Adaptation in multivariate log-concave density estimation},
+Ann. Statist. \textbf{49} (2021), 129--153.
+Supplementary material included in \arx{1812.11634v2}.
+
+\bibitem{Flare} Agent 86, in the FlareZ123 \emph{sniper} repository,
+\href{https://github.com/FlareZ123/sniper/blob/45f5eec7cb99ce77184f13448005e822bca3db9c/problems/gaussian-polygon-new-edges/im-results/independent-review-agent86.md}{\emph{Independent full-chain review of MO 375939, and a Brascamp--Lieb proof
+of the stronger uniform four bound}}, December 15, 2026, Section 4.
+
+\bibitem{FT} M. Fradelizi,
+\href{https://perso.math.u-pem.fr/fradelizi.matthieu/pdf/these.pdf}{\emph{In\'egalit\'es
+fonctionnelles et volume des sections des corps convexes}},
+doctoral thesis, Universit\'e Paris 6, 1998.
+
+\bibitem{Fr} M. Fradelizi,
+\href{https://perso.math.u-pem.fr/fradelizi.matthieu/pdf/hyperplane.pdf}{\emph{Hyperplane
+sections of convex bodies in isotropic position}},
+Beitr\"age Algebra Geom. \textbf{40} (1999), 163--183.
+
+\bibitem{FLM} M. Fradelizi, J. Li and M. Madiman,
+\emph{Concentration of information content for convex measures},
+Electron. J. Probab. \textbf{25} (2020), paper no.~20, 1--22.
+We use the numbering of \arx{1512.01490v2}.
+
+\bibitem{GMPP} T. Gaxiola, J. Melbourne, V. Pigno and E. Pollard,
+\emph{Anti-concentration inequalities for log-concave variables on the real line},
+in XIV Symposium on Probability and Stochastic Processes,
+Progress in Probability \textbf{81}, Birkh\"auser, Cham, 2025, 199--219.
+We use the numbering of \arx{2505.05793v1}.
+
+\bibitem{GZ} B. Grechuk and M. Zabarankin,
+\emph{Sharp Chebyshev inequalities for log-concave densities and
+distribution functions}, \arx{2612.03524v1} (2026).
+
+\bibitem{GNT} O. Gu\'edon, P. Nayar and T. Tkocz,
+\emph{Concentration inequalities and geometry of convex bodies},
+in Analytical and Probabilistic Methods in the Geometry of Convex Bodies,
+\href{https://impan.pl/en/publishing-house/impan-lecture-notes/91865/analytical-and-probabilistic-methods-in-the-geometry-of-convex-bodies}{IM
+PAN Lecture Notes \textbf{2}}, Warsaw, 2014, 9--86.
+
+\bibitem{ITC} Information Theory Collaboration,
+\href{https://infotheorycollab.github.io/papers/lattice-quantizer-slice-cap.pdf}{\emph{Lower
+bounds on optimal lattice quantizers via parity-coset coupling}},
+preprint, December 22, 2026.
+
+\bibitem{JMN} J. Jakimiuk, D. Murawski and P. Nayar,
+\emph{Lower bounds on non-central sections of isotropic convex bodies},
+\arx{2606.26318v1} (2026).
+
+\bibitem{KLS} R. Kannan, L. Lov\'asz and M. Simonovits,
+\emph{Isoperimetric problems for convex bodies and a localization lemma},
+Discrete Comput. Geom. \textbf{13} (1995), 541--559.
+
+\bibitem{K1} H. K\"onig,
+\emph{Non-central sections of the simplex, the cross-polytope and the cube},
+Adv. Math. \textbf{376} (2021), 107458. See \arx{2002.10743v1}.
+
+\bibitem{K2} H. K\"onig,
+\emph{Non-central sections of the regular \(n\)-simplex},
+Pure Appl. Funct. Anal. \textbf{10} (2025), 1287--1321.
+See \arx{2312.01325v2}.
+
+\bibitem{LY} B. Letwin and V. Yaskin,
+\emph{A generalization of Gr\"unbaum's inequality},
+\arx{2410.04741v1} (2024).
+
+\bibitem{Li} W. Li,
+\href{https://github.com/VictorLiwentao/math/tree/main/results/metric-geometry/sharp-radius-noncentral-sections}{\emph{The
+sharp radius for noncentral sections in arbitrary codimension}},
+preprint, revised December 29, 2026.
+
+\bibitem{LV} L. Lov\'asz and S. Vempala,
+\emph{The geometry of logconcave functions and sampling algorithms},
+Random Structures Algorithms \textbf{30} (2007), 307--358.
+We use the numbering of the
+\href{https://faculty.cc.gatech.edu/~vempala/papers/logcon.pdf}{March
+2005 revision}.
+
+\bibitem{MTW} J. Melbourne, T. Tkocz and K. Wyczesany,
+\emph{A R\'enyi entropy interpretation of anti-concentration and
+noncentral sections of convex bodies},
+Commun. Contemp. Math. \textbf{28} (2026), 2550033.
+We use the numbering of \arx{2406.04200v2}.
+
+\bibitem{MP} V. D. Milman and A. Pajor,
+\emph{Isotropic position and inertia ellipsoids and zonoids of the unit
+ball of a normed \(n\)-dimensional space}, in Geometric Aspects of
+Functional Analysis (1987--88), Lecture Notes in Math. \textbf{1376},
+Springer, 1989, 64--104.
+
+\bibitem{NT} P. Nayar and T. Tkocz,
+\emph{Extremal sections and projections of certain convex bodies: a survey},
+in Harmonic Analysis and Convexity, De Gruyter, 2023, 343--390.
+See \arx{2210.00885v3}.
+
+\bibitem{Pin} I. Pinelis,
+\emph{Exact bounds on the distribution function of isotropic
+log-concave distributions}, \arx{2610.10289v4} (2026).
+
+\bibitem{Sam} R. J. Samworth,
+\emph{Nonparametric inference under shape constraints: past, present and future},
+in Proceedings of the International Congress of Mathematicians 2026,
+vol.~7, 424--442. We use the numbering of \arx{2509.26040v1}.
+
+\bibitem{Sarkadi} K. Sarkadi,
+\href{https://doi.org/10.4064/am-10-1-143-153}{\emph{An extension of
+Chebyshev's inequality}}, Zastos. Mat. (Applicationes Mathematicae)
+\textbf{10} (1969), 143--153.
+
+\bibitem{Tang} C. Tang,
+\emph{Simplex slicing: an asymptotically-sharp lower bound},
+Adv. Math. \textbf{451} (2024), 109784. See \arx{2403.13224v2}.
+
+\bibitem{Wic} J. Wicoff,
+\emph{Sharp one-sided interval probabilities for log-concave densities},
+\href{https://hexagonmath.org/pdf/2612.12913v1}{Hexagon 2612.12913v1} (2026).
+
+\bibitem{ZY} Y. Zhang and Y. Yang,
+\emph{Maximal central sections of the regular simplex},
+\href{https://hexagonmath.org/pdf/2701.00425v1}{Hexagon 2701.00425v1} (2027).
+\end{thebibliography}
+\end{document}

@@ -4,6 +4,9 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
+| Sharp minima for noncentral hyperplane sections at fixed volume and directional variance | deposit pending | 2027-01-01 | [papers/new-noncentral-section-minima](papers/new-noncentral-section-minima) |
+| Sharp asymptotics for vertex isoperimetry on the permutahedron | deposit pending | 2027-01-01 | [papers/new-permutahedron-vertex-isoperimetry](papers/new-permutahedron-vertex-isoperimetry) |
+| Sharp Gaussian and Boolean polynomial moments | deposit pending | 2027-01-01 | [papers/new-gaussian-boolean-polynomial-moments](papers/new-gaussian-boolean-polynomial-moments) |
 | A common exceptional set of size X^0.11 for sums and differences of primes | deposit pending | 2027-01-01 | [papers/new-goldbach-common-exceptional-set-x011](papers/new-goldbach-common-exceptional-set-x011) |
 | A lower bound above 1.4551 for the density of ball coverings of three-space | deposit pending | 2027-01-01 | [papers/new-ball-covering-density-lower-bound-14551](papers/new-ball-covering-density-lower-bound-14551) |
 | Maximum entropy of sums on every grid and on the interval for all sufficiently large n | deposit pending | 2027-01-01 | [papers/new-max-entropy-sums-large-n](papers/new-max-entropy-sums-large-n) |
