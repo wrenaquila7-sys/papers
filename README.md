@@ -9,7 +9,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 | Maximum entropy of sums on every grid and on the interval for all sufficiently large n | deposit pending | 2027-01-01 | [papers/new-max-entropy-sums-large-n](papers/new-max-entropy-sums-large-n) |
 | The thinnest ball covering in three dimensions with at most six sites per period | deposit pending | 2027-01-01 | [papers/new-bcc-six-sites-per-period](papers/new-bcc-six-sites-per-period) |
 | The thinnest covering of three-space by unit balls with centres at distance at least √2 | deposit pending | 2026-12-30 | [papers/new-sqrt2-separated-ball-coverings](papers/new-sqrt2-separated-ball-coverings) |
-| Separated ball coverings in three dimensions and Delaunay edges of degree five | deposit pending | 2026-12-30, revised 2027-01-01 | [papers/new-separated-coverings-degree-five](papers/new-separated-coverings-degree-five) |
+| Separated ball coverings in three dimensions and Delaunay edges of degree five | deposit pending | 2026-12-30 | [papers/new-separated-coverings-degree-five](papers/new-separated-coverings-degree-five) |
 | The thinnest ball covering in three dimensions with at most four sites per period | deposit pending | 2026-12-28 | [papers/new-ball-covering-four-sites](papers/new-ball-covering-four-sites) |
 | The thinnest ball covering in three dimensions with at most three sites per period | deposit pending | 2026-12-28 | [papers/new-ball-covering-three-sites](papers/new-ball-covering-three-sites) |
 | Ball coverings with the triangulation type of the lattice A<sub>d</sub><sup>*</sup> and the body-centred cubic covering | deposit pending | 2026-12-30 | [papers/new-bcc-triangulation-type-coverings](papers/new-bcc-triangulation-type-coverings) |
