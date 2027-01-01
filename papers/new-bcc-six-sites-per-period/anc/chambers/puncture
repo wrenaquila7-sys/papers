@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export TMPDIR="$PWD" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+g++ -O3 -std=c++20 -mpopcnt -fsanitize=undefined -fno-sanitize-recover=undefined torus.cpp -o torus
+for s in 3 4 5 6 7; do echo "extra $s"; ./torus "$s";done

@@ -4,6 +4,7 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
+| The thinnest ball covering in three dimensions with at most six sites per period | deposit pending | 2027-01-01 | [papers/new-bcc-six-sites-per-period](papers/new-bcc-six-sites-per-period) |
 | The thinnest covering of three-space by unit balls with centres at distance at least √2 | deposit pending | 2026-12-30 | [papers/new-sqrt2-separated-ball-coverings](papers/new-sqrt2-separated-ball-coverings) |
 | Separated ball coverings in three dimensions and Delaunay edges of degree five | deposit pending | 2026-12-30 | [papers/new-separated-coverings-degree-five](papers/new-separated-coverings-degree-five) |
 | The thinnest ball covering in three dimensions with at most four sites per period | deposit pending | 2026-12-28 | [papers/new-ball-covering-four-sites](papers/new-ball-covering-four-sites) |

@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export TMPDIR="$PWD" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+name=verify
+if [ "$#" -gt 0 ];then name=instrumented;fi
+for s in local apex;do g++ -std=c++20 -O3 "$@" "$s.cpp" -o "$name-$s";done
+./"$name-local" | tee "$name-local.log"
+sed -n '3,5p' "$name-local.log" | cmp - survivors
+for t in 14 15;do
+   ./"$name-apex" "$t" >"$name-$t.log"
+   tail -3 "$name-$t.log"
+done
+echo PASS

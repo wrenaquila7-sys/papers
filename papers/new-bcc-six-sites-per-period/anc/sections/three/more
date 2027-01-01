@@ -1,0 +1,39 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export TMPDIR="$PWD" PYTHONDONTWRITEBYTECODE=1
+python3 windows.py >words
+test "$(wc -l <words)" -eq 52
+g++ -std=c++20 -O3 parts.cpp -o parts
+g++ -std=c++20 -O3 final.cpp -o final
+./parts <words >parts.log
+produced=$(awk '/^total / {
+    if (NF != 19 || $11 !~ /^[0-9]+$/) bad=1
+    count++
+    sum+=$11
+} END {if (bad || count != 52) exit 1; print sum}' parts.log)
+grep '^test ' parts.log >selected
+selected_count=$(wc -l <selected)
+test "$produced" -eq "$selected_count"
+
+# Keep the number of records unchanged and damage the first mask on line two.
+awk 'NR == 2 {$3="malformed"} {print}' selected >damaged
+test "$(wc -l <damaged)" -eq "$selected_count"
+if ./final <damaged >control.out 2>control.err; then
+    echo "Damaged input was accepted" >&2
+    exit 1
+else
+    test "$?" -eq 2
+fi
+grep -Fxq 'malformed row 2' control.err
+test ! -s control.out
+
+./final <selected >checked
+awk -v selected="$selected_count" '
+    NR == 1 && NF == 4 && $1 == "consumed" && $2 ~ /^[0-9]+$/ && $2 == selected &&
+        $3 == "comparisons" && $4 == 1595306 {good=1}
+    END {if (!good || NR != 1) exit 1}' checked
+grep '^total ' parts.log
+echo "selected $selected_count"
+cat checked
+echo "PASS damaged row 2 rejected"

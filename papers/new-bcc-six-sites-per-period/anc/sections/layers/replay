@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+export TMPDIR="$PWD" PYTHONDONTWRITEBYTECODE=1
+python3 areas.py >areas.h
+python3 tangents.py >tangents.h
+g++ -std=c++20 -O3 small.cpp -o small
+./small 1800 1810 2
+./small 1810 1820 5
+./small 1820 1900 10
+./small 1900 2000 20

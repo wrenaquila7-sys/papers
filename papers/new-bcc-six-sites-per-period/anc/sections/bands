@@ -1,0 +1,15 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+cd fiveband
+for program in all cut; do
+  g++ -std=c++20 -O3 "$program.cpp" -o "$program"
+  ./"$program"
+done
+cd ../sixband
+python3 paths.py >paths
+g++ -std=c++20 -O3 whole2.cpp -o whole2
+while read i j k; do
+    echo "Rims 0$i $j$k"
+    ./whole2 "$i" "$j" "$k"
+done <paths

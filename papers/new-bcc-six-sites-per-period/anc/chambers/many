@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export TMPDIR="$PWD" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+python3 -B spoke_bounds.py
+python3 -B spread.py
+g++ -O3 -std=c++20 -mpopcnt broad.cpp -o broad
+g++ -O3 -std=c++20 -mpopcnt widefan.cpp -o widefan
+./broad 7 3 0
+./broad 8 3 1
+./broad 9 3 2
+./widefan 8 2 0

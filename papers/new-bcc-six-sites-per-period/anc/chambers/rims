@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export TMPDIR="$PWD" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+for p in pboth nosecond stripmask cwrap; do g++ -O3 -std=c++20 -mpopcnt "$p.cpp" -o "$p"; done
+for f in 13 12 11 10 9; do
+ ./pboth "$f" | awk '{print} $1!="walls" {if ($(NF-1)!=0)exit 1}'
+done
+./nosecond 9 | awk '{print} $1!="walls" {if ($(NF-1)!=0)exit 1}'
+python3 -B band.py | awk '$1+$(2+$1)==6 {print}' >rim6
+test "$(wc -l <rim6)" = 59
+./stripmask <rim6 >strips
+test "$(wc -l <strips)" = 82063
+./cwrap 9 12 <strips

@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export TMPDIR="$PWD"
+python3 -B ../sector.py
+g++ -std=c++20 -O3 "$@" -DORDER=8 acted.cpp -o octagon
+for r in 10 11;do ./octagon "$r";done
+g++ -std=c++20 -O3 "$@" -DORDER=7 traced.cpp -o traced
+for r in 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28;do ./traced "$r";done

@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+python3 -B check35.py
+g++ -std=c++20 -O3 -ftrapv classes.cpp -o classes
+./classes 4293 616 608 4000
+./classes 4340 605 740
+if ./classes 4293 605 740; then exit 1; else test $? = 1; fi
+echo "PASS negative control"
