@@ -4,6 +4,8 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
+| The Bambah-Rogers covering conjecture for regular polygons and open classes of convex discs (with a supplement) | deposit pending | 2027-01-02 | [papers/new-bambah-rogers-regular-polygons](papers/new-bambah-rogers-regular-polygons) |
+| Balanced triangles and planar averaging in coverings by convex discs | deposit pending | 2027-01-02 | [papers/new-bambah-rogers-balanced-triangles](papers/new-bambah-rogers-balanced-triangles) |
 | Sharp Fourier extension on spheres in dimensions at least eight for all real exponents at least six | deposit pending | 2027-01-02 | [papers/new-sharp-fourier-extension-spheres](papers/new-sharp-fourier-extension-spheres) |
 | Intersection on arbitrary domains: sharp signed-set bounds and injection templates for k-t >= C(k log k)^(2/3) | deposit pending | 2027-01-02 | [papers/new-intersection-on-arbitrary-domains](papers/new-intersection-on-arbitrary-domains) |
 | Sharp minima for noncentral hyperplane sections at fixed volume and directional variance | deposit pending | 2027-01-01 | [papers/new-noncentral-section-minima](papers/new-noncentral-section-minima) |
