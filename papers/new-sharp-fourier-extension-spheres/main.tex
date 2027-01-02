@@ -1,0 +1,1100 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[letterpaper,hmargin=1.08in,vmargin=1.07in,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,59,102}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Sharp Fourier extension on spheres in dimensions at least eight for all real exponents at least six},
+ pdfauthor={Wren Aquila},pdfsubject={Fourier analysis},pdfkeywords={Fourier extension, sharp constants, spherical harmonics, polarization}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\sph}{\mathbb S^{d-1}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\osc}{D_*}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\emergencystretch=1.4em
+\title[Sharp Fourier extension on spheres]{Sharp Fourier extension on spheres in dimensions\\at least eight for all real exponents at least six}
+\author{Wren Aquila}
+\date{2 January 2027}
+\subjclass[2020]{Primary 42B10. Secondary 33C10, 33C55, 65G30.}
+\keywords{Sharp Fourier extension, extremizers, spherical harmonics, polarization, stability}
+\begin{document}
+\begin{abstract}
+For every ambient dimension $d\ge8$ and every finite real $q\ge6$, the constant function attains the $L^2(\mathbb S^{d-1})\to L^q(\mathbb R^d)$ Fourier extension norm. Equality holds precisely for complex scalar multiples of characters. We give lower sufficient exponents for $8\le d\le499$ and prove that $4+50(\log d/d)^{1/3}$ suffices for $d\ge200\,000$. For $d\ge500$ and $q\ge6$ we also obtain a uniform quadratic stability estimate. We deform functions in the dual problem by polarizations, comparing the oscillating convolution kernel with a decreasing majorant. We estimate the difference plus a multiple of the original kernel in a single norm. This limits the loss along the entire path and allows a local estimate to force global sharpness. The proof includes a computer-assisted verification by ball arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\mu$ be uniform probability measure on $\sph\subset\R^d$. Write
+\[
+ Ef(x)=\int_{\sph} e^{ix\cdot\omega} f(\omega)\dd\mu(\omega),
+ \qquad \ph=E1,\qquad M_q=\nn{\ph}_{L^q(\R^d)}.
+\]
+The spatial measure is Lebesgue measure. Exponents $q$ are real and finite throughout.
+The Stein--Tomas inequality \cite[(1.2)]{OQ} gives boundedness from $L^2(\mu)$ for
+$q\ge q_{\rm ST}=2(d+1)/(d-1)$. Do constants attain the norm?
+Oliveira e Silva and Quilodr\'an ask this explicitly for $d\ge8$ after
+\cite[Theorem 1.1]{OQ}. We give a common half-line of exponents in all these dimensions.
+
+\begin{theorem}\label{main}
+If $d\ge8$ and $q\ge6$, then for every complex $f\in L^2(\mu)$,
+\begin{equation}\label{sharp}
+             \nn{Ef}_q\le M_q\nn f_2 .
+\end{equation}
+Equality holds exactly on
+$\mc=\{a e^{iy\cdot\omega}:a\in\C,\ y\in\R^d\}$.
+For $8\le d\le499$ the same assertions hold for $q\ge q_0(d)$ in Table~\ref{t:below}.
+\end{theorem}
+
+\begin{table}[ht]
+\caption{Sufficient lower exponents for $8\le d\le499$. Use the last breakpoint at most $d$, reading across the first block and then the second.}\label{t:below}
+\centering\small
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule
+$d$ &8&9&10&11&12&13&14&15&16&17&19&21\\
+$q_0$&5.90&5.75&5.60&5.50&5.45&5.35&5.30&5.25&5.20&5.15&5.10&5.05\\
+\midrule
+$d$ &23&26&36&42&49&60&74&94&126&176&259&398\\
+$q_0$&5&4.95&4.90&4.85&4.80&4.75&4.70&4.65&4.60&4.55&4.50&4.45\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Use $D(f)=\dist_{L^2(\mu)}(f,\mc)$. We will prove a quantitative version on five overlapping regions, and a bound with a threshold tending to four.
+\begin{theorem}\label{quant}
+For every complex $f\in L^2(\mu)$ one has
+\begin{equation}\label{stable}
+     \nn{Ef}_q^2\le M_q^2\big(\nn f_2^2-\eta D(f)^2\big)
+\end{equation}
+with $\eta=10^{-7}$ whenever $d\ge d_*$ and $q\ge q_*$ for any pair
+\[
+ (d_*,q_*)\in\{(500,6),(150,8),(100,10),(60,20),(40,40)\}.
+\]
+For $d\ge200\,000$ and $q\ge4+50(\log d/d)^{1/3}$, \eqref{stable} holds for all such $f$ with $\eta=10^{-76}$.
+In particular, each fixed $q>4$ satisfies \eqref{sharp} with the same equality statement in all sufficiently large dimensions.
+\end{theorem}
+
+\subsection{Scope and earlier results}
+The proofs of Theorems~\ref{main} and~\ref{quant} are independent of the preprint results assumed in the corollaries below.
+
+\begin{cor}[Even exponents, conditional on Wang]\label{even}
+Assume the circle theorem in Wang's preprint \cite[Theorem 1.1]{Wang}. Then \eqref{sharp} and its equality statement hold for every $d\ge2$ and every even integer $q\ge6$.
+\end{cor}
+\begin{proof}
+The published Theorems 1.1 and 1.2 and Corollary 1.3 of Oliveira e Silva and Quilodr\'an \cite{OQ} give this in dimensions $3$ through $7$ and, assuming sharpness at six, in dimension two for even $q\ge8$. Wang gives sharpness and complex rigidity at six in dimension two. Apply Theorem~\ref{main} in the remaining dimensions.
+\end{proof}
+
+\begin{cor}[Real exponents, conditional on three preprints]\label{all}
+Assume \cite[Theorem 1.1]{Wang}, Tang and Xu \cite[Theorem 1.3]{TX} and the low-dimensional result of Motta, Ramos and Sousa \cite[Theorem 3, Table 2]{MRS}. Then \eqref{sharp} and its equality statement hold for every $d\ge2$ and every $q\ge6$.
+\end{cor}
+\begin{proof}
+In dimension two, the preprint \cite{MRS} uses Wang's endpoint theorem and continues above six. In dimension three, the preprint \cite{TX} treats $q>4$. In dimensions four through seven, \cite{MRS} treats $q\ge4$. The published quartic results in the background are Foschi \cite[Theorem 1.1]{Foschi} and Christ and Shao \cite[Theorem 1.2]{CS} in dimension three, and Carneiro and Oliveira e Silva \cite[Theorem 1(a)]{CO} in dimensions three through seven. The normalization by surface area in some of these works multiplies both sides of the sharp comparison by the same factor once it is written relative to $1$.
+\end{proof}
+
+In every range above, $\nn f_2\le\nn f_p$ for $p\ge2$ gives the sharp $L^p$ input version with the same extremizers, since characters have constant modulus. Compare \cite[Corollary 1.3]{MRS} and the diagonal problem (P4) of Ciccone and Sousa \cite{CiS}. For even $q\ge6$ and $p\ge q$ the conclusion in all dimensions was already proved in \cite[Theorem 1(c)]{CO}.
+
+A related sharp problem measures $Ef$ in $L^2$ on each sphere before taking the radial $L^q$ norm. There Xu \cite[Theorem 1.2]{Xu} proves that the constants are the only maximizers for every finite $q>2d/(d-1)$, after work of Carneiro, Oliveira e Silva and Sousa \cite{COS} and of Ciccone and Sousa \cite[Theorem 1]{CiS}. With angular probability $\mu$ and radial measure $|\sph|r^{d-1}\dd r$, this mixed norm is at most $\nn{Ef}_q$, so its sharp bound does not imply \eqref{sharp}.
+
+Motta, Ramos and Sousa \cite[Theorem 1]{MRS} prove sharpness and a quantitative moment deficit relative to unit modulations for all sufficiently large exponents in each fixed dimension. Their Appendix~E.2 also treats the squared-norm deficit and the distance to the scalar cone, starting from sharpness at even exponents. For sharpness and classification, \cite[Corollary 1.2]{MRS} gives the sufficient threshold $\lceil4d^3/\log d\rceil$ for large $d$, and \cite[Theorem 3, Table 2]{MRS} gives $29/4,17/2,12$ for $d=8,9,10$, respectively. Let $P_d$ be the infimum of the starting exponents of half-lines in the admissible range on which \eqref{sharp} holds with the stated equality cases. Theorems~\ref{main} and~\ref{quant} give
+\[
+ q_{\rm ST}\le P_d\le6\quad(d\ge8),\qquad \limsup_{d\to\infty}P_d\le4 .
+\]
+Thus $P_d$ has constant order as $d$ grows. The optimal dimensional order was left undetermined in \cite[Remark 1.4]{MRS}.
+
+We know of no earlier proof covering every $d\ge8$ and every $q\ge6$. In dimension eight, recent preprints together with one further computer check would give every real $q\ge4$, and the same holds in dimension nine if one also assumes the quartic theorem of He. See Section~\ref{quartic}. For $d\ge10$ we know of no earlier proof at exponents near six.
+
+\subsection{The quartic comparison}\label{quartic}
+Carneiro, Negro and Oliveira e Silva \cite[Theorem 1.1, Remark 1.1]{CNO} treat a quartic inequality with a correction involving the mean and discuss removing it. Fang's preprint \cite[Theorem 1]{Fang} gives the unweighted quartic result in dimension eight. A repository manuscript of Zixuan He \cite[Theorem 1]{He} claims the quartic inequality for $d\ge3$ and rigidity for nonnegative data for $d\ge4$. With \cite[Theorem 1.2]{OQ}, this last assertion would give the complex classification.
+
+\begin{cor}[All admissible even exponents, conditional on Wang and He]
+Assume \cite[Theorem 1.1]{Wang} and \cite[Theorem 1]{He}. For every $d\ge2$ and every even integer $q\ge q_{\rm ST}$, \eqref{sharp} holds with equality exactly on $\mc$.
+\end{cor}
+\begin{proof}
+Corollary~\ref{even} leaves only $q=4$, $d\ge3$. This case follows from the published results cited above through dimension seven, then from \cite{He} and \cite[Theorem 1.2]{OQ}.
+\end{proof}
+
+These quartic theorems lead to a possible further overlap in dimensions eight and nine. The quartic bounds of Fang and He, respectively, would allow a stronger starting estimate in the Euler--Lagrange test of \cite[Proposition 5.4]{MRS}. Indeed, writing $I(s)=\int_0^\infty|\ph(r)|^s r^{d-1}\dd r$ and taking $h=1/8$, sharpness at $s\ge4$ forces the peak of a unit maximizer at $q\in(s,s+h]$ to be at least
+\[
+ \left(\frac{I(q)}{I(s)}\right)^{1/(q-s)}
+ \ge \left(\frac{I(s)}{I(s-h)}\right)^{1/h}.
+\]
+This adapts the comparison of moments in \cite[Lemma 5.2(b)]{MRS} and the preceding secant of $\log I$ in \cite[Lemma 5.3(c)]{MRS}. If the test excludes aligned nonconstant maximizers on one interval of length $1/8$, one can reset $s$ and continue, from four up to $29/4$ and $17/2$, respectively, where \cite[Theorem 3]{MRS} takes over. Thus a successful computer check of the test on these intervals would give every real $q\ge4$ in dimension eight from \cite{Fang,MRS}, and in dimension nine from \cite{He,MRS}. Such checks are not part of this paper or of its certificate. We make no priority claim for these two dimensions. Theorem~\ref{main} treats them directly in its stated range and uses none of these preprints. The main issue is to reach six even as $d$ grows. Already in dimension nine the comparison used in the even-exponent induction from four to six goes in the reverse direction \cite[Lemma 7.1]{OQ}.
+
+\subsection{What is not proved}
+We do not settle the full interval $q_{\rm ST}\le q<6$. For $d\ge8$ our unconditional conclusions below six are confined to the ranges in Theorems~\ref{main} and~\ref{quant}. In particular our argument requires $q>4d/(d-1)$ and gives neither the quartic nor the endpoint theorem. At the endpoint, see the local results of Gon\c calves and Negro \cite[Theorem 1.3]{GN} for $d\le60$ and the preprint of Wrona \cite[Theorem 1.1]{Wrona} for all $d$. We do not determine $P_d$ exactly.
+
+\subsection{Idea and organization}
+Continuous rearrangement can convert local control into global control by forcing a path to cross a prescribed distance from the extremizers. See Christ \cite[Proposition 11 and \S4, especially (15)]{Christ} for Riesz--Sobolev, Dolbeault, Esteban, Figalli, Frank and Loss \cite[Lemma 3.8 and Appendix A]{DEFFL} for Sobolev, and Chen, Lu and Tang \cite[Lemma 3.4, (3.6)]{CLT} for the dual Hardy--Littlewood--Sobolev problem. For continuous Steiner symmetrization see Brock \cite{Brock}. Our construction uses two-point rearrangements. We draw on Brock and Solynin \cite{BS}, Solynin \cite[\S10]{Solynin} and, for paths of polarizations and explicit approximation, Van Schaftingen \cite{VSpath,VS}.
+
+Here the dual convolution kernel $\ph$ changes sign. Even a single polarization can decrease its quadratic form. We compare it with a radial decreasing kernel $K$ and bound the error by sharp Young, as used for the full convolution in \cite[Lemma 5.3]{MRS}. In the most delicate dimensions we take the least decreasing majorant. We estimate $K-(1-c)\ph$ in one norm and recover the original form by division by $1-c$. The loss is independent of the number of polarizations. For example, in dimension eight at six the bound with $c=.65$ costs less than $.143$ in the normalized quadratic form, leaving room for a local deficit above $.164$ (Section~\ref{numerics}). The path is in the dual space, but the distance we follow is that of its normalized adjoint image on the sphere.
+
+Section~\ref{path} proves the path criteria. Sections~\ref{bessel}--\ref{limits} give the uniform estimates for Theorem~\ref{quant}. For the remaining dimensions Section~\ref{propagate} supplies an upper end for the finite verification. Sections~\ref{local}--\ref{numerics} give the real-exponent bounds and the certificate, with reproducible details in Appendix~\ref{quad}. The ancillary files use only rational data and ball arithmetic for the deciding inequalities.
+
+\section{A path from the dual problem}\label{path}
+
+\subsection{Normalization and alignment}
+For the proofs take $d\ge8$, $q>4d/(d-1)$, and put $p=q/(q-1)$, $t=q/2$. Let
+\[
+ \HH=\{f\in L^2(\mu): f(-\omega)=\overline{f(\omega)}\text{ a.e.}\},
+ \qquad N=N_q=\sup_{f\in\HH,\ \nn f_2=1}\nn{Ef}_q,\qquad M=M_q.
+\]
+This real Hilbert space has real inner products and real extensions.
+With $A=E^*$ on real data, $Ah(\omega)=\int h(x)e^{-ix\cdot\omega}\dd x$ initially on Schwartz functions. One has $EA h=\ph*h$. The decay $\ph(r)=O_d((1+r)^{-(d-1)/2})$ recalled below gives $\ph\in L^t$. By sharp Young \cite{Beckner,BL,Barthe},
+\begin{equation}\label{young}
+ |\ip{U*h,k}|\le Y_q\nn U_t\nn h_p\nn k_p,\qquad
+ Y_q=(\mathcal A_p^2 \mathcal A_t)^d,\qquad \mathcal A_s=(s^{1/s}/(s')^{1/s'})^{1/2},
+\end{equation}
+where $s'=s/(s-1)$. Applying this to $\nn{Ah}_2^2$ gives boundedness by density and duality, so $\nn A=N\ge M>0$.
+We use the normalized forms
+\[
+ B_U(h,k)=N^{-2}\ip{U*h,k},\qquad
+ B_U(h)=B_U(h,h),\qquad B(h)=B_\ph(h)=N^{-2}\nn{Ah}_2^2 .
+\]
+In particular $B(h)\le\nn h_p^2$. The transform $E$ itself keeps its original normalization.
+
+Projection onto the individual character lines, as in \cite[(E.3)]{MRS} for unit inputs, gives
+\begin{equation}\label{distance}
+ D(f)^2=\nn f_2^2-\nn{Ef}_\infty^2 .
+\end{equation}
+For each nonzero $f$, $Ef$ is continuous, nonzero and vanishes at infinity. For the decay, approximate the density in $L^1(\mu)$ by spherical polynomials and use the Bessel formula below. Nonvanishing follows from uniqueness of the Fourier transform of finite measures. Thus the peak is attained (compare \cite[Lemma 3.2]{MRS}), and $D(f)=0$ exactly on $\mc$. For $f\in\HH$ the best coefficient at any frequency is real.
+
+For a unit $f\in\HH$ with $D(f)>0$, translate the peak to zero by modulation, taking a sign so it is positive. As in \cite[Lemma 4.6]{MRS}, write
+\begin{equation}\label{aligned}
+ f=\frac{1+b g}{\sqrt{1+b^2}},\qquad b>0,\quad
+ D(f)=\rho(b):=\frac{b}{\sqrt{1+b^2}},\quad g\in\HH,\quad \nn g_2=1 .
+\end{equation}
+Here $g$ is the normalized orthogonal residual after subtracting the mean. With $G=Eg$, alignment means that $|\ph+bG|$ has maximum $1$ at zero. It implies
+\[
+ G(0)=0,\qquad \nabla G(0)=0 .
+\]
+These cancellations remove degrees zero and one. In particular $G$ has zero mean on each sphere centered at zero. All local estimates below use only these cancellations, which by themselves do not assert peak alignment.
+
+\subsection{Polarization and the distance test}
+For a half-space containing $0$ in its interior, let $\sigma$ be reflection in its boundary. Polarization puts the larger of $w(x),w(\sigma x)$ on the chosen side. It preserves the $L^p$ norm and increases $B_K$ weakly whenever $K\in L^t$ is radial nonincreasing. Indeed, in the four terms from $x,\sigma x$ and $y,\sigma y$, with $x,y$ on the chosen side, sorting the pairs in the same order gives the larger sum because $K(x-y)\ge K(x-\sigma y)$. Absolute integrability follows from \eqref{young}. See also \cite[Lemmas 8.1--8.2]{BS}.
+
+Join a nonnegative function to its polarization by sliding the plane in parallel from infinity, polarizing the same starting function once at each position. This is continuous in $L^p$, including the identity at infinity, by \cite[Lemma 5.2]{BS}. See also \cite[Lemma 2.1]{VSpath}, and \cite[Proposition 2.7]{VSpath} for a continuous path obtained by varying the last polarization. We recall the argument. For continuous functions of compact support, inward sorting preserves a centered supporting ball and the assertion follows by dominated convergence, with the identity for distant planes. For general data use density and the $\ell^p$ contraction of sorting two entries, which follows from convexity. Each intermediate value of $B_K$ is at least the value at the start of this step. We require no monotonicity in the plane position.
+
+Use half-spaces $H_j$ containing $0$ in their interiors and dense among those containing $0$. Apply the successive blocks
+\[
+ H_1,\quad H_1,H_2,\quad H_1,H_2,H_3,\quad\ldots
+\]
+to $w\ge0$. By \cite[Theorem 1, p.~186]{VS}, the functions at block ends converge in $L^p$ to the symmetric decreasing rearrangement $w^*$. Its adjoint image is constant by rotation invariance. If $B$ is bounded below by a positive constant along these paths, that image is nonzero. For every path point $v$ with $\nn v_p\le1$ and $B(v)>0$, the map
+\begin{equation}\label{lift}
+ v\longmapsto F_v=\frac{Av}{\nn{Av}_2}
+ \quad\text{is continuous, and}\quad
+ \frac{\nn{EF_v}_q^2}{N^2}\ge\frac{\ip{EF_v,v}^2}{N^2}=B(v).
+\end{equation}
+In particular $D(F_v)$ tends to zero along block ends. To cross a fixed positive distance only a finite path is needed.
+
+\begin{prop}[Majorant criterion]\label{one}
+Let $K(r)=\sup_{s\ge r}\ph(s)$ and, for $0\le c<1$, let
+\begin{equation}\label{cost}
+ S_c=K-(1-c)\ph,\qquad E_c=Y_q\nn{S_c}_t/M^2,\qquad
+ E_-=Y_q\nn{\ph_-}_t/M^2,\qquad \ph_-=\max(-\ph,0).
+\end{equation}
+Suppose that for some $0<R<1$ every unit $f\in\HH$ satisfies
+\[
+ \nn{Ef}_q^2/N^2\le 1-\omega(D(f))\quad (D(f)\le R)
+\]
+with $\omega$ continuous and positive on $(0,R]$. Write $\beta=\omega(R)\in(0,1)$. Suppose $0\le X\le1/2$ satisfies
+\begin{align}
+ x^{1/q}&>x^{1/p}+E_-(1-x)^{1/p} &&(X<x\le1/2),\label{sign}\\
+ \max\left\{4X,\frac{E_c-c+2X}{1-c}\right\}&<\beta .\label{loss}
+\end{align}
+Then $N=M$, and all unit maximizing sequences in $\HH$ satisfy $D(f)\to0$.
+\end{prop}
+
+\begin{proof}
+The functions $K$ and $S_c$ are nonnegative and belong to $L^t$ by decay. Take real unit $h\in L^p$ with $B(h)\to1$. Up to sign $x=\nn{h_-}_p^p\le1/2$. Write $P=B(h_+)$, $Q=B(h_-)$, $\xi=B_\ph(h_+,h_-)$. The function
+\[
+ (1-x+|s|^p x)^{2/p}-(P+2s\xi+s^2Q)
+\]
+is nonnegative, tends to zero at $-1$, and has uniformly bounded second derivative near $-1$. Hence its derivative there tends to zero, by testing on either side. Thus
+\begin{equation}\label{variation}
+ \xi=Q-x+o(1),\qquad P=1+Q-2x+o(1).
+\end{equation}
+Since $Q\le x^{2/p}$ and $-\xi\le E_-(x(1-x))^{1/p}$ by \eqref{young}, every positive limit point of $x$ satisfies the reverse weak inequality to \eqref{sign}. Consequently $x\le X+o(1)$.
+
+First join $h$ to $|h|$ through $h_++s h_-$, $-1\le s\le1$. These functions have norm at most one and
+\[
+ B(h_++s h_-)=1+(1+s)^2Q-2(1+s)x+o(1)\ge1-4X-o(1).
+\]
+At the start of the polarizations we have the better estimate
+\[
+ B_K(|h|)\ge B_K(h_+)\ge P\ge1-2X-o(1).
+\]
+Every point $v$ during all ensuing polarizations therefore satisfies
+\begin{equation}\label{gain}
+ (1-c)B(v)=B_K(v)-B_{S_c}(v)\ge1-2X-E_c-o(1).
+\end{equation}
+In particular $B(v)>1-\beta$ along the whole path for sufficiently good initial data. By \eqref{lift} the normalized images cannot have distance $R$. They approach distance zero along block ends, so $D(F_h)<R$.
+
+For any unit maximizing sequence $f$ take a real norming function $h$ of $Ef$. Then $B(h)\to1$ and $\ip{f,F_h}=\nn{Ef}_q/\nn{Ah}_2\to1$ before the harmless change of sign. To see that $D(f)$ stays inside the local range, choose $R'<R$ close enough to $R$ that \eqref{loss} still holds with $\omega(R')$ by continuity. The same path argument gives $D(F_h)<R'$. As $D$ is 1-Lipschitz, eventually $D(f)<R$. Positivity on every compact subinterval of $(0,R]$ gives $D(f)\to0$. Approximating by character multiples of norm tending to one and using boundedness yields $N=M$.
+\end{proof}
+
+The subtraction in \eqref{gain} is important. On the region where $K=\ph$ the integrand kernel is $c\ph$. Farther out the difference $K-\ph$ can dominate. Taking a single $L^t$ norm before subtracting $c$ in \eqref{loss} exploits this separation.
+
+\begin{lemma}[Truncation criterion]\label{two}
+Let $0<R<1$ and $\eps,\zeta\ge0$. Suppose $K\ge0$ is radial nonincreasing with $Y_q\nn{\ph-K}_t\le\eps M^2$. Assume that for unit $f\in\HH$,
+\begin{equation}\label{quadlocal}
+ D(f)\le R\quad\Longrightarrow\quad \nn{Ef}_q^2\le N^2(1-\alpha D(f)^2).
+\end{equation}
+Let $0<\delta\le\alpha<1$ and $R'=R-\sqrt{2-2\sqrt{1-\delta}}>0$. Suppose for each real unit $h$ with $B(h)\ge1-\delta$, after choosing its sign, we have $B(h_++s h_-)\ge1-\delta-\zeta$ for $-1\le s\le1$. If
+\begin{equation}\label{cross}
+                  \alpha(R')^2>\delta+2\eps+\zeta ,
+\end{equation}
+then $N=M$ and \eqref{stable} holds in $\HH$ with $\eta=\delta$.
+\end{lemma}
+\begin{proof}
+Along polarizations of $|h|$ one has
+$B(v)\ge B_K(v)-\eps\ge B_K(h)-\eps\ge1-\delta-2\eps$.
+Use \eqref{lift} and \eqref{cross} to exclude distance $R'$, so $D(F_h)<R'$. For unit $f$ with $\nn{Ef}_q^2\ge(1-\delta)N^2$ the norming $h$ has $B(h)\ge1-\delta$ and, up to sign,
+$\nn{f-F_h}_2^2\le2-2\sqrt{1-\delta}$. Hence $D(f)<R$ and \eqref{quadlocal} applies. For all other unit data use $D(f)\le1$. This gives the global bound with $N$ and coefficient $\delta$, so a maximizing sequence yields $N=M$ as above.
+\end{proof}
+
+\subsection{Complex inputs}\label{complex}
+We use the reduction of Brocchi, Oliveira e Silva and Quilodr\'an \cite[Proposition 6.7]{BOQ}, see also \cite[Proposition 2.1]{OQ}. Write $f=u+iv$ with $u,v\in\HH$ using the conjugation $f(\omega)\mapsto\overline{f(-\omega)}$. Then $\nn f_2^2=\nn u_2^2+\nn v_2^2$ and
+\begin{equation}\label{complexineq}
+ \nn{Ef}_q^2=\nn{(Eu)^2+(Ev)^2}_{q/2}\le\nn{Eu}_q^2+\nn{Ev}_q^2.
+\end{equation}
+If \eqref{sharp} with the stated equality cases holds on $\HH$, equality for nonzero components forces both to be real multiples of characters and their squared extensions to be proportional, since $q/2>1$. The peaks coincide because $|\ph(y)|=1$ requires a constant phase on $\sph$, hence $y=0$. This gives precisely $\mc$, including the case of a zero component. This equality argument via the common peak follows \cite[Lemma 2.6(b)]{MRS}.
+
+We also record a quantitative transfer. Assume \eqref{stable} on $\HH$ with coefficient $\delta$ and $\inf_y\int|\cos(y\cdot\omega)|\dd\mu\ge\gamma>0$. For unit $f$ put
+$\lambda^2=(1-\nn{Ef}_q^2/M^2)/\delta$ with $\lambda\ge0$.
+Then $D(u)^2+D(v)^2\le\lambda^2$ by \eqref{complexineq}, also after any phase rotation. Choose the phase so $u,v$ are orthogonal and $\nn u_2\ge\nn v_2$. Thus $w_\pm=(u\pm v)/\sqrt2$ have norm $1/\sqrt2$ and distance at most $\lambda$. Each $z=u,v,w_+,w_-$ is within $2\lambda$ of a signed character of the same norm, by projection and rescaling, allowing zero. Hence $\nn{|z|^2-\nn z_2^2}_1\le4\lambda$. Subtracting for $w_\pm$ gives $\nn{\operatorname{Re}(u\bar v)}_1\le4\lambda$. Replacing $u,v$ by their signed characters costs at most $4\lambda$ more. We obtain
+\[
+ \gamma\nn u_2\nn v_2\le8\lambda,\qquad
+ D(f)\le D(u)+\nn v_2\le(1+8\sqrt2/\gamma)\lambda.
+\]
+Thus for complex inputs one can take $\eta=\delta(1+8\sqrt2/\gamma)^{-2}$.
+
+\section{The decreasing part of the sphere transform}\label{bessel}
+
+Write $n=d/2$, $\nu=n-1$ and denote the $\ell$th positive zero of $J_\lambda$ by $j_{\lambda,\ell}$. The Funk--Hecke formula for a spherical harmonic $Y_j$ of degree $j$ gives (compare \cite[Lemma 2.9]{MRS} for the opposite sign convention)
+\begin{equation}\label{multipliers}
+ EY_j(r\theta)=i^j b_j(r)Y_j(\theta),\qquad
+ b_j(r)=2^\nu\Gamma(\nu+1)r^{-\nu}J_{\nu+j}(r).
+\end{equation}
+Thus $b_0=\ph$, $b_1=-\ph'$ and $\ph''+(d-1)\ph'/r+\ph=0$.
+The following estimates also specify the special-function inputs used in the computation. See \cite[\S\S10.6, 10.21(iii)--(iv)]{DLMF} for the recurrence, product and monotonicity of the zeros.
+
+\subsection{Ratios}
+Set $y_j=b_{j+1}/b_j$ and $y=y_0$. Off the zeros,
+\begin{equation}\label{ratios}
+ y_j(r)=\sum_{\ell\ge1}\frac{2r}{j_{\nu+j,\ell}^2-r^2},\qquad
+ (\log|b_j|)'=j/r-y_j .
+\end{equation}
+The series and its derivative converge locally uniformly away from poles. Thus $\log|b_j|$ is concave between zeros. Before the first zero of $b_j$, $y_j$ is positive, increasing, and dominates the higher ratios. Also $y/r$ is increasing on the first lobe $0<r<j_{\nu,1}$, with limit $1/(2n)$ at zero. In particular $\ph$ decreases there and $\ph(r)\le e^{-r^2/(4n)}$.
+
+For $0\le s\le1$ write
+\[
+ w(s)=\sqrt{1-s^2},\qquad z(s)=\frac{s}{1+w(s)},\qquad
+ \psi(s)=w(s)-1+\log\frac2{1+w(s)} .
+\]
+Then $\psi'=-z$. We need
+\begin{align}
+ y(r)&\le z(r/n) &&(0<r<n),\label{uppery}\\
+ y(r)&\ge z(r/(n+1/2)),\qquad
+ y'(r)\le\frac4{3(n+1/2)}
+ &&(0<r\le(\sqrt3/2)(n+1/2)),\label{dy}\\
+ \ph(ns)&\ge e^{n\psi(s)} &&(0\le s\le1),\label{lowerphi}\\
+ \ph(ns)&\le \left(\frac{2}{1+w(s)}\right)^{1/2} e^{n\psi(s)}
+ &&(0\le s\le\sqrt3/2).\label{upperphi}
+\end{align}
+Indeed $y'=1-(2n-1)y/r+y^2$. At $y=z(r/m)$ the right hand side is $(2m-2n+1)z(r/m)/r$, whereas the comparison curve has derivative $z(r/m)/(r w(r/m))$. For $m=n$ we start below, since
+$y=r/(2n)+r^3/(8n^2(n+1))+O(r^5)$ and the comparison has cubic coefficient $1/(8n^3)$. The derivative comparison prevents contact from below and excludes a pole up to $n$. This argument also gives $y_j(r)\le z(r/(n+j))$ for $r<n+j$.
+For $m=n+1/2$ the initial slope of $y$ is larger, and contact from above is excluded while $w(r/m)>1/2$. For the derivative bound the Riccati right-hand side decreases in its last argument up to $(2n-1)/(2r)$. On this interval of radii $y$ lies below that value by \eqref{uppery}, since
+$1-\tfrac34(1+1/(2n))^2>1/(4n^2)$ for $n\ge4$. Thus $y'\le2z(r/m)/r\le4/(3m)$. Integration gives \eqref{lowerphi} and $\log\ph(r)\le m\psi(r/m)$ on the indicated ranges. Now
+$\partial_m(m\psi(r/m))=\log(2/(1+w(r/m)))$ decreases with $m$, proving \eqref{upperphi}.
+
+\subsection{Beyond the first lobe}
+We use Qu and Wong's first-zero bound \cite{QW}
+\begin{equation}\label{zero}
+ j_{\nu,1}\ge \nu+2^{-1/3}|a_1|\nu^{1/3}>r_c:=\nu s_c,
+ \qquad s_c=1+1.855\,\nu^{-2/3},
+\end{equation}
+where $a_1$ is the largest negative zero of $\operatorname{Ai}$.
+Here is a direct verification in the range $\nu\ge3$. Set $m=(\nu^2-1/9)^{1/3}$ and $U(x)=\sqrt{x}\,J_\nu(x^{3/2})$. Then
+\[
+ U''+Q(x)U=0,\qquad Q(x)=\tfrac94(x-m^3/x^2)\le\tfrac{27}4(x-m)
+\]
+by concavity. The equation for the tangent has solution
+$V(x)=\operatorname{Ai}((27/4)^{1/3}(m-x))$, positive up to $x=m+2A/3$ with $A=2^{-1/3}|a_1|$, see \cite[\S\S9.2, 9.9]{DLMF}. As $U$ starts as a positive multiple of $x^{(1+3\nu)/2}$, $U'V-UV'$ starts at zero and is nondecreasing while both solutions are positive. Thus $U/V$ cannot return to zero before $V$ vanishes. Hence $j_{\nu,1}^2\ge(m+2A/3)^3$. To compare with \eqref{zero}, use
+\[
+ m\ge(80/81)\nu^{2/3},\qquad \nu^{4/3}-m^2\le\nu^{-2/3}/9.
+\]
+Subtracting $(\nu+A\nu^{1/3})^2$ from the cube leaves at least
+$(320/243-1)A^2\nu^{2/3}+8A^3/27-(1+2A)/9>0$.
+The check $1.85575<A<1.856$ is included in the certificate.
+
+For $r>\nu$, Nicholson's integral gives the bound \cite[\S13.74]{Watson}
+\begin{equation}\label{watson}
+ J_\nu(r)^2+Y_\nu(r)^2\le\frac2{\pi\sqrt{r^2-\nu^2}},
+\end{equation}
+where $Y_\nu$ denotes the Bessel function of the second kind. In Nicholson's formula use $K_0(x)=\int_0^\infty e^{-x\cosh u}\dd u$ and replace $\sinh t$ by $t$ in the argument of the decreasing function $K_0$. Integrating first in $t$ gives
+\[
+ \frac8{\pi^2}\int_0^\infty\cosh(2\nu t)K_0(2r\sinh t)\dd t
+ \le \frac4{\pi^2}\int_0^\infty\frac{r\cosh u}{r^2\cosh^2u-\nu^2}\dd u .
+\]
+The left side is $J_\nu^2+Y_\nu^2$ and the right side evaluates by $v=\sinh u$. See \cite[(10.9.30), (10.32.9)]{DLMF}.
+In particular, for any $B>\nu$,
+\begin{equation}\label{PB}
+ |\ph(r)|\le P_B(B/r)^{(d-1)/2}\quad (r\ge B),\qquad
+ P_B=\Gamma(\nu+1)(2/B)^\nu\sqrt{\frac2{\pi\sqrt{B^2-\nu^2}}}.
+\end{equation}
+
+For the rest of this section and Sections~\ref{moments}--\ref{limits}, take $n\ge20$. For $r\ge r_c$, $r^2-\nu^2\ge3.71\,\nu^{4/3}$. Use \eqref{watson} and Stirling's upper bound with factor $e^{1/(12\nu)}$ to get
+\begin{equation}\label{strong}
+ |\ph(r)|\le1.4411\, e^{1/(12\nu)}\nu^{1/6}
+                  (2\nu/(er))^\nu\qquad (r\ge r_c).
+\end{equation}
+Here $2/(3.71)^{1/4}<1.4411$. For all $r>0$ we also have
+\begin{equation}\label{simple}
+ |\ph(r)|\le1.26\sqrt n\,(2/e)^n(n/r)^\nu .
+\end{equation}
+This follows from $|J_\nu|\le1$ and Stirling applied to $\Gamma(n+1)$, since $\sqrt{\pi/2}\,e^{1/(12n)}<1.26$ in this range \cite[(10.14.1), \S5.11(ii)]{DLMF}.
+
+\subsection{Cancellation with the sharp convolution constant}\label{tail}
+Recall the radial normalization
+\[
+ I(v)=\int_0^\infty |\ph(r)|^v r^{d-1}\dd r,\qquad M_v^v=|\sph|\, I(v),
+\]
+where $|\sph|$ is the surface area. Put
+\[
+ \begin{split}
+ L(v)&=(v-2)\log v-(v-1)\log(v-1),\qquad
+ F(v)=L(v)-2+\log4,\\
+ \mathcal F_v(s)&=v\psi(s)+2\log s,\qquad s_v=2\sqrt{v-1}/v,\qquad
+ \osc(v)=F(v)+(1-\log2)v .
+ \end{split}
+\]
+For $v\ge2$, $F(v)=\max_{0<s\le1}\mathcal F_v(s)=\mathcal F_v(s_v)$,
+$F'(v)=\psi(s_v)$ and $F''(v)=(v-2)/(v^2(v-1))$.
+Since $\osc(2)=\osc'(2)=0$, $\osc(v)/v$ is nondecreasing. The exact identity behind the comparison is
+\begin{equation}\label{younglog}
+                q\log Y_q=d\big(L(q)-L(t)\big),\qquad t=q/2 ,
+\end{equation}
+by substitution in \eqref{young}. In the notation of \cite[Lemma 5.3]{MRS} one has $Y_q^{q/2}=B(q)^d$.
+
+\begin{lemma}\label{tails}
+Let $K=\ph\ind_{\{|x|\le r_c\}}$ and $\nu t>2n$. Then $K$ is nonnegative and nonincreasing in the radius, and
+\begin{align}
+ \frac{Y_q\nn{\ph-K}_t}{M^2}
+ &\le \frac{1.4411e}2\,e^{1/(12\nu)}\nu^{1/6}
+       s_c^{-\nu+2n/t} B^{1/t}\exp(-n\osc(t)/t)=:\eps(n,q),\label{eps}\\
+ B&=\frac{e^{-2}\sqrt{2n\kappa/\pi}}{\nu(t-2)-2},\qquad \kappa=4(q-1)/(q-2).\notag
+\end{align}
+\end{lemma}
+\begin{proof}
+The $t$th power on the left equals
+$e^{n(L(q)-L(t))}\int_{r_c}^\infty|\ph|^t r^{2n-1}\dd r/I(q)$.
+The angular factors cancel. By \eqref{strong}, the numerator integral is at most
+\[
+ (1.4411e^{1/(12\nu)}\nu^{1/6})^t(2/e)^{\nu t}
+           \nu^{2n}\frac{s_c^{2n-\nu t}}{\nu t-2n}.
+\]
+By \eqref{lowerphi} and $r=ne^u$,
+$I(q)\ge n^{2n}\int_{-\infty}^0 e^{n\mathcal F_q(e^u)}\dd u$.
+The first and second derivatives of $\mathcal F_q(e^u)$ are $2-q(1-w)$ and $-q(1-w^2)/w$ with $w=w(e^u)$. To the left of $\log s_q$ the second derivative is at least $-\kappa$, giving
+\[
+ I(q)\ge n^{2n}e^{nF(q)}\tfrac12\sqrt{2\pi/(n\kappa)} .
+\]
+Use $(\nu/n)^{2n}\le e^{-2}$, $L(q)-L(t)-F(q)=-F(t)$ and $(2/e)^{\nu t}=(e/2)^t(2/e)^{nt}$. This yields \eqref{eps}.
+\end{proof}
+
+\section{Uniform estimates for the local problem}\label{moments}
+For the residual $G$ in \eqref{aligned} put
+\[
+ m_k=N^{-q}\int_{\R^d}|\ph|^{q-k}|G|^k\dd x\quad(0\le k\le q).
+\]
+By H\"older $m_k\le1$ and $m_k$ is log convex in $k$. In particular for any radial set $U$ the corresponding part of $m_k$ is bounded by
+\begin{equation}\label{outside}
+ \Xi^{1-k/q},\qquad \Xi=\frac{\int_U|\ph|^q r^{d-1}\dd r}{I(q)} .
+\end{equation}
+Indeed $\nn G_q\le N$ and $M\le N$.
+
+\subsection{Core moments}
+We use Beckner's hypercontractivity of the spherical Poisson semigroup \cite{Poisson}, in the form stated in \cite[Theorem 7]{Montanaro}. For $k\ge2$ and real harmonics $Y_j$ of degree $j$,
+\[
+ \left\|\sum_j(k-1)^{-j/2}Y_j\right\|_{L^k(\mu)}
+       \le\left(\sum_j\nn{Y_j}_2^2\right)^{1/2}.
+\]
+Write $g=\sum_{j\ge2}g_j$ by degree. Each $i^j g_j$ is real by the symmetry of $g$. By \eqref{multipliers}, for a set of degrees $J$,
+\begin{equation}\label{beckner}
+ \left\|\sum_{j\in J}i^jb_j(r)g_j\right\|_{L^k(\mu)}
+ \le \sup_{j\in J}(k-1)^{j/2}|b_j(r)|
+       \left(\sum_{j\in J}\nn{g_j}_2^2\right)^{1/2}.
+\end{equation}
+Finite truncation suffices by $L^2$ convergence and Fatou's lemma.
+
+For $s_q<\sigma\le\sqrt3/2$ let $X_q(\sigma)$ denote the $|\ph|^q$ mass fraction beyond $n\sigma$. Define
+\[
+ \Pi_k(n)=\prod_{i=0}^{k-1}\left(1+\frac{8i}{3(n+1/2)}\right),\qquad
+ \ell_k=\max(k,4),\qquad \sigma_k=s_{\ell_k}.
+\]
+\begin{lemma}\label{recursion}
+For $q\ge6$ and integers $2\le k\le q/2$,
+\begin{equation}\label{moment}
+ m_k\le \left(\frac{k-1}{q-1}\right)^k\Pi_k(n)
+                    +X_q(\sigma_k)^{1-k/q}.
+\end{equation}
+For $\ell=\ell_k$ let
+\[
+ \Delta_k=n\big(F(q)-F(\ell)-(q-\ell)F'(\ell)\big)-\tfrac q2\log\frac{\ell}{\ell-1}.
+\]
+Whenever $\Delta_k>0$,
+\begin{equation}\label{X}
+ X_q(\sigma_k)\le\frac1{\exp(\Delta_k)-1}
+             +\frac{2n(1.26\sqrt n)^q}{(n-1)q-2n}\exp(-n\osc(q)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $r\le n\sigma_k$, $y\le z(\sigma_k)\le(k-1)^{-1/2}$. Since each ratio $y_j\le y$, \eqref{beckner} gives $\nn{G(r\,\cdot)}_k\le(k-1)\ph y^2$.
+Write $U_j=\int_0^{n\sigma_k}\ph^q y^j r^{2n-1}\dd r$. The derivative of $\ph^q r^{2n-1}y^{2j-1}$ is
+\[
+ \ph^q r^{2n-1}\left(-(q-1)y^{2j}+y^{2j-2}+(2j-2)y^{2j-2}y'\right).
+\]
+The integrated derivative is nonnegative by the upper boundary value and vanishing at zero. Thus \eqref{dy} gives
+$(q-1)U_{2j}\le(1+8(j-1)/(3(n+1/2)))U_{2j-2}$.
+Iterate, use $U_0\le I(q)$ and apply \eqref{outside} on the complement.
+
+For \eqref{X} set $l(r)=q\log\ph(r)+(2n-1)\log r$ on the first lobe. It is concave. With $r_*=ns_q$, $r_1=n\sigma_k$, \eqref{lowerphi} and \eqref{upperphi} give
+\[
+ l(r_*)-l(r_1)\ge\Delta_k+\log(\sigma_k/s_q)\ge\Delta_k,
+\]
+since $\mathcal F_q(s_\ell)=F(\ell)+(q-\ell)F'(\ell)$. Integrate the exponential of the chord between these radii, and of its continuation to the right. By concavity, the mass from $r_1$ to the first zero divided by that from $r_*$ to $r_1$ is at most $(e^{\Delta_k}-1)^{-1}$. Beyond the first zero integrate \eqref{simple} from $n$ to infinity and use
+\begin{equation}\label{roughI}
+ I(q)\ge (ns_q)^{2n}e^{nq\psi(s_q)}/(2n)=n^{2n}e^{nF(q)}/(2n),
+\end{equation}
+obtained by monotonicity up to $ns_q$.
+\end{proof}
+
+\subsection{Real powers}
+For every real $x$ and real $q\ge2$ we have
+\begin{equation}\label{bin}
+ |1+x|^q\le1+qx+\sum_{2\le k<q}\binom qk |x|^k+|x|^q ,
+\end{equation}
+where indices in the sum are integers. For $x\ge-1$ this follows from Chen, Lu and Tang \cite[Lemma 2.3]{CLT}, and for $2\le q\le4$ see also \cite[Lemma 2.6]{DEFFL}. We need every real $x$ and include a short proof. For $x\ge0$ the corresponding bound with the sum starting at zero follows for $0<q\le1$ by subadditivity. For the induction step, integrate the bound for $(1+u)^{q-1}$ from $u=0$ to $x$, multiply by $q$ and add one. For $x=-v\le0$, the derivative in $v$ of the right side minus the left, divided by $q$, is
+\[
+ -1+\sum_{2\le k<q}\binom{q-1}{k-1}v^{k-1}
+       +v^{q-1}+|1-v|^{q-1}\sgn(1-v).
+\]
+For $q=2$ it is zero. For $q>2$ keep $(q-1)v$ and use $(1-v)^{q-1}\ge1-(q-1)v$ for $v\le1$ and $v^{q-1}\ge(v-1)^{q-1}$ otherwise. The derivative is nonnegative.
+
+Take $x=bG/\ph$, multiply by $|\ph|^q$ and integrate. The zeros of $\ph$ are null and the linear term integrates to zero. Thus
+\begin{equation}\label{theta}
+ \nn{\ph+bG}_q^q\le N^q(1+\vartheta(b)),\qquad
+ \vartheta(b)=\sum_{2\le k<q}\binom qk b^k m_k+b^q .
+\end{equation}
+The ratio $\vartheta(b)/b^2$ is nondecreasing. In particular if
+$\vartheta(b_*)\le(1-\alpha)qb_*^2/2$ uniformly in $g$, then \eqref{quadlocal} holds with $R=\rho(b_*)$. Indeed, as in \cite[\S E.2]{MRS}, concavity of the power $2/q$ bounds the squared ratio for $b\le b_*$ by
+$(1+(1-\alpha)b^2)/(1+b^2)=1-\alpha D(f)^2$.
+
+\section{Proof of the uniform bounds}\label{limits}
+
+\begin{table}[ht]
+\caption{Parameters for \eqref{quadlocal} with $R=\rho(b_*)$.
+The column $\eps_*$ bounds \eqref{eps}. The last column bounds
+$2\vartheta(b_*)/(qb_*^2)$.}\label{regions}
+\centering
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+& $n\ge$ & $q$ & $b_*$ & $\alpha$ & $\eps_*$ & upper bound\\
+\midrule
+C1&250&$[6,8]$&.2&.6&.0058&.335\\
+C2&75&$[8,10]$&.2&.6&.0066&.265\\
+C3&50&$[10,20]$&.2&.6&.0047&.227\\
+C4&30&$[20,40]$&.1&.6&.0013&.082\\
+C5&20&$[40,80]$&.1&.6&.0015&.044\\
+C6&20&$[80,\infty)$&.05&.9&.00048&.1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We give the details behind Table~\ref{regions}. The small arithmetic verifications in this section use \code{anc/checkR.py}. All terminating decimals in inequalities and parameter choices specify rationals.
+
+\subsection{The operator bound in the table}
+In each row $\eps(n,q)$ is largest at the lower left corner. Indeed
+$\osc(t)/t\ge1/(6\nu)$ there and thereafter, so the factor
+$\nu^{1/6}e^{-n\osc(t)/t}$ decreases with $n$. Also $\nu\log s_c$ increases and $\log s_c$ decreases, and
+$\partial_n\log B=1/(2n)-(t-2)/(\nu(t-2)-2)<0$.
+It remains to check the smallest $n$ in each row. The derivative of $\log\eps$ in $t$ is at most
+\[
+ t^{-2}\big(\log(1/B)-n\log(t^2/(4(t-1)))\big)
+\]
+because $B$ decreases in $t$ and $t\osc'(t)-\osc(t)=\log(t^2/(4(t-1)))$.
+For a bounded row $[a,h]$, bound $B$ below by using $\kappa=4$ and $t=h/2$ in its denominator, and the increasing logarithm by its value at $a/2$ from below. The displayed derivative bound is negative in each case. In C6 we have $\log(1/B)\le3+\log t$ while $20\log(t^2/(4(t-1)))\ge46+19\log(t/40)$ by differentiation for $t\ge40$. Substitution in \eqref{eps} gives column six.
+
+\subsection{Moments in C1--C5}\label{boundedrows}
+The core term in \eqref{moment} decreases with $n$. So does the bound in \eqref{X}, as $\Delta_k$ increases and the second term has logarithmic derivative in $n$ at most $q/(2n)-\osc(q)<0$. The last inequality follows at each lower left corner and then by monotonicity of $\osc(q)/q$.
+
+At the smallest $n$ in each row use intervals $[a,h]$ of length $1/50$, and $K_0=\lfloor a/2\rfloor$. For each $2\le k\le K_0$ the program checks at $a$ that $\Delta_k>0$ and $\partial_q\Delta_k>0$. The latter persists by $F''\ge0$. The second term of \eqref{X} decreases since $n\osc'(a)>\log(1.26\sqrt n)$, checked already at the start of the row. Evaluate \eqref{X} at $a$ and cap at one. Use this number to the power $1-k/a$ and the first term of \eqref{moment} at $a$, then cap the sum at one to get $U_k$. For $K_0<k\le\lfloor a\rfloor$, put $U_k=U_{K_0}^{(a-k)/(a-K_0)}$ by log convexity between $K_0$ and $q$. The exponent $(q-k)/(q-K_0)$ is smallest at $a$. Thus throughout the closed interval
+\[
+ \frac{2\vartheta(b_*)}{qb_*^2}
+ \le\frac2{ab_*^2}\left(b_*^a+
+       \sum_{k=2}^{\lfloor a\rfloor}\binom hk b_*^k U_k\right).
+\]
+All integers $k<q$ occur even at the right endpoint, and the extra possible term at an integer left endpoint is harmless. These sums give the first five bounds in the last column of Table~\ref{regions}.
+
+\subsection{Moments on the unbounded row C6}\label{unbounded}
+Put $b=b_*=1/20$. We show $\vartheta(b)<.01\le .1qb^2/2$.
+Here $\sum_{0\le k<q}\binom qk b^k\le(1+b)^q$ by the positive Taylor remainder, also for nonintegral $q$.
+
+\smallskip
+\noindent\emph{Orders $2\le k\le\min(q/2,5n)$, core.}
+Since $\binom qk(q-1)^{-k}\le q/((q-1)k!)$, the core contribution in \eqref{moment} costs at most
+\[
+ \frac{80}{79}\sum_{2\le k\le5n}T_k(n),\qquad
+ T_k(n)=\frac{((k-1)b)^k}{k!}\Pi_k(n).
+\]
+Up to $99$ sum at $n=20$, giving less than $.00171$ before the factor $80/79$. For the rest, comparison of the increasing logarithm with its integral gives
+\[
+ \log\Pi_k(n)\le k\chi\big(8k/(3(n+1/2))\big)\le k\chi(40/3),
+ \quad \chi(v)=\frac{(1+v)\log(1+v)-v}{v}.
+\]
+Hence $T_k(n)\le(eb)^k\Pi_k(n)\le e^{-.1334k}$, with sum from $100$ less than $1.3\cdot10^{-5}$. The combined cost is below $.0018$.
+
+\smallskip
+\noindent\emph{The same orders, exterior.}
+For $k\ge4$ set $\lambda=q/k\ge2$ and $m(\lambda)=\tfrac23(\lambda-1-\log\lambda)$. Then
+\[
+ \int_k^q(q-v)F''(v)\dd v\ge m(\lambda),\qquad
+ \tfrac q2\log\frac{k}{k-1}\le\tfrac23\lambda .
+\]
+Thus $\Delta_k\ge n m(\lambda)-2\lambda/3>\log2$, with the minimum lower bound at $n=20,\lambda=2$. Split the power of the sum in \eqref{X} by subadditivity. For the first term use $(e^{\Delta_k}-1)^{-1}\le2e^{-\Delta_k}$ and $\binom qk b^k\le(eb\lambda)^k$.
+Writing $u=\log(eb\lambda)$, $u_+=\max(u,0)$ and $u_-=\min(u,0)$, the logarithm of this contribution for a single $k$ is at most
+\begin{equation}\label{lambda}
+ n\big[5u_+-(1-1/\lambda)m(\lambda)\big]
+ +80u_-/\lambda+(1-1/\lambda)(2\lambda/3+\log2).
+\end{equation}
+Here $80/\lambda\le k\le5n$. On $2\le\lambda\le60$ the bracket is below $-.05$ and the whole expression at $n=20$ below $-21$. To verify, on each $[x,y]$ of width $1/500$ use $u(y)$ in both parts, $y$ in the denominator of the nonpositive term, $x$ in both factors of the subtracted product and $y$ in the final term. For $\lambda\ge60$, \eqref{lambda} divided by $n$ is at most
+\[
+ 5u-(1-1/\lambda)\big(m(\lambda)-\lambda/30-(\log2)/20\big).
+\]
+This is below $-23$ at $60$ and decreases since
+$5/60<(1-1/60)\tfrac23(1-1/60-1/20)$. Summing the resulting $e^{-20-n/20}$ over at most $5n$ orders costs less than $10^{-7}$.
+
+For $k=2,3$ the difference $F(q)-\mathcal F_q(s_4)$ is at least $.2123q-\log q+.66\ge.158q$, using $-F'(4)>.2123$ and the increase of $F(q)+\log q$ from $q=80$. Hence $\Delta_k\ge3q$. For all the orders in this group, the second term of \eqref{X} is at most $(1.26\sqrt n\,e^{-n/4})^q\le .039^q$, since $\osc(80)/80>1/4$. As $1-k/q\ge1/2$, these last contributions together cost at most $3(1.05\sqrt{.039})^q<10^{-40}$.
+
+\smallskip
+\noindent\emph{Orders $5n<k\le q/2$.}
+Now $q>10n$. From the two cancellations in \eqref{aligned}, as in \cite[Lemma 4.8]{MRS}, we have
+\begin{equation}\label{cancel}
+ |G(r\theta)|\le \tfrac12 r^2\sqrt{3/(d(d+2))}\le\sqrt3\,r^2/(4n)
+\end{equation}
+by Cauchy--Schwarz, $|e^{ix}-1-ix|\le x^2/2$ and the fourth coordinate moment on the sphere. On the first lobe multiply this bound to the $k$th power by $e^{-(q-k)r^2/(4n)}$.
+For the denominator, $-\psi(s)\le s^2/4+.057s^4$ on $[0,1]$, by the nonnegative power series coefficients of $z$ and evaluation at $1$. Under the density proportional to $e^{-qr^2/(4n)}r^{2n-1}$ we have $\EE r^4=16n^3(n+1)/q^2$. On $r^4\le4\EE r^4$, an event of probability at least $3/4$, $r<n$ and $.057qr^4/n^3<.39$. By \eqref{lowerphi} and $\tfrac34e^{-.39}>1/2$,
+$I(q)\ge\tfrac14(4n/q)^n\Gamma(n)$.
+Consequently the first-lobe part of $\binom qk b^k m_k$ is at most
+\[
+ 2(\sqrt3 b)^k\frac{\Gamma(n+k)}{\Gamma(n)k!}
+            \left(\frac q{q-k}\right)^{n+k}
+ \le 2(\sqrt3 b)^k(1+k/n)^n(1+n/k)^k2^{n+k}.
+\]
+Use the $k$th term in $(1-z)^{-n}$ at $z=k/(n+k)$ for the last inequality. With $x=k/n$ the log of the right side after removing the initial $2$, divided by $n$, is
+$x\log(\sqrt3 b)+\log(1+x)+x\log(1+1/x)+(1+x)\log2$.
+At $5$ this is below $-5.36$ and the derivative $\log(2\sqrt3 b(1+1/x))$ is below $-1.57$ for $x\ge5$.
+
+Beyond the first zero use $|G|\le1$ and integrate \eqref{simple} to power $q-k$ from $n$. In \eqref{roughI} one has $e^{F(q)}\ge q^{-1}$ since $F(q)+\log q$ increases and is positive at $80$. After summing, the cost is at most
+\[
+ 2n q^n(1+b)^q\big(1.26\sqrt n\,e^{-(1-\log2)n}\big)^{q/2}
+       \le e^{-.08nq}.
+\]
+Indeed $.1534-\log(1.26\sqrt n)/(2n)-.0488/n-\log(q)/q-\log(2n)/(nq)>.08$ at $n=20,q=200$ and improves thereafter. Together with the geometric sum on the first lobe, this costs less than $10^{-40}$.
+
+\smallskip
+\noindent\emph{Orders $k>q/2$.}
+Use $m_k\le1$ and the partial binomial sum at $1$. Including $b^q$ costs at most $2(4b)^{q/2}\le2(.2)^{40}$. Adding the four estimates proves the last entry of Table~\ref{regions}.
+
+\subsection{From the table to stability}
+Use Lemma~\ref{two} with $\delta=10^{-4}$ and $\eps\le\eps_*$, and the local result just proved. For real unit $h$ with $B(h)\ge1-\delta$ set $u=\nn{h_+}_p$, $v=\nn{h_-}_p$ and $x=v^p\le1/2$ up to sign. By positivity of $K$ and \eqref{eps},
+\[
+ 1-\delta\le u^2+v^2+2\eps uv.
+\]
+We compare the two signs by convexity as in \cite[Proposition 3.10]{DEFFL} and \cite[Lemma 3.5]{CLT}. Since $p\le6/5$, this gives $u^2\le(1-x)^{5/3}\le1-1.36x$, $v^2\le .63x$. Hence $.73x\le\delta+2\eps x^{5/6}$. With $\eps\le.0068$ this forces $x<.0002$ and $v<.00083$ by substitution and division by $x$ when $x>0$. On the sign path the loss from $B(h)$ is at most $v^2+4\eps v<.000024$ by expanding the form. Take $\zeta=.000024$. In every row
+\[
+ \alpha\left(\rho(b_*)-\sqrt{2-2\sqrt{1-\delta}}\right)^2
+      >.000124+2\eps_*,
+\]
+with positive quantity inside the parentheses. This verifies \eqref{cross}.
+For complex data we may take $\gamma=.49$ in Section~\ref{complex}, since
+$\int|\cos(y\cdot\omega)|\dd\mu\ge(1+\ph(2y))/2$ and the right side of \eqref{strong} is less than $.001$ at $r=r_c$ for $\nu=19$ and decreases with $\nu$ there. The resulting coefficient exceeds $10^{-7}$.
+
+\subsection{The asymptotic threshold}\label{asymptotic}
+It remains to handle $d\ge200\,000$ and $4+50(\log d/d)^{1/3}\le q\le6$.
+Here $2<t\le3$, and $\osc''(t)\ge(t-2)/18$, so
+\[
+ \osc(t)/t\ge(t-2)^3/324,\qquad n\osc(t)/t>24\log d.
+\]
+Also $\nu(t-2)-2\ge1$, $s_c^{-\nu+2n/t}\le1$ and $\kappa\le6$. The prefactor before the last exponential in \eqref{eps} is at most $8d$, so $\eps<10^{-60}$.
+
+We give the local bound directly, using the degree-one identity as in the second variation in \cite[\S5.1]{GN} and \cite[Lemma 3.1]{Wrona}. Since $-\Delta\ph=\ph$, integration against $|\ph|^{q-2}\ph$ yields
+\[
+          (q-1)\int_{\R^d}|\ph|^{q-2}|\nabla\ph|^2\dd x=M^q .
+\]
+Boundary terms vanish by \eqref{multipliers} and the large-radius decay of the two adjacent Bessel functions from \eqref{watson}. For $r\le .97n$, orthogonality and \eqref{ratios}--\eqref{uppery} bound the spherical average of $G^2$ by $z(.97)^2 b_1(r)^2<(2/3)b_1(r)^2$ for $r>0$. On the exterior the $|\ph|^q$ mass fraction is at most
+\[
+ 2n(1.26\sqrt n)^q
+  \exp\left(n\left[q(\log2-1)+(2-q)\log(.97)-F(q)\right]\right)
+\]
+by \eqref{simple} and \eqref{roughI}, dropping a factor $.97^q/((n-1)q-2n)<1$. The bracket is less than $-1/50$ at four, with derivative below $-1/20$ there, and is concave. Thus it is at most $-q/200$. Since $\log(1.26\sqrt n)+\log(2n)/4\le n/400$ for $n\ge10^5$, \eqref{outside} bounds the exterior part of $(q-1)m_2$ by $(q-1)e^{-n(q-2)/400}<1/12$.
+Hence $(q-1)m_2\le3/4$. For $b\le10^{-20}$ the terms after the quadratic in \eqref{theta} cost at most $65b^3$ by $m_k\le1$ and the partial binomial sum at one. This proves \eqref{quadlocal} with $\alpha=1/5$ and $R=5\cdot10^{-21}$.
+
+Take $\delta=10^{-60}$. With $u,v$ as above and $p\le4/3$,
+$1-\delta\le u^2+v^2+2\eps uv\le u^{2-p}+\eps$.
+Thus $v^p\le1-(1-2\delta)^2\le4\delta$, so $v<3\cdot10^{-45}$. Again $v^2+4\eps v$ bounds the additional sign loss. Condition \eqref{cross} follows, since $R'>R/2$ and $\alpha R^2/4>10^{-42}$. With the same $\gamma=.49$ the complex coefficient exceeds $10^{-76}$. This completes the proof of Theorem~\ref{quant}.
+
+\section{Closing the half-lines in dimensions eight through thirty-nine}\label{propagate}
+
+We use propagation by two, following Oliveira e Silva and Quilodr\'an \cite[Theorem 1.5 and \S\S4--8]{OQ}, Tang and Xu \cite[Lemmas 3.3--3.4, Proposition 3.5 and Corollary 3.6]{TX} and, in precisely the form needed here, Motta, Ramos and Sousa \cite[Lemmas 5.8--5.10 and Proposition 5.12]{MRS}. We include the argument to keep the conclusions for $d\ge8$ independent of preprint inputs.
+
+\begin{lemma}\label{step}
+Suppose $8\le d\le39$, $s\ge2d$ and $N_s=M_s$. Then $N_{s+2}=M_{s+2}$ and every unit maximizer in $\HH$ at $s+2$ is a signed character.
+\end{lemma}
+\begin{proof}
+We first establish
+\begin{equation}\label{tracegoal}
+                (s+2d)I(s+2)>(s+1)I(s).
+\end{equation}
+On the first lobe $y/r$ is increasing, so $-\log\ph(r)\le ry(r)/2$. In the probability measure proportional to $\ph^s r^{d-1}\dd r$ there, integration by parts gives $\EE(ry)=d/s$. By Jensen the ratio of the first-lobe integrals is at least $e^{-d/s}$.
+Let $B=n+1<j_{\nu,1}$ by \eqref{zero}, and $C=1-1/(2d)$. The cosine bound $\ph(r)\ge1-r^2/(2d)$ gives $I(s)\ge C^s/d$. By \eqref{PB} the discarded fraction of $I(s)$ is at most
+$d B^d(P_B/C)^s$, since $(d-1)s/2-d>1$.
+The short check \code{tailcheck.py} verifies, for each of these $32$ dimensions,
+\[
+ 2d B^d(P_B/C)^{2d}<1/20,\qquad
+                       \log(P_B/C)+1/(2d)<0.
+\]
+Thus the fraction is less than $d/(20s)$, by monotonicity after multiplication by $s$. With $v=d/s\le1/2$ the full ratio is bounded below by
+\[
+ e^{-v}-v/20\ge1-21v/20+v^2/3>\frac{1+v/d}{1+2v}.
+\]
+For the strict comparison multiply by $1+2v$, subtract $1+v/d$ and divide by $v$. The result is at least $19/20-1/8-53v/30+2v^2/3$, positive even at its minimum on this interval, $v=1/2$. This proves \eqref{tracegoal}.
+
+Set $q=s+2$. We recall the compactness argument of Fanelli, Vega and Visciglia \cite{FVV} in the real space. For a unit maximizing sequence, $\nn{Ef}_q^q\le\nn{Ef}_\infty^2 M_s^s$ keeps the peak away from zero. Translate to this peak, adjust signs and take a weak limit $f\ne0$. The extensions converge pointwise by testing against the evaluation vectors. The Br\'ezis--Lieb lemma \cite{BrL} and orthogonal norm splitting in the limit give
+$1\le a^{q/2}+(1-a)^{q/2}$ with $a=\nn f_2^2\in(0,1]$. Thus $a=1$ and $f$ is a maximizer.
+
+Let $u=Ef$, $\Lambda=N_q^q$. On $\HH$ define $T=E^*|u|^{q-2}E$ with the middle factor acting by multiplication. This positive operator satisfies
+\begin{equation}\label{trace}
+ Tf=\Lambda f,\qquad \operatorname{tr}T=\int_{\R^d}|u|^s\dd x\le M_s^s.
+\end{equation}
+The first identity is stationarity on the unit sphere tested also against $f$. For the trace, sum in a real orthonormal basis, using Tonelli and Parseval for the unit evaluation vector $e^{-ix\cdot\omega}\in\HH$. In particular $T$ is compact. The map $w\mapsto E^*(|Ew|^{q-2}Ew)$ has derivative $(q-1)T$ at $f$ by the real power rule and H\"older, with remainder $O(\nn{w-f}_2^2)$ locally since $q>3$.
+
+The orientation-preserving Euclidean group acts by modulations and rotations, preserving the unit maximizers. A rotation through a one-parameter subgroup gives $h_\tau=U_\tau f-f\to0$ and
+$\Lambda h_\tau=(q-1)T h_\tau+o(\nn{h_\tau}_2)$.
+By compactness, the projection of $T$ onto sufficiently high degrees has norm below $\Lambda/(4(q-1))$. Hence the high-degree part of $h_\tau$ has norm at most $\nn{h_\tau}_2/2$ for small $\tau$. Its low-degree part is $O(|\tau|)$, so the full difference quotients are bounded. In each finite harmonic block diagonalize the generator over $\C$. Fatou's lemma gives square summability of the derivatives over all blocks, and $|e^{it}-1|\le|t|$ gives convergence in $L^2$ by dominated convergence. Modulations differentiate directly. Differentiating stationarity now gives eigenvalue $\Lambda/(q-1)$ for every orbit tangent.
+
+For completeness, the stabilizer is closed and compact, since it preserves the nonempty compact set $\{|u|\ge\nn u_\infty/2\}$ and thus has bounded translation parts. Averaging an orbit gives a fixed center. Recenter by a modulation, putting the stabilizer inside $SO(d)$. If it is transitive on $\sph$, each harmonic projection of the recentered input is invariant, hence constant. Otherwise an orbit on $\sph$ has dimension $k\le d-2$ since a full-dimensional orbit would be open and closed. Its point stabilizer preserves both the tangent $k$-plane and its orthogonal complement in the sphere tangent space. Thus the dimension of the stabilizer of $f$ is at most
+\[
+        k+\binom{k}{2}+\binom{d-1-k}{2}\le\binom{d-1}{2}
+\]
+by convexity in $k$. Here we use the dimension formula for a compact group orbit. The differential of the Euclidean action on $f$ is linear in the Lie algebra variable by the block derivatives and the modulation derivative. Its kernel is the Lie algebra of the stabilizer, since a vanishing derivative along a one-parameter subgroup gives a constant curve by the group law. Consequently every noncharacter gives at least
+$d+\binom d2-\binom{d-1}2=2d-1$ independent tangents, orthogonal to $f$ by distinct eigenvalues. By \eqref{trace} and \eqref{tracegoal} this would imply
+\[
+ M_s^s\ge\Lambda\left(1+\frac{2d-1}{s+1}\right)
+      \ge M_{s+2}^{s+2}\frac{s+2d}{s+1}>M_s^s ,
+\]
+a contradiction. This proves the lemma.
+\end{proof}
+
+For these dimensions it therefore suffices to treat $[q_0(d),2d+2]$. Starting anywhere in $[2d,2d+2]$ and iterating the lemma covers every larger real exponent.
+
+\section{Local bounds on closed exponent intervals}\label{local}
+We turn to the compact ranges. Throughout this section let $4d/(d-1)<a<h$, $2a-h>2d/(d-1)$ and $a\le q\le h$. When using $R_4$ below we also require $h\le5$ or $a\ge5$. The program checks these conditions for each cell $[a,h]$. We use the majorant of Proposition~\ref{one}. We first explain interpolation and give the local criterion in terms of three moments. Then we bound those moments and describe the directed computation.
+
+\subsection{Interpolation before optimization}\label{interp}
+Let $I^+$ and $I^-$ be upper and positive lower bounds at specified exponents. With $w=h-a$ use
+\begin{equation}\label{chord}
+ g_*=\frac14\log\frac{I^+(a-w)I^+(h+w)}{I^-(a)I^-(h)} .
+\end{equation}
+The exterior exponents $a-w=2a-h$ and $h+w$ exceed $2d/(d-1)$, so they are in the integrable range for $I$. By convexity of $\log I$ the exterior secant slopes bound the end slopes from below and above, respectively. For any convex function with these slope bounds $l,r$, the gap below its chord of slope $m$ at $a+\tau w$ is at most
+$w\min\{\tau(m-l),(1-\tau)(r-m)\}\le w(r-l)/4$.
+Thus \eqref{chord} bounds the gap for $\log I$.
+
+If $V(q)=\int v_0^q v_1\dd\lambda$ with fixed nonnegative functions and measure, H\"older gives
+\begin{equation}\label{logcell}
+ \frac{V(q)}{I(q)}\le e^{g_*}
+       \max\left\{\frac{V(a)}{I(a)},\frac{V(h)}{I(h)}\right\}.
+\end{equation}
+This works for sums by disjoint union. For a family of majorants depending on harmonic norms we apply it for each \emph{fixed} set of norms before taking a supremum. In \eqref{outside} we interpolate the mass fraction first, cap at one, and use the exponent $1-k/a$ afterwards. No interpolation of $N_q$ enters.
+
+For $T_c(t)=\int_0^\infty S_c(r)^t r^{d-1}\dd r$,
+\begin{equation}\label{logcost}
+ q\log E_c=d(L(q)-L(q/2))+2\log T_c(q/2)-2\log I(q).
+\end{equation}
+The first difference of $L$ values has second derivative $1/(q(q-1)(q-2))$. Hence $q\log E_c$ is bounded above by its chord plus $2g_*$. Dividing the chord by $q$ gives a weighted average of endpoint log costs. Use the larger endpoint cost times $e^{2g_*/a}$ for $E_c$ and likewise for $E_-$.
+
+For the sign test \eqref{sign} use this upper bound for $E_-$ and $q=a$, since the left increases and the right decreases with $q$. With $\tau=1/a$, the function
+\[
+ x\mapsto \frac{x^\tau-x^{1-\tau}}{(1-x)^{1-\tau}}
+\]
+has minimum at an endpoint on each closed subinterval of $(0,1/2]$. Its derivative has sign
+$\tau+(1-2\tau)x-(1-\tau)x^{1-2\tau}$, decreasing there because $(1-\tau)2^{2\tau}>1$. The last inequality follows by strict concavity of its logarithm in $\tau$ between $0$ and $1/2$. The program tests $1/2$ and uses bisection to select a second endpoint $X$, keeping a strict test at the upper endpoint. No root approximation is assumed. Failure at $1/2$ returns $X=1/2$, which cannot pass \eqref{loss}.
+
+\subsection{Taylor majorants for a real interval}\label{taylor}
+Write $A_2,A_4$ for positive upper bounds on $m_2,m_4$, capped at one, and $A_3$ for an upper bound on the absolute value of the \emph{signed} cubic
+\[
+            N^{-q}\int_{\R^d}\sgn(\ph)|\ph|^{q-3}G^3\dd x .
+\]
+For $k=2,4$ and $a\ge k+1$, define
+\begin{equation}\label{remainder}
+ R_k(b,m)=m^{a/(a-k)}
+ \left((1+z)^h-\sum_{j=0}^{k-1}\binom hj z^j\right),
+ \qquad z=b m^{-1/(a-k)}.
+\end{equation}
+For $4<a<h\le5$ instead set $R_4(b,m)=\binom h4 m b^4+b^a$. We never straddle five in applying these formulas.
+
+\begin{lemma}\label{realpowers}
+For $0\le b\le1$, the bound $\nn{\ph+bG}_q^q\le N^q(1+\vartheta(b))$ holds with any of the following choices for which the requisite moments are available:
+\begin{align}
+ \vartheta_2(b)&=R_2(b,A_2),\label{v2}\\
+ \vartheta_4(b)&=\binom h2 A_2 b^2+\binom h3 A_3 b^3+R_4(b,A_4),\label{v4}\\
+ \vartheta_{23}(b)&=b^2 A_2 H_h(bA_2^{-1/(a-2)})+\binom h3 A_3 b^3,\label{v23}
+\end{align}
+where
+\[
+ H_q(z)=\frac{(1+z)^q-1-qz-\binom q3 z^3}{z^2},\qquad H_q(0)=\binom q2 .
+\]
+In \eqref{v23}, if $m_2\le A_2-s$ for some $s\ge0$, one may subtract $\binom h2 s b^2$ on the right. The same saving is immediate in \eqref{v4}.
+\end{lemma}
+\begin{proof}
+For $k=2,4$ let $T$ have density $k(1-t)^{k-1}$ on $[0,1]$. Taylor's integral remainder gives
+\[
+ |1+x|^q\le \sum_{j<k}\binom qj x^j+
+     \binom qk |x|^k\EE(1+T|x|)^{q-k}.
+\]
+Here and below such sums start at zero. Substitute $x=bG/\ph$ and multiply by $|\ph|^q/N^q$. The linear term integrates to zero. For $p_0=q-k\ge1$ the function $s\mapsto(1+c s^{1/p_0})^{p_0}$ is concave and increasing for $c\ge0$ by differentiation. The measure
+\[
+ \dd\lambda=N^{-q}|\ph|^{q-k}|G|^k\dd x,\qquad s=|G/\ph|^{q-k}
+\]
+has mass at most $m=A_k$ and $\int s\dd\lambda\le1$. Pad the pushforward by mass at zero to total mass $m$. Jensen bounds the integrated remainder by
+$\binom qk b^k m\EE(1+Tb m^{-1/(q-k)})^{q-k}$.
+Increase the coefficient and exterior power to those at $h$ and the argument to that at $a$. Taylor's formula now gives \eqref{remainder}. For $q\le5$ and $k=4$ subadditivity instead gives the alternate formula because $\binom q4\EE T^{q-4}=1$ and $b^q\le b^a$. This proves \eqref{v2} and \eqref{v4}.
+
+For \eqref{v23}, the fourth-order remainder shows that after subtracting $1+qx+\binom q3 x^3$ the remaining expression is at most $x^2 H_q(|x|)$ for either sign. With $p_0=q-2\ge2$ and the density for $k=2$,
+\[
+ H_q(z)=\binom q2\EE\big[(1+Tz)^{p_0}-p_0 Tz\big]\qquad(z\ge0).
+\]
+For fixed $c\ge0$, $(1+c s^{1/p_0})^{p_0}-p_0 c s^{1/p_0}$ is increasing and concave in $s$. Its derivative for $s>0$ is
+$c[(s^{-1/p_0}+c)^{p_0-1}-(s^{-1/p_0})^{p_0-1}]$, nonnegative and nonincreasing. Also $H_q(z)-H_q(0)$ increases in $q$ for fixed $z$ by $(1+y)^{p_0}\log(1+y)\ge y$ for $y\ge0$.
+
+Separate the constant part $H_q(0)$ first. It contributes at most $\binom h2(A_2-s)b^2$ when the saving is available. Apply the padding and Jensen argument to the nonconstant part at the \emph{actual} exponent $q$, using the full mass bound $A_2$. Only then increase the power and the argument as before, obtaining
+$b^2 A_2[H_h(bA_2^{-1/(a-2)})-H_h(0)]$. This proves the assertion without a concavity assumption involving two different exponents.
+\end{proof}
+
+For each choice, $\vartheta(b)/b^2$ is nondecreasing by the positive remainder representations, also when taking the minimum of valid choices. We will absorb the quadratic saving in a nonnegative cubic coefficient. Thus the same monotonicity holds in that application.
+
+\section{Harmonic estimates for the certificate}\label{harmonics}
+
+We describe the interior moment bounds used at cell endpoints. Interior and exterior are fixed radial sets within a dimension and a given computation. Interior integrals below use angular probability and weight $r^{d-1}\dd r/I(q)$. Their estimates therefore remain upper bounds with spatial measure $\dd x/N^q$ since $M\le N$. All bounds on the exterior are added by \eqref{outside} after using \eqref{logcell} for $\Xi$.
+
+\subsection{Products and matrices}
+Set
+\[
+ a_j=\nn{g_j}_2,\qquad \sum_{j\ge2}a_j^2=1,\qquad
+ D_j=\binom{d+j-1}j-\binom{d+j-3}{j-2},\qquad
+ G_j=\prod_{i=0}^{j-1}(d+2i).
+\]
+Here $D_j$ is the dimension of degree $j$ and $G_j$ the $2j$th radial moment of a standard Gaussian in $\R^d$. Use normalized probabilists' Hermite polynomials $h_j$, given by
+$\exp(tx-t^2/2)=\sum_{j\ge0} h_j(x)t^j/\sqrt{j!}$.
+
+The next lemma combines the Gaussian diagram bound (compare Major \cite[Theorem 5.3 and Corollaries 5.4--5.5]{Major}) with separation of the radial moment. See also \cite[(B.4)]{TX} for the spherical pairing formula.
+
+\begin{lemma}\label{diagrams}
+If $Y_i$ are real spherical harmonics of degrees $j_i$ with $\sum_i j_i=2m$, then
+\begin{equation}\label{wick}
+ \left|\int\prod_iY_i\dd\mu\right|
+ \le \frac{\sqrt{\prod_i G_{j_i}}}{G_m}
+      \EE\prod_i h_{j_i}(\xi)\prod_i\nn{Y_i}_2,
+             \qquad \xi\sim\mathcal N(0,1).
+\end{equation}
+For odd total degree the integral vanishes.
+\end{lemma}
+\begin{proof}
+Write the homogeneous harmonic extensions as contractions of $x^{\otimes j_i}$ with symmetric trace-free tensors $T_i$. In the Gaussian expectation of the product, pair the coordinates using the Gaussian moment formula. Pairings internal to one tensor vanish by trace-freeness. Each remaining contraction has absolute value at most $\prod_i\nn{T_i}_2$ in tensor Euclidean norms. Indeed each index occurs in exactly two factors, so apply Cauchy--Schwarz in that index and replace each of the two factors by its partial square norm, then iterate. The number of surviving pairings is
+$\sqrt{\prod_i j_i!}\,\EE\prod_i h_{j_i}(\xi)$, by extracting the coefficient of $\prod_i t_i^{j_i}$ in $\exp(\sum_{i<j}t_it_j)$. For a single tensor the square moment is $j_i!\nn{T_i}_2^2=G_{j_i}\nn{Y_i}_2^2$. Separating the independent radial factor for the product gives \eqref{wick}. Odd degree follows by reflection.
+\end{proof}
+
+For $k=3,4$ and degrees $2,\dots,J$, form nonnegative entries by multiplying the factor in \eqref{wick} by
+\begin{equation}\label{entries}
+ \frac1{I(q)}\int_{\rm int}|\ph|^{q-k}
+                 \prod_{i=1}^k|b_{j_i}|\,r^{d-1}\dd r.
+\end{equation}
+Use zero for odd total degree. For the fourth moment take a matrix on sorted pairs $(i,j)$, $i\le j$, at both indices. For the cubic use a pair and a single degree. Multiply by $\sqrt{2-\ind_{i=j}}$ for each pair index. Indeed the vector with entries $\sqrt{2-\ind_{i=j}}\,a_i a_j$ has norm $\sum_{j=2}^J a_j^2$. Inserting this vector in both slots, or in one slot and $(a_j)$ in the other, recovers all multiplicities. The matrix norms thus bound the fourth moment and the absolute value of the signed cubic for the unit low block. The latter estimate puts absolute values on the integrated coefficients. It need not bound the integral of the absolute cube.
+
+For computation, the coefficient of $h_{i+j-2r}$ in $h_i h_j$ is
+$\binom ir\binom jr r!\sqrt{(i+j-2r)!/(i!j!)}$ by the generating function. Take inner products of expansions for fourth moments. For triples the expectation in \eqref{wick} is
+$\sqrt{i!j!k!}/((m-i)!(m-j)!(m-k)!)$ if all factorials exist, and zero otherwise. Use a symmetric nonnegative matrix $V$ directly for fourth moments and the Gram matrix for cubic moments, taking a square root in the latter case. The norm of a symmetric entrywise nonnegative matrix is at most $\max_i(Vv)_i/v_i$ for each strictly positive $v$, by conjugating by the diagonal of $v$ and taking the maximum row sum. This works also with entrywise majorants. The code uses eight products to select $v$, keeping all entries strictly positive. Only the last ratio estimate certifies the bound. For interpolation one applies \eqref{logcell} to scalar forms with fixed nonnegative vectors, then maximizes, which also bounds the intervening matrix norms.
+
+\subsection{Completing the blocks}\label{blocks}
+On the interior, suppose the two unit blocks through $J$ and above $J$ have $k$th moment bounds $L_k,T_k$ for even $k$. Minkowski followed by Cauchy--Schwarz gives
+\[
+ \big(L_k^{1/k}\nn{a_{\le J}}_2+T_k^{1/k}\nn{a_{>J}}_2\big)^k
+       \le (L_k^{2/k}+T_k^{2/k})^{k/2}.
+\]
+For $k=2$ use orthogonality instead and take the larger bound. For $k=3$ let $S$ be the signed low-block bound, and $U,V$ bounds on the low and high \emph{absolute} cubic norms with weight $|\ph|^{q-3}$, respectively. Expanding the cube and using H\"older gives the bound
+\begin{equation}\label{cubic}
+                         S+3U^2V+3UV^2+V^3 .
+\end{equation}
+For instance $U$ can be the sixth root of the product of the low second and fourth bounds, by Cauchy--Schwarz. All cross terms then bound integrals of fixed nonnegative majorants. More explicitly, for fixed low and high projections use their absolute products, and for the signed low term the positive form from \eqref{entries}. Their sum divided by $I(q)$ admits \eqref{logcell} with the endpoint bounds \eqref{cubic}. For the fourth moment one may likewise interpolate the actual nonnegative fourth moment for fixed data using the endpoint block bounds.
+
+\smallskip
+\noindent\emph{For $q\ge6$ and $8\le d\le39$} use the two matrices and the second moment. The latter takes the maximum of the individual low coefficients with $|b_j|^2$ and the tail estimate. For an interior radial interval $[u,v]$ put $l=J+1$ and
+\[
+ F_l(v)=\frac{(v/2)^l}{(n)_l},\qquad
+ r_j(v)=\frac{v^2}{(d+2j-2)(d+2j)}\frac{d+j-2}{j+1},
+\]
+where $(n)_l$ is the rising factorial. Formula \eqref{multipliers} gives $|b_j|\le F_j(v)$ by the bound one on the normalized transform in dimension $d+2j$. The ratio of successive $D_j F_j(v)^2$ is $r_j(v)$, decreasing in $j$, and the code checks $r_l(v)<1$. The unweighted ratio is smaller. Orthogonality, the addition formula and Cauchy--Schwarz bound the unit high block in angular $L^2$ and $L^\infty$, respectively, by
+\[
+                 F_l(v),\qquad F_l(v)\sqrt{D_l/(1-r_l(v))}.
+\]
+Use the square of the first times the $(k-2)$th power of the second for $k=2,3,4$. This supplies $V^3=T_3$ as an absolute estimate in \eqref{cubic}. The interior bounds, then the exterior contributions, supply \eqref{v4}.
+
+\smallskip
+\noindent\emph{For $q\ge6$ and $40\le d\le499$} only \eqref{v2} is needed. As long as $b_2$ stays on its first lobe and $y_2\le1$, \eqref{ratios} gives $|b_j|\le b_2$ for all $j\ge2$. Hence the angular mean square of $G$ is at most $b_2^2$. Use the exterior bound when the test stops.
+
+\subsection{Refinement below six}\label{refine}
+In $[q_0(d),6]$ keep degree two separate. Tang and Xu \cite[\S4.5, (4.36)--(4.43), Lemma 4.9 and Appendix B]{TX} already keep the mass in degree two as a common parameter in a quadratic and a signed cubic estimate for the quartic deficit on $\mathbb S^2$, with the same four cubic terms. Their $\theta$ corresponds to $v^2$ below. Here we estimate the four terms on intervals of real exponents and charge the quadratic saving against the cubic in \eqref{compensated}. Use the cubic matrix through $J=17$ and, for $d\le57$, the fourth matrix through $14$. In each tail use \eqref{beckner}. For $m_2$ use $b_2^2$ and $\sup_{j\ge3} b_j^2$ separately. The finite stopping rule for these suprema is in Appendix~\ref{quad}.
+
+Interpolate each interior bound as in \eqref{logcell}. Let $m_0,n_0$ be the bounds for the separate second moments, increasing $m_0$ to $\max(m_0,n_0)$. Put $u=\nn{a_{\ge3}}_2$, $v=\sqrt{1-u^2}$. With $\Xi$ an interpolated exterior bound capped at one, set
+\[
+ m=m_0+\Xi^{1-2/a},\quad n'=n_0+\Xi^{1-2/a},\qquad
+                   m_2\le m-(m-n')u^2.
+\]
+The computation checks $m<1$.
+In addition to the full low cubic matrix bound $S$, use
+\begin{equation}\label{sliced}
+                 Pv^3+3Bv^2u+3Cvu^2+Du^3.
+\end{equation}
+Here $P$ is the $222$ entry and $B$ the $224$ entry, since among degrees above two only four couples with two copies of degree two. For $C$ take the symmetric matrix with one index fixed at two and the others at least three, removing the pair factor $\sqrt2$. For $D$ take the rectangular matrix norm restricted to degrees at least three in every slot. These are bounds after interpolation. The norm $u$ may include the discarded degrees because the coefficients are nonnegative.
+
+Let $V^3$ be the interpolated tail estimate for the absolute cubic. For the low projection its $q$th moment relative to $N^q$ is at most one. H\"older with the interior second moment gives
+$U=m_0^{(a-3)/(3(a-2))}$ as an absolute cubic norm bound since $(q-3)/(q-2)$ increases with $q$. Where available, take also the smaller bound $(m_0 L)^{1/6}$, where $L$ is the completed interior fourth bound from the split at 14. That bound applies equally to the projection through 17. The total addition to the signed low cubic is
+\[
+       E=3U^2V+3UV^2+V^3+\Xi^{1-3/a}.
+\]
+For \eqref{v4} take $A_4=\min(1,L+\Xi^{1-4/a})$.
+
+Use $A_2=m$ in \eqref{v23} and, where available, \eqref{v4}. Put $b_{\max}=.83$ for $d\le47$ and $.70$ otherwise, and
+\[
+ Z=\frac{\binom h2(m-n')}{\binom h3 b_{\max}} .
+\]
+For $0<b\le b_{\max}$ the saving in Lemma~\ref{realpowers} pays for $\binom h3 b^3 Z u^2$. Thus use as the \emph{combined} cubic coefficient, in place of $A_3$,
+\begin{equation}\label{compensated}
+ E+\min\left\{S,\ \sup_{0\le u\le1}
+          (Pv^3+3Bv^2u+3Cvu^2+Du^3-Zu^2)\right\}.
+\end{equation}
+This need not bound the cubic alone. Divide $[0,1]$ into 128 equal closed intervals. Use $v$ and $-Zu^2$ at the left endpoint and each positive power of $u$ in the positive terms at the right. The resulting coefficient is checked positive. Use the smaller of the available bounds.
+
+\section{Verification and conclusion}\label{numerics}
+For a cell $[a,h]$, let $\vartheta$ be the corresponding bound from Sections~\ref{local} and~\ref{harmonics}. The computation chooses a rational $b_*\in(0,1)$ within the prescribed range, checks
+\begin{equation}\label{shell}
+ \beta=1-\frac{(1+\vartheta(b_*))^{2/a}}{1+b_*^2}
+       >\max\left\{4X,\frac{E_c-c+2X}{1-c}\right\}
+\end{equation}
+with the upper cost from \eqref{logcost}, and partitions $[0,b_*]$ into consecutive intervals $[u,v]$. On each it verifies
+\begin{equation}\label{rat}
+ \frac{\vartheta(v)}{v^2}<
+ \begin{cases}
+   ((1+u^2)^{a/2}-1)/u^2,&u>0,\\
+   a/2,&u=0 .
+ \end{cases}
+\end{equation}
+Both ratios are nondecreasing in the argument, the right one by convexity in $u^2$. Hence $\vartheta(b)<(1+b^2)^{a/2}-1$ on $(0,b_*]$. In Proposition~\ref{one} take $R=\rho(b_*)$ and
+$\omega(\rho(b))=1-(1+\vartheta(b))^{2/a}/(1+b^2)$. It is continuous, positive for $0<b\le b_*$ and has the required value at $R$. Since $q\ge a$ and $\vartheta\ge0$, this verifies the local inequalities at the actual exponent.
+
+\begin{prop}[Finite verification]\label{computed}
+The inequalities \eqref{sign}, \eqref{shell} and \eqref{rat} hold with the choices in the ancillary certificate on all the closed intervals of Table~\ref{tiles}. Consequently \eqref{sharp} holds there with equality exactly on $\mc$.
+\end{prop}
+\begin{table}[ht]
+\caption{Closed ranges verified by the finite calculation. The third column is the number of exponent cells, summed over dimensions.}\label{tiles}
+\centering\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Ambient dimensions & interval & cells\\
+\midrule
+$8$--$39$ & $[6,2d+2]$ & 470\\
+$40$--$499$ & $[6,Q(d)]$ & 2480\\
+$8$--$499$ & $[q_0(d),6]$ & 5783\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+$Q(d)=40,20,10,8$ for $40$--$59$, $60$--$99$, $100$--$149$, $150$--$499$, respectively.
+\end{table}
+
+\begin{proof}
+Appendix~\ref{quad} gives the radial enclosures and the grid choices. The files in \code{anc/} implement these and the preceding formulas using Arb balls \cite{Arb} with integer and rational control data. The file \code{cells.tsv} lists the exact endpoints of every accepted interval with the choices of $c$ and $b_*$. Each interval satisfies the conditions at the start of Section~\ref{local}, and the smallest value of $2a-h$ is $4.43$. The replay regenerates the bounds and checks the tiling in each dimension, including the first and last endpoints and equality at every join. The pass decisions compare enclosures before printing any decimals.
+
+For example, $d=8$ begins above six with $[6,153/25]$. Here $c=.65$, $b_*=.72$. The program gives $E_-<.39812$, $X<.004605$, $E_c<.69071$, with loss below $.14261$ and $\beta>.16465$. The largest quotient of left to right in \eqref{rat} is below $.670$. For orientation, the smallest recorded margins in \eqref{shell} over the three rows of Table~\ref{tiles} are approximately $.012005$, $.005232$ and $.000502$. The largest recorded local quotient is about $.828$. The script \code{replay.sh} checks the inequalities, with \code{verify.py} checking coverage. The conclusion follows from Proposition~\ref{one} and \eqref{complexineq}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $8\le d\le39$, combine Proposition~\ref{computed} with Lemma~\ref{step} and the complex reduction of Section~\ref{complex}. For $40\le d\le499$, each upper endpoint $Q(d)$ belongs to a half-line of Theorem~\ref{quant}. For $d\ge500$ that theorem already applies at six. Translation of $\ph$ gives equality for each character multiple in all cases.
+\end{proof}
+
+\appendix
+\section{Reproducing the finite verification}\label{quad}
+
+\subsection{Radial data}
+Here are the enclosures underlying Proposition~\ref{computed}. On the grid $0,1/s,\dots,B$ we compute
+\[
+ b_j(r)=\frac{(r/2)^j}{(n)_j}\,{}_0 F_1(n+j,-r^2/4)
+\]
+directly or, for $j\ge2$ and $r>0$, by
+$b_j=(d+2j-4)b_{j-1}/r-b_{j-2}$ from $b_0,b_1$.
+All node values carry ball enclosures. Consecutive positive zeros of $J_\lambda$ for $\lambda\ge1/2$ have separation at least $\pi$ by Sturm comparison, since $\sqrt r J_\lambda(r)$ solves the equation with coefficient $1-(\lambda^2-1/4)/r^2\le1$. There are no zeros in the initial interval by \eqref{zero} and monotonicity in the order. The grid width is less than one. In particular a run of certified positive node values from the first positive node stays on the first lobe, and a strict same-sign test at the two ends of any cell excludes an intervening zero.
+
+Beyond $B$ use \eqref{PB}. For an envelope of amplitude $P$ and power $l$, the radial integral there is bounded by
+\[
+ \frac{B^d P^l}{(d-1)l/2-d}
+\]
+with the denominator checked positive. Take $P=P_B$ for $\ph$ or $\ph_-$, and $(2-c)P_B$ for $S_c$, since $K$ also lies below the decreasing envelope of $\ph$.
+
+On $[u,v]$ put $w=v-u$, $\tau=(r-u)/w$ and
+\[
+ H=\min\{1/d,(\ph(u)^2+b_1(u)^2)^{1/2}(1+(d-1)/u)\},
+ \qquad \delta=w^2 H/8 .
+\]
+Use just the first bound when $u=0$. Both bound $|\ph''|$ by the defining integral and by the radial equation with $(\ph^2+(\ph')^2)'\le0$, respectively. Thus the error of linear interpolation of $\ph$ is at most $\delta$. A weighted chord uses the two exact weights
+\[
+ W-W_1,\quad W_1,\qquad W=(v^d-u^d)/d,\quad
+ W_1=\big((v^{d+1}-u^{d+1})/(d+1)-uW\big)/w .
+\]
+For $|\ph|^l$ use the endpoint values $(|\ph|+\delta)^l$ for this rule by convexity, or take the larger value times $W$.
+
+\subsection{Products on positive radii}
+For a concave function $f$ the gap above its chord is at most $w(f'(u)-f'(v))/4$, by the two tangents as in \eqref{chord}. On a zero-free interval with $u>0$, take $f=\log |b_j|$. By \eqref{ratios} multiply \emph{both} endpoint amplitudes by
+\begin{equation}\label{chordmult}
+ \exp\left(\frac{jw^2}{4uv}+\frac w4(y_j(v)-y_j(u))\right).
+\end{equation}
+Then the geometric interpolant of the enlarged values bounds $|b_j|$ from above. For $j\ge2$ before the first zero of $b_2$ we can replace $y_j$ by $y_2$ in the difference, since $0<y_j'\le y_2'$ by termwise comparison in \eqref{ratios}. Indeed $2(z^2+r^2)/(z^2-r^2)^2$ decreases in $z>r$. The same argument for the radial weight requires the additional factor
+\begin{equation}\label{weight}
+                      \exp\big((d-1)w^2/(4uv)\big)
+\end{equation}
+on the endpoint values of $r^{d-1}$. For products take the enlarged endpoints, with all factors raised to the indicated powers, and use $w/2$ times their sum. This bounds the geometric interpolant by the arithmetic one. For suprema of finitely many amplitudes their endpoint maxima suffice. A constant upper bound for a factor can also be used at both ends.
+
+For $I^+$ use this product rule on first-lobe cells with $u>0$ and $w(y(v)-y(u))<.2$, and the weighted chord otherwise. For $I^-$ sum only first-lobe cells with $u>0$ and strictly positive endpoints. By log concavity and Jensen each contributes at least
+$w(uv)^{(d-1)/2}(\ph(u)\ph(v))^{q/2}$.
+
+\subsection{The decreasing majorant}
+Scan the grid backwards, initializing an upper bound $U$ for the supremum from $v$ onwards with $P_B$. On a decreasing cell one has $K(r)\le\max(\ph(r),U)$. Certify decrease on the first lobe or by $b_1>Hw$ at either endpoint. Otherwise first increase $U$ to the maximum of itself and $\max(\ph(u),\ph(v))+\delta$. In both cases,
+\[
+                S_c(r)\le\max\{c\ph(r),U-(1-c)\ph(r)\}.
+\]
+Use $\ph+\delta$ at the two endpoints for the first branch and $\ph-\delta$ for the second. Take the maximum at each endpoint and raise to $t$, then use the weighted chord. This is valid even at crossings since the maximum of the two affine bounds is nonnegative and its $t$th power is convex. For $\ph_-$ use $(-\ph+\delta)_+^t$. To continue the scan include $\ph(u)$ in the supremum bound. When a first-lobe cell has $\ph(u)\ge U$ before this last update, all earlier cells have $K=\ph$ and contribute only $c^t$ times the corresponding upper integral at $t$ to $T_c$. No extremum location is required.
+
+\subsection{Grids and mixed moments}
+Table~\ref{grids} gives the radial grids in the order of Table~\ref{tiles}. Write $m=\lfloor d/2\rfloor$. We detail the rules for the interior of each row. The complementary mass for \eqref{outside} always includes the tail beyond $B$.
+
+\begin{table}[ht]
+\caption{Grid parameters. In the first group the interior ends at $\lfloor sT\rfloor/s$. In the other groups it is selected by node tests.}\label{grids}
+\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+File & $d$ & $s$ & $B$ & $J$ & $T$\\
+\midrule
+\code{run.py}&8&32&65&11&8.65\\
+&9--12&20&56&11&$n+4.55$\\
+&13--20&14&52&11&$n+4.1$\\
+&21--31&10&44&12&$n+3$\\
+&32--39&8&46&13&$n+1.5$\\
+\midrule
+\code{runhigh.py}&40--79&5&$m+36$&&\\
+&80--199&3&$m+36$&&\\
+&200--499&2&$m+36$&&\\
+\midrule
+\code{subrun.py}&8--15&32&$m+100$&&\\
+&16--46&18&$m+84$&&\\
+&47--79&13&$m+86$&&\\
+&80--110&12&$m+90$&&\\
+&111--200&9&$m+92$&&\\
+&201--499&7&$m+95$&&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{First group.} For \eqref{entries} bound each factor separately by a supremum and multiply by $W$. For $b_j$ take the larger endpoint absolute value plus
+\[
+                  \frac{w^2}{8}\sqrt{\frac{3}{d(d+2)D_j}}.
+\]
+Indeed, by Parseval on the degree $j$ projection of $-(\theta\cdot\omega)^2 e^{ir\theta\cdot\omega}$ and the addition formula, $D_j|b_j''(r)|^2\le\int(\theta\cdot\omega)^4\dd\mu(\omega)=3/(d(d+2))$. Compare \cite[Lemma 2.9(c)]{MRS}, where the right side is one. For $\ph$ use the error $\delta$. The tail uses the geometric series of Section~\ref{blocks}. For the exterior use the same rules as for $I^+$.
+
+\emph{Second group.} Include consecutive cells from zero while at the right node $b_2,b_3,\ph>0$, $y_2<1$ and $w(y(v)-y(u))<.4$. On the initial cell use $W F_2(v)^2$ for the second moment numerator. Thereafter apply \eqref{chordmult} and \eqref{weight} to $\ph^{q-2} b_2^2 r^{d-1}$. On the exterior use the supremum bound for $|\ph|$.
+
+\emph{Third group.} Charge the initial cell to the exterior with mass at most $W$. Track the first lobe of $b_2$ starting with the first positive node. Stop before a cell if $b_2(v)>0$ is not certified or $w y_2(v)>.43$. On the remaining interior cells use \eqref{chordmult} for $\ph$ when $\ph(u)\ph(v)>0$ and $w(y(v)-y(u))<.25$, otherwise use the supremum bound. For $b_j$, $j\ge2$, cap the node amplitudes by $F_j$ before enlargement, use $y_2$ in \eqref{chordmult} and include \eqref{weight} for the product. For the exterior the energy bound alone suffices away from zero.
+
+To truncate the suprema in Section~\ref{refine}, take
+\[
+ j_*=\max\{19,\lfloor \gamma(m+16)\rfloor-m+4\},
+ \qquad
+ \gamma=\begin{cases}6/5&d\le57,\\7/6&d>57.\end{cases}
+\]
+Check $v<n+j_*$ and $z(v/(n+j_*))<1/\sqrt{k-1}$ with $k=4$ or $3$, respectively. By \eqref{uppery} with $n$ replaced by $n+j$, all weighted sequences $(l-1)^{j/2}|b_j|$ for $2\le l\le k$ are decreasing from $j_*$ onwards throughout the cell. It is therefore enough to take the endpoint maxima through $j_*$ after applying the chord bounds.
+
+\subsection{Exponent and distance partitions}
+The ancillary list is a witness for the choices of rational cells. For $q\ge6$ the search subdivides failed trials in hundredths of $q$ and chooses $100b_*$ even between 10 and 94. To test \eqref{rat} bisect only failing intervals, refusing if a failure persists at width at most $1/200$. Below six, use rational bisection with a break at five, choose $100b_*$ even from 46 up to $100b_{\max}$ and use eight equal parts in \eqref{rat}. All $100c$ are integers. The search order has no bearing on the inequalities. In both cases the sign test uses 28 bisections. The replay checks \eqref{shell} and \eqref{rat} with strict ball comparisons. A separate rational check verifies the ranges of Table~\ref{tiles} and compares the regenerated choices with every row of the list. Instructions and control tests are in \code{anc/README.md}.
+
+
+\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{4pt}
+\bibitem{Barthe} F. Barthe, Optimal Young's inequality and its converse: a simple proof, \emph{Geom. Funct. Anal.} \textbf{8} (1998), 234--242. \arx{math/9704210}.
+\bibitem{Beckner} W. Beckner, Inequalities in Fourier analysis, \emph{Ann. of Math.} (2) \textbf{102} (1975), 159--182.
+\bibitem{Poisson} W. Beckner, Sobolev inequalities, the Poisson semigroup, and analysis on the sphere $S^n$, \emph{Proc. Natl. Acad. Sci. USA} \textbf{89} (1992), 4816--4819. \href{https://doi.org/10.1073/pnas.89.11.4816}{doi:10.1073/pnas.89.11.4816}.
+\bibitem{BL} H. J. Brascamp and E. H. Lieb, Best constants in Young's inequality, its converse, and its generalization to more than three functions, \emph{Adv. Math.} \textbf{20} (1976), 151--173.
+\bibitem{BrL} H. Br\'ezis and E. H. Lieb, A relation between pointwise convergence of functions and convergence of functionals, \emph{Proc. Amer. Math. Soc.} \textbf{88} (1983), 486--490.
+\bibitem{BOQ} G. Brocchi, D. Oliveira e Silva and R. Quilodr\'an, Sharp Strichartz inequalities for fractional and higher-order Schr\"odinger equations, \emph{Anal. PDE} \textbf{13} (2020), 477--526. \arx{1804.11291v3}.
+\bibitem{Brock} F. Brock, Continuous Steiner-symmetrization, \emph{Math. Nachr.} \textbf{172} (1995), 25--48.
+\bibitem{BS} F. Brock and A. Yu. Solynin, An approach to symmetrization via polarization, \emph{Trans. Amer. Math. Soc.} \textbf{352} (2000), 1759--1796.
+\bibitem{CNO} E. Carneiro, G. Negro and D. Oliveira e Silva, On sharp Fourier extension from spheres in arbitrary dimensions, \emph{RIMS K\^oky\^uroku Bessatsu} \textbf{B99} (2026), 95--109. \arx{2410.23106v2}.
+\bibitem{CO} E. Carneiro and D. Oliveira e Silva, Some sharp restriction inequalities on the sphere, \emph{Int. Math. Res. Not. IMRN} (2015), 8233--8267. \arx{1404.1106}.
+\bibitem{COS} E. Carneiro, D. Oliveira e Silva and M. Sousa, Sharp mixed norm spherical restriction, \emph{Adv. Math.} \textbf{341} (2019), 583--608. \arx{1710.10365v3}.
+\bibitem{CLT} L. Chen, G. Lu and H. Tang, Stability of Hardy--Littlewood--Sobolev inequalities with explicit lower bounds, \emph{Adv. Math.} \textbf{450} (2024), 109778. \arx{2301.04097v3}.
+\bibitem{Christ} M. Christ, A sharpened Riesz--Sobolev inequality, preprint (2017). \arx{1706.02007}.
+\bibitem{CS} M. Christ and S. Shao, On the extremizers of an adjoint Fourier restriction inequality, \emph{Adv. Math.} \textbf{230} (2012), 957--977. \arx{1006.4318}.
+\bibitem{CiS} V. Ciccone and M. Sousa, Global and local maximizers for some Fourier extension estimates on the sphere, \emph{J. Fourier Anal. Appl.} \textbf{31} (2025), article 70. \arx{2312.07309v2}.
+\bibitem{DEFFL} J. Dolbeault, M. J. Esteban, A. Figalli, R. L. Frank and M. Loss, Sharp stability for Sobolev and log-Sobolev inequalities, with optimal dimensional dependence, \emph{Cambridge J. Math.} \textbf{13} (2025), 359--430. \arx{2209.08651v5}.
+\bibitem{FVV} L. Fanelli, L. Vega and N. Visciglia, On the existence of maximizers for a family of restriction theorems, \emph{Bull. Lond. Math. Soc.} \textbf{43} (2011), 811--817. \arx{1007.2063}.
+\bibitem{Fang} Y. Fang, The sharp unweighted $L^2$-to-$L^4$ Fourier extension inequality on $S^7$, preprint (2026). \href{https://zenodo.org/records/24596364}{Zenodo 24596364}.
+\bibitem{Foschi} D. Foschi, Global maximizers for the sphere adjoint Fourier restriction inequality, \emph{J. Funct. Anal.} \textbf{268} (2015), 690--702. \arx{1310.2510v3}.
+\bibitem{GN} F. Gon\c calves and G. Negro, Local maximizers of adjoint Fourier restriction estimates for the cone, paraboloid and sphere, \emph{Anal. PDE} \textbf{15} (2022), 1097--1130. \arx{2003.11955v2}.
+\bibitem{He} Z. He, Sharp unweighted quartic Fourier extension on spheres in every dimension, repository manuscript, version 1.0 (2026). \href{https://github.com/eli3360593302-hue/published-preprints/blob/64043c641f0df63f394bf4f5b3bac71dcf04492f/papers/abc-p-9340/v1.0/Sharp\%20unweighted\%20quartic\%20Fourier\%20extension\%20on\%20spheres\%20in\%20every\%20dimension.pdf}{GitHub, commit \texttt{64043c641f0d}}.
+\bibitem{Arb} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} \textbf{66} (2017), 1281--1292. \arx{1611.02831}.
+\bibitem{Major} P. Major, \emph{Multiple Wiener--It\^o Integrals, with Applications to Limit Theorems}, Lecture Notes in Math. \textbf{849}, Springer, 1981.
+\bibitem{Montanaro} A. Montanaro, Some applications of hypercontractive inequalities in quantum information theory, \emph{J. Math. Phys.} \textbf{53} (2012), 122206. \arx{1208.0161}.
+\bibitem{MRS} R. Motta, J. P. G. Ramos and M. Sousa, Sharp Fourier extension on spheres at large real exponents, preprint (2026). \href{https://hexagonmath.org/pdf/2612.00245v2}{Hexagon 2612.00245v2}.
+\bibitem{DLMF} National Institute of Standards and Technology, \emph{Digital Library of Mathematical Functions}. \url{https://dlmf.nist.gov/}.
+\bibitem{OQ} D. Oliveira e Silva and R. Quilodr\'an, Global maximizers for adjoint Fourier restriction inequalities on low dimensional spheres, \emph{J. Funct. Anal.} \textbf{280} (2021), 108825. \arx{1909.10230v2}.
+\bibitem{QW} C. K. Qu and R. Wong, ``Best possible'' upper and lower bounds for the zeros of the Bessel function $J_\nu(x)$, \emph{Trans. Amer. Math. Soc.} \textbf{351} (1999), 2833--2859.
+\bibitem{Solynin} A. Yu. Solynin, Continuous symmetrization via polarization, \emph{St. Petersburg Math. J.} \textbf{24} (2013), 117--166. \arx{1102.1004}.
+\bibitem{TX} H. Tang and Z. Xu, Sharp Fourier extension inequalities on $\mathbb S^2$ for all $q>4$, preprint (2026). \arx{2611.20898v2}.
+\bibitem{VSpath} J. Van Schaftingen, Symmetrization and minimax principles, \emph{Commun. Contemp. Math.} \textbf{7} (2005), 463--481. \href{https://doi.org/10.1142/S0219199705001817}{doi:10.1142/S0219199705001817}.
+\bibitem{VS} J. Van Schaftingen, Explicit approximation of the symmetric rearrangement by polarizations, \emph{Arch. Math. (Basel)} \textbf{93} (2009), 181--190. \href{https://doi.org/10.1007/s00013-009-0018-3}{doi:10.1007/s00013-009-0018-3}.
+\bibitem{Wang} Y. Wang, Sharp endpoint Stein--Tomas inequality on the circle, preprint (2026). \arx{2611.01318v2}.
+\bibitem{Watson} G. N. Watson, \emph{A Treatise on the Theory of Bessel Functions}, 2nd ed., Cambridge University Press, 1944.
+\bibitem{Wrona} R. Wrona, Constants are strict local maximizers of the Stein--Tomas inequality on $\mathbb S^{d-1}$ in every dimension, preprint (2026). \href{https://zenodo.org/records/25840324}{Zenodo 25840324}.
+\bibitem{Xu} Z. Xu, Sharp radial--angular mixed norm Fourier extension and global stability on spheres, preprint (2026). \arx{2610.19648v1}.
+\end{thebibliography}
+\end{document}

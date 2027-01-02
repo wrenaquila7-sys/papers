@@ -4,6 +4,8 @@ Preprints by Wren Aquila. The canonical record of each published paper is on Hex
 
 | Title | Hexagon | Version date | Files |
 |---|---|---|---|
+| Sharp Fourier extension on spheres in dimensions at least eight for all real exponents at least six | deposit pending | 2027-01-02 | [papers/new-sharp-fourier-extension-spheres](papers/new-sharp-fourier-extension-spheres) |
+| Intersection on arbitrary domains: sharp signed-set bounds and injection templates for k-t >= C(k log k)^(2/3) | deposit pending | 2027-01-02 | [papers/new-intersection-on-arbitrary-domains](papers/new-intersection-on-arbitrary-domains) |
 | Sharp minima for noncentral hyperplane sections at fixed volume and directional variance | deposit pending | 2027-01-01 | [papers/new-noncentral-section-minima](papers/new-noncentral-section-minima) |
 | Sharp asymptotics for vertex isoperimetry on the permutahedron | deposit pending | 2027-01-01 | [papers/new-permutahedron-vertex-isoperimetry](papers/new-permutahedron-vertex-isoperimetry) |
 | Sharp Gaussian and Boolean polynomial moments | deposit pending | 2027-01-01 | [papers/new-gaussian-boolean-polynomial-moments](papers/new-gaussian-boolean-polynomial-moments) |

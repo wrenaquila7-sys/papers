@@ -1,0 +1,1518 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.25in,textheight=9in,centering,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,62,105}
+\usepackage[colorlinks,allcolors=ink,unicode=false,pdfencoding=pdfdoc]{hyperref}
+\hypersetup{
+ pdftitle={Intersection on arbitrary domains - sharp signed-set bounds and injection templates for k-t >= C(k log k)\string^(2/3)},
+ pdfauthor={Wren Aquila},
+ pdfsubject={Intersection theorems for weighted families of partial maps},
+ pdfkeywords={signed sets, injections, complete intersection, product measures, MSC 05D05}}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sub}{\subseteq}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\dom}{dom}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1em}
+\clubpenalty=4000
+\widowpenalty=4000
+\raggedbottom
+
+\title{Intersection on arbitrary domains\\[4pt]
+\large Sharp signed-set bounds and injection templates for
+$k-t\ge C(k\log k)^{2/3}$}
+\author{Wren Aquila}
+\date{2 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Take a family of subsets of a finite set as domains. Give the allowed
+maps to $[k]$ on each domain equal positive weight, which can vary
+between domains. Assume some allowed map has domain size at least $t$.
+Require any two selected maps, including a map paired with itself, to
+agree in at least $t$ places.
+For signed sets (unrestricted maps), combining Friedgut's interpolation
+with the known one-intersection method gives the star bound for
+$k\ge t+1$ and only stars for $k\ge t+2$. This proves a 2009 conjecture
+of Borg on signed sets, with the proposed thresholds. We classify the ties across
+domains at $k=t+1$ for $t\ge2$ and extend the weighted theta bound to
+higher intersection with alphabet sizes $k_i\ge t+1$. We also obtain one
+distribution on $t$-stars dominating a given $t$-intersecting set family
+under every product law with biases at most $1/(t+1)$.
+
+For injections put $m=k-t$. For large $k$ and $m\ge C(k\log k)^{2/3}$
+every maximum family consists of all host injections agreeing in at least
+$t+j$ places with a fixed partial injection of size $t+2j$, for some
+$j\ge0$. The worst ratio to a largest star occurs on permutations.
+As $m/(k\log k)^{2/3}\to\infty$, a family contained in no such template
+has at most $1-1/e+o(1)$ times the optimum. For counting measure, eventual
+star optimality at fixed $t$, also conjectured by Borg, follows from theorems
+of Kupavskii. For each fixed $\eps>0$ and $m\ge\eps k$ we obtain the
+conclusions by applying the approximation theorem of Keller, Kupavskii,
+Lifshitz and Sheinfeld in an auxiliary family and adapting Kupavskii's
+layer count. Taking $\eps=1/2$ gives the eventual strict threshold $2t+1$.
+For sublinear $m$ we compare weights of smaller templates on the
+given domains.
+\end{abstract}
+
+\noindent\small\textit{2020 Mathematics Subject Classification.}
+Primary 05D05. Secondary 05A05, 05D40.
+
+\medskip
+\noindent\textit{Keywords.} Signed sets, partial injections, complete intersection,
+product measures.\normalsize
+
+\section{The problem and the results}
+
+A prescription such as $x(3)=2$ can be met only on a domain containing
+position 3. This elementary restriction matters when maximizing a family
+of partial maps with many agreements. For example, on pairwise disjoint
+domains an intersecting family can use only one domain. Summing the
+optima for the individual domains can overestimate the answer by an
+arbitrarily large factor.
+
+Borg \cite[Conjectures 2.1 and 2.4]{Borg} conjectured that, for fixed $t$
+and a sufficiently large alphabet, every maximum $t$-intersecting
+family is obtained by prescribing $t$ values, uniformly over the
+choice of domains. The two conjectures concern unrestricted maps and
+injections, respectively. Borg proved versions with an alphabet bound
+depending on the largest domain \cite[Theorems 2.2 and 2.5]{Borg}.
+For counting measure, Conjecture 2.4 follows from two theorems of
+Kupavskii, as Section~\ref{earlier} explains. For Conjecture 2.1, beyond
+Borg's result, we know of earlier proofs only for $t=1$ and for special
+classes of domains (Sections~\ref{spectral} and \ref{compressed}).
+Theorem~\ref{signed} proves it for every $t$ with the thresholds proposed
+by Borg, by a short argument from Friedgut's interpolation. We also study
+equality at the signed-set boundary, a common bound for many measures, and the
+form of the optimal injection families even when stars cease to be optimal.
+
+\subsection{Domains and weights}
+Fix a family of subsets $S$ of a finite set. The
+\emph{fibre} on $S$ consists of all maps $S\to[k]=\{1,\ldots,k\}$ in
+the signed-set problem and all injections $S\to[k]$ in the injection
+problem. The host is the union of the fibres. We identify each map with
+its graph and call its ordered pairs edges. For a positive integer $t$,
+a family $\A$ is \emph{$t$-intersecting} if $|x\cap y|\ge t$ for all
+$x,y\in\A$, including $x=y$.
+
+Delete domains of size below $t$ and empty fibres (in particular, domains
+of size above $k$ for injections). If nothing remains, the optimum is zero
+and there is no nonempty admissible family. In that case the strict
+assertion is vacuous under the conventions of \cite[Section 1.1]{Borg} and
+\cite[p.~2]{Survey}. We henceforth assume that
+some fibre remains and let $N$ be the union of the remaining domains.
+Give each fibre total mass $w_S>0$, distributed uniformly, and call
+the resulting measure $W$. Counting measure corresponds to $w_S=k^{|S|}$
+or $w_S=\fall{k}{|S|}$, respectively, where
+$\fall{k}{a}=k(k-1)\cdots(k-a+1)$ and $\fall{k}{0}=1$.
+
+Write
+\[
+ d(U)=\sum_{S\supseteq U}w_S,\qquad
+ W[P]=W\{x:P\sub x\},\qquad M=\max_{|P|=t} W[P].
+\]
+Thus $M$ is the largest mass of a \emph{$t$-star}, the family of all
+extensions of $t$ fixed edges. For a prescription $P$ of the appropriate
+type and size $a$ we have
+\[
+ W[P]=\frac{d(\dom P)}{k^a}\quad\text{or}\quad
+ W[P]=\frac{d(\dom P)}{\fall{k}{a}},
+\]
+respectively. Infeasible prescriptions have mass zero. If only domains
+of size $t$ remain, the maxima are precisely the heaviest singletons. We say the star bound
+is \emph{strict} if every maximum family is a star.
+
+For an integer $j\ge0$ and a graph $C$ of the appropriate type on a
+subset of $N$, with $|C|=t+2j$, define the \emph{template}
+\[
+ \D_j(C)=\{x\text{ in the host}:|x\cap C|\ge t+j\}.
+\]
+We call $C$ its core. Any two members share at least $t$ edges of $C$.
+A star is a template with $j=0$. Even when no domain contains $\dom C$,
+the template can be nonempty.
+
+\subsection{Signed sets and product measures}
+\begin{thm}[Signed sets]\label{signed}
+Let $k\ge t+1$ and $d_*=\max_{|T|=t}d(T)=k^tM$.
+Every $t$-intersecting family of signed sets has mass at most $M$.
+For $k\ge t+2$ the largest stars are the only maximizers.
+At $k=t+1$ the following rules apply.
+\begin{itemize}
+\item For $t\ge2$ the maxima are the largest stars and all $\D_1(C)$
+with $d(\dom C)=d_*$.
+\item For $t=1$ choose a nonempty $U\sub N$ with $d(U)=d_*$ and one
+binary word from each complementary pair on $U$. Take all maps on
+domains containing $U$ whose restriction to $U$ is chosen. These are
+exactly the maximizers.
+\end{itemize}
+\end{thm}
+
+These are the two thresholds proposed by Borg \cite[after Conjecture 2.1]{Borg},
+\cite[Conjecture 4.8 and the following paragraph]{Survey}.
+On one domain of size $t+2$, the ratio of $\D_1(C)$ to a star is
+$(t+2)/k-(t+1)/k^2$. This gives a nonstar tie at $k=t+1$ and beats
+a star at $k=t$ for $t\ge2$. For $k=t=1$ the edges of a triangle beat
+every star \cite[after Conjecture 3.1]{B11}.
+
+Write $\mu_p$ for the law of a random subset of $N$ including each
+$i$ independently with probability $p_i$, and put $p_T=\prod_{i\in T}p_i$.
+\begin{thm}[Simultaneous domination]\label{mixed}
+For any $t$-intersecting $\B\sub 2^N$, $|N|\ge t$, there is a probability
+distribution $(\lambda_T)_{|T|=t}$ such that
+\[
+ \mu_p(\B)\le\sum_{|T|=t}\lambda_T p_T
+ \quad\text{for every }p\in[0,1/(t+1)]^N .
+\]
+Equivalently, for every mixture of these product laws some $t$-star is
+optimal among all $t$-intersecting families.
+\end{thm}
+
+The distribution can depend on $\B$ but must work for all biases at
+once, even when the indices of the largest biases change. For one Frankl
+template, \cite{Templates} gives a common allocation over all supports
+with a common bias on each support, and explicitly raises the problem for
+arbitrary $t$-intersecting traces. We prove
+Theorem~\ref{mixed} from the signed-set bound at the corners of the box.
+
+\subsection{Injections}
+Let $1\le t\le k$, $m=k-t$ and $B=\max_{j,C}W(\D_j(C))$, so $B\ge M$.
+For $0\le 2j\le m$ write $R_j(k,t)$ for the size of any $j$-template
+on the full permutation group of $[k]$ divided by $m!$, the star size there.
+All logarithms are natural unless the base is displayed.
+\begin{thm}[Injection templates]\label{inj}
+There are absolute constants $C_*,K$ such that for $k\ge K$ and
+$m\ge C_*(k\log k)^{2/3}$ the following hold.
+\begin{enumerate}
+\item Every maximum $t$-intersecting family of injections is a template.
+\item The optimum is $B$, and $B\le M\max_{0\le 2j\le m} R_j(k,t)$, with
+equality for the full permutation group.
+\end{enumerate}
+Moreover, as $k\to\infty$ with $m/(k\log k)^{2/3}\to\infty$, any
+$t$-intersecting family contained in no template has mass at most
+$(1-e^{-1}+o(1))B$, uniformly in the domains and weights. The constant
+$1-e^{-1}$ is best possible.
+\end{thm}
+
+\begin{cor}\label{strict}
+For all sufficiently large $k$ with $k\ge2t+1$, every maximum family of
+injections is a $t$-star. For all sufficiently large $t$ the least
+uniform strict star threshold is $2t+1$.
+\end{cor}
+
+In particular Borg's injection conjecture holds for every fixed $t$
+\cite[Conjecture 6.6]{Survey}. On one domain of size $n$ we have
+$0\le 2j\le n-t$ and all $j$-templates are isomorphic. Thus
+Theorem~\ref{inj} gives both the value and the equality assertion
+of the Brunk--Huczynska conjecture \cite{BH}, as formulated in
+\cite[Conjecture 6.5]{Survey}, when $k\ge K$ and $k-t\ge C_*(k\log k)^{2/3}$.
+The original conjecture of Brunk and Huczynska
+\cite[Conjecture 4.1 in the authors' preprint]{BH} further specifies
+the index for $k\ge8$ by taking the largest admissible index satisfying
+an alternating factorial inequality. We do not establish that rule in
+general, even within the range just stated.
+Section~\ref{earlier} explains how much follows from previous injection
+and permutation theorems.
+
+\paragraph{A core spread over several domains.}
+Take $t=3m$, $k=4m$ with $m\ge2$, and all $(t+1)$-subsets of $[t+2]$
+as domains, with counting measure. A largest star has size $2m$.
+The identity on $[t+2]$ gives a template $\D_1$ of size $t+2$, one
+restriction per domain. This is optimal. Within one occupied domain
+any two words differ in at most one position, so all variation is
+confined to one position and there are at most $m$ words. Hence two
+occupied domains give at most $2m$. With at least three, each domain
+must agree with two others on their respective intersections, which
+cover it and fix every position.
+
+\paragraph{What is not proved.}
+We do not classify arbitrary signed systems below $k=t+1$, or equality
+for all unequal alphabets. The injection result leaves open the general
+classification for smaller $k-t$, including the unrestricted
+Brunk--Huczynska conjecture, and does not give the least strict threshold
+for each small $t$. We do not compute $C_*$, $K$ or the other bounds
+implicit in ``sufficiently large''. For both problems the full fibre
+assumption is essential to our argument.
+
+\section{The signed-set bound}\label{spectral}
+
+On one domain the problem is the diameter problem for words. For $k\ge t+2$
+the strict star theorem there follows by taking the two families equal in
+Moon's cross-intersection theorem \cite{Moon}. The general problem was settled
+by Ahlswede and Khachatrian \cite{AK} and Frankl and Tokushige \cite{FT}.
+For the classification used here see Filmus
+\cite[Theorems 5.1 and 2.2, Lemma 2.5]{Filmus}. For counting measure on
+all $r$-subsets of an $n$-set with $t\le r<n$, Bey's function lattice
+theorem \cite{Bey} gives the star bound in our range. Together with the word
+case this covers every rank \cite[Theorem 4.6 and Corollary 4.7]{Survey}.
+See also Bey and Engel \cite{BE} on weighted intersection and
+Wen and Lv \cite[Theorem 5.1]{WL2} on uniform signed sets.
+
+The one-intersection case on arbitrary domains has a substantial recent
+literature. For counting measure, Borg's reduction \cite[Lemmas 4.3 and 5.1]{B11} and the
+decreasing-weight results of Chang, Liu and Liu
+\cite[Proposition 5.3]{CLL} or Ellis, Filmus and Friedgut
+\cite[Theorem 2]{EFF} give the size bound. Indeed one can
+extend the intersecting traces to a maximal intersecting set family and
+use their decreasing trace weights. For the strictness conjecture
+of Borg \cite[Conjecture 1.4]{B07} see Romman \cite{Rom},
+Nistal \cite{Nistal}, Liu \cite{Liu}, the Research1 project \cite{R1}
+and Wu and Peng \cite{WP}. In particular, the weighted theta result
+below for $t=1$, even with unequal alphabets, and the binary equality
+rule are already available \cite{R1}, \cite[Theorem 3 and Corollary 6.1]{WP}.
+
+We use the decomposition by sets of nonconstant coordinates found in
+\cite{Rom,Nistal,R1,WP}. For a common alphabet the required scalar estimates
+are two consecutive instances of Friedgut's interpolation
+as reproduced by Filmus \cite{Friedgut,Thesis}. We give the calculation,
+including the short
+extension to unequal alphabets, since the signs of the terms govern
+equality across domains.
+
+\subsection{The two coefficients}
+For $j\ge t$ and real $z$ put
+\[
+ c_j=(-1)^{j-t}\binom{j-1}{t-1},\qquad
+ h_{t,j}(z)=\sum_{a=t}^j(-1)^{j-a}\binom ja z^a .
+\]
+In particular $h_{t,j}(1)=c_j$ by Pascal's identity. For a vector
+$q=(q_i)_{i\in N}$ write $q_U=\prod_{i\in U}q_i$ and define
+\[
+ h_t(U,q)=\sum_{\substack{L\sub U\\|L|\ge t}}(-1)^{|U|-|L|}q_L .
+\]
+This is $h_{t,|U|}(z)$ when all $q_i=z$ and $|U|\ge t$.
+
+\begin{lem}\label{coeff}
+For $q_i\ge t+1$ and $T\sub U$ with $|T|=t$,
+\[
+ h_t(U,q)\ge q_T\max(c_{|U|},0).
+\]
+For a common value $z>t+1$ the inequality is strict if $|U|>t$.
+For $z=t+1$ and $t\ge2$ it is strict if $|U|>t+2$.
+\end{lem}
+\begin{proof}
+In the common case write $H_r=h_{t,t+r}(z)/z^t$. Pascal's identity gives
+\[
+ H_0=1,\qquad H_r=c_{t+r}+(z-1)H_{r-1}\quad(r\ge1).
+\]
+At even $r$ we obtain $H_r\ge c_{t+r}$ and at odd $r$ we obtain $H_r\ge0$
+by induction, since
+$|c_{t+r}/c_{t+r-1}|=(t+r-1)/r\le t\le z-1$.
+The odd step is strict if $z>t+1$ or if $r>1$ and $t>1$, and the
+next even step inherits strictness.
+
+For the general case induct on $|U|$ for all $t$, using
+$h_0(U,q)=\prod_{i\in U}(q_i-1)$ and $h_t(U,q)=0$ if $t>|U|$.
+The ratio $h_t(U,q)/q_T$ is nondecreasing in each $q_i$. Indeed,
+for $i\in U\setminus T$ differentiate the numerator to get
+$h_{t-1}(U\setminus\{i\},q)$. For $i\in T$ use
+\[
+ \frac{\partial}{\partial q_i}\frac{h_t(U,q)}{q_i}
+ =\frac{h_t(U\setminus\{i\},q)}{q_i^2}.
+\]
+The required signs follow by induction. Now set all $q_i=t+1$.
+\end{proof}
+
+\paragraph{Relation to Friedgut's inequality.}
+Here is the precise identification with the earlier spectrum. At
+$p=1/k$ put $\rho=-1/(k-1)$. In the normalization of
+\cite[Chapter 3, Lemmas 3.12 and 3.13]{Thesis}, Friedgut's comparison
+gives nonnegative numbers $L_j=1+(k^t-1)\rho^j P(j)$ for $j\ge0$,
+where $\deg P<t$, $L_0=k^t$ and $L_1=\cdots=L_t=0$. Then
+\begin{equation}\label{slacks}
+ L_j=\frac{h_{t,j}(k)-k^t c_j}{(k-1)^j},\qquad
+ L_{j+1}=\frac{h_{t,j}(k)}{(k-1)^j}\qquad (j\ge t).
+\end{equation}
+Indeed extend $h_{t,j}$ by zero below $t$ and use the polynomial
+$\binom{j-1}{t-1}$ in $c_j$, so that $c_0=-1$ and $c_j=0$ for
+$1\le j<t$. Subtracting 1 from the first fraction leaves $\rho^j$
+times a polynomial of degree below $t$, by the binomial theorem.
+The values at $0,\ldots,t$ agree, proving the first identity, and the
+recurrence gives the second. Thus the common-alphabet comparison in
+Lemma~\ref{coeff} follows directly from $L_j,L_{j+1}\ge0$.
+In the argument below the coefficient across domains is
+$(L_{j+1}-L_j)/k^t$, and the diagonal coefficient is $L_{j+1}$,
+both in the unscaled basis.
+
+\subsection{A vector inequality}
+At coordinate $i$ allow an alphabet of size $q_i\ge t+1$ common to
+all domains containing $i$. We keep uniform measure within each fibre,
+so $M=\max_{|T|=t}d(T)/q_T$. Write $\E$ for normalized expectation on
+the indicated product.
+\begin{prop}\label{vector}
+Let the functions $f_S$ on the fibres take values in a common real
+inner product space and satisfy
+\begin{equation}\label{zero}
+ \ip{f_S(x)}{f_R(y)}=0\quad\text{whenever }|x\cap y|<t .
+\end{equation}
+Then
+\[
+ \Big\|\sum_S w_S\E f_S\Big\|^2\le M\sum_S w_S\E\|f_S\|^2 .
+\]
+\end{prop}
+\begin{proof}
+Use a common orthonormal product basis on the full product over $N$,
+including the constant 1 in each factor. Extend functions by ignoring
+coordinates outside their domain. Group the coefficients having
+nonconstant factors precisely on $U$ into a vector $v_{S,U}$ in a
+direct sum of copies of the value space. This vector is zero unless
+$U\sub S$. Set
+\[
+ V_{S,U}=\frac{v_{S,U}}{\sqrt{\prod_{i\in U}(q_i-1)}},\qquad
+ G_{SR}(u)=\sum_{U\sub N}\ip{V_{S,U}}{V_{R,U}}\prod_{i\in U}u_i .
+\]
+To interpret $G_{SR}$ take a uniform word and form a second word by
+independent transitions at the coordinates, with matrix at $i$ given by
+\[
+ z_i I+(1-z_i)J/q_i,\qquad z_i=u_i/(q_i-1),
+\]
+where $J$ is all ones. Its eigenvalues on constants and mean-zero
+functions are $1$ and $z_i$, respectively. Thus $G_{SR}$ is the
+expected inner product of the two function values, initially for
+$0\le z_i\le1$ and then as a polynomial identity.
+
+Marginalize to the coordinates used by each function. Every agreement
+in $S\cap R$ gives a transition factor $(1+u_i)/q_i$. By \eqref{zero}
+each contributing pair supplies at least $t$ such factors. Hence
+$G_{SR}$ has no terms of total degree below $t$ in the variables
+$1+u_i$. In the expansion of each $\prod_{i\in U}u_i$ in these variables
+we may therefore omit the terms of degree below $t$ before summing.
+Evaluate first at $u_i=0$ (independent words) and then for $R=S$ at
+$u_i=q_i-1$ (identical words). This yields
+\begin{align}
+ \ip{\E f_S}{\E f_R}
+ &=\sum_{|U|\ge t} c_{|U|}\ip{V_{S,U}}{V_{R,U}},\label{pair}\\
+ \E\|f_S\|^2
+ &=\sum_{|U|\ge t} h_t(U,q)\|V_{S,U}\|^2 .\label{self}
+\end{align}
+
+Sum \eqref{pair} with weights $w_Sw_R$. Each coefficient $c_{|U|}$
+now multiplies a squared norm $\|\sum_S w_S V_{S,U}\|^2$, so negative
+terms can be dropped. For each positive term take any $t$-subset $T$ of $U$.
+The Cauchy--Schwarz step, as in \cite[(5.4)--(5.5)]{WP}, gives
+\[
+ \Big\|\sum_S w_S V_{S,U}\Big\|^2
+ \le d(U)\sum_S w_S\|V_{S,U}\|^2
+ \le M q_T\sum_S w_S\|V_{S,U}\|^2 .
+\]
+Lemma~\ref{coeff} and \eqref{self} prove the proposition.
+\end{proof}
+
+For the indicators of a $t$-intersecting family this says
+$W(\A)^2\le M W(\A)$, proving the size assertion in Theorem~\ref{signed}.
+It also computes the weighted Lov\'asz theta number of the graph
+joining pairs with fewer than $t$ agreements. For clarity, with
+$a_x=w_S/q_S$ on the fibre $S$, use the Gram formulation
+\[
+ \max\left\{\Big\|\sum_x\sqrt{a_x}u_x\Big\|^2:
+       \sum_x\|u_x\|^2=1,\quad u_x\perp u_y\text{ on edges}\right\}.
+\]
+Taking $f_S(x)=u_x/\sqrt{a_x}$ gives the upper bound $M$. On a largest
+star take collinear vectors of lengths $\sqrt{a_x/M}$ in the same
+direction, and use zero elsewhere. This attains $M$.
+
+\section{Equality for signed sets}\label{equal}
+
+Return to a common alphabet $[k]$. Let $f_S$ be the indicators of a
+maximizer, $\mu_S=\E f_S$, and call $S$ occupied if $\mu_S>0$.
+Two consequences of equality in Proposition~\ref{vector} will be useful.
+\begin{enumerate}
+\item If the comparison in Lemma~\ref{coeff} is strict at $U$, all
+$V_{S,U}$ vanish. For $|U|\ge t$ with $c_{|U|}<0$ we have
+$\sum_S w_S V_{S,U}=0$.
+\item If $c_{|U|}>0$ and some $V_{S,U}\ne0$, then $d(U)=k^t M=d_*$.
+\end{enumerate}
+Here and below the coefficient statements concern $|U|\ge t$. The
+first follows from the discarded nonpositive terms and the diagonal
+comparison. The second follows from the bound on $d(U)$ in the
+Cauchy--Schwarz step.
+
+\subsection{The density on an occupied domain}
+We claim that if $k\ge3$ every occupied domain has density $k^{-t}$.
+For $k>t+1$ all degrees above $t$ vanish by Lemma~\ref{coeff}. Thus
+\eqref{pair} with $R=S$ and \eqref{self} give $\mu_S=k^t\mu_S^2$.
+The critical case $k=t+1$, $t\ge2$, takes more work because equality
+also permits degrees $t+1$ and $t+2$.
+
+Use the signed-set compressions of Borg \cite[Section 3]{Borg}. For a
+fixed coordinate and letter $b\ne1$, change $b$ to 1 whenever the
+new map is absent, simultaneously throughout the family. This preserves
+each $\mu_S$. The only possible loss of a required agreement is against
+a map keeping $b$. That map's version with a 1 was present, and would
+already have contradicted intersection with the map about to move.
+Iterate until no change is possible, as each move increases the total
+number of 1's. Now the \emph{traces}, the sets of coordinates carrying
+1, are $t$-intersecting. Indeed, in one map of a pair change all shared
+non-1 agreements to 1 in succession and apply intersection. Maximality
+then includes every map with a used trace, and more generally every
+map whose trace meets every used trace in at least $t$ places.
+
+Each compressed indicator is a multilinear polynomial in the bits
+$\ind_{x_i=1}$ on its domain. Its degree agrees with its product-basis
+degree, as centering and normalizing each bit preserves degree. Thus
+every such polynomial has degree at most $t+2$. A trace of size $t$
+forces a star by maximality, giving the claimed densities. Suppose
+therefore that all accepted traces have size at least $t+1$.
+
+Some indicator must have degree $t+2$. Otherwise, by multilinear inversion
+all coefficients of degree below $t+1$ vanish, and each coefficient of
+degree $t+1$ is the value on that set of $t+1$ coordinates. At least one
+is positive. In the common basis using centered normalized bits, the
+top coefficients on a given set are still nonnegative multiples of the
+same basis vector. This contradicts the required cancellation at degree
+$t+1$, where $c_{t+1}<0$.
+
+Take a set $U$ of size $t+2$ supporting a nonzero coefficient.
+Since $c_{t+2}>0$ we have $d(U)=d_*$. The ordinary monomial coefficient
+is also nonzero, so by inversion some accepted trace lies inside $U$.
+Every occupied domain therefore contains at least $t$ elements of $U$.
+For each $t$-subset $T$ of $U$ we have $d(U)\le d(T)\le d_*$, so by
+positivity every domain containing $T$ contains $U$. All occupied
+domains together have weight at most $d_*$. On each the density is at
+most $k^{-t}$ by the single-fibre bound. Since $M=d_* k^{-t}$, all
+occupied densities are $k^{-t}$, as claimed also before compression.
+
+\subsection{From one domain to all domains}
+For $t=1$ the following completion to full words is used in
+\cite[Section 2]{Rom} and \cite[Section 4]{Nistal}.
+Extend each occupied family to a cylinder on $[k]^N$ by allowing all
+values outside its domain. The union of any two cylinders is
+$t$-intersecting because the original agreements persist on extension.
+Each has density $k^{-t}$ for $k\ge3$, so the full-cube bound forces
+them to coincide. Every essential coordinate of the common cylinder
+belongs to every occupied domain. Here a coordinate is essential if
+changing it alone can change membership.
+
+By the single-domain classification, recalled below, the cylinder is
+a star or, at $k=t+1$, possibly $\D_1(C)$ on the full cube. In the
+star case maximality fills the host star. In the latter case all $t+2$
+core coordinates are essential. The occupied domains have total weight
+$d_*$, forcing $d(\dom C)=d_*$ and occupation of every domain containing
+the core. Every domain containing even $t$ of these coordinates contains
+all of them, by the same incidence argument as above. This gives precisely
+the host template. Conversely, if $d(\dom C)=d_*$, every domain meeting the
+core in at least $t$ coordinates contains it, and on each such domain
+the template has density $k^{-t}$. Its mass is therefore $d_*k^{-t}$.
+
+\paragraph{The single-domain step.}
+For completeness we prove the part of the Hamming classification
+\cite{AK,Filmus} used here. Compress on this one domain as before.
+Every minimal accepted trace contributes monomial coefficient one by
+inversion, so has size at most the degree. For $k>t+1$ this forces a
+star (compare \cite[Lemma 3.15]{Thesis}). For $k=t+1$, $t\ge2$, suppose there is no trace of size $t$.
+Under independent success probability $p$ the acceptance probability has
+the form $a p^{t+1}+(1-a)p^{t+2}$, by the degree bound and acceptance
+of the full trace. Here $a$ counts accepted $(t+1)$-sets. Evaluation at
+$p=1/(t+1)$ with value $p^t$ gives $a=t+2$.
+
+These $(t+1)$-sets either share a $t$-set or are all the $(t+1)$-subsets
+of a $(t+2)$-set. Indeed take two with intersection $T$. A third missing
+a point of $T$ must contain both extra elements and all but one of $T$.
+This forces even the sets containing $T$ into the same union. In the
+common-$T$ case any accepted trace missing a point of $T$ needs at least
+$t-1$ points of $T$ and all $t+2$ distinct extra points. This exceeds
+the degree limit on minimal traces, so all traces contain $T$, forcing a
+star by maximality. In the other case the family contains $\D_1(C)$
+with target letters 1, hence equals it by size.
+
+For reversal we specialize the connectivity argument of
+\cite[proof of Lemma 10]{PT} and \cite[Section 8 of the informal
+proof]{Wisp} to radii zero and one. See also
+\cite[Lemmas 5.5 and 5.6]{Filmus}, and for stars \cite[Lemma 3.3]{Borg},
+\cite[Section 4]{Liu} and the common-neighbour argument in \cite{Templates}.
+To reverse one compression from $b$ to 1, suppose its result is a star
+or $\D_1(C)$ with specified target letters. Only assignments on the other
+coordinates for which 1 is accepted and $b$ is rejected admit a change.
+This requires a prescribed coordinate with target 1. Each such assignment
+has exactly $t+j-1$ hits on the remaining core, $j=0$ or 1, and before
+compression it used exactly one of the two letters. Two such assignments
+agreeing in just $t-1$ coordinates must use the same letter. Any two
+have a common neighbour in this relation. For a star keep the required
+$t-1$ hits. For $j=1$ choose a miss among the remaining $t+1$ core
+coordinates different from both current misses, and hit all the others.
+In both cases use a letter different from both assignments at each free
+coordinate, possible since $k\ge3$. Thus reversing a compression only
+relabels the template. Reversing all steps proves the classification.
+
+\subsection{The binary case}
+Here $t=1$, $k=2$. The weighted rule is known
+\cite{R1,Liu,WP}. For the common selector when each occupied
+fibre is individually extremal see \cite[Theorem 2.1 and
+Corollary 2.2]{B07}. We use sensitivity to obtain the decomposition
+by incidence classes. For the final Boolean sum argument see
+\cite[Section 3]{Rom} and \cite[Section 3]{Liu}. Write $\bar x$ for the complement of $x$ on the
+full cube. Every even nonempty $U$ has $c_{|U|}<0$. Consequently
+$F=\sum_S w_S f_S$, using the extended indicators, satisfies
+$F(x)+F(\bar x)=2M$, since complementing changes the sign of each
+odd degree. The union of the occupied cylinders is intersecting,
+so exactly one word of each complementary pair belongs to it.
+Its indicator is $g=F/(2M)$.
+
+If flipping $i$ takes $g$ from one to zero, every domain contributing
+at the first point contains $i$. Since $d(\{i\})\le2M$, these are all
+domains containing $i$ and $d(\{i\})=2M$. Two coordinates simultaneously
+sensitive at a point have identical lists of containing domains, by
+this argument at a one or by complementation at a zero.
+Partition the coordinates by these lists. On any two-dimensional face
+involving different classes the mixed difference of $g$ vanishes, since
+a Boolean square depending on both directions has a corner sensitive
+to both. The multilinear expansion therefore expresses $g$ as a constant
+plus a sum of functions on separate classes. At most one can be
+nonconstant, since otherwise the sum takes at least three values.
+
+Thus all essential coordinates $U$ have the same list and $d(U)=2M$.
+An occupied cylinder cannot ignore all of $U$, and its domain containing
+one element of $U$ entails containing every element. The family is
+therefore contained in the selector family of Theorem~\ref{signed}
+defined by $g$ on $U$. Every such selector family is intersecting and
+has mass $d(U)/2=M$. Positivity gives equality and completes the proof
+of Theorem~\ref{signed}.
+
+\subsection{A previous consequence for compressed domains}\label{compressed}
+The same trace reduction explains a substantial earlier special case.
+As in Borg \cite[Lemma 4.3]{B11}, where the measure is counting measure,
+the weight of an exact trace $A$ is
+\[
+ \omega(A)=\sum_{S\supseteq A} w_S(k-1)^{|S|-|A|}/k^{|S|}.
+\]
+Its positive support is hereditary and proper extension reduces the
+weight by a factor of at least $k-1$. If the domains are left-compressed
+and we use counting measure, left shifts of a trace cannot decrease this
+weight. Indeed, for a shift replacing $j$ by $i<j$, retain the contributing
+domains containing both and shift the others. The images are distinct,
+have unchanged sizes, and contain the shifted trace. Hence Borg's
+weighted cross-intersection theorem \cite[Theorem 1.3 and Remark 1.4]{B15}
+applied with both families equal to the trace family gives the size bound for
+$k\ge t+3$, for $k\ge t+2$ if $4\le t\le6$, and for $k\ge t+1$ if $t\ge7$.
+The parameters there are $u=2$, $u=1$ and $u=0$, respectively. See also \cite[Theorem 1.5]{B15}
+for complete ranks with varying alphabets. For arbitrary domains the
+shift inequality need not hold in any ordering, as two disjoint
+two-element domains illustrate when $t=2$.
+
+\section{One distribution for all product measures}\label{product}
+
+For one law with $n\ge t+2$ and $1>p_1\ge\cdots\ge p_n>0$,
+Wu and Feng \cite[Theorem 1.2]{WF} prove the star bound under
+the weaker restriction $p_{t+2}\le1/(t+1)$. For unequal alphabets on one domain see
+Pach and Tardos \cite[Theorems 1 and 7]{PT}. The repository
+\cite{Wisp} reports
+single-family classifications for one product law with biases at most
+$1/2$ and for one word space with unequal alphabets. A pointwise
+maximum over stars can change with the law. For $t=1$ the simultaneous assertion follows from \cite{CLL,EFF},
+which work for all decreasing weights.
+For general $t$ the note \cite{Templates} gives the uniform distribution
+on the $t$-subsets of the core for restrictions of a single Frankl
+family $\{A:|A\cap U|\ge t+j\}$, $|U|=t+2j$. Its restriction bound at
+bias $1/(t+1)$ extends to the entire box by multi-affinity.
+
+\begin{proof}[Proof of Theorem~\ref{mixed}]
+For $S\sub N$ write $p^S$ for the corner with entries $1/(t+1)$ on
+$S$ and zero elsewhere. Give these corners arbitrary nonnegative masses
+$w_S$. At each positive-mass corner of size $|S|\ge t$, use the signed
+fibre on $S$ with alphabet $[t+1]$ and mass $w_S$. Take the words
+whose 1-trace belongs to $\B$. They form a $t$-intersecting family
+across all domains. Theorem~\ref{signed} gives
+\[
+ \sum_S w_S\mu_{p^S}(\B)
+ \le\max_{|T|=t}\sum_S w_S p^S_T .
+\]
+The omitted corners contribute zero to both sides. This also handles
+the case of no remaining domains.
+
+Apply finite minimax to the matrix with rows $S$, columns $T$ and
+entries $p^S_T-\mu_{p^S}(\B)$. Against any distribution on rows some
+column has nonnegative expectation. Thus a distribution on columns
+has nonnegative expectation in every row. Both sides in the asserted
+inequality are affine in each bias separately, so the same distribution
+works throughout the box by interpolation. Integration gives the result
+for mixtures, and the argument at the corners used only this mixture
+bound for $\B$.
+\end{proof}
+
+\begin{cor}\label{modes}
+Suppose the labels within each signed fibre are independent and their
+laws can depend on the domain. At each coordinate suppose one letter
+is a mode in every domain containing it, with probability at most
+$1/(t+1)$ in each. Some star prescribing modal letters is optimal.
+\end{cor}
+\begin{proof}
+We use the compression and summation argument of \cite{Modes}
+for $t=1$ and positive probabilities, with Theorem~\ref{mixed}
+providing the common allocation for general $t$.
+Compress toward the common modes, which never decreases weight. The
+used traces form one $t$-intersecting family. On each domain its
+product-measure mass, with bias zero on absent coordinates, bounds
+the fraction of the fibre mass selected. Apply Theorem~\ref{mixed}
+and sum with the domain weights. The result is bounded by an average
+of masses of stars prescribing the modes.
+\end{proof}
+For $t=1$ and strictly positive label probabilities, \cite{Modes}
+also gives an equality criterion.
+
+\section{Approximating families of injections}\label{approxsec}
+
+We now prove Theorem~\ref{inj} and Corollary~\ref{strict}. For the
+full permutation group and large $k$, the template bound and the stability
+constant $1-e^{-1}$ were proved by Kupavskii for $k\ge(1+\eta)t$ with fixed
+$\eta>0$ \cite[Theorem 1]{K}, by Saengrungkongka for $k-t>k^{5/7+\eps}$ with
+fixed $\eps>0$ \cite[Theorem 2]{S}, and for all $t$ by Keller, Kupavskii,
+Lifshitz and Sheinfeld \cite[Theorem 2]{KKLS}, abbreviated KKLS below.
+Our proof for arbitrary domains is self-contained. In
+Section~\ref{earlier} we give shorter deductions for the qualitative
+conjecture and for the range $m\ge\eps k$ with fixed $\eps>0$.
+
+Work along an arbitrary sequence with
+\begin{equation}\label{range}
+ k\longrightarrow\infty,\qquad
+ \frac{m}{(k\log k)^{2/3}}\longrightarrow\infty,\qquad m=k-t .
+\end{equation}
+All estimates are uniform over domains and weights. Fix a
+$t$-intersecting family $\A$ of injections. We first cover most of
+$\A$ by the extensions of small, mutually $t$-intersecting partial
+injections, called generators. In Section~\ref{countsec} we compare
+the mass covered by these generators to the best template in the host.
+
+\subsection{Extensions and avoidance}
+If $P$ is a partial injection and $Z$ a disjoint set of edges, then
+\begin{equation}\label{local}
+ W[P\cup Z]\le W[P]/\fall{k-|P|}{|Z|}
+ \qquad (|P|+|Z|\le k).
+\end{equation}
+This follows by uniform completion on each domain, also when the
+extension is infeasible. In particular for $|P|\ge t$,
+\[
+ W[P]\le\frac{M}{\fall{m}{|P|-t}}\le M(e/m)^{|P|-t},
+\]
+since the geometric mean of an initial segment of $m,\ldots,1$ is at
+least $(m!)^{1/m}\ge m/e$. For any other partial injection $x$,
+\begin{equation}\label{avoid}
+ W\{y:P\sub y,\ y\cap(x\setminus P)=\varnothing\}
+ \ \ge\ W[P]\sum_{a=0}^{k-|P|}\frac{(-1)^a}{a!}.
+\end{equation}
+Indeed, in any fibre supporting $P$, add dummy positions to produce
+a uniform bijection on the remaining $k-|P|$ positions and labels.
+The possible forbidden edges form a partial matching. Complete it to
+a bijection and derange that bijection, using inclusion--exclusion.
+Both estimates include the case $W[P]=0$.
+
+\subsection{A spread estimate}
+A probability law on sets is $r$-spread if the probability of containing
+any specified set $Z$ is at most $r^{-|Z|}$. The following estimate follows
+directly from the measure version \cite[Theorem 4]{KZ} of the spread bound
+of Alweiss, Lovett, Wu and Zhang \cite[Lemmas 2.6 and 2.8]{ALWZ}. For the
+logarithmic scale see \cite[Theorem 1.6]{FKNP} and \cite[Proposition 5]{Tao}.
+For completeness we give a proof using the minimum remainder of
+\cite[Definition 3]{Rao} and the encoding of Park and Pham
+\cite[proof of Lemma 2.1, (16)]{PP}, here with independent sampling and a
+spread law.
+
+\begin{lem}\label{spread}
+For a finite ground set, a random half-set (independent fair coins) contains a member of the
+support of an $r$-spread law on sets of size at most $k$ with probability
+greater than $1/2$, if $r\ge C_0\log k$ for a sufficiently large
+absolute $C_0$ and $k\ge2$.
+\end{lem}
+\begin{proof}
+Let $h=\lceil\log_2(k+1)\rceil$, $\delta=1/(2h)$, and take $C_0$
+large enough that $\delta r/2\ge 1024$.
+Use $h$ independent $\delta$-random sets, whose union is stochastically
+dominated by a random half-set.
+
+In a round let the current law be $(r/2)$-spread or better and supported
+on sets of size at most $s$, initially $s=k$. For a sample $A$ from this
+law, independently expose the next random set $X$. Choose a smallest
+$R\sub A\setminus X$ such that $U=X\cup R$ contains some support
+member. This is possible using $A$ itself. Fix tie-breaking throughout.
+For each possible $U$ choose one support member $B_U\sub U$, depending
+only on $U$. Minimality implies $R\sub B_U$, since otherwise an edge
+of $R$ could be dropped. Thus
+\[
+ \Pr(|R|>s/2)\le
+ \sum_U \Pr(X=U)
+ \sum_{R'\sub B_U,\ |R'|>s/2}
+       \left(\frac{1-\delta}{\delta}\right)^{|R'|}
+       (r/2)^{-|R'|}
+ \le 2^s (\delta r/2)^{-s/2}\le 16^{-s}.
+\]
+The outer sum is over possible $U$. Indeed the event indexed by $U,R'$
+requires $X=U\setminus R'$ and $A\supseteq R'$.
+
+Call $A$ bad if $|R|>s/2$. Except with probability at most $4^{-s}$
+over $X$, the conditional mass of bad samples is at most $4^{-s}$
+by Markov's inequality. On success pass to
+the law of $R$ for this fixed $X$ conditioned on good samples,
+and replace $s$ by $\lfloor s/2\rfloor$. Because $R\sub A$, the
+probability of containing any fixed set increases by at most a factor
+$(1-4^{-s})^{-1}$ at that round. The positive $s$ are distinct and
+$\sum_{s\ge1}4^{-s}=1/3$, so the total factor is at most $3/2$ and
+the spread assumption persists. The probability any round fails is
+at most $1/3$. Otherwise the size bound reaches zero and, tracing the
+containments backwards, the union contains an original support member.
+\end{proof}
+
+\subsection{Iterating the cover}
+We use the greedy extraction of spread approximation \cite{KZ,Kpart}.
+For starting from links of a cover and transferring intersection see
+Wen and Lv \cite[Theorems 2.4 and 2.6]{WL}. Partial preservation of
+intersection appears in Kupavskii \cite[Lemma 7]{K}. For permutations,
+Saengrungkongka \cite[Lemma 14 and Theorem 13]{S} iterates such a step, using
+the subsets of one member of the last approximation as a cover, with a
+shrinking excess and a final exact step. KKLS \cite[Theorem 11, Lemma 14 and
+Theorem 15]{KKLS} give an iteration for general uniform families. We adapt
+these arguments to weighted families on arbitrary domains.
+At each stage a single partial injection will give a cover of the next
+family, with a controlled deficit in the number of hits. We process all the
+resulting links with their original weights. This avoids
+any estimate for the number of possible domains.
+
+\begin{lem}\label{approx}
+Under \eqref{range} there is an integer $D=O(k\log k/m)$ and a $t$-intersecting family
+$\G$ of partial injections of sizes $t$ through $t+D$ such that all
+but $o(M)$ of the mass of $\A$ is covered by extensions of members of $\G$.
+\end{lem}
+\begin{proof}
+Say that $L$ is a cover with parameters $(d,b)$ if $|L|\le t+d$
+and every current member meets $L$ in at least $t-b$ edges.
+Start with any member as cover, $d=m,b=0$. If the family is empty
+we stop with no generators.
+
+\paragraph{One step.}
+At a step with spread parameter $r\ge2C_0\log k$
+and target excess $d'$ partition the current family by choosing for each
+member a seed $X$ of size $t-b$ inside its intersection with $L$.
+There are at most $\binom{t+d}{d+b}$ seeds.
+
+Within a nonempty remaining seed class $\F$, choose an inclusion-maximal
+$Y\supseteq X$ with
+\[
+ W\{x\in\F:Y\sub x\}\ge r^{-|Y|+|X|} W(\F).
+\]
+If $|Y|>t+d'$, discard that remainder and stop for this seed.
+Otherwise record $Y$ and remove as a successful block all its extensions
+in $\F$. Repeat in the remainder. By maximality the conditional law
+of $x\setminus Y$ in each block is $r$-spread. Indeed, prescribing
+$a$ further edges cannot retain more than $r^{-a}$ of the block, or
+$Y$ could have been enlarged. In the discard case
+$|Y|=t+a$ with $a\ge d'+1$, so
+\[
+ W(\F)\le r^{a+b}W[Y]\le M r^b(er/m)^a
+\]
+by \eqref{local}. Thus,
+provided $er<m$, the total discard at this step is at most
+\begin{equation}\label{loss}
+ M \binom{t+d}{d+b} r^b(er/m)^{d'+1}.
+\end{equation}
+
+\paragraph{Transfer of intersection.}
+Any two sets $Y,Z$ recorded at this step (possibly the same) have intersection at
+least $t-\lfloor16d'/r\rfloor$. Otherwise let $u=t-|Y\cap Z|>16d'/r$.
+For the residual law of $Y$, the probability of hitting at least $u/2$
+edges of $Z\setminus Y$ is at most
+$2(d'+u)/(ru)<1/2$ by Markov's inequality. Here $r$ is large and $|Z\setminus Y|\le d'+u$. The same holds in reverse.
+Condition each law to hit fewer than $u/2$, leaving $(r/2)$-spread laws.
+Apply Lemma~\ref{spread} to a random half-set for the
+first support and to its complement for the second. Both success
+probabilities exceed $1/2$, so disjoint residuals exist. Adding back $Y,Z$ gives two original members with fewer than
+$t$ common edges, impossible. Thus any recorded set is a cover of the
+survivors, with $d'$ and $b'=\min(t,\lfloor16d'/r\rfloor)$.
+
+\paragraph{Parameters.}
+The survivors are the union of the successful blocks. Start each
+new step on this union, using any one of the last recorded sets as
+the next cover. Use $r=C_1\log k$ with $C_1\ge\max(2C_0,100)$.
+Put $D_0=\lceil A k r/m\rceil$ for an absolute constant $A=e^{12}$.
+While $d>D_0$ take $d'=\lfloor(1-1/\log k)d\rfloor$. We have
+$b\le16d/r$ and hence
+\[
+ \log\binom{t+d}{d+b}+ b\log r
+ \le (d+b)\log(ek/d)+b\log r
+ \le d(\log(k/d)+3)
+\]
+for large $k$. Also $(d'+1)\log(m/(er))\ge d(\log(m/r)-2)$.
+Thus \eqref{loss} is at most $M e^{-d}$ at each of $O(\log^2 k)$
+steps, by $d>D_0$. The sum is $o(M)$.
+Now $d\le D_0$, $b\le16d/r$. Take one final step with $d'=D=10 D_0$
+and $r'=k^{1/2}$ in place of $r$. The logarithm of the seed factor
+times $(r')^b$ is at most $(1+o(1))D_0\log k$, whereas
+$\log(m/(er'))\ge(1/6-o(1))\log k$. The final loss is $o(M)$.
+By \eqref{range}, $D^2/m=O(k^2\log^2 k/m^3)=o(1)$,
+so $16D/r'<1$ and intersection is exact. The last block generators give
+the claim.
+\end{proof}
+
+\section{Counting generators in the host}\label{countsec}
+
+For minimization and the branching argument we adapt Kupavskii
+\cite[Observation 8 and proof of Lemma 9(iii)]{K}. Compare also Wen and Lv
+\cite[Lemmas 2.2 and 2.3(iv)--(v)]{WL2}. We use the two-set count
+of \cite[(4) and Section 2.6]{K} in the minimum-intersection form
+of \cite[proof of Lemma 27]{KKLS}, where the smallest intersection can have
+more than $t$ edges. For counts with several
+witnesses see Saengrungkongka \cite[Lemmas 24 and 25]{S}.
+A count using only $M/(m)_j$ per generator of size $t+j$ can introduce
+a factor exponential in $t/m$ (Section~\ref{linear}). A comparison
+with smaller templates on the same host lets us bound a whole sum of
+prescription weights by $(1+o(1))B$.
+
+\subsection{Two elementary estimates}
+The estimates in this section require only $D\ge1$ and $D^2/m=o(1)$
+once the approximation is available.
+We first give a weighted version of the exact-hit comparison in
+\cite[Lemma 5]{K}, see also \cite[Lemma 7]{S}. It is used to sum over many
+possible missing edges. For any partial injection $Q$ of size $t+2v$ with $0\le v\le D$,
+\begin{equation}\label{board}
+ \sum_{P\sub Q,\ |P|=t+v} W[P]
+ \le \frac{W(\D_v(Q))}{1-v/(m-v)}\le(1+o(1))B .
+\end{equation}
+Indeed, the mass extending $P$ with an additional hit in $Q$ is at
+most $vW[P]/(m-v)$ by \eqref{local}. For different $P$ the events
+of precisely those hits in $Q$ are disjoint. This argument works even if no domain contains $Q$.
+
+Minimize the generator family of Lemma~\ref{approx} by removing supersets
+and replacing a generator by a proper subset whenever this preserves
+$t$-intersection, until neither operation applies. No coverage is lost.
+Both operations decrease the sum of the sizes, so the procedure terminates. Call the resulting family
+\emph{minimal}. In a minimal $\G$ the number of generators of size $t+j$ extending a
+fixed set $P$, $|P|\le t+j$, is at most
+\begin{equation}\label{branch}
+ (D+1)^{t+j-|P|}.
+\end{equation}
+Indeed, if a completion exists and $P$ is smaller, some generator $H$
+meets $P$ in $t-u<t$ edges. Otherwise $P$ could replace a completion
+(the case $|P|<t$ is automatic). One must add $u$ edges from $H\setminus P$,
+in at most $\binom{D+u}u\le (D+1)^u$ ways. Induct on the deficit.
+Compare \cite[Observation 2 and Lemma 9(iii)]{K}.
+
+\subsection{Concentration in one layer}
+Define the charge of a collection of generators to be $\sum_G W[G]$
+over that collection. It bounds the mass of the union of their stars.
+
+\begin{lem}\label{layers}
+Let $\G$ be a nonempty minimal $t$-intersecting family of partial
+injections of sizes $t$ through $t+D$, where $D\ge1$ and $D^2/m=o(1)$.
+Write $t+i$ for its smallest size. After discarding generators of
+total charge $O(D^2/m)B$, either none remain or all remaining generators
+have size $t+i$ and are contained in a single partial injection $C$
+of size $t+2i$.
+\end{lem}
+\begin{proof}
+Fix a smallest generator $L$. Work in a nonempty layer of size $t+j$.
+Take two members $A_1,A_2$ of this layer with minimum intersection,
+allowing equality. Put
+\[
+ I=A_1\cap A_2,\quad |I|=t+c,\quad p=j-c,\quad
+ C=A_1\cup A_2,\quad E=C\setminus I.
+\]
+The union may be incompatible as an injection. We have $|E|=2p$,
+and every edge of $I$ is compatible with all of $E$.
+Here $0\le c\le j\le D$. For each $G$ in the layer put
+\[
+ s=|I\setminus G|,\qquad \ell=p-s,\qquad a=|G\setminus C|.
+\]
+Since $G$ meets each $A_h$ in at least $t+c$ edges, it takes at least
+$s$ edges on each side $A_h\setminus I$ of $E$. Since it has $p+s$
+edges outside $I$, we have $0\le a\le \ell$ and
+$|E\setminus G|=\ell+a$. We bound the charge for fixed $j,\ell,a$.
+For $j=i,c=\ell=0$, necessarily $a=0$ and all these $G$ lie inside $C$.
+In this case $C$ is an injection if the class is nonempty, because $G$
+takes all of $E$. This is the retained class.
+
+\paragraph{Forced omissions.}
+Fix a reference $G_0$ for each nonempty class $j,\ell,a$. For any $G$ in it, at least
+$a$ omissions in $C$ are common to $G$ and $G_0$. Indeed each omits
+$p+a$ edges of $C$ and they can share at most $a$ edges outside.
+Their intersection has size at least $t+c$, while $|C|=t+c+2p$. Hence the union of their omissions
+in $C$ has size at most $2p+a$.
+Choose $a$ common omissions, $b$ in $I$ and $a-b$ in $E$.
+For fixed $b$ we can specify $E\setminus G$ in at most
+\[
+ \binom{\ell+a}{a-b}(2D)^{\ell+b}
+\]
+ways. Choose $a-b$ of the $\ell+a$ reference omissions in $E$, then
+the other $\ell+b$ omissions from at most $2D$ edges.
+This fixes $Q=I\cup(E\cap G)$, an injection for any feasible choice.
+It has size $t+j+s-a$, and $P=G\cap Q$ omits $s$ edges of $Q$, all in $I$.
+
+There is a second constraint from $L$. Put
+$d=\max(0,s-i-a)$. If $d>0$, then
+$|Q\setminus L|\ge j+d$. Fix $j+d$ of these edges.
+Since $G$ must meet $L$ in at least $t$, at most $j$ of those edges belong to
+$G$. At least $d$ must be omitted, all from $I$.
+For $f=\max(b,d)$ we can therefore prescribe a set
+$F\sub I$ of $f$ omissions covering all cases in at most $(2D)^f$
+choices. If $b\ge d$ choose from the $s$ reference omissions in $I$.
+Otherwise use the $j+d\le2D$ fixed edges from the second constraint. The two sets of forced omissions
+could overlap, hence the maximum. In either case $f\le s$ for feasible choices.
+
+\paragraph{Charging a smaller template.}
+For fixed $E\setminus G$ and $F$ we must sum $W[P]$ over the possible
+$P$. Remove $F$ from $Q$. Choose $\ell-a+f$ edges of $E\cap G$ once
+for this group of prescriptions and remove them from both $Q$ and $P$. This is possible since $|E\cap G|=2s+\ell-a$.
+The remaining sets have sizes $t+c+2v$ and $t+c+v$ respectively,
+where $v=s-f$. To remove $c$ further hits choose any fixed list of
+$c+v$ edges in the remaining larger set. At least $c$ are in the smaller,
+giving at most $\binom{c+v}c\le(2D)^c$ choices of $c$ hits to delete
+from both. For each choice the larger remaining set is fixed, and the
+smaller sets determine their original $P$ uniquely by restoring
+the two fixed sets of deleted hits.
+We have reduced the two sizes to $t+2v$ and $t+v$.
+Apply \eqref{board} and restore the $\ell-a+f+c$ deleted hits by
+\eqref{local}. This gives
+\[
+ \sum_P W[P]\le 2B(2D)^c (m-D)^{-(\ell-a+f+c)} .
+\]
+From each $P$, summing the charge of its possible completions $G$ costs
+a further factor at most $((D+1)/(m-D))^a$ by \eqref{branch} and
+\eqref{local}.
+
+\paragraph{Summation.}
+For each $j,\ell,a,b$, multiplying the bounds gives at most
+\[
+ 2B\, 2^{2\ell}\frac{(2D)^{\ell+b+f+c+a}}{(m-D)^{\ell+f+c}}
+ \le 2B\left(\frac{32D^2}{m}\right)^{h},
+ \qquad h=\ell+f+c .
+\]
+Here $b\le f$, $a\le \ell$ and $m-D\ge m/2$ for large $k$. Moreover $j-i=c+\ell+s-i\le c+\ell+f+a\le2h$.
+Thus $h=0$ is exactly the possible retained case, and for each $h\ge1$
+at most $(2h+1)(h+1)^3$ tuples occur, since $c$ is fixed by $j$.
+Indeed $i\le j\le i+2h$, and each of $\ell,a,b$ lies between 0
+and $h$. Summing the resulting geometric bound with this polynomial
+factor proves the lemma.
+\end{proof}
+
+\subsection{Excluding outsiders}
+We adapt the last step of \cite[Section 2.6, p.~15]{K}, also used in
+\cite[Section 6]{S}. We split the hit sets according to their
+intersection with an outsider and use derangements to exclude extensions.
+Here we bound the total weight of the exceptional hit sets by
+comparison with templates of one smaller index.
+By Lemmas~\ref{approx} and \ref{layers}, either $W(\A)=o(B)$ or
+all but $o(B)$ mass of $\A$ lies in one $\D_i(C)$ with $i\le D$.
+Indeed $D^2/m=O(k^2\log^2 k/m^3)=o(1)$ by \eqref{range}. Suppose $x\in\A$ lies
+outside the indicated template. Call a set
+$P\sub C$ of size $t+i$ exceptional if $|P\cap x|\ge t$. The total
+charge of exceptional $P$ is $O(D^2/m)B$. For $i=0$ none
+qualify. Otherwise fix $i+1$ edges of $C\setminus x$. At least one of
+these, say $e$, is omitted by any exceptional $P$. Among any $i$ fixed
+edges of $C\setminus\{e\}$ at least one, say $z$, is present.
+Remove $e,z$ from $C$ and $z$ from $P$, apply \eqref{board} with
+$v=i-1$, and restore $z$ using \eqref{local}. Sum over $i(i+1)$ choices.
+
+For every nonexceptional $P$ the extensions avoiding $x\setminus P$
+cannot belong to $\A$. By \eqref{avoid} their mass is at least
+$(e^{-1}-o(1))W[P]$, since $m-i\to\infty$. Summing by \eqref{board},
+\[
+ W(\A)\le o(B)+(1-e^{-1}+o(1))
+             \sum_{\substack{P\sub C\\|P|=t+i}}W[P]
+ \le(1-e^{-1}+o(1))B .
+\]
+This proves the stability bound. In particular, along \eqref{range}
+every maximizer eventually fills a template with index at most $D$,
+since the optimum is at least $B$ and all individual weights are
+positive.
+
+\subsection{Comparison with permutations}\label{envelope}
+
+Continue under \eqref{range} and take a maximizing template $\D_j(C)$
+with $j\le D$. We show that its mass is at most $R_j(k,t)M$.
+As in the signed template comparison \cite{Templates}, average $W[T]$
+over the $t$-subsets $T$ of $C$. The average is at
+most $M$. A domain with $u=|S\cap\dom C|\ge t$ contributes
+\[
+ w_S\frac{\binom ut}{\binom{t+2j}t\fall kt}
+\]
+to the average. When $u=t+2j$, the ratio of the template contribution
+to this quantity is $R_j(k,t)$ by uniform extension to a bijection on
+$k$ positions. For $t\le u<t+2j$, a union bound over sets of $t+j$
+hits gives a ratio at most
+\[
+ \frac{\binom{u-t}j}{\binom{2j}j} U_j
+ \le \tfrac12 U_j,
+ \qquad U_j=\frac{\binom{t+2j}j}{\fall mj}.
+\]
+Here $j\ge1$, and a binomial coefficient is zero if the lower index
+exceeds the upper one. On the full permutation group, \eqref{board}
+and the union bound give
+\begin{equation}\label{ratio}
+ (1-j/(m-j)) U_j\le R_j(k,t)\le U_j.
+\end{equation}
+Since $j\le D=o(m)$, even the partial core contribution is at most
+$R_j(k,t)$ times the contribution to the average. For $u<t$ both
+contributions vanish. Summing proves the upper bound. On the full
+permutation group every index $0\le 2j\le m$ is available, so the
+upper bound with the maximum of the $R_j$ is attained.
+
+Both exact conclusions of Theorem~\ref{inj} now hold eventually along
+every sequence satisfying \eqref{range}. If no absolute $C_*,K$ worked
+for the two conclusions together, for each integer $a$ we could choose a
+failure with $k\ge a$ and $m\ge a(k\log k)^{2/3}$. The resulting sequence
+contradicts what we have just proved.
+
+\begin{proof}[Proof of Corollary~\ref{strict}]
+When $m\ge t+1$ we have $m\ge k/2$, so we may use the preceding argument
+with $j\le D$. For $2\le j\le D$,
+\[
+ U_j\le \frac1{j!}\left(\frac{m+2D}{m-D}\right)^j
+ \le\frac{1+o(1)}{j!}
+\]
+by $D^2/m=o(1)$. For $j=1$, the familiar count \cite[p.~3]{EFP} subtracts the
+overcount of complete hits and gives
+\[
+ R_1(k,t)=\frac{t+2}{m}-\frac{t+1}{m(m-1)}.
+\]
+This is below one for $m\ge t+2$ and equals $1-1/(t(t+1))$ at $m=t+1$.
+Thus every maximizer has a representation with $j=0$. For $m=t>3$ the
+displayed ratio exceeds one, so on permutations the bound already fails
+at $k=2t$. This proves sharpness for all sufficiently large $t$.
+\end{proof}
+
+\paragraph{Sharpness of stability.}
+Use the example of Cameron and Ku \cite[Problem 1]{CK},
+as in \cite[Section 1]{Ellis} and after \cite[Theorem 2]{KKLS}.
+Take $t=1$, all permutations fixing 1 that meet the transposition
+$(1\,2)$, and add the transposition. By inclusion--exclusion the
+proportion retained in the star tends to $1-e^{-1}$, since avoidance
+forbids $k-2$ of the remaining $k-1$ fixed points. There is no common
+edge for $k\ge5$, as seen by using the identity and transpositions
+among $3,\ldots,k$ together with $(1\,2)$. Every template of index
+$j\ge1$ has density at most
+$\binom{1+2j}2/(\binom{j+1}2\fall k2)=O(k^{-2})$
+by counting pairs of hits. Hence no template contains the family for
+large $k$. This finishes Theorem~\ref{inj}.
+
+\section{What follows from earlier injection results}\label{earlier}
+
+\subsection{The qualitative conjecture from Kupavskii's theorems}
+Borg's Conjecture 2.4 \cite{Borg} for counting measure already follows
+from Kupavskii \cite[Theorems 3 and 5]{Kher}. Theorem 5 there is due to
+Kupavskii and Zakharov \cite[Theorem 12]{KZ}. Fix $t$ and let $k$ be
+sufficiently large. The ambient family of all host injections has rank
+at most $k$. For $|Y|\le t$ and $a$ further edges $Z$ we have
+$W[Y\cup Z]\le(e/m)^a W[Y]$ by \eqref{local} and the geometric mean
+bound at $k-|Y|\ge m$, also for impossible extensions. Thus the ambient family is
+$(r_0,t)$-spread in the terminology of \cite{Kher}, with $r_0=m/e$.
+
+Take $r=r_0/2$ and $q=\lceil t\log_2 k\rceil+7$. Then
+$r\ge2q\ge2t$, $r>2^{12}\log_2(2k)$ and
+$r_0/2\ge2^{17}q\log_2 q$. Theorem 3 there covers $\A$ by extensions
+of a $t$-intersecting family of generators of size at most $q$, up to
+a remainder of size at most
+\[
+ r^{q+1}r_0^{t-q-1}M=2^{-q-1}r_0^t M\le M/256.
+\]
+An empty list of generators covers nothing. For a nonempty list
+with no common $t$-set, Theorem 5 there with parameter $1/2$ bounds
+the covered part by $M/2$. If there is a common $t$-set, the covered
+part lies in one star. An outsider excludes at least a third of that star by
+\eqref{avoid} for $m\ge3$. Hence a maximum family fills a largest star.
+
+\paragraph{A linear bound by starting in links.}
+Combining the link argument of \cite[Theorems 2.4 and 2.6]{WL}
+with the proof of Theorem 13 and the statement of Theorem 14
+in \cite{Kpart} gives a linear bound in counting measure. For example let
+$k\ge2000t$ with $k$ large, $s=\lceil t\log(ek/t)\rceil$, $q=t+s$,
+$r_0=m/e$ and $r=r_0/4$. Partition $\A$ by a choice of $t$ common
+edges with a fixed member. In each class delete these edges and use
+just the greedy extraction from that proof with size cap $s$.
+The ambient link is $r_0$-spread by \eqref{local}, so the loss is at
+most $4^{-s-1}M$ per class, hence $o(M)$ in total since
+$\binom kt\le e^s$. Restore the $t$ edges to each generator.
+The final intersection argument of that proof now applies across all
+classes, as $r\ge2q$ and $r>2^{12}\log_2(2k)$. The ambient family is
+weakly $(r_0,t)$-spread and $48q\le r_0$, using
+$q/t\le3+\log(k/t)$. Thus Theorem 14 there gives the same $M/2$ bound
+in the absence of a common $t$-set, and \eqref{avoid} finishes as before.
+
+\subsection{A single domain and the permutation theorem}
+For one domain Brunk and Huczynska \cite{BH} proved strict star
+results for $t=1$ and for $k$ large relative to the domain size and $t$.
+They also proved that, for fixed $n-t\ge2$ and $k-n\ge1$ as
+$n\to\infty$, every maximizer on $n$ rows is a copy of the template
+with the largest index $j=\lfloor(n-t)/2\rfloor$ \cite[Theorem 3.5]{BH}.
+This extends a result of Frankl and Deza for permutations \cite{FD} and
+concerns bounded $k-t$, which Theorem~\ref{inj} does not cover.
+Brunk \cite[Theorem 4.4.4]{BrunkTh} bounded maximal families with
+$t$-intersecting left-compressed fixed-point sets on a proper domain
+by the largest template, called a saturation family there.
+For $n<k$ and $k>6$, Brunk \cite[Conjecture 5.1.3]{BrunkTh}
+conjectured strict star optimality precisely when
+$t\notin[k/2,n-2]$. In particular this predicts the $k\ge2t+1$
+direction of Corollary~\ref{strict} on one proper domain.
+
+For permutations, Ellis, Friedgut and Pilpel \cite[Theorem 3]{EFP}
+proved the fixed-$t$ star bound conjectured by Frankl and Deza
+\cite[p.~354]{FD}. Ellis \cite[Theorem 9]{EllisStab} determined the
+largest families outside stars for fixed $t$ and large $k$.
+Keller, Lifshitz, Minzer and Sheinfeld \cite[Theorem 1]{KLMS} proved a linear
+range. Kupavskii \cite[Theorem 1]{K} and Saengrungkongka \cite[Theorem 2]{S}
+then treated the ranges quoted in Section~\ref{approxsec}, where templates of
+positive index occur. Zhao, Feng, Wang and Zhang \cite[Theorem 1.4 and Section 2]{Z}
+used extension to permutations to obtain a linear range for injections
+on one domain. For counting measure on all domains of one size in a ground
+set of at most $k$ points, \cite[Theorem 1.7]{Z} gives only stars for $k$
+above a bound depending on $t$ alone. For earlier results on such levels see
+the references there. The extension to permutations with the complete KKLS result
+\cite[Theorem 2]{KKLS} gives a further immediate consequence on one domain.
+
+Suppose $k$ is sufficiently large and some optimal permutation template
+has $t+2j\le n$, where the given domain has size $n\le k$. Lift every
+injection to all $(k-n)!$ extending permutations. The lift preserves
+$t$-intersection, and the permutation bound is attained by placing the
+optimal core in the $n$ given rows. The stability assertion of KKLS
+forces any maximizing lift to lie in a permutation template, which
+it then fills by size.
+
+In fact its core can be taken in the $n$ rows. If a core edge outside
+them existed, choose two sets of $t+j$ prescribed hits covering that core
+and meeting in exactly $t$ edges including the outside edge. Complete
+the first avoiding the extra hits of the second. Then complete the
+second avoiding all agreements with the first on the remaining rows.
+Both avoidances concern partial matchings on $m-j$ free rows and are
+possible by derangement when $m-j\ge2$. The two restrictions would have
+fewer than $t$ agreements, a contradiction. Here $j$ denotes the index
+of the maximizing lift. If $m\le1$ every maximum consists of a single
+injection and is a star. For $m=2$ the only other index $j=1$ gives
+a singleton on permutations, smaller than a star of size two.
+
+This proves both assertions of \cite[Conjecture 6.5]{Survey} whenever
+a permutation optimum fits, including cases beyond \eqref{range}.
+If every such core is too large, the same upper bound need not be
+attainable. Also the union of several domains can have more than $k$
+rows, so there need be no common extension space on $k$ rows.
+
+\subsection{The linear range from the KKLS approximation theorem}\label{linear}
+
+Fix $\eps>0$ and suppose $m\ge\eps k$. Even on arbitrary weighted
+domains one can obtain the conclusions in this range by combining
+\cite[Theorem 15]{KKLS} with the layer count of Kupavskii
+\cite[Sections 2.4 and 2.6]{K}, again in the form of
+\cite[proof of Lemma 27]{KKLS}. We give the reduction, including the
+choice of ambient family, since degrees below $t$ in the original
+host can be arbitrarily large compared with $M$.
+
+\paragraph{An auxiliary uniform family.}
+Let $H=\max(M,W(\A))$, $b=\lfloor m/4\rfloor$, and let $L\ge b$ be a
+large integer. Set $a=Lb^m$. For each $x\in\A$ make
+$\lfloor aW(\{x\})/H\rfloor$ copies, padding each to size $k+1$ with
+its own private points, disjoint even between copies. This gives a
+simple $t$-intersecting family $\F$ of size at most $a$. On a disjoint
+ground set take every transversal of $k$ blocks of size $b$ and one
+block of size $L$. Adjoin these to $\F$ to form the ambient family.
+Only $\F$ is to be approximated.
+
+The ambient maximum $j$-degrees are $a_j=Lb^{k-j}$ for $1\le j\le k$,
+with $a_{k+1}=1$ and $Lb^k\le a_0\le2Lb^k$.
+The transversals realize the positive-order maxima. A private point
+has degree one. The total copy count suffices for $j\le t$, and for
+$j>t$ a prescription of original edges has copy count at most
+$a/\fall{m}{j-t}\le a b^{t-j}$ by \eqref{local}.
+
+For clarity we check the parameters of \cite[Theorem 15]{KKLS} at
+rank $k+1$. Take $R=b/2$, $R_1=2b$, $\sigma=10\log_2 k$.
+The degree ratios give $a_{s+u}<R^{-u}a_s$ for $u\ge1$ and
+$0\le s\le k$, with higher degrees set to zero. Also
+$a_{t-u}\le R_1^u a_t$ for $0\le u\le t$. The upper end of the required
+band (4.6) exceeds $t$ by at most
+\[
+ O\big(t^{1/6}(m+1+\sqrt t)^{2/3}+\sqrt t\log k+\log k\big)=o(m),
+\]
+so the band is within rank. Both numerical lower bounds on $R$ hold
+since $R$ is linear in $k$ and their right sides are
+$O(\sqrt{k}\log k)$. In the last clause choose
+$t^\alpha=\min(t,R/2^{30})$ for $t>1$, and $\alpha=1$ for $t=1$.
+Then $1/2<\alpha\le1$ for large $k$ and $t^{1-\alpha}=O_\eps(1)$.
+
+Parts (i) and (iii) with this improvement give $t$-intersecting generators
+of sizes at most $t+D$ with $D=O_\eps(\log k)$, missing
+$O(2^{-\sigma}\log(Rt+\sigma))a_t=o(a)$ copies.
+Choose one covering generator for each covered copy and erase its private
+points. Generators assigned to distinct copies share at least $t$ original
+edges. If just one copy is covered, add it to the error. Otherwise the
+projected generators are $t$-intersecting partial injections. Choose $L$
+large enough that $|\A|H/a\le k^{-10}H$ to absorb rounding. Thus the
+uncovered mass in $\A$ is $o(H)$.
+
+\paragraph{A shorter count in this range.}
+Minimize as in Section~\ref{countsec}, and use \eqref{branch}. In a
+nonempty layer of size $t+j$, use $I,C,p,c,s$ as in the proof of
+Lemma~\ref{layers}. Choose $s$ omissions from $I$, $s$ hits on each
+side and complete. This gives at most $\binom{t+c}s\binom ps^2(D+1)^{p-s}$
+generators, each of charge at most $M/\fall mj$. Thus for $s<j$
+the charge divided by $M$ is bounded by
+\[
+ \frac{1}{s!}\left(\frac{t+D}{m-D}\right)^s
+ \left(\frac{(D+1)^3}{m-D}\right)^{j-s}.
+\]
+Here $\binom ps\le(D+1)^{p-s}$. Summing over $s\ge0$ and $j-s\ge1$
+gives $o(1)$, since $t/m$ is bounded.
+
+If $s=j$ then $c=0$ and the generator lies in $C$, taking both sides
+in full, so $C$ is compatible whenever this class occurs. Let $t+i$
+be the smallest generator size and fix one such generator $L_0$.
+For $j>i$ fix $j+1$ edges in $C\setminus L_0$. At least one must be
+omitted, since the generator meets $L_0$ in at least $t$ places.
+The total charge of this class is bounded by
+\[
+ (j+1)\binom{t+2j-1}{j-1}\frac{M}{\fall mj}
+ \le\frac{(j+1)M}{(m-D)(j-1)!}
+      \left(\frac{t+2D}{m-D}\right)^{j-1}.
+\]
+This sums to $O_\eps(M/m)$. Only the class $s=j=i$ remains.
+It lies in one template, up to the discarded mass $o(H)$. If there
+is an outsider $x$, the same estimate with $C\setminus x$ in place of
+$C\setminus L_0$ bounds the exceptional hit sets for $i>0$.
+For $i=0$ there are none. Equations \eqref{avoid} and \eqref{board}
+now give $W(\A)\le (1-e^{-1}+o(1))B+o(H)$. Since $M\le B$, the
+last error can be absorbed. The comparison in Section~\ref{envelope}
+then applies unchanged, including the strict threshold in
+Corollary~\ref{strict}.
+
+For sublinear $m$ the factor $\exp((t+D)/(m-D))$ in the first sum
+can overwhelm the saving. Even when the permutation ratio is large,
+a single domain of size $t$ has $B=M$. Comparing with smaller templates
+on the host in Lemma~\ref{layers} avoids that factor.
+
+\begin{thebibliography}{99}
+\small
+\raggedright
+\setlength{\parsep}{0pt}
+\setlength{\itemsep}{3pt}
+
+\bibitem{AK}
+R. Ahlswede and L. H. Khachatrian,
+\href{https://doi.org/10.1006/aama.1998.0588}{The diametric theorem
+in Hamming spaces---optimal anticodes},
+\emph{Adv. Appl. Math.} 20 (1998), 429--449.
+
+\bibitem{ALWZ}
+R. Alweiss, S. Lovett, K. Wu and J. Zhang,
+Improved bounds for the sunflower lemma,
+\emph{Ann. of Math.} 194 (2021), 795--815. \ax{1908.08483v3}.
+
+\bibitem{Bey}
+C. Bey, \href{https://doi.org/10.1016/S0166-218X(99)00069-4}{The
+Erd\H os--Ko--Rado bound for the function lattice},
+\emph{Discrete Appl. Math.} 95 (1999), 115--125.
+
+\bibitem{BE}
+C. Bey and K. Engel, \href{https://www.math.uni-rostock.de/math/pub/preprints/preprint/1998/pre98_18.html}{Old and new results for the weighted
+$t$-intersection problem via AK-methods}, in \emph{Numbers, Information
+and Complexity}, Kluwer, 2000, 45--74.
+
+\bibitem{B07}
+P. Borg, \href{https://doi.org/10.37236/959}{Intersecting systems of
+signed sets}, \emph{Electron. J. Combin.} 14 (2007), R41.
+
+\bibitem{Borg}
+P. Borg, \href{https://staff.um.edu.mt/peter.borg/publications/t-int_ss.pdf}{On
+$t$-intersecting families of signed sets and permutations},
+\emph{Discrete Math.} 309 (2009), 3310--3317.
+
+\bibitem{B11}
+P. Borg, \href{https://doi.org/10.1016/j.ejc.2010.07.002}{On Chv\'atal's
+conjecture and a conjecture on families of signed sets},
+\emph{European J. Combin.} 32 (2011), 140--145.
+
+\bibitem{Survey}
+P. Borg, Intersecting families of sets and permutations, a survey,
+\ax{1106.6144v1}.
+
+\bibitem{B15}
+P. Borg, \href{https://doi.org/10.1112/jlms/jdw067}{The maximum product
+of weights of cross-intersecting families}, \emph{J. Lond. Math. Soc.} 94
+(2016), 993--1018. \ax{1512.09108v1}.
+
+\bibitem{BrunkTh}
+F. Brunk, \href{https://hdl.handle.net/10023/765}{\emph{Intersection
+Problems in Combinatorics}}, Ph.D. thesis, University of St Andrews, 2009.
+
+\bibitem{BH}
+F. Brunk and S. Huczynska,
+\href{https://doi.org/10.1016/j.ejc.2009.07.013}{Some Erd\H os--Ko--Rado
+theorems for injections}, \emph{European J. Combin.} 31 (2010), 839--860.
+\href{https://web.archive.org/web/20110401023427id_/http://www-circa.mcs.st-and.ac.uk/Preprints/EJCBruHuc.pdf}{Authors' preprint}.
+
+\bibitem{CK}
+P. J. Cameron and C. Y. Ku,
+\href{https://doi.org/10.1016/S0195-6698(03)00078-7}{Intersecting families
+of permutations}, \emph{European J. Combin.} 24 (2003), 881--890.
+
+\bibitem{CLL}
+F. Chang, H. Liu and M. Liu, A proof of Chv\'atal's conjecture via a sharp
+correlation inequality, \ax{2609.19123v1}.
+
+\bibitem{R1}
+ConfusedDuckCollectibles, \emph{Research1},
+\href{https://github.com/ConfusedDuckCollectibles/Research1/tree/058520439391298f2c53af822b8b402807b997c9/breakthroughs/borg-signed-sets}{The
+equality cases in Borg's signed-set conjecture}, proof, equality and
+mixed-alphabet notes, GitHub, revision \texttt{05852043}.
+
+\bibitem{Ellis}
+D. Ellis, A proof of the Cameron--Ku conjecture, \ax{0807.3118v3}.
+
+\bibitem{EllisStab}
+D. Ellis, Stability for $t$-intersecting families of permutations,
+\ax{0807.3115v3}.
+
+\bibitem{EFP}
+D. Ellis, E. Friedgut and H. Pilpel, Intersecting families of permutations,
+\emph{J. Amer. Math. Soc.} 24 (2011), 649--682. \ax{1011.3342v2}.
+
+\bibitem{EFF}
+D. Ellis, Y. Filmus and E. Friedgut, Chv\'atal's conjecture, a proof
+from The Book, \ax{2609.28404v3}.
+
+\bibitem{Thesis}
+Y. Filmus, \href{https://www.cs.toronto.edu/~yuvalf/thesis.pdf}{\emph{Spectral
+Methods in Extremal Combinatorics}}, Ph.D. thesis, University of Toronto,
+2013.
+
+\bibitem{Filmus}
+Y. Filmus, Ahlswede--Khachatrian theorems, weighted, infinite, and Hamming,
+\ax{1610.00756v1}.
+
+\bibitem{FD}
+P. Frankl and M. Deza,
+\href{https://doi.org/10.1016/0097-3165(77)90009-7}{On the maximum number
+of permutations with given maximal or minimal distance},
+\emph{J. Combin. Theory Ser. A} 22 (1977), 352--360.
+
+\bibitem{FT}
+P. Frankl and N. Tokushige,
+\href{https://doi.org/10.1007/s004930050045}{The Erd\H os--Ko--Rado
+theorem for integer sequences}, \emph{Combinatorica} 19 (1999), 55--63.
+
+\bibitem{FKNP}
+K. Frankston, J. Kahn, B. Narayanan and J. Park,
+Thresholds versus fractional expectation-thresholds,
+\emph{Ann. of Math.} 194 (2021), 475--495. \ax{1910.13433v2}.
+
+\bibitem{Friedgut}
+E. Friedgut, \href{https://doi.org/10.1007/s00493-008-2318-9}{On the
+measure of intersecting families, uniqueness and stability},
+\emph{Combinatorica} 28 (2008), 503--528.
+
+\bibitem{KKLS}
+N. Keller, A. Kupavskii, N. Lifshitz and O. Sheinfeld, A complete
+intersection theorem for large permutation groups, \ax{2607.00318v2},
+9 December 2026.
+
+\bibitem{KLMS}
+N. Keller, N. Lifshitz, D. Minzer and O. Sheinfeld, On $t$-intersecting
+families of permutations, \emph{Adv. Math.} 445 (2024), 109650.
+\ax{2303.15755v2}.
+
+\bibitem{Kher}
+A. Kupavskii, Intersection theorems for uniform subfamilies of hereditary
+families, \ax{2311.02246v1}.
+
+\bibitem{Kpart}
+A. Kupavskii, Erd\H os--Ko--Rado type results for partitions via spread
+approximations, \emph{European J. Combin.} 132 (2026), 104288.
+\ax{2309.00097v3}.
+
+\bibitem{K}
+A. Kupavskii, An almost complete $t$-intersection theorem for permutations,
+\ax{2405.07843v1}.
+
+\bibitem{KZ}
+A. Kupavskii and D. Zakharov,
+\href{https://doi.org/10.1016/j.aim.2024.109653}{Spread approximations
+for forbidden intersections problems}, \emph{Adv. Math.} 445 (2024), 109653.
+\ax{2203.13379v3}.
+
+\bibitem{Liu}
+Q. Liu, \href{https://doi.org/10.5281/zenodo.25055371}{Equality in Borg's
+signed-set conjecture via the Chang--Liu--Liu inequality},
+Zenodo 25055371, 2026.
+
+\bibitem{Moon}
+A. Moon, \href{https://doi.org/10.1016/0097-3165(82)90054-1}{An
+analogue of the Erd\H os--Ko--Rado theorem for the Hamming
+schemes $H(n,q)$}, \emph{J. Combin. Theory Ser. A} 32 (1982), 386--390.
+
+\bibitem{Nistal}
+J. Nistal, \href{https://github.com/n1stal/conjecture-lab/blob/45616416bc38f70b31cecaf65485cb7be371e9b0/papers/borg-cross-signed/paper.tex}{Borg's
+cross-intersection and signed-system conjectures. Finite spectral
+consequences and equality structure}, Conjecture Lab, 4 December 2026.
+
+\bibitem{PT}
+J. Pach and G. Tardos, Cross-intersecting families of vectors,
+\ax{1405.2805v2}.
+
+\bibitem{PP}
+J. Park and H. T. Pham, A proof of the Kahn--Kalai conjecture,
+\emph{J. Amer. Math. Soc.} 37 (2024), 235--243. \ax{2203.17207v2}.
+
+\bibitem{Rao}
+A. Rao, \href{https://homes.cs.washington.edu/~anuprao/pubs/sunflower.pdf}{Coding
+for sunflowers}, 8 January 2020.
+
+\bibitem{Rom}
+A. Romman, \href{https://github.com/aliromman/math/pull/116}{Proof
+of Borg's Conjecture 1.4 on intersecting systems of signed sets},
+GitHub, 2026. \href{https://doi.org/10.5281/zenodo.25175608}{Zenodo 25175608}.
+
+\bibitem{S}
+P. Saengrungkongka, Extremal $t$-intersecting families of permutations
+for large $t$, \ax{2605.26051v1}.
+
+\bibitem{Templates}
+\emph{Solved conjectures} (1337isnot1337, curated by C. Davis),
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/2ef5dd846321af34d6dea35b1df98ca51d14a86e/research/borg-higher-intersection-template-allocation.md}{A
+support-uniform allocation for higher-intersection templates},
+GitHub, 14 December 2026.
+
+\bibitem{Modes}
+\emph{Solved conjectures} (1337isnot1337, curated by C. Davis),
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/2eac437c1e6fd808938dc5f05e8c3eb41ba099ec/research/borg-support-dependent-product-labels.md}{Support-dependent
+product labels with a common modal label}, GitHub, 14 December 2026.
+
+\bibitem{Tao}
+T. Tao, \href{https://terrytao.wordpress.com/2020/07/20/the-sunflower-lemma-via-shannon-entropy/}{The
+sunflower lemma via Shannon entropy}, \emph{What's New}, 20 July 2020.
+
+\bibitem{WL2}
+J. Wen and B. Lv, A unified approach to cross-intersection problems with
+applications to Hilton--Milner type theorems and stability,
+\ax{2607.03315v4}.
+
+\bibitem{WL}
+J. Wen and B. Lv, Sharp stability for cross $t$-intersecting families
+of permutations in the linear range, \ax{2609.14409v2}.
+
+\bibitem{Wisp}
+wispiANt, \href{https://github.com/wispiANt/lean-proofs/tree/47b41772aee5c37292ef4bfbc9520cbe5f384c91/pach-tardos}{Agreement
+in products and intersection with unequal probabilities},
+\emph{lean-proofs}, GitHub, revision \texttt{47b41772}.
+
+\bibitem{WP}
+P. Wu and Q. Peng, \href{https://doi.org/10.5281/zenodo.25054862}{Spectral
+star bounds on uniform levels of hereditary families},
+Zenodo 25054862, 2026.
+
+\bibitem{WF}
+Y. Wu and L. Feng, The Suda--Tanaka--Tokushige conjecture for
+$\mathbf p$-biased intersecting families, \ax{2606.26521v1}.
+
+\bibitem{Z}
+B. Zhao, T. Feng, X. Wang and M. Zhang, Erd\H os--Ko--Rado-type problem
+for hypergraph matchings, \ax{2607.14872v1}.
+\end{thebibliography}
+\end{document}
